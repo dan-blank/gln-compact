@@ -77,17 +77,6 @@ theorem blockDiagonalOf_one : blockDiagonalOf (n := n) (infiniteIdentityMatrix :
   obtain ⟨a, k⟩ := r; obtain ⟨b, l⟩ := c
   by_cases h : a = b <;> by_cases h' : k = l <;> simp [h, h']
 
-theorem blockDiagonalOf_sub (M N : I → I → K) :
-    blockDiagonalOf (n := n) (M - N) = blockDiagonalOf M - blockDiagonalOf N := by
-  funext r c; simp only [blockDiagonalOf, Pi.sub_apply]; split_ifs <;> simp
-
-theorem blockDiagonalOf_norm (M : I → I → K) (hM : isNullColMatrix M) :
-    matrixSupNorm (blockDiagonalOf (n := n) M) ≤ matrixSupNorm M :=
-  matrixSupNorm_le_of_forall_le (matrixSupNorm_nonneg _) fun r c => by
-    unfold blockDiagonalOf; split_ifs
-    · exact norm_entry_le_matrixSupNorm hM _ _
-    · simpa using matrixSupNorm_nonneg M
-
 end Block
 
 end

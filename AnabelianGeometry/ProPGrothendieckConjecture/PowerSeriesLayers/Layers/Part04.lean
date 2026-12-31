@@ -22,21 +22,4 @@ theorem _root_.ProPGrothendieck.PowerSeriesLayers.le_of (fe : FourthLayerStateme
     rw [← mulVec_mulVec, hM _ z m, hM _ z m, hM _ _ (comp_rt_mem_zc c u _ (ev := .id _) m), _root_.mul_inv_rev, map_mul]; rfl⟩
   refine ⟨⟨h, x, χ, Φ, ρ.toHomUnits, u, fun k y J f => ex fun z m => (hM _ z m).trans ?_⟩⟩
   rw [inv_inv, A k J (fun i => (Subtype.ext (f i).1 : y i = rt c k (x i)) ▸ (f i).2) z m]
-theorem _root_.ProPGrothendieck.PowerSeriesLayers.irreducibleOfSpanningImage_of_characteristicOpenBasis (kt : CharacteristicOpenBasis) : IrreducibleOfSpanningImage := by
-  intro p _ Y G ⟨E, _, _, _, _, κ, ac, eG⟩ O L c top
-  have le := ((kt p Y).2.2 ⊤ ⟨isOpen_univ, fun _ _ _ _ => trivial⟩).2.2.1 O le_top c
-  have i1 : In Y.Q ≤ G ⊓ HomologyTrivialAutomorphisms p ⊤ := le_inf (eG ▸ ac.2) inner_le_homologyTrivialAutomorphisms_top
-  obtain ⟨a, a1, a2⟩ := (IR.span_top_iff_trace_gram_det_ne_zero (S := toLinAlgEquiv'.toLinearMap '' (Units.val '' (L.im G : Set (GL (Fin (2 * L.h - 2)) (LayerCoefficientField p L.h))))) (Module.finrank_fin_fun _)).1 (by
-    rw [← Submodule.map_span, show Submodule.span _ _ = ⊤ from top, Submodule.map_top]
-    exact LinearMap.range_eq_top.2 toLinAlgEquiv'.surjective)
-  choose k k1 k2 using fun i => show ∃ k : HomologyTrivialAutomorphisms p O, k.1 ∈ G ∧ toLin' (L.ρ k⁻¹).1 = a i from
-    let ⟨_, ⟨_, ⟨k, m, e⟩, e'⟩, e''⟩ := a1 i; ⟨k⁻¹, inv_mem (s := G) m, by rw [inv_inv, e, e']; exact e''⟩
-  choose J t δ j using fun i j => (layer_property_of_as (IR.foxMatrixStatement_of_foxVector IR.foxVectorStatement_holds) _ inner_le_homologyTrivialAutomorphisms_top le_rfl O _ _ _ c L.uv _ (rt_mem_to c L.uv (k := k i * k j) (le (k i * k j).2))).1
-  obtain ⟨ψ, b1, b2, b3⟩ := (layer_property_of_as (IR.gi_of IR.foxVectorStatement_holds (IR.foxMatrixStatement_of_foxVector IR.foxVectorStatement_holds) IR.seriesVanishingAtTorsionPoints_holds) _ i1 inf_le_right O _ _ _ c L.uv).2
-    ⟨fun i => rt c (k i), of t, fun i => rt_mem_to c L.uv ⟨k1 i, le (k i).2⟩, fun a b => ⟨_, _, j a b⟩, fun z => a2 (by
-      rw [← map_zero (ge p L.h), ← z, RingHom.map_det]
-      refine congrArg det (Matrix.ext fun i l => ?_)
-      rw [of_apply, ← k2, ← k2, Module.End.mul_eq_comp, ← toLin'_mul, trace_toLin'_eq, ← Units.val_mul, ← map_mul, ← _root_.mul_inv_rev]
-      exact tr c L _ (j i l))⟩
-  exact ⟨ψ, b1, b2, fun W w1 w2 w3 => b3 W w1 w2 fun f ⟨⟨g, ⟨n, m, e⟩, e'⟩, l⟩ => w3 f ⟨⟨g, ⟨n, m.1, e⟩, e'⟩, l⟩⟩
 end ProPGrothendieck.PowerSeriesLayers.CharacteristicOpenLayers

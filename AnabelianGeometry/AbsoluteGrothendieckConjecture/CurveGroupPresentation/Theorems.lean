@@ -44,7 +44,6 @@ theorem arithmeticGroupExists_holds : Ex_Cut p := ArithmeticGroup.arithmeticGrou
 theorem curveModels_holds : Mod_Cut p := SurfaceGroupStructure.as_mod p
 theorem curveGroupLocalHypotheses_holds : CurveGroupLocalHypotheses p :=
   SurfaceGroupStructure.curveGroupLocalHypotheses_of_localTheoremConverse p curveGroup_typeTheorem_holds canonicalGeneratorsExist_holds (branchCycleArgument_holds p) (PuncturedLineGroup.Cv.curveQuotientField_QA_holds p) (PuncturedLineGroup.Cv.localTheoremConverse_of_prime p)
-theorem curveLocalTheoremEquivalence_holds : LocalTheoremEquivalenceForCurves p := SurfaceGroupStructure.localTheoremEquivalence_of_curveGroupLocalHypotheses p (ProfiniteSurfaceGroupLocal.isGaloisGroupUnramifiedOutside_holds p) (curveGroupLocalHypotheses_holds p)
 theorem curvePadicInstance_holds : PadicInstanceOfLocalHypotheses p :=
   SurfaceGroupStructure.as_instP p curveGroup_typeTheorem_holds (arithmeticGroupExists_holds p) (branchCycleArgument_holds p) (PuncturedLineGroup.Cv.curveQuotientField_QA_holds p) (PuncturedLineGroup.Cv.localTheoremConverse_of_prime p)
 theorem existsGraphMovingExtension_holds : ExistsMarkedExtensionInstance p := SurfaceGroupStructure.existsGraphMovingExtension_of_padicInstance p (curvePadicInstance_holds p) (curveModels_holds p)

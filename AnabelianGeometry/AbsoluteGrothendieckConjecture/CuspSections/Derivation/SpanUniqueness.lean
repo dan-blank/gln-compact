@@ -143,11 +143,6 @@ theorem der_span : SpanningStatement p := by
   rw [magnusTruncation_eq_baseChange]
   exact der_span_m p _ hμ n
 
-theorem der_row_C (hμ : IsMagnusSeries₂ p b μ) (n : ℕ) (c : W0 R n → ℂ_[p])
-    (hc : ∀ v, ∑ w, c w * mu0 p μ n v w = 0) : c = 0 := by
-  rw [magnusTruncation_eq_baseChange] at hc
-  exact der_row_m p _ hμ n c hc
-
 theorem der_row_Z (hμ : IsMagnusSeries₂ p b μ) (n : ℕ) (c : W0 R n → ℤ_[p])
     (hc : ∀ v, ∑ w : W0 R n, c w * μ v w.1 = 0) : c = 0 :=
   der_row_m p (RingHom.id _) hμ n c hc

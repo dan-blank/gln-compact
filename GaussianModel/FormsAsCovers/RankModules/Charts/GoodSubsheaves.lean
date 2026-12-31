@@ -21,8 +21,6 @@ theorem mass_biproduct_le (X : J → D) : σ.mass (⨁ X) ≤ ∑ a, σ.mass (X 
 namespace Twists
 set_option linter.unusedSectionVars false
 
-theorem rows_comp (f : A ⟶ B) (g : B ⟶ M) : W.rows (f ≫ g) = W.rows f ≫ W.rows g := biproduct.hom_ext _ _ (by simp [rows])
-
 theorem rows_act (f : A ⟶ M) (s : W.T a ⟶ W.T b) : W.rows f ≫ W.act M s = W.act A s ≫ W.rows f := by simp [rows, act]
 
 theorem pi_map_comm {X Y : J → D} (f : ∀ a, X a ⟶ Y a) :
@@ -50,10 +48,6 @@ theorem r_π_comp {X : J → D} (F : RankFn D) (f : X a ⟶ A) : F.r (biproduct.
 
 theorem rank_first (M : D) : Shear.rank σ ((W.T W.first).obj M) = Shear.rank σ M := (Shear.rank_additive σ).iso (W.unit.app M)
 
-theorem rank_le_total (reg : W.Regular M) : Shear.rank σ M ≤ σ.rk 0 (W.total M) := by
-  rw [← rank_first (W := W), ← dim_of_heart (reg.twist _), ← dim_rankFn]
-  exact (r_comp_ι (X := fun a => (W.T a).obj M) _ (𝟙 _)).ge.trans (RankFn.le_tgt ..)
-
 variable {S S' : Subring (End (W.total M))} {G G' : Set (W.Good M)}
 
 theorem Made.mono {f : A ⟶ W.total M} (h : W.Made S G f) (s : S ≤ S') (g : G ⊆ G') : W.Made S' G' f := by
@@ -66,11 +60,6 @@ theorem Made.mono {f : A ⟶ W.total M} (h : W.Made S G f) (s : S ≤ S') (g : G
   | closure _ l h x => exact x.closure l h
 
 theorem rows_id : W.rows (𝟙 M) = 𝟙 _ := biproduct.hom_ext _ _ (by simp [rows])
-
-theorem whole_made (reg : W.Regular M) : .whole reg ∈ W.made S G := show W.Made S G (W.rows (𝟙 M)) from rows_id (W := W) ▸ .id
-
-theorem zero_made (reg : W.Regular M) : .zero reg ∈ W.made S G :=
-  (Made.id.comp (u := 0) S.zero_mem).closure (sub_one_lt _) (by simp [Good.zero_le])
 
 variable (W S G) in
 def formulas : Formulas (W.total M) := ⟨W.Made S G, S, .id, .comp, .sum, .pull⟩
@@ -113,20 +102,8 @@ def space (C : I → W.Good M) : L.Sub Unit := Φ.sub fun i => W.rows (C i).ι
 variable (Φ) in
 abbrev oper (s : I → (W.T a ⟶ W.T b)) : Op L := Φ.op fun i => W.act M (s i)
 
-theorem space_mono : Monotone (space Φ) := fun _ _ h => Φ.sub_le fun i => (h i).elim fun f e => ⟨W.rows f, by rw [← rows_comp, e]⟩
-
-theorem space_mem (reg : W.Regular M) {C : I → W.Good M} (m : ∀ i, 𝔽.Mem (W.rows (C i).ι)) : space Φ C ∈ images Φ 𝔽 :=
-  ⟨_, fun i => W.rows (C i).ι, bdd_total reg C, m, rfl⟩
-
 theorem keeps_space (s : I → (W.T a ⟶ W.T b)) (C) : Keeps (oper Φ s) (space Φ C) :=
   (Φ.img_sub ..).trans_le (Φ.sub_le fun _ => ⟨_, (rows_act ..).symm⟩)
-
-theorem sub_rows_zero (φ : Chart (W.total M) L) (reg : W.Regular M) : φ.sub (W.rows (Good.zero reg).ι) = ⊥ := by
-  have z (A : D) : W.rows (0 : A ⟶ M) = 0 := biproduct.hom_ext _ _ (by simp [rows])
-  exact (congrArg φ.sub (z _)).trans φ.sub_zero
-
-theorem sub_rows_whole (φ : Chart (W.total M) L) (reg : W.Regular M) : φ.sub (W.rows (Good.whole reg).ι) = ⊤ :=
-  (congrArg φ.sub rows_id).trans φ.sub_id
 
 theorem oper_mul {c : J} (s : I → (W.T a ⟶ W.T b)) (t : I → (W.T b ⟶ W.T c)) : oper Φ t * oper Φ s = oper Φ fun i => s i ≫ t i := by
   rw [oper, oper, Φ.op_mul]; exact congrArg Φ.op (funext (by simp [act]))
@@ -195,9 +172,6 @@ def growth (l : ℝ) (Y : L.Sub Unit) : ℝ :=
 theorem tendsto_growth (l : ℝ) (C : I → W.Good M) :
     Tendsto (fun i => W.tilt l (C i).obj / σ.rk 0 (W.total M)) 𝒱 (𝓝 (growth Φ l (space Φ C))) :=
   ((tendsto_row Φ reg W.last C).sub ((tendsto_row Φ reg W.first C).const_mul l)).congr fun i => by rw [tilt, rank_first]; ring
-
-theorem growth_const (l : ℝ) (C : W.Good M) : growth Φ l (space Φ fun _ => C) = W.tilt l C.obj / σ.rk 0 (W.total M) :=
-  tendsto_nhds_unique (tendsto_growth Φ reg l _) tendsto_const_nhds
 
 theorem gen_space : ∃ s : ∀ a, Fin (size (margin β)) → (W.T W.first ⟶ W.T a), (∀ a n, s a n ∈ W.sec _ _) ∧
     ∀ l ≤ 4, ∀ c, (∀ C : W.Good M, c ≤ W.tilt l C.obj / σ.rk 0 (W.total M)) → ∀ C, ∀ {𝔽}, ∀ Y ∈ images Φ 𝔽,

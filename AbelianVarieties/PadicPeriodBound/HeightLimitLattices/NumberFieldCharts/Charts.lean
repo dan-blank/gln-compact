@@ -9,7 +9,6 @@ variable {L : Type} [Field L] [NumberField L] {G G' G'' P : Type}
 theorem realImagPart_sum {J : Type} (e : Bool) (s : Finset J) (f : J → ℂ) : realOrImaginaryPart e (∑ j ∈ s, f j) = ∑ j ∈ s, realOrImaginaryPart e (f j) := by
   cases e <;> simp [realOrImaginaryPart]
 theorem realImagPart_mul_real (e : Bool) (z : ℂ) (a : ℝ) : realOrImaginaryPart e (z * a) = realOrImaginaryPart e z * a := by cases e <;> simp [realOrImaginaryPart]
-theorem realImagPart_add (e : Bool) (z w : ℂ) : realOrImaginaryPart e (z + w) = realOrImaginaryPart e z + realOrImaginaryPart e w := by cases e <;> simp [realOrImaginaryPart]
 theorem realImagPart_sub (e : Bool) (z w : ℂ) : realOrImaginaryPart e (z - w) = realOrImaginaryPart e z - realOrImaginaryPart e w := by cases e <;> simp [realOrImaginaryPart]
 theorem realImagPart_mul_eq_sum (e : Bool) (z w : ℂ) :
     realOrImaginaryPart e (z * w) = ∑ e' : Bool, realOrImaginaryPart e (z * (if e' then Complex.I else 1)) * realOrImaginaryPart e' w := by

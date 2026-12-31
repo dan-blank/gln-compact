@@ -27,10 +27,6 @@ theorem exists_common_radius_lt_one {h : ℕ} (z w : Fin h → ℂ_[p]) (hz : �
     · exact this
     · exact (le_of_lt (not_le.mp hh)).trans this
 
-theorem actionSubst_eq_galoisSubst {h : ℕ} (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h))
-    (σ : padicInertiaSubgroup p) (f : padicIntMvPowerSeries p h) :
-    latticeActionSubst p act σ f = AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst p (fun τ => Matrix.of (latticeActionMatrixEntry p act τ)) σ f := rfl
-
 theorem eval_galoisSubst_eq_eval_comp {h : ℕ} (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
     (σ : padicInertiaSubgroup p) (z : Fin h → ℂ_[p]) (hz1 : ∀ i, ‖z i‖ < 1)
     (hw1 : ∀ i, ‖padicSeriesTaylorCoeff p z (AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst p a σ (X i)) 0‖ < 1) (f : padicIntMvPowerSeries p h) :
@@ -119,12 +115,5 @@ theorem eval_galoisSubst_eq_eval_comp {h : ℕ} (a : padicInertiaSubgroup p → 
     ↓reduceIte, mul_one] at hid
   rw [taylorSeries_apply_eq_taylorCoeffAt, hmapsub, taylorSeries_apply_eq_taylorCoeffAt]
   exact (hφc _ 0).symm.trans hid
-
-theorem eval_actionSubst_eq_eval_comp {h : ℕ} (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h))
-    (σ : padicInertiaSubgroup p) (z : Fin h → ℂ_[p]) (hz1 : ∀ i, ‖z i‖ < 1)
-    (hw1 : ∀ i, ‖padicSeriesTaylorCoeff p z (latticeActionSubst p act σ (X i)) 0‖ < 1) (f : padicIntMvPowerSeries p h) :
-    padicSeriesTaylorCoeff p z (latticeActionSubst p act σ f) 0 =
-      padicSeriesTaylorCoeff p (fun i => padicSeriesTaylorCoeff p z (latticeActionSubst p act σ (X i)) 0) f 0 :=
-  eval_galoisSubst_eq_eval_comp (fun τ => Matrix.of (latticeActionMatrixEntry p act τ)) σ z hz1 hw1 f
 
 end AbsoluteGrothendieck.AbelRelationTateTwists.AbelRelation₅

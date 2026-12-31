@@ -49,16 +49,6 @@ theorem cpmixb_sig_gauss (u : F) (hu : ‖u‖ ≤ 1) (f : polyradiusTateAlgebra
   exact mul_le_mul_of_nonneg_right (cpmixb_rescale_coeff_le u hu _ t)
     (Finset.prod_nonneg fun _ _ => pow_nonneg zero_le_one _)
 
-theorem cpmixb_sig_const (u : F) (hu : ‖u‖ ≤ 1) (a : F) :
-    cpmixb_sig u hu (tateConst (fun _ : Fin 1 => (1 : ℝ)) a) = tateConst (fun _ : Fin 1 => (1 : ℝ)) a := by
-  apply Subtype.ext
-  rw [cpmixb_sig_coe]
-  ext n
-  simp only [tateConst, coeff_rescale, coeff_C]
-  split_ifs with h
-  · subst h; simp
-  · simp
-
 end sig
 
 section rel

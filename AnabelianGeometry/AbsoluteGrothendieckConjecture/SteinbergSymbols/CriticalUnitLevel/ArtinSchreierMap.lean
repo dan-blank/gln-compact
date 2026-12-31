@@ -53,9 +53,6 @@ theorem exists_root_near_of_norm_artinSchreierLift_lt_one (B : Base p K ρ e ζ)
     exact Finset.prod_eq_one (fun i hi => le_antisymm (norm_sub_pow_sub_one_div_le_one B ht i) (hno i (Finset.mem_range.1 hi)))
   linarith
 
-theorem artinSchreierLift_one (B : Base p K ρ e ζ) : artinSchreierLift p ζ 1 = 0 := by
-  simp [artinSchreierLift, B.prim.pow_eq_one]
-
 theorem artinSchreierLift_zero : artinSchreierLift p ζ 0 = 0 := by simp [artinSchreierLift]
 
 end

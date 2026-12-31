@@ -98,40 +98,4 @@ theorem exists_chain_of_layers {U : Subgroup Y.Q} (cu : IsOpenCharacteristicSubg
   refine hj (Units.ext ((f3 k _ ⟨z, f1 k _ mz⟩).1 mz (φ.comp (π.subgroupMap _)) ⟨(continuous_of_discreteTopology (f := φ)).comp ((QuotientGroup.continuous_mk.comp continuous_subtype_val).subtype_mk _), fun w => ?_⟩))
   rw [MonoidHom.comp_apply, ← map_pow, show π.subgroupMap _ w ^ p ^ k = 1 from Subtype.ext ?_, map_one]
   exact orderOf_dvd_iff_pow_eq_one.1 ((orderOf_dvd_natCard _).trans ((show Nat.card _ = _ from he).dvd.trans (pow_dvd_pow p l)))
-theorem _root_.ProPGrothendieck.PowerSeriesLayers.sc_of (le : LayerMatrixDataExists) (rp : LayerMatrixScalarCriterion) : FiniteOrderScalarsAreInner := by
-  intro p _ Y G ⟨E, _, _, _, _, κ, ac, eG⟩ U cu H c mc
-  have cc := (mem_homologyTrivialAutomorphisms_iff.1 mc.2).1
-  obtain ⟨L, l0, hL, bot⟩ := exists_chain_of_layers cu
-  have lu : ∀ n, L n ≤ U := fun n => l0 ▸ antitone_nat_of_succ_le (fun n => (hL n).2.1) n.zero_le
-  have cj (q : Y.Q) : Continuous (MulAut.conj q) := show Continuous fun y => q * y * q⁻¹ by fun_prop
-  have st (n : ℕ) : ∃ u, ∀ l : Y.Q → ℂ_[p], IsZeroExtendedHom (L n) l → l ∘ ⇑(c * MulAut.conj u : MulAut Y.Q) = l := by
-    induction n with
-    | zero => exact ⟨1, by simpa only [map_one, mul_one, l0] using (mem_homologyTrivialAutomorphisms_iff.1 mc.2).2⟩
-    | succ n ih =>
-      obtain ⟨u, f⟩ := ih
-      obtain ⟨K⟩ := le p Y _ (hL n).1
-      have m : c * MulAut.conj u ∈ G ⊓ HomologyTrivialAutomorphisms p (L n) := ⟨mul_mem mc.1 (eG.ge (ac.2 ⟨u, rfl⟩)), mem_homologyTrivialAutomorphisms_iff.2 ⟨cc.comp (cj u), f⟩⟩
-      obtain ⟨h1, h2⟩ := H _ (lu n) (hL n).1
-      obtain ⟨s, s1, hs⟩ := (rp p Y _ K (hL n).1 ⟨_, m.2⟩).2.2 (h1 _ m)
-      obtain ⟨v, -, k⟩ := sc_st (hL n).1 K.uv (c := c * MulAut.conj u) (cc.comp (cj u)) s1 hs (hL n).2.1 (hL _).1 (hL n).2.2 (h2 _ m _ (hL n).2.1 (hL _).1 (hL n).2.2)
-      exact ⟨u * v⁻¹, fun l o => funext fun y => by simpa [mul_assoc] using k l o (v⁻¹ * y * v)⟩
-  have cl (n : ℕ) : IsClosed {u : Y.Q | ∀ q, c (u * q * u⁻¹) * q⁻¹ ∈ L n} := by
-    rw [Set.ofPred_forall]
-    exact isClosed_iInter fun q => ((L n).isClosed_of_isOpen (hL n).1.1).preimage ((cc.comp (by fun_prop)).mul continuous_const)
-  refine (IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n => {u : Y.Q | ∀ q, c (u * q * u⁻¹) * q⁻¹ ∈ L n})
-    (fun n u m q => (hL n).2.1 (m q)) (fun n => (st n).imp fun u f q => ?_) (cl 0).isCompact cl).elim fun u hu => ?_
-  swap
-  · refine ⟨u⁻¹, MulEquiv.ext fun q => ?_⟩
-    have := bot.le (Subgroup.mem_iInf.2 fun n => Set.mem_iInter.1 hu n (u⁻¹ * q * u))
-    rw [Subgroup.mem_bot, mul_inv_eq_one] at this
-    simpa [mul_assoc] using this.symm
-  · have : (L n).Normal := ⟨fun y m q => (hL n).1.2 _ (cj q) y m⟩
-    refine i2_mem Y (hL n).1.1 _ fun l cl y => ?_
-    obtain ⟨t, ht, e⟩ := exists_extension_of_additive_on_open (hL n).1.1 (fun u => zC p (l u).toAdd) (SurfaceActionWeightCriterion.continuous_zC.comp (continuous_toAdd.comp cl)) (by simp)
-    refine ((algebraMap ℚ_[p] ℂ_[p]).injective.comp Subtype.val_injective : Function.Injective (zC p)) ((e _).symm.trans (.trans ?_ (e y)))
-    have e1 := congrFun (f _ (z1_ho ht (cj q) fun y => ⟨fun m => by simpa [mul_assoc] using this.conj_mem _ m q⁻¹, fun m => this.conj_mem _ m q⟩)) ((c * MulAut.conj u)⁻¹ (q⁻¹ * y * q))
-    have e2 := congrFun (f _ ht) (MulAut.conj q ((c * MulAut.conj u)⁻¹ (q⁻¹ * y * q)))
-    generalize hd : c * MulAut.conj u = d at e1 e2
-    rw [show c (u * q * u⁻¹) = d q from DFunLike.congr_fun hd q]
-    simpa [mul_assoc] using e2.trans e1.symm
 end ProPGrothendieck.PowerSeriesLayers.CharacteristicOpenLayers

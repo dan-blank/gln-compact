@@ -32,13 +32,6 @@ def TowerGenusLe : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 : Fin X.n) (T : Pre
 def CurveOfGenusBound : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)],
     2 ≤ X.n → T.Full → FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) ≤ X.g → IsCurve1 p A.ρ1 X.x X.g
 def GenusBoundMainStatement : Prop := In p → TowerHasBranchPoint p → ExistsFullTower p → L1c p
-def LocalTheoremOpenSubgroup : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F]
-    [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
-    (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (g n : ℕ) (α β : Fin g → F) (x : Fin n → F) (c0 : Fin n),
-    MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ → Ext p ρ1 ρ x → HasHodgeTateHomology ρ1 → AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (x c0) → 2 ≤ n → NoStableNoncuspidalProcyclic p ρ1 x →
-    IsCurve1 p ρ1 x g
-def LocalTheoremReduction : Prop := GenusZeroDataExist p → L1c p → LocalTheoremOpenSubgroup p
-
 section
 variable (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
   [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M]
@@ -163,10 +156,6 @@ def KernelOrthogonalToCuspSpan : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) 
     (∀ i, z.m (x i) = 1 ∧ w i ∈ z.K (x i) ∧ w i ≠ 0) → ∃ a : Fin d → z.G.CC, (∀ i, a i ≠ 0) ∧
       ∀ la μ : Fin d → z.G.CC, ∑ i, la i • yC z (w i) ∈ cuS z → ∑ i, μ i • yC z (w i) = 0 →
         ∑ i, a i * la i * μ i = 0
-
-def CommonCuspExponent : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A), 2 ≤ X.n → T.Full →
-    ∃ (O : Fin X.n → Place (Qb p) T.KK) (ν : Fin X.n → X.F) (h : ℤ_[p]ˣ), ∀ c,
-      (∀ g, T.MapsPlaceTo₃ g (O c) (O c) ↔ g ∈ Cyc (X.x c)) ∧ T.Gen ⊤ (O c) (ν c) ∧ IsPadicPower₃ p (X.x c) h (ν c)
 
 end
 end AbsoluteGrothendieck.W83

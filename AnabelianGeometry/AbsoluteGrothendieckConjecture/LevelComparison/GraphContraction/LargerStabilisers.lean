@@ -37,7 +37,6 @@ def locallyConstantExtendZero : locallyConstantModP p X →ₗ[ZMod p] locallyCo
       simp [hi.extend_apply]
     · simp [Function.extend_apply' _ _ _ h]
 
-theorem locallyConstantExtendZero_apply (f : locallyConstantModP p X) (y : Y) : locallyConstantExtendZero p η hc hi ho f y = Function.extend η f 0 y := rfl
 end
 
 theorem exists_vertex_fixed_by_stabilizer₂ {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]

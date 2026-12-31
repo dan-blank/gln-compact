@@ -100,28 +100,6 @@ theorem secondMoment_gauss_neg {d : ℕ} {r : ℝ} (f : MvPowerSeries (Fin d) �
   rw [MvPowerSeries.gaussNorm_neg]
   exact fun x => norm_neg x
 
-theorem gauss_tr {d : ℕ} {r : ℝ} (hr : 0 < r)
-    (T : Matrix (Fin d) (Fin d) (MvPowerSeries (Fin d) ℂ_[p])) {B : ℝ} (hB : 1 ≤ B)
-    (hT : ∀ i j, T i j ∈ tateAlgebraEqualRadius ℂ_[p] d r ∧ polyradiusGaussNorm (fun _ => r) (T i j) ≤ B) :
-    Matrix.trace (T * T - T) ∈ tateAlgebraEqualRadius ℂ_[p] d r ∧
-      polyradiusGaussNorm (fun _ => r) (Matrix.trace (T * T - T)) ≤ B ^ 2 := by
-  have hB0 : 0 ≤ B := by linarith
-  have hB2 : B ≤ B ^ 2 := by nlinarith
-  unfold Matrix.trace
-  refine sum_mem_and_polyradiusGaussNorm_sum_le p hr _ _ (by positivity) fun i _ => ?_
-  simp only [Matrix.diag_apply, Matrix.sub_apply, Matrix.mul_apply]
-  have hs := sum_mem_and_polyradiusGaussNorm_sum_le p hr Finset.univ (fun k => T i k * T k i) (B := B ^ 2)
-    (by positivity) fun k _ => ⟨(tateAlgebraEqualRadius ℂ_[p] d r).mul_mem (hT i k).1 (hT k i).1, by
-      rw [gaussNorm_equalRadius_mul hr (hT i k).1 (hT k i).1, sq]
-      exact mul_le_mul (hT i k).2 (hT k i).2
-        (MvPowerSeries.gaussNorm_nonneg _ _ _ fun _ => norm_nonneg _) hB0⟩
-  refine ⟨(tateAlgebraEqualRadius ℂ_[p] d r).sub_mem hs.1 (hT i i).1, ?_⟩
-  rw [sub_eq_add_neg]
-  refine (gaussNorm_equalRadius_add_le_max hr hs.1 ((tateAlgebraEqualRadius ℂ_[p] d r).neg_mem (hT i i).1)).trans
-    (max_le hs.2 ?_)
-  rw [secondMoment_gauss_neg]
-  exact (hT i i).2.trans hB2
-
 end
 
 end AbsoluteGrothendieck.FreeProPHodgeTateWeights.D

@@ -93,12 +93,5 @@ theorem part_restr {K : Type*} [NormedField K] {r : ℝ} (hr : 0 < r) {f : MvPow
   · rw [norm_zero, zero_mul]
     exact mul_nonneg (inv_nonneg.2 hr.le) (mul_nonneg (norm_nonneg _) (mul_nonneg (hP N) hr.le))
 
-theorem norm_coeff_firstVariableQuotient_le_one {K : Type*} [NormedField K] {f : MvPowerSeries (Fin d) K}
-    (hf : ∀ I, ‖coeff I f‖ ≤ 1) (i : Fin d) (I : Fin d →₀ ℕ) : ‖coeff I (firstVariableQuotient f i)‖ ≤ 1 := by
-  rw [coeff_firstVariableQuotient]
-  split_ifs
-  · exact hf _
-  · simp
-
 end
 end AbsoluteGrothendieck.W71.Ti

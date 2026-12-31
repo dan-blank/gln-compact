@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianU
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
 open ProPGrothendieck.SurfaceActionLimitTower
-def SurjectionGeometricOnHomology : Prop := ForAllMapsToUnipotentCompletion fun _ i _ _ g _ => i → g
 def ForAllMapsToPuncturedLine (T : ℕ → Prop → Prop → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Ω P Q : Type) [Field Ω] [Algebra ℚ_[p] Ω] [Algebra (PadicAlgCl p) Ω] [IsScalarTower ℚ_[p] (PadicAlgCl p) Ω] [IsAlgClosed Ω]
     [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [T2Space P] [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q]
@@ -16,8 +15,6 @@ def ForAllMapsToPuncturedLine (T : ℕ → Prop → Prop → Prop) : Prop :=
     T p (∃ S : Finset Ω, ∀ (s : Ω ≃ₐ[ℚ_[p]] Ω) (κ : MulAut P) (κ' : MulAut Q), (∀ x ∈ S, s x = x) → (∀ u : Ge M, ∃ v : Ge M, (∀ x, v.1 (s x) = s (u.1 x)) ∧ h v = κ (h u)) →
         (∀ u : Ge M', ∃ v : Ge M', (∀ x, v.1 (s x) = s (u.1 x)) ∧ h' v = κ' (h' u)) → ∃ γ, ∀ x, ∃ w d, (∀ f f', f'.1 = f.1 ∘ κ' → w f = φ x f') ∧ IsUnipotentPointProduct (φ (κ x)) γ d ∧ IsUnipotentPointProduct γ w d)
       (R fun ψ => ∀ l, Ad' l → ∀ x, φ x l = l.1 (ψ x))
-def PuncturedLineMapsGeometric : Prop := ForAllMapsToPuncturedLine fun _ i g => i → g
-def PuncturedLineExamples₃ : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → (¬ ForAllMapsToPuncturedLine fun p i _ => p = q → ¬ i) ∧ ¬ ForAllMapsToPuncturedLine fun p _ g => p = q → g
 def NonhyperellipticGaloisAction : Prop := ∀ (p : ℕ) [Fact p.Prime] (Ω Q : Type) [Field Ω] [Algebra ℚ_[p] Ω] [Algebra (PadicAlgCl p) Ω] [IsScalarTower ℚ_[p] (PadicAlgCl p) Ω] [IsAlgClosed Ω]
     [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] (M : IntermediateField (PadicAlgCl p) Ω) (h : Ge M →* Q) (S : Finset Ω),
     p ≠ 2 → IsProPCurveGroup p ∅ h → (∀ t : M, Module.finrank (IntermediateField.adjoin (PadicAlgCl p) {t}) M ≠ 2) → (∃ l : Fin 12 → MetabelianPolynomialFunctions (PadicAlgCl p) Q, LinearIndependent (PadicAlgCl p) l ∧ ∀ i, Ad' (l i)) →

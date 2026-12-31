@@ -67,16 +67,6 @@ theorem continuous_comp_of_holomorphic {X : Type} [TopologicalSpace X] {Φ : Mat
 
 theorem complexify_mem_domain_of_symplectic {s : Mat ℝ (g + g)} (hs : IsSymplecticMatrix s) : InU (cx s) := ⟨s, hs, Sim.refl _⟩
 
-theorem differentiableAt_mul_exp_smul_mul (A B Y : Mat ℂ n) (z : ℂ) :
-    DifferentiableAt ℂ (fun w : ℂ => (of.symm (A * NormedSpace.exp (w • Y) * B) :
-      Fin n → Fin n → ℂ)) z := by
-  have hE : ∀ c a, DifferentiableAt ℂ (fun w : ℂ => NormedSpace.exp (w • Y) c a) z :=
-    fun c a => (hasDerivAt_exp_entry Y z c a).differentiableAt
-  refine differentiableAt_pi.2 fun i => differentiableAt_pi.2 fun j => ?_
-  simp only [of_symm_apply, Matrix.mul_apply]
-  exact DifferentiableAt.fun_sum fun a _ =>
-    (DifferentiableAt.fun_sum fun c _ => (hE c a).const_mul _).mul_const _
-
 set_option backward.isDefEq.respectTransparency false in
 theorem differentiableAt_holomorphic_comp_exp_smul {Φ : Mat ℂ (g + g) → ℂ} (hΦ : Hol Φ) (A B Y : Mat ℂ (g + g)) (z : ℂ)
     (hin : InU (A * NormedSpace.exp (z • Y) * B)) :

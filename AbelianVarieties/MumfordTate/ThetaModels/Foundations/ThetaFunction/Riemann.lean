@@ -250,25 +250,4 @@ theorem riemann_relations_theta (h : IsPeriodMatrix Ω) {r : ℕ} (hr : r ≠ 0)
   exact (tot.prod_fiberwise fun b₁ => hasSum_sum fun b₂ _ => rhs (b₁, b₂)).unique
     (hasSum_fintype _)
 
-theorem IsThetaValues.of_map {R k k' : Type} [CommRing R] [Field k] [Field k'] {f : R →+* k}
-    (hf : Function.Injective f) (g : R →+* k') {r : ℕ} {e : ℚ → R} {θ : RatVector n → R} {c : k}
-    (hc : c ≠ 0) (h : IsThetaValues r (fun t => f (e t)) fun a => c * f (θ a)) :
-    IsThetaValues r (fun t => g (e t)) fun a => g (θ a) := by
-  refine ⟨fun s t => ?_, ?_, fun a => ?_, fun a l hl => ?_, h.riemannTheta₂.imp fun d hd a => ?_⟩
-  · rw [← map_mul]
-    exact congrArg g (hf ((h.add s t).trans (map_mul f _ _).symm))
-  · rw [show e 1 = -1 from hf (h.one.trans (by simp)), map_neg, map_one]
-  · exact congrArg g (hf (mul_left_cancel₀ hc (h.even a)))
-  · rw [← map_mul]
-    exact congrArg g (hf (mul_left_cancel₀ hc ((h.per a l hl).trans (by rw [map_mul]; ring))))
-  · have : (r : R) ^ Fintype.card n * ∏ i, θ (a i - (r : ℚ)⁻¹ • ∑ j, a j) =
-        ∑ b, e (d b + ratSymplectic (ratCharacteristic b) (∑ j, a j)) * ∏ i,
-          θ (a i + ratCharacteristic b) :=
-      hf (mul_left_cancel₀ (pow_ne_zero (2 * r) hc) (by
-        have := hd a
-        simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
-          Fintype.card_fin, mul_left_comm _ (c ^ _), ← Finset.mul_sum] at this
-        simpa only [map_mul, map_pow, map_natCast, map_prod, map_sum] using this))
-    simpa only [map_mul, map_pow, map_natCast, map_prod, map_sum] using congrArg g this
-
 end Abc.ThetaFunction

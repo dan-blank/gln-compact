@@ -69,5 +69,4 @@ theorem normalisingMapsMoveZeros_of_powerSeriesLayers (pt : T.L.LocalDiscPointsL
     exact a1 a r (ax a r o)
   · rw [d2, mv _ (hR.le (S.derivationDivMem₂ a (hR.ge (ax a r o).1))), galoisExtendCompletion_norm]
     exact (a2 a).2 (ax a r o)
-theorem normalisingMapsMoveZeros_of_lemmas (_ : T.L.AllLocalLayersSmooth) (_ : T.L.LocalKummerFormExists) (pt : T.L.LocalDiscPointsLemma) (_ : T.L.LocalSheetsOfOneRadius) (_ : T.L.LocalPoleRemovalLemma) (_ : T.L.LocalKummerRootsExist) (_ : T.L.LocalDiscEquivariance) (_ : T.L.C2) (_ : T.L.C3) : NormalisingMapsMoveZeros := normalisingMapsMoveZeros_of_powerSeriesLayers pt
 end ProPGrothendieck.MotivicMarkedExtensions.T1.L

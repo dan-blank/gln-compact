@@ -33,8 +33,6 @@ theorem inL_mul₂ (a b : MvPowerSeries (Fin g) K) : inL (a * b) = inL a * inL b
   subst_mul st_hsL a b
 theorem inL_add₂ (a b : MvPowerSeries (Fin g) K) : inL (a + b) = inL a + inL b :=
   subst_add st_hsL a b
-theorem inL_sub₂ (a b : MvPowerSeries (Fin g) K) : inL (a - b) = inL a - inL b :=
-  subst_sub st_hsL a b
 theorem inL_pow₂ (a : MvPowerSeries (Fin g) K) (n : ℕ) : inL (a ^ n) = inL a ^ n :=
   subst_pow st_hsL a n
 theorem inL_one₂ : inL (1 : MvPowerSeries (Fin g) K) = 1 := st_subst_one st_hsL
@@ -44,8 +42,6 @@ theorem st_inR_mul (a b : MvPowerSeries (Fin g) K) : inR (a * b) = inR a * inR b
   subst_mul hasSubst_X_inr₂ a b
 theorem st_inR_add (a b : MvPowerSeries (Fin g) K) : inR (a + b) = inR a + inR b :=
   subst_add hasSubst_X_inr₂ a b
-theorem st_inR_sub (a b : MvPowerSeries (Fin g) K) : inR (a - b) = inR a - inR b :=
-  subst_sub hasSubst_X_inr₂ a b
 theorem st_inR_pow (a : MvPowerSeries (Fin g) K) (n : ℕ) : inR (a ^ n) = inR a ^ n :=
   subst_pow hasSubst_X_inr₂ a n
 theorem st_inR_one : inR (1 : MvPowerSeries (Fin g) K) = 1 := st_subst_one hasSubst_X_inr₂
@@ -55,8 +51,6 @@ theorem addV_mul (a b : MvPowerSeries (Fin g) K) : addV (a * b) = addV a * addV 
   subst_mul st_hsA a b
 theorem addV_add (a b : MvPowerSeries (Fin g) K) : addV (a + b) = addV a + addV b :=
   subst_add st_hsA a b
-theorem addV_sub (a b : MvPowerSeries (Fin g) K) : addV (a - b) = addV a - addV b :=
-  subst_sub st_hsA a b
 theorem addV_pow (a : MvPowerSeries (Fin g) K) (n : ℕ) : addV (a ^ n) = addV a ^ n :=
   subst_pow st_hsA a n
 theorem addV_one : addV (1 : MvPowerSeries (Fin g) K) = 1 := st_subst_one st_hsA

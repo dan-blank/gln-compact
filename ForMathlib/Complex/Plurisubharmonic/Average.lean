@@ -60,24 +60,6 @@ theorem posLog_norm_le_integral_circle (hf : AnalyticOnNhd ℂ f (ball 0 r)) {v}
   simpa using analytic.log_norm_le_integral (by simpa) (continuous_posLog.comp continuous.norm)
     fun _ _ ↦ le_max_right ..
 
-theorem norm_rpow_le_integral_circle (hf : AnalyticOnNhd ℂ f (ball 0 r)) (hp : 0 < p) {v}
-    (hv : v ∈ ball 0 r) : ‖f 0‖ ^ p ≤ ∫ x : UnitAddCircle, ‖f (v * x.toCircle)‖ ^ p := by
-  obtain zero | ne := eq_or_ne (f 0) 0
-  · simpa [zero, hp.ne'] using integral_nonneg fun _ ↦ by positivity
-  have analytic := (analyticOnNhd_comp_mul hf hv).div_const (c := f 0)
-  let s (x : UnitAddCircle) := ‖f (v * x.toCircle) / f 0‖ ^ p
-  have hs : Continuous s :=
-    (analytic.continuousOn.comp_continuous
-      (by fun_prop) (by simp)).norm.rpow_const fun _ ↦ .inr hp.le
-  have tangent (x : UnitAddCircle) (off : f (v * x.toCircle) / f 0 ≠ 0) :
-      log ‖f (v * x.toCircle) / f 0‖ ≤ (s x - 1) / p := by
-    grw [le_div_iff₀' hp, ← log_rpow (norm_pos_iff.2 off), log_le_sub_one_of_pos (by positivity)]
-  have jensen : 0 ≤ ∫ x, (s x - 1) / p := by
-    simpa [ne] using analytic.log_norm_le_integral (by simp [ne]) (by fun_prop) tangent
-  have mean : 1 ≤ ∫ x, s x := by
-    simpa [integral_div, integral_sub hs.integrable_circle, le_div_iff₀ hp] using jensen
-  simpa [s, div_rpow, integral_div, one_le_div (show 0 < ‖f 0‖ ^ p by positivity)] using mean
-
 theorem ofReal_mul_measure_le {u : ℂ → ℝ} (continuous : ContinuousOn u (ball 0 r)) (nonneg : 0 ≤ u)
     (mean : ∀ v ∈ ball 0 r, u 0 ≤ ∫ x : UnitAddCircle, u (v * x.toCircle)) {X : Type*}
     [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} [SFinite μ]
@@ -102,22 +84,5 @@ theorem ofReal_mul_measure_le {u : ℂ → ℝ} (continuous : ContinuousOn u (ba
         rw [Measure.restrict_prod_eq_prod_univ]
         exact (joint.aemeasurable (hS.prod .univ)).ennreal_ofReal
     _ = A := by simp [invariant]
-
-theorem enorm_rpow_mul_measure_ball_le (hp : 0 < p) (hf : DifferentiableOn ℂ f (ball z r)) :
-    ‖f z‖ₑ ^ p * volume (ball z r) ≤ ∫⁻ y in ball z r, ‖f y‖ₑ ^ p := by
-  have analytic : AnalyticOnNhd ℂ (fun t ↦ f (z + t)) (ball 0 r) :=
-    (hf.analyticOnNhd isOpen_ball).comp (fun _ _ ↦ by fun_prop) fun _ ↦ by simp
-  have invariant (g : ℂ → ℝ≥0∞) (c : Circle) :
-      ∫⁻ y in ball 0 r, g (z + c * y) = ∫⁻ y in ball z r, g y := by
-    let T := (rotation c).toHomeomorph.trans (.addLeft z)
-    have preserving : MeasurePreserving T :=
-      (measurePreserving_add_left volume z).comp (rotation c).measurePreserving
-    have preimage : T ⁻¹' ball z r = ball 0 r := by ext; simp [T]
-    exact preimage ▸ preserving.setLIntegral_comp_preimage_emb T.measurableEmbedding g _
-  simpa [← ENNReal.ofReal_rpow_of_nonneg, hp.le] using ofReal_mul_measure_le
-    (analytic.continuousOn.norm.rpow_const fun _ _ ↦ .inr hp.le) (fun _ ↦ by positivity)
-    (fun _ ↦ norm_rpow_le_integral_circle analytic hp) measurableSet_ball continuous_id
-      (mapsTo_id _)
-    (invariant fun y ↦ .ofReal (‖f y‖ ^ p))
 
 end SeveralVariables

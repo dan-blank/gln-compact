@@ -14,9 +14,6 @@ theorem complexify_mul₂ (M N : Mat ℝ n) : cx (M * N) = cx M * cx N := by
 theorem complexify_one : cx (1 : Mat ℝ n) = 1 := by
   ext i j; simp [-Fin.natAdd_eq_addNat, cx, one_apply, apply_ite]
 
-theorem complexify_sub (M N : Mat ℝ n) : cx (M - N) = cx M - cx N := by
-  ext i j; simp [-Fin.natAdd_eq_addNat, cx]
-
 theorem matrix_eq_re_add_I_smul_im (Ω : Mat ℂ g) : Ω = cx (Ω.map re) + I • cx (Ω.map im) := by
   ext i j; apply Complex.ext <;> simp [-Fin.natAdd_eq_addNat, cx]
 
@@ -69,9 +66,6 @@ noncomputable def periodBlockSnd (T : Mat ℂ (g + g)) : Mat ℂ g :=
   (NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * T).submatrix id (Fin.natAdd g)
 
 theorem period_eq_inv_periodBlockSnd_mul (T : Mat ℂ (g + g)) : per T = (periodBlockSnd T)⁻¹ * periodBlockFst T := rfl
-
-theorem basePeriodMatrix_mul_one : NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * (1 : Mat ℂ (g + g)) = NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) :=
-  Matrix.mul_one _
 
 theorem basePeriodMatrix_mul_eq_periodBlockSnd_mul (T : Mat ℂ (g + g)) (hb : IsUnit (periodBlockSnd T).det) :
     NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * T = periodBlockSnd T * NormalizedPeriodMatrix (per T) := by

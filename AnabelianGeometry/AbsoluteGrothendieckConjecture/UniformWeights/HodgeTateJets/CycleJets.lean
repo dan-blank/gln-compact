@@ -69,57 +69,6 @@ theorem isLeafJetFunctional_comp {V W : Type} [Group V] [TopologicalSpace V] [Gr
     funext z
     simp
 
-theorem eq_of_mem_polynomialFunctionAlgebra {V : Type} {m : ℕ} (φ : Fin m → V → ℂ_[p]) (g : V → ℂ_[p]) (hg : g ∈ PolynomialFunctionAlgebra p φ) (a b : V)
-    (h : ∀ k, φ k a = φ k b) : g a = g b := by
-  induction hg using Algebra.adjoin_induction with
-  | mem x hx => obtain ⟨k, rfl⟩ := hx; exact h k
-  | algebraMap r => rfl
-  | add x y _ _ hx hy => simp [hx, hy]
-  | mul x y _ _ hx hy => simp [hx, hy]
-
-theorem conditionImplies_metabelian_cycleJets : ConditionImplies p (cM p) (c1 p) := by
-  intro H0 F _ _ _ _ _ _ ρ hH0 hA hJ V hV m φ w _ hφ j
-  choose Hi hHo hH0i hE using fun i => (hφ i).2
-  obtain ⟨H2, hH2, h20, hK⟩ := ClosedSurfaceGroups.VertexGaloisAction.keeps_open p ρ hH0 hA _ hV
-  let ρ1 := GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.restrictedActionHom p V ρ H2 h20 hK
-  have he : ∀ (σ : H2) (v : V), ((ρ1 σ v : V) : F) = ρ ⟨σ, h20 σ.2⟩ v := fun _ _ => rfl
-  have hA1 := GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.isAction_restrict_subgroup p (ρ := ρ) (h10 := h20) ρ1 he hA
-  obtain ⟨s, hs, hm, h1⟩ := exists_equivariant_retraction_open_subgroup V hV
-  have h3 : IsOpen ((H2 ⊓ ⨅ i, Hi i : Subgroup (padicInertiaSubgroup p)) : Set (padicInertiaSubgroup p)) := by
-    rw [Subgroup.coe_inf, Subgroup.coe_iInf]
-    exact hH2.inter (isOpen_iInter_of_finite hHo)
-  obtain ⟨H, hH, hH2', hsp⟩ := Spd_restrict_of_stable p ρ h20 ρ1 (fun v => (v : F)) he _
-    (hJ _ inferInstance (isOpen_normalCore_of_compactSpace _ hV) j) (leafJetFunctionals p φ j ⊓ LinearMap.ker (LinearMap.proj (1 : V)))
-    (fun f hf => ⟨_, jetF_comp₂ p _ ⊤ (Subgroup.inclusion V.normalCore_le) (fun _ => trivial) s hs (h1 1)
-      (fun u y => hm (Subgroup.inclusion V.normalCore_le u) y) (AddMonoidHom.id _) continuous_id j f
-      ⟨hf.1.1, hf.2, fun u _ v _ t _ y => eq_of_mem_polynomialFunctionAlgebra p φ _ (hf.1.2.1 y) _ _ fun k => by
-        simp only [(hE k).1.2]; ring, fun l _ h2 y => hf.1.2.2 l h2 y⟩, fun v => congrArg f (h1 v)⟩)
-    _ h3 inf_le_left fun σ hσ f hf => ⟨isLeafJetFunctional_comp p φ φ (ρ1 σ).toMonoidHom (continuous_action_apply₃ p hA1 σ) _ (continuous_inertiaRingHom p _)
-      (fun k => ⟨inertiaRingHom p (σ : padicInertiaSubgroup p)⁻¹ (cyclotomicCharPow p σ (w k)), fun v => by
-        have := (hE k).2 ⟨σ, h20 σ.2⟩ (Subgroup.mem_iInf.1 hσ.2 k) v (ρ1 σ v).2
-        refine (congrArg (inertiaRingHom p (σ : padicInertiaSubgroup p)⁻¹) this).trans ?_
-        rw [map_mul, smul_eq_inertiaRingHom, inertiaRingHom_inv_apply]⟩) j f hf.1, by
-      change inertiaRingHom p _ (f (ρ1 σ 1)) = 0
-      have h0 : f 1 = 0 := hf.2
-      rw [map_one, h0, map_zero]⟩
-  have hc : IsLeafJetFunctional p φ j (fun _ : V => (1 : ℂ_[p])) := ⟨continuous_const,
-    fun _ => by simp only [sub_self]; exact (PolynomialFunctionAlgebra p φ).zero_mem, fun l _ _ => by simpa using dif_fun_zero₂ l⟩
-  refine ⟨H, hH, hH2'.trans h20, fun σ hσ => hK σ (hH2' hσ), fun f hf => ?_⟩
-  have e : f = (f - f 1 • fun _ : V => (1 : ℂ_[p])) + f 1 • fun _ : V => (1 : ℂ_[p]) := by simp
-  rw [e]
-  refine Submodule.add_mem _ (Submodule.span_mono ?_ (hsp _ ⟨(leafJetFunctionals p φ j).sub_mem hf ((leafJetFunctionals p φ j).smul_mem _ hc),
-    by simp⟩)) (Submodule.smul_mem _ _ (Submodule.subset_span ⟨hc, 0, fun σ _ => ?_⟩))
-  · rintro g ⟨hg, k, hk⟩
-    refine ⟨hg.1, k, fun σ hσ => ?_⟩
-    convert (PolynomialFunctionAlgebra p φ).zero_mem using 1
-    funext v
-    refine sub_eq_zero.2 ((congrArg (inertiaRingHom p (σ : padicInertiaSubgroup p)⁻¹) (hk ⟨σ, hH2' hσ⟩ hσ v)).trans ?_)
-    rw [map_mul, smul_eq_inertiaRingHom, inertiaRingHom_inv_apply, T_chi]
-  · convert (PolynomialFunctionAlgebra p φ).zero_mem using 1
-    funext v
-    rw [chiPow_zero, smul_eq_inertiaRingHom, map_one]
-    simp
-
 theorem cycleJetCondition_passesToOpenSubgroups : PassesToOpenSubgroups₂ p (c1 p) := by
   intro H0 F _ _ _ _ _ _ ρ V H1 h ρ1 hV hH1 hA he hJ U hU m φ w hl hφ j
   let up : U →* U.map V.subtype := V.subtype.subgroupMap U

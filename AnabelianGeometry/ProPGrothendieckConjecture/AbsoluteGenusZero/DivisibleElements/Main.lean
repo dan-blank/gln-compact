@@ -217,14 +217,4 @@ theorem rootsMovedByInertia_holds : RootsMovedByInertia := by
   rw [← zpow_natCast A, hb, zpow_add₀ hA0, zpow_mul, ← hyp, mul_pow, ← zpow_natCast,
     ← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, ← zpow_mul, mul_comm u, mul_comm v]
 
-theorem exists_inertia_moving_root_of_prime : ∃ m₀, ∀ m ≥ m₀, ∀ r : PadicAlgCl p, r ^ p ^ m = p →
-    ∃ σ ∈ InertiaFixingSet (⊥ : IntermediateField ℚ_[p] (PadicAlgCl p)) {x | x ^ p ^ m = 1},
-      σ (r ^ 1) ≠ r ^ 1 :=
-  rootsMovedByInertia_holds p ⊥ p 1 (_root_.natCast_mem _ p) (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-    (fun h => by
-      obtain ⟨n, hn, e⟩ := isOfFinOrder_iff_pow_eq_one.1 h
-      have := congrArg norm e
-      rw [norm_pow, norm_one, pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne'] at this
-      exact padicAlgCl_norm_prime_lt_one₂.ne this) one_ne_zero
-
 end ProPGrothendieck.AbsoluteGenusZero

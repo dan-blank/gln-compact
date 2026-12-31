@@ -6,16 +6,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPer
 
 noncomputable section
 
-def derivationShiftLowerBound : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp] [IsUltrametricDist Cp]
-    [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp] (G : Type) [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [MulSemiringAction G Cp] (S : W4Base p Cp G), W4Norm S →
-    ∀ (L : LeafData S) (Y : leafFunctionData S L) (C0 : ℝ), LeafDerivationBound S L Y C0 →
-    ∀ (γ : Cp) (δ : ℝ), 0 < δ → (∀ b ∈ S.lat 0, δ ≤ ‖γ - S.be b‖) →
-    ∃ c : ℝ, 0 < c ∧ ∃ n1 : ℕ, ∀ n, n1 ≤ n → ∀ f ∈ S.A n ⊤,
-      c * S.snorm f ≤ S.snorm (Y.dA n f + S.mono 0 (MvPowerSeries.C γ) * f)
-
-
 def normLeFirstCoordinates : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp] [IsUltrametricDist Cp]
     [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp] (G : Type) [Group G] [TopologicalSpace G]
@@ -103,31 +93,6 @@ def almostOrthogonalEigenfamily : Prop :=
           ∃ g : Fin k → S.Ainf, (∀ j, g j ∈ S.A n ⊤) ∧ d • v = ∑ j, g j • b j) ∧
         ∀ g : Fin k → S.Ainf, (∀ j, g j ∈ S.A n ⊤) → ∀ j,
           S.snorm (g j) * vectorSpectralNorm S (b j) ≤ K * vectorSpectralNorm S (∑ i, g i • b i)
-
-def triangularLowerBound : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp] [IsUltrametricDist Cp]
-    [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp] (G : Type) [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [MulSemiringAction G Cp] (S : W4Base p Cp G), W4Norm S →
-    ∀ (K c : ℝ), 0 < c → ∀ k : ℕ, ∃ c' : ℝ, 0 < c' ∧
-    ∀ (L : LeafData S) (Y : leafFunctionData S L) (n : ℕ), S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h)) →
-    ∀ (q : ℕ) (Φ : (Fin q → S.Ainf) →+ (Fin q → S.Ainf)) (b : Fin k → Fin q → S.Ainf)
-      (cc : Fin k → Fin k → S.Ainf) (d : Fin k → S.Ainf) (γ0 γ : Cp),
-      (∀ j i, b j i ∈ S.A n ⊤) → (∀ j i, cc j i ∈ S.A n ⊤) →
-      (∀ g : Fin k → S.Ainf, (∀ j, g j ∈ S.A n ⊤) → ∀ j,
-        S.snorm (g j) * vectorSpectralNorm S (b j) ≤ K * vectorSpectralNorm S (∑ i, g i • b i)) →
-      (∀ f ∈ S.A n ⊤, ∀ j, Φ (f • b j) = Y.dA n f • b j + f • Φ (b j)) →
-      (∀ j i, Φ (b j) i ∈ S.A n ⊤) →
-      (∀ j, d j ∈ S.A n ⊤ ∧ d j ≠ 0) →
-      (∀ j, d j • (Φ (b j) - S.mono 0 (MvPowerSeries.C γ0) • b j) =
-        ∑ i ∈ Finset.univ.filter (fun i => i < j), cc j i • b i) →
-      (∀ j i, i < j →
-        S.snorm (cc j i) * vectorSpectralNorm S (b i) ≤ K * (S.snorm (d j) * vectorSpectralNorm S (b j))) →
-      (∀ f ∈ S.A n ⊤, c * S.snorm f ≤
-        S.snorm (Y.dA n f + S.mono 0 (MvPowerSeries.C (γ0 - γ)) * f)) →
-      ∀ g : Fin k → S.Ainf, (∀ j, g j ∈ S.A n ⊤) →
-        c' * vectorSpectralNorm S (∑ j, g j • b j) ≤
-          vectorSpectralNorm S (Φ (∑ j, g j • b j) - S.mono 0 (MvPowerSeries.C γ) • ∑ j, g j • b j)
-
 
 def quotientDerivationLowerBound : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp] [IsUltrametricDist Cp]

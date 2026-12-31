@@ -55,40 +55,12 @@ def isDiagonalisableIntEigen {I : Type} (Θ : I → I → ℂ_[p]) : Prop :=
     (∀ l, infiniteMatrixMulVec p Θ (e l) = (k l : ℂ_[p]) • e l) ∧
       ∀ v : I → ℂ_[p], ∃ t : Fin m → ℂ_[p], v = ∑ l, t l • e l
 
-def existsMagnusSeries : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → ∃ μ, isMagnusSeries p gen μ
-
-def cubeVanishingIsCoordCombination : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → ∀ μ, isMagnusSeries p gen μ →
-      ∀ f : V → ℂ_[p], vanishesOnAugmentationCube p f → ∃ d, f = magnusCoordCombination p μ d
-
-def coordCombinationVanishesOnCube : Prop :=
-  ∀ (V : Type) [Group V] [TopologicalSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (μ : V → List (Fin (g * 2)) → ℤ_[p]), isMagnusSeries p gen μ →
-      ∀ d, vanishesOnAugmentationCube p (magnusCoordCombination p μ d)
-
 def magnusActionIsRep : Prop :=
   ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
     [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
     (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
     p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → ∀ μ, isMagnusSeries p gen μ →
       ∀ n : ℕ, ∃ A, isMagnusCoordAction p ρ μ n A
-
-def derivLengthTwoDiagonalisable : Prop :=
-  foxDerivProjectionVanishing p →
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → ∀ μ, isMagnusSeries p gen μ →
-      ∀ A, isMagnusCoordAction p ρ μ 2 A →
-        ∃ H1 : Subgroup (padicInertiaSubgroup p), IsOpen (H1 : Set (padicInertiaSubgroup p)) ∧ H1 ≤ H0 ∧
-          ∃ Θ, isSenDerivMatrix p H1 (repMatrixComplexPadic p A) Θ ∧ isDiagonalisableIntEigen p Θ
 
 def senConverseIntWeights : Prop :=
   ∀ (I : Type) [Fintype I] [DecidableEq I] (Hr H1 : Subgroup (padicInertiaSubgroup p))
@@ -139,64 +111,10 @@ def continuousRepHasDerivative : Prop :=
     (U : padicInertiaSubgroup p → Matrix I I ℤ_[p]), p ≠ 2 → IsOpen (Hr : Set (padicInertiaSubgroup p)) →
       isContinuousPadicRep p Hr U → ∃ Θ, isSenDerivMatrix p Hr (repMatrixComplexPadic p U) Θ
 
-def derivLengthTwoTensorSum : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ →
-      (∀ i j m, Θ (wordOfLetter i) (wordOfPair j m) = 0) ∧
-      ∀ i l j m, Θ (wordOfPair i l) (wordOfPair j m) =
-        lengthOneBlock p Θ i j * (if l = m then 1 else 0) + (if i = j then 1 else 0) * lengthOneBlock p Θ l m
-
 def isDiagonalisableZeroOne {h : ℕ} (T : Matrix (Fin h) (Fin h) ℂ_[p]) : Prop :=
   ∃ (m : ℕ) (e : Fin m → Fin h → ℂ_[p]) (k : Fin m → ℤ),
     (∀ l, k l = 0 ∨ k l = 1) ∧ (∀ l, T.mulVec (e l) = (k l : ℂ_[p]) • e l) ∧
       ∀ v : Fin h → ℂ_[p], ∃ t : Fin m → ℂ_[p], v = ∑ l, t l • e l
-
-def linearBlockDiagonalisableZeroOne : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ → isDiagonalisableZeroOne p (lengthOneBlock p Θ)
-
-def existsFoxDataFreeBasis : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → ∃ H a U, basisFoxMatrixData p H0 gen ρ H a U
-
-def projContractionProjEqZero : Prop :=
-  foxDerivProjectionVanishing p → existsFoxDataFreeBasis p →
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ → ∀ y : Fin (g * 2) → ℂ_[p],
-      Matrix.vecMul y (lengthOneBlock p Θ) = 0 →
-        lengthOneBlock p Θ * degreeRaisingContraction p Θ y * lengthOneBlock p Θ = 0
-
-def derivDegreeRaisingSymmPart : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ →
-      ∀ i l j, Θ (wordOfPair i l) (wordOfLetter j) + Θ (wordOfPair l i) (wordOfLetter j) =
-        (if j = l then lengthOneBlock p Θ i j else 0) + (if j = i then lengthOneBlock p Θ l j else 0) -
-          (if i = l then lengthOneBlock p Θ i j else 0)
-
-def derivKernelBlockEqZero : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ →
-    (∀ i l j, Θ (wordOfPair i l) (wordOfLetter j) + Θ (wordOfPair l i) (wordOfLetter j) =
-      (if j = l then lengthOneBlock p Θ i j else 0) + (if j = i then lengthOneBlock p Θ l j else 0) -
-        (if i = l then lengthOneBlock p Θ i j else 0)) →
-    (∀ y : Fin (g * 2) → ℂ_[p], Matrix.vecMul y (lengthOneBlock p Θ) = 0 →
-      lengthOneBlock p Θ * degreeRaisingContraction p Θ y * lengthOneBlock p Θ = 0) →
-    ∀ y y' u : Fin (g * 2) → ℂ_[p],
-      Matrix.vecMul y (lengthOneBlock p Θ) = 0 → Matrix.vecMul y' (lengthOneBlock p Θ) = 0 →
-      (lengthOneBlock p Θ).mulVec u = 0 →
-        ∑ i, ∑ l, ∑ j, y i * y' l * Θ (wordOfPair i l) (wordOfLetter j) * u j = 0
 
 def WordBlockMatrixDiagonalisable : Prop :=
   ∀ (h : ℕ) (Θ : nonemptyWordLe h 2 → nonemptyWordLe h 2 → ℂ_[p]),

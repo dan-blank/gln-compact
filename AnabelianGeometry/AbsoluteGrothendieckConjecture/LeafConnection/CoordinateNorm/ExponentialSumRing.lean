@@ -59,12 +59,6 @@ theorem DLe_add_max [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i) {f g : PS m C
     · split_ifs with h
       exacts [hv a h, gaussLe_zero r hL]
 
-theorem DLe_sub_max [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i) {f g : PS m CC} {K L : ℝ}
-    (hK : 0 ≤ K) (hL : 0 ≤ L) (hf : DLe β A' r f K) (hg : DLe β A' r g L) :
-    DLe β A' r (f - g) (max K L) := by
-  rw [sub_eq_add_neg]
-  exact DLe_add_max hr hK hL hf (DLe_neg_series hg)
-
 theorem DLe_mul_bound [IsUltrametricDist CC] [CharZero CC] (hr : ∀ i, 0 ≤ r i)
     (hβ : ∀ i a b, β i (a + b) = β i a + β i b) (hA : ∀ a ∈ A', ∀ b ∈ A', a + b ∈ A')
     {f g : PS m CC} {K L : ℝ} (hK : 0 ≤ K) (hL : 0 ≤ L) (hf : DLe β A' r f K) (hg : DLe β A' r g L) :
@@ -123,10 +117,6 @@ def characterSumSubring₂ [IsUltrametricDist CC] [CharZero CC] (hr : ∀ i, 0 �
   neg_mem' := by
     rintro f ⟨K, hK⟩
     exact ⟨K, DLe_neg_series hK⟩
-
-theorem mem_characterSumSubring_iff [IsUltrametricDist CC] [CharZero CC] (hr : ∀ i, 0 ≤ r i)
-    (hβ : ∀ i a b, β i (a + b) = β i a + β i b) (A : AddSubgroup (Fin h → ℤ_[p])) (f : PS m CC) :
-    f ∈ characterSumSubring₂ hr hβ A ↔ f ∈ CharacterSumFunctions β (A : Set (Fin h → ℤ_[p])) r := Iff.rfl
 
 theorem C_mem_characterSumFunctions₂ (hβ0 : ∀ i, β i 0 = 0) (h0 : (0 : Fin h → ℤ_[p]) ∈ A') (c : CC) :
     (C c : PS m CC) ∈ CharacterSumFunctions β A' r := ⟨_, DLe_of_Le_of_zero_mem hβ0 h0 (gaussLe_C c)⟩

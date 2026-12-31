@@ -644,10 +644,6 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {CC : Type*} [NontriviallyNormedField CC] [IsUltrametricDist CC]
 
-theorem cupCoefficientBound_thm : cupCoefficientBound.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact cupCoefficientBoundAt_thm S
-
 section link5
 
 variable {S : gaussFieldSetting p CC}
@@ -683,10 +679,6 @@ theorem cupCoefficientBoundKummerAt_thm [CharZero CC] (S : gaussFieldSetting p C
     exact kummer_fac hK.1 (hf i).1 (hf i).2 (hrf i).1 (hrf i).2 k
 
 end link5
-
-theorem cupCoefficientBoundKummer_thm : cupCoefficientBoundKummer.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact cupCoefficientBoundKummerAt_thm S
 
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 

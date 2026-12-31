@@ -1,7 +1,6 @@
 import ForMathlib.Polynomial.Derivative.Bivariate
 import ForMathlib.Elimination.Ideal.Cramer
 import ForMathlib.Elimination.Polynomial.Factor
-import ForMathlib.Polynomial.Derivative.Directional
 import ForMathlib.Polynomial.Homogeneous.Direction
 
 open MvPolynomial Set

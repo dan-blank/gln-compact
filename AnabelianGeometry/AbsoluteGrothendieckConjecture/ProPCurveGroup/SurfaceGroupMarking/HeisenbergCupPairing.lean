@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.SurfaceGroupMarking.SecondTermExpansion
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.SurfaceGroupMarking.CommutatorPairing
 
 namespace AbsoluteGrothendieck.CurveSurfaceGroup
 open scoped commutatorElement

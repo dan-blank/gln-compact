@@ -133,19 +133,6 @@ theorem exactOff (g f) : ∃ S : Set Site, S.Countable ∧ ExactOff ρ S (mixed 
   obtain ⟨T, t, e⟩ := h.exact f
   exact ⟨_, s.union t, fun x o => ⟨(mem_wildOn.1 m x (o.mono (by simp))).symm, e x (o.mono (by simp))⟩⟩
 
-theorem share_symm (e : IsEigen ρ 𝒰) (fix : ∀ t ∈ Q, g t = t) (f) : share ρ 𝒰 (mixed ρ ω g f) = share ρ 𝒰 (mixed ρ ω 1 f) := by
-  obtain ⟨U, u, -, congr⟩ := exists_support h.countable h.mem f
-  obtain ⟨S, s, a⟩ := h.exactOff g f; obtain ⟨T, t, b⟩ := h.exactOff 1 f
-  have o : Lies (U ∪ Q) (Subtype.val : ↥(U ∪ Q) → Site) := (lies_iff (u.union h.countable)).2 fun g k => funext fun s => k s s.2
-  obtain ⟨A, -, o⟩ := (o.apart (QuaternionForms.lies_one : Lies ∅ (1 : 𝔄)) (by simp)).exists_frame
-  obtain ⟨V, v, l⟩ := exists_lies (A, g • A)
-  refine e.share_congr ((s.union t).union v) (a.mono (by grind)) (b.mono (by grind)) fun x k => ?_
-  have d := prod_apart.1 (l.apart k (disjoint_compl_right.mono_left Set.subset_union_right))
-  obtain ⟨g', p, q⟩ := Frame.exists_perm₁ d.1 d.2
-  have same (s) (m : s ∈ U ∪ Q) : g' s = g s := congrFun (o.congr (h := g) (Set.forall_mem_range.2 (Frame.smul_eq_iff.1 q))) ⟨s, m⟩
-  have := h.symm (g := g') (fun s m => (same s (.inr m)).trans (fix s m)) (.of (.inl x) * f)
-  rwa [map_mul, map_mul, mixed_word, mixed_word, p, one_smul, congr g' g fun s m => same s (.inl m)] at this
-
 end IsWild
 
 end FormsAsCovers.Bound.Field

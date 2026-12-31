@@ -43,17 +43,6 @@ theorem scaledLogSeries_gauss_le_one {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (h
   refine h.trans (max_le (gauss_lead hp hpK n).le ?_)
   exact (gauss_err hp hp3 hpK n).trans (contractionBound_lt_one hp).le
 
-theorem gaussNorm_subst_scaledLog_sub_leadingTerm_le {p : ℕ} (hp : p.Prime) (hp3 : 3 ≤ p) (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹)
-    (n : ℕ) (f : MvPowerSeries (Fin 1) K) {M : ℝ} (hM : 0 ≤ M) (hf : ∀ d, ‖coeff d f‖ ≤ M) :
-    polyradiusGaussNorm (fun _ : Fin 1 => levelRadius p n)
-      (subst (fun _ : Fin 1 => scaledLogSeries K p n) f - subst (fun _ : Fin 1 => scaledLogLeadingTerm K p n) f)
-      ≤ M * contractionBound p := by
-  have hr := levelRadius_nonneg₂ p n
-  refine (gauss_subst_sub hr (scaledLogSeries_tate hp hpK n) (scaledLogLeadingTerm_tate p n _)
-    (scaledLogSeries_const p n) (scaledLogLeadingTerm_const hp n) (scaledLogSeries_gauss_le_one hp hp3 hpK n)
-    (gauss_lead hp hpK n).le f hM hf).trans ?_
-  exact mul_le_mul_of_nonneg_left (gauss_err hp hp3 hpK n) hM
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key

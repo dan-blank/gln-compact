@@ -69,22 +69,11 @@ variable {M}
 theorem mem_ring {a} : a ∈ M.lim.ring ↔ ∃ x : ∀ n, Op (k n), (∀ n, x n ∈ (M.term n).ring) ∧ ultralimitOperator x = a :=
   exists_congr fun _ => and_congr_left' Subring.mem_iInf
 
-theorem ultralimitOperator_mem_own {x : ∀ n, Op (k n)} (m : ∀ n, x n ∈ own (M.term n).toMod) : ultralimitOperator x ∈ own M.lim.toMod :=
-  ⟨mem_ring.2 ⟨x, fun n => (m n).1, rfl⟩, lies_ultralimitOperator fun n => Lies.mono (m n).2 (M.sites_le n)⟩
-
 theorem exists_ring_off {a} (m : a ∈ off M.lim.ring T) (c : T.Countable) (d : Disjoint M.sites T) :
     ∃ x : ∀ n, Op (k n), (∀ n, x n ∈ off (M.term n).ring T) ∧ ultralimitOperator x = a := by
   obtain ⟨x, h, rfl⟩ := mem_ring.1 m.1
   obtain ⟨g, f, o, e⟩ := exists_terms_off m.2 M.countable c d
   exact ⟨_, fun n => ⟨copy_mem_ring (h n) fun s m => f s (M.sites_le n m), o n⟩, e⟩
-
-theorem exists_off_ultralimitOperator_eq {a} (m : a ∈ off (M.lim.naturalOrOffSiteOperators (.uprod 𝒰 j)) M.spare) :
-    ∃ x : ∀ n, Op (L n), (∀ n, x n ∈ off ((M.term n).naturalOrOffSiteOperators (j n)) (M.term n).spare) ∧ ultralimitOperator x = a := by
-  obtain ⟨⟨a, m, rfl⟩ | m, l⟩ := m
-  · obtain ⟨x, h, rfl⟩ := exists_ring_off ⟨m, (OpHom.lies_iff _).1 l⟩ M.spare_countable M.disjoint
-    exact ⟨_, fun n => ⟨.inl ⟨_, (h n).1, rfl⟩, (OpHom.lies_iff _).2 ((h n).2.mono (Set.compl_subset_compl.2 (M.spare_le n)))⟩, (up_ultralimitOperator x j).symm⟩
-  · obtain ⟨x, h, e⟩ := exists_ultralimitOperator_off (Set.compl_union _ _ ▸ Lies.inter m l) (M.countable.union M.spare_countable)
-    exact ⟨x, fun n => ⟨.inr ((h n).mono fun _ u v => u (.inl (M.sites_le n v))), (h n).mono fun _ u v => u (.inr (M.spare_le n v))⟩, e⟩
 
 theorem isSub {P : ∀ n, (L n).Sub Unit} (h : ∀ n, (M.term n).IsSub (j n) (P n)) : M.lim.IsSub (.uprod 𝒰 j) (ulim 𝒰 P) :=
   ⟨Maass.on_ultralimit (.of_forall fun n => On.mono (h n).lies (M.sites_le n)), fun m => by

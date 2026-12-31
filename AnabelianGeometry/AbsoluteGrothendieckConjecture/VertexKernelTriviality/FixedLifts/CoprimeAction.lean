@@ -62,15 +62,4 @@ theorem commutatorWithElement_sup_le_of_coprime (N K1 K2 : Subgroup F) (y : F) (
   rw [he]
   exact Subgroup.mul_mem _ (Subgroup.mem_sup_right hn) (Subgroup.mem_sup_left hm)
 
-theorem coprimeAction_of_prime (p : ℕ) [Fact p.Prime] : CoprimeAction p := by
-  intro Q _ _ R K1 K2 y a hq hy h1 h2 hR hc1 hc2
-  have key : ∀ L1 L2 : Subgroup Q, L1 ≤ R → (∀ s ∈ R, ∀ t ∈ R, s * t * s⁻¹ * t⁻¹ ∈ L1 ⊓ L2) →
-      Nat.Coprime p (Nat.card L1) → CommutatorWithElement L1 y ≤ CommutatorWithElement L2 y := by
-    intro L1 L2 hL hR hc
-    have hn : Subgroup.normalizer ((⊥ : Subgroup Q) : Set Q) = ⊤ := Subgroup.normalizer_eq_top _
-    have := commutatorWithElement_sup_le_of_coprime (p := p) ⊥ L1 L2 y a (by rw [hq]; exact Subgroup.one_mem _) (by rw [hn]; trivial) bot_le bot_le
-      (by rw [hn]; exact le_top) (fun k hk => hR k (hL hk) y hy) (by rw [Subgroup.relIndex_bot_left]; exact hc)
-    simpa using this
-  exact le_antisymm (key K1 K2 h1 hR hc1) (key K2 K1 h2 (fun s hs t ht => ⟨(hR s hs t ht).2, (hR s hs t ht).1⟩) hc2)
-
 end AbsoluteGrothendieck.VertexKernelTriviality.CoprimeFixedLifts

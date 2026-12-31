@@ -135,18 +135,11 @@ def P2a : Prop :=
   ∀ (F : Polynomial O) (y0 : ℂ), F.map ev ≠ 0 → (F.map ev).IsRoot y0 →
     ∃ (e : ℕ+) (y : O), ev y = y0 ∧ (F.map (ram e)).IsRoot y
 
-def P2b : Prop :=
-  ∀ F : Polynomial O, F.Monic →
-    ∃ (e : ℕ+) (m : Multiset O),
-      F.map (ram e) = (m.map fun a => Polynomial.X - Polynomial.C a).prod
-
 def P2c : Prop :=
   ∀ F : Polynomial O, F ≠ 0 →
     ∃ (e : ℕ+) (m : Multiset O), ∀ᶠ s in 𝓝[≠] (0 : ℂ), ∀ w : ℂ,
       (evaluationAux F (s ^ (e : ℕ))).IsRoot w →
         ∃ y ∈ m, w = fn y s / fn F.leadingCoeff (s ^ (e : ℕ))
-
-def P2 : Prop := P2a ∧ P2b ∧ P2c
 
 def P3a : Prop :=
   ∀ h y : O, h ≠ 0 → ev h = 0 → ev y = 0 →

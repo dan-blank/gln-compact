@@ -12,9 +12,6 @@ instance instTopologicalSpaceBinomialSemidirect : TopologicalSpace (binomialSemi
 instance kp_mul : Mul (binomialSemidirectProduct p) := ⟨fun a b => (a.1 + binomialSeries ℤ_[p] a.2 * b.1, a.2 + b.2)⟩
 instance kp_one : One (binomialSemidirectProduct p) := ⟨(0, 0)⟩
 instance kp_inv : Inv (binomialSemidirectProduct p) := ⟨fun a => (-(binomialSeries ℤ_[p] (-a.2) * a.1), -a.2)⟩
-theorem binomialSemidirect_mul_def (a b : binomialSemidirectProduct p) : a * b = (a.1 + binomialSeries ℤ_[p] a.2 * b.1, a.2 + b.2) := rfl
-theorem binomialSemidirect_one_def : (1 : binomialSemidirectProduct p) = (0, 0) := rfl
-theorem binomialSemidirect_inv_def (a : binomialSemidirectProduct p) : a⁻¹ = (-(binomialSeries ℤ_[p] (-a.2) * a.1), -a.2) := rfl
 theorem add_binomialSeries_zero_mul (a b : PowerSeries ℤ_[p]) : a + binomialSeries ℤ_[p] (0 : ℤ_[p]) * b = a + b := by simp
 theorem zero_add_binomialSeries_zero_mul (a : PowerSeries ℤ_[p]) : 0 + binomialSeries ℤ_[p] (0 : ℤ_[p]) * a = a := by simp
 instance group_property_aux : Group (binomialSemidirectProduct p) := Group.ofLeftAxioms (fun a b c => Prod.ext (by

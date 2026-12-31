@@ -6,7 +6,6 @@ open Multiplicative ProPGrothendieck.MeasureValuedCocycles Classical
 variable {p : ℕ} [Fact p.Prime] {g n j : ℕ} {F : Type} [Group F] [TopologicalSpace F] [Pf F]
 def conjTestFunction {R : Type} (x : F) (φ : LocallyConstant (Fin j → F) R) : LocallyConstant (Fin j → F) R :=
   ⟨fun t => φ (MulAut.conj x ∘ t), φ.2.comp_continuous (continuous_conj_comp_tuple.comp (continuous_const.prodMk continuous_id))⟩
-theorem conjTestFunction_apply {R : Type} (x : F) (φ : LocallyConstant (Fin j → F) R) (t) : conjTestFunction x φ t = φ (MulAut.conj x ∘ t) := rfl
 theorem sum_measureCocycle_eq_zero_of_cycle (hC : NoInvariantFunctional) (S : ProPSurfaceGroup p g n F) (h : 2 < 2 * g + n) (a : ℕ) {o : F → TestFunctionFunctional p (Fin j → F)} (ho : ∀ x, IsPadicMeasure₂ (o x)) {m : TestFunctionFunctional p (Fin j → F)} (hm : IsPadicMeasure₂ m)
     (hb : ∀ x k (φ χ : LocallyConstant (Fin j → F) (ZMod (p ^ k))), (∀ t, χ t = ((p ^ a : ℕ) : ZMod (p ^ k)) * φ t) → o x k χ = m k (conjTestFunction x φ) - m k φ)
     {l k : ℕ} (x : Fin l → F) (ψ : Fin l → LocallyConstant (Fin j → F) (ZMod (p ^ k))) (hc : ∀ t, ∑ i, (ψ i (MulAut.conj (x i) ∘ t) - ψ i t) = 0) :

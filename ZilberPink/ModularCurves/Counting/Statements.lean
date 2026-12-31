@@ -35,8 +35,6 @@ def E1b : Prop :=
           (∀ k : Fin n, k ∈ C.S ↔ ∀ a : K, MvPolynomial.X k - MvPolynomial.C a ∉ p) ∧
             ∀ k : Fin n, k ∉ C.S → ∃ a : K, C.c k = algebraMap K ℂ a
 
-def E1 : Prop := E1a ∧ E1b
-
 def E2 : Prop :=
   ∀ (K : Type) [Field K] [IsAlgClosed K] [Algebra K ℂ] (n : ℕ)
     (p : Ideal (MvPolynomial (Fin n) K)), p.IsPrime →

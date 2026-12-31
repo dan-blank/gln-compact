@@ -35,23 +35,6 @@ def subfieldCoeffSeries (K : Subfield CC) : Subring (PowerSeries CC) where
     rw [map_neg]
     exact neg_mem (hf n)
 
-theorem mem_subfieldCoeffSeries {K : Subfield CC} {f : PowerSeries CC} :
-    f ∈ subfieldCoeffSeries K ↔ ∀ n, PowerSeries.coeff n f ∈ K := Iff.rfl
-
-theorem C_mem_subfieldCoeffSeries {K : Subfield CC} {c : CC} (hc : c ∈ K) : PowerSeries.C c ∈ subfieldCoeffSeries K := by
-  intro n
-  rw [PowerSeries.coeff_C]
-  split_ifs
-  · exact hc
-  · exact zero_mem _
-
-theorem X_mem_subfieldCoeffSeries (K : Subfield CC) : (PowerSeries.X : PowerSeries CC) ∈ subfieldCoeffSeries K := by
-  intro n
-  rw [PowerSeries.coeff_X]
-  split_ifs
-  · exact one_mem _
-  · exact zero_mem _
-
 variable {K C0 : Subfield CC} {D : CC → CC}
 
 theorem isSubfieldDerivation_map_zero (hD : isSubfieldDerivation₂ K C0 D) : D 0 = 0 := by
@@ -72,12 +55,6 @@ theorem subfieldDerivation_sum (hD : isSubfieldDerivation₂ K C0 D) {ι : Type}
 
 theorem isSubfieldDerivation_const_mul (hD : isSubfieldDerivation₂ K C0 D) {c b : CC} (hc : c ∈ C0) (hb : b ∈ K) : D (c * b) = c * D b := by
   rw [hD.2.2.2.1 _ (hD.1 hc) _ hb, hD.2.2.2.2 c hc, mul_zero, add_zero]
-
-theorem coeffDerivation_mem_subfieldSeries (hD : isSubfieldDerivation₂ K C0 D) {f : PowerSeries CC} (hf : f ∈ subfieldCoeffSeries K) :
-    CoefficientwiseDerivation₂ D f ∈ subfieldCoeffSeries K := by
-  intro n
-  simp only [CoefficientwiseDerivation₂, PowerSeries.coeff_mk]
-  exact hD.2.1 _ (hf n)
 
 theorem coeffDerivation_add₂ (hD : isSubfieldDerivation₂ K C0 D) {f g : PowerSeries CC} (hf : f ∈ subfieldCoeffSeries K) (hg : g ∈ subfieldCoeffSeries K) :
     CoefficientwiseDerivation₂ D (f + g) = CoefficientwiseDerivation₂ D f + CoefficientwiseDerivation₂ D g := by
@@ -107,15 +84,6 @@ theorem coeffDerivation_C_mul (hD : isSubfieldDerivation₂ K C0 D) {c : CC} (hc
   ext n
   simp only [CoefficientwiseDerivation₂, PowerSeries.coeff_mk, PowerSeries.coeff_C_mul]
   exact isSubfieldDerivation_const_mul hD hc (hf n)
-
-theorem coeffDerivation_X₂ (hD : isSubfieldDerivation₂ K C0 D) : CoefficientwiseDerivation₂ D (PowerSeries.X : PowerSeries CC) = 0 := by
-  ext n
-  simp only [CoefficientwiseDerivation₂, PowerSeries.coeff_mk, PowerSeries.coeff_X, map_zero]
-  split_ifs
-  · have h1 := hD.2.2.2.1 1 (one_mem _) 1 (one_mem _)
-    simp only [mul_one, one_mul] at h1
-    linear_combination -h1
-  · exact isSubfieldDerivation_map_zero hD
 
 theorem isSubfieldDerivation_map_one (hD : isSubfieldDerivation₂ K C0 D) : D 1 = 0 := by
   have h1 := hD.2.2.2.1 1 (one_mem _) 1 (one_mem _)

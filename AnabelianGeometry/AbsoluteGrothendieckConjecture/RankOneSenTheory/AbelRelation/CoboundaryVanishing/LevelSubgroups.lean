@@ -33,24 +33,17 @@ theorem norm_inertia_smul_padicComplex (σ : padicInertiaSubgroup p) (x : ℂ_[p
 
 theorem inertia_mul_smul_padicComplex (ρ τ : padicInertiaSubgroup p) (x : ℂ_[p]) : (ρ * τ) • x = ρ • τ • x := mul_smul _ _ _
 theorem inertia_one_smul_padicComplex (x : ℂ_[p]) : (1 : padicInertiaSubgroup p) • x = x := one_smul _ _
-theorem inertia_smul_add_padicComplex₂ (ρ : padicInertiaSubgroup p) (x y : ℂ_[p]) : ρ • (x + y) = ρ • x + ρ • y := smul_add _ _ _
 theorem inertia_smul_sub_padicComplex (ρ : padicInertiaSubgroup p) (x y : ℂ_[p]) : ρ • (x - y) = ρ • x - ρ • y := smul_sub _ _ _
 theorem inertia_smul_mul_padicComplex (ρ : padicInertiaSubgroup p) (x y : ℂ_[p]) : ρ • (x * y) = ρ • x * ρ • y := smul_mul' _ _ _
 theorem inertia_smul_one_padicComplex (ρ : padicInertiaSubgroup p) : ρ • (1 : ℂ_[p]) = 1 := smul_one _
 theorem inertia_smul_zero_padicComplex (ρ : padicInertiaSubgroup p) : ρ • (0 : ℂ_[p]) = 0 := smul_zero _
-theorem inertia_smul_neg_padicComplex (ρ : padicInertiaSubgroup p) (x : ℂ_[p]) : ρ • (-x) = -(ρ • x) := smul_neg _ _
 theorem inertia_smul_pow_padicComplex (ρ : padicInertiaSubgroup p) (x : ℂ_[p]) (k : ℕ) : ρ • x ^ k = (ρ • x) ^ k := smul_pow' _ _ _
 theorem inertia_smul_eq_inertiaAlgHom (ρ : padicInertiaSubgroup p) (x : ℂ_[p]) : ρ • x = AbsoluteGrothendieck.PadicGaloisTowers.TateBoundOpenSubgroup.inertiaAlgHom ρ x := rfl
 theorem inertia_smul_natCast_padicComplex (ρ : padicInertiaSubgroup p) (n : ℕ) : ρ • (n : ℂ_[p]) = n := by
   rw [inertia_smul_eq_inertiaAlgHom, map_natCast]
-theorem inertia_smul_div_padicComplex (ρ : padicInertiaSubgroup p) (x y : ℂ_[p]) : ρ • (x / y) = ρ • x / ρ • y := by
-  rw [inertia_smul_eq_inertiaAlgHom, inertia_smul_eq_inertiaAlgHom, inertia_smul_eq_inertiaAlgHom, map_div₀]
 theorem inertia_smul_sum_padicComplex {ι : Type*} (ρ : padicInertiaSubgroup p) (s : Finset ι) (f : ι → ℂ_[p]) :
     ρ • ∑ i ∈ s, f i = ∑ i ∈ s, ρ • f i := by
   simp only [inertia_smul_eq_inertiaAlgHom, map_sum]
-theorem inertia_smul_prod_padicComplex {ι : Type*} (ρ : padicInertiaSubgroup p) (s : Finset ι) (f : ι → ℂ_[p]) :
-    ρ • ∏ i ∈ s, f i = ∏ i ∈ s, ρ • f i := by
-  simp only [inertia_smul_eq_inertiaAlgHom, map_prod]
 theorem inertia_smul_eq_of_mem_completedMaxUnramified (ρ : padicInertiaSubgroup p) {x : ℂ_[p]} (hx : x ∈ completedMaxUnramified p) : ρ • x = x :=
   completedMaxUnramified_fix ρ x hx
 

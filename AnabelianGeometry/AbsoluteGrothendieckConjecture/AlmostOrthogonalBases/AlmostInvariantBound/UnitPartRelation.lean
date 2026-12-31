@@ -303,31 +303,6 @@ theorem exists_large_unitRatioExpCoeff {g0 k0 : MvPowerSeries (Fin 1) L}
     rw [htop]; exact (norm_sub_le_max_ultrametric₂ _ _).trans (max_le hlhs hrest)
   rw [hnorm] at this; linarith
 
-theorem unitRatioExpCoeff_fix {g0 k0 : MvPowerSeries (Fin 1) L}
-    (hg : g0 ∈ polyradiusTateAlgebra L 1 (fun _ => (1 : ℝ))) (hk : k0 ∈ polyradiusTateAlgebra L 1 (fun _ => (1 : ℝ)))
-    (hg0 : g0 ≠ 0) (hk0 : k0 ≠ 0) (m : L →+* L) (hm : ∀ x, ‖m x‖ = ‖x‖)
-    (hmg : twistedSeries 1 m g0 = g0) (hmk : twistedSeries 1 m k0 = k0) {β : L} (hmβ : m β = β) (n : ℕ) :
-    m (unitRatioExpCoeff g0 k0 β n) = unitRatioExpCoeff g0 k0 β n := by
-  have h1 : ‖(1 : L)‖ = 1 := norm_one
-  obtain ⟨Ng, hNg⟩ := weierstrassUnitPart_tw h1 m hm hg hg0
-  obtain ⟨Nk, hNk⟩ := weierstrassUnitPart_tw h1 m hm hk hk0
-  rw [hmg, one_pow, map_one, one_mul] at hNg
-  rw [hmk, one_pow, map_one, one_mul] at hNk
-  obtain ⟨-, hBBi⟩ := unitPartInv_spec hk hk0
-  have hBi : twistedSeries 1 m (unitPartInv k0) = unitPartInv k0 := by
-    have e : twistedSeries 1 m (unitPartInv k0) * weierstrassUnitPart k0 = 1 := by
-      conv_lhs => rw [hNk]
-      rw [← twistedSeries_mul, hBBi, twistedSeries_one]
-    calc twistedSeries 1 m (unitPartInv k0) = twistedSeries 1 m (unitPartInv k0) * (weierstrassUnitPart k0 * unitPartInv k0) := by
-          rw [mul_comm (weierstrassUnitPart k0), hBBi, mul_one]
-      _ = unitPartInv k0 := by rw [← mul_assoc, e, one_mul]
-  have hV : twistedSeries 1 m (unitRatioExp g0 k0 β) = unitRatioExp g0 k0 β := by
-    rw [unitRatioExp, unitPartRatio, twistedSeries_mul, twistedSeries_mul, ← hNg, hBi, twF_exp1, one_mul, hmβ]
-  have hc : ∀ t, m (coeff t (unitRatioExp g0 k0 β)) = coeff t (unitRatioExp g0 k0 β) := fun t => by
-    have := congrArg (coeff t) hV
-    rwa [coeff_twF, one_pow, one_mul] at this
-  rw [unitRatioExpCoeff, map_div₀, hc, hc]
-
 end
 
 end AbsoluteGrothendieck.UniformSenBounds.Core

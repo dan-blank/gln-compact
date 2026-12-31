@@ -60,9 +60,6 @@ def tateRenameEquiv (σ : Fin g ≃ Fin g) (ρ τ : Fin g → ℝ) (h : ∀ i, �
   map_mul' a b := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
 
-theorem tateRenameEquiv_val (σ : Fin g ≃ Fin g) (ρ τ : Fin g → ℝ) (h : ∀ i, τ (σ i) = ρ i)
-    (a : polyradiusTateAlgebra C' g ρ) : (tateRenameEquiv σ ρ τ h a : MvPowerSeries (Fin g) C') = renameEquiv C' σ a := rfl
-
 theorem tateRenameEquiv_gauss (σ : Fin g ≃ Fin g) (ρ τ : Fin g → ℝ) (h : ∀ i, τ (σ i) = ρ i)
     (a : polyradiusTateAlgebra C' g ρ) :
     polyradiusGaussNorm τ (tateRenameEquiv σ ρ τ h a : MvPowerSeries (Fin g) C') = polyradiusGaussNorm ρ (a : MvPowerSeries (Fin g) C') :=

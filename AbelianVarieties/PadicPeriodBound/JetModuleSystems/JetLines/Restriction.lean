@@ -160,6 +160,4 @@ theorem res2 {K : Type} [Field K] {W : LeveledPartitionPartyModel K} (T : OneLev
     (by simp only [zs, Finset.mem_univ, if_true]; rfl) (abs_le_of_sq_le_sq' ?_ dist_nonneg).2) (f.trans_eq (by rw [Finset.card_univ]; ring))⟩
   rw [T.pi_dist, le_div_iff₀ (Nat.cast_pos.2 card_pos), mul_comm, ← nsmul_eq_mul]
   exact Finset.card_nsmul_le_sum _ _ _ fun x hx => pow_le_pow_left₀ dist_nonneg (hc x hx) 2
-theorem jetLines_restriction (T : BasicLawsStatement) : ResStmt := fun K _ W _ _ _ _ _ _ _ _ _ a b c d m m' θ η h tw => res2 (T K W) a b c d m m' θ η h tw.two
-
 end JetModuleSystems.U

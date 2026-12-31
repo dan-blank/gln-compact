@@ -25,7 +25,6 @@ theorem lim_holds : GrowthClosure → LimitsOfRows := fun g => lim_of g limitOfS
 theorem emb_holds : StandardPartFieldExists → UltrafilterLimitEmbedding := fun s => emb_of s unitDistancePoint_holds normExtendsToAlgClosure_holds isometryExtendsAlgebraic_holds
 theorem tan_holds : GenericTangentDeterminesPoint := tan_of derivationWithPrescribedValues_holds
 theorem curvesDeterminedBySubspaces_of_doubleZero : DoubleZeroExcludesGoodForm → GenericTangentDeterminesPoint → CurvesDeterminedBySubspaces := fun d t => curvesDeterminedBySubspaces_of_genericElements d (genericTangentHyperplaneAbstract_of_tangent t) parametrisedCurveBaseChange_holds descentToCountableSubfield_holds vanishesOfInfinitelyManyPoints_holds twoFormsKernelSpanned_holds rowsTransportAlongIsometry_holds genericElementsExist_holds
-theorem ofT_holds : OfT := ⟨det_holds, lim_holds, emb_holds, curvesDeterminedBySubspaces_of_doubleZero⟩
 theorem t_head : GrowthClosure ∧ RowsFullRank ∧ DoubleZeroExcludesGoodForm ∧ LimitsOfRows ∧ StandardPartFieldExists ∧ UltrafilterLimitEmbedding ∧ GenericTangentDeterminesPoint ∧ CurvesDeterminedBySubspaces ∧ NonzeroRowExamples :=
   ⟨growthClosure_holds, rowsFullRank_holds, det_holds growthClosure_holds rowsFullRank_holds, lim_holds growthClosure_holds, standardPartFieldExists_holds, emb_holds standardPartFieldExists_holds, tan_holds,
     curvesDeterminedBySubspaces_of_doubleZero (det_holds growthClosure_holds rowsFullRank_holds) tan_holds, nonzeroRowExamples_holds⟩

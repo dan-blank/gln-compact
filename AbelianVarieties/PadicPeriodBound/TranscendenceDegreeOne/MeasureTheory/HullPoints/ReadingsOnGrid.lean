@@ -20,7 +20,6 @@ theorem AlmostEverywhereEqual.rfl (h : ∀ᶠ j in c.UU, Loc (R j)) : c.AlmostEv
 theorem AlmostEverywhereEqual.symm (h : c.AlmostEverywhereEqual R R₁) : c.AlmostEverywhereEqual R₁ R := fun ε e => (h ε e).mono fun _ h => ⟨h.2.1, h.1, (prob_congr₂ fun _ => ne_comm).trans_le h.2.2⟩
 theorem AlmostEverywhereEqual.trans (h : c.AlmostEverywhereEqual R R₁) (h' : c.AlmostEverywhereEqual R₁ R₂) : c.AlmostEverywhereEqual R R₂ := fun ε e => ((h _ (half_pos e)).and (h' _ (half_pos e))).mono fun j h =>
   ⟨h.1.1, h.2.2.1, (U.parts_lemma121 _ (R₁ j) _).trans (by linarith [h.1.2.2, h.2.2.2])⟩
-theorem AlmostEverywhereEqual.ae_eq_rename_reading (h : c.AlmostEverywhereEqual R R₁) (g) : c.AlmostEverywhereEqual (vm g R) (vm g R₁) := fun ε e => (h ε e).mono fun _ h => ⟨h.1.variableMap₅ _, h.2.1.variableMap₅ _, (U.parts_lemma122 _ h.1 h.2.1).trans_le h.2.2⟩
 theorem AlmostEverywhereEqual.two (h : c.AlmostEverywhereEqual R R₁) (h' : c.AlmostEverywhereEqual R' R₁') (f : ∀ j, Γ j → Γ' j → Γ'' j) : c.AlmostEverywhereEqual (fun j ω => f j (R j ω) (R' j ω)) fun j ω => f j (R₁ j ω) (R₁' j ω) :=
   fun ε e => ((h _ (half_pos e)).and (h' _ (half_pos e))).mono fun j h => ⟨JetTheory.Vars.loc₂ h.1.1 h.2.1 _, JetTheory.Vars.loc₂ h.1.2.1 h.2.2.1 _,
     (JetTheory.Vars.prob_le_add₃ (B := fun ω => R j ω ≠ R₁ j ω) (C := fun ω => R' j ω ≠ R₁' j ω) fun ω a b => by simp_all).trans (by linarith [h.1.2.2, h.2.2.2])⟩

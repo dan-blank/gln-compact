@@ -27,9 +27,6 @@ variable {𝔹 m} {l : Filter I} {b : I → ℕ} {B : ∀ i, Mod Λ (V i)} {w : 
 theorem Below.total {b w} (h : 𝔹.Below b θ w m) : w 1 0 ≤ m 1 0 + θ := by
   simpa [rate_apply] using h (rate (.proj 0) 1) fun v k => by simpa [rate_apply] using k.total_nonneg 1 0
 
-theorem IsGeneric.below_smul {b} {s : ℝ} (h : 𝔹.IsGeneric b m) (le : s ≤ D) : 𝔹.Below b 0 (s • m) (D • m) := fun f k => by
-  simpa using mul_le_mul_of_nonneg_right le (k m h).1
-
 theorem HasSubbands.below {b w} {s : ℝ} (h : 𝔹.HasSubbands) (two : 2 ≤ b) (gen : 𝔹.IsGeneric b w) (ref : 𝔹.IsGeneric b m) (s0 : 0 ≤ s) (D0 : 0 ≤ D)
     (θ0 : 0 ≤ θ) (thick : ∀ e, s * w 1 e ≤ D * m 1 e + θ) : 𝔹.Below b θ (s • w) (D • m) := fun f range => by
   refine le_of_forall_pos_le_add fun δ δ0 => ?_
@@ -135,59 +132,12 @@ theorem additive (s : 𝔹.Steady η μ) : ∀ᶠ i in l, ∀ ⦃A X Q : Mod Λ 
   obtain ⟨_, _, _, a, x, q⟩ := x.pieces e
   linarith [le_of_abs_le (near.2 a), le_of_abs_le (near.2 q), neg_le_of_abs_le (near.2 x)]
 
-theorem sub_le (s : 𝔹.Steady η μ) (h' : IsGauge 𝔹.Z C ν) (s' : 𝔹.Steady η ν) (le : ∀ ⦃V⦄ ⦃W : Mod Λ V⦄, W.Lies 𝔹.Z → ν W ≤ μ W)
-    (S' : 𝔹.IsBoxes m 1 0 l' b' P w') (wt : ∀ c, ∀ᶠ j in l', (b' j : ℝ) • w' j c = m c) :
-    ∀ᶠ p in l ×ˢ l', ∀ ⦃X : Mod Λ (V p.1)⦄, X.Subquotient (B p.1) →
-      μ X - ν X ≤ D * (μ (P p.2) - ν (P p.2)) + 9 * (14 * η * (D + θ) + θ * C) := by
-  choose! L g A f using fun c (two : 2 ≤ c) => r.exists_fits h s η0 two
-  choose! L' g' A' f' using fun c (two : 2 ≤ c) => r.exists_fits h' s' η0 two
-  obtain ⟨c, two, n₁, n₂, n₃, n₄⟩ := ((eventually_ge_atTop 2).and <| (S.eventually_near r ref h C0 η0 f).and <|
-    (S.eventually_near r ref h' C0 η0 f').and <| (S'.eventually_near r ref h C0 η0 f).and (S'.eventually_near r ref h' C0 η0 f')).exists
-  have c0 : c ≠ 0 := by omega
-  filter_upwards [(n₁.and <| n₂.and <| S.box.and <| S.thick.and (S.deep.eventually_ge_atTop c)).prod_mk (n₃.and (n₄.and (wt c)))]
-  rintro ⟨i, j⟩ ⟨⟨n₁, n₂, box, thick, large⟩, n₃, n₄, wt⟩ X x
-  dsimp only at *
-  obtain ⟨K, K', x⟩ := x.piece
-  have lies := box.depth.lies
-  have lo := Mod.Stable.bot.piece x.lo bot_le
-  have mid := Mod.Stable.bot.piece x.hi bot_le
-  have hi := x.hi.piece .top le_top
-  have dom := ref.dominated (C := C + 4 * η) (s := 2 * η) (L := L c) (L' := L' c) (two.trans large) large large
-    thick (by positivity) fun v k => ⟨by linarith only [(f c two).compare (C := 0) c0 (f' c two) (by simpa using le) le_rfl k],
-      by linarith only [(f' c two).compare c0 (f c two) (fun _ _ l => by linarith only [h.le l, h'.nonneg l]) C0 k]⟩
-  rw [box.total (by omega)] at dom
-  have e (L) : rate L c m = b' j * rate L c (w' j) := by simp [rate_apply, ← wt, mul_div_assoc]
-  have gap := mul_le_mul_of_nonneg_left (show rate (L c) c m - rate (L' c) c m ≤ μ (P j) - ν (P j) + 28 * η by
-    rw [e, e]; linarith only [neg_le_of_abs_le n₃.1, le_of_abs_le n₄.1]) S.pos.le
-  linarith only [gap, dom, le_of_abs_le n₁.1, neg_le_of_abs_le n₂.1, le_of_abs_le (n₁.2 lo), le_of_abs_le (n₁.2 x), le_of_abs_le (n₁.2 hi),
-    neg_le_of_abs_le (n₁.2 .self), h'.piece_le lies lo mid x, h'.piece_le lies mid .self hi, le (lies.of_zero lo.zero), le (lies.of_zero hi.zero),
-    box.len_eq ▸ mul_nonneg η0.le (B i).len_nonneg, mul_pos η0 S.pos, mul_nonneg η0.le S.nonneg, mul_nonneg S.nonneg C0]
-
 end IsBoxes
 
 variable (S : ∀ θ > 0, ∃ D, 𝔹.IsBoxes m D θ l b B w) (r : 𝔹.IsFirm) (ref : 𝔹.IsWeight m) (h : IsGauge 𝔹.Z C μ) (C0 : 0 ≤ C)
   (s : ∀ η > 0, 𝔹.Steady η μ) (pos : 0 < ε)
 include S pos
 
-theorem exists_small (C : ℝ) : ∃ D θ, 𝔹.IsBoxes m D θ l b B w ∧ ∃ η > 0, 14 * η * (D + θ) + θ * C ≤ ε := by
-  obtain ⟨θ, θ0, p⟩ := exists_pos_mul_lt (half_pos pos) C
-  obtain ⟨D, S⟩ := S θ θ0
-  obtain ⟨η, η0, q⟩ := exists_pos_mul_lt (half_pos pos) (14 * (D + θ))
-  exact ⟨D, θ, S, η, η0, by linarith⟩
-
 include r ref h C0 s
-
-theorem eventually_additive : ∀ᶠ i in l, ∀ ⦃A X Q : Mod Λ (V i)⦄, X.Subquotient (B i) → A.Short X Q → μ A + μ Q ≤ μ X + ε :=
-  let ⟨_, _, S, η, η0, small⟩ := exists_small S (div_pos pos three_pos) C
-  (S.additive r ref h C0 η0 (s η η0)).mono fun _ k _ _ _ x e => by linarith [k x e]
-
-theorem eventually_null (h' : IsGauge 𝔹.Z C ν) (s' : ∀ η > 0, 𝔹.Steady η ν) (le : ∀ ⦃V⦄ ⦃W : Mod Λ V⦄, W.Lies 𝔹.Z → ν W ≤ μ W)
-    (S' : 𝔹.IsBoxes m 1 0 l' b' P w') (wt : ∀ c, ∀ᶠ j in l', (b' j : ℝ) • w' j c = m c) [l'.NeBot]
-    (null : Tendsto (fun j => μ (P j) - ν (P j)) l' (𝓝 0)) : ∀ᶠ i in l, ∀ ⦃X : Mod Λ (V i)⦄, X.Subquotient (B i) → μ X - ν X ≤ ε := by
-  have pos' : 0 < ε / 10 := by positivity
-  obtain ⟨D, _, S, η, η0, small⟩ := exists_small S pos' C
-  filter_upwards [(S.sub_le r ref h C0 η0 (s η η0) h' (s' η η0) le S' wt).curry] with i k X x
-  obtain ⟨j, k, z⟩ := (k.and ((null.const_mul D).eventually_le_const ((mul_zero D).trans_lt pos'))).exists
-  linarith [k x]
 
 end FormsAsCovers.Bound.Flat.Band

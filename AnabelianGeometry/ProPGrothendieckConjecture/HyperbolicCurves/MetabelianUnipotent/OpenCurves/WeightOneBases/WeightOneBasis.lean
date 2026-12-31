@@ -1,6 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.Propositions.CohomologyCoordinates
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.WeightOneClasses.Surjectivity
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.WeightOneClasses.WeightOneInjective
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.WeightOneClasses.FinitePlaces
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.GenericForms.PullbackUpToFactor
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.WeightOneClasses.GenericForms
 
 noncomputable section
@@ -28,27 +29,6 @@ theorem form_eq_zero_of_weightZero {e} (w : A.HasWeight₂ ⊤ 0 e) : A.bz 1 e =
   rintro s ⟨⟨κ, g, -⟩, h⟩
   refine (rc.2.2.2.2.2.1 1 one_pos).imp fun S a => ⟨a.1, fun u b => ?_⟩
   simpa [(g.2 u (a.2 u b).1.1).2.2] using h κ g _ trivial
-theorem u5_ind {Φ : (Q → ℂ_[p]) → ℂ_[p]} (h : ∀ a l m, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 m → Φ (a • l + m) = a * Φ l + Φ m) (k : ∀ l, A.HasWeight₂ ⊤ 0 l → Φ l = 0) (k' : ∀ l, A.HasWeight₂ ⊤ 1 l → Φ l = 0) {c}
-    (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 c) : Φ c = 0 := by
-  obtain ⟨m, n, e, l, g, -, -, he, hl, un⟩ := weightsZeroAndOne_holds p X hp _ A tg ⟨⊤, Subgroup.normal_top⟩
-  obtain ⟨⟨a, b⟩, o, -⟩ := un c z
-  rw [show c = ∑ i, Sum.elim a b i • Sum.elim e l i from funext fun u => by simpa using o u trivial]
-  exact (cocycle_sum_smul_and_map_eq_zero h _ _ fun i => i.rec (fun i => ⟨(he i).1.1, k _ (he i).1⟩) fun i => ⟨(hl i).1.1, k' _ (hl i).1⟩).2
-theorem line_of_good_form {L : Q → ℂ_[p]} {G : X.Ω} {m : ℕ} {V : Fin m → A.P} (hb : IsBoundedHom ⊤ L) (wv : A.HasWeight₂ ⊤ 1 L) (e : ∀ W, A.bz 1 L W = X.ev W G) (gd : A.Gd ⊤ G) (ze : ∀ W : A.P, X.ev W G = 0 ↔ ∃ i, A.AreConjugatePlaces₂ ⊤ (V i) W)
-    (key : ∀ (i : Fin 4 → Fin m), ∀ c ∈ L '' (⊤ : Subgroup Q), A.IsBoundaryOfFourPointClass ⊤ L (V ∘ i) c → i 0 = i 1 ∧ i 2 = i 3 ∨ i 0 = i 2 ∧ i 1 = i 3) : A.StableLineWithZeros ⊤ L V := by
-  refine ⟨⟨hb, wv, fun i => ?_⟩, fun j z ψ c ow nz zc h => ?_, key⟩
-  · obtain ⟨D, hD⟩ := exists_derivation_parameter_eq_one ev_holds₂ hp A.mp.rc.1
-    have e2 : ∀ W : A.P, jt D ![G] ![1] W 0 = A.bz 1 L W := fun W => by simp [jt, e]
-    obtain ⟨ρ, b, sh, bd⟩ := orderOfZeroOfForms_holds p X hp _ _ _ _ _ (co_mp A.mp ⊤ (q := id) continuousOn_id fun _ _ _ _ => rfl) 1 ![G] ![1] D 1 hD
-      (fun i => by simpa using ⟨gd.1.1, fun W o => gd.1.2.1 ⟨W, o⟩, fun W w w' o => (gd.1.2.2 W w w' o).1⟩) (V i) (V i).2 fun j hj => by
-        obtain rfl : j = 0 := by omega
-        rw [e2, e, (ze _).2 ⟨i, 1, ⟨one_mem _, trivial⟩, one_smul _ _⟩]; simp
-    exact ⟨ρ, b, sh, fun W o => e2 W ▸ bd W o⟩
-  · have e4 : ∀ W, A.bz ψ.1 (ψ.1 - 1) W = z * X.ev W G := fun W => by
-      rw [(j_R.2.2.2.2 p X hp _ A ⟨⊤, Subgroup.normal_top⟩ tg).2 L j z ψ hb ow, ← e]; rfl
-    refine unramifiedParameter_statement_holds p X hp _ A ⊤ _ ψ.1 c z tg gd nz zc e4 fun W o => ?_
-    obtain ⟨i, cj⟩ := (ze W).1 o
-    exact form_zero_at_conjugate_place hp co_holds ⊤ zc cj (h i) (by rw [e4, o]; simp)
 variable [IsTopologicalGroup P] [CompactSpace P] [T2Space P] [TotallyDisconnectedSpace P]
 theorem u5_b (t0 : A₀.IsProPGroupOfCurve₂) (q : IsInjectiveLinearOnHoms A₀ A u) {r} (rk : A.HasRank₂ ⊤ r) : ∃ (n : ℕ) (l : Fin n → Q → ℂ_[p]) (g G : Fin n → X.Ω), r ≤ n ∧ u5_B A₀ A u l g G := by
   obtain ⟨m, n, e, l, g, li, sp, he, hl, un⟩ := weightsZeroAndOne_holds p X hp _ A tg ⟨⊤, Subgroup.normal_top⟩

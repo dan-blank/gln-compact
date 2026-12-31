@@ -59,8 +59,4 @@ theorem injective_translation {c : I → ℂ_[p]} (hc : ∀ i, ‖c i - 1‖ < 1
 theorem exists_injective_translation (c : I → ℂ_[p]) (hc : ∀ i, ‖c i - 1‖ < 1) :
     ∃ ev : MvPowerSeries I ℤ_[p] →+* MvPowerSeries I ℂ_[p], Continuous ev ∧ Function.Injective ev ∧ ∀ i, ev (1 + X i) = C (c i) * (1 + X i) :=
   (exists_translation_to_variable_or_point c hc some).imp fun _ k => ⟨k.1, injective_translation hc k.1 k.2, k.2⟩
-theorem exists_eval_translate_block_point_block (c c' : I → ℂ_[p]) (hc : ∀ i, ‖c i - 1‖ < 1) (hc' : ∀ i, ‖c' i - 1‖ < 1) : ∃ ev : MvPowerSeries (I × Bool) ℤ_[p] →+* MvPowerSeries I ℂ_[p], Continuous ev ∧
-    ∀ i, ev (1 + X (i, true)) = C (c i) * (1 + X i) ∧ ev (1 + X (i, false)) = C (c' i) :=
-  (exists_translation_to_variable_or_point (fun z : I × Bool => cond z.2 (c z.1) (c' z.1)) (by rintro ⟨i, _ | _⟩ <;> simp [hc, hc']) fun z => cond z.2 (some z.1) none).imp fun _ k =>
-    ⟨k.1, fun i => ⟨k.2 _, by simpa using k.2 (i, false)⟩⟩
 end ProPGrothendieck.IR

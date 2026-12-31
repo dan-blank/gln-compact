@@ -1,4 +1,6 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafTheoremInstance.Instance
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafTheorem.LatticeCase
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.TateBound.NormalizedTraces
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafWitness.TaylorCompatibility
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.MaximalUnramifiedNorm.Norm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.ResidueField.FiniteResidues
 
@@ -20,11 +22,5 @@ structure inertiaGaloisHypotheses (p : ℕ) [Fact p.Prime] : Prop where
 theorem inertiaGaloisHypotheses.toTail2 {p : ℕ} [Fact p.Prime] (T : inertiaGaloisHypotheses p) : unramifiedDiscreteProps p :=
   AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.K0.unramifiedGaloisData_of_integralSpanReduction T.red (fun P hP hn hc => AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Res.completedMaxUnramified_exists_norm_aeval_lt_one (p := p) P hP hn hc)
     T.KPrimeExtensionsTotallyRamified T.galK
-
-theorem exists_leafBundleDecomposes_of_inertiaGaloisHypotheses {p : ℕ} [Fact p.Prime] (T : inertiaGaloisHypotheses p) (hp3 : 3 ≤ p)
-    (hD : AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Tate.AxAndTateNormalizedTraces (galoisDataOfUnramifiedDiscrete T.toTail2)) :
-    ∃ (S : W4Base p ℂ_[p] (padicInertiaSubgroup p)) (L : LeafData S) (Y : leafFunctionData S L)
-      (N : leafBundle S L Y), N.B.m = 2 ∧ leafBundleDecomposes N :=
-  exists_rank_two_leafBundleDecomposes T.toTail2 hp3 hD
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Top

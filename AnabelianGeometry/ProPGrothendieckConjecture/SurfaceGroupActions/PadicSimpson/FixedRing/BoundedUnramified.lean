@@ -14,7 +14,6 @@ namespace W0
 variable (w : W0)
 include w
 theorem ex : PadicExponential := w.1
-theorem dc : SenTheoryCharts.Decompletion₂ := w.2.1
 theorem cp : TateSenCompletion := w.2.2.1
 theorem tx : TateSenMatrices := w.2.2.2.1
 theorem uq : OperatorsCanonical := w.2.2.2.2.1
@@ -22,8 +21,6 @@ theorem m1 : SenTheoryCharts.M1 := w.2.2.2.2.2.1
 theorem ev : PlaceValuesAndConjugacy := w.2.2.2.2.2.2.1
 theorem ku : KummerTowerGroup := w.2.2.2.2.2.2.2.1
 theorem gm : MaximumPrinciple₂ := w.2.2.2.2.2.2.2.2.1
-theorem lp : SenTheoryCharts.LaurentPolynomialChartBound := w.2.2.2.2.2.2.2.2.2.1
-theorem cy : CyclotomicTowerNorms := w.2.2.2.2.2.2.2.2.2.2.1
 theorem ab : SenTheoryCharts.AbhyankarTameRoots := w.2.2.2.2.2.2.2.2.2.2.2.1
 theorem mo : CompletedChartRingExists := w.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem ti : ChartRingLevels := w.2.2.2.2.2.2.2.2.2.2.2.2.2.1
@@ -93,17 +90,11 @@ theorem boundedUnramifiedMap_sum {ι : Type*} (s : Finset ι) (u : ι → X.Ω) 
   | empty => simpa using boundedUnramifiedMap_zero M
   | cons a s n ih =>
     rw [Finset.sum_cons, Finset.sum_cons, boundedUnramifiedMap_add M (h a (by simp)) ((boundedUnramifiedSubring c).sum_mem fun i m => h i (by simp [m])), ih fun i m => h i (by simp [m])]
-theorem boundedUnramifiedMap_prod {ι : Type*} (s : Finset ι) (u : ι → X.Ω) (h : ∀ i ∈ s, u i ∈ c.Rb) : M.j (∏ i ∈ s, u i) = ∏ i ∈ s, M.j (u i) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using boundedUnramifiedMap_one M
-  | cons a s n ih =>
-    rw [Finset.prod_cons, Finset.prod_cons, boundedUnramifiedMap_mul M (h a (by simp)) ((boundedUnramifiedSubring c).prod_mem fun i m => h i (by simp [m])), ih fun i m => h i (by simp [m])]
 theorem boundedUnramifiedMap_c (a : Qb p) : M.j (X.c a) = M.k a := M.inj fun V => by rw [M.ej _ (const_mem_Rb a), M.ek, placeValue_const V.2.1]
 theorem boundedUnramifiedMap_inv (h : f ∈ c.Rb) (k : f⁻¹ ∈ c.Rb) (n : f ≠ 0) : M.j f * M.j f⁻¹ = 1 := by rw [← boundedUnramifiedMap_mul M h k, mul_inv_cancel₀ n, boundedUnramifiedMap_one]
 theorem boundedUnramifiedMap_norm (h : f ∈ c.Rb) {r : ℝ} : ‖M.j f‖ ≤ r ↔ c.Bd f r := by
   rw [M.nm]
   exact ⟨fun b V m => ⟨mem_valuationSubring_of_mem_Rb h ⟨V, m⟩, by simpa [M.ej _ h] using b ⟨V, m⟩⟩, fun b V => by simpa [M.ej _ h] using (b V V.2).2⟩
-theorem e_smul_smul_eq_res_smul (s : c.G) (V : c.Y) (a : M.A) : M.e ⟨s.1 • V.1, smul_mem_Y_of_mem_G s.2 V.2⟩ (s • a) = X.res s • M.e V a := M.eq s V _ a rfl
 theorem e_smul_eq_res_smul_e_inv_smul (s : c.G) (W : c.Y) (a : M.A) : M.e W (s • a) = X.res s • M.e ⟨s.1⁻¹ • W.1, smul_mem_Y_of_mem_G (inv_mem s.2) W.2⟩ a := M.eq s _ W a (by simp)
 theorem e_smul_eq_of_mem_fx_Cs {s : c.G} (h : s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃) (V W : c.Y) (e : W.1 = s.1 • V.1) (a : M.A) : M.e W (s • a) = M.e V a := by rw [M.eq s V W a e, res_eq_one_iff_fixes_Cs.2 h]; exact one_smul (padicAbsGaloisGroup p) _
 theorem norm_G_smul_le (s : c.G) (a : M.A) : ‖s • a‖ ≤ ‖a‖ := (M.nm _ _).2 fun W => by rw [e_smul_eq_res_smul_e_inv_smul, AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.norm_padicAbsGalois_smul]; exact norm_e_le_norm M _ a

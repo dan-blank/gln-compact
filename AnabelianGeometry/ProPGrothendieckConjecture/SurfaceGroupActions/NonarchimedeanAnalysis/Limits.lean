@@ -61,8 +61,6 @@ theorem isNormBoundedOn_pow (h : IsNormBoundedOn f Y) (n : ℕ) : IsNormBoundedO
   simpa using isNormBoundedOn_prod (Finset.range n) (f := fun _ => f) fun _ _ => h
 theorem isNormBoundedOn_polynomial_eval (h : IsNormBoundedOn f Y) (p : Polynomial C) : IsNormBoundedOn (fun x => p.eval (f x)) Y := by
   simp only [eval_eq_sum_range]; exact isNormBoundedOn_sum _ fun j _ => isNormBoundedOn_mul (isNormBoundedOn_const _ _) (isNormBoundedOn_pow h j)
-theorem isNormBoundedOn_inv {δ : ℝ} (p : 0 < δ) (h : ∀ x ∈ Y, δ ≤ ‖f x‖) : IsNormBoundedOn (fun x => (f x)⁻¹) Y :=
-  ⟨δ⁻¹, fun x m => by rw [norm_inv]; exact inv_anti₀ p (h x m)⟩
 theorem ultrafilter_bounded_comp_of_isNormBoundedOn {I : Type} {U : Ultrafilter I} {x : I → X} (h : IsNormBoundedOn f Y) (m : ∀ᶠ i in U, x i ∈ Y) : Bd U (f ∘ x) := by
   obtain ⟨M, h⟩ := h; exact ⟨M, m.mono fun i o => h _ o⟩
 variable {E : Type} [NormedField E] [Algebra C E] {ξ : (X → C) → E}
@@ -73,13 +71,6 @@ theorem pt_nonempty (h : IsUltrafilterLimitPoint Y ξ) : Y.Nonempty := by
 theorem pt_map (h : IsUltrafilterLimitPoint Y ξ) {F : Type} [NormedField F] [Algebra C F] (e : E →+* F) (i : Isometry e) (a : ∀ x, e (algebraMap C E x) = algebraMap C F x) :
     IsUltrafilterLimitPoint Y fun f : X → C => e (ξ f) := by
   obtain ⟨I, U, x, χ, c, m, q⟩ := h; exact ⟨I, U, x, _, chr_map c e i a, m, fun f => by simp only [q]⟩
-theorem pt_comp (h : IsUltrafilterLimitPoint Y ξ) {X' : Type} {Z : Set X'} (φ : X → X') (l : ∀ x ∈ Y, φ x ∈ Z) : IsUltrafilterLimitPoint Z fun f : X' → C => ξ fun x => f (φ x) := by
-  obtain ⟨I, U, x, χ, c, m, q⟩ := h; exact ⟨I, U, φ ∘ x, χ, c, m.mono fun i o => l _ o, fun f => q _⟩
-theorem pt_or (h : IsUltrafilterLimitPoint Y ξ) (Z : Set X) : IsUltrafilterLimitPoint (Y ∩ Z) ξ ∨ IsUltrafilterLimitPoint (Y \ Z) ξ := by
-  obtain ⟨I, U, x, χ, c, m, q⟩ := h
-  rcases U.em fun i => x i ∈ Z with o | o
-  · exact .inl ⟨I, U, x, χ, c, m.and o, q⟩
-  · exact .inr ⟨I, U, x, χ, c, m.and o, q⟩
 theorem pt_fin (h : IsUltrafilterLimitPoint Y ξ) {J : Type} [Finite J] (P : J → X → Prop) (l : ∀ x ∈ Y, ∃ j, P j x) : ∃ j, IsUltrafilterLimitPoint (Y ∩ {x | P j x}) ξ := by
   obtain ⟨I, U, x, χ, c, m, q⟩ := h
   obtain ⟨j, o⟩ := Ultrafilter.eventually_exists_iff.1 (m.mono fun i o => l _ o)
@@ -92,8 +83,6 @@ theorem pt_add (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) (b :
   obtain ⟨I, U, x, χ, k, m, q⟩ := h; rw [q, q, q]; exact (k.2.2 _ _ (ultrafilter_bounded_comp_of_isNormBoundedOn a m) (ultrafilter_bounded_comp_of_isNormBoundedOn b m)).1
 theorem pt_mul (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) (b : IsNormBoundedOn g Y) : ξ (fun x => f x * g x) = ξ f * ξ g := by
   obtain ⟨I, U, x, χ, k, m, q⟩ := h; rw [q, q, q]; exact (k.2.2 _ _ (ultrafilter_bounded_comp_of_isNormBoundedOn a m) (ultrafilter_bounded_comp_of_isNormBoundedOn b m)).2.1
-theorem pt_neg (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) : ξ (fun x => - f x) = - ξ f := by
-  obtain ⟨I, U, x, χ, k, m, q⟩ := h; rw [q, q]; exact chr_neg k (ultrafilter_bounded_comp_of_isNormBoundedOn a m)
 theorem pt_sub (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) (b : IsNormBoundedOn g Y) : ξ (fun x => f x - g x) = ξ f - ξ g := by
   obtain ⟨I, U, x, χ, k, m, q⟩ := h; rw [q, q, q]; exact chr_sub k (ultrafilter_bounded_comp_of_isNormBoundedOn a m) (ultrafilter_bounded_comp_of_isNormBoundedOn b m)
 theorem pt_sum (h : IsUltrafilterLimitPoint Y ξ) {J : Type} (s : Finset J) {f : J → X → C} (b : ∀ j ∈ s, IsNormBoundedOn (f j) Y) : ξ (fun x => ∑ j ∈ s, f j x) = ∑ j ∈ s, ξ (f j) := by
@@ -123,24 +112,6 @@ theorem pt_norm_le (h : IsUltrafilterLimitPoint Y ξ) {M : ℝ} (l : ∀ x ∈ Y
 theorem pt_le_norm (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) {M : ℝ} (l : ∀ x ∈ Y, M ≤ ‖f x‖) : M ≤ ‖ξ f‖ := by
   obtain ⟨I, U, x, χ, k, m, q⟩ := h; rw [q]
   exact ge_of_tendsto (chr_norm k (ultrafilter_bounded_comp_of_isNormBoundedOn a m)) (m.mono fun i o => l _ o)
-theorem pt_lt (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) {M : ℝ} (l : ‖ξ f‖ < M) : IsUltrafilterLimitPoint (Y ∩ {x | ‖f x‖ < M}) ξ :=
-  (pt_or h _).resolve_right fun o => l.not_ge (pt_le_norm o (by obtain ⟨N, a⟩ := a; exact ⟨N, fun x m => a x m.1⟩) fun x m => not_lt.1 m.2)
-theorem pt_gt (h : IsUltrafilterLimitPoint Y ξ) {M : ℝ} (l : M < ‖ξ f‖) : IsUltrafilterLimitPoint (Y ∩ {x | M < ‖f x‖}) ξ :=
-  (pt_or h _).resolve_right fun o => l.not_ge (pt_norm_le o fun x m => not_lt.1 m.2)
-theorem pt_inv (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) (n : ξ f ≠ 0) : ξ (fun x => (f x)⁻¹) = (ξ f)⁻¹ := by
-  have p := half_pos (norm_pos_iff.2 n)
-  have o := pt_gt h (half_lt_self (norm_pos_iff.2 n))
-  have a' : IsNormBoundedOn f (Y ∩ {x | ‖ξ f‖ / 2 < ‖f x‖}) := by obtain ⟨N, a⟩ := a; exact ⟨N, fun x m => a x m.1⟩
-  have b := isNormBoundedOn_inv (Y := Y ∩ {x | ‖ξ f‖ / 2 < ‖f x‖}) (f := f) p fun x m => le_of_lt m.2
-  have := pt_mul o a' b
-  rw [← pt_congr o (isNormBoundedOn_const 1 _) fun x m => (mul_inv_cancel₀ (norm_pos_iff.1 (p.trans m.2))).symm, pt_const o, map_one] at this
-  exact eq_inv_of_mul_eq_one_right this.symm
-theorem pt_div (h : IsUltrafilterLimitPoint Y ξ) (a : IsNormBoundedOn f Y) (b : IsNormBoundedOn g Y) (n : ξ g ≠ 0) : ξ (fun x => f x / g x) = ξ f / ξ g := by
-  have p := half_pos (norm_pos_iff.2 n)
-  have o := pt_gt h (half_lt_self (norm_pos_iff.2 n))
-  have a' : IsNormBoundedOn f (Y ∩ {x | ‖ξ g‖ / 2 < ‖g x‖}) := by obtain ⟨N, a⟩ := a; exact ⟨N, fun x m => a x m.1⟩
-  simp only [div_eq_mul_inv]
-  rw [pt_mul o a' (isNormBoundedOn_inv p fun x m => le_of_lt m.2), pt_inv h b n]
 theorem lim_mono {A A' : Set (X → C)} {R} (h : Lim Y A R) (l : Y' ⊆ Y) (k : A ⊆ A') : Lim Y' A' R :=
   fun E _ _ _ _ _ ξ ξ' a b e => h E ξ ξ' (pt_mono a l) (pt_mono b l) fun f m => e f (k m)
 end

@@ -57,11 +57,4 @@ theorem curves_GZ_of_KI_KJ_NC : KernelActsThroughProPGroup → FunctionFieldExte
   refine s2 _ (M.inj ?_)
   rw [← d7, map_mul, hc]
   simp [hx]
-theorem functionFieldExtensionLemma3_of_curveKernelActsTrivially : FunctionFieldExtensionLemma → CurveKernelActsTrivially → FunctionFieldExtensionLemma2 → FunctionFieldExtensionLemma3 := by
-  intro gd gz dt p _ g n B F E _ _ _ _ _ _ _ _ _ χ M J hn hχ ⟨x, hx, ho⟩ ⟨C, i, h1, h2⟩
-  obtain ⟨P, E', _, _, _, _, _, _, A, hA⟩ := gd p g n B F E χ M C i hn h1
-  obtain ⟨e, rfl⟩ := M.surj x
-  obtain ⟨γ, rfl⟩ : e ∈ i.range := by rw [h2]; exact hx
-  obtain ⟨E'', _, _, _, A', h⟩ := dt p g n B F E χ M C.G P E' i A _ hn h1.1 h2 (gz p g n B F E χ M C i P E' A hn hχ ⟨γ, ho⟩ h1) hA
-  exact ⟨P, E'', _, _, ‹_›, _, _, ‹_›, A', h⟩
 end ProPGrothendieck.CuspidalExtension

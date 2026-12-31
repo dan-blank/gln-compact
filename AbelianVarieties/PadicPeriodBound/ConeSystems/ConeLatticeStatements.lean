@@ -375,15 +375,4 @@ def LookA : Prop := ∀ {A : Arith} {dg : Degree A} {b : Base} {F : Fld} (W : Bo
 def LookB : Prop := ∀ {A : Arith} {dg : Degree A} {b : Base} {F : Fld} {W : BoundedHeightWordSystem dg b F} {W₀ : BoundedHeightWordSystem dg b Rat}, W.Laws → W₀.Laws →
   ∀ {S} (V : LV W W₀ S), V.LawsA → Nonempty V.LawsB
 
-theorem ground_of (hK : KGoal) (hW : WinGoal) (hA : LookA) (hB : LookB) (hQ : ∀ b, SmallF b Rat) : GroundStatement := by
-  intro A dg b F s
-  obtain ⟨W, h⟩ := hK dg b F s
-  obtain ⟨W₀, h₀⟩ := hK dg b Rat (hQ b)
-  obtain ⟨w⟩ := hW W h
-  obtain ⟨w₀⟩ := hW W₀ h₀
-  refine ⟨W.globalLocalSystemOfLaws h w, W₀.globalLocalSystemOfLaws h₀ w₀, fun S => ?_⟩
-  obtain ⟨V, a⟩ := hA W W₀ h h₀ S
-  obtain ⟨c⟩ := hB h h₀ V a
-  exact ⟨V.look a c h w h₀ w₀⟩
-
 end PeriodBoundConeSystems

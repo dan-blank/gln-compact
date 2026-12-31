@@ -147,14 +147,6 @@ theorem classChain_surj : ∀ t, ∀ x' ∈ X (j0 + t), ∃ x ∈ X j0, classCha
     obtain ⟨x, hx, rfl⟩ := classChain_surj t z hz
     exact ⟨x, hx, rfl⟩
 
-include h0 hsub hLvl hRef in
-theorem classChain_inj {x₁ x₂ : Cp} (h₁ : x₁ ∈ X j0) (h₂ : x₂ ∈ X j0) :
-    ∀ t, classChain S μ X j0 x₁ t = classChain S μ X j0 x₂ t → x₁ = x₂
-  | 0, h => h
-  | t + 1, h => classChain_inj h₁ h₂ t
-      (refiningClass_injOn h0 hsub hLvl hRef (j0 + t) (classChain_mem hLvl hRef h₁ t)
-        (classChain_mem hLvl hRef h₂ t) h)
-
 end chain
 
 end

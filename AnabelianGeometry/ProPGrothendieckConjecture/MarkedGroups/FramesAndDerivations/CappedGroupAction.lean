@@ -58,7 +58,6 @@ def cappedGroupAction : B.E →* MulAut (B.Q ⧸ CapKernel N.x 0) := MonoidHom.m
     ext y
     obtain ⟨y, rfl⟩ := QuotientGroup.mk_surjective y
     simp
-theorem cappedAction_coe (b y) : cappedGroupAction N b (y : B.Q) = (B.κ b y : B.Q) := rfl
 theorem capped_commutator_prod_eq_inv_first_mark : rel (fun i => (B.z (N.e (.inl (.inl i))) : B.Q ⧸ CapKernel N.x 0)) (fun i => (B.z (N.e (.inl (.inr i))) : B.Q ⧸ CapKernel N.x 0)) = (N.x 0 : B.Q ⧸ CapKernel N.x 0)⁻¹ := by
   have h := congrArg (QuotientGroup.mk' (CapKernel N.x 0)) N.ms.2.2.1
   have e : ∀ c : Fin N.n, ((N.v c.succ (.ofAdd 1) : B.Q) : B.Q ⧸ CapKernel N.x 0) = 1 := fun c => (QuotientGroup.eq_one_iff _).2 (mark_succ_mem_capKernel N c)

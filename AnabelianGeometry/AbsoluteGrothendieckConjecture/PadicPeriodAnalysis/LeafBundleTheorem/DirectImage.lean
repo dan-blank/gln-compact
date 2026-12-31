@@ -59,67 +59,6 @@ theorem mulVec_directImageSection_apply (j : ℕ) {m : ℕ} (M : Matrix (Fin m) 
   refine Finset.sum_congr rfl fun ν _ => ?_
   ring
 
-theorem regularRepMatrix_mulVec (hW : W4Norm S) (j n : ℕ) (hjn : L.n0 + j ≤ n)
-    (hr : Y.rho L.n0 ≤ Y.rk (n - j)) {m : ℕ} (M : Matrix (Fin m) (Fin m) (MvPowerSeries (Fin S.g) Cp))
-    (hM : ∀ i k, M i k ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n))
-    (w : Fin m × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp)
-    (hw : ∀ x, w x ∈ tateAlgebraEqualRadius Cp S.g (Y.rho L.n0)) (i : Fin m) (κ : Fin S.h → Fin (p ^ j)) :
-    (regularRepMatrix Y j M).mulVec w (i, κ) = isogenyComponents Y j (M.mulVec (sectionFromDirectImage Y j w) i) κ := by
-  obtain ⟨C, hC⟩ := isogenyComponents_exists hW j n hjn hr
-  have h0 : 0 < Y.rho L.n0 := (radii_pos' (Y.rho_mem _)).1
-  have hg : ∀ k (ν : Fin S.h → Fin (p ^ j)), M i k * Y.ua (latticeModPowRep S.h j ν) ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n) :=
-    fun k ν => Subring.mul_mem _ (hM i k) (ua_mem_tateAlgebraEqualRadius (Y.rho_mem _) (natCast_vector_mem_lat_zero (S := S) _))
-  have hterm : ∀ k ν, subst (S.powerSeriesFamilyIterate L.pp j) (w (k, ν)) * (M i k * Y.ua (latticeModPowRep S.h j ν)) =
-      isogenyRecombine Y j (fun κ' => isogenyComponents Y j (M i k * Y.ua (latticeModPowRep S.h j ν)) κ' * w (k, ν)) := by
-    intro k ν
-    have he := (hC _ (hg k ν)).2.2
-    calc subst (S.powerSeriesFamilyIterate L.pp j) (w (k, ν)) * (M i k * Y.ua (latticeModPowRep S.h j ν))
-        = subst (S.powerSeriesFamilyIterate L.pp j) (w (k, ν)) *
-            isogenyRecombine Y j (isogenyComponents Y j (M i k * Y.ua (latticeModPowRep S.h j ν))) := congrArg _ he
-      _ = _ := by
-          rw [subst_iterate_mul_isogenyRecombine]
-          congr 1
-          funext κ'
-          ring
-  have hmem : ∀ κ', (∑ k, ∑ ν, isogenyComponents Y j (M i k * Y.ua (latticeModPowRep S.h j ν)) κ' * w (k, ν)) ∈
-      tateAlgebraEqualRadius Cp S.g (Y.rho L.n0) := fun κ' =>
-    Subring.sum_mem _ fun k _ => Subring.sum_mem _ fun ν _ =>
-      Subring.mul_mem _ (mem_tateAlgebraEqualRadius_of_radius_le h0 hr ((hC _ (hg k ν)).1 κ')) (hw _)
-  rw [regularRepMatrix_entry, mulVec_directImageSection_apply]
-  have hsum : (∑ k, ∑ ν, subst (S.powerSeriesFamilyIterate L.pp j) (w (k, ν)) * (M i k * Y.ua (latticeModPowRep S.h j ν))) =
-      isogenyRecombine Y j (fun κ' => ∑ k, ∑ ν, isogenyComponents Y j (M i k * Y.ua (latticeModPowRep S.h j ν)) κ' * w (k, ν)) := by
-    rw [isogenyRecombine_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [isogenyRecombine_sum]
-    exact Finset.sum_congr rfl fun ν _ => hterm k ν
-  rw [hsum, isogenyComponents_dec hW j _ hmem]
-
-theorem regularRepMatrix_mul (hW : W4Norm S) (j n : ℕ) (hjn : L.n0 + j ≤ n)
-    (hr : Y.rho L.n0 ≤ Y.rk (n - j)) {m : ℕ} (M M' : Matrix (Fin m) (Fin m) (MvPowerSeries (Fin S.g) Cp))
-    (hM : ∀ i k, M i k ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n)) (hM' : ∀ i k, M' i k ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n)) :
-    regularRepMatrix Y j M * regularRepMatrix Y j M' = regularRepMatrix Y j (M * M') := by
-  obtain ⟨C, hC⟩ := isogenyComponents_exists hW j n hjn hr
-  have h0 : 0 < Y.rho L.n0 := (radii_pos' (Y.rho_mem _)).1
-  have hua : ∀ ν : Fin S.h → Fin (p ^ j), Y.ua (latticeModPowRep S.h j ν) ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n) :=
-    fun ν => ua_mem_tateAlgebraEqualRadius (Y.rho_mem _) (natCast_vector_mem_lat_zero (S := S) _)
-  refine Matrix.ext fun ik kν => ?_
-  obtain ⟨i, κ⟩ := ik
-  obtain ⟨k, ν⟩ := kν
-  set col : Fin m × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp :=
-    fun x => regularRepMatrix Y j M' x (k, ν) with hcol
-  have hcolmem : ∀ x, col x ∈ tateAlgebraEqualRadius Cp S.g (Y.rho L.n0) := fun x =>
-    mem_tateAlgebraEqualRadius_of_radius_le h0 hr ((hC _ (Subring.mul_mem _ (hM' x.1 k) (hua ν))).1 x.2)
-  have hmul : (regularRepMatrix Y j M * regularRepMatrix Y j M') (i, κ) (k, ν) = (regularRepMatrix Y j M).mulVec col (i, κ) := rfl
-  rw [hmul, regularRepMatrix_mulVec hW j n hjn hr M hM col hcolmem]
-  have hphi : sectionFromDirectImage Y j col = fun l => M' l k * Y.ua (latticeModPowRep S.h j ν) := by
-    funext l
-    exact ((hC _ (Subring.mul_mem _ (hM' l k) (hua ν))).2.2).symm
-  rw [hphi]
-  show isogenyComponents Y j (∑ l, M i l * (M' l k * Y.ua (latticeModPowRep S.h j ν))) κ =
-    isogenyComponents Y j ((M * M') i k * Y.ua (latticeModPowRep S.h j ν)) κ
-  rw [Matrix.mul_apply, Finset.sum_mul]
-  simp only [mul_assoc]
-
 theorem representativeCarry_zero_left (j : ℕ) (ν : Fin S.h → Fin (p ^ j)) : representativeCarry S.h j 0 ν = 0 := by
   funext i
   simp only [representativeCarry, Pi.zero_apply, Fin.val_zero, zero_add]

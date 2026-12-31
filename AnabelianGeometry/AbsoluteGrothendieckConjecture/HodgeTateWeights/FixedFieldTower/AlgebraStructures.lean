@@ -25,8 +25,6 @@ theorem coe_algebraMap_ratFunc_kernelFixedField (r : RatFunc (Qb p)) :
 theorem coe_algebraMap_const_kernelFixedField (c : Qb p) :
     ((algebraMap (Qb p) (kernelFixedField π) c : kernelFixedField π) : Ω) = algebraMap M Ω (algebraMap (Qb p) M c) := rfl
 
-theorem coe_algebraMap_base_kernelFixedField (m : M) : ((algebraMap M (kernelFixedField π) m : kernelFixedField π) : Ω) = algebraMap M Ω m := rfl
-
 variable {s : G1 →* RingAut Ω} (hs : CurveSurfaceGroup.Sec p M s) (hc : CurveSurfaceGroup.IsConjugationAction₂ p s π ρ1) (hπ : Function.Surjective π)
 
 theorem semidirectFixedFieldAction_algebraMap_const (e : F ⋊[ρ1] G1) (c : Qb p) : semidirectFixedFieldAction hs.2.1 hc hπ e (algebraMap (Qb p) (kernelFixedField π) c) =

@@ -16,7 +16,6 @@ omit [Fact p.Prime] in
 theorem isProPSurfaceGroup_comp_equiv {A B : Type} [Group A] [TopologicalSpace A] [Group B] [TopologicalSpace B] (φ : A ≃* B) (c : Continuous φ) (d : Continuous φ.symm) {g} {a b : Fin g → A} (s : IsProPSurfaceGroup p a b) : IsProPSurfaceGroup p (φ ∘ a) (φ ∘ b) :=
   ⟨s.1, (ProSigmaSurfaceGroups.rel_comp_map φ.toMonoidHom _ _).trans ((congrArg φ s.2.1).trans φ.map_one), fun P _ _ q α β r => let ⟨t, u, v⟩ := s.2.2 P q α β r
     ⟨t.comp φ.symm.toMonoidHom, ⟨u.1.comp_continuous d, by simpa [Function.comp_def] using u.2⟩, fun w o => by rw [← v (w.comp φ.toMonoidHom) ⟨o.1.comp_continuous c, o.2⟩]; ext; simp⟩⟩
-theorem u_as' {T} (H : IR.ForallSurfaceGroupAutomorphisms T) (Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p) : T p Y.Q (In Y) := H p _ _ _ _ _ Y.odd (proP_surfaceGroup Y) Y.sf le_rfl (by rintro _ ⟨q, rfl⟩; exact ⟨(hasMultiplier_conj_one q).1, by simpa using (hasMultiplier_conj_one q).2⟩)
 theorem u_n {A : Type} [AddCommGroup A] [TopologicalSpace A] {l : Y.Q → A} (h : IsZeroExtendedHom U l) {y} (m : y ∈ U) (n : ℕ) : l (y ^ n) = n • l y := let ⟨f, e⟩ := exists_monoidHom_eq_form h; (e (⟨y, m⟩ ^ n)).trans (by rw [map_pow, toAdd_pow, ← e])
 variable (h : IsIntersectionPairingFamily I) (o : IsOpen (U : Set Y.Q))
 include h

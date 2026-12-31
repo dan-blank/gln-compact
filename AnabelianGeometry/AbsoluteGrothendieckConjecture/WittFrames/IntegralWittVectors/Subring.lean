@@ -67,37 +67,6 @@ theorem coeff_add_low (ν : ℕ) (x y : WittVector p K) (hy : ∀ n : ℕ, n < �
     (trunc_eq_iff ν _ _).2 fun m hm => by rw [hy m hm, zero_coeff]
   rw [map_add, this, map_zero, add_zero]
 
-theorem iterate_verschiebung_add₂ (ν : ℕ) (a b : WittVector p K) :
-    verschiebung^[ν] (a + b) = verschiebung^[ν] a + verschiebung^[ν] b := by
-  induction ν with
-  | zero => rfl
-  | succ n ih => simp only [Function.iterate_succ_apply', ih, map_add]
-
-theorem coeff_add_both (ν : ℕ) (x y : WittVector p K) (hx : ∀ n : ℕ, n < ν → x.coeff n = 0)
-    (hy : ∀ n : ℕ, n < ν → y.coeff n = 0) : (x + y).coeff ν = x.coeff ν + y.coeff ν := by
-  have h := iterate_verschiebung_coeff (x.shift ν + y.shift ν) ν 0
-  rw [iterate_verschiebung_add₂, ← eq_iterate_verschiebung hx, ← eq_iterate_verschiebung hy, zero_add, add_coeff_zero,
-    shift_coeff, shift_coeff, add_zero] at h
-  exact h
-
-theorem coeff_add_at (ν : ℕ) (x y : WittVector p K) (hy : ∀ n : ℕ, n < ν → y.coeff n = 0) :
-    (x + y).coeff ν = x.coeff ν + y.coeff ν := by
-  have ht : ∀ n : ℕ, n < ν → (tail ν x).coeff n = 0 := fun n hn => by
-    simp only [tail, select, coeff_mk]
-    rw [if_neg (by omega)]
-  have hi : ∀ n : ℕ, ¬ n < ν → (init ν x).coeff n = 0 := fun n hn => by
-    simp only [init, select, coeff_mk]
-    rw [if_neg hn]
-  have htν : (tail ν x).coeff ν = x.coeff ν := by
-    simp only [tail, select, coeff_mk]
-    rw [if_pos le_rfl]
-  have h1 : x + y = init ν x + (tail ν x + y) := by rw [← add_assoc, init_add_tail]
-  rw [h1, coeff_add_of_disjoint, hi ν (lt_irrefl ν), zero_add, coeff_add_both ν _ _ ht hy, htν]
-  intro n
-  by_cases hn : n < ν
-  · right; rw [coeff_add_low ν _ _ hy n hn, ht n hn]
-  · left; exact hi n hn
-
 theorem ppow_mul_coeff_low [CharP K p] (ν : ℕ) (z : WittVector p K) (n : ℕ) (hn : n < ν) :
     ((p : WittVector p K) ^ ν * z).coeff n = 0 := by
   rw [mul_comm]; exact mul_pow_charP_coeff_zero z hn

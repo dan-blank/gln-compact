@@ -9,14 +9,6 @@ namespace NumberField
 
 variable {q : ℝ} {Q : ℕ} {L : Type} [Field L] [NumberField L]
 
-theorem artinPrimeError_mul_exp (χ : Gal(L/ℚ) → ℂ) (ρ : ℂ) (u : ℝ) :
-    artinPrimeError L χ Q q u * exp (-(ρ * u)) =
-      𝔼 σ, χ σ * exp ((1 / 2 - ρ) * u) * primeError
-      (roughPart Q (frobeniusVonMangoldt L σ)) q u := by
-  rw [artinPrimeError, expect_mul]
-  congr! 1
-  simp [sub_mul, exp_sub, exp_neg, inv_mul_eq_div, field]
-
 variable (L) in
 def HasOneSidedPrimeBound (Q : ℕ) (q : ℝ) : Prop :=
   ∃ C ≥ 0, ∀ σ : Gal(L/ℚ), ∀ u > 0, primeError (roughPart Q (frobeniusVonMangoldt L σ)) q u ≤ C * u
@@ -91,12 +83,6 @@ theorem autocorrelationTransform_eq_zero (hρ : 1 / 2 < ρ.re) (ne : n ≠ 0) :
   have zero : -autocorrelationTransform q ρ * n = 0 := regular.eq_zero_of_sub_div
     ((h.isBigO_laplace_artinPrimeError_sub hq hQ mean eq hf order (by linarith)).mono punctured.ge)
   simpa [ne] using zero
-
-theorem hasSmoothMean (hρ : ρ.re = 1 / 2) : HasSmoothMean
-    (fun u => artinPrimeError L χ Q q u * exp (-(ρ * u))) (-autocorrelationTransform q ρ * n) := by
-  refine HasTemperedLaplace.hasSmoothMean ?_ ?_
-  · simpa only [hρ] using h.hasTemperedLaplace_artinPrimeError hq hQ χ
-  · simpa [hρ] using h.isBigO_laplace_artinPrimeError_sub hq hQ mean eq hf order (by linarith)
 
 end HasOneSidedPrimeBound
 

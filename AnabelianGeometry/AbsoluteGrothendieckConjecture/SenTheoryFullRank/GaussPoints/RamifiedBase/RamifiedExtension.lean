@@ -58,15 +58,6 @@ theorem rootOfPPadicComplex_int (m : ℕ) : IsIntegral (completedMaxUnramified p
 instance adjoinRootOfP_fd (m : ℕ) : FiniteDimensional (completedMaxUnramified p) (adjoinRootOfP p m) :=
   IntermediateField.adjoin.finiteDimensional (rootOfPPadicComplex_int m)
 
-theorem rootOfPPadicComplex_mem (m : ℕ) : rootOfPPadicComplex p m ∈ adjoinRootOfP p m :=
-  IntermediateField.mem_adjoin_simple_self _ _
-
-theorem mem_adjoinRootOfP_of_mem_completedMaxUnramified (m : ℕ) {x : ℂ_[p]} (hx : x ∈ completedMaxUnramified p) : x ∈ adjoinRootOfP p m :=
-  (adjoinRootOfP p m).algebraMap_mem ⟨x, hx⟩
-
-theorem adjoinRootOfP_closed (m : ℕ) : IsClosed ((adjoinRootOfP p m : Set ℂ_[p])) :=
-  AbsoluteGrothendieck.PadicGaloisTowers.SpectralNorms.isClosed_finite_intermediateField p (completedMaxUnramified p) (completedMaxUnramified_closed p) (adjoinRootOfP p m)
-
 def padicComplexFixedField (τ : padicInertiaSubgroup p) : IntermediateField (completedMaxUnramified p) ℂ_[p] :=
   Subfield.toIntermediateField
     (RingHom.eqLocusField (galoisExtendCompletion (τ : padicAbsGaloisGroup p)) (RingHom.id ℂ_[p]))
@@ -74,35 +65,6 @@ def padicComplexFixedField (τ : padicInertiaSubgroup p) : IntermediateField (co
       show galoisExtendCompletion (τ : padicAbsGaloisGroup p) (x : ℂ_[p]) = (x : ℂ_[p])
       rw [← padicAbsGalois_smul_def, ← padicAbsGalois_subgroup_smul_def]
       exact completedMaxUnramified_fix τ x x.2)
-
-theorem smul_eq_self_of_mem_adjoinRootOfP (m : ℕ) (τ : padicInertiaSubgroup p) (hτ : τ • rootOfPPadicComplex p m = rootOfPPadicComplex p m) :
-    ∀ x ∈ adjoinRootOfP p m, τ • x = x := by
-  intro x hx
-  have hτ' : rootOfPPadicComplex p m ∈ padicComplexFixedField τ := by
-    show galoisExtendCompletion (τ : padicAbsGaloisGroup p) (rootOfPPadicComplex p m) = rootOfPPadicComplex p m
-    rw [← padicAbsGalois_smul_def, ← padicAbsGalois_subgroup_smul_def]
-    exact hτ
-  have hle : adjoinRootOfP p m ≤ padicComplexFixedField τ := IntermediateField.adjoin_simple_le_iff.2 hτ'
-  have h2 : x ∈ padicComplexFixedField τ := hle hx
-  have h3 : galoisExtendCompletion (τ : padicAbsGaloisGroup p) x = x := h2
-  rw [padicAbsGalois_subgroup_smul_def, padicAbsGalois_smul_def]
-  exact h3
-
-theorem smul_rootOfPPadicComplex (m : ℕ) (τ : padicInertiaSubgroup p) :
-    τ • rootOfPPadicComplex p m = (((τ : padicAbsGaloisGroup p) (rootOfP p m) : PadicAlgCl p) : ℂ_[p]) := by
-  rw [padicAbsGalois_subgroup_smul_def, rootOfPPadicComplex, padicAbsGalois_smul_coe]
-
-theorem isOpen_stabilizer_rootOfPPadicComplex (m : ℕ) :
-    IsOpen {τ : padicInertiaSubgroup p | τ • rootOfPPadicComplex p m = rootOfPPadicComplex p m} := by
-  have h1 : {τ : padicInertiaSubgroup p | τ • rootOfPPadicComplex p m = rootOfPPadicComplex p m} =
-      Subtype.val ⁻¹' (MulAction.stabilizer (padicAbsGaloisGroup p) (rootOfP p m) : Set (padicAbsGaloisGroup p)) := by
-    ext τ
-    simp only [Set.mem_ofPred_eq, Set.mem_preimage, SetLike.mem_coe, MulAction.mem_stabilizer_iff,
-      AlgEquiv.smul_def]
-    rw [smul_rootOfPPadicComplex]
-    exact ⟨fun h => AbsoluteGrothendieck.PadicGaloisTowers.Gal.padicAlgCl_coe_injective h, fun h => by rw [h]; rfl⟩
-  rw [h1]
-  exact (stabilizer_isOpen_of_isIntegral _).preimage continuous_subtype_val
 
 end
 

@@ -101,13 +101,6 @@ theorem norm_sub_lt_one_of_pow_prime_pow_sub (r : ℕ) (ha : ‖a‖ ≤ 1) (hb 
   rw [sub_sub_cancel, norm_pow] at this
   exact lt_of_pow_lt_pow_left₀ _ zero_le_one (by rwa [one_pow])
 theorem norm_mul_lt_one_of_le_one_of_lt_one (ha : ‖a‖ ≤ 1) (hb : ‖b‖ < 1) : ‖a * b‖ < 1 := by rw [mul_comm]; exact (r2_mul le_rfl ha).trans_lt hb
-theorem norm_sub_lt_one_of_div_pow_norm_ne {ω ω' : Qb p} (o : ‖ω‖ = 1) (o' : ‖ω'‖ = 1) (a0 : a ≠ 0) (e : ‖b‖ = ‖a‖) (h : ∀ r : Fin 2, ‖a / ω ^ (r + 1 + 1 : ℕ) - b / ω' ^ (r + 1 + 1 : ℕ)‖ ≠ ‖a‖) : ‖ω - ω'‖ < 1 := by
-  have k := fun r : Fin 2 => lt_of_le_of_ne (r2_sub (by simp [o]) (by simp [o', e])) (h r)
-  have n : ω ≠ 0 := fun z => by simp [z] at o
-  have n' : ω' ≠ 0 := fun z => by simp [z] at o'
-  have := norm_sub_lt_of_lt_of_lt₂ (k 0) ((r2_mul le_rfl o'.le).trans_lt (k 1))
-  rw [show _ - _ = a * (ω - ω') / ω ^ 3 by simp only [Fin.val_zero, Fin.val_one]; field_simp; ring, norm_div, norm_mul, norm_pow, o, one_pow, div_one] at this
-  exact (mul_lt_iff_lt_one_right (norm_pos_iff.2 a0)).1 this
 end
 variable {K₁ K : IntermediateField ℚ_[p] (Qb p)} {E b m d i k M A e r : ℕ} {ϖ β a ω : Qb p} {S Ψ B Ψ₁ B₁ : (Qb p)[X]} {R R₁ : Set (Qb p)} {γ : ℝ} {Z : Subgroup (Qb p ≃ₐ[K] Qb p)}
 theorem vg_inv_of_ba_of_norm_lt_one (ba : Ba K E ϖ) (h : a ∈ K) (l : ‖a‖ < 1) : ValuationAtLeast₂ a (1 / E) := by
@@ -134,26 +127,6 @@ theorem exists_vg_div_pow_mul_sub_one_of_ba (ba : Ba K E ϖ) (h : β ∈ K) (v :
   have mt := ba.2.2.1 t t1
   refine ⟨t * ϖ ^ k, mul_mem mt (pow_mem ba.2.2.2.1 _), vg_inv_of_ba_of_norm_lt_one ba (sub_mem (div_mem h (mul_mem (pow_mem (mul_mem mt (pow_mem ba.2.2.2.1 _)) _) (pow_mem ba.2.2.2.1 _))) (one_mem _)) ?_⟩
   rwa [mul_pow, ← pow_mul, mul_assoc, ← pow_add, mul_comm, ← div_div, div_sub_one t0, norm_div, norm_eq_one_of_ne_zero_of_teichmuller t2 t0, div_one]
-theorem aq_of_coeff_congruences (ba : Ba K E ϖ) {t s : ℕ → Qb p} {t₀ c : Qb p} {κ : ℕ} {l : ℝ} (o : PadicElementCondition ω) (o0 : ω ≠ 0) (h0 : PadicElementCondition t₀) (c1 : ‖c‖ = 1) (h1 : ‖c - t₀ ^ p ^ r‖ < 1)
-    (h : ∀ m, B.coeff m ∈ K ∧ PadicElementCondition (t m) ∧ ValuationAtLeast₂ (ϖ ^ M * B.coeff m - t m) (1 / E) ∧ (m * l ≤ 1 → ‖t m ^ p ^ r - c * s m‖ < 1)) (g : ∀ m : ℕ, ‖(m + 1) * s (m + 1) - NegativePowerCoeff (ω ^ p ^ r) κ m‖ < 1) :
-    DerivativeHasNegativePowerLead K ϖ ω t₀ B M κ l (1 / E) := fun m => by
-  have E0 : (0 : ℝ) < 1 / E := by have := Nat.pos_of_ne_zero ba.2.1; positivity
-  refine ⟨(h m).1, by simpa using r2_add ((h m).2.2.1.trans (c2_r1.2 E0).le) (c2_t1 (h m).2.1), fun u => vg_inv_of_ba_of_norm_lt_one ba ?_ ?_⟩
-  · rw [coeff_derivative]
-    exact sub_mem (mul_mem (pow_mem ba.2.2.2.1 _) (mul_mem (h _).1 (add_mem (_root_.natCast_mem _ _) (one_mem _)))) (mul_mem (ba.2.2.1 _ h0) (mul_mem (_root_.intCast_mem _ _) (pow_mem (inv_mem (ba.2.2.1 _ o)) _)))
-  obtain ⟨-, a1, a2, a3⟩ := h (m + 1)
-  have g := g m
-  unfold NegativePowerCoeff at g ⊢
-  generalize Ring.choose (-κ : ℤ) m = z at g ⊢
-  have n1 := fun z : ℤ => IsUltrametricDist.norm_intCast_le_one (Qb p) z
-  have n2 : ‖ω⁻¹ ^ (κ + m)‖ ≤ 1 := by simp [norm_eq_one_of_ne_zero_of_teichmuller o o0]
-  have n3 : ∀ {a : Qb p}, ‖a‖ ≤ 1 → ‖a ^ p ^ r‖ ≤ 1 := fun h => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) h
-  rw [← inv_pow, pow_right_comm] at g
-  generalize ω⁻¹ ^ (κ + m) = y at g n2 ⊢
-  have f := norm_sub_lt_one_of_pow_prime_pow_sub r (r2_mul (n1 (m + 1)) (c2_t1 a1)) (r2_mul (c2_t1 h0) (r2_mul (n1 z) n2)) ((norm_sub_lt_of_lt_of_lt₂ (norm_add_lt_of_lt_of_lt (norm_add_lt_of_lt_of_lt (norm_add_lt_of_lt_of_lt (norm_mul_lt_one_of_le_one_of_lt_one (n3 (c2_t1 a1)) (norm_intCast_pow_prime_pow_sub_lt_one (m + 1) r))
-    (norm_mul_lt_one_of_le_one_of_lt_one (n1 (m + 1)) (a3 (by simpa using u)))) (norm_mul_lt_one_of_le_one_of_lt_one c1.le g)) (norm_mul_lt_one_of_le_one_of_lt_one (r2_mul (n1 z) (n3 n2)) h1)) (norm_mul_lt_one_of_le_one_of_lt_one (r2_mul (n3 (c2_t1 h0)) (n3 n2)) (norm_intCast_pow_prime_pow_sub_lt_one z r))).trans_eq' (congrArg _ (by
-      simp only [mul_pow]; push_cast; ring)))
-  exact (norm_add_lt_of_lt_of_lt (norm_mul_lt_one_of_le_one_of_lt_one (n1 (m + 1)) (a2.trans_lt (c2_r1.2 E0))) f).trans_eq' (congrArg _ (by rw [coeff_derivative]; push_cast; ring))
 theorem norm_pow_bounds_and_eval_le_one_of_bq (ba : Ba K E ϖ) (mo : IsModelPolynomialWithSmallRoots K E b m d β S Ψ R) (bd : ModelParameterBounds p E b d i k M (m / E) (1 / E)) (ap : ∀ n, ‖ϖ ^ M * B.coeff n‖ ≤ 1) :
     ‖ϖ ^ M‖ ≤ 1 ∧ ‖(p : Qb p)‖ ≤ ‖ϖ ^ M‖ ∧ ∀ w ∈ R, ‖ϖ ^ M * B.eval w‖ ≤ 1 := by
   have e := ve_pow_of_ve ba.2.2.2.2.1 M
@@ -177,13 +150,4 @@ theorem not_dvd_exponent_difference (ba : Ba K E ϖ) (mo : IsModelPolynomialWith
   obtain ⟨-, -, e4⟩ := norm_pow_bounds_and_eval_le_one_of_bq ba mo₁ bd ap₁
   exact ⟨σ, s1, s2, fun _ _ _ _ x y x' y' => not_dvd_of_characterValueIs (by
     push_cast; exact (co_sub ba.2.2.1 e1 e2 (co_sub ba.2.2.1 e1 e2 ⟨e3 _ hw', x⟩ ⟨e3 _ hw, y⟩) (co_sub ba.2.2.1 e1 e2 ⟨e4 _ hz', x'⟩ ⟨e4 _ hz, y'⟩)).2) hU s3⟩
-theorem norm_coeff_zero_one_eq_one_of_mq (o : p ≠ 2) {l : ℝ} (mq : HasInverseSquareLead K ϖ β ω Ψ A i l γ) (l1 : l ≤ 1) (γ0 : 0 < γ) : ‖Ψ.coeff 0‖ = 1 ∧ ‖Ψ.coeff 1‖ = 1 := by
-  obtain ⟨a1, a2, ⟨c, c0, c1, h⟩, -⟩ := mq
-  have k : ∀ m : ℕ, m * l ≤ 1 → ‖NegativePowerCoeff ω 2 m‖ = 1 → ‖Ψ.coeff m‖ = 1 := fun m u v => by
-    have e : ‖c * NegativePowerCoeff ω 2 m‖ = 1 := by rw [norm_mul, v, norm_eq_one_of_ne_zero_of_teichmuller c1 c0, one_mul]
-    rw [← e, ← r1_add (((h m u).trans_lt (c2_r1.2 γ0)).trans_eq e.symm), add_sub_cancel]
-  have t : ‖((2 : ℕ) : Qb p)‖ = 1 := by
-    rw [← map_natCast (algebraMap ℚ_[p] (Qb p)), norm_algebraMap', Padic.norm_natCast_eq_one_iff]
-    exact (Nat.coprime_primes hp.out Nat.prime_two).2 o
-  exact ⟨k 0 (by simp) (by simp [NegativePowerCoeff, norm_eq_one_of_ne_zero_of_teichmuller a1 a2]), k 1 (by simpa) (by simpa [NegativePowerCoeff, norm_eq_one_of_ne_zero_of_teichmuller a1 a2] using t)⟩
 end ProPGrothendieck.CurveTowers.T.L

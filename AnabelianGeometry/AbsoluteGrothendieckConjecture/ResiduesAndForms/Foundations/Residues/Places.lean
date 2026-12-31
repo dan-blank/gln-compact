@@ -485,43 +485,6 @@ theorem finite_liesOver_thm {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) :
 end Targets
 
 
-section PlaceEq
-
-variable {k : Type*} [Field k] [CharZero k] {F : Type*} [Field F] [Algebra (RatFunc k) F]
-  [FiniteDimensional (RatFunc k) F] [Algebra k F] [IsScalarTower k (RatFunc k) F]
-
-attribute [local instance 10] places_alg
-attribute [local instance] places_tower
-
-theorem place_eq_of_liesOver {V W : Place k F} (hV : ¬ LiesOverInfty V) (hW : ¬ LiesOverInfty W)
-    (h : ∀ a : F, ((algebraMap (RatFunc k) F).comp (algebraMap k[X] (RatFunc k))).IsIntegralElem a →
-      (V.1.valuation a < 1 ↔ W.1.valuation a < 1)) : V = W := by
-  have hOV : ∀ a : integralClosure k[X] F, (a : F) ∈ V.1 := fun a =>
-    integralClosure_le V hV a.2
-  have hOW : ∀ a : integralClosure k[X] F, (a : F) ∈ W.1 := fun a =>
-    integralClosure_le W hW a.2
-  have hPeq : places_P k V.1 = places_P k W.1 := by
-    ext a
-    rw [places_mem_P V.1 hOV, places_mem_P W.1 hOW]
-    exact h a a.2
-  have hinjp : Function.Injective (algebraMap k[X] (integralClosure k[X] F)) := by
-    intro f g hfg
-    have := congrArg (fun t : integralClosure k[X] F => (t : F)) hfg
-    exact (algebraMap (RatFunc k) F).injective.comp (IsFractionRing.injective k[X] (RatFunc k))
-      this
-  have hP0 : places_P k V.1 ≠ ⊥ := by
-    obtain ⟨p, _, hirr, hpV⟩ := places_exists_lt V hV
-    intro h0
-    have hmem : algebraMap k[X] (integralClosure k[X] F) p ∈ places_P k V.1 :=
-      (places_mem_P V.1 hOV _).mpr hpV
-    rw [h0, Ideal.mem_bot] at hmem
-    exact hirr.ne_zero (hinjp (by rw [hmem, map_zero]))
-  apply Subtype.ext
-  ext a
-  rw [places_char V.1 hOV hP0, places_char W.1 hOW (hPeq ▸ hP0), hPeq]
-
-end PlaceEq
-
 section Infty
 
 theorem places_twist_finite {k : Type*} [Field k] [CharZero k] {F : Type*} [Field F]

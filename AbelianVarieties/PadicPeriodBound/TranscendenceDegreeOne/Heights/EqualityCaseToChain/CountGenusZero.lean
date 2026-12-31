@@ -62,46 +62,6 @@ theorem eventually_pow_column_bounds : ∀ᶠ j in c.UU, ∀ X, X = c.sc 4 j * c
   rw [pow_zero, one_mul] at a
   rw [col, if_pos ((u.2.trans v).trans ((Nat.pow_le_pow_left a.le _).trans (Nat.pow_le_pow_right (by omega) (by have := c.lam_ge; omega))))]
   exact ⟨u.1, u.2.trans v⟩
-theorem count [Fact l.Prime] (En : Eng) (R : Rows) (s : Bse c p) (χ : s.Cut) {ϱ : ℕ} (T : GaloisSheetClassesAndTurns s.π s.lam ϱ) (hOne : s.π.One s.e s.i s.x (c.Q₀ ^ 4)) (u : s.Pure) (h : 0 < 2 * k * s.h.s2)
-    (h' : 4 * s.η ^ 2 ≤ 2 * k * s.h.s2) : ϱ ≤ 64 * card χ.J := by
-  obtain ⟨⟨-, two, kf, nea, chg, pr, spt⟩, eq, low, mv, chn, -⟩ := R
-  have kf := kf _ _ _ _ _ _ _ _ _ _ c p s
-  have nea := chg _ _ _ _ _ _ _ _ _ _ c p s χ (nea En.sec.2.2.2 _ _ _ _ _ _ _ _ _ _ c p s kf (two _ _ _ _ _ _ _ _ _ _ c p s) χ)
-  have spt := spt _ _ _ _ _ _ _ _ _ _ c p s ϱ T.toTrn χ kf
-  obtain ⟨D⟩ := chn _ _ _ _ _ _ _ _ _ _ c p s ϱ T χ kf u spt nea (eq _ _ _ _ _ _ _ _ _ _ c p s ϱ T.toTrn χ kf spt (pr _ _ _ _ _ _ _ _ _ _ c p s ϱ T χ kf hOne))
-    (low _ _ _ _ _ _ _ _ _ _ c p s ϱ T.toTrn χ kf spt) (mv _ _ _ _ _ _ _ _ _ _ c p s ϱ T.toTrn χ kf spt nea)
-  exact_mod_cast En.bar.2.2.2.2.2 _ _ _ _ _ c.g.m c.g.hK p _ _ l ϱ _ _ _ D h h'
-theorem loss {M C : ℕ} {C' y k s : ℝ} (m : 0 < M) (a : C' ≤ C) (y0 : 0 < y) (e : k = (8 * M * C + 1) * y) (b : 1 ≤ 2 * M * s) :
-    0 < 2 * k * s ∧ 4 * √(C' * y + 1 / (8 * M) * k) ^ 2 ≤ 2 * k * s := by
-  have m : (0 : ℝ) < M := Nat.cast_pos.2 m
-  have k0 : 0 < k := by rw [e]; positivity
-  have d : k / M ≤ 2 * k * s := (div_le_iff₀ m).2 (by nlinarith)
-  have f : C' * y ≤ k / M / 8 := by
-    rw [div_div, le_div_iff₀ (by positivity), e]; nlinarith [mul_le_mul_of_nonneg_right a (mul_pos y0 m).le]
-  have z := div_pos k0 m
-  rw [Real.sq_sqrt', show 1 / (8 * (M : ℝ)) * k = k / M / 8 by field_simp]
-  exact ⟨z.trans_le d, by rcases max_cases (C' * y + k / M / 8) 0 with h | h <;> linarith [h.1]⟩
-omit [NumberField K] in
-theorem zero [Fact l.Prime] {Φ : Raw K₀ n 0} (f : Φ.Fam l) {io : ℂ →+* ℂ_[p]} {z x} {e : TensorCoordinates₂ 0 δ ℤ} (U : Submodule (Φ.Kx io K z x) (TensorCoordinates₂ 0 δ (Φ.Kx io K z x))) {ρ : ℕ}
-    {γ : Fin ρ → Mx 0 ℤ_[l]} (hz : z ∈ Φ.T) (i : LinearIndependent ℤ_[l] fun t => act (γ t) e)
-    (m : (fun s => Φ.val io z x (Φ.deRhamFormOfTensor e s)) ∈ Submodule.span ℂ_[p] ((fun w s => (w s : ℂ_[p])) '' (U : Set (TensorCoordinates₂ 0 δ (Φ.Kx io K z x))))) :
-    ρ ≤ Module.finrank (Φ.Kx io K z x) U := by
-  rcases ρ.eq_zero_or_pos with rfl | r
-  · exact Nat.zero_le _
-  obtain ⟨s, hs⟩ := Function.ne_iff.1 (i.ne_zero ⟨0, r⟩)
-  obtain rfl : δ = 0 := by_contra fun d => (s ⟨0, by omega⟩).elim0
-  have u : ∀ s' : Fin (2 * 0) → Fin (0 + 0), s' = s := fun s' => funext fun a => a.elim0
-  have w : ∀ {S : Type} [CommRing S] (M : Mx 0 S) v, MumfordTateTateForms.slotwiseTensorAction (fun _ => M) v s = v s := fun M v =>
-    (Fintype.sum_eq_single s fun b n => (n (u b)).elim).trans (by rw [Finset.prod_eq_one fun a _ => a.elim0, one_mul])
-  have a := i.fintype_card_le_finrank
-  rw [Fintype.card_fin, Module.finrank_fintype_fun_eq_card, card_eq_one_iff.2 ⟨s, u⟩] at a
-  refine a.trans (Nat.pos_of_ne_zero fun o => hs ?_)
-  rw [Submodule.finrank_eq_zero.1 o, Submodule.span_eq_bot.2 (by rintro _ ⟨_, rfl, rfl⟩; rfl)] at m
-  have b : Φ.val io z x (Φ.deRhamFormOfTensor e s) = 0 := congrFun m s
-  rw [show Φ.deRhamFormOfTensor e s = fun _ => (e s : ℂ) from funext fun _ => by rw [deRhamFormOfTensor, w, pow_zero, one_mul], ← val_res f io hz] at b
-  have := (val_cst f io hz x _).symm.trans b
-  have : (e s : ℂ) = 0 := (map_eq_zero io).1 this
-  rw [Raw.act, w]; simpa using this
 end FJ
 
 end TranscendenceDegreeOne.E

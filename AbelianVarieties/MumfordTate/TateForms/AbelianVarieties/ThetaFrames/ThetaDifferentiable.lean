@@ -105,38 +105,9 @@ theorem frame_O₀ (h : Sieg Z) : Frame Z (O₀ Z) := by
   simp only [add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul, smul_eq_mul]
   rw [hs]; ring
 
-lemma top_block_mul (O M : Mat ℂ (g + g)) : top (O * M) = top O * M := by
-  ext i j; simp [top, Matrix.mul_apply]
-lemma bot_block_mul (O M : Mat ℂ (g + g)) : bot (O * M) = bot O * M := by
-  ext i j; simp [bot, Matrix.mul_apply]
-lemma ofReal_mulVec_ofReal (T : Mat ℝ n) (x : Fin n → ℝ) : cx T *ᵥ rc x = rc (T *ᵥ x) := by
-  funext i; simp [cx, rc, mulVec, dotProduct]
-
-theorem frameTranslate_mul (T : Mat ℝ (g + g)) (x f) : tx (O * cx T) x f = tx O (T *ᵥ x) f := by
-  funext b
-  simp only [tx, top_block_mul, bot_block_mul, ← mulVec_mulVec, ofReal_mulVec_ofReal]
-
 lemma ofReal_symplecticForm (x y : Fin (g + g) → ℝ) :
     ((RealAlternatingForm x y : ℝ) : ℂ) = fs (rc x) ⬝ᵥ sn (rc y) - sn (rc x) ⬝ᵥ fs (rc y) := by
   rw [RealAlternatingForm, dotProduct_symplecticMatrix_mulVec₂]; simp [dotProduct, fs, sn, rc]
-
-theorem frameTranslate_frameTranslate (h : Leg O) (x y f b) :
-    tx O x (tx O y f) b = ee (RealAlternatingForm y x / 2) * tx O (x + y) f b := by
-  have hl := top_bot_blocks_of_legendre_relation h (rc y) (rc x)
-  rw [← ofReal_symplecticForm] at hl
-  simp only [tx, ee, realCast_vector_add, mulVec_add]
-  set X := top O *ᵥ rc x
-  set Y := top O *ᵥ rc y
-  set P := bot O *ᵥ rc x
-  set Q := bot O *ᵥ rc y
-  rw [show Y + (X + b) = X + Y + b by abel]
-  rw [← mul_assoc, ← mul_assoc, ← Complex.exp_add, ← Complex.exp_add]
-  congr 2
-  simp only [add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_add]
-  rw [dotProduct_comm Y P] at hl
-  push_cast
-  linear_combination (1 / 2 : ℂ) * hl
-
 
 theorem frameTranslate_holomorphicTheta_zero (h : Sieg Z) (y x) : tx (O₀ Z) x (hth Z y) 0 = tr y (thetaConstantWithChar Z) x := by
   have hE := ofReal_symplecticForm y x
@@ -161,40 +132,6 @@ theorem frameTranslate_holomorphicTheta_zero (h : Sieg Z) (y x) : tx (O₀ Z) x 
 lemma mulVec_append_zero_left {m : ℕ} (M : Matrix (Fin m) (Fin (g + g)) ℂ) (p : Fin g → ℂ) :
     M *ᵥ Fin.append 0 p = (M.submatrix id (Fin.natAdd g)) *ᵥ p := by
   funext i; simp [mulVec, dotProduct, Fin.sum_univ_add, append_addNat_apply]
-
-theorem Frame.isSec (h : Frame Z O) (s : Sieg Z) {f} (hf : Differentiable ℂ f) :
-    IsSec Z fun x => tx O x f 0 := by
-  obtain ⟨hL, A, hA⟩ := h
-  set C := (bot O).submatrix id (Fin.natAdd g) with hC
-  refine ⟨fun p => cexp (-(1 / 2 : ℂ) * ((C *ᵥ p) ⬝ᵥ (A *ᵥ p))) * f (A *ᵥ p), ?_, fun x => ?_⟩
-  · have hlin : ∀ M : Mat ℂ g, Differentiable ℂ fun p : Fin g → ℂ => M *ᵥ p := fun M => by
-      refine differentiable_pi.2 fun i => ?_
-      simp only [mulVec, dotProduct]
-      fun_prop
-    have hd : Differentiable ℂ fun p : Fin g → ℂ => (C *ᵥ p) ⬝ᵥ (A *ᵥ p) := by
-      simp only [dotProduct]
-      exact Differentiable.fun_sum fun i _ =>
-        ((differentiable_pi.1 (hlin C)) i).mul ((differentiable_pi.1 (hlin A)) i)
-    exact ((hd.const_mul _).cexp).mul (hf.comp (hlin A))
-  · set p := NormalizedPeriodMatrix Z *ᵥ rc x with hp
-    set k := rc x - Fin.append 0 p with hk
-    have hPj : NormalizedPeriodMatrix Z *ᵥ Fin.append 0 p = p := by
-      rw [periodMatrix_mulVec_eq, firstHalf_append₂, secondHalf_append₂, mulVec_zero, zero_add]
-    have hTk : top O *ᵥ k = 0 := by
-      rw [hA, ← mulVec_mulVec, hk, mulVec_sub, hPj, ← hp, sub_self, mulVec_zero]
-    have hTj : top O *ᵥ Fin.append 0 p = A *ᵥ p := by rw [hA, ← mulVec_mulVec, hPj]
-    have hTx : top O *ᵥ rc x = A *ᵥ p := by rw [hA, ← mulVec_mulVec]
-    have hBx : bot O *ᵥ rc x = bot O *ᵥ k + C *ᵥ p := by
-      rw [hk, mulVec_sub, mulVec_append_zero_left, sub_add_cancel]
-    have hfk : fs k = rc (fs x) := by rw [hk, firstHalf_sub, firstHalf_append₂, sub_zero]; rfl
-    have hl := top_bot_blocks_of_legendre_relation hL k (Fin.append 0 p)
-    rw [hTk, hTj, firstHalf_append₂, secondHalf_append₂, zero_dotProduct, dotProduct_zero, sub_zero, zero_sub,
-      hfk] at hl
-    simp only [tx, add_zero]
-    rw [hBx, hTx, ← mul_assoc, ← Complex.exp_add]
-    congr 2
-    simp only [add_dotProduct, dotProduct_smul, smul_eq_mul]
-    linear_combination (1 / 2 : ℂ) * hl
 
 lemma periodMatrix_mulVec_ofReal_surjective (s : Sieg Z) (w : Fin g → ℂ) : ∃ x : Fin (g + g) → ℝ, NormalizedPeriodMatrix Z *ᵥ rc x = w := by
   obtain ⟨x₁, hx₁⟩ := (mulVec_surjective_iff_isUnit.mpr s.2.isUnit) fun i => (w i).im

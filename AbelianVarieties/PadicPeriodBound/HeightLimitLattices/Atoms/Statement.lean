@@ -121,8 +121,6 @@ def Slow (p : ∀ {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd], Setup 
   ∀ (R Kd : Type) [Fintype R] [DecidableEq R] [Fintype Kd] (P₀ T : ℕ → ℕ), Tendsto P₀ atTop atTop →
     Tendsto (fun j => Real.log (T j) / Real.log (P₀ j)) atTop (𝓝 1) → (∀ j, T j ≤ P₀ j) →
     ∃ b : ℕ → ℕ, Tendsto b atTop atTop ∧ ∀ S : Setup R Kd, S.P₀ = P₀ → S.T = T → (∀ j, S.J j ≤ b j + 1) → p S
-def LatticeSettingStatement : Prop := ∀ A : Arith, Degree A → Slow fun S => Nonempty (Arena A S)
-
 namespace Setup
 variable {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd] (S : Setup R Kd) {A : Arith}
 abbrev Hat (j : ℕ) := S.Ω j × ((Fin (S.J j) → Fin (S.N j)) × (Fin (S.J j) → ZMod (S.N j * S.P₀ j)))
@@ -160,8 +158,4 @@ structure BarLaws {Z : Zero A S.reg} (B : Bar Z) : Prop where
 end Setup
 
 def ValueAlongCurveStatement : Prop := ∀ A : Arith, Slow fun S => ∀ (Z : Zero A S.reg) (B : Bar Z), Setup.BarLaws B
-def AtomStatement₂ : Prop := ∀ (A : Arith) {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd] (S : Setup R Kd) (Z : Zero A S.reg)
-  (B : Bar Z), Setup.BarLaws B → ∀ r, ∃ k ∈ Z.K, B.φ.fam (fun _ => k) =
-    Setup.ptB B (Setup.lin (fun _ ω => (ω.2.2 0).val) (fun _ _ => Pi.single r 1) fun i => ptM _ i.2.2)
-
 end HeightLimitLattices

@@ -62,9 +62,6 @@ def isometricSubfieldHom {H : Subring (E₁ × K)} (hH : IsIsometricSubring H) (
   map_add' x y := fn_eq hH (show ((x : E₁) + y, fn H x + fn H y) ∈ H from
     H.add_mem (fn_mem (hD x x.2)) (fn_mem (hD y y.2)))
 
-theorem isometricSubfieldHom_apply {H : Subring (E₁ × K)} (hH : IsIsometricSubring H) (D : Subfield E₁)
-    (hD : ∀ x : E₁, x ∈ D → ∃ y : K, (x, y) ∈ H) (x : D) : isometricSubfieldHom hH D hD x = fn H x := rfl
-
 def isometricTotalHom {H : Subring (E₁ × K)} (hH : IsIsometricSubring H) (hD : ∀ x : E₁, ∃ y : K, (x, y) ∈ H) : E₁ →+* K where
   toFun x := fn H x
   map_one' := fn_eq hH (show ((1 : E₁), (1 : K)) ∈ H from H.one_mem)

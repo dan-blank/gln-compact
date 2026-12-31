@@ -20,8 +20,6 @@ theorem twistedCocycles_holds : Z_Cut p := SurfaceGroupCharacters.twistedCocycle
 omit [Fact p.Prime] in
 theorem largeOrderCharacters_holds : Chr_Cut := SurfaceGroupCharacters.largeOrderCharacters_surface
 omit [Fact p.Prime] in
-theorem leglessGraphSystems_Comm : Comm_Cut := OperatorCentralisers.commuting_elements_holds
-omit [Fact p.Prime] in
 theorem centraliserTheorem_holds₂ : CentraliserTheorem := OperatorCentralisers.centraliserTheorem_holds₃
 theorem leglessGraphSystems_Core : Core_Cut p := OperatorCentralisers.invariant_levels_core_holds p
 theorem leglessGraphSystems_Ult (h : FormStatement p) : Ult_Cut p := OperatorCentralisers.ult_of_openSubgroupFormulation p h

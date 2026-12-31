@@ -19,13 +19,6 @@ theorem exists_openSubgroup_forall_of_eventually_nhds_one (G1 : Subgroup (padicA
   rw [Subtype.ext hyσ] at hy
   exact htP σ hy
 
-theorem exists_openSubgroup_norm_cyclotomicChar_sub_one_lt : ∃ U : OpenSubgroup (padicAbsGaloisGroup p), ∀ σ ∈ U,
-    ‖((padicCyclotomicChar σ : ℤ_[p]ˣ) : ℤ_[p]) - 1‖ < 1 := by
-  have ho : IsOpen {σ : padicAbsGaloisGroup p | ‖((padicCyclotomicChar σ : ℤ_[p]ˣ) : ℤ_[p]) - 1‖ < 1} :=
-    isOpen_lt ((padicCyclotomicChar_cont.sub continuous_const).norm) continuous_const
-  obtain ⟨H, hH⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one ho (by simp)
-  exact ⟨H.toOpenSubgroup, fun σ hσ => hH hσ⟩
-
 section
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
   [T2Space F] [TotallyDisconnectedSpace F]

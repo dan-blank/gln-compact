@@ -65,12 +65,6 @@ theorem moduleCrossedHom_principal (s : Representation (ZMod p) Γ Y) (hs : HasO
   · simp only [map_mul, Module.End.mul_apply]; rw [show s w m = m from hw]
   · simp only [map_mul, Module.End.mul_apply, map_sub]; abel
 
-theorem fixed_of_fixed_by_generators {d : ℕ} (a : Fin d → Γ) (hD : (Subgroup.closure (Set.range a)).topologicalClosure = ⊤)
-    (s : Representation (ZMod p) Γ Y) (hs : HasOpenStabilizers p s) (m : Y) (h : ∀ i, s (a i) m = m) (u : Γ) : s u m = m := by
-  have := moduleCrossedHom_ext_of_dense a hD s _ (fun _ => 0) (moduleCrossedHom_principal s hs m)
-    ⟨IsLocallyConstant.const 0, fun y z => by simp⟩ (fun i => by simp [h i]) u
-  exact sub_eq_zero.1 this
-
 variable {d : ℕ} {a : Fin d → Γ} {ρ : Fin d → MonoidAlgebra (ZMod p) Γ}
 
 theorem H2_quot (sX : Representation (ZMod p) Γ X) (sY : Representation (ZMod p) Γ Y) (π : X →ₗ[ZMod p] Y)

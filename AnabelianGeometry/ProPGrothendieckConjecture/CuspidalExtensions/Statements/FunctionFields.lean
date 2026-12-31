@@ -23,20 +23,7 @@ def IsProPCurveGroup₂ (C : FunctionFieldGaloisData) (i : C.G →* E) : Prop :=
   ∃ (S : Finset (Place C.k C.M)) (b : Fin n → Place C.k C.M) (ε : ℕ → C.k) (π : (C.Ω ≃ₐ[C.M] C.Ω) →* F), AbsoluteGrothendieck.CurveSurfaceGroup.Eps p ε ∧ Grp p S π ∧
     IsCuspGeneratorFamily p ε S π b (fun c => M.S.c c (ofAdd 1)) ∧ ∀ γ, i (γ.restrictScalars C.L) = M.j (π γ)
 def IsImageOfCurveGroupOver (J : Subgroup B) : Prop := ∃ (C : FunctionFieldGaloisData) (i : C.G →* E), IsProPCurveGroup₂ M C i ∧ i.range = J.comap M.π.toMonoidHom
-def Lc {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (ρ : B →* Ω ≃ₐ[K] Ω) : Prop := ∀ v : Ideal (𝓞 K), v.IsMaximal → (p : 𝓞 K) ∈ v →
-  ∃ (w : Ideal (𝓞 Ω)) (J : Subgroup (Ω ≃ₐ[K] Ω)), w.IsMaximal ∧ w.comap (algebraMap (𝓞 K) (𝓞 Ω)) = v ∧ J.relIndex (w.inertia (Ω ≃ₐ[K] Ω)) ≠ 0 ∧ IsImageOfCurveGroupOver M (J.comap ρ)
 end
-def CurveOverPNextLevel : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω]
-  (ρ : B →* Ω ≃ₐ[K] Ω), 2 < 2 * g + n → Continuous ρ → Function.Surjective ρ → χ = (cy p K Ω).comp ρ → Lc M ρ →
-  ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E') (A : AddedCusp M (MonoidHom.id E) P E'), Lc A.N (ρ.comp M.π.toMonoidHom)
-def WeightsZeroOneGiveLocalCurve : Prop := ∀ (l : ℕ) [Fact l.Prime] (g n : ℕ) (k F E : Type) [Field k] [NumberField k] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (M : Mx (cy l k (AlgebraicClosure k)) g (n + 1) F E), l ≠ 2 → 1 < 2 * g + n →
-  (∀ (ι : AlgebraicClosure k →+* AbsoluteGrothendieck.L0.Qb l) (x : Fin (n + 1) → (AbsoluteGrothendieck.LocalLinesDensityOne.prG M.π.toMonoidHom l ι).rangeRestrict.ker),
-    (∀ c, (x c).1.1.1 = M.j (M.S.c c (ofAdd 1))) → AbsoluteGrothendieck.CrossedProductExtension.KernelHomologyHodgeTateZeroOne l (AbsoluteGrothendieck.LocalLinesDensityOne.prG M.π.toMonoidHom l ι).rangeRestrict ∧
-      AbsoluteGrothendieck.ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension l (AbsoluteGrothendieck.LocalLinesDensityOne.prG M.π.toMonoidHom l ι).rangeRestrict x) → Lc M (MonoidHom.id _)
-def ExistsCurveExtension : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), ∃ (F E : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : Pf F) (_ : Group E) (_ : TopologicalSpace E) (_ : Pf E)
-  (M : Mx (cy p ℚ (AlgebraicClosure ℚ)) 0 (n + 3) F E), ∀ J : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), IsClosed J.carrier → IsImageOfCurveGroupOver M J
 def TwoSurfaceGroupsLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n n' : ℕ) (P F : Type) [Group P] [TopologicalSpace P] [Pf P] [Group F] [TopologicalSpace F] [Pf F] (T : ProPSurfaceGroup p g n' P) (S : ProPSurfaceGroup p g n F)
   (φ : P →ₜ* F), ∃ u : ℤ_[p], (∀ i, φ (T.c i (ofAdd 1)) ∈ closure (Subgroup.normalClosure (Set.range fun i' => S.c i' (ofAdd 1)) : Set F)) →
     (∀ l m : F →ₜ* Multiplicative ℤ_[p], (∀ i t, l (S.c i t) = 1) → (∀ i t, m (S.c i t) = 1) → T.om (l ∘ φ) (m ∘ φ) = u * S.om l m) ∧
@@ -62,15 +49,4 @@ def FunctionFieldExtensionLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : �
 def FunctionFieldExtensionLemma1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
   (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (B' P E' : Type) [Group B'] [TopologicalSpace B'] [Pf B'] [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (r : B' →* E) (A : AddedCusp M r P E')
   (x : B'), 2 < 2 * g + n → r x = 1 → (∀ q, ∃ y, r y = M.j q ∧ x * y * x⁻¹ * y⁻¹ ∈ A.Z) → x ∈ A.Z
-def FunctionFieldExtensionLemma2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (B' P E' : Type) [Group B'] [TopologicalSpace B'] [Pf B'] [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (r : B' →* E) (A : AddedCusp M r P E')
-  (H : Subgroup E), 2 < 2 * g + n → Continuous r → r.range = H → (∀ x, r x = 1 → x ∈ A.Z) → IsImageOfCurveGroupOver A.N ⊤ →
-  ∃ (E'' : Type) (_ : Group E'') (_ : TopologicalSpace E'') (_ : Pf E'') (A' : AddedCusp M H.subtype P E''), IsImageOfCurveGroupOver A'.N ⊤
-def FunctionFieldExtensionLemma3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (J : Subgroup B), 2 < 2 * g + n → Continuous χ → (∃ x ∈ J, ¬ IsOfFinOrder (χ x)) → IsImageOfCurveGroupOver M J →
-  ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E') (A : AddedCusp M (J.comap M.π.toMonoidHom).subtype P E'), IsImageOfCurveGroupOver A.N ⊤
-def FunctionFieldExtensionLemma4 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (H : Subgroup E) (P E' P' E'' : Type) [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E']
-  [Group P'] [TopologicalSpace P'] [Pf P'] [Group E''] [TopologicalSpace E''] [Pf E''] (A : AddedCusp M H.subtype P E') (A' : AddedCusp M (MonoidHom.id E) P' E'') (α : P ≃ₜ* P'),
-  2 < 2 * g + n → IsAddedCuspEquivariantIso A A' Subtype.val ⊤ α → IsImageOfCurveGroupOver A.N ⊤ → IsImageOfCurveGroupOver A'.N H
 end ProPGrothendieck.CuspidalExtension

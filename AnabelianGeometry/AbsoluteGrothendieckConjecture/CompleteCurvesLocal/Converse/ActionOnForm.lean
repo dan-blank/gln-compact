@@ -92,8 +92,5 @@ theorem unramifiedSurfaceGroup_h2 : H2_Cut p := by
 
 variable (p) in
 theorem localTheoremConverse_holds₅ : LocalTheoremConverse p := localTheoremConverse_of_H2 p (unramifiedSurfaceGroup_h2 p)
-variable (p) in
-theorem existsCompleteCurveInstance_holds : ExistsCompleteCurveInstance p := existsCompleteCurveInstance_of_H2 p (unramifiedSurfaceGroup_h2 p)
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.Cv

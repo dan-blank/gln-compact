@@ -175,5 +175,4 @@ theorem sa_holds : SplittingFromCoveringToBlocks := by
       fun y t => (jr y).2 ((s'.2.1 y).1 ((jr _).1 t)), fun y => ⟨k y, (s'.2.1 y).2 y.2⟩, ⟨k, m, fun _ => rfl⟩, fun y => Subtype.ext ((jv _).trans (congrArg k (jv y).symm))⟩
   · have := congrArg Subtype.val (e y)
     simpa [jv] using this
-theorem sa_of (_ : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : SplittingFromCoveringToBlocks := sa_holds
 end ProPGrothendieck.VirtuallySolubleAction

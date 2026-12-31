@@ -98,79 +98,11 @@ theorem two_mul_T_le_P : 2 * T ≤ P := by
 theorem wP : w ≤ P := by have := h.two_mul_T_le_P; have := h.wT; omega
 theorem sq : P ^ 2 ≤ l ^ a := by
   rw [h.NP]; exact Nat.pow_le_pow_right (by have := h.wP; have := h.w8; omega) (by omega)
-theorem two_mul_P_le_pow : 2 * P ≤ l ^ a := le_trans (by have := h.wP; have := h.w8; nlinarith) h.sq
-theorem L1 : 1 ≤ Real.log (l ^ a : ℕ) := by
-  have : (8 : ℝ) ≤ (l ^ a : ℕ) := by exact_mod_cast (by have := h.wP; have := h.w8; have := h.two_mul_P_le_pow; omega : 8 ≤ l ^ a)
-  rw [Real.le_log_iff_exp_le (by linarith)]
-  linarith [Real.exp_one_lt_d9]
-theorem logP : Real.log (2 * P) ≤ Real.log (l ^ a : ℕ) :=
-  Real.log_le_log (by have : 0 < P := by have := h.wP; have := h.w8; omega
-                      positivity) (by exact_mod_cast h.two_mul_P_le_pow)
-theorem eight_le_w : (8 : ℝ) ≤ w := by exact_mod_cast h.w8
-theorem wT' : (w : ℝ) ≤ T := by exact_mod_cast h.wT
-theorem PT' : (P : ℝ) = T * w ^ 3 := by exact_mod_cast h.PT
-theorem cast_T_mul_w_le_P : (T : ℝ) * w ≤ P := by
-  have := h.eight_le_w; have := h.wT'
-  rw [h.PT']; exact mul_le_mul_of_nonneg_left (le_self_pow₀ (by linarith) three_ne_zero) (by linarith)
-theorem T_le : ((T : ℝ) + 1) * Real.log P ≤ T * w := by
-  have := h.eight_le_w; have := h.wT'; have := h.L9; have := h.cast_T_mul_w_le_P
-  have a1 : Real.log P ≤ Real.log (2 * P) := Real.log_le_log (by nlinarith) (by nlinarith)
-  have a2 : Real.log P ≤ w / 2 := by linarith [h.logP]
-  have := mul_le_mul_of_nonneg_left a2 (show 0 ≤ (T : ℝ) + 1 by positivity)
-  nlinarith
-theorem T_le' : ((T : ℝ) + 1) * Real.log (l ^ a : ℕ) ^ e ≤ P := by
-  have := h.eight_le_w; have := h.wT'; have := h.cast_T_mul_w_le_P
-  have := mul_le_mul_of_nonneg_left h.Le (show 0 ≤ (T : ℝ) + 1 by positivity)
-  nlinarith
-theorem m_le : (m : ℝ) ^ 2 ≤ c * P := by
-  have := h.eight_le_w; have := h.c_ge
-  have e : (P : ℝ) = (m * w) ^ 2 := by exact_mod_cast h.Pm
-  have : 1 ≤ c * w * w := by nlinarith
-  have := mul_le_mul_of_nonneg_left this (sq_nonneg (m : ℝ))
-  rw [e]; linarith
 theorem div {d : ℕ} (hd : d ≤ δ) : l ^ a / ϱ ^ d * ϱ ^ d = l ^ a ∧ P ^ 2 ∣ l ^ a / ϱ ^ d := by
   have k : ϱ ^ d * P ^ 2 ∣ l ^ a := by
     rw [h.NP, pow_add]
     exact Nat.mul_dvd_mul_right ((pow_dvd_pow_of_dvd h.ϱ_dvd d).trans (pow_dvd_pow _ hd)) _
   exact ⟨Nat.div_mul_cancel ((dvd_mul_right _ _).trans k), Nat.dvd_div_of_mul_dvd k⟩
-theorem count {x : ℕ} (k : (P : ℝ) / 3 ≤ (Nat.sqrt (2 * P) + x + 1 : ℝ) * Real.log (2 * P)) : (T : ℝ) * w ^ 2 ≤ x := by
-  have := h.eight_le_w; have := h.wT'
-  have s1 : Nat.sqrt (2 * P) ≤ 2 * (m * w) := by
-    rw [← Nat.sqrt_eq' (2 * (m * w))]
-    exact Nat.sqrt_le_sqrt (by rw [h.Pm]; nlinarith)
-  have e : T * w = m ^ 2 := Nat.eq_of_mul_eq_mul_right (show 0 < w ^ 2 by have := h.w8; positivity) (by
-    have a := h.PT; rw [h.Pm] at a; nlinarith)
-  have s2 : Nat.sqrt (2 * P) ≤ T * w ^ 2 := by
-    have := h.wm; have := h.w8
-    calc _ ≤ 2 * (m * w) := s1
-      _ ≤ m * (m * w) := by gcongr; omega
-      _ = _ := by rw [pow_two, ← mul_assoc T, e]; ring
-  have s3 : (Nat.sqrt (2 * P) : ℝ) ≤ T * w ^ 2 := by exact_mod_cast s2
-  have s4 : Real.log (2 * P) ≤ w / 9 := by linarith [h.logP, h.L9]
-  have s5 := k.trans (mul_le_mul_of_nonneg_left s4 (by positivity))
-  have s6 : (1 : ℝ) ≤ T * w ^ 2 := by nlinarith
-  have s7 : 3 * ((T : ℝ) * w ^ 2) * w ≤ (Nat.sqrt (2 * P) + x + 1 : ℝ) * w := by
-    have := h.PT'; nlinarith
-  have := le_of_mul_le_mul_right s7 (by linarith)
-  linarith
-theorem deep {x : ℕ} (hl : 0 < l) (k : x ≤ l ^ ((b + c₀) * ρ)) :
-    x * (P * Real.log (l ^ a : ℕ) ^ e) / ((m * w ^ 2 * (l ^ b) ^ ρ : ℕ) : ℝ) ^ 2 ≤ (l ^ (c₀ * ρ) : ℕ) / (w : ℝ) := by
-  have := h.eight_le_w
-  have m0 : (0 : ℝ) < m := by exact_mod_cast (by have := h.wm; have := h.w8; omega : 0 < m)
-  have e1 : (P : ℝ) = (m * w) ^ 2 := by exact_mod_cast h.Pm
-  have k' : (x : ℝ) ≤ (l ^ b) ^ ρ * l ^ (c₀ * ρ) := by
-    rw [add_mul, pow_add, pow_mul] at k; exact_mod_cast k
-  have q1 : (1 : ℝ) ≤ (l ^ b) ^ ρ := one_le_pow₀ (one_le_pow₀ (by exact_mod_cast hl))
-  have Le : Real.log (l ^ a : ℕ) ^ e ≤ w := by linarith [h.Le]
-  have L0 := pow_nonneg (zero_le_one.trans h.L1) e
-  generalize Real.log (l ^ a : ℕ) ^ e = Λ at *
-  push_cast
-  generalize ((l : ℝ) ^ b) ^ ρ = q at *
-  rw [div_le_div_iff₀ (by positivity) (by positivity), e1]
-  calc _ ≤ q * l ^ (c₀ * ρ) * ((m * w) ^ 2 * w) * w := by gcongr
-    _ = l ^ (c₀ * ρ) * ((m * w ^ 2) ^ 2 * (q * 1)) := by ring
-    _ ≤ l ^ (c₀ * ρ) * ((m * w ^ 2) ^ 2 * (q * q)) := by gcongr
-    _ = _ := by ring
 end Num
 
 end HeightLimitLattices.Sc

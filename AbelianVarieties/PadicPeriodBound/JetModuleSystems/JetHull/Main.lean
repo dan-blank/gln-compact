@@ -29,6 +29,4 @@ theorem ghostLift_holds : GhostComponentStatement := ghostStatement_holds basicL
   (shortVariables_inductionStep basicLawsStatement_holds oneLevelLaws_holds depthJetSum_laws_all variableFil_laws jetLines_holds lowPointNearlyNearest_holds)
 theorem atomStatement_holds : AtomStatement := atomStatement_of_atomSums atomSumsOnJointHats_holds oneLevelLaws_holds jetInduction_holds
 theorem registerStatement_unconditional : RegisterStatement := registerStatement_holds atomSumsOnJointHats_holds oneLevelLaws_holds jetValues_holds ghostLift_holds
-theorem hull : SyStmt ∧ JetSumStatement ∧ AtomSumsOnJointHats ∧ JetLimitLawsStatement ∧ JetWindowLimitStatement ∧ AtomStatement ∧ RegisterStatement := ⟨jetSystems_holds, depthJetSum_laws_all, atomSumsOnJointHats_holds, variableFil_laws, curveLimit_holds, atomStatement_holds, registerStatement_unconditional⟩
-
 end JetModuleSystems.U

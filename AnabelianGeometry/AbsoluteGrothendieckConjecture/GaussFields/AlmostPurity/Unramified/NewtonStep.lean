@@ -18,13 +18,7 @@ def addValuationIntegers : Subring N where
   zero_mem' := by simp [AddValuation.map_zero]
   neg_mem' {a} ha := by simpa [AddValuation.map_neg] using ha
 
-theorem mem_addValuationIntegers {z : N} : z ∈ addValuationIntegers v ↔ 0 ≤ v z := Iff.rfl
-
 theorem natCast_mem_addValuationIntegers (n : ℕ) : (n : N) ∈ addValuationIntegers v := addValuation_natCast_nonneg v n
-
-theorem valuation_le_of_eq_mul_integer {z w k : N} (hk : k ∈ addValuationIntegers v) (e : z = w * k) : v w ≤ v z := by
-  rw [e, AddValuation.map_mul]
-  exact le_add_of_nonneg_right hk
 
 theorem exists_pow_sub_pow_eq_sub_mul_integer {a b : N} (ha : a ∈ addValuationIntegers v) (hb : b ∈ addValuationIntegers v) (i : ℕ) :
     ∃ k ∈ addValuationIntegers v, a ^ i - b ^ i = (a - b) * k := by

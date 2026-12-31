@@ -15,8 +15,6 @@ theorem freeCover_interpolation_holds : InterpS_Cut p :=
 
 theorem surfaceDistributionOrderBound_holds : SurfaceDistributionOrderBound p := AbsoluteGrothendieck.SenOperatorClosedSurface.Final.orderBound_of_freeCover_interpolation p (freeCover_interpolation_holds p)
 
-theorem galois_surfaceSenTraceVanishing_holds : GaloisSurfaceSenTraceVanishing p := AbsoluteGrothendieck.SenOperatorClosedSurface.Final.galois_surfaceSenTraceVanishing_of_orderBound p (surfaceDistributionOrderBound_holds p)
-
 theorem surfaceSenConjOperatorsExist_unconditional : GaloisSurfaceSenConjOperatorsExist p := AbsoluteGrothendieck.SenOperatorClosedSurface.Final.surfaceSenConjOperatorsExist_holds p
 
 theorem galois_surfaceWeightTraceVanishing_holds : GaloisSurfaceWeightTraceVanishing p := AbsoluteGrothendieck.SenOperatorClosedSurface.Final.galois_surfaceWeightTraceVanishing_of_orderBound p (surfaceDistributionOrderBound_holds p)

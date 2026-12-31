@@ -8,8 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A)
 def fixedIntermediateField₆ {V V' : Subgroup X.F} (h : V' ≤ V) : IntermediateField (T.M V) T.KK :=
   Subfield.toIntermediateField (T.M V').toSubfield fun x => mem_fixedField_of_le₃ T h x.2
 
-theorem mem_fixedIntermediateField_iff {V V' : Subgroup X.F} (h : V' ≤ V) (z : T.KK) : z ∈ fixedIntermediateField₆ T h ↔ z ∈ T.M V' := Iff.rfl
-
 theorem towerGaloisHom_mem_fixingSubgroup_iff {V V' : Subgroup X.F} (h : V' ≤ V) (hV' : IsOpen (V' : Set X.F)) (d : ↥(T.D ⊓ V)) :
     towerGaloisHom T V d ∈ (fixedIntermediateField₆ T h).fixingSubgroup ↔ (d : X.F) ∈ V' := by
   rw [IntermediateField.mem_fixingSubgroup_iff]

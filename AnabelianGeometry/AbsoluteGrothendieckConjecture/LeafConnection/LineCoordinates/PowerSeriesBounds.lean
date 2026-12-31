@@ -16,9 +16,6 @@ theorem c1_bd_nn {ρ : ℝ} {f : PowerSeries CC} {K : ℝ} (h : coeffBoundedAtRa
 theorem c1_bd_mono {ρ : ℝ} {f : PowerSeries CC} {K L : ℝ} (h : coeffBoundedAtRadius ρ f K) (hl : K ≤ L) : coeffBoundedAtRadius ρ f L :=
   fun n => (h n).trans hl
 
-theorem c1_bd_neg {ρ : ℝ} {f : PowerSeries CC} {K : ℝ} (h : coeffBoundedAtRadius ρ f K) : coeffBoundedAtRadius ρ (-f) K :=
-  fun n => by simpa using h n
-
 theorem c1_bd_one (ρ : ℝ) : coeffBoundedAtRadius ρ (1 : PowerSeries CC) 1 := fun n => by
   rw [coeff_one]; split_ifs with h <;> simp [h]
 
@@ -109,10 +106,6 @@ theorem c1_sum_lt {ι : Type} (s : Finset ι) (x : ι → CC) {w K : ℝ} (hw : 
   Finset.sum_induction x (fun y => ‖y‖ * w < K)
     (fun _ _ ha hb => (c1_add_le hw (le_max_left _ _) (le_max_right _ _)).trans_lt (max_lt ha hb))
     (by simpa using hK) h
-
-theorem c1_bd_add {ρ : ℝ} (h0 : 0 ≤ ρ) {f g : PowerSeries CC} {K : ℝ} (hf : coeffBoundedAtRadius ρ f K) (hg : coeffBoundedAtRadius ρ g K) :
-    coeffBoundedAtRadius ρ (f + g) K := fun n => by
-  rw [map_add]; exact c1_add_le (by positivity) (hf n) (hg n)
 
 theorem c1_term {ρ : ℝ} (f g : PowerSeries CC) {i j n : ℕ} (h : i + j = n) :
     ‖coeff i f * coeff j g‖ * ρ ^ n = ‖coeff i f‖ * ρ ^ i * (‖coeff j g‖ * ρ ^ j) := by

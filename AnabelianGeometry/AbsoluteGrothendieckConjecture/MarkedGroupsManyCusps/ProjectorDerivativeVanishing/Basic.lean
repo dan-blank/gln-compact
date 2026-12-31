@@ -97,10 +97,6 @@ def cuspExponentFiberSum {g m k : ℕ} (y : (Fin (g * 2 + m) → ZMod (p ^ k)) �
     ℂ_[p] :=
   ∑ a ∈ Finset.univ.filter (fun a => handleExponents p a = b), y a
 
-theorem cuspExponentFiberSum_sum {g m k : ℕ} (y : (Fin (g * 2 + m) → ZMod (p ^ k)) → ℂ_[p]) :
-    ∑ b, cuspExponentFiberSum p y b = ∑ a, y a :=
-  Finset.sum_fiberwise _ _ _
-
 theorem cuspExponentFiberSum_ev {g m k : ℕ} (y : (Fin (g * 2 + m) → ZMod (p ^ k)) → ℂ_[p])
     (w : Fin (g * 2) → ℂ_[p]) :
     ∑ a, y a * ∏ i, w i ^ (a (ab m i)).val = ∑ b, cuspExponentFiberSum p y b * ∏ i, w i ^ (b i).val := by

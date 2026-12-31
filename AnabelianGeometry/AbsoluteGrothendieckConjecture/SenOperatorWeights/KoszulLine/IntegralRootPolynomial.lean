@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.KoszulLine.EulerOperator
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorWeights.EulerOperator.Exponentials
 
 namespace AbsoluteGrothendieck.OpenSubgroupModule.KoszulLine
 open Polynomial

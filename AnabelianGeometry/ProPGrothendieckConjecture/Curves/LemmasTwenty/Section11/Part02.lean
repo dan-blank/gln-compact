@@ -176,17 +176,4 @@ theorem exists_transfer_eq_killing_powers {H : Type} [Group H] [TopologicalSpace
   · obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective ξ
     obtain ⟨y, f⟩ := QuotientGroup.eq.1 m.symm
     exact ⟨y, (Jm y).trans (by simp [f])⟩
-omit fe hp in
-theorem killingClassNormLemma_holds : KillingClassNormLemma := by
-  intro p _ Y U r x n fe V le W _ e oV oW nW ⟨nV, ec, en⟩
-  have : CompactSpace U.toSubgroup := isCompact_iff_compactSpace.1 U.isClosed.isCompact
-  have : Pf U.toSubgroup := {}
-  obtain ⟨l, l1, l2, K, k1, k2, k3, k4⟩ := exists_transfer_eq_killing_powers fe (Subgroup.inclusion le) (IsOpenEmbedding.inclusion le (oV.preimage continuous_subtype_val)) W oW e ec n fun i g => by
-    have m : (g⁻¹ * x i ^ n i * g).1 ∈ Kx x n := Subgroup.le_topologicalClosure _ ⟨_, Subgroup.normalClosure_normal.conj_mem' _ (Subgroup.subset_normalClosure (Set.mem_range_self i)) g, rfl⟩
-    exact ⟨⟨_, nV m⟩, nW m, rfl, en _ m⟩
-  refine ⟨l, l1, fun d m => k4 d ?_, l2⟩
-  obtain ⟨g, a, b⟩ := Subgroup.topologicalClosure_minimal _ (Subgroup.map_mono (f := U.toSubgroup.subtype) (Subgroup.normalClosure_le_normal (Set.range_subset_iff.2 k3))) (U.isClosed.isClosedMap_subtype_val _ k2) m
-  exact (Subtype.ext b : g = Subgroup.inclusion le d) ▸ a
-omit fe hp in
-theorem killingClassNormLemma_proof : KillingClassNormLemma := killingClassNormLemma_holds
 end ProPGrothendieck.CurveTowers.T.K

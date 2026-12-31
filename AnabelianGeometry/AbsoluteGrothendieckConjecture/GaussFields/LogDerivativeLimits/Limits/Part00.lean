@@ -100,10 +100,6 @@ theorem logDerivLimitExists_thm_at (S : gaussFieldSetting p CC) (ε : ℕ → CC
   choose la hmem hla using hex
   exact ⟨la, hmem, hla⟩
 
-theorem logDerivLimitExists_thm : logDerivLimitExists := by
-  intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w
-  exact logDerivLimitExists_thm_at S ε r κ D P f rf ka w
-
 end AbsoluteGrothendieck.GaussFields.LogDerivativeLimits
 
 end

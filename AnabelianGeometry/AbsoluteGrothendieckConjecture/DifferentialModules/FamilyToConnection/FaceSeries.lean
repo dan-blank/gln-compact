@@ -25,8 +25,6 @@ theorem kill_dead_zero (f : PS m CC) : kill (dead (0 : Fin m → ℕ∞)) f = f 
   rintro j ⟨i, -, hi⟩
   simp at hi
 
-theorem sp_zero_eq_self (f : PS m CC) : sp (0 : Fin m → ℕ∞) f = f := by rw [sp_eq_kill_dead_face, kill_dead_zero]
-
 theorem kill_dead_top_kill_dead (a : Fin m → ℕ∞) (f : PS m CC) :
     kill (dead (⊤ : Fin m → ℕ∞)) (kill (dead a) f) = kill (dead (⊤ : Fin m → ℕ∞)) f := by
   classical

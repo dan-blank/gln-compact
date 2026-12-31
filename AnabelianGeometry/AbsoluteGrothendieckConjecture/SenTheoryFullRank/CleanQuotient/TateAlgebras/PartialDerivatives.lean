@@ -57,31 +57,6 @@ def polyradiusTateAlgebra₂.pd (i : σ) : polyradiusTateAlgebra₂ K σ r →+ 
 @[simp] theorem polyradiusTateAlgebra₂.val_pd_eq_pderiv (i : σ) (f : polyradiusTateAlgebra₂ K σ r) :
     (polyradiusTateAlgebra₂.pd i f).val = MvPowerSeries.pderiv (R := K) i f.val := rfl
 
-theorem polyradiusTateAlgebra₂.partialDeriv_mul₅ (i : σ) (f g : polyradiusTateAlgebra₂ K σ r) :
-    polyradiusTateAlgebra₂.pd i (f * g) = polyradiusTateAlgebra₂.pd i f * g + f * polyradiusTateAlgebra₂.pd i g := by
-  apply polyradiusTateAlgebra₂.ext
-  rw [polyradiusTateAlgebra₂.val_pd_eq_pderiv, polyradiusTateAlgebra₂.val_add, polyradiusTateAlgebra₂.val_mul, polyradiusTateAlgebra₂.val_mul, polyradiusTateAlgebra₂.val_mul,
-    polyradiusTateAlgebra₂.val_pd_eq_pderiv, polyradiusTateAlgebra₂.val_pd_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem polyradiusTateAlgebra₂.partialDeriv_C (i : σ) (c : K) : polyradiusTateAlgebra₂.pd i (polyradiusTateAlgebra₂.C c : polyradiusTateAlgebra₂ K σ r) = 0 := by
-  apply polyradiusTateAlgebra₂.ext
-  rw [polyradiusTateAlgebra₂.val_pd_eq_pderiv, polyradiusTateAlgebra₂.val_C, MvPowerSeries.pderiv_C, polyradiusTateAlgebra₂.val_zero]
-
-theorem polyradiusTateAlgebra₂.partialDeriv_smul (i : σ) (c : K) (f : polyradiusTateAlgebra₂ K σ r) :
-    polyradiusTateAlgebra₂.pd i (c • f) = c • polyradiusTateAlgebra₂.pd i f := by
-  rw [Algebra.smul_def, Algebra.smul_def, polyradiusTateAlgebra₂.partialDeriv_mul₅, polyradiusTateAlgebra₂.algebraMap_eq,
-    polyradiusTateAlgebra₂.partialDeriv_C, zero_mul, zero_add]
-
-theorem polyradiusTateAlgebra₂.norm_pd_le (i : σ) (f : polyradiusTateAlgebra₂ K σ r) : ‖polyradiusTateAlgebra₂.pd i f‖ ≤ ‖f‖ / r i := by
-  have hri : 0 < r i := posPolyradius.pos i
-  rw [polyradiusTateAlgebra₂.norm_def, polyradiusTateAlgebra₂.norm_def]
-  refine (mvPowerSeriesGaussNorm_le_iff posPolyradius.pos _ _
-    (div_nonneg (mvPowerSeriesGaussNorm_nonneg posPolyradius.pos _) hri.le)).2 fun I => ?_
-  rw [polyradiusTateAlgebra₂.val_pd_eq_pderiv]
-  exact (norm_coeff_pderiv_weighted_le i f.val I).trans
-    (div_le_div_of_nonneg_right (mvPowerSeriesGaussNorm_coeff_le posPolyradius.pos f _) hri.le)
-
 end
 
 end AbsoluteGrothendieck.SenFunctionGaussPoints.U

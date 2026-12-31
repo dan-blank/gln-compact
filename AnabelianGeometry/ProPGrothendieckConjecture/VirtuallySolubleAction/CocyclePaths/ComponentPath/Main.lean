@@ -133,5 +133,4 @@ theorem PA_of_BF_of_CY (bf : BoundedFunctionRingProperties) (cy : BoundedStepsSp
   have := directionSteps_map_cocycles_and_coboundaries (N := rs _ O) (ψ := δ.comp j) (χ := π.comp j) (fun k o => by obtain ⟨k, rfl⟩ := er.le o; exact ⟨(hr k).1, map_mul (r k), (hr k).2.2⟩) (cδ.comp cj) (c.comp cj) s'
     (pr (δ.comp j) (π.comp j) (cδ.comp cj) (c.comp cj) y (by simpa [sub_eq_zero] using t2) _ s') q
   exact ⟨this.1, fun c m => (this.2 c m).symm ▸ zero_mem _⟩
-theorem componentPath_of_separatingElement (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (cy : BoundedStepsSpanAndReadSplittings) : PathsCompose := PA_of_BF_of_CY h.1 cy
 end ProPGrothendieck.VirtuallySolubleAction

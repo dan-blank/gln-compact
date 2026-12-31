@@ -23,12 +23,6 @@ theorem mem_KY_iff (w : Fin R → PowerSeries D.K) :
   | add x y _ _ hx hy => exact ⟨add_mem hx.1 hy.1, fun r => by simp [hx.2 r, hy.2 r]⟩
   | smul a x _ hx => exact ⟨Submodule.smul_mem _ _ hx.1, fun r => by simp [hx.2 r]⟩
 
-theorem Kx_eq_zero_of_coeff_zero_one {w : Fin R → PowerSeries D.K} (hw : w ∈ D.Kx)
-    (h0 : ∀ i, PowerSeries.coeff 0 (w i) = 0 ∧ PowerSeries.coeff 1 (w i) = 0) : w = 0 := by
-  obtain ⟨xs, ws, he⟩ := D.eb
-  obtain ⟨C, -, hC⟩ := he.1.2.1
-  exact eig_zero _ C hC D.x w (((he.2.2.2.2 D.x).2.1 w).mp (Kx_le_eig D hw)).2 h0
-
 def gramSeriesBilinear : (Fin R → PowerSeries D.K) →ₗ[D.K] (Fin R → PowerSeries D.K) →ₗ[D.K] PowerSeries D.K :=
   LinearMap.mk₂ D.K (b0 D.Bm)
     (fun a b c => by simp only [b0, add_dotProduct])

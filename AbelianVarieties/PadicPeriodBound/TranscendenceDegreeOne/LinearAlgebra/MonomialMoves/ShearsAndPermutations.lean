@@ -87,8 +87,6 @@ theorem sh_comm (i : m.LettersInRange δ J) (i' : m'.LettersInRange δ J) (h : �
     Commute (m.sh B μ : Aff (LtJ g δ J) C S) (m'.sh B' μ') := by
   rw [Commute, SemiconjBy, sh_mul i i' fun x a y b => h x (by simp [a]) y (by simp [b]), sh_mul i' i fun x a y b => h x (by simp [a]) y (by simp [b]),
     add_comm (m.nil B μ)]
-theorem SignedMove.IsAdmissibleMove.left (o : (m ++ m').IsAdmissibleMove δ) (n : m ≠ []) : m.IsAdmissibleMove δ := ⟨n, (List.map_append ▸ o.2.1).of_append_left, fun x a =>
-  let ⟨p, q, r, s, t⟩ := o.2.2 x (by simp [a]); ⟨p, q, r, fun y b => s y (by simp [b]), t⟩⟩
 theorem SignedMove.IsAdmissibleMove.right (o : (m ++ m').IsAdmissibleMove δ) (n : m' ≠ []) : m'.IsAdmissibleMove δ := ⟨n, (List.map_append ▸ o.2.1).of_append_right, fun x a =>
   let ⟨p, q, r, s, t⟩ := o.2.2 x (by simp [a]); ⟨p, q, r, fun y b => s y (by simp [b]), t⟩⟩
 theorem fill_of_update {r r' : LetterRow g δ} {s a} (h : r'.1 s = none) (e : r.1 = Function.update r'.1 s (some a)) : fill μ r r' = μ a ∧ fill μ' r' r = 0 := by

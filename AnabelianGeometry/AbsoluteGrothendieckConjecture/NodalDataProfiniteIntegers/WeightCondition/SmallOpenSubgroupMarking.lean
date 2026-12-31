@@ -82,32 +82,5 @@ theorem quotient_map_conjNormal₂ {N : Subgroup π.ker} {EU : Subgroup E} {π1 
   let u0 : EU := ⟨((w : π.ker) : E), (q2 _).2 w.2⟩
   rw [← q9 w' (e * u0 * e⁻¹) (by rw [h]; rfl), MulAut.conjNormal_apply, ← q9 w u0 rfl, map_mul, map_mul, map_inv])
 
-theorem marking_of_normalizer_surjects (hp : p ≠ 2) (hπ : Continuous π) {N : Subgroup π.ker} (hN : IsOpenNormalInExtension p π N) {EU : Subgroup E}
-    {π1 : E2 →* Γ1} {Q : EU →* E2} {q : N →* π1.ker} (hQ : Quo p π N EU π1 Q q) {n : ℕ} {x : Fin n → π.ker}
-    (hMk : MkAll p π x) {g1 n1 : ℕ} {α β : Fin g1 → π1.ker} {y y' : Fin n1 → π1.ker} {cb : Fin n1 → Fin n}
-    {tb : Fin n1 → π.ker} (hL : ListsCuspDoubleCosets x N cb tb) (hI : Img x q cb tb y) (hP : ProP p π1.ker) (hM : MarkSys p α β y)
-    (hy : ∀ b : Fin n1, IsConj (y' b) (y b))
-    (hb : ∀ (b : Fin n1) (γ : E2), ∃ η : E2, π1 η = π1 γ ∧ η ∈ ExtensionNormaliser π1 (Cyc (y' b))) : CrossedProductExtension.IsMarkedExtension p π1 y := fun b => by
-  have ⟨_, _, _, q4, _, _, q7, q8, _, q10⟩ := hQ
-  have := ProfiniteSurfaceGroupLocal.TowerChain.as_cpt p hπ
-  have := ProfiniteSurfaceGroupLocal.TowerChain.as_cpt p q4
-  obtain ⟨uu, hu1, hu2⟩ := PuncturedLineInertia.proPPadicPowers_holds₂ p π1.ker (y b) hP
-  refine ⟨uu, hu1, hu2, fun h => ?_⟩
-  obtain ⟨e, rfl⟩ := q7 h
-  obtain ⟨t, ht⟩ := exists_conj_cusp_padicCyclotomicChar p hP hMk hN.1 q10.1 hL hI (e : E) (MulAut.conjNormal (Q e)) (quotient_map_conjNormal₂ hQ e) (hN.2 e) b
-    (fun b' t ht => by
-      obtain ⟨η, a1, a2⟩ := hb b (Q e)
-      obtain ⟨c, hc⟩ := isConj_iff.1 (hy b)
-      let a : π1.ker := ⟨Q e * c * η⁻¹, by
-        rw [MonoidHom.mem_ker, map_mul, map_mul, map_inv, a1, show π1 c = 1 from c.2]; group⟩
-      refine (cusp_eq_and_mem_cyc_of_mem_conj_cusp_groups p hp hP hM b' b t (a * c⁻¹) _ (fun h => (AbsoluteGrothendieck.CuspedSurfaceGroupWeights.CuspGroups₂.grp_cusp_max p hp hP hM b).1
-        ((map_eq_one_iff _ (MulAut.conjNormal (Q e)).injective).1 h)) ht ?_).1
-      rw [show a * c⁻¹ * y b * (a * c⁻¹)⁻¹ = a * y' b * a⁻¹ by rw [← hc]; group, mem_cyc_conj_iff_conj_mem_cyc]
-      convert ((MarkedGraphOfGroups.as_NE _ _).1 a2 _).1 (self_mem_procyclic (y' b)) using 1
-      refine Subtype.ext ?_
-      simp only [a, ← hc, Subgroup.coe_mul, Subgroup.coe_inv, MulAut.conjNormal_apply]
-      group) uu hu1 hu2
-  exact ⟨t, by rw [q8]; exact congrArg Subtype.val ht⟩
-
 end
 end AbsoluteGrothendieck.NodalCurveGraphOfGroups

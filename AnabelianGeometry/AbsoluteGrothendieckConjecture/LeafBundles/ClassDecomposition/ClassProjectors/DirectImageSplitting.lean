@@ -38,17 +38,6 @@ def directImageSplitting (N : leafBundle S L Y) (j : ℕ) (H' : Subgroup G) (hH 
       sectionFromDirectImage Y j (P.ρ σ w ∘ eqv.symm) = N.B.ρ ⟨σ, hH σ.2⟩ (sectionFromDirectImage Y j (w ∘ eqv.symm))) ∧
     splitsByClasses P
 
-theorem split_push (N : leafBundle S L Y) (hS : classSplittingTheorem) (hI : almostInvariantTheoremMonomial)
-    (hW : W4Norm S) (hT : S.taAreMonomialVariables) (hTT : openSubgroupLatticeActionStatement S) (j : ℕ) (H' : Subgroup G) (hH : H' ≤ N.H)
-    (hO : IsOpen (H' : Set G)) (hP : directImageBundle N j H' hH) : directImageSplitting N j H' hH := by
-  obtain ⟨act', hact, P, eqv, hm, hSB, ⟨la0, hb⟩, h1, h2, h3⟩ := hP
-  have hbase : baseFieldGroupSetting p Cp H' :=
-    ⟨Fact.out, inferInstance, inferInstance, inferInstance, S.norm_p, inferInstance⟩
-  have hstar := classProjector_star_restrict _ _ _ (star_thm Y act' hact) H'
-  have hinv : invariantsBoundAllOpenSubgroups (act'.comp H'.subtype) := invAll_thm Y hW hT hTT hI act' hact H' hO
-  exact ⟨act', hact, P, eqv, hm, hSB, ⟨la0, hb⟩, h1, h2, h3,
-    hS p Cp S.g H' _ (act'.comp H'.subtype) _ hbase hstar hinv P la0 hSB hb⟩
-
 end
 
 end AbsoluteGrothendieck.LeafBundles.ClassDecomposition

@@ -57,34 +57,5 @@ theorem kil_senOperator_apply (hp : p ≠ 2) (hN : ∀ σ : H0, ∀ r ∈ (Close
   intro y r hr
   exact (congrFun h1 (y, ⟨r, hr⟩)).symm
 
-theorem spd_jets_inter_of_PP_eq_zero (hF : PolyDifferenceFiniteDim p) (hG : GaloisActionStep p) (hL : DirectionalLeibnizRule p) (hQ : BidegreeSpanBasicFacts p) (hC : Ctx p ρ)
-    {T : Module.End ℂ_[p] (F → ℂ_[p])} (hT : IsSen p (ac p ρ) T) {V : Subgroup F} (hV : V.Normal)
-    (hVo : IsOpen (V : Set F)) (j n : ℕ) (K : Submodule ℂ_[p] (F → ℂ_[p]))
-    (hKT : ∀ f ∈ K, f ∈ Fn p (ac p ρ) → T f ∈ K)
-    (hKG : ∀ σ : padicInertiaSubgroup p, ∀ f ∈ K, (fun y => σ⁻¹ • f (ac p ρ σ y)) ∈ K)
-    (hP : ∀ f ∈ CuspQuotientBidegreeFunctionals p ρ V (TotalDegreeBelow j), PP T n f = 0) : Spd p ρ {f | f ∈ CuspQuotientBidegreeFunctionals p ρ V (TotalDegreeBelow j) ∧ f ∈ K} := by
-  obtain ⟨R, w, L, -, hLa, -, -⟩ := hL H0 F ρ hC T hT V hV hVo j
-  obtain ⟨-, -, -, -, -, -, -, -, polarization_condition, hsub⟩ := hQ H0 F ρ hC V hV hVo
-  obtain ⟨S, hS0⟩ := hsub (TotalDegreeBelow j)
-  have hm : ∀ f, f ∈ S ⊓ K ↔ f ∈ CuspQuotientBidegreeFunctionals p ρ V (TotalDegreeBelow j) ∧ f ∈ K := fun f => by rw [← hS0]; rfl
-  obtain ⟨hfn, S1, hS1, hS1e⟩ := hF H0 F ρ hC T hT V hV hVo (j + 1)
-  have hP1 : ∀ f ∈ S ⊓ K, f ∈ Pol p V (j + 1) := fun f hf => polarization_condition j ((hm f).1 hf).1
-  have hle : S ⊓ K ≤ S1 := fun f hf => by
-    have := hP1 f hf
-    rw [← hS1e] at this
-    exact this
-  have hfd : FiniteDimensional ℂ_[p] (S ⊓ K : Submodule ℂ_[p] (F → ℂ_[p])) := Submodule.finiteDimensional_of_le hle
-  obtain ⟨H, hHo, hH0, hst⟩ := hG H0 F ρ hC V hV hVo
-  obtain ⟨H', hH'o, hH', hsp⟩ := Top.eigenSpanSpannedByWeightVectors_holds p hC.1.1 F (ac p ρ) T hT (S ⊓ K) H hHo hfd
-    (fun f hf => (hfn f (hP1 f hf)).1)
-    (fun σ hσ f hf => (hm _).2 ⟨hst _ σ hσ f ((hm f).1 hf).1, hKG σ f hf.2⟩)
-    ((Top.semisimpleFallingFactorialCriterion_holds ℂ_[p] _ T n).2 (S ⊓ K) (fun f hf => (hm _).2 ⟨(hLa _ le_rfl f ((hm f).1 hf).1).1,
-      hKT f hf.2 (hfn f (hP1 f hf)).1⟩) fun f hf => hP f ((hm f).1 hf).1)
-  refine ⟨H', hH'o, hH'.trans hH0, fun f hf => Submodule.span_mono ?_ (hsp f ((hm f).2 hf))⟩
-  rintro f' ⟨h1, k, hk⟩
-  refine ⟨(hm f').1 h1, k, fun σ hσ y => ?_⟩
-  have := hk σ hσ y
-  rwa [ac, dif_pos σ.2] at this
-
 end
 end AbsoluteGrothendieck.FirstOrderJetsCompleteCurves.CuspsJetsWeights

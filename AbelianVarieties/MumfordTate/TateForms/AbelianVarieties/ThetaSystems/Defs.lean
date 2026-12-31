@@ -94,18 +94,6 @@ def Klein.Jets {K : IntermediateField ℚ ℂ} {ι : Type} [Fintype ι] {Rel} (�
     Θ.θ Θ.o z * pd k (pd l (Θ.θ Θ.o)) z - pd k (Θ.θ Θ.o) z * pd l (Θ.θ Θ.o) z
       = ∑ p, ∑ q, (H p q : ℂ) * (Θ.θ p z * Θ.θ q z)
 
-def IsTateMatrix {V A : Type} [AddCommGroup V] [Module ℝ V] [AddCommGroup A] (u : V →+ A)
-    (b : Fin n → V) (l : ℕ) [Fact l.Prime] (φ : A → A) (R : Matrix (Fin n) (Fin n) ℤ_[l]) : Prop :=
-  ∀ (ν : ℕ) (j : Fin n), φ (u (((l : ℝ) ^ ν)⁻¹ • b j))
-    = u (((l : ℝ) ^ ν)⁻¹ • ∑ i, (PadicInt.toZModPow ν (R i j)).val • b i)
-
-def TateForms {V A : Type} [AddCommGroup V] [Module ℝ V] [AddCommGroup A] (u : V →+ A)
-    (b : Fin n → V) {G : (ℂ ≃+* ℂ) → Prop} (φ : ∀ σ, G σ → A →+ A) (l : ℕ) [Fact l.Prime] (k : ℕ) :
-    Set ((Fin (2 * k) → Fin n) → ℚ_[l]) :=
-  {e | ∃ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F ∧ ∀ σ (h : G σ), (∀ z ∈ F, σ z = z) →
-    ∀ R, IsTateMatrix u b l (φ σ h) R →
-      FormFixed (R.map (↑)) (((cyclotomicCharacter ℂ l σ : ℤ_[l]ˣ) : ℤ_[l]) : ℚ_[l]) e}
-
 noncomputable def padicSpan {J : Type} (W : Submodule ℚ (J → ℚ)) (l : ℕ) [Fact l.Prime] :
     Submodule ℚ_[l] (J → ℚ_[l]) :=
   Submodule.span ℚ_[l] ((fun w i => ((w i : ℚ) : ℚ_[l])) '' (W : Set (J → ℚ)))

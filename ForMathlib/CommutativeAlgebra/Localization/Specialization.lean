@@ -60,19 +60,10 @@ theorem exists_algHom (hxy : SpecializesOver R x y) :
   calc φ _ = φ (π (X i)) := congrArg φ (Subtype.ext (aeval_X x i).symm)
     _ = y i := (AlgHom.liftOfSurjective_apply ..).trans (aeval_X y i)
 
-theorem algebraicIndependent (hxy : SpecializesOver R x y) (hy : AlgebraicIndependent R y) :
-    AlgebraicIndependent R x :=
-  algebraicIndependent_iff.2 fun q hq => hy.eq_zero_of_aeval_eq_zero q (hxy q hq)
-
 theorem _root_.RingHom.map_aeval_int {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤ A]
     [Algebra ℤ B] (φ : A →+* B) (x : τ → A) (P : MvPolynomial τ ℤ) :
     φ (MvPolynomial.aeval x P) = MvPolynomial.aeval (φ ∘ x) P := by
   rw [map_aeval, RingHom.ext_int (φ.comp _) (algebraMap ℤ B)]
   rfl
-
-theorem _root_.RingHom.map_aeval_rat {A B : Type*} [CommRing A] [CommRing B] [Algebra ℚ A]
-    [Algebra ℚ B] (φ : A →+* B) (x : τ → A) (P : MvPolynomial τ ℚ) :
-    φ (MvPolynomial.aeval x P) = MvPolynomial.aeval (φ ∘ x) P :=
-  P.comp_aeval_apply x φ.toRatAlgHom
 
 end SpecializesOver

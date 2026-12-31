@@ -35,8 +35,6 @@ def gaussFieldAbs : AbsoluteValue (tateGaussField C' g ρ) ℝ := fracGaussAbsol
 
 instance tateGaussField_normedField : NormedField (tateGaussField C' g ρ) := (gaussFieldAbs (C' := C') ρ).toNormedField
 
-theorem tateGaussField_norm_eq_gaussFieldAbs (x : tateGaussField C' g ρ) : ‖x‖ = gaussFieldAbs (C' := C') ρ x := rfl
-
 theorem norm_algebraMap_tateGaussField_eq_gaussNorm (f : polyradiusTateAlgebra C' g ρ) :
     ‖algebraMap (polyradiusTateAlgebra C' g ρ) (tateGaussField C' g ρ) f‖ =
       polyradiusGaussNorm ρ (f : MvPowerSeries (Fin g) C') := by

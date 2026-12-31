@@ -86,35 +86,5 @@ theorem r1_pt_forms (hEx : MarkedGroupDataExist₂ p) {X : Ctx p} {M M' : Mod X}
   simp only [Equiv.apply_symm_apply] at h3
   exact hind.injective h3
 
-theorem r1_ab_npow {X : Ctx p} (M : Mod X) {w : X.F} (hw : w ∈ M.V) (n : ℕ) :
-    M.ab (w ^ n) = n • M.ab w := by
-  obtain ⟨-, -, act, c, up, U, hP, -, -⟩ := M.ex
-  have hab : ∀ i, IsHom p M.V fun y => M.ab y i := hP.2.2.1
-  have h1 : M.ab 1 = 0 := by
-    funext i
-    have h := (hab i).2 1 M.V.one_mem 1 M.V.one_mem
-    rw [one_mul] at h
-    exact left_eq_add.mp h
-  induction n with
-  | zero => rw [pow_zero, zero_nsmul, h1]
-  | succ n ih =>
-    funext i
-    have h2 := (hab i).2 _ (M.V.pow_mem hw n) _ hw
-    simp only at h2
-    rw [pow_succ, h2, ih, succ_nsmul]
-    rfl
-
-theorem r1_lift {X : Ctx p} {M M' : Mod X} (k' : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M.IsModPowerKernel k' M'.V)
-    (hπ : ∀ w ∈ M'.V, M.ab w = π (M'.ab w)) (b : M.B) : ∃ a : M'.B, π a = ((p : ℤ_[p]) ^ k') • b := by
-  obtain ⟨w, hw, hwb⟩ := r1_onto M b
-  have h1 : M.ab (w ^ (p ^ k')) = ((p : ℤ_[p]) ^ k') • b := by
-    rw [r1_ab_npow M hw, hwb]
-    funext i
-    simp [nsmul_eq_mul]
-  have h2 : w ^ (p ^ k') ∈ M'.V := (hV _).2 ⟨M.V.pow_mem hw _, fun i => by
-    rw [h1]
-    exact ⟨b i, by simp⟩⟩
-  exact ⟨M'.ab (w ^ (p ^ k')), by rw [← hπ _ h2, h1]⟩
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.R1

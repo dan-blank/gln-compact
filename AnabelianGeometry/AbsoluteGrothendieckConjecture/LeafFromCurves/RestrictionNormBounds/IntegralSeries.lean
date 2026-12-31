@@ -38,9 +38,6 @@ theorem radii_above [IsAlgClosed Cp] {p : ℕ} [Fact p.Prime] (hp : ‖(p : Cp)�
       (pow_le_pow_iff_left₀ hM0 ha0 (by omega : m ≠ 0)).1 (by rw [hna]; linarith)
     exact (le_max_left _ _).trans this
 
-theorem radPow_one {g : ℕ} (t : Fin g →₀ ℕ) : t.prod (fun (_ : Fin g) (k : ℕ) => (1 : ℝ) ^ k) = 1 := by
-  simp
-
 theorem radPow_le {g : ℕ} {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ ≤ 1) {t : Fin g →₀ ℕ} (ht : t ≠ 0) :
     t.prod (fun (_ : Fin g) (k : ℕ) => ρ ^ k) ≤ ρ := by
   rw [Finsupp.prod_pow, Finset.prod_pow_eq_pow_sum]

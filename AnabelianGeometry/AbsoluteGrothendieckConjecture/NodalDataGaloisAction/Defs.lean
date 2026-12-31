@@ -65,13 +65,6 @@ def Keeps (ε : ℕ → Qb p) (δ : GaloisNodalDatum p Γ S) (δ' : GaloisNodalD
         δ.h (S.vo e) * κ (Sum.inl (e, false)) (s * γ * s⁻¹) - chG p s * δ.θ e γ = (chG p γ - 1) * m
 def GaloisNodalDatum.Par (δ : GaloisNodalDatum p Γ S) (v : Fin (S.r + 1)) (c : S.Fa v) (z : (δ.X v).M) : Prop :=
   IsUnif ((δ.X v).b c) z ∧ ∀ γ ∈ δ.core, ∀ hv : (δ.act γ).σ v = v, (δ.act γ).ψ v v hv z = z
-def GaloisNodalDatum.IsTwistedLogPoint (ε : ℕ → Qb p) (δ : GaloisNodalDatum p Γ S) : Prop :=
-  (∀ v : Fin (S.r + 1), FunctionFieldAdelesRiemannRoch.gen (Qb p) (δ.X v).M = S.gv v ∧ Function.Injective (δ.X v).b ∧
-    ∀ z : (δ.X v).M, IsOpen {γ : Γ | ∃ hv : (δ.act γ).σ v = v, (δ.act γ).ψ v v hv z = z}) ∧
-  (∀ s t : Γ, δ.act (s * t) = (δ.act t).trans (δ.act s)) ∧ IsOpen δ.core ∧
-  (∀ e : Fin k, δ.Par _ (S.ft e) (δ.s _ (S.ft e)) ∧ δ.Par _ (S.fo e) (δ.s _ (S.fo e)) ∧
-    ContinuousOn (δ.θ e) δ.core ∧ ∀ γ ∈ δ.core, ∀ η ∈ δ.core, δ.θ e (γ * η) = δ.θ e γ + chG p γ * δ.θ e η) ∧
-  ∀ s : Γ, Keeps ε δ δ s (δ.act s)
 def IsMor (ε : ℕ → Qb p) (δ : GaloisNodalDatum p Γ S) (δ' : GaloisNodalDatum p Γ S') (μ : Mor δ.X δ'.X) : Prop :=
   Keeps ε δ δ' 1 μ ∧ ∀ s : Γ, (δ.act s).trans μ = μ.trans (δ'.act s)
 
@@ -86,11 +79,5 @@ def RealizesGaloisNodalDatum (A : Grd π.ker S) (C : Cvs A.gr) (ε : ℕ → Qb 
     ∃ hw : (δ.act (π e)).σ v = w, ∀ z : (C v).M, ψ w (B z) = (δ.act (π e)).ψ v w hw (ψ v z)) ∧
   ∀ e : Fin k, IsThicknessCharacter C ε δ.h (S.ft e) (S.fo e) (A.t e) ((ψ _).symm (δ.s _ (S.ft e))) ((ψ _).symm (δ.s _ (S.fo e)))
     fun γ : E => δ.θ e (π γ)
-def Mor.di {A : Grd π.ker S} {A' : Grd π'.ker S'} (C : Cvs A.gr) (C' : Cvs A'.gr) {X : Fam p S} {X' : Fam p S'}
-    (ψ : ∀ v : Fin (S.r + 1), (C v).M ≃+* (X v).M) (ψ' : ∀ v : Fin (S'.r + 1), (C' v).M ≃+* (X' v).M)
-    (μ : Mor X X') : GraphFieldBijection C C' where
-  I := ⟨μ.σ, μ.τ, μ.hvx, μ.hfl⟩
-  ψ v := ((ψ v).trans (μ.ψ v (μ.σ v) rfl)).trans (ψ' (μ.σ v)).symm
-
 end
 end AbsoluteGrothendieck.MarkedExtensionEquivalence

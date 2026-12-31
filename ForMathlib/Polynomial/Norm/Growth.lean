@@ -1,4 +1,3 @@
-import ForMathlib.Complex.Holomorphic.Cauchy
 import ForMathlib.Polynomial.Multivariate.TotalDegree
 import ForMathlib.Polynomial.Norm.RootBound
 later_mathlib
@@ -6,30 +5,6 @@ later_mathlib
 namespace MvPolynomial
 
 variable {σ : Type*} [Fintype σ]
-
-theorem exists_norm_eval_le_mul_one_add_norm_pow (P : MvPolynomial σ ℂ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ ξ, ‖eval ξ P‖ ≤ C * (1 + ‖ξ‖) ^ P.totalDegree := by
-  refine ⟨∑ a ∈ P.support, ‖P.coeff a‖ + 1, by positivity, fun ξ ↦ ?_⟩
-  have term (a) (ha : a ∈ P.support) : ∏ i, ‖ξ i‖ ^ a i ≤ (1 + ‖ξ‖) ^ P.totalDegree :=
-    calc _ ≤ ∏ i, (1 + ‖ξ‖) ^ a i := by grw [norm_le_pi_norm, ← le_add_of_nonneg_left zero_le_one]
-      _ = (1 + ‖ξ‖) ^ a.degree := by rw [Finset.prod_pow_eq_pow_sum, Finsupp.degree_eq_sum]
-      _ ≤ _ := pow_le_pow_right₀ (by simp) (le_totalDegree ha)
-  calc ‖eval ξ P‖ ≤ ∑ a ∈ P.support, ‖P.coeff a‖ * ∏ i, ‖ξ i‖ ^ a i := by
-        simpa [eval_eq'] using norm_sum_le P.support fun a ↦ P.coeff a * ∏ i, ξ i ^ a i
-    _ ≤ (∑ a ∈ P.support, ‖P.coeff a‖) * (1 + ‖ξ‖) ^ P.totalDegree := by
-        rw [Finset.sum_mul]
-        gcongr with a ha
-        exact term a ha
-    _ ≤ _ := by grw [← zero_le_one, add_zero]
-
-theorem IsHomogeneous.exists_norm_eval_le_mul_norm_pow {P : MvPolynomial σ ℂ} {d : ℕ}
-    (hP : P.IsHomogeneous d) :
-    ∃ C : ℝ, ∀ x, ‖eval x P‖ ≤ C * ‖x‖ ^ d := by
-  refine ⟨∑ α ∈ P.support, ‖P.coeff α‖, fun x ↦ ?_⟩
-  have sup : ‖eval x P‖ ≤ (∑ α ∈ P.support, ‖P.coeff α‖) * (⨆ i, ‖x i‖) ^ d :=
-    (NormedField.toAbsoluteValue ℂ).eval_mvPolynomial_le hP x
-  grw [sup, Real.iSup_le (norm_le_pi_norm x) (norm_nonneg x)]
-  exact Real.iSup_nonneg fun i ↦ norm_nonneg _
 
 open MeasureTheory UnitAddTorus in
 theorem norm_coeff_mul_pow_le {P : MvPolynomial σ ℂ} {ρ B : ℝ} (hρ : 0 ≤ ρ)

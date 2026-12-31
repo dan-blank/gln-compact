@@ -84,15 +84,6 @@ def charExtension (hbT : b ∉ T) (hpb : p • b ∈ T) (f : Multiplicative T �
     · rw [toAdd_mul, AddSubgroup.coe_add, AddSubgroup.coe_add, add_smul, ← hx, ← hy]
       abel
 
-lemma charExtension_T (hbT : b ∉ T) (hpb : p • b ∈ T) (f : Multiplicative T →* G) (α : G)
-    (hα : α ^ p = f (Multiplicative.ofAdd (⟨p • b, hpb⟩ : T))) (t : T) :
-    charExtension T b hbT hpb f α hα
-      (Multiplicative.ofAdd (⟨t, AddSubgroup.mem_sup_left t.2⟩ : supZmultiples T b)) =
-      f (Multiplicative.ofAdd t) := by
-  show charExtensionFun T b f α _ = _
-  rw [charExtensionFun_wd T b hbT hpb f α hα _ t 0 (by simp)]
-  simp
-
 lemma charExtension_apply (hbT : b ∉ T) (hpb : p • b ∈ T) (f : Multiplicative T →* G) (α : G)
     (hα : α ^ p = f (Multiplicative.ofAdd (⟨p • b, hpb⟩ : T)))
     (x : supZmultiples T b) (t : T) (k : ℤ) (htk : (t : A) + k • b = x) :

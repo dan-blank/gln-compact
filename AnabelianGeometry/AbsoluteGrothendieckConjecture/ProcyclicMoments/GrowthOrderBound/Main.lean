@@ -12,7 +12,5 @@ variable (p : ℕ) [Fact p.Prime]
 theorem o_of_o2 (h2 : CoeffModCyclotomicShiftBound p) : AbsoluteGrothendieck.ScaledProcyclicMoments.OrderOneCellMassBound p :=
   o_of_cuts p (O1 p) (O1b p) h2 (O3 p) (O4 p)
 
-theorem o_main : AbsoluteGrothendieck.ScaledProcyclicMoments.OrderOneCellMassBound p := o_of_o2 p (o2_main p)
-
 end
 end AbsoluteGrothendieck.ScaledProcyclicMoments.O

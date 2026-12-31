@@ -245,8 +245,4 @@ def HullPointPropertyXi : Prop := AllH fun h => h.Nms → h.Hul → h.HullReadin
 def HullProductStatement : Prop := AllH fun h => h.Nms → h.CvG → h.Hul → h.HullReadingLaws → h.Prd
 def HullShortStatement : Prop := AllH fun h => h.Nms → h.CvG → h.Hul → h.Sho
 def HullPointSecondProperty : Prop := AllH fun h => h.Nms → h.CvG → h.Hul → h.HullReadingLaws → h.OLaw
-def StarredAtomStatement : Prop := AllH fun h => h.Nms → h.Hul → h.HullReadingLaws → h.OLaw → h.Star
-def HullConclusion : Prop := AllH fun h => h.Nms → h.Hul → h.HullReadingLaws → h.Prd → h.AllB fun B => B.End
-def HullPointThirdProperty : Prop := AllH fun h => h.Nms → h.Hul → h.HullReadingLaws → h.Prd → h.Sho → h.AllB fun B => B.End → B.Var
-
 end TranscendenceDegreeOne.E

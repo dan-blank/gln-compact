@@ -11,5 +11,4 @@ def UnramifiedLayerBySimpleRoot : Prop := T1.ForallSurfaceTower fun p _ X => ∀
   adjoin (Qb p) (insert η (fx (Qb p) X.T.af U)) = fx (Qb p) X.T.af O
 def S3 : Prop := T1.ForallSurfaceTower fun p _ X => ∀ w (U : OpenSubgroup X.P) (O : Subgroup X.P) s, NormalizedValueCondition p w → IsClosed (O : Set X.P) → O ≤ U → X.TowerInertiaSet w ∩ U ⊆ O → IsSmoothWithCoordinate w X.D (fx _ X.T.af U) s → IsSmoothWithCoordinate w X.D (fx _ X.T.af O) s
 def SU : Prop := T1.ForallSurfaceTower fun p _ X => ∀ w y (U O : OpenSubgroup X.P), LiesOverDiscBoundary p w y → U.toSubgroup.Normal → B.ProPQuotientKernel p U.toSubgroup ≤ O → O ≤ U → ∃ s, IsSmoothWithCoordinate w X.D (fx _ X.T.af O) s
-def OfW : Prop := S1 ∧ (H4 → UnramifiedLayerBySimpleRoot ∧ (CurvesPositiveChar.D0 → Z.TowerLayersStatement → S1 → S2)) ∧ (UnramifiedLayerBySimpleRoot → D.SL → S3) ∧ (S2 → S3 → inertiaFieldSmoothClause ∧ (InertiaFieldSmooth → B.ST → SU))
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

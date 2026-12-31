@@ -31,7 +31,6 @@ theorem levelKernelGroupsProperty_holds : LevelKernelGroupsProperty p := Maximal
 theorem invertedEdgeVanishes_holds : InvertedEdgeVanishes p := CharacterCounting₂.invertedEdgeVanishes_of_levelTrees p (levelTrees_holds p) (oneCuspOpenSubgroup_holds p) (levelKernelGroupsProperty_holds p)
 theorem levelTreeComparison_A : A_Cut p := CharacterCounting₂.rank_lower_bound_of_levelTrees p (levelTrees_holds p) (oneCuspOpenSubgroup_holds p) (levelKernelGroupsProperty_holds p) (levelTreeComparison_Exa p)
 theorem levelTreeComparison_B : B_Cut p := CharacterCounting₂.rank_upper_bound_of_levelTrees p (levelTrees_holds p) (oneCuspOpenSubgroup_holds p) (levelKernelGroupsProperty_holds p) (invertedEdgeVanishes_holds p)
-theorem levelTreeComparison_G : G_Cut p := Ch.level_graph_properties_of_levelTrees (levelTrees_holds p) (oneCuspOpenSubgroup_holds p) (invertedEdgeVanishes_holds p)
 theorem levelTreeComparison_Fld : Fld_Cut p := Fd.fd_top p (oneCuspOpenSubgroup_holds p) (levelKernelGroupsProperty_holds p) (twistedConjugationAction_holds₂ p) (invertedEdgeVanishes_holds p)
 theorem levelTreeComparison_Eq : Eq_Cut p :=
   Ch.equality_case_of_rank_bounds (levelTrees_holds p) (oneCuspOpenSubgroup_holds p) (twistedConjugationAction_holds₂ p) (invertedEdgeVanishes_holds p) (levelTreeComparison_A p) (levelTreeComparison_B p) (levelTreeComparison_Fld p)

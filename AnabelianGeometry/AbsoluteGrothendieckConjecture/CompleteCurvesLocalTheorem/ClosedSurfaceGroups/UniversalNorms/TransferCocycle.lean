@@ -42,8 +42,6 @@ theorem mem_abModPowKernel_iff {X : Ctx p} (M : Mod X) (j : ℕ) (v : X.F) :
 theorem fx4_Vk_isModPowerKernel {X : Ctx p} (M : Mod X) (j : ℕ) : M.IsModPowerKernel j (abModPowKernel M j) := fun v => by
   rw [mem_abModPowKernel_iff]; simp only [pow_dvd_iff_toZModPow_eq_zero₃]
 
-theorem abModPowKernel_le {X : Ctx p} (M : Mod X) (j : ℕ) : abModPowKernel M j ≤ M.V := fun _ hv => hv.1
-
 theorem isOpen_abModPowKernel {X : Ctx p} (M : Mod X) (j : ℕ) : IsOpen (abModPowKernel M j : Set X.F) := by
   have hS : IsOpen (⋂ i, {v : M.V | PadicInt.toZModPow j (M.ab v i) = 0}) :=
     isOpen_iInter_of_finite fun i =>

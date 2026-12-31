@@ -173,6 +173,4 @@ theorem normalSubgroupsOfBigGroup_holds : NormalSubgroupsOfBigGroup := by
   rw [MonoidHom.range_comp, Subgroup.range_subtype] at this
   exact scalar_of_normal_finite_mod_scalars ρ hr hb hp N
 
-theorem normalSubgroupsOfBigGroup_of_hypothesis (_zp : PowersReducibleOfScalarOpenSubgroup) : NormalSubgroupsOfBigGroup := normalSubgroupsOfBigGroup_holds
-
 end ProPGrothendieck.HyperbolicCurves

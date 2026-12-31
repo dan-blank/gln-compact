@@ -67,16 +67,6 @@ theorem nagataSubstitution_lemma9 {k : Type*} [Field k] {g : ℕ} (f : MvPolynom
   intro i
   cases i using Fin.cases <;> simp [nagataPolySubst, nagataAlgHom, Fin.succ_ne_zero]
 
-theorem nagataSubstitution_lemma3 : nagataUnitCoeff.{u} := by
-  intro S _ _ hnil g q hq
-  set f := map (IsLocalRing.residue S) q with hf
-  have fne : f ≠ 0 := hq
-  refine ⟨fun j => (2 + f.totalDegree) ^ (j.val + 1),
-    (finSuccEquiv _ g (nagataAlgHom f 1 f)).natDegree, ?_⟩
-  apply nagataSubstitution_lemma6 hnil
-  rw [nagataSubstitution_lemma7, nagataSubstitution_lemma8, nagataSubstitution_lemma9]
-  exact isUnit_leadingCoeff_nagataAlgHom_one f fne
-
 theorem nagataSubstitution_lemma4 (S : Type*) [CommRing S] [IsLocalRing S] :
     ∀ n, contentOneSubmonoid S n ≤ nonZeroDivisors (MvPolynomial (Fin n) S) := by
   intro n
@@ -116,34 +106,5 @@ theorem nagataSubstitution_lemma5 (S : Type*) [CommRing S] {g : ℕ} (t : MvPoly
   | C a => simp [finSuccEquiv_apply]
   | add p q hp hq => simp [hp, hq]
   | mul_X p i hp => simp [hp, finSuccEquiv_X_succ]
-
-theorem nagataSubstitution_lemma1 : nagataPolynomialityCriterion.{u} := by
-  intro S _ _ hnil g q hq
-  obtain ⟨N, D, hD⟩ := nagataSubstitution_lemma3 S hnil g q hq
-  refine ⟨N, fun a b hab ⟨f, t, ht, hat⟩ => ?_⟩
-  have hinj : Function.Injective
-      (algebraMap (MvPolynomial (Fin (g + 1)) S) (contentOneLocalization S (g + 1))) :=
-    IsLocalization.injective (contentOneLocalization S (g + 1)) (nagataSubstitution_lemma4 S (g + 1))
-  have ht' : rename Fin.succ t ∈ contentOneSubmonoid S (g + 1) := by
-    have ht0 : map (IsLocalRing.residue S) t ≠ 0 := ht
-    show map (IsLocalRing.residue S) (rename Fin.succ t) ≠ 0
-    rw [map_rename]
-    exact fun h0 => ht0 ((rename_injective _ (Fin.succ_injective g)) (by simpa using h0))
-  have key : nagataPolySubst S N b * rename Fin.succ t = nagataPolySubst S N q * f := by
-    apply hinj
-    rw [map_mul, map_mul, ← hab, ← hat]
-    ring
-  have hdiv : Polynomial.C t ∣ finSuccEquiv S g (nagataPolySubst S N q) * finSuccEquiv S g f := by
-    refine ⟨finSuccEquiv S g (nagataPolySubst S N b), ?_⟩
-    rw [← map_mul, ← key, map_mul, nagataSubstitution_lemma5, mul_comm]
-  obtain ⟨c, hc⟩ := nagataSubstitution_lemma2 _ _ _ t ⟨D, hD⟩ hdiv
-  refine ⟨(finSuccEquiv S g).symm c, ?_⟩
-  have hf : f = rename Fin.succ t * (finSuccEquiv S g).symm c := by
-    apply (finSuccEquiv S g).injective
-    rw [map_mul, AlgEquiv.apply_symm_apply, hc, nagataSubstitution_lemma5]
-  have htu : IsUnit (algebraMap _ (contentOneLocalization S (g + 1)) (rename Fin.succ t)) :=
-    IsLocalization.map_units (contentOneLocalization S (g + 1)) (⟨_, ht'⟩ : contentOneSubmonoid S (g + 1))
-  apply htu.mul_right_cancel
-  rw [hat, hf, map_mul, mul_comm]
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.NagataSubstitution

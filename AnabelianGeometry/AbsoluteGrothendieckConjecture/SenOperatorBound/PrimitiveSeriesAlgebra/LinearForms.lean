@@ -18,8 +18,6 @@ theorem wordOrder_mul {a b : ℕ} {x y : W0 R 4 → ℂ_[p]} (hx : Low p a x) (h
 
 theorem wordOrder_sub {a : ℕ} {x y : W0 R 4 → ℂ_[p]} (hx : Low p a x) (hy : Low p a y) :
     Low p a (x - y) := fun w hw => by simp [hx w hw, hy w hw]
-theorem wordOrder_smul {a : ℕ} (c : ℂ_[p]) {x : W0 R 4 → ℂ_[p]} (hx : Low p a x) :
-    Low p a (c • x) := fun w hw => by simp [hx w hw]
 theorem wordOrder_mono {a b : ℕ} (h : a ≤ b) {x : W0 R 4 → ℂ_[p]} (hx : Low p b x) : Low p a x :=
   fun w hw => hx w (by omega)
 theorem wordOrder_sum {a n : ℕ} {x : Fin n → W0 R 4 → ℂ_[p]} (hx : ∀ c, Low p a (x c)) :

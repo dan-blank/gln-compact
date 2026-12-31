@@ -149,5 +149,4 @@ theorem ni_of_ks (ks : SaturatedFamilies₂) : NoIdempotentAtTrivialCharacter :=
   have mz : M Ψ.1 ≤ ContinuousTwistedCocycles Ψ.1 := sM ▸ saturation_le_cocycles Ψ.2
   have zz : ∀ W, CocycleSectionsAlongFamily θ ≤ W → ContinuousTwistedCocycles Ψ.1 ≤ vs (vl Ψ) W := fun W o => ((z3 Ψ).2.1 n).1.trans_le (span_mono (Set.image_mono o))
   exact o.elim (fun o => t3 (mz.antisymm ((zz W o).trans (w4 Ψ).ge))) fun o => t2 ((inf_eq_left.2 (mz.trans ((zz W' o).trans (v4 Ψ).ge))).symm.trans t1)
-theorem nonSplitting_of_saturatedFamilies : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion → SaturatedFamilies₂ → NoIdempotentAtTrivialCharacter := fun _ => ni_of_ks
 end ProPGrothendieck.VirtuallySolubleAction

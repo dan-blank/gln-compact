@@ -54,9 +54,6 @@ structure IsWild {ι : Type} (Q : Set Site) (ω : ι → End X) : Prop where
   symm {g : Laurent.Sym} : (∀ t ∈ Q, g t = t) → ∀ f, rank (mixed ρ ω g f).asHom = rank (mixed ρ ω 1 f).asHom
   exact (f) : ∃ T : Set Site, T.Countable ∧ ∀ x, Lies Tᶜ x → RightExact (act ρ x) (mixed ρ ω 1 f).asHom
 
-def corank {B J : Type} [Ring B] [Fintype J] (ρ : B →+* End X) (e : End X) (c c' : J → End X) (o : B) (A : J → B) : ℝ :=
-  rank (e * ρ o).asHom - rank (e * ∑ l, c' l * ρ (A l) * c l).asHom
-
 structure Letter (Y : Pads K E) (W : Words K 𝔄) (S : Set Site) (deg : V → Val E → ℝ) where
   countable : S.Countable
   subset : S ⊆ Set.range odd
@@ -71,12 +68,6 @@ namespace Letter
 variable {Y : Pads K E} {W : Words K 𝔄} {S : Set Site} {deg : V → Val E → ℝ} (M M' : Letter Y W S deg)
 
 def one (v : V) : 𝔄 := M.act v v 1
-
-def Generates (u v : V) (δ ε : ℝ) : Prop := ∀ σ ∈ Y.𝒜 (deg v - deg u), 1 - δ ≤ ‖σ‖ → ∀ᶠ p in fresh 𝔄,
-  rank (Hall.act ρ (M.one v) ≫ piece ρ p) ≤ rank (Hall.act ρ (M.act u v σ) ≫ piece ρ p) + ε * rank (piece ρ p)
-
-def SmallJointImageWith (v w : V) (δ ε : ℝ) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] (f : ι → Y.Lim) (y : Y.Lim), (∀ i, f i ∈ Y.𝒜 (deg w - deg v)) → ‖y‖ ≤ δ →
-  (∀ i, y ∣ f i) → JointImageSmall ρ (fun i => M.act v w (f i)) ε
 
 def Acts (u v w : V) (s : Y.Lim) (A : 𝔄) (δ ε : ℝ) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] (α β : ι → Y.Lim) (y : Y.Lim),
   (∀ i, α i ∈ Y.𝒜 (deg v - deg u)) → (∀ i, β i ∈ Y.𝒜 (deg w - deg u)) → ‖y‖ ≤ δ → (∀ i, y ∣ s * α i - β i) →

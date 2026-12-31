@@ -84,11 +84,6 @@ theorem T1b_B (TD : CyclotomicTiltData p Cb) (B : ℝ) (hB : 1 < B)
   · simp_rw [smul_iterateFrobeniusEquiv_symm₂]
     rw [← map_sum, hsum, map_one]
 
-theorem tateSenTraceTilt_of_three_le (_hp : 3 ≤ p) (TD : CyclotomicTiltData p Cb) : tateSenTraceTilt p TD := by
-  intro c1 hc1 H1 H2 hH1 h12 _
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  exact T1b_B p TD _ (Real.one_lt_rpow hp1 hc1) H1 H2 hH1 h12
-
 end Tilt
 
 end

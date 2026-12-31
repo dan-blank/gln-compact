@@ -63,11 +63,6 @@ def Degree (c : ℕ) : Prop := ∀ (K₀ : IntermediateField ℚ ℂ) (n g l : �
     (s + 1 : Cardinal) ≤ c + Algebra.trdeg ℚ
       (IntermediateField.adjoin ℚ (Set.range x ∪ Set.range fun t => Φ.val io z x (Φ.deRhamFormOfTensor e t)))
 
-def Pair : Prop := ∀ (p : ℕ) [Fact p.Prime] (a : ℚ) (x : ℚ_[p]) (J J' : MumfordTateTateForms.GP.M2 ℚ_[p]), p % 4 = 3 → 7 ≤ p →
-  ‖(a : ℚ_[p]) + 1‖ < 1 → ‖x + 1‖ < 1 → ¬IsIntegral ℤ (256 * (a ^ 2 - a + 1) ^ 3 / (a ^ 2 * (a - 1) ^ 2)) → Transcendental ℚ x →
-  MumfordTateTateForms.GP.IsTrans (a : ℚ_[p]) J → MumfordTateTateForms.GP.IsTrans x J' → 5 ≤ Algebra.trdeg ℚ (IntermediateField.adjoin ℚ (insert x
-    (Set.range (Function.uncurry (J * !![1, 0; 0, -1] * J.adjugate)) ∪ Set.range (Function.uncurry (J' * J.adjugate)))))
-
 def Head : Prop := Sharp 1 ∧ Degree 1 ∧ MumfordTateTateForms.GP.Head
 
 end MumfordTateTateForms.LG

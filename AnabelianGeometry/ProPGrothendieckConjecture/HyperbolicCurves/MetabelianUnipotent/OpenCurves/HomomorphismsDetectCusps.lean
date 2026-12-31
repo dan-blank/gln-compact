@@ -29,15 +29,6 @@ include G hJ in
 theorem coe_field_eq_fibreSums_top : (M : Set X.Ω) = A.LayerFunctionSet ⊤ := by
   have := G.1.2.2.2.1
   exact Set.ext fun z => ⟨fun m s o => mem_Fx_iff_forall_apply_eq.1 (hJ ▸ o.1) z m, fun m => th_fix fun u => m (restrictScalarsAut₂ u) ⟨hJ ▸ mem_Fx_iff_forall_apply_eq.2 fun x o => u.1.commutes ⟨x, o⟩, trivial⟩⟩
-include hp li hl G in
-theorem exists_isProPSurfaceGroup_complete_curve {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [T2Space P] {k₀ : ProPGrothendieck.Ge M →* P} (G₀ : IsProPCurveGroup p ∅ k₀) (g6 : 6 ≤ g) :
-    ∃ (_ : CompactSpace P) (_ : TotallyDisconnectedSpace P) (g : ℕ) (a b : Fin g → P), (∀ U : OpenSubgroup P, ∃ e, U.toSubgroup.index = p ^ e) ∧ IsProPSurfaceGroup p a b ∧ Nonempty (NodalCurveWithGroup p P g) ∧ 6 ≤ g := by
-  choose m c e using fun i => exists_lift_of_maxProPUnramifiedKernel_le_ker G₀ ((MonoidHom.mk' (fun x => Multiplicative.ofAdd ((l i).1 x)) (hl i).1).comp k) ((Po_continuous (l i)).comp G.2.1) (hl i).2
-  replace e : ∀ i u, (m i (k₀ u)).toAdd = (l i).1 (k u) := fun i u => congrArg Multiplicative.toAdd (e i u)
-  let j : Fin 12 → Fin (2 * g) := Fin.castLE (by omega)
-  refine exists_surface_group_six_le_genus hp G₀ (fun i x => (m (j i) x).toAdd) (Fintype.linearIndependent_iff.2 fun t o => Fintype.linearIndependent_iff.1 (li.comp j (Fin.castLE_injective _)) t
-    (Subtype.ext (funext (G.2.2.1.forall.2 fun u => ?_)))) (fun i => c _) fun i x y => congrArg Multiplicative.toAdd (map_mul (m (j i)) x y)
-  simpa [e] using congrFun o (k₀ u)
 variable [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
 include hp li hl G hJ hI in
 theorem exists_cusps_of_two_missing_points {n : ℕ} {V : Fin n → X.ValuationRings} (hV : ∀ i, IsPlaceTrivialOnConstants (Qb p) (V i) ∧ (V i).comap (algebraMap M X.Ω) ∈ C ∧ ∀ j, ∀ u ∈ ProPGrothendieck.Ge M, (V i).comap (u : X.Ω →+* X.Ω) = V j → i = j) (n2 : 2 ≤ n) :
@@ -150,49 +141,4 @@ theorem mem_kernel_iff_conj_mem_kernel {s κ} (a : A.IsCompatibleAutomorphismPai
 include hp in
 theorem forAllCurveGroups_inf_kernel (tg : A.IsProPGroupOfCurve₂) : ForAllCurveGroups X fun _ _ _ A₀ => A.IsStableHomTrivialSubgroup (A₀.HomTrivialGaloisSubgroup ⊓ A.HomTrivialGaloisSubgroup) := fun _ _ _ _ _ _ _ _ t => nearOne_mono (nearOne_and (eventually_exists_galois_action hp t) (eventually_exists_galois_action hp tg)) fun s ⟨⟨_, a, _⟩, _, b, _⟩ =>
   ⟨fun m κ c => (exists_isTrivialOnHoms_of_mem_kernel m.2).elim fun μ d => (galoisActionAndLayers_holds p X hp _ A tg).2.1 s μ κ d.1 c ▸ d.2, fun γ => and_congr (mem_kernel_iff_conj_mem_kernel a γ) (mem_kernel_iff_conj_mem_kernel b γ)⟩
-theorem curveTypeReduction_of_nonscalar (kt : AdmissibleCurveCondition) (aic : AIc) (aif : AIf) (nsc : NSc) (ns2 : NonscalarOfMapToCompleteCurve) (ns3 : NonscalarForPuncturedCurve) : CurveTypeReduction := by
-  rintro p _ X hp Q _ _ _ _ _ _ A _ M C k G hJ hI ⟨g, n, l, V, li, hl, hV, H⟩
-  have tg : A.IsProPGroupOfCurve₂ := ⟨M, C, k, G, hJ, hI⟩
-  have ch : ∀ {R : Type} [Group R] [TopologicalSpace R], SubgroupLayerCondition (⊤ : Subgroup R) := fun _ _ _ => Iff.rfl
-  have bt : algebraicClosure (Qb p) X.Ω = ⊥ := eq_bot_iff.2 fun x m => isAlgebraic_Qb_iff_mem_Cs.1 (mem_algebraicClosure_iff.1 m)
-  replace H : 3 ≤ n ∧ 7 ≤ g + n ∨ 6 ≤ g ∧ (2 ≤ n ∨ k.ker = MaxProPUnramifiedKernel M ∅ p) ∧ ∀ t : M, Module.finrank (IntermediateField.adjoin (Qb p) {t}) M ≠ 2 :=
-    H.imp_right fun o => ⟨o.1, o.2.1, fun t => by
-      have := o.2.2 t
-      rw [show algebraicClosure (PadicAlgCl p) X.Ω = ⊥ from bt, sup_bot_eq, sup_bot_eq, ProPGrothendieck.SurfaceActionLimitTower.C.relfinrank_adjoin_coe_eq_finrank] at this
-      exact this t.2⟩
-  have cv : Cv M ∅ := ⟨G.1.1, G.1.2.1, G.1.2.2.1, G.1.2.2.2.1, Set.finite_empty⟩
-  by_cases n2 : 2 ≤ n
-  swap
-  · obtain ⟨g6, e, nh⟩ := H.resolve_left (by omega)
-    have G' : IsProPCurveGroup p ∅ k := ⟨cv, G.2.1, G.2.2.1, e.resolve_left n2⟩
-    obtain ⟨_, _, h, a, b, pr, sf, ⟨t⟩, h6⟩ := exists_isProPSurfaceGroup_complete_curve hp li hl G G' g6
-    let Y : ClosedProPSurfaceGroup p := { Q := Q, g := h, a := a, b := b, odd := hp, pro := pr, sf := sf }
-    obtain ⟨x, s⟩ := exists_Sy_top Y
-    have nc := dualBasis_not_Cs (Y := Y) A G' hJ hI
-    obtain ⟨r1, r2, r3, f, r4, r5⟩ := exists_six_independent_forms_with_cusps hp hJ (coe_field_eq_fibreSums_top G hJ) (gn_of_gq (Y := Y) G') (V := Fin.elim0) (·.elim0) (fun W c => (nc W c).elim) (.inr ⟨h6, zero_ne_one, nh⟩)
-    obtain ⟨r6, r7⟩ := rank_six_and_three_le_card_zeros hp r4 r5 tg
-    have ok : A.IsAdmissibleRankSixCurveGroup := ⟨tg, ⟨r1, r2, r3, r7, fun W v s m e _ => by_contra fun o => nc W ⟨v, s, m, e, o⟩⟩, r6⟩
-    refine ⟨ok, fun P _ _ _ _ _ _ A₀ t₀ => aic p Y t ⊤ _ x s ch X A tg nc rfl ok _ (forAllCurveGroups_inf_kernel hp tg P A₀ t₀) ?_⟩
-    have : ¬ A.SubgroupScalarNearOne (A₀.HomTrivialGaloisSubgroup ⊓ A.HomTrivialGaloisSubgroup ⊓ A.HomTrivialGaloisSubgroup) := nsc p Y t ⊤ _ x s ch X A tg nc rfl r3 h6 P A₀ t₀ Q A tg
-    rwa [inf_assoc, inf_idem] at this
-  obtain ⟨g', n', a, b, y, mc, g1, n1⟩ := exists_cusps_of_two_missing_points hp li hl G hJ hI hV n2
-  have q : 1 ≤ g' + g' + n' := by omega
-  obtain ⟨L, eL, gn⟩ := mc.2.1
-  obtain rfl : L = M := SetLike.coe_injective (eL.trans (coe_field_eq_fibreSums_top G hJ).symm)
-  obtain ⟨W, σ, hW, hu⟩ := mc.2.2
-  obtain ⟨r1, r2, r3, f, r4, r5⟩ := exists_six_independent_forms_with_cusps hp hJ eL gn (fun i => (hW i).1) hu (H.imp (fun o => by omega) fun o => ⟨by omega, by omega, o.2.2⟩)
-  obtain ⟨r6, r7⟩ := rank_six_and_three_le_card_zeros hp r4 r5 tg
-  have ok : A.IsAdmissibleRankSixCurveGroup := ⟨tg, ⟨r1, r2, r3, r7, homomorphisms_detect_cusps hp G hJ hI mc q⟩, r6⟩
-  refine ⟨ok, fun P _ _ _ _ _ _ A₀ t₀ => aif p X hp Q A ⊤ (g' + g' + n') _ q mc.1.1 rfl tg ok _ (forAllCurveGroups_inf_kernel hp tg P A₀ t₀) ?_⟩
-  rcases H with H | ⟨g6, -, nh⟩
-  · exact ns3 p X hp Q A ⊤ (g' + g' + n') _ q mc.1.1 rfl tg (kt p X hp Q A ok) g' (n' + 1) a b y mc (by omega) (by omega) P A₀ t₀
-  obtain ⟨R, _, _, _, _, k₀, G₀⟩ := exists_isProPCurveGroup (p := p) cv
-  obtain ⟨φ, cφ, hφ⟩ := exists_lift_of_maxProPUnramifiedKernel_le_ker G k₀ G₀.2.1 (G₀.2.2.2 ▸ sInf_le_sInf fun U a => ⟨a.1, a.2.1, a.2.2.1, fun V v _ => a.2.2.2 V v id⟩)
-  obtain ⟨_, _, h, a', b', pr, sf, ⟨t⟩, h6⟩ := exists_isProPSurfaceGroup_complete_curve hp li hl G G₀ g6
-  let Y : ClosedProPSurfaceGroup p := { Q := R, g := h, a := a', b := b', odd := hp, pro := pr, sf := sf }
-  obtain ⟨x, s⟩ := exists_Sy_top Y
-  let A' : Cu X R := ⟨_, _, _, φ ∘ A.π, A.mp.rc, A.mp.ft, A.mp.ne, fun s a s' b => by simp only [Function.comp, A.mp.mul s a s' b, map_mul], fun N => A.mp.con (N.comap φ cφ),
-    fun V v s a b => by simp only [Function.comp, A.mp.ur V v s a b, map_one]⟩
-  have I' : InducesGroupMap A'.J A'.π .refl k₀ := fun s m => (hI s m).imp fun a e => ⟨e.1, (hφ a).symm.trans (congrArg φ e.2)⟩
-  exact ns2 p Y t ⊤ _ x s ch X A' ⟨L, ∅, k₀, G₀, hJ, I'⟩ (dualBasis_not_Cs (Y := Y) A' G₀ hJ I') rfl (Nh_of_finrank_ne_two (Y := Y) A' G₀ hJ I' nh) h6 P A₀ t₀ Q A tg φ ⟨rfl, rfl, rfl, rfl⟩
 end ProPGrothendieck.HyperbolicCurves

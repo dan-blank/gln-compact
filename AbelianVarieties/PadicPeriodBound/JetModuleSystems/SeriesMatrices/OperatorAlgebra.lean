@@ -50,7 +50,6 @@ theorem eq (h : RepresentsSeriesMatrix a φ θ) (e : ∀ᶠ j in (b.U : Filter �
 theorem congr (h : RepresentsSeriesMatrix a φ θ) (z : Nul a fun j => φ' j - φ j) (n : IsNearMatrix θ θ') : RepresentsSeriesMatrix a φ' θ' :=
   let ⟨w, p, z⟩ := z
   (h.add (iff.2 ⟨w, _, p, n.symm, z.mono fun _ ⟨_, c, d⟩ => .small _ c d⟩)).eq (.of_forall fun _ => ⟨add_sub_cancel _ _, add_sub_cancel _ _⟩)
-theorem of_nr (h : RepresentsSeriesMatrix a φ θ) (n : IsNearMatrix θ θ') : RepresentsSeriesMatrix a φ θ' := h.congr (.of_ge₀ (.of_forall fun _ _ _ => by simpa using SeriesOrderGe.zero)) n
 theorem mul {χ : LaurentMatrixFamily V k μ κ} {η} (s : ι.Sim κ) (h' : RepresentsSeriesMatrix a χ η) (h : RepresentsSeriesMatrix a φ θ) : RepresentsSeriesMatrix a (fun j => χ j * φ j) fun j => η j * θ j :=
   let ⟨_, _, p, q, h⟩ := iff.1 h; let ⟨_, _, p', q', h'⟩ := iff.1 h'
   iff.2 ⟨_, _, (((sim_ambient_of_sim s).isNegligibleSize p').add p).congr fun _ => add_mul _ _ _, ((sim_ambient_of_sim s).isNegligibleSize q').add q, (h.and h').mono fun _ a => a.2.mul a.1⟩
@@ -87,7 +86,6 @@ theorem LaurentMatrixAdmissible.one : LaurentMatrixAdmissible a (fun _ => 1 : La
 theorem LaurentMatrixAdmissible.mul {χ : LaurentMatrixFamily V k μ κ} (h' : LaurentMatrixAdmissible a χ) (h : LaurentMatrixAdmissible a φ) : LaurentMatrixAdmissible a fun j => χ j * φ j := ⟨_, h'.spec.1.mul h.spec.1, RepresentsSeriesMatrix.mul h.sim h'.spec.2 h.spec.2⟩
 theorem LaurentMatrixAdmissible.congr (h : LaurentMatrixAdmissible a φ) (z : Nul a fun j => φ' j - φ j) : LaurentMatrixAdmissible a φ' := ⟨_, h.spec.1, RepresentsSeriesMatrix.congr h.spec.2 z (.of_eq (.of_forall fun _ => rfl))⟩
 theorem null_sub_of_eventually_eq (e : ∀ᶠ j in (b.U : Filter ℕ), φ j = φ' j) : Nul a fun j => φ' j - φ j := .of_ge₀ (e.mono fun _ e _ _ => by simpa [e] using SeriesOrderGe.zero)
-theorem LaurentMatrixAdmissible.cst {c : Mat k κ ι} (h : IsQuasiIsomorphism₂ c) : LaurentMatrixAdmissible a fun j => (c j).map (cst V _) := ⟨_, h.kron .one, RepresentsSeriesMatrix.cst c⟩
 theorem LaurentMatrixAdmissible.inv {χ : LaurentMatrixFamily V k ι κ} (h : LaurentMatrixAdmissible a φ) (i : ∀ᶠ j in (b.U : Filter ℕ), χ j * φ j = 1) (p : Pole a χ) : LaurentMatrixAdmissible a χ :=
   let ⟨η, q, _, n⟩ := h.spec.1.inv; ⟨η, q, RepresentsSeriesMatrix.inv h.spec.2 h.sim i p n⟩
 theorem functionMatrix_mul {R α β γ : Type} [CommRing R] [Fintype β] (f : β → γ) (g : α → β) : mx R f * mx R g = mx R (f ∘ g) := by
@@ -141,23 +139,9 @@ theorem op_bij {θ : Mat k κ ι} (h : IsQuasiIsomorphism₂ θ) : Function.Bije
 theorem inv_eq {f : S.X ι → S.X κ} (h : f.Bijective) {x y} : inv S f y = x ↔ y = f x :=
   ⟨fun e => e ▸ (@Function.rightInverse_invFun _ _ ⟨0⟩ _ h.2 y).symm, fun e => e ▸ @Function.leftInverse_invFun _ _ ⟨0⟩ _ h.1 x⟩
 theorem mv_eq (h : RepresentsSeriesMatrix a φ θ) (q : IsQuasiIsomorphism₂ θ) : mv S a φ = S.op θ := S.op_nr _ _ q (h.nr (h.admissible_iff_of_represents.2 q).spec.2)
-theorem mv_iso (h : LaurentMatrixAdmissible a φ) : Iso (mv S a φ) := S.op_iso _ h.spec.1
 theorem mv_bij (h : LaurentMatrixAdmissible a φ) : Function.Bijective (mv S a φ) := op_bij S h.spec.1
-theorem mv_one (x : S.X (amb ι a)) : mv S a (fun _ => 1) x = x := by rw [mv_eq S .one .one, S.op_one]
 theorem mv_mul {χ : LaurentMatrixFamily V k μ κ} (h' : LaurentMatrixAdmissible a χ) (h : LaurentMatrixAdmissible a φ) (x) : mv S a (fun j => χ j * φ j) x = mv S a χ (mv S a φ x) := by
   rw [mv_eq S (.mul h.sim h'.spec.2 h.spec.2) (h'.spec.1.mul h.spec.1)]; exact S.op_mul _ _ h'.spec.1 h.spec.1 x
-theorem mv_congr (h : LaurentMatrixAdmissible a φ) (z : Nul a fun j => φ' j - φ j) : mv S a φ' = mv S a φ :=
-  mv_eq S (RepresentsSeriesMatrix.congr h.spec.2 z (.of_eq (.of_forall fun _ => rfl))) h.spec.1
-theorem mv_comm {κ' : ExponentialSizeIndexSets b} {A : LaurentMatrixFamily V k μ κ} {B : LaurentMatrixFamily V k κ ι} {A' : LaurentMatrixFamily V k μ κ'} {B' : LaurentMatrixFamily V k κ' ι} (p : LaurentMatrixAdmissible a A) (q : LaurentMatrixAdmissible a B) (p' : LaurentMatrixAdmissible a A') (q' : LaurentMatrixAdmissible a B')
-    (e : ∀ᶠ j in (b.U : Filter ℕ), A j * B j = A' j * B' j) (x) : mv S a A (mv S a B x) = mv S a A' (mv S a B' x) := by
-  rw [← mv_mul S p q, ← mv_mul S p' q', mv_congr S (p.mul q) (null_sub_of_eventually_eq e)]
-theorem mv_cst {c : Mat k κ ι} (h : IsQuasiIsomorphism₂ c) : mv S a (fun j => (c j).map (cst V _)) = S.op fun j => c j ⊗ₖ (1 : Matrix (Box (a.s j)) _ _) :=
-  mv_eq S (.cst c) (h.kron .one)
-theorem move_indexMatrix (e : ∀ j, ι.ι j ≃ κ.ι j) : LaurentMatrixAdmissible a (k := k) (fun j => mx _ (e j)) ∧
-    mv S a (fun j => mx _ (e j)) = S.op (ι := amb ι a) (κ := amb κ a) fun j => mx _ fun y => (e j y.1, y.2) := by
-  have z : ∀ j, (mx (k j) (e j)).map (cst V _) = mx _ (e j) := fun j => by ext1; simp [mx, apply_ite (cst V _)]
-  have p := LaurentMatrixAdmissible.cst (a := a) (IsQuasiIsomorphism₂.equiv (k := k) e); have q := mv_cst (a := a) S (IsQuasiIsomorphism₂.equiv e)
-  simp only [z, functionMatrix_kronecker] at p q; exact ⟨p, q⟩
 theorem move_rename₂ (h : LaurentMatrixAdmissible a φ) (g x) : S.ren g (mv S a φ x) = mv S a φ (S.ren g x) := S.rename_operator_comm g _ h.spec.1 x
 theorem mv_rat {D} {t : PM k (Option V) κ ι} (d : Den a D) (z : Nul a fun j => pl V _ (D j) • φ j - (t j).map (pl V _))
     (h : ∀ ε > (0 : ℝ), ∀ᶠ j in (b.U : Filter ℕ), ∀ i' i v, ((t j i' i).degreeOf (some v) : ℝ) ≤ ε * a.s j (some v)) :
@@ -171,12 +155,6 @@ section
 variable {P : LaurentMatrixFamily V k μ κ} {Q : LaurentMatrixFamily V k μ ι} (p : LaurentMatrixAdmissible a P)
 include p
 theorem leftQuotient_eq {x y} : gate S a P Q x = y ↔ mv S a Q x = mv S a P y := inv_eq S (mv_bij S p)
-theorem move_leftQuotient (x) : mv S a P (gate S a P Q x) = mv S a Q x := ((leftQuotient_eq S p).1 rfl).symm
-theorem leftQuotient_move (h : LaurentMatrixAdmissible a φ) (z : Nul a fun j => Q j - P j * φ j) : gate S a P Q = mv S a φ :=
-  funext fun x => (leftQuotient_eq S p).2 (by rw [mv_congr S (p.mul h) z, mv_mul S p h])
-theorem operator_eq_of_left_inverse {P' : LaurentMatrixFamily V k κ μ} (q : LaurentMatrixAdmissible a Q) (i : ∀ᶠ j in (b.U : Filter ℕ), P' j * P j = 1) (o : Pole a P') :
-    gate S a P Q = mv S a fun j => P' j * Q j := funext fun x => by
-  rw [mv_mul S (p.inv i o) q, ← move_leftQuotient S p, mv_comm S (p.inv i o) p .one .one (i.mono fun _ i => by rw [i, one_mul]), mv_one, mv_one]
 theorem leftQuotient_operator (q : LaurentMatrixAdmissible a Q) : ∃ θ, IsQuasiIsomorphism₂ θ ∧ gate S a P Q = S.op θ := let ⟨η, r, _, n⟩ := p.spec.1.inv
   ⟨_, r.mul q.spec.1, funext fun x => (leftQuotient_eq S p).2 (by
     rw [S.op_mul _ _ r q.spec.1, mv, mv, ← S.op_mul _ _ p.spec.1 r, S.op_nr _ _ .one n, S.op_one])⟩

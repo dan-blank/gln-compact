@@ -57,46 +57,4 @@ theorem eventually_eq_one_of_pow_prime_pow_eq_one : ∀ᶠ A : Matrix ι ι ℚ_
   rw [← a, torsion_one_add_sq_smul_eq_one_of_pow_eq_one k B (i (by rw [map_pow, a, e, map_one])), map_one]
 end
 variable {X : Fr p}
-theorem fixes_homs_of_pow_fixes_homs {O : Subgroup X.Q} (h : IsOpenActionStableSubgroup O) : ∀ᶠ d in 𝓝 (1 : X.E), ∀ k, (∀ f : X.F, IsZeroExtendedHom O f → ∀ q, f (X.κ (d ^ p ^ k) q) = f q) → ∀ f : X.F, IsZeroExtendedHom O f → ∀ q, f (X.κ d q) = f q := by
-  have hA := layerCohomology_of_basisDualToPoints basisDualToPoints_holds
-  obtain ⟨-, n, ρ, φ, tf, hm⟩ := (hA.1 p X O).2 h
-  obtain ⟨-, -, -, -, -, -, b, -⟩ := hA.2 p X _ ρ φ O tf hm
-  filter_upwards [(tf.1.tendsto' 1 1 (map_one _)).eventually eventually_eq_one_of_pow_prime_pow_eq_one] with d u k v f w q
-  have r : ρ d = 1 := u k (by
-    rw [← map_pow]
-    ext j i
-    have s (q) : φ i (X.κ (d ^ p ^ k) q) = φ i q := by
-      have := v _ ((b _).1 ⟨Pi.single i 1, rfl⟩) q
-      simp only [cb, Pi.single_apply, smul_ite, smul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, ← Algebra.algebraMap_eq_smul_one] at this
-      exact (algebraMap ℚ_[p] ℂ_[p]).injective this
-    refine Fintype.linearIndependent_iffₛ.1 hm.2.1 (ρ (d ^ p ^ k) · i) ((1 : Matrix _ _ ℚ_[p]) · i) (funext fun q => ?_) j
-    have := (tf.2 i).2 (d ^ p ^ k) q
-    rw [← s, map_inv, MulAut.apply_inv_self] at this
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ← this]
-    simp [one_apply])
-  obtain ⟨c, rfl⟩ := (b f).2 w
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have := (tf.2 i).2 d (X.κ d q)
-  rw [map_inv, MulAut.inv_apply_self, r] at this
-  simp [this, one_apply]
-theorem tendsto_action_prime_pow_nhds (e : X.E) (q : X.Q) : Tendsto (fun k : ℕ => X.κ (e ^ p ^ k) q) atTop (𝓝 q) := by
-  classical
-  have : Tendsto (fun k : ℕ => X.κ (e ^ p ^ k) q * q⁻¹) atTop (𝓝 1) := fun V hV => by
-    obtain ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (U := interior V) isOpen_interior (mem_interior_iff_mem_nhds.2 hV)
-    let f : X.F := fun y => (N : Set X.Q).indicator 1 (y * q⁻¹)
-    have pl : SurfaceGroupOuterActions.IsKilledByAugmentationPower N.toSubgroup 1 f := ⟨((N.toOpenSubgroup.isClopen).continuous_indicator continuous_const).comp (by fun_prop), fun l u v => by
-      obtain ⟨x, rfl⟩ := List.length_eq_one_iff.1 u
-      funext y
-      have : x * y * q⁻¹ ∈ (N : Set X.Q) ↔ y * q⁻¹ ∈ (N : Set X.Q) := by rw [mul_assoc]; exact mul_mem_cancel_left (v x (by simp))
-      simp only [IteratedDifference₂, f, Set.indicator_apply, this, Pi.one_apply, sub_self, Pi.zero_apply]⟩
-    obtain ⟨M, δ, h, an⟩ := A.hasGeometricDifferenceBound_of_polynomial N.isOpen pl
-    obtain ⟨_, -, _, b⟩ := A.logarithm_bound_and_tendstoUniformly (X := X) A.padicCharacterCoordinates_holds δ h
-    have t := (tendsto_pow_atTop_nhds_zero_of_norm_lt_one (A.padicComplex_p_ne_zero_and_norm_lt_one (p := p)).2).mul ((b e M f an).2.tendsto_at q)
-    simp only [zero_mul, mul_inv_cancel_left₀ (pow_ne_zero _ (A.padicComplex_p_ne_zero_and_norm_lt_one (p := p)).1)] at t
-    rw [mem_map]
-    filter_upwards [t.eventually_ne (show (0 : ℂ_[p]) ≠ -1 by simp)] with k u
-    refine interior_subset (s := V) (hN (a := X.κ (e ^ p ^ k) q * q⁻¹) ?_)
-    by_contra n
-    exact u (by simp only [f, Set.indicator_of_notMem n, mul_inv_cancel, Set.indicator_of_mem (show (1 : X.Q) ∈ (N : Set X.Q) from one_mem N)]; simp)
-  simpa using this.mul_const q
 end ProPGrothendieck.OpenSubgroupCriterionFirstCase

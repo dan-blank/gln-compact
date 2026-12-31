@@ -43,5 +43,4 @@ def PointPushAroundHandle : Prop := ForallAffineHyperellipticFamily fun p _ X R 
   (∀ c : Fin n, (P c.succ).1.valuation (x - algebraMap X.Ω _ (algebraMap _ _ (a c))) < 1) → ∀ c ≠ 0, ∃ s ∈ X.PointwiseFixingSubgroup (insert t X.ConstantField₃), ∃ τ κ, ∃ w : _ → R, T.LiesOverWithActionFixing s τ κ {x, y} ∧ (∀ (l : ContinuousPadicCharacter p R) q, l.1 (κ q) = l.1 q) ∧
     (∀ d, MovesPlaceAs T τ (w d) (P d)) ∧ ∃ l : ContinuousPadicCharacter p R, ∀ d, l.1 (w d) = 1 ↔ d ≠ c
 def ExistsMemberOverCurve : Prop := ∀ q r k : ℕ, q.Prime → q ≠ 2 → 1 ≤ r → ¬ ForallExtensionOverCurve fun p g n s => p = q → g = r → n = k → ¬ s
-def OfM : Prop := (ExistsGeneralConstants → PointPushAroundHandle) ∧ (MultiplyPuncturedCurveTower → MarkRaisedToCyclotomicPower → GoodReductionMoreBranchPoints → OpenImageOnBaseCoverings → PointPushAroundHandle → ExistsMemberOverCurve) ∧ (DoubleExists → MultiplyPuncturedCurveTower) ∧ (CurvesToAllDimensions → ExistsMemberOverCurve → SurfaceActionLimitTower.PuncturedLineExamples → ExistsMemberAllMovingTypes)
 end ProPGrothendieck.MarkedSurfaceGroups

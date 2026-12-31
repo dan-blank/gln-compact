@@ -112,31 +112,4 @@ theorem sd_top [CompactSpace (Ω ≃ₐ[K] Ω)] (H : Subgroup (Ω ≃ₐ[K] Ω))
   refine (hr _ ⟨y, kf_alg.2 (.inr y.2)⟩).symm.trans ?_
   rw [map_mul, map_inv, o, inv_mul_cancel]; rfl
 end
-theorem sd_of (wk : WK) : GeometricMapExtendsByFrobenius := by
-  intro p _ k K Ω B _ _ _ _ _ _ _ _ _ _ S ρ φ a pk fg td sf hφ ur h
-  have : Fact (ringChar k).Prime := ⟨CharP.char_is_prime k _⟩
-  have := charP_of_injective_algebraMap (algebraMap k K).injective (ringChar k)
-  have := (kf_gal (K := K) (Ω := Ω) (ringChar k)).1
-  have : Pf (Ω ≃ₐ[K] Ω) := {}
-  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
-  have pΩ : (p : Ω) ≠ 0 := by simpa using (map_ne_zero ((algebraMap K Ω).comp (algebraMap k K))).2 pk
-  obtain ⟨ι⟩ := MarkedExtensions₂.M.nonempty_Qb_ringEquiv_complex p
-  obtain ⟨r, r1, r2⟩ := sd_ext _ ⟨fun y m x => by simpa using mul_mem (commutator_mem_fixingSubgroup_isOfFinOrder x y) m⟩ isClosed_fixingSubgroup_isOfFinOrder ρ φ a h (sd_dvd k hφ) (sd_top k hφ)
-  have cc : Continuous (cy p K Ω) := cyclotomicCharacter.continuous p _ _
-  obtain ⟨E, _, _, _, u, us, uk⟩ := CuspidalExtension.exists_profinite_quotient_ker_eq (r.toMonoidHom.ker ⊓ (cy p K Ω).ker) inferInstance ((isClosed_singleton.preimage r.continuous).inter (isClosed_singleton.preimage cc))
-  obtain ⟨t, e⟩ : ∃ t : E →* B, ∀ x, t (u x) = r x := ⟨_, u.toMonoidHom.liftOfRightInverse_comp_apply _ (Function.rightInverse_surjInv us) ⟨r.toMonoidHom, uk.le.trans inf_le_left⟩⟩
-  obtain ⟨χ, e'⟩ : ∃ t : E →* ℤ_[p]ˣ, ∀ x, t (u x) = cy p K Ω x := ⟨_, u.toMonoidHom.liftOfRightInverse_comp_apply _ (Function.rightInverse_surjInv us) ⟨cy p K Ω, uk.le.trans inf_le_right⟩⟩
-  refine ⟨E, _, _, ‹_›, ⟨_, ⊥, _, ι, χ⟩, ⟨t, (u.continuous.isClosedMap.isQuotientMap u.continuous us).continuous_iff.2 (r.continuous.congr fun x => (e x).symm)⟩,
-    wk p k K Ω S E u _ pk fg td sf us (fun s m => uk.ge ?_) rfl rfl rfl e', rfl, le_antisymm ?_ ?_, ?_⟩
-  · have b := m.elim fun A b => apply_eq_pow_of_isOfFinOrder_of_valuation k b.2.2
-    exact ⟨(r1 ⟨s, (mem_fixingSubgroup_isOfFinOrder_iff s).2 (by simpa using b)⟩).trans (ur _ m), Units.ext ((cy_eq_of_map_isOfFinOrder_eq_pow p pΩ s 1 b).trans Nat.cast_one)⟩
-  · rintro _ ⟨_, ⟨g, m, rfl⟩, rfl⟩
-    exact ⟨⟨g, m⟩, ((e g).trans (r1 ⟨g, m⟩)).symm⟩
-  · rintro _ ⟨g, rfl⟩
-    exact ⟨_, ⟨g, g.2, rfl⟩, (e g).trans (r1 g)⟩
-  · rintro _ ⟨x, rfl⟩
-    obtain ⟨x, rfl⟩ := us x
-    erw [e x]
-    exact sd_top k hφ (Subgroup.comap r.toMonoidHom (ρ.toMonoidHom.range ⊔ Subgroup.zpowers a).topologicalClosure) ((Subgroup.isClosed_topologicalClosure _).preimage r.continuous)
-      (fun g m => Subgroup.le_topologicalClosure _ (Subgroup.mem_sup_left ⟨⟨g, m⟩, (r1 ⟨g, m⟩).symm⟩)) (Subgroup.le_topologicalClosure _ (Subgroup.mem_sup_right ⟨1, (zpow_one a).trans r2.symm⟩)) x
 end ProPGrothendieck.IR.SingleIrreducibleLayer

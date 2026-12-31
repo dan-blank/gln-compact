@@ -36,40 +36,6 @@ theorem exists_smul_norm_one_eq {h : ℕ} (a : padicRationalSpace p h) (ha : a �
   rw [norm_smul, norm_inv, ← hn]
   exact inv_mul_cancel₀ (by rw [hn]; exact norm_ne_zero_iff.mpr hx)
 
-theorem exists_norm_bounds_linear_forms {h e : ℕ} (ιq : ℚ_[p] →+* ℂ_[p]) (hι : Continuous ιq)
-    (hιn : ∀ q, ‖ιq q‖ = ‖q‖) (c0 : padicRationalSpace p h →+ ℂ_[p]) (up : Fin e → (padicRationalSpace p h →+ ℂ_[p]))
-    (hc : Continuous c0) (hu : ∀ l, Continuous (up l)) (hinj : ∀ a, c0 a = 0 → a = 0) :
-    ∃ m : ℝ, 0 < m ∧ ∃ M : ℝ, 0 ≤ M ∧
-      ∀ a : padicRationalSpace p h, m * ‖a‖ ≤ ‖c0 a‖ ∧ ∀ l, ‖up l a‖ ≤ M * ‖a‖ := by
-  have hK : IsCompact (Metric.sphere (0 : padicRationalSpace p h) 1) := isCompact_sphere 0 1
-  obtain ⟨m, hm0, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ b ∈ Metric.sphere (0 : padicRationalSpace p h) 1, m ≤ ‖c0 b‖ := by
-    by_cases hs : (Metric.sphere (0 : padicRationalSpace p h) 1).Nonempty
-    · obtain ⟨b, hb, hmin⟩ :=
-        hK.exists_isMinOn hs (continuous_norm.comp hc).continuousOn
-      refine ⟨‖c0 b‖, ?_, fun x hx => hmin hx⟩
-      apply norm_pos_iff.mpr
-      intro h0
-      have hb0 := hinj b h0
-      rw [mem_sphere_zero_iff_norm, hb0, norm_zero] at hb
-      exact zero_ne_one hb
-    · refine ⟨1, one_pos, fun b hb => (hs ⟨b, hb⟩).elim⟩
-  have hfc : Continuous fun a : padicRationalSpace p h => fun l => up l a := continuous_pi fun l => hu l
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn hfc.continuousOn
-  refine ⟨m, hm0, max C 0, le_max_right _ _, fun a => ?_⟩
-  by_cases ha : a = 0
-  · subst ha
-    simp
-  obtain ⟨x, b, hb, hx, rfl⟩ := exists_smul_norm_one_eq a ha
-  have hbS : b ∈ Metric.sphere (0 : padicRationalSpace p h) 1 := mem_sphere_zero_iff_norm.mpr hb
-  have hxb : ‖x • b‖ = ‖x‖ := by rw [norm_smul, hb, mul_one]
-  rw [hxb]
-  refine ⟨?_, fun l => ?_⟩
-  · rw [continuous_addHom_map_padic_smul ιq hι c0 hc x b, norm_mul, hιn, mul_comm m]
-    exact mul_le_mul_of_nonneg_left (hm b hbS) (norm_nonneg _)
-  · rw [continuous_addHom_map_padic_smul ιq hι (up l) (hu l) x b, norm_mul, hιn, mul_comm (max C 0)]
-    refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-    exact ((norm_le_pi_norm (fun l => up l b) l).trans (hC b hbS)).trans (le_max_left _ _)
-
 end
 
 end AbsoluteGrothendieck.MultivariableSenOperator.Base

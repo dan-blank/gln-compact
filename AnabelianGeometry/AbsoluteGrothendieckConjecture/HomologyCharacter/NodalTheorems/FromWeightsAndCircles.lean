@@ -11,18 +11,6 @@ theorem ex_tree (hI : InertiaChiOnH2Iff p) : TreeFromWeightsAndNode p := fun hp 
   NodalSurfaceGroup.treeWithCharacterAction_holds p hp Γ E π g a b ((hI hp Γ E π g a b hH).2.1 h1) hN
 theorem circleGivesChiOnOpenNormal_of_circle_weight (hC : CircleGivesWeightCondition p) : CircleGivesChiOnOpenNormal p := fun hp Γ E _ _ _ _ _ _ π g a b hH h =>
   NodalSurfaceGroup.circleSectionCyclotomicAction_holds p hp Γ E π g a b (hC hp Γ E π g a b hH h).2 h
-theorem nodalTheoremFromCircle_of_circle_weight (hC : CircleGivesWeightCondition p) : NodalTheoremFromCircle p := fun hp Γ E _ _ _ _ _ _ π g a b ε hH h hε =>
-  NodalSurfaceGroup.nodalTheoremCircleSection_holds p hp Γ E π g a b ε (hC hp Γ E π g a b hH h).2 h hε
-theorem closedNodalTheorem_of_h2ConditionFromCircles (h : H2ConditionFromCircles p) : ClosedNodalTheoremFromCircles p := fun hp Γ E _ _ _ _ _ _ π g α β hH =>
-  ClosedProfiniteNodalTheorem.closedNodalTheoremWithLevels_holds p hp Γ E π g α β ((h hp Γ E π g α β).1 hH)
-theorem ex_iff (h : H2ConditionFromCircles p) : CurveGroupEquivalence p := fun hp Γ E _ _ _ _ _ _ π g α β hB =>
-  (h hp Γ E π g α β).trans (ClosedProfiniteNodalTheorem.closed_localTheoremEquivalence_holds p hp Γ E π g α β hB)
-theorem circleExtensionsExist_of_h2Condition (h : H2ConditionFromCircles p) (h2 : ProfiniteInertiaChiOnH2Iff p) : CircleExtensionsExist p := by
-  intro hp Γ g hΓ hg
-  obtain ⟨E, _, _, _, _, _, _, π, α, β, -, k, -⟩ := ClosedProfiniteNodalTheorem.closedProfiniteNodalExistsGenus_holds p hp Γ g hΓ hg
-  exact ⟨E, _, _, inferInstance, inferInstance, inferInstance, inferInstance, π, α, β, (h hp Γ E π g α β).2 k,
-    (h2 hp Γ E π g α β k.1 k.2.1).2 k.2.2.1⟩
-
 theorem equivalenceWithoutWeights_of_local_theorem (hI : InertiaChiOnH2Iff p) (hT : CompleteCurveLocalTheoremFromWeights p) : EquivalenceWithoutWeights p := by
   intro hp Γ E _ _ _ _ _ _ π g hΓ hπ hs hg
   have := ProfiniteSurfaceGroupLocal.TowerChain.as_cpt p hπ

@@ -170,10 +170,5 @@ example : MK' ↔ RatNoUnramifiedExtension₂ := by
 
 theorem mk : PlaceExtensionsConjugate → RatNoUnramifiedExtension₂ := fun _ => mk_top
 
-theorem mk_member : ∃ U : OpenNormalSubgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ),
-    IsAlgClosure ℚ (AlgebraicClosure ℚ) ∧
-      ∀ (V : ValuationSubring (AlgebraicClosure ℚ)) (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), In V g → g ∈ U :=
-  ⟨⟨⊤, inferInstanceAs (⊤ : Subgroup _).Normal⟩, AlgebraicClosure.instIsAlgClosure ℚ, fun _ _ _ => trivial⟩
-
 end FinitelyGeneratedFields
 end ProPGrothendieck

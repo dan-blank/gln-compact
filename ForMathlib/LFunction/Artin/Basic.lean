@@ -79,13 +79,6 @@ theorem artinVonMangoldt_inducedClassFun (H : Subgroup G) [Fintype H] (φ : H �
   ext n
   exact H.expect_inducedClassFun_mul φ fun σ τ => by rw [frobeniusVonMangoldt_conj]
 
-theorem artinLSeries_zero (s : ℂ) : artinLSeries L (0 : G → ℂ) s = 1 := by
-  simp [artinLSeries, ofLogDeriv, LSeries, term]
-
-theorem artinLSeries_add (χ ψ : G → ℂ) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries L (χ + ψ) s = artinLSeries L χ s * artinLSeries L ψ s := by
-  simp only [artinLSeries, map_add, ofLogDeriv_add, isBigO_artinVonMangoldt, hs]
-
 variable (K) [IsGaloisGroup G K L]
 
 theorem artinVonMangoldt_one : artinVonMangoldt L (fun _ : G => 1) =
@@ -98,64 +91,6 @@ theorem artinLSeries_one {s : ℂ} (hs : 1 < s.re) :
     artinLSeries L (fun _ : G => 1) s = dedekindZeta K s := by
   rw [artinLSeries, artinVonMangoldt_one K, dedekindZeta_eq_ofLogDeriv_vonMangoldt K hs]
 
-open IsGaloisGroup in
-variable (G) in
-theorem artinVonMangoldt_comp_restrictHom (E : Type*) [Field E] [NumberField E] [Algebra K E]
-    [Algebra E L] [IsScalarTower K E L] {Γ : Type*} [Group Γ] [Fintype Γ] [MulSemiringAction Γ E]
-    [IsGaloisGroup Γ K E] {χ : Γ → ℂ} (hχ : ∀ σ τ, χ (τ * σ * τ⁻¹) = χ σ) :
-    artinVonMangoldt L (χ ∘ restrictHom G Γ K E L) = artinVonMangoldt E χ := by
-  classical
-  set r := restrictHom G Γ K E L
-  choose P under using under_surjective (K := K) L
-  choose φ hφ using fun v => exists_actsAsPow K G (P v)
-  simp only [under] at hφ
-  let Q (v) := (P v).under (𝓞 E)
-  let t (v) (j : ℕ) := 𝔼 τ : (Q v).asIdeal.inertia Γ, χ (τ * r (φ v) ^ j)
-  have mean (v j) : 𝔼 τ : (P v).asIdeal.inertia G, χ (r τ * r (φ v) ^ j) = t v j :=
-    Subgroup.expect_comp_of_map_eq (map_restrictHom_inertia K L G E Γ (P v)) (χ <| · * _)
-  have upper (n) : 𝔼 σ, χ (r σ) * frobeniusVonMangoldt L σ n = weightedVonMangoldt t n :=
-    expect_mul_frobeniusVonMangoldt (by simp [hχ]) fun v =>
-      ⟨P v, φ v, under v, hφ v, by simp [mean]⟩
-  have lower (n) : 𝔼 σ, χ σ * frobeniusVonMangoldt E σ n = weightedVonMangoldt t n :=
-    expect_mul_frobeniusVonMangoldt hχ fun v =>
-      ⟨Q v, r (φ v), (P v).under_under.trans (under v), (hφ v).restrictHom K E Γ, fun _ _ _ => rfl⟩
-  exact funext fun n => (upper n).trans (lower n).symm
-
 variable {K L}
-
-theorem hasProd_artinLSeries {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    (ρ : Representation ℂ G V) {W : HeightOneSpectrum (𝓞 K) → Submodule ℂ V} (A : ∀ v, End ℂ (W v))
-    (frobenius : ∀ v, ∃ (Q : HeightOneSpectrum (𝓞 L)) (σ : G), Q.under (𝓞 K) = v ∧
-      ActsAsPow σ (Ideal.absNorm v.asIdeal) Q ∧ W v = ρ.fixedSpace (Q.asIdeal.inertia G) ∧
-        ∀ x, (A v x : V) = ρ σ x)
-    {s : ℂ} (hs : 1 < s.re) :
-    HasProd (fun v => (LinearMap.det (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s) • A v))⁻¹)
-      (artinLSeries L ρ.character s) := by
-  classical
-  choose Q σ under hσ hW hA using frobenius
-  obtain rfl := funext hW
-  have pow_apply (v) (j : ℕ) (x) : ((A v ^ j) x : V) = ρ (σ v ^ j) x := by
-    induction j with
-    | zero => simp
-    | succ j ih => simp only [pow_succ', map_mul, Module.End.mul_apply, hA, ih]
-  have finite_order (v) : IsOfFinOrder (A v) :=
-    isOfFinOrder_iff_pow_eq_one.2 ⟨orderOf (σ v), orderOf_pos _, by ext x; simp [pow_apply]⟩
-  have trace_eq (v) (j : ℕ) : 𝔼 τ : (Q v).asIdeal.inertia G, ρ.character (τ * σ v ^ j) =
-      LinearMap.trace ℂ _ (A v ^ j) := by
-    simp only [ρ.char_mul_comm (σ v ^ j)]
-    simpa [Representation.character] using Representation.expect_trace_mul _ (pow_apply v j)
-  obtain ⟨C, norm_le⟩ := Finite.exists_le fun g => ‖ρ.character g‖
-  have bounded (v) (j : ℕ) : ‖LinearMap.trace ℂ _ (A v ^ j)‖ ≤ C := by
-    grw [← trace_eq, RCLike.norm_expect_le (K := ℂ), norm_le, Fintype.expect_const]
-  let t (v) (j : ℕ) := LinearMap.trace ℂ _ (A v ^ j)
-  have coeff_eq (n : ℕ) : artinVonMangoldt L ρ.character n = weightedVonMangoldt t n :=
-    expect_mul_frobeniusVonMangoldt ρ.char_conj
-      fun v => ⟨Q v, σ v, under v, hσ v, fun j _ _ => trace_eq v j⟩
-  have local_factor (v : HeightOneSpectrum (𝓞 K)) :
-      (LinearMap.det (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s) • A v))⁻¹ =
-        exp (∑' j : ℕ, t v j * ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) ^ j / j) :=
-    End.inv_det_one_sub_smul_eq_exp (finite_order v) (norm_absNorm_cpow_neg_lt_one _ hs)
-  simp only [local_factor, artinLSeries, funext coeff_eq]
-  exact (hasSum_LSeries_weightedVonMangoldt bounded hs).cexp
 
 end NumberField

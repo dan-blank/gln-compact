@@ -119,7 +119,6 @@ theorem taylorShift_mul_translation (y : V → R) (ξ u u' w) (e : ∀ x, ∑ β
   by_cases h : ξ = s <;> simp [h, tB, ← e]
 end
 variable (v) (q : BoxSides c.b V)
-abbrev JetRowAuxType (j : ℕ) := MvPolynomial V (v j).k
 abbrev JetRowLevelType (j : ℕ) := (Vl.J (v j).k (q.e j)).toRingHom
 abbrev oJ : c.CommutativeCoefficients₂ (c.pl v).K := { ν := q.ix, 𝔞 := fun j => MvPolynomial V (v j).k ⧸ RingHom.ker (JetRowLevelType v q j), r := fun j => RingHom.kerLift _ }
 abbrev WittJetRing (j : ℕ) := Wt v j ((oJ v q).𝔞 j)

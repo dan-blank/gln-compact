@@ -60,9 +60,6 @@ structure Atlas (W : Twists σ J β size) (M : D) (j : SitedFieldEmbedding k L) 
 namespace Atlas
 variable {W : Twists σ J β size} {M : D} {j : SitedFieldEmbedding k L} (U : Atlas W M j ι)
 
-def IsSheaf (A : W.Good M) : Prop :=
-  ∃ (Z : Set Site) (c : Z.Countable), ∀ i, Disjoint Z (U.K i).spare ∧ ((U.K i).pad c).IsSub j ((U.chart i).sub (W.rows A.ι))
-
 def Alike [Fintype ι] (η : ℝ) (n i : ℕ) (A A' : W.Good M) : Prop :=
   ∃ C C' : ℕ → W.Good M, (∀ l, C l ∈ W.made U.tools {A} ∧ C' l ∈ W.made U.tools {A}) ∧
     Monotone C ∧ Monotone C' ∧ IsZero (C 0).obj ∧ IsZero (C' 0).obj ∧ C n = A ∧ C' n = A' ∧

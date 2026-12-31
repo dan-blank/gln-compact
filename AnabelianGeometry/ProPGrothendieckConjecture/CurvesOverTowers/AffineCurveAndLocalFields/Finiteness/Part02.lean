@@ -49,32 +49,4 @@ theorem card_kernel_prod_of_separable_reduction (s : Finset ℕ) (f : ℕ → �
     rw [f3_two o h.isCoprime, ih h.of_mul_right, Finset.prod_insert ha]
 theorem f3_sep [Fact q.Prime] {n : ℕ} (h : ¬ q ∣ n) : (f3_r q (X ^ n - 1)).Separable := by
   simpa using X_pow_sub_one_separable_iff.2 (mt (ZMod.natCast_eq_zero_iff n q).1 h)
-theorem f3_holds : F3 := by
-  intro q n M _ o hq nd on
-  have := Fact.mk hq
-  have n0 : 0 < n := Nat.pos_of_ne_zero fun h => nd (h ▸ dvd_zero q)
-  refine ⟨fun k => ?_, fun r n1 hc => ?_⟩
-  · obtain ⟨g, hg⟩ := cyclotomic.dvd_X_pow_sub_one n ℤ
-    have s := f3_sep nd
-    rw [hg, map_mul] at s
-    obtain ⟨u, v, w, e⟩ := f3_co s.isCoprime
-    obtain ⟨z, hz⟩ := one_sub_dvd_one_sub_pow (w * q) k
-    refine ⟨z * v * g, fun x hx => ⟨?_, fun h => ?_⟩⟩
-    · rw [mul_left_comm, ← hg, f3_mul]; simp [on]
-    · have : z * v * g = 1 - w ^ k * (q ^ k : ℕ) - z * u * cyclotomic n ℤ := by rw [Nat.cast_pow, ← mul_pow, hz, ← e]; ring
-      rw [this, map_sub, map_sub, LinearMap.sub_apply, LinearMap.sub_apply, f3_q o _ _ hx, f3_mul, h]; simp
-  · have key d (hd : d ∣ n) : Nat.card (f3_K o q (cyclotomic d ℤ)) = q ^ (r * d.totient + if d = 1 then 1 else 0) := by
-      induction d using Nat.strong_induction_on with
-      | _ d ih =>
-        have d0 : 0 < d := Nat.pos_of_dvd_of_pos hd n0
-        have e := prod_cyclotomic_eq_X_pow_sub_one d0 ℤ
-        have h1 := card_kernel_prod_of_separable_reduction o d.divisors (cyclotomic · ℤ) (e ▸ f3_sep fun h => nd (h.trans hd))
-        have h2 : Nat.card (f3_K o q (X ^ d - 1)) = q ^ (r * d + 1) := by
-          rw [← hc d hd]; exact Nat.card_congr (CompatibilityTheory.Equiv.setCongr (Set.ext fun x => (f3_m o).trans (by simp [sub_eq_zero])))
-        have h3 : r * d + 1 = ∑ i ∈ d.divisors, (r * i.totient + if i = 1 then 1 else 0) := by
-          rw [Finset.sum_add_distrib, ← Finset.mul_sum, Nat.sum_totient]; simp [d0.ne']
-        rw [e, h2, h3, ← Finset.prod_pow_eq_pow_sum, ← Nat.insert_self_properDivisors d0.ne', Finset.prod_insert Nat.self_notMem_properDivisors, Finset.prod_insert Nat.self_notMem_properDivisors,
-          Finset.prod_congr rfl fun i hi => ih i (Nat.mem_properDivisors.1 hi).2 ((Nat.mem_properDivisors.1 hi).1.trans hd)] at h1
-        exact (Nat.eq_of_mul_eq_mul_right (Finset.prod_pos fun _ _ => pow_pos hq.pos _) h1).symm
-    exact (key n dvd_rfl).trans (by simp [n1.ne'])
 end ProPGrothendieck.CurvesOverTowers

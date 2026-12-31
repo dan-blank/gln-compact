@@ -57,9 +57,6 @@ include c e
 theorem tt_d0 (g) : pderiv (R := ℤ_[p]) none (ι g) = 0 := by
   refine tt_ind (P := fun g => pderiv (R := ℤ_[p]) none (ι g) = 0) (isClosed_eq ((continuous_mvPowerSeries_pderiv₂ _).comp c) continuous_const) (fun a => by rw [tt_C c, pderiv_C]) (fun f g a b => by simp [a, b]) (fun f i a => ?_) g
   rw [map_mul, Derivation.leibniz, a, e, pderiv_X_of_ne (by simp)]; simp
-theorem tt_inj [Finite I] : Function.Injective ι := by
-  obtain ⟨κ, k, h⟩ := exists_continuous_eval_mvPowerSeries (p := p) (J := I) (fun j : Option I => j.elim 0 X) (by rintro (_ | j) <;> simp)
-  exact Function.LeftInverse.injective (g := κ) (DFunLike.congr_fun (continuous_eval_mvPowerSeries_ext (e := κ.comp ι) (e' := .id _) (k.comp c) continuous_id fun i => by simp [e, h]))
 theorem tt_gam [Fintype I] {f : Multiplicative ℤ_[p] →* MvPowerSeries (Option I) ℤ_[p]} (cf : Continuous f) (h : f (.ofAdd 1) = 1 + X none) (c' : Continuous φ) {a : I → ℤ_[p]}
     (e' : ∀ i, φ (1 + X i) = (1 + X (some i)) * f (.ofAdd (a i))) {γ : MvPowerSeries I ℤ_[p]} (H : ∀ d : I →₀ ℕ, ∑ i, a i * (d i * coeff d γ + (d i + 1) * coeff (d + .single i 1) γ) = 0) : φ γ = ι γ := by
   classical

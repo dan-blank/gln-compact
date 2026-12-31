@@ -38,14 +38,6 @@ theorem formOfWeightFunction_congr₂ (T : Pre0 A) {V : Subgroup X.F} {w w' : X.
   have hh : T.IsFormOfHomomorphism V w = T.IsFormOfHomomorphism V w' := funext fun g => propext (om_congr_of_eqOn T h g)
   rw [formOfWeightFunction₂, formOfWeightFunction₂, hh]
 
-theorem mem_weightOneHomomorphisms_of_eqOn {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (h : Set.EqOn w w' V) (hw : w ∈ WeightOneHomomorphisms A V) :
-    w' ∈ WeightOneHomomorphisms A V := by
-  obtain ⟨h1, h2, U, hU, h3⟩ := hw
-  refine ⟨h1.congr h.symm, fun v hv v' hv' => ?_, U, hU, fun u hu v hv => ?_⟩
-  · rw [← h hv, ← h hv', ← h (V.mul_mem hv hv')]; exact h2 v hv v' hv'
-  · obtain ⟨k1, k2⟩ := h3 u hu v hv
-    exact ⟨k1, by rw [← h k1, ← h hv]; exact k2⟩
-
 def e3_S (T : Pre0 A) (V : Subgroup X.F) : Set T.KK :=
   {z | ∃ w ∈ WeightOneHomomorphisms A V, ∃ w' ∈ WeightOneHomomorphisms A V, z = formRatio₂ T V w w'}
 

@@ -18,15 +18,6 @@ theorem coeff_eq_of_hasSum_eq_on_unit_disc₂ {c d : ℕ → ℂ_[p]} (h : ∀ x
   filter_upwards [Metric.ball_mem_nhds 0 one_pos] with x o
   obtain ⟨y, a, b⟩ := h x (by simpa using o)
   simpa [mul_sub, mul_comm] using a.sub b
-theorem hasSum_inv_add_pow_succ {ω : Qb p} (h : ‖ω‖ = 1) (κ : ℕ) {x : ℂ_[p]} (l : ‖x‖ < 1) : HasSum (fun n => (T.R.NegativePowerCoeff ω (κ + 1) n : ℂ_[p]) * x ^ n) ((ω + x)⁻¹ ^ (κ + 1)) := by
-  have n : ‖algebraMap _ ℂ_[p] ω‖ = 1 := (PadicComplex.norm_extends p ω).trans h
-  have o := norm_ne_zero_iff.1 (n ▸ one_ne_zero)
-  convert (hasSum_choose_mul_geometric_of_norm_lt_one κ (r := -x / algebraMap _ _ ω) (by rwa [norm_div, n, div_one, norm_neg])).mul_left ((algebraMap _ ℂ_[p] ω)⁻¹ ^ (κ + 1)) using 1
-  · funext m
-    rw [T.R.NegativePowerCoeff, Ring.choose_neg, show ((κ + 1 : ℕ) : ℤ) + m - 1 = (m + κ : ℕ) by push_cast; ring, Ring.choose_natCast, Nat.choose_symm_add, Units.smul_def, Int.coe_negOnePow_natCast, PadicComplex.coe_eq, div_eq_mul_inv, mul_pow, neg_pow x]
-    simp only [map_mul, map_pow, map_inv₀, smul_eq_mul, Int.cast_mul, Int.cast_pow, Int.cast_neg, Int.cast_one, Int.cast_natCast, map_neg, map_one, map_natCast]
-    ring
-  · rw [PadicComplex.coe_eq, one_div, ← inv_pow, ← mul_pow, ← mul_inv, mul_sub, mul_div_cancel₀ _ o, mul_one, sub_neg_eq_add]
 variable (na : IsNonarchimedean v) (vc : ∀ c : Qb p, v (algebraMap _ F c) = ‖c‖)
 include na
 omit [Algebra (Qb p) F] in

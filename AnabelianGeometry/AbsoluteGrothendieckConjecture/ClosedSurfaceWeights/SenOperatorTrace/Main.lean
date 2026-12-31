@@ -8,11 +8,5 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem galois_senOperatorTraceEqOne_holds : GaloisSenOperatorTraceEqOne p := galois_senOperatorTraceEqOne_of_lefschetz p (AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.lefschetzTraceEqTwo_holds₂ p)
 
-theorem gt_interpT_main : gt_InterpT_Cut p := gt_interpT p (AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.lefschetzTraceEqTwo_holds₂ p)
-
-theorem gt_haar_main : existsHaarDistribution p := gt_haar p (AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.lefschetzTraceEqTwo_holds₂ p)
-
-theorem firstMomentSubHaarOrderOne_holds : firstMomentSubHaarOrderOne p := firstMomentSubHaarOrderOne_of_interpolation p (gt_interpT_main p)
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.SenOperatorTrace

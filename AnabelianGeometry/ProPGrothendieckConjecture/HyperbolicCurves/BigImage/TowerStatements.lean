@@ -19,6 +19,4 @@ def TowerInfiniteImageOfTripod (n : ℕ) : Prop := ForAllCurvesOverTower n fun p
 def TowerCompleteTargetOnePrime (n : ℕ) : Prop := ForAllMapsOverTower n fun p P c s _ i _ g => P = {p} → c → s → i → g
 def TowerCompleteProPGeometric (n : ℕ) : Prop := ForAllMapsOverTower n fun p P c _ _ i _ g => P = {p} → c → i → g
 def TowerInfiniteImageGeometric (n : ℕ) : Prop := ForAllMapsOverTower n fun _ _ _ _ _ i _ g => i → g
-def TowerInductionImplications : Prop := GT' → (∀ n, TowerCoveringProperty n) ∧ ((∀ n, TowerCoveringProperty n) → TowerFiniteImageAutomorphism 0 ∧ (∀ n, (S0c → TowerCompleteTargetOnePrime n) ∧ (TowerCompleteTargetOnePrime n → TowerCompleteProPGeometric n) ∧ (TowerFiniteImageAutomorphism n → TowerInfiniteImageOnLevel n) ∧ (TowerInfiniteImageOnLevel n → TowerCompleteProPGeometric n → TowerInfiniteImageGeometric n) ∧ (TowerFiniteImageAutomorphism n → TowerInfiniteImageGeometric n → TowerFiniteImageAutomorphism (n + 1)) ∧ (FT → TowerFiniteImageAutomorphism n → TowerInfiniteImageOfTripod n)) ∧
-  ((∀ n, TowerInfiniteImageGeometric n ∧ TowerInfiniteImageOfTripod n) → TowerMapsGeometric) ∧ (TowerMapsGeometric → S6))
 end ProPGrothendieck.HyperbolicCurves

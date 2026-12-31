@@ -145,9 +145,6 @@ def genericCharacterSumSubring (β : Fin (m + 1) → (Fin h → ℤ_[p]) → CC)
   zero_mem' r hG := (characterSumSubring r (m0_Gen_nn hG) hβ h0 hadd).zero_mem
   neg_mem' hf r hG := (characterSumSubring r (m0_Gen_nn hG) hβ h0 hadd).neg_mem (hf r hG)
 
-theorem mem_genericCharacterSumSubring {hβ : ∀ i a b, β i (a + b) = β i a + β i b} {h0 : (0 : Fin h → ℤ_[p]) ∈ A'}
-    {hadd : ∀ a ∈ A', ∀ b ∈ A', a + b ∈ A'} {f : PS m CC} : f ∈ genericCharacterSumSubring β A' hβ h0 hadd ↔ f ∈ DD β A' := Iff.rfl
-
 theorem C_mem_genericCharacterSums (hβ : ∀ i a b, β i (a + b) = β i a + β i b) (h0 : (0 : Fin h → ℤ_[p]) ∈ A') (c : CC) :
     (MvPowerSeries.C c : PS m CC) ∈ DD β A' := fun _ _ => C_mem_characterSumFunctions hβ h0 c
 
@@ -168,9 +165,6 @@ theorem twist_mem_genericCharacterSums (hβ : ∀ i a b, β i (a + b) = β i a +
 
 theorem holomorphic_of_mem_genericCharacterSums {f : PS m CC} (hf : f ∈ DD β A') {r : Fin (m + 1) → ℝ} (hG : Gen β r) : f ∈ HolomorphicFunctions β r :=
   holomorphic_of_mem_characterSumFunctions (hf r hG)
-
-theorem genericCharacterSums_mono {A'' : Set (Fin h → ℤ_[p])} (hA : A' ⊆ A'') {f : PS m CC} (hf : f ∈ DD β A') : f ∈ DD β A'' :=
-  fun r hG => by obtain ⟨K, T, g, hT, e, hg⟩ := hf r hG; exact ⟨K, T, g, fun a ha => hA (hT a ha), e, hg⟩
 
 theorem zero_mem_powerDivisibleExponents (hβ : ∀ i a b, β i (a + b) = β i a + β i b) (j : ℕ) : (0 : Fin h → ℤ_[p]) ∈ PowerDivisibleExponents j β :=
   ⟨0, by rw [additiveForm_apply_zero hβ, mul_zero]⟩

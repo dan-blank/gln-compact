@@ -89,12 +89,6 @@ theorem G_long {j : ℕ} {R : MvPolynomial (Fin m) K} (hR : R ∈ polysKilledByD
 theorem mvPolynomialDiff_mem_polysKilledByDiffs {j : ℕ} {R : MvPolynomial (Fin m) K} (hR : R ∈ polysKilledByDiffs (m := m) j) (a : Fin m → K) :
     mvPolynomialDiff a R ∈ polysKilledByDiffs (m := m) j := fun as h => by rw [iteratedPolyDiff_mvPolynomialDiff, hR as h, mvPolynomialDiff_zero]
 
-theorem eigenformRestriction_G_F {j : ℕ} {R : MvPolynomial (Fin m) K} (hR : R ∈ polysKilledByDiffs (m := m) j) (bs : List (Fin m → K)) :
-    iteratedPolyDiff bs R ∈ polysKilledByDiffs (m := m) j := by
-  induction bs generalizing R with
-  | nil => exact hR
-  | cons b bs ih => rw [iteratedPolyDiff_cons]; exact ih (mvPolynomialDiff_mem_polysKilledByDiffs hR b)
-
 theorem dif_eval_eq_eval_iteratedPolyDiff {G : Type} [Group G] (Φ : G → Fin m → K) (hΦ : ∀ x y, Φ (x * y) = Φ x + Φ y)
     (l : List G) (c : Fin m → K) (R : MvPolynomial (Fin m) K) :
     dif l (fun z => eval (Φ z + c) R) = eval c (iteratedPolyDiff (l.map Φ) R) := by

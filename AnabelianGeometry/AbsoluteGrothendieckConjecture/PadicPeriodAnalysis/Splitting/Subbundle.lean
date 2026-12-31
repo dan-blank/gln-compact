@@ -68,13 +68,6 @@ theorem summandBundle_star (hB : isAdmissibleBundleFactor B) :
     isAdmissibleBundleFactor (summandBundle B E m' H hE hc hna hρ) :=
   ⟨hB.1.comp continuous_subtype_val, hB.2.1, fun σ => hB.2.2 σ⟩
 
-theorem summandBundle_e : (summandBundle B E m' H hE hc hna hρ).e = E := rfl
-theorem summandBundle_n : (summandBundle B E m' H hE hc hna hρ).n = B.n := rfl
-theorem summandBundle_m : (summandBundle B E m' H hE hc hna hρ).m = m' := rfl
-theorem summandBundle_connection : (summandBundle B E m' H hE hc hna hρ).na = B.na := rfl
-theorem summandBundle_ρ (σ : H) : (summandBundle B E m' H hE hc hna hρ).ρ σ = B.ρ σ := rfl
-theorem summandBundle_v (σ : H) : (summandBundle B E m' H hE hc hna hρ).v σ = B.v σ := rfl
-
 theorem connectionIterate_summandBundle (k : ℕ) :
     connectionIterate (summandBundle B E m' H hE hc hna hρ) k = connectionIterate B k := rfl
 

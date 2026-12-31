@@ -88,7 +88,6 @@ instance instIsTopologicalRing : IsTopologicalRing (NoncommPowerSeries p n) wher
     exact continuous_finsetSum _ fun k _ => ((continuous_noncommSeries_apply _).comp continuous_fst).mul ((continuous_noncommSeries_apply _).comp continuous_snd)
 def W (v : List (Fin n)) : NoncommPowerSeries p n := fun w => if w = v then 1 else 0
 def X (i : Fin n) : NoncommPowerSeries p n := W [i]
-theorem W_apply (v w : List (Fin n)) : (W v : NoncommPowerSeries p n) w = if w = v then 1 else 0 := rfl
 theorem X_apply (i : Fin n) (w) : (X i : NoncommPowerSeries p n) w = if w = [i] then 1 else 0 := rfl
 @[simp] theorem X_nil (i : Fin n) : (X i : NoncommPowerSeries p n) [] = 0 := rfl
 theorem leftDeriv_X (a i : Fin n) : dl a (X i : NoncommPowerSeries p n) = if a = i then 1 else 0 := noncommSeries_ext fun w => by

@@ -96,10 +96,5 @@ theorem weight_one_form_of_circle (hp : p ≠ 2) (Γ : Subgroup (padicAbsGaloisG
       obtain ⟨hy, e1⟩ := hE e he u y hy
       exact ⟨hy, by rw [e1, zpow_one]⟩
 
-theorem wt_circ (_hA : InertiaStableLineFixed p) (hp : p ≠ 2) (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E]
-    [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E]
-    (π : E →* Γ) (g : ℕ) (a b : Fin g → (⊤ : Subgroup π.ker)) (hH : HypW p π a b) (hC : Circ π) : W1E p π :=
-  weight_one_form_of_circle p hp Γ E π g a b hH hC
-
 end
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.SecondHomologyWeight

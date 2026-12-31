@@ -59,7 +59,6 @@ theorem gradedDist_eq_dist {c : ℕ → L} {n} (G : Grd c n) (x y) : dG c n x y 
   exact le_antisymm (dist_le_of_join _ _ fun _ _ => by rw [Grd.joint, Grd.joint])
     (dist_le_of_join _ _ fun _ _ => by rw [Grd.joint, Grd.joint])
 theorem chainDist_nonneg₂ (c : ℕ → L) (n x y) : 0 ≤ dG c n x y := by unfold dG; split_ifs; exacts [dist_nonneg, le_rfl]
-theorem gradedDist_self (c : ℕ → L) (n x) : dG c n x x = 0 := by unfold dG; split_ifs; exacts [dist_self _, rfl]
 theorem gradedDist_le_dist (c : ℕ → L) (n x y) : dG c n x y ≤ dist x y := by
   unfold dG; split_ifs with h; exacts [by simpa using h.some.e.lip.dist_le_mul x y, dist_nonneg]
 theorem abs_join (e : LengthPreservingMonotoneMap L L') (x y x' y') : |val (e.f x ⊔ e.f y) - val (e.f x' ⊔ e.f y')| ≤ d1 x x' + d1 y y' := by
@@ -118,8 +117,6 @@ theorem gradedDist_sq_dependentFamily {T : P → Type} [∀ p, RkLat (T p)] {c :
   rfl
 def tD (w : {c : ℝ // 0 < c}) (P L : Type) [Fintype P] [RkLat L] : LengthPreservingMonotoneMap (FamT w P L) (FamD w P fun _ => L) :=
   ⟨⟨fun x => x, fun _ _ l => l⟩, fun _ => rfl, rfl⟩
-theorem gradedJoinVal_weightedFamily (c : ℕ → FamT w P L) (n x y) : jt c n x y = w.1 * ∑ p, jt (fun b => c b p) n (x p) (y p) :=
-  (graded_join_term_map (e := tD w P L) (fun _ _ => rfl) c n x y).symm.trans (gradedJoinVal_dependentFamily _ n _ _)
 theorem gradedDist_sq_weightedFamily {c : ℕ → FamT w P L} {n} (hc : ∀ p, Chn (fun b => c b p) n) (x y) :
     dG c n (FamT.toFil w x) (FamT.toFil w y) ^ 2 = w.1 * ∑ p, dG (fun b => c b p) n (x p) (y p) ^ 2 := by
   rw [← gradedDist_map (e := tD w P L) (fun _ _ => rfl)

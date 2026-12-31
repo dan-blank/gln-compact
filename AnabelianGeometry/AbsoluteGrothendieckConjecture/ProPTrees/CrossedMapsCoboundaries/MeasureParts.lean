@@ -26,13 +26,6 @@ theorem measureTranslate_mul (x y : F) (μ : measureModP p X) : measureSmul p (x
   ext z
   simp [LocallyConstant.coe_comap, smulContinuousMap, mul_smul]
 
-theorem measureTranslate_one (μ : measureModP p X) : measureSmul p (1 : F) μ = μ := by
-  ext f
-  show μ (LocallyConstant.comap (smulContinuousMap (1 : F)) f) = μ f
-  congr 1
-  ext z
-  simp [LocallyConstant.coe_comap, smulContinuousMap]
-
 theorem measureTranslate_apply (x : F) (μ : measureModP p X) (f : locallyConstantModP p X) :
     measureSmul p x μ f = μ (LocallyConstant.comap (smulContinuousMap x) f) := rfl
 end gen

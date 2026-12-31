@@ -15,26 +15,6 @@ theorem p1_inv (h : ¬ W.valuation z < 1) : z⁻¹ ∈ W := by
 theorem inv_notMem_of_valuation_lt_one (h : W.valuation z < 1) (o : z ≠ 0) : z⁻¹ ∉ W := (W.mem_nonunits_iff_or.1 (W.mem_nonunits_iff.2 h)).resolve_left o
 theorem valuation_mul_lt_one_of_mem₈ (h : W.valuation z < 1) (m : a ∈ W) : W.valuation (a * z) < 1 := by
   rw [map_mul]; exact (mul_le_of_le_one_left' ((W.valuation_le_one_iff _).2 m)).trans_lt h
-theorem p1_p1 {J : Type} (s : Finset J) {u : J → E} (h : ∀ i ∈ s, u i ∈ W ∧ (u i - 1) * a ∈ W) : (∏ i ∈ s, u i - 1) * a ∈ W :=
-  (s.prod_induction u (fun t => t ∈ W ∧ (t - 1) * a ∈ W) (fun b d e f => ⟨mul_mem e.1 f.1, by convert add_mem (mul_mem e.1 f.2) e.2 using 1; ring⟩) ⟨one_mem _, by simp⟩ h).2
-theorem p1_p0 {J : Type} (s : Finset J) {u : J → E} (h : ∀ i ∈ s, u i ∈ W) {j : J} (m : j ∈ s) (o : u j * a ∈ W) : (∏ i ∈ s, u i) * a ∈ W := by
-  classical
-  rw [← s.prod_erase_mul u m, mul_assoc]
-  exact mul_mem (prod_mem fun i e => h i (s.mem_of_mem_erase e)) o
-theorem p1_ind (ht : Transcendental k y) {J : Type} (U : J → ValuationSubring E) (g : J → E) (h : ∀ i, IsPlaceTrivialOnConstants k (U i) ∧ (U i).valuation (y - algebraMap k E c) < 1 ∧ g i ∉ U i ∧ ∀ j ≠ i, g j ∈ U i) :
-    LinearIndependent k⟮y⟯ g := by
-  classical
-  refine linearIndependent_iff'.2 fun s f e l m => by_contra fun n => ?_
-  obtain ⟨i, o, u⟩ := s.exists_max_image (fun i => (U l).valuation (f i)) ⟨l, m⟩
-  have q : 0 < (U l).valuation (f i) := lt_of_lt_of_le (by simpa [pos_iff_ne_zero] using n) (u l m)
-  have f0 : (f i : E) ≠ 0 := by simpa [pos_iff_ne_zero] using q
-  have w : ∀ j ∈ s, (f j : E) / f i ∈ U i := fun j r => (place_comap_adjoin_eq_of_same_residue ht (h l).1 (h i).1 (h l).2.1 (h i).2.1).le (show f j / f i ∈ _ from show (f j : E) / f i ∈ U l by
-    rw [← (U l).valuation_le_one_iff, map_div₀, div_le_one₀ q]; exact u j r)
-  refine (h i).2.2.1 ?_
-  rw [← s.add_sum_erase _ o, add_eq_zero_iff_eq_neg] at e
-  have : g i = -∑ j ∈ s.erase i, f j / f i * g j := by
-    simp only [div_mul_eq_mul_div, ← Finset.sum_div, ← neg_div, eq_div_iff f0]; rw [mul_comm]; exact e
-  exact this ▸ neg_mem (sum_mem fun j r => mul_mem (w j (s.mem_of_mem_erase r)) ((h i).2.2.2 j (s.ne_of_mem_erase r)))
 theorem p1_val (h : IsPlaceTrivialOnConstants k W) (l : W.valuation (y - algebraMap k E c) < 1) (m : z ∈ k⟮y⟯) (o : W.valuation z < 1) : W.valuation z ≤ W.valuation (y - algebraMap k E c) := by
   obtain ⟨p, q, rfl⟩ := (mem_adjoin_simple_iff _ _).1 m
   by_cases p0 : p = 0
@@ -92,10 +72,6 @@ theorem p1_int : IsIntegral (Algebra.adjoin k {y}) a ↔ a ∈ regularWhereRegul
   rw [Algebra.adjoin_singleton_eq_range_aeval] at o
   obtain ⟨f, rfl⟩ := o
   exact place_aeval_mem h m f
-theorem p1_con (h : ∀ W : ValuationSubring E, IsPlaceTrivialOnConstants k W → a ∈ W) : ∃ c, a = algebraMap k E c := by
-  have : IsIntegral k a := isIntegral_trans (A := (⊥ : Subalgebra k E)) a ((isIntegral_iff_forall_place_mem ⊥).2 fun W w _ => h W w)
-  obtain ⟨c, e⟩ := minpoly.mem_range_of_degree_eq_one k a (IsAlgClosed.degree_eq_one_of_irreducible k (minpoly.irreducible this))
-  exact ⟨c, e.symm⟩
 variable [Algebra.IsAlgebraic k⟮y⟯ E]
 include y in
 variable (y a) in
@@ -136,49 +112,5 @@ theorem p1_den : ∃ (j : ℕ) (f : k[X]), (∀ W : ValuationSubring E, IsPlaceT
     exact ⟨w, by convert mul_mem (p1_inv t) (v W h (mem_place_of_valuation_sub_lt_one₃ h l)) using 1; field_simp⟩
   · have g0 : y - algebraMap k E c ≠ 0 := fun e => l (by simp [e])
     convert mul_mem (pow_mem (p1_inv l) j) (v W h o) using 1; rw [inv_pow]; field_simp
-theorem p1_s0 (ht : Transcendental k y) (h : IsPlaceTrivialOnConstants k W) (h' : IsPlaceTrivialOnConstants k W') (m : y ∈ W) (m' : y ∈ W') (o : z ∈ W) (o' : z ∉ W') : ∃ t ∈ regularWhereRegularSubring k y, W.valuation (t - 1) < 1 ∧ W'.valuation t < 1 := by
-  obtain ⟨c, l⟩ := place_exists_residue y h m
-  obtain ⟨c', l'⟩ := place_exists_residue y h' m'
-  obtain n | rfl := (eq_or_ne c c').symm
-  · refine ⟨algebraMap k E (c - c')⁻¹ * (y - algebraMap k E c'), p1_R.2 fun U u v => mul_mem (place_algebraMap_mem u _) (sub_mem v (place_algebraMap_mem u _)), ?_, valuation_mul_lt_one_of_mem₈ l' (place_algebraMap_mem h' _)⟩
-    convert valuation_mul_lt_one_of_mem₈ l (place_algebraMap_mem h (c - c')⁻¹) using 2
-    have := (_root_.map_ne_zero (algebraMap k E)).2 (sub_ne_zero.2 n)
-    rw [map_inv₀]; rw [map_sub] at this ⊢; field_simp; ring
-  have z0 : ∀ d, z - algebraMap k E d ≠ 0 := fun d e => o' (sub_eq_zero.1 e ▸ place_algebraMap_mem h' d)
-  obtain ⟨d, e⟩ : ∃ d, ∀ U : ValuationSubring E, IsPlaceTrivialOnConstants k U → U.valuation (y - algebraMap k E c) < 1 → (z - algebraMap k E d)⁻¹ ∈ U := by
-    by_contra! n
-    choose U u1 u2 u3 using n
-    have := adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := k⟮y⟯) z)
-    obtain ⟨n, r⟩ := p1_D k⟮y⟯⟮z⟯
-    exact r _ (fun i => inv_mem (sub_mem (mem_adjoin_simple_self _ z) (IntermediateField.algebraMap_mem _ (algebraMap k k⟮y⟯ _))))
-      ((p1_ind ht U (fun d => (z - algebraMap k E d)⁻¹) fun d => ⟨u1 d, u2 d, u3 d, fun j n => p1_inv fun t => n (place_residue_unique (u1 d) t (by_contra fun t => u3 d (p1_inv t)))⟩).comp _
-        ((Fin.valEmbedding (n := n)).trans (Infinite.natEmbedding k)).injective)
-  obtain ⟨j, f, u, v⟩ := p1_den y (z - algebraMap k E d)⁻¹ c
-  obtain ⟨r, w⟩ := place_exists_residue y h o
-  refine ⟨algebraMap k E (r - d) * (aeval y f * (z - algebraMap k E d)⁻¹), p1_R.2 fun U s t => mul_mem (place_algebraMap_mem s _) (by_cases (fun q => mul_mem (place_aeval_mem s t f) (e U s q)) (v U s t)), ?_,
-    valuation_mul_lt_one_of_mem₈ (valuation_mul_lt_one_of_mem₈ (by_contra fun t => o' (by simpa using add_mem (p1_inv t) (place_algebraMap_mem h' d))) (place_aeval_mem h' m' f)) (place_algebraMap_mem h' _)⟩
-  convert valuation_mul_lt_one_of_mem₈ (W.valuation.map_sub_lt (valuation_mul_lt_one_of_mem₈ (u W h l).1 (place_algebraMap_mem h (r - d))) w) (e W h l) using 2
-  have := z0 d
-  rw [map_sub]; field_simp; ring
 variable (p : ℕ) [Fact p.Prime] [CharP k p]
-include y in
-variable (y a) in
-theorem p1_one (h : IsPlaceTrivialOnConstants k W) (l : W.valuation (z - 1) < 1) : ∃ n : ℕ, ∀ m ≥ n, (z ^ p ^ m - 1) * a ∈ W := by
-  have := charP_of_injective_algebraMap (algebraMap k E).injective p
-  refine (p1_arc y a h l).imp fun n o m r => ?_
-  rw [← one_pow (p ^ m), ← sub_pow_char_pow]
-  exact o _ (r.trans (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le)
-include p in
-variable (a a') in
-theorem p1_sep (ht : Transcendental k y) (h : IsPlaceTrivialOnConstants k W) (h' : IsPlaceTrivialOnConstants k W') (m : y ∈ W) (m' : y ∈ W') (n : W ≠ W') : ∃ t ∈ regularWhereRegularSubring k y, (t - 1) * a ∈ W ∧ t * a' ∈ W' := by
-  obtain ⟨t, r, u, v⟩ : ∃ t ∈ regularWhereRegularSubring k y, W.valuation (t - 1) < 1 ∧ W'.valuation t < 1 := by
-    by_cases e : W ≤ W'
-    · obtain ⟨z, o', o⟩ := SetLike.exists_of_lt (e.lt_of_ne n)
-      obtain ⟨t, r, u, v⟩ := p1_s0 ht h' h m' m o' o
-      exact ⟨1 - t, sub_mem (one_mem _) r, by simpa using v, by rwa [Valuation.map_sub_swap]⟩
-    · obtain ⟨z, o, o'⟩ := SetLike.not_le_iff_exists.1 e
-      exact p1_s0 ht h h' m m' o o'
-  obtain ⟨i, f⟩ := p1_one y a p h u
-  obtain ⟨j, g⟩ := p1_arc y a' h' v
-  exact ⟨t ^ p ^ (i + j), pow_mem r _, f _ (by omega), g _ (le_trans (by omega) (Nat.lt_pow_self (Fact.out : p.Prime).one_lt).le)⟩
 end ProPGrothendieck.CurveTowers.S

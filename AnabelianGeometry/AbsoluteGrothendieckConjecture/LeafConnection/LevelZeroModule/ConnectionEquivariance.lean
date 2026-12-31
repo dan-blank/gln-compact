@@ -50,22 +50,6 @@ theorem galoisAction_mem_coboundaries {x : Fin Z.M.R → LeafSeriesFractionField
   rw [m0_g_smul, m0_g_d]
   exact Submodule.smul_mem _ _ (dK_mem_W0 _)
 
-theorem m0_g_W1 {x : Fin Z.M.R → LeafSeriesFractionField m Z.G.CC} (hx : x ∈ (Z.L 0).W1) : m0_g Z σ x ∈ (Z.L 0).W1 := by
-  rw [m0_W1_iff] at hx ⊢
-  have h := (fractionFieldRelationData Z 0).ρ_V (Z.τK σ : LeafSeriesFractionField m Z.G.CC →+* LeafSeriesFractionField m Z.G.CC) (map_V_mul_map_U_eq_one Z σ)
-    ((map_ne_zero_iff _ (Z.τK σ).injective).mpr (fractionFieldRelationData_D_ne_zero Z 0)) (fun k => by
-      obtain ⟨c, hc⟩ := m0_U_ρ Z σ k
-      refine ⟨m0_φ Z 0 c, fun r => ?_⟩
-      have := congrArg (m0_φ Z 0) (hc r)
-      simp only [map_sum, map_mul, ← m0_τK_φ] at this
-      exact this)
-    (Y := Matrix.of fun r (_ : Unit) => Z.τK σ (x r)) (by
-      ext1 k u
-      have := congrArg (Z.τK σ) (congrFun hx k)
-      simpa [mulVec, dotProduct, mul_apply] using this)
-  funext k
-  exact congrFun (congrFun h k) ()
-
 theorem m0_T_eq : m0_U Z σ * (m0_T Z).map (m0_τ Z σ) = (m0_U Z σ).map (WeightedEulerOperator Z.B.wt) + m0_T Z * m0_U Z σ := by
   ext1 i j
   have := congrArg (leafRestrictionRingHom Z.G.io Z.β) (congrFun (congrFun (Z.M.T_eq _ (m0_res_mem Z σ)) i) j)

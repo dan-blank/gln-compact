@@ -70,14 +70,4 @@ theorem exists_conj_action_wg_and_dense_finite (p2 : p ≠ 2) (cj : Continuous j
   refine ⟨a, b, m, d, ?_⟩
   rw [nhds_subtype_eq_comap, eventually_comap] at e
   exact e.mono fun z w o => w ⟨z, o⟩ rfl trivial
-theorem curveAtEachPlace_holds : CurveAtEachPlace₂ := by
-  intro p _ g n K Ω P E _ _ _ _ _ _ _ _ _ _ _ X p2 _ 𝓘 ι G
-  obtain ⟨κ, k, f⟩ := exists_conj_action_fc_at_place ι p2 X.inj (Subgroup.ext X.ex) G
-  exact ⟨pairsOverEmbedding _ ι, _, isClosed_pairsOverEmbedding ι X.π.continuous, le_rfl, isOpen_snd_image_pairsOverEmbedding ι X.surj, fun z => ⟨fun o => ((X.ex _).1 (AlgEquiv.ext fun y => ι.injective ((o.1 y).trans (DFunLike.congr_fun o.2 _)))).imp fun d e => Prod.ext e.symm o.2,
-    by rintro ⟨d, rfl⟩; exact ⟨fun y => congrArg ι (DFunLike.congr_fun ((X.ex _).2 ⟨d, rfl⟩) y), rfl⟩⟩, fun z => k _, f⟩
-theorem markedExtensionsExist_holds : MarkedExtensionsExist := fun p k hp p2 h => by
-  have := Fact.mk hp
-  have : IsAlgClosure ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.instIsAlgClosure ℚ
-  obtain ⟨P, E, _, _, _, _, _, _, X, c⟩ := puncturedLineExample_holds p k ℚ (AlgebraicClosure ℚ) p2
-  exact h p 0 (k + 2) ℚ _ P E X p2 (by omega) rfl rfl rfl c
 end ProPGrothendieck.MotivicMarkedExtensions

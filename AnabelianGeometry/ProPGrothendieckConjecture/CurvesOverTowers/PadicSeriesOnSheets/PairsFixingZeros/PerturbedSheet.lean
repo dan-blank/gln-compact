@@ -71,44 +71,6 @@ theorem Vl_perturbed_sheet (h : IsSimpleZeroOffCusps A e d) (g : ∀ i, IsFormSe
   obtain ⟨β, kβ⟩ := k1_ex hp zη (fun n => padicInertiaSubgroup_fix_K0 ⟨(X.res s), G.1⟩ _ (IntermediateField.subset_adjoin _ _ ⟨2 ^ n, NeZero.pos _,
     fun dv => hp ((Nat.prime_dvd_prime_iff_eq Fact.out Fact.out).1 ((Fact.out : p.Prime).dvd_of_dvd_pow dv)), (zη n).1.pow_eq_one⟩)) y0 Y
   exact ⟨w, hw, α, u, β, bs, kα, ku, kβ, by show _ = _ - d.c * α - u; rw [h.2.1, zero_mul, sub_zero], by show _ = _ - d.cl * β; rw [h.2.2.1]; simp⟩
-theorem perturbedSheet_of_Ok_of_Iw {η : ℕ → Qb p} (zη : IsCompatibleRootsOfUnity₃ 2 η) {D : SheetWithZero 2 X} (o : IsZeroSheetForClasses A η e 0 D) {g : X.Au} (iw : ∀ n, IsInertiaFixingClasses A e (l := 2) 0 (g ^ n)) {x y} (v : HasValuesAtZero A η e 0 D g x y) (n : ℕ) :
-    HasValuesAtZero A η e 0 D (g ^ (n + 1)) ((n + 1) * x) ((n + 1) * y) := by
-  induction n with
-  | zero => simpa using v
-  | succ n ih =>
-    have := ((vertexValues_holds p X hp A 2 η e 0 D (Ne.symm hp) zη o).2 _ _ _ _ _ _ (iw (n + 1)) (by simpa using iw 1) ih v).1
-    rw [pow_succ]
-    convert this using 1 <;> push_cast <;> ring
-theorem near_one_fixes_data_at_zero {X' : ClosedCurveField p} {A' : CurveWithCusps X'} {n : ℕ} {R : Subgroup (X.Au × X'.Au)} (hf : A.IsHalfIsomorphismGraph A' n R) (h : IsSimpleZeroOffCusps A e d) (g : ∀ i, IsFormSeriesOnSheet A (E i) d (Φ i)) {U : OpenSubgroup (padicAbsGaloisGroup p)} {k : ℕ} {π : U →* GL (Fin k) ℤ_[p]}
-    (bv : HyperbolicCurves.HoldsNearIdentity₃ X fun g => ∃ h : X.res g ∈ U, π ⟨_, h⟩ = 1 ↔ InertiaElementCondition A g) : ∃ W : OpenSubgroup (padicAbsGaloisGroup p), ∀ s ∈ R, X.res s.1 ∈ W → X.res s.1 ∈ padicInertiaSubgroup p → (∃ h : X.res s.1 ∈ U, π ⟨_, h⟩ = 1) →
-      InertiaElementCondition A s.1 ∧ (∀ k, X.res s.1 • d.φ k = d.φ k) ∧ (∀ i k, X.res s.1 • Φ i k = Φ i k) ∧ (X.res s.1 • d.z = d.z → ∃ w ∈ A.J, d.FixesPlaceAndRoots (w⁻¹ * s.1)) := by
-  obtain ⟨η, zη⟩ := (kummerExponentsExist_holds p hp 2).1
-  obtain ⟨L, -, -⟩ := Lz_and_norm_le_and_Sz_of_Zo hp h
-  have pl : IsPlaceTrivialOnConstants ℚ_[p] d.V := h.2.2.2.2.1.2.2.2.1.2.1.1.1
-  obtain ⟨S₁, f₁, b₁⟩ := bv
-  obtain ⟨S₂, f₂, b₂⟩ := hf.nr
-  obtain ⟨S₃, f₃, b₃⟩ := (vertexValues_holds p X hp A 2 η e 0 d (Ne.symm hp) zη (h.1 η zη)).1
-  obtain ⟨W, hW⟩ := exists_openSubgroup_res_lift_stabilizer pl (S := S₁ ∪ S₂ ∪ S₃ ∪ {d.τ 1}) (((f₁.union f₂).union f₃).union (Set.finite_singleton _))
-  refine ⟨W, fun s m w i ⟨hu, q⟩ => ?_⟩
-  obtain ⟨t, ht, tV, tr⟩ := hW _ w
-  rw [Fx_union_eq_inf, Fx_union_eq_inf, Fx_union_eq_inf] at ht
-  obtain ⟨⟨⟨t1, t2⟩, t3⟩, t4⟩ := ht
-  obtain ⟨t', mt⟩ := b₂ t t2 ⟨s, m, tr.symm⟩
-  have nm := (hf.nm _ mt).1
-  have J : s.1 * t⁻¹ ∈ A.J := ((hf.nm _ (mul_mem m (inv_mem mt))).2 (by simp [tr])).1
-  obtain ⟨hu', iff⟩ := b₁ t t1
-  have It : InertiaElementCondition A t := iff.1 ((congrArg π (Subtype.ext tr)).trans q)
-  have χ1 : X.χ t = 1 := chi_eq_one_iff_fixes_zeta.2 fun m => by rw [← c_res_eq_apply_c, It.1]
-  have co {b ψ} (Lb : IsFormSeriesOnSheet A b d ψ) k : X.res s.1 • ψ k = ψ k := by
-    have N := (l2_holds p X hp A _ _ _ _ _ _ _ Lb).2.2.2.1 t nm
-    rw [mem_Fx_singleton_iff.1 t4, tV, χ1, It.2 _ Lb.2.2.1, Units.val_one, one_smul] at N
-    rw [← tr]
-    exact (congrFun ((l2_holds p X hp A _ _ _ _ _ _ _ Lb).1 _ _ _ _ N).2 k).symm
-  refine ⟨⟨tr ▸ It.1, fun b hb => ?_⟩, co L, fun i => co (g i), fun fz => ?_⟩
-  · have := (k1_C b).mul_mem (curveGroup_le_of_class hb J) (show t ∈ k1_C b from It.2 b hb)
-    rwa [inv_mul_cancel_right] at this
-  · obtain ⟨x, y, u, hu, -, -, -, bs, -⟩ := (b₃ t t3 ⟨nm, tr ▸ i, It.1, It.2 e L.2.2.1, conjAction_eq_self_iff.2 fun _ => rfl⟩).2 (tr ▸ fz)
-    exact ⟨s.1 * t⁻¹ * u, mul_mem J hu, by rwa [show (s.1 * t⁻¹ * u)⁻¹ * s.1 = u⁻¹ * t by group]⟩
 omit hp in
 theorem exists_Lz_of_Zo (h : IsSimpleZeroOffCusps A e d) {b : X.Au → ℤ_[p]} (hb : A.IsPadicClass p b) : ∃ φ, IsFormSeriesOnSheet A b d φ := by
   obtain ⟨c, φ, L⟩ := h.2.2.2.2.2 b hb
@@ -119,20 +81,4 @@ theorem formSeries_sum_smul_eq (h : IsSimpleZeroOffCusps A e d) (g : ∀ i, IsFo
   have := (l2_holds p X hp A _ _ _ _ _ _ _ L0).2.1 1 _ _ _ L
   rw [mul_zero, add_zero, one_smul, map_one, one_smul] at this
   exact add_left_cancel ((l2_holds p X hp A _ _ _ _ _ _ _ this).1 _ _ _ _ (Lz_add_sum_smul hp L0 g a)).2
-theorem relIndex_stabilizer_zero_ne_zero (h : IsSimpleZeroOffCusps A e d) {Γ : Subgroup (padicAbsGaloisGroup p)} (f : ∀ σ ∈ Γ, ∀ k, σ • d.φ k = d.φ k) : (MulAction.stabilizer (padicAbsGaloisGroup p) d.z).relIndex Γ ≠ 0 := by
-  obtain ⟨L, n, sz⟩ := Lz_and_norm_le_and_Sz_of_Zo hp h
-  obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq (ser (th (th d.φ)) d.z) two_pos
-  have := (henselSimpleZeros_holds p hp d.φ d.φ _ (norm_pos_iff.2 L.2.1.2.2.2.1.1) L.1 L.1).2.2 0 d.z w n sz hw Γ f
-  exact fun q => this (Subgroup.relIndex_eq_zero_of_le_left (fun σ hσ => congrArg Prod.fst (MulAction.mem_stabilizer_iff.1 hσ)) q)
-omit hp in
-theorem isClosed_stabilizer_padicComplex (z : ℂ_[p]) : IsClosed (MulAction.stabilizer (padicAbsGaloisGroup p) z : Set (padicAbsGaloisGroup p)) := isClosed_eq (continuous_padicAbsGalois_orbit z) continuous_const
-theorem surjective_add_sum_smul_of_norm_le (sj : e.Surjective) (he : A.IsPadicClass p e) {a : Fin m → ℤ_[p]} (hz : A.IsPadicClass p (e + ∑ i, a i • E i)) (sa : ∀ i, ‖a i‖ ≤ (p : ℝ)⁻¹) : (e + ∑ i, a i • E i).Surjective := by
-  obtain ⟨s, o⟩ := sj 1
-  refine class_surjective_of_isUnit_apply hp hz (by_contra fun x => one_ne_zero (o.symm.trans (he.2.1 s x))) (isUnit_iff.2 ?_)
-  have : ‖(∑ i, a i • E i) s‖ < ‖(1 : ℤ_[p])‖ := by
-    rw [norm_one, Finset.sum_apply]
-    refine (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun i _ => ?_).trans_lt (inv_lt_one_of_one_lt₀ (k1_p1 (p := p)))
-    rw [Pi.smul_apply, smul_eq_mul, norm_mul]
-    exact (mul_le_of_le_one_right (norm_nonneg _) (norm_le_one _)).trans (sa i)
-  rw [Pi.add_apply, o, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm this.ne', max_eq_left this.le, norm_one]
 end ProPGrothendieck.CurvesOverTowers

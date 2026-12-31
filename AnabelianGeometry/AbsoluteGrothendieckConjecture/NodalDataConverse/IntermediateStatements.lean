@@ -82,19 +82,6 @@ def HT_Cut : Prop := p ≠ 2 → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F
     (∀ c : Fin n, ∃ (a : Fin m) (s : F), s * x c * s⁻¹ ∈ A a) →
     ∀ φ : (⊤ : Subgroup F) → ℂ_[p], isContinuousHomToCp p ⊤ φ → φ ∈ Submodule.span ℂ_[p]
       {ψ : (⊤ : Subgroup F) → ℂ_[p] | ∃ w : ℤ, (w = 0 ∨ w = 1) ∧ isCyclotomicEigenHom p ρ ⊤ H0 w ψ}
-def GluedExtensionWeightCondition : Prop := HT_Cut p → Lim_Cut p → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (k n : ℕ) (S : NodalGraphShape k n) (B : Fin (S.r + 1) → Type) [∀ v : Fin (S.r + 1), Group (B v)] [∀ v : Fin (S.r + 1), TopologicalSpace (B v)]
-    [∀ v : Fin (S.r + 1), IsTopologicalGroup (B v)] [∀ v : Fin (S.r + 1), CompactSpace (B v)]
-    [∀ v : Fin (S.r + 1), T2Space (B v)] [∀ v : Fin (S.r + 1), TotallyDisconnectedSpace (B v)]
-    (pr : ∀ v : Fin (S.r + 1), B v →* Γ) (y : ∀ v : Fin (S.r + 1), S.Fa v → (pr v).ker)
-    (Q : ∀ e : Fin k, Subgroup (B (S.vt e) × B (S.vo e)))
-    (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (i : ∀ v : Fin (S.r + 1), (pr v).ker →* π.ker) (t : Fin k → π.ker)
-    (J : ∀ v : Fin (S.r + 1), B v →* E) (α β : ∀ v : Fin (S.r + 1), Fin (S.gv v) → (pr v).ker) (g : ℕ)
-    (α' β' : Fin g → π.ker) (x : Fin n → π.ker),
-    (∀ v : Fin (S.r + 1), Hyp p (pr v) (α v) (β v) fun j : Fin (S.nv v) => y v (S.ev v j)) →
-    (∀ e : Fin k, IsEdgeExtension (pr _) (pr _) (y _ (S.ft e)) (y _ (S.fo e)) (Q e)) → Glued pr y Q π i t J →
-    (∀ v : Fin (S.r + 1), Function.Injective (i v)) → MarkSys p α' β' x →
-    (∀ j : Fin n, IsConj (i _ (y _ (S.fl j))) (x j)) → Hyp p π α' β' x
 def NSv {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] (π : E →* Γ)
     (D : Subgroup π.ker) {m : ℕ} (z : Fin m → D) : Prop :=
   ∀ c : D, MaxCyc c → c ∉ Cusp z → ¬ ∃ T : Finset D, ∀ γ ∈ ExtensionNormaliser π D, ∀ c' : D,

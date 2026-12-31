@@ -190,5 +190,4 @@ theorem c2_main : C2 := by
   have := congrArg (fun x => P.1 * x * (P⁻¹).1) (e k)
   have k2 := (scalar_commute (s k) (fun _ => mul_comm _ _) (P⁻¹).1).eq
   simpa only [c, Function.comp, mul_add, add_mul, mul_sub, sub_mul, mul_assoc, k2, Units.mul_inv_cancel_left, Units.mul_inv, mul_one] using this
-theorem co_of' (a : C1) (c : C3) : GoodPointsDenseInCone := co_of a c2_main c
 end ProPGrothendieck.SurfaceGroupOuterActions.A

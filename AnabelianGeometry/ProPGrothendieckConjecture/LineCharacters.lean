@@ -13,10 +13,4 @@ def LineCharacterEmbeddingsProperty : Prop := ForallFieldExtensions₂ fun K Ω 
   (∀ᶠ s : Ω ≃ₐ[K] Ω in nhds 1, ∀ (q : ℕ) [Fact q.Prime] (j : algebraicClosure K Ω →+* PadicAlgCl q) (n : ℕ), q ≠ p → (∀ c ∈ T, ‖j c‖ ≤ 1) →
     FinitelyGeneratedFields.Fr K j n s → IsRootOfBoundedIntegralPolynomial p (η s⁻¹) ((q ^ n) ^ b)) →
   (∀ ι ∈ I, ∀ᶠ s : Ω ≃ₐ[K] Ω in nhds 1, IsInducedByPadicInertia K ι s → η s = cyclotomicCharacter Ω p s.toRingEquiv ^ w ι) → ∃ ι ∈ I, b ≤ 2 * w ι
-def TopPowerWeights : Prop := ForallFreeProPExtension fun p _ K Ω Q _ _ _ _ L _ _ _ r j φ => IsFinitelyGeneratedField K → ∀ (O : Subgroup Q) (b : ℕ), IsOpen (O : Set Q) → (O.map j).Normal → O.map j ≤ φ.range →
-  (b = rk O r ∨ b = rk O r + 1 ∧ ∃ (V : ValuationSubring Ω) (s : Ω ≃ₐ[L] Ω) (x : O) (l : O →* Multiplicative ℤ_[p]),
-    IsPlaceTrivialOnConstants K V ∧ In V s ∧ j x = φ s ∧ Continuous l ∧ l x ≠ 1) →
-  ∃ T : Finset (algebraicClosure K Ω), ∀ᶠ s : Ω ≃ₐ[L] Ω in nhds 1, ∀ (q : ℕ) [Fact q.Prime] (i : algebraicClosure K Ω →+* PadicAlgCl q) (n : ℕ) (c : Q → Q) u,
-    q ≠ p → (∀ c ∈ T, ‖i c‖ ≤ 1) → FinitelyGeneratedFields.Fr K i n s → (∀ x, j (c x) = φ s⁻¹ * j x * φ s) → ActsOnExteriorPowerBy p O (rk O r) c u → IsRootOfBoundedIntegralPolynomial p u ((q ^ n) ^ b)
-def PadicEmbeddingWithInertiaWeight : Prop := ForallFreeProPExtension fun p _ K _ _ _ _ _ _ _ _ _ _ r j φ => IsFinitelyGeneratedField K → ∃ ι, Lc p ι ∧ HasTopPowerWeightAboveRank p r j φ (IsInducedByPadicInertia₂ p ι)
 end ProPGrothendieck.FreeGroupTowers

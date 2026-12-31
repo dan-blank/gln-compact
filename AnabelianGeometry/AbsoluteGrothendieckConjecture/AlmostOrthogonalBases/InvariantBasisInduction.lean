@@ -1,9 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.BoundStatements
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.AlmostInvariantBoundUniform
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.InvariantBasis.InductionStep
-
-namespace AbsoluteGrothendieck.UniformSenBounds.Core
-
-theorem C2stepThm : almostOrthogonalInductionStep := induction_step_of_uniform_coboundary_bound uniform_coboundary_bound
-
-end AbsoluteGrothendieck.UniformSenBounds.Core

@@ -28,14 +28,6 @@ theorem bP_sum_smul_right {m : ℕ} (v : Fin R → IteratedPowerSeries D.K) (μ 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun s _ => by ring
 
-theorem io2_X_eq_neg : io2 (PowerSeries.X : IteratedPowerSeries D.K) = -PowerSeries.X := by
-  simp [io2]
-
-theorem bP_X_smul_right (v η : Fin R → IteratedPowerSeries D.K) :
-    bP D.Bm v ((PowerSeries.X : IteratedPowerSeries D.K) • η) = -PowerSeries.X * bP D.Bm v η := by
-  simp only [bP_eq_sum, Pi.smul_apply, smul_eq_mul, map_mul, io2_X_eq_neg, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => by ring
-
 theorem boundedRing_X_mem : D.IsConvergentOverSubfield n (PowerSeries.X : IteratedPowerSeries D.K) := by
   refine ⟨(T2_X (D.r_pos n) (D.ρ_pos n)).1, fun i j => ?_⟩
   simp only [co, PowerSeries.coeff_X]

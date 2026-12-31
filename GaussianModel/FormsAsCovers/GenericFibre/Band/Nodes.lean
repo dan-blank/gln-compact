@@ -88,17 +88,6 @@ def proj (p : E ⋙ T ⟶ E ⋙ T) : (Modules.map 𝒜 d (Limit.map T _ w)).obj 
 
 variable {p p' : E ⋙ T ⟶ E ⋙ T}
 
-theorem proj_add (sum : p + p' = 𝟙 _) : h.proj p + h.proj p' = 𝟙 _ := by
-  have : onValue d X p + onValue d X p' = 𝟙 _ := (toModules 𝒜 d _).map_add.symm.trans <| .trans (congrArg _ <| GrMod.hom_ext fun a =>
-    (Q _).map_add.symm.trans <| ((Q _).congr_map (show (farNat T p).app (X.obj a) + (farNat T p').app _ = 𝟙 _ from
-      BddFamily.hom_ext fun i => NatTrans.congr_app sum ((X.obj a).obj i))).trans ((Q _).map_id _)) ((toModules 𝒜 d _).map_id _)
-  rw [proj, proj, ← Preadditive.comp_add, ← Preadditive.add_comp, this, Category.id_comp, Iso.map_inv_hom_id]
-
-theorem proj_idem (idem : p ≫ p = p) : h.proj p ≫ h.proj p = h.proj p := by
-  have : onValue d X p ≫ onValue d X p = onValue d X p := ((toModules 𝒜 d _).map_comp ..).symm.trans <| congrArg _ <| GrMod.hom_ext fun a =>
-    ((Q _).map_comp ..).symm.trans (congrArg _ (BddFamily.hom_ext fun i => NatTrans.congr_app idem _))
-  simp only [proj, Category.assoc, Iso.map_hom_inv_id_assoc, reassoc_of% this]
-
 variable [Nonempty S] (closed : Closed act) (gen : Generic act) (hμ : μ ∈ Set.Icc 0 1) (hp : ∀ A, RamanujanBound.rank (p.app A) ≤ μ * len A)
   {N : Modules 𝒜 d (Limit C (hyperfilter ℕ) w)} (q : Y ⟶ N) (keeps : ∀ g, ∃ c, q ≫ c = b g ≫ q) (a : J)
 include closed gen hμ hp keeps

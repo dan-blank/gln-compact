@@ -53,9 +53,6 @@ theorem comp_mem_pointwise_annihilator (e : ∀ y, ψ' y = ψ (k y)) (h : ∀ v 
   refine subset_span ⟨cocycles_stable_under_comp I.1.1 _ _ e c z, fun v m χ o => ?_⟩
   obtain ⟨b, r⟩ := a _ (h v m) (χ.comp j) (MonoidHom.ext fun y => by simpa [e, I.1.2] using DFunLike.congr_fun o (j y))
   exact ⟨_, isCupProductPrimitive_comp₂ I (ψ := χ.comp j) (fun y => by simp [I.2.2]) e (c := c ∘ k) (by rwa [comp_comp_inverse_eq_self I])⟩)
-theorem annihilatorFamily_stable_under_comp [IsDomain (Br p V)] (h : hoT j M M) : hoT k (pp M) (pp M) := ho_sat I (Th_of_forall_continuous fun ψ _ c m => by
-  simp only [mem_iInf] at m ⊢
-  exact fun χ o => comp_mem_pointwise_annihilator I (fun y => by simp [I.2.2]) (h χ (χ.comp j) fun _ => rfl) c (m _ (MonoidHom.ext fun y => DFunLike.congr_fun o (j y))))
 theorem transport_stableFamily_of_normalises (n : ∀ f ∈ N, j ∘ f ∘ k ∈ N) : hoT (p := p) k (fun ψ => yk N ψ (ContinuousTwistedCocycles ψ)) fun ψ => yk N ψ (ContinuousTwistedCocycles ψ) := fun ψ ψ' e =>
   show yk N ψ (ContinuousTwistedCocycles ψ) ≤ (yk N ψ' (ContinuousTwistedCocycles ψ')).comap (funLeft _ _ k) from sup_le (fun c m => mem_sup_left (coboundaries_stable_under_comp ψ ψ' e c m)) (span_le.2 (by
     rintro _ ⟨f, a, c, b, rfl⟩

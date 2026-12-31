@@ -66,30 +66,6 @@ theorem rational {Y} (r : M.Rational Y) : M'.Rational (perm g Y) :=
   ⟨r.definable.map _ fun _ m => ⟨h.ring.2 m.1, (m.2.image g).mono (by rw [h.spare, Equiv.image_compl])⟩, fun m => by
     obtain ⟨a, o, rfl⟩ := h.exists_mem_own_smul_eq m; exact (r.keeps o).smul g⟩
 
-theorem smul_mem_off {a} (m : a ∈ off (M.naturalOrOffSiteOperators j) M.spare) : g • a ∈ off (M'.naturalOrOffSiteOperators j) M'.spare :=
-  ⟨m.1.imp (by rintro ⟨b, r, rfl⟩; exact ⟨_, h.ring.2 r, map_smul ..⟩) fun l => (Lies.image l g).mono (by rw [h.sites, Equiv.image_compl]),
-    (m.2.image g).mono (by rw [h.spare, Equiv.image_compl])⟩
-
-theorem tight (t : M.Tight j P ρ X) : M'.Tight j (perm g P) ρ (perm g X) := by
-  obtain ⟨D, d, l⟩ := t.near
-  refine ⟨⟨perm g D, d.map _ fun _ => h.smul_mem_off, by rwa [← Hom.map_inf, Emb.dist_eq]⟩, fun m => ?_, h.tilt.trans_le t.tilt⟩
-  obtain ⟨a, o, rfl⟩ := h.exists_mem_own_smul_eq m
-  rw [map_smul, img_smul, Emb.excess_hom_eq]; exact t.keeps o
-
-theorem haveIsomorphicGradings_perm [Fintype ι] {n} (t : M.HaveIsomorphicGradings j η ρ n P P') : M'.HaveIsomorphicGradings j η ρ n (perm g P) (perm g P') := by
-  have move {Q} (G : Grading (L := L) ∅ Q) : ∃ F : Grading ∅ (perm g Q), F.n = G.n ∧ (∀ l, F.step l = perm g (G.step l)) ∧
-      ∀ a, F.gr (g • a) = g • G.gr a :=
-    ⟨⟨G.n, fun i => g • G.e i, G.orth.map (MulSemiringAction.toRingHom _ _ g), fun l => by simp [G.zero l],
-      by rw [← Finset.smul_sum, Op.range_smul, G.range_eq], by simp⟩, rfl,
-      fun l => by simp only [Grading.step, ← Finset.smul_sum, Op.range_smul], fun a => by simp only [Grading.gr, Finset.smul_sum, smul_mul']⟩
-  obtain ⟨Q, Q', G, G', a, a', d, d', t, t', θ, e, l⟩ := t
-  obtain ⟨F, n, s, r⟩ := move G
-  obtain ⟨F', n', s', r'⟩ := move G'
-  have o : F.total = g • G.total := by simpa using r 1
-  have o' : F'.total = g • G'.total := by simpa using r' 1
-  exact ⟨_, _, F, F', n ▸ a, n' ▸ a', by rwa [Emb.dist_eq], by rwa [Emb.dist_eq], fun l => s l ▸ h.tight (t l), fun l => s' l ▸ h.tight (t' l),
-    g • θ, by simp only [o, o', ← smul_mul', e], by simpa only [o, o', h.letter, map_smul, r, r', ← smul_mul', ← smul_sub, rank_smul] using l⟩
-
 end IsCopy
 end Kron
 end FormsAsCovers.Labels

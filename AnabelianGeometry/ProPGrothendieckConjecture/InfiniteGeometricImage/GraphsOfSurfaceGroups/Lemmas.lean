@@ -1,5 +1,8 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.GraphsOfSurfaceGroups.ChangeOfLift
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LevelQuotients.DeepNormalSubgroups
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.GraphsOfSurfaceGroups.Defs
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LevelQuotients.CentralCocycleGluing
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.UniversalNorms.Steps.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.Centralizers.FormOfFamily
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.PairingFamilies.Vertices.NonvanishingPairing
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LevelQuotients.ClassStabilizer
 
 noncomputable section
@@ -13,23 +16,8 @@ theorem as_ex (φ : F →* F) (h : Continuous φ) {y z : F} {u : ℤ_[p]} (e : A
   obtain ⟨w, q⟩ := exists_padicPower pr z u
   exact padicPower_unique (padicPower_trans m q) (mul_comm u a ▸ padicPower_trans e (padicPower_map φ h m)) ▸ q
 include c
-theorem compactSpace_and_proP_subgroup : CompactSpace D ∧ ProP p D := have : MeasureValuedCocycles.Pf F := {}; ⟨isCompact_iff_compactSpace.1 c.isCompact, V.pro_sub pr D⟩
-theorem as_dn {y : D} {u : ℤ_[p]} {w} (h : AbsoluteGrothendieck.MarkedGraphOfGroups.IsPadicPower₄ p y.1 u w) : ∃ m, AbsoluteGrothendieck.MarkedGraphOfGroups.IsPadicPower₄ p y u ⟨w, m⟩ := by
-  obtain ⟨_, q⟩ := compactSpace_and_proP_subgroup pr c
-  obtain ⟨v, e⟩ := exists_padicPower q y u
-  obtain rfl := padicPower_unique h (padicPower_map D.subtype continuous_subtype_val e)
-  exact ⟨_, e⟩
-theorem exists_subtype_mem_cyc {y : D} {w} (h : w ∈ Cyc y.1) : ∃ m, ⟨w, m⟩ ∈ Cyc y := have := (compactSpace_and_proP_subgroup pr c).1; (exists_padicPower_of_mem_cyc pr h).elim fun _ e => (as_dn pr c e).imp fun _ => power_mem_aux
 omit pr c
 theorem as_all {P : ℤ_[p] → Prop} (c : IsClosed {z | P z}) (h0 : P 0) (h : ∀ z, P z → P (z + 1)) (z) : P z := PadicInt.denseRange_natCast.induction_on z c fun n => n.rec (by simpa) fun n i => by simpa using h _ i
-omit [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] in
-theorem keeps_flags_vertex_conjugators {k n} {G : CuspidalGraphOfGroups F k n} {x} (h : G.Str p x) {s} {u : ℤ_[p]ˣ} : KeepsFlagsWithExponent s u G → ∃ f : _ → F, (∀ v d, d ∈ G.D v ↔ (f v)⁻¹ * s d * f v ∈ G.D v) ∧ ∀ b, ∃ d ∈ G.D (G.vx b), AbsoluteGrothendieck.MarkedGraphOfGroups.IsPadicPower₄ p (G.y b) u ((f (G.vx b) * d)⁻¹ * s (G.y b) * (f (G.vx b) * d)) := by
-  rintro ⟨I, e, f, a, b⟩
-  have : ∀ v, I.σ v = v := fun v => by
-    obtain ⟨b, rfl⟩ := G.ev v ⟨0, (h.1 v).2.1.1⟩
-    rw [← I.hvx, e]; rfl
-  simp only [this, e] at a b
-  exact ⟨f, a, b⟩
 omit hp
 theorem powersKeepFlags_holds : PowersKeepFlags := by
   intro p _ F _ _ _ _ _ _ k n g G x _ pr _ _ s u I c ⟨f, a, b⟩

@@ -19,12 +19,6 @@ theorem almostTraceOfTraceLemma_of_Isom (hI : rootFieldAutIsometric) : almostTra
   exact almostTraceOfTraceLemmaAndIsometry_thm p CC S hAP (fun ε r κ hK => rootFieldPthPowerProperty_holds p CC S ε r κ hK)
     (fun ε r κ hK => hI p CC S ε r κ hK) ε r κ hK
 
-theorem Use_of_Isom (hI : rootFieldAutIsometric) :
-    ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-      [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-      ∀ ε r κ, isKummerData S ε r κ → hasAlmostSurjectiveTrace S κ :=
-  almostTraceOfTraceLemma_of_Isom hI almostPurity_holds
-
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 
 end

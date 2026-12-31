@@ -10,19 +10,6 @@ open ProPGrothendieck.SurfaceActionWeightCriterion (ClosedProPSurfaceGroup)
 open ProPGrothendieck.IR (SurfacePowerSeriesRing IsUniversalSurfaceCharacter IsSurfaceFoxVector ContinuousTwistedCocycles ActsIrreduciblyOnLayer cs IsSurfaceCohomologyMatrix HomologyTrivialStabilizer₂ symplecticRow mu_eq_symplecticRow_dotProduct)
 open scoped MvPowerSeries.WithPiTopology
 open ProPGrothendieck.IR (onePlusXMulPderiv)
-theorem exists_eigenvector_of_monic_aeval_eq_zero {K V : Type} [Field K] [IsAlgClosed K] [AddCommGroup V] [Module K V] (T : Module.End K V) (n : ℕ) : ∀ (P : Polynomial K) (l : V), P.natDegree = n → P.Monic → l ≠ 0 → P.aeval T l = 0 →
-    ∃ β v, P.IsRoot β ∧ v ≠ 0 ∧ T v = β • v := by
-  induction n with
-  | zero => exact fun P l d m n z => absurd (by simpa [m.natDegree_eq_zero.1 d] using z) n
-  | succ n ih =>
-    intro P l d m l0 z
-    obtain ⟨β, r⟩ := IsAlgClosed.exists_root P (Polynomial.natDegree_pos_iff_degree_pos.1 (by omega)).ne'
-    obtain ⟨R, rfl⟩ := Polynomial.dvd_iff_isRoot.2 r
-    have m' := (Polynomial.monic_X_sub_C β).of_mul_monic_left m
-    by_cases o : R.aeval T l = 0
-    · obtain ⟨b, v, a, e⟩ := ih R l (by rw [(Polynomial.monic_X_sub_C β).natDegree_mul m', Polynomial.natDegree_X_sub_C] at d; omega) m' l0 o
-      exact ⟨b, v, Polynomial.root_mul_left_of_isRoot _ a, e⟩
-    · exact ⟨β, _, r, o, by simpa [sub_eq_zero] using z⟩
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {O : Subgroup Y.Q} {h : ℕ} {x : Fin h ⊕ Fin h → O} {χ : O →* SurfacePowerSeriesRing p h}
 def LayerHomologySubmodule (O : Subgroup Y.Q) : Submodule ℂ_[p] (Y.Q → ℂ_[p]) where
   carrier := {l | IsZeroExtendedHom O l}
@@ -32,18 +19,6 @@ def LayerHomologySubmodule (O : Subgroup Y.Q) : Submodule ℂ_[p] (Y.Q → ℂ_[
 theorem continuousMulAut_apply_mem_iff (c : IsOpenCharacteristicSubgroup O) (k : ContinuousMulAut Y) (y) : k.1 y ∈ O ↔ y ∈ O := ⟨fun m => by simpa using c.2 _ k⁻¹.2 _ m, c.2 _ k.2 _⟩
 theorem hom_comp_continuousMulAut {A : Type} [AddGroup A] [TopologicalSpace A] (c : IsOpenCharacteristicSubgroup O) (k : ContinuousMulAut Y) {l : Y.Q → A} (o : IsZeroExtendedHom O l) : IsZeroExtendedHom O (l ∘ k.1) :=
   ⟨o.1.comp k.2, fun y n => o.2.1 _ (mt (continuousMulAut_apply_mem_iff c k y).1 n), fun y m z m' => by simp [o.2.2 _ (c.2 _ k.2 _ m) _ (c.2 _ k.2 _ m')]⟩
-theorem eigenvalue_weight_of_pow (c : IsOpenCharacteristicSubgroup O) (σ : ContinuousMulAut Y) {ν : ℂ_[p] →* ℝ} {q : ℝ} (w : ∀ (l : Y.Q → ℂ_[p]) α, IsZeroExtendedHom O l → l ≠ 0 → l ∘ σ.1 = α • l → ν α = q) {n : ℕ} (n0 : n ≠ 0) {l : Y.Q → ℂ_[p]} {α} (o : IsZeroExtendedHom O l) (l0 : l ≠ 0)
-    (e : l ∘ (σ ^ n).1 = α • l) : ν α = q ^ n := by
-  let T : Module.End ℂ_[p] (LayerHomologySubmodule O) := (LinearMap.funLeft _ _ σ.1).restrict fun _ => hom_comp_continuousMulAut c σ
-  have t : ∀ n (l : LayerHomologySubmodule O), ((T ^ n) l).1 = l.1 ∘ (σ ^ n).1 := fun n => by
-    induction n with
-    | zero => exact fun _ => rfl
-    | succ n ih => intro l; rw [pow_succ, Module.End.mul_apply, ih, pow_succ' σ]; rfl
-  obtain ⟨β, v, r, v0, k⟩ := exists_eigenvector_of_monic_aeval_eq_zero T _ _ ⟨l, o⟩ rfl (Polynomial.monic_X_pow_sub_C α n0) (fun z => l0 (congrArg Subtype.val z)) (by
-    simp only [map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, LinearMap.sub_apply, Module.algebraMap_end_apply, sub_eq_zero]
-    exact Subtype.ext ((t n _).trans e))
-  rw [← w v β v.2 (fun z => v0 (Subtype.ext z)) (congrArg Subtype.val k), ← map_pow]
-  exact congrArg ν (by simpa [sub_eq_zero, eq_comm] using r)
 variable (O) in
 def LevelCharacters₂ (n : ℕ) : Set (O →* ℂ_[p]) := {φ | Continuous φ ∧ ∀ y, φ y ^ p ^ n = 1}
 theorem comp_restrict_mem_levelCharacters (c : IsOpenCharacteristicSubgroup O) (k) {n : ℕ} {φ} (m : φ ∈ LevelCharacters₂ O n) : φ.comp (rs c k).toMonoidHom ∈ LevelCharacters₂ O n := ⟨m.1.comp (continuous_rs₃ c k), fun _ => m.2 _⟩

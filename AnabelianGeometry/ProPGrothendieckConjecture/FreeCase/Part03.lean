@@ -8,7 +8,6 @@ noncomputable section
 namespace ProPGrothendieck.FreeCase
 open Module Filter Function ProPGrothendieck.AbsoluteGenusZero ProPGrothendieck.AbsoluteGenusZero.N ProPGrothendieck.MotivicMarkedExtensions.ProPCurves ProPGrothendieck.MotivicMarkedExtensions.ProPCurves.G ProPGrothendieck.MotivicMarkedExtensions.ProPCurves.I
 variable {p : ℕ} [Fact p.Prime] {k F : Type} [Field k] [Field F] [Algebra k F] [IsAlgClosed k] [CharZero k] [IsAlgClosed F] {r : ℕ} {C : Fin r → IntermediateField k F} (cv : ∀ i, Cv (C i) ∅)
-def TranslatedClassSum {R : Type} [Field R] (x : Fin r × (F ≃ₐ[k] F) →₀ ℚ) (v : ∀ i, Ge (C i) → R) (u : F ≃ₐ[k] F) : R := x.sum fun t q => q * Function.extend (fun y : Ge (C t.1) => y.1.restrictScalars k) (v t.1) (fun _ => 0) (t.2 * u * t.2⁻¹)
 theorem eq_of_eqOn_finiteIndex {G : Type} [Group G] [TopologicalSpace G] {S : Set G} (N : Subgroup G) [N.Normal] [N.FiniteIndex] {v w : Submodule.span ℂ_[p] (AbsoluteGenusZero.PadicComplexHoms p S)} (h : ∀ u ∈ N, v.1 u = w.1 u) : v = w := Subtype.ext (funext fun u => by
   obtain ⟨f, a, -⟩ := exists_monoidHom_openNormal_norm_lt (hasTopPowerWeightCofinally_of_mem_span v)
   obtain ⟨g, b, -⟩ := exists_monoidHom_openNormal_norm_lt (hasTopPowerWeightCofinally_of_mem_span w)
@@ -47,36 +46,6 @@ theorem exists_end_of_correspondence (c : PrimeFreeCorrespondence C) : ∃ B : E
   choose T hT using ex
   exact ⟨.single _ _ j ∘ₗ ⟨⟨T, fun v w => eq_of_eqOn_finiteIndex N.toSubgroup fun u o => by simp [hT _ ⟨u, o⟩, Finset.sum_add_distrib]⟩, fun c v => eq_of_eqOn_finiteIndex N.toSubgroup fun u o => by simp [hT _ ⟨u, o⟩, Finset.mul_sum]⟩ ∘ₗ .proj i,
     fun v => ⟨fun n o => Pi.single_eq_of_ne o _, fun u => by simp [hT, finsum_eq_sum_of_fintype]⟩⟩
-set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
-theorem mem_span_correspondences_of_translatedClassSum {B : End ℂ_[p] (CurveHomProduct p C)} (h : ∀ j, ∃ x, ∀ᶠ u in nhds 1, ∀ v, (B v j).1 u = TranslatedClassSum x (fun i => (v i).1) (u.1.restrictScalars k)) : B ∈ Submodule.span (⊥ : Subfield ℂ_[p]) (AbsoluteGenusZero.CurveCorrespondenceOperators p C) := by
-  classical
-  rw [show B = ∑ j, .single _ _ j ∘ₗ .proj j ∘ₗ B from LinearMap.ext fun v => by simp [Finset.univ_sum_single]]
-  refine Submodule.sum_mem _ fun j _ => ?_
-  obtain ⟨x, h⟩ := h j
-  have := (cv j).2.2.2.1
-  have : CompactSpace (Ge (C j)) := compactSpace_geometricGroup₂
-  obtain ⟨W, w, o, m⟩ := eventually_nhds_iff.1 (h.and ((eventually_all_finset x.support).2 fun t _ => (tendsto_groupElement_nhds (C j)).eventually ((tendsto_conj_nhds_constantPreserving (⟨(t.2.toRingEquiv, 1), t.2.commutes⟩ : ConstantPreservingAutomorphisms k F)⁻¹).eventually (ge_ev (cv t.1).1))))
-  obtain ⟨N, n⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o m
-  have := N.toSubgroup.quotient_finite_of_isOpen N.isOpen
-  have := N.toSubgroup.finiteIndex_of_finite_quotient
-  have := Fintype.ofFinite (Ge (C j) ⧸ N.toSubgroup)
-  choose f hf using fun (t : x.support) (u : N) => (w _ (n u.2)).2 t t.2
-  have hf' t u z : (f t u).1 (t.1.2 z) = t.1.2 (u.1.1 z) := (hf ..).symm.trans (congrArg (t.1.2 <| u.1.1 ·) (t.1.2.symm_apply_apply z))
-  choose E hE using fun t : x.support => exists_end_of_correspondence (p := p) cv ⟨t.1.1, j, t.1.2, N, f t, hf' t⟩
-  refine Set.mem_of_eq_of_mem (y := ∑ t : x.support, (((x t / Fintype.card (Ge (C j) ⧸ N.toSubgroup) : ℚ) : ℂ_[p]) • E t : End ℂ_[p] (CurveHomProduct p C))) (LinearMap.ext fun v => funext fun i => ?_) ?_
-  swap
-  · exact Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ (⟨_, SubfieldClass.ratCast_mem _ _⟩ : (_ : Subfield ℂ_[p])) (Submodule.subset_span ⟨_, _, _, _, _, hf' t, hE t⟩)
-  obtain rfl | q := eq_or_ne i j
-  swap
-  · simp [q, (hE _ v).1 i q]
-  refine eq_of_eqOn_finiteIndex N.toSubgroup fun u m => ?_
-  have y (u : N) : (B v i).1 u = ∑ t : x.support, x t * (v t.1.1).1 (f t u) := ((w _ (n u.2)).1 v).trans ((Finset.sum_coe_sort ..).symm.trans (Finset.sum_congr rfl fun t _ => congrArg _ (.trans (congrArg _ (AlgEquiv.ext (g := (f t u).1.restrictScalars k) (hf t u)))
-    (Injective.extend_apply (fun _ _ e => Subtype.ext (AlgEquiv.restrictScalars_injective k e)) _ _ (f t u)))))
-  have := Finset.sum_congr (s₁ := .univ) rfl fun (t : Ge (C i) ⧸ N.toSubgroup) _ => (span_hasTopPowerWeightCofinally_conj _ t.out u).symm.trans (y (MulAut.conjNormal (H := N.toSubgroup) t.out ⟨u, m⟩))
-  rw [Finset.sum_comm] at this
-  simp only [LinearMap.sum_apply, LinearMap.smul_apply, Finset.sum_apply, Pi.smul_apply, Submodule.coe_sum, Submodule.coe_smul, (hE _ v).2 ⟨u, m⟩, finsum_eq_sum_of_fintype, smul_eq_mul, Rat.cast_div, Rat.cast_natCast, div_mul_eq_mul_div, Finset.mul_sum, ← Finset.sum_div, ← this]
-  simp
 omit cv
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 200000 in

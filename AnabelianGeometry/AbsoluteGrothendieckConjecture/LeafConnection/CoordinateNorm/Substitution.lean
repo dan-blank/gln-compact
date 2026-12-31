@@ -124,13 +124,6 @@ def substRingEquiv (h0 : ∀ i, PowerSeries.constantCoeff (l i) = 0) (h1 : ∀ i
   map_mul' f g := coordSubst_mul h0 f g
   map_add' f g := coordSubst_add h0 f g
 
-theorem substRingEquiv_apply (h0 : ∀ i, PowerSeries.constantCoeff (l i) = 0) (h1 : ∀ i, PowerSeries.coeff 1 (l i) ≠ 0)
-    (f : PS m CC) : substRingEquiv h0 h1 f = sb l f := rfl
-
-theorem coordSubst_surjective (h0 : ∀ i, PowerSeries.constantCoeff (l i) = 0) (h1 : ∀ i, PowerSeries.coeff 1 (l i) ≠ 0)
-    (g : PS m CC) : ∃ f, sb l f = g :=
-  ⟨(substRingEquiv h0 h1).symm g, (substRingEquiv h0 h1).apply_symm_apply g⟩
-
 theorem coordSubst_inVariable (h0 : ∀ i, PowerSeries.constantCoeff (l i) = 0) (i : Fin (m + 1)) (g : PowerSeries CC) :
     sb l (inV i g) = inV i (PowerSeries.subst (l i) g) := by
   have hX : HasSubst (fun _ : Unit => (X i : PS m CC)) :=

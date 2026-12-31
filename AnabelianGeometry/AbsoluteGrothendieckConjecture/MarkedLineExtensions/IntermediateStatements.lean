@@ -21,10 +21,6 @@ def Kum_Cut : Prop := ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field �
     (∀ c : Fin n, IsPlaceOverPoint K (O c) (algebraMap K Ω (y c)) ∧ Ine K (O c) (ν c) ∧
       r c ^ (M : ℕ) = algebraMap (RatFunc K) Ω RatFunc.X - algebraMap K Ω (y c) ∧ ν c (r c) = ζ * r c) →
     ∀ γ ∈ Geo K Ω, γ (∏ c : Fin n, r c ^ (χ (ν c)).val) = ζ ^ (χ γ).val * ∏ c : Fin n, r c ^ (χ (ν c)).val
-def Dec_Cut : Prop := ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
-    [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] (O : ValuationSubring Ω) (b : K)
-    (τ : Ω ≃ₐ[RatFunc K] Ω), IsPlaceOverPoint K O (algebraMap K Ω b) →
-    ∃ δ : Ω ≃ₐ[RatFunc K] Ω, (∀ z : Ω, z ∈ O ↔ δ z ∈ O) ∧ ∀ z : Ω, IsAlgebraic K z → δ z = τ z
 def Pui_Cut : Prop := ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
     [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] (O : ValuationSubring Ω) (a : Ω)
     (ν : Ω ≃ₐ[RatFunc K] Ω) (ζ : ℕ+ → Ω), IsPlaceOverPoint K O a → Ine K O ν → (∀ M : ℕ+, IsPrimitiveRoot (ζ M) (M : ℕ)) →

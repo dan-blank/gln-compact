@@ -29,24 +29,6 @@ theorem ext_aut {k : Type} [Field k] (j : k →+* ℂ_[q]) (hj : DenseRange j) (
       fun c : k => ⟨j (τ.symm c), by rw [h2]; simp⟩
   exact ⟨RingEquiv.ofBijective g ⟨g.injective, hs⟩, h1, h2⟩
 
-theorem res_fun {k : Type} [Field k] [CharZero k] [IsAlgClosed k] (j : k →+* ℂ_[q])
-    (hk : Algebra.IsAlgebraic ℚ k) (g : RingAut ℂ_[q]) (c : k) : ∃ d : k, j d = g (j c) :=
-  mem_range j (fun r : ℚ => by simp)
-    ((hk.isAlgebraic c).algHom (g.toRingHom.comp j).toRatAlgHom)
-
-theorem res_aut {k : Type} [Field k] [CharZero k] [IsAlgClosed k] (j : k →+* ℂ_[q])
-    (hk : Algebra.IsAlgebraic ℚ k) (g : RingAut ℂ_[q]) : ∃ τ : k ≃+* k, ∀ c : k, g (j c) = j (τ c) := by
-  choose a ha using res_fun j hk g
-  choose b hb using res_fun j hk g.symm
-  refine ⟨⟨⟨a, b, fun c : k => j.injective ?_, fun c : k => j.injective ?_⟩, fun c d : k => j.injective ?_,
-    fun c d : k => j.injective ?_⟩, fun c : k => (ha c).symm⟩
-  · rw [hb, ha]; exact g.symm_apply_apply _
-  · rw [ha, hb]; exact g.apply_symm_apply _
-  · simp only [ha, map_mul]
-  · simp only [ha, map_add]
 end KummerCompletion
-
-theorem ext (q : ℕ) [Fact q.Prime] : ExtensionStatement q := fun _ _ _ _ j =>
-  ⟨KummerCompletion.dense j, KummerCompletion.ext_aut j (KummerCompletion.dense j), KummerCompletion.res_aut j⟩
 
 end AbsoluteGrothendieck.KummerClassesFrobenius

@@ -79,26 +79,6 @@ theorem eval_eq_of_isHiggsFieldIndependent (h : IsOuterRepresentation ρ) : ∃ 
     fun e m => (D.ine e m).elim (k _ e.2).2.1
   exact ⟨Θ, (nv_preimage_coe_iff _ o _ _ _ _).1 a, fun w P e => (nv_preimage_coe_iff _ o _ _ _ _).1 (b w P e), fun g Ξ e Φ l => c g Ξ ((nv_preimage_coe_iff _ o _ _ _ _).2 e) Φ
     fun T θ u v => l T θ u (by rintro _ ⟨q, rfl⟩; exact v _ fun e => (k _ e.2).2.2 q)⟩
-omit [IsTopologicalGroup E] in
-theorem exists_continuous_section_open_inertia : ∃ (H : Subgroup (padicInertiaSubgroup p)) (s : H →* X.E), IsOpen (H : Set (padicInertiaSubgroup p)) ∧ Continuous s ∧ ∀ t, rb (s t) = t ∧ ∃ e, pr e = s t ∧ π e ∈ B := by
-  let E' := (B.comap π).map pr ⊓ (padicInertiaSubgroup p).comap rb
-  have : CompactSpace E' := isCompact_iff_compactSpace.1 (((D.cl.preimage D.c2).isCompact.image D.c1).inter_right ((padicInertiaSubgroup_closed p).preimage D.c3))
-  let f : E' →* padicInertiaSubgroup p := (rb.comp E'.subtype).codRestrict _ fun x => x.2.2
-  have o : IsOpen (f.range : Set (padicInertiaSubgroup p)) := Subgroup.isOpen_of_mem_nhds (g := 1) _ (by
-    filter_upwards [continuous_subtype_val.tendsto' (1 : padicInertiaSubgroup p) 1 rfl (D.nb _ (D.op.isOpen_range.mem_nhds ⟨1, map_one π⟩))]
-    rintro t ⟨_, ⟨e, rfl⟩, a, b⟩
-    exact ⟨⟨pr e, ⟨e, a, rfl⟩, show rb _ ∈ _ by rw [D.cm, b]; exact t.2⟩, Subtype.ext ((D.cm e).trans b)⟩)
-  have r1 := fun q => D.geo _ (X.inn 1 q).2.2
-  let i : X.Q →* f.rangeRestrict.ker := (X.j.codRestrict E' fun q => Subgroup.mem_inf.2 ⟨let ⟨e, k, k'⟩ := D.lj q; ⟨e, show π e ∈ B from k' ▸ one_mem B, k⟩, show rb _ ∈ padicInertiaSubgroup p from r1 q ▸ one_mem _⟩).codRestrict _
-    fun q => Subtype.ext (Subtype.ext (r1 q))
-  obtain ⟨s, a, b⟩ := InertiaProjectiveLifting.inertiaProjectiveProP_holds p f.range E' f.rangeRestrict o (((D.c3.comp continuous_subtype_val).subtype_mk _).subtype_mk _) f.rangeRestrict_surjective fun N u v => by
-    rw [← N.index_comap_of_surjective (f := i)]
-    · exact X.pro _ (u.preimage ((X.con.1.subtype_mk _).subtype_mk _)) inferInstance
-    rintro ⟨⟨_, ⟨e, k, rfl⟩, l⟩, m⟩
-    have m : rb (pr e) = 1 := congrArg (·.1.1) m
-    obtain ⟨q, w⟩ := D.ine e (D.bi _ k (D.cm e ▸ m))
-    exact ⟨q, Subtype.ext (Subtype.ext (inv_mul_eq_one.1 (D.inj ((X.j q)⁻¹ * pr e) (by simp [w]) (by simp [m, r1]))))⟩
-  exact ⟨_, E'.subtype.comp s, o, continuous_subtype_val.comp a, fun t => ⟨congrArg (·.1.1) (b t), (s t).2.1.imp fun e k => k.symm⟩⟩
 omit [CompactSpace E] [IsTopologicalGroup E] in
 theorem isSenOperator_comp_section (h : IsOuterRepresentation ρ) {H : Subgroup (padicInertiaSubgroup p)} {s : H →* X.E} (c : Continuous s) (hs : ∀ t, rb (s t) = t ∧ ∃ e, pr e = s t ∧ π e ∈ B) {Θ}
     (v : EventuallyMatrixRelation (π ⁻¹' B) (r ∘ π) (ρ ∘ pr) (SenExponentialRelation Θ)) : IsSenOperator (ρ.comp s) Θ := by
@@ -118,32 +98,6 @@ theorem isSenOperator_comp_section (h : IsOuterRepresentation ρ) {H : Subgroup 
   have := a1 a3
   simp only [Function.comp, a4, ← z] at this
   exact this
-theorem exists_section_and_senOperators (se : SenTheoryOnInertia) : ∃ (H : Subgroup (padicInertiaSubgroup p)) (s : H →* X.E) (Θ : Fam p X.E), IsInertiaSectionWithSenOperators s Θ ∧ IsRigidFamily₂ Θ ∧ ∀ (n : Type) [Fintype n] [DecidableEq n] (ρ : X.E →* Matrix n n ℚ_[p]), IsOuterRepresentation ρ →
-    ∀ (w : n → ℤ) (P : GL n ℂ_[p]), Θ n ρ * P.1 = P.1 * diagonal (fun i => (w i : ℂ_[p])) → EventuallyMatrixRelation (π ⁻¹' B) (r ∘ π) (ρ ∘ pr) fun c P P' => P' = P * diagonal fun i => c ^ w i := by
-  obtain ⟨H, s, o, c, hs⟩ := exists_continuous_section_open_inertia D
-  obtain ⟨Θ, a, b⟩ := se p H X.odd o
-  have x : ∀ t, X.χ (s t) = cH t := fun t => by rw [D.chi, (hs t).1]; rfl
-  refine ⟨H, s, fun ι _ _ ρ => Θ ι (ρ.comp s), ⟨o, c, x, ⟨fun ρ e => a.1 _ fun t => by rw [← x, ← e]; rfl, fun ι κ _ _ _ _ ρ ρ' u v => ⟨fun A e => (a.2 ι κ _ _ (u.comp c) (v.comp c)).1 A
-    (c.tendsto' 1 1 (map_one _) e), fun r e => (a.2 ι κ _ _ (u.comp c) (v.comp c)).2 _ fun t => e _⟩⟩, fun ι _ _ ρ u => ((b ι _ (u.comp c)).1 _).2 rfl⟩, fun ι _ _ ρ Φ h l y m => ?_, fun ι _ _ ρ h => ?_⟩ <;>
-    obtain ⟨T, t1, t2, t3⟩ := eval_eq_of_isHiggsFieldIndependent D h <;> obtain rfl := ((b ι _ (h.1.comp c)).1 _).1 (isSenOperator_comp_section D h c hs t1)
-  · obtain ⟨e, rfl⟩ := D.sj y
-    refine t3 (π e) _ ?_ Φ l
-    obtain ⟨P, t1⟩ := t1
-    let u : GL ι ℂ_[p] := ((algebraMap ℚ_[p] ℂ_[p]).mapMatrix.toMonoidHom.comp ρ).toHomUnits (pr e)
-    refine ⟨u * P, ?_⟩
-    filter_upwards [Continuous.tendsto' (f := fun y => e⁻¹ * y * e) (by fun_prop) 1 1 (by simp) t1] with y k k' l l1 l2
-    have r1 : r (π (e⁻¹ * y * e)) = r (π y) := by simp [← D.cm e, D.geo _ m]
-    have := k (by simpa using k') l l1
-    simp only [Function.comp, r1] at this l2 ⊢
-    have f := exp_conj_mul_eq_mul_exp u (zC p l • Θ ι (ρ.comp s))
-    rw [mul_smul_comm, smul_mul_assoc] at f
-    rw [Units.val_mul, ← mul_assoc]
-    erw [f, map_smul_bc_mul]
-    rw [mul_assoc, ← this l2, ← mul_assoc, ← mul_assoc]
-    congr 1
-    change _ = bc (ρ (pr e)) * _
-    simp [bc, ← Matrix.map_mul, ← map_mul, mul_assoc]
-  · exact t2
 end
 section
 variable {p : ℕ} [Fact p.Prime] {Q E : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
@@ -213,85 +167,5 @@ variable {p : ℕ} [Fact p.Prime] {Q E Γ : Type} [Group Q] [TopologicalSpace Q]
 theorem isOpenMap_of_surjective_continuous [IsTopologicalGroup Γ] [TotallySeparatedSpace Γ] (s : Function.Surjective π) (c : Continuous π) : IsOpenMap π :=
   have := s.compactSpace c
   π.isOpenMap_of_sigmaCompact s c
-theorem exists_action_not_mem_closure_zpowers_conj (hA : LayerCohomology) (hE : SenEigenvectors) (se : SenTheoryOnInertia) (ww : WW) (nf : NoFixedCyclicClass) (hp : p ≠ 2) (hP : ProP p Q) (sf : IsProPSurfaceGroup p a b) (P : isBasePointData r B In) (cj : Continuous j) (ck : Continuous fun x : E × Q => κ x.1 x.2)
-    (c : Continuous π) (op : IsOpenMap π) (i1 : ∀ e q, j (κ e q) = e * j q * e⁻¹) (i2 : ∀ q, κ (j q) = MulAut.conj q) (i3 : ∀ q, π (j q) = 1) (ine : ∀ e, In (π e) → ∃ q, κ e = κ (j q))
-    (h2 : ∀ (e : E) (l m : Q →* Multiplicative ℤ_[p]), Continuous l → Continuous m → om p (κ e ∘ a) (κ e ∘ b) l m = padicCyclotomicChar (r (π e)) * om p a b l m) (sm : ∀ e, e ∈ trivialModPSubgroup p κ)
-    (N : ℕ) (hN : ∀ u v : Fin g → Q, (∀ l m : Q →* Multiplicative ℤ_[p], Continuous l → Continuous m → om p u v l m = om p a b l m) →
-      (∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ i, (p : ℤ_[p]) ^ N ∣ (l (u i / a i)).toAdd ∧ (p : ℤ_[p]) ^ N ∣ (l (v i / b i)).toAdd) →
-      ∃ e, r (π e) = 1 ∧ ∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ i, l (κ e (a i)) = l (u i) ∧ l (κ e (b i)) = l (v i)) :
-    (∀ (O : OpenSubgroup Q) (f : O →* Multiplicative ℂ_[p]), Continuous f → (fun u => (f u).toAdd) ∈ Submodule.span ℂ_[p] {ψ : O → ℂ_[p] | Continuous ψ ∧ (∀ u v, ψ (u * v) = ψ u + ψ v) ∧ ∃ m : ℕ, m ≤ 1 ∧
-      ∀ᶠ e in nhds (1 : E), π e ∈ B → ∀ u v : O, (v : Q) = κ e u → ψ v = zC p (padicCyclotomicChar (r (π e))) ^ m * r (π e) • ψ u}) ∧
-    ∀ x : Q, x ≠ 1 → ∀ U : OpenSubgroup E, ∃ e ∈ U, ∀ q, κ e x ∉ (Subgroup.zpowers (q * x * q⁻¹)).topologicalClosure := by
-  let K := (κ.prod (r.comp π)).ker
-  let k : E ⧸ K →* MulAut Q := QuotientGroup.lift K κ fun _ m => congrArg Prod.fst m
-  let rb : E ⧸ K →* padicAbsGaloisGroup p := QuotientGroup.lift K (r.comp π) fun _ m => congrArg Prod.snd m
-  have oq := QuotientGroup.isOpenQuotientMap_mk (N := K)
-  have c1 : Continuous fun x : (E ⧸ K) × Q => k x.1 x.2 := (oq.prodMap .id).continuous_comp_iff.1 ck
-  have c2 : Continuous rb := oq.continuous_comp_iff.1 (P.cr.comp c)
-  have ij : ∀ x, k x = 1 → rb x = 1 → x = 1 := oq.surjective.forall.2 fun e u v => (QuotientGroup.eq_one_iff e).2 (Prod.ext u v)
-  let F : E ⧸ K → (Q → Q) × padicAbsGaloisGroup p := fun x => (k x, rb x)
-  have cF : Continuous F := (continuous_pi fun q => c1.comp (Continuous.prodMk_left q)).prodMk c2
-  have iF : Function.Injective F := fun x y e => inv_mul_eq_one.1 (ij _ (by simp [DFunLike.coe_injective (congrArg Prod.fst e : (k x : Q → Q) = k y)]) (by rw [map_mul, map_inv]; exact inv_mul_eq_one.2 (congrArg Prod.snd e)))
-  have t2 : T2Space (E ⧸ K) := .of_injective_continuous iF cF
-  have td : TotallyDisconnectedSpace (E ⧸ K) := ⟨isTotallyDisconnected_of_image cF.continuousOn iF (isTotallyDisconnected_of_totallyDisconnectedSpace _)⟩
-  have cc : Continuous (padicCyclotomicChar : padicAbsGaloisGroup p → ℤ_[p]ˣ) := Units.continuous_iff.2 ⟨padicCyclotomicChar_cont, by simp only [← map_inv]; exact padicCyclotomicChar_cont.comp continuous_inv⟩
-  let X : Fr p :=
-    { Q := Q, E := E ⧸ K, g := g, a := a, b := b, j := (QuotientGroup.mk' K).comp j, κ := k, G := rb.ker, χ := padicCyclotomicChar.comp rb, odd := hp, pro := hP, sf := sf
-      con := ⟨oq.continuous.comp cj, cc.comp c2, c1⟩
-      inn := oq.surjective.forall.2 fun e q => ⟨congrArg (QuotientGroup.mk' K) (i1 e q), i2 q, show r (π (j q)) = 1 by rw [i3, map_one]⟩
-      geo := ⟨inferInstance, isClosed_singleton.preimage c2, fun x m => show padicCyclotomicChar (rb x) = 1 by rw [m, map_one], infinite_range_cyclotomicChar_comp hp (by
-        filter_upwards [P.nb _ (op.isOpen_range.mem_nhds ⟨1, map_one π⟩)]
-        rintro _ ⟨_, ⟨e, rfl⟩, -, rfl⟩; exact ⟨e, rfl⟩)⟩
-      h2 := oq.surjective.forall.2 h2
-      sm := oq.surjective.forall.2 sm
-      op := ⟨N, fun u v x y => (hN u v x y).elim fun e m => ⟨e, m⟩⟩ }
-  have D : isFrameBelow r B In (X := X) (QuotientGroup.mk' K) π rb := ⟨P, oq.continuous, c, c2, oq.surjective, op, fun _ => rfl, fun _ => rfl, fun _ m => m, ij, fun q => ⟨j q, rfl, i3 q⟩, ine⟩
-  obtain ⟨H, s, Θ, pt, rg, ho⟩ := exists_section_and_senOperators D se
-  obtain ⟨w1, w2⟩ := ww p X H s Θ pt rg
-  refine ⟨fun O f cf => ?_, fun x n U => ?_⟩
-  · obtain ⟨O', le, st, -⟩ := (hA.1 p X O.toSubgroup).1 O.isOpen
-    obtain ⟨-, d, ρ, φ, tf, hm⟩ := (hA.1 p X O').2 st
-    obtain ⟨w, T, u, v⟩ := exists_diagonalization_weights_zero_neg_one hA hE pt w1 w2 tf hm
-    exact mem_span_cyclotomic_eigenhoms hA tf hm O le _ D.c1 _ _ w u (ho _ ρ (hA.2 p X _ ρ φ O' tf hm).2.1 w T v) f cf
-  · obtain ⟨_, ⟨e, m, rfl⟩, u⟩ := nf p X x n ⟨U.toSubgroup.map (QuotientGroup.mk' K), oq.isOpenMap _ U.isOpen⟩
-    exact ⟨e, m, u⟩
 end
-theorem limit_tower_property_of_base_point : BasePointGroupDescription → LayerCohomology → InvariantHomomorphismsExtend → SenEigenvectors → SenTheoryOnInertia → WW → NoFixedCyclicClass → SurfaceActionLimitTower.OpenImageImpliesWeights := by
-  intro fp hA _ hE se ww nf p _ K Ω Q E _ _ _ _ _ _ F D _ _ _ _ _ _ _ _ _ _ g a b j π hp cv sf ix cj ij cπ sπ kπ li hc ⟨N, hN⟩
-  obtain ⟨_, r, ι, V, B, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11⟩ := fp p K Ω F D hp cv
-  have P : isBasePointData r B fun s => ∃ W, SurfaceActionLimitTower.LiesOverPointOutsideDivisor D W ∧ ∀ y ∈ W, W.valuation (s y - y) < 1 :=
-    ⟨f1, f8, fun s m e => ⟨V, f6, f9 s m e⟩, f10, fun E n _ _ _ _ _ _ π ρ u v w x y => f11 E n π ρ u v w x fun W m e k => y e ⟨W, m, k⟩⟩
-  have : T2Space Q := .of_injective_continuous ij cj
-  have := totallyDisconnectedSpace_of_exact cj ij cπ kπ
-  have : j.range.Normal := kπ ▸ inferInstance
-  have hP : ProP p Q := fun U o _ => ix ⟨U, o⟩
-  obtain ⟨κ, ck, i1⟩ := exists_continuous_conj_action_on_normal cj ij
-  have i2 : ∀ q, κ (j q) = MulAut.conj q := fun q => MulEquiv.ext fun x => ij (by simp [i1])
-  have o := isOpen_trivialModPSubgroup hP sf ck
-  have : CompactSpace (trivialModPSubgroup p κ) := isCompact_iff_compactSpace.1 (Subgroup.isClosed_of_isOpen _ o).isCompact
-  have pd : (p : ℤ_[p]) ∣ p ^ (N + 1) := dvd_pow_self _ N.succ_ne_zero
-  obtain ⟨A1, A2⟩ := exists_action_not_mem_closure_zpowers_conj (E := trivialModPSubgroup p κ) (j := j.codRestrict _ fun q l _ y => by simp [i2]) (κ := κ.comp (Subgroup.subtype _)) (π := π.comp (Subgroup.subtype _)) hA hE se ww nf hp hP sf P
-    (cj.subtype_mk _) (ck.comp (continuous_subtype_val.prodMap continuous_id)) (cπ.comp continuous_subtype_val)
-    ((isOpenMap_of_surjective_continuous sπ cπ).comp o.isOpenMap_subtype_val) (fun e q => Subtype.ext (i1 e q)) i2 (fun q => kπ.ge ⟨q, rfl⟩) (by
-      rintro e ⟨W, u, v⟩
-      obtain ⟨e', x, y⟩ := li W u _ v
-      obtain ⟨q, z⟩ := kπ.le (show e'⁻¹ * e.1 ∈ π.ker by simp [x])
-      have : κ e' = 1 := MulEquiv.ext fun x => ij (by simp [i1, y])
-      exact ⟨q, show κ e.1 = κ (j q) by simp [z, this]⟩) (fun e l m u v => f3 _ ▸ hc e _ (i1 e) l m u v) (fun e => e.2) (N + 1) fun u v x y => by
-      obtain ⟨e, c, e1, e2, e3⟩ := hN u v x fun l k i => (y l k i).imp (pow_dvd_pow _ N.le_succ).trans (pow_dvd_pow _ N.le_succ).trans
-      obtain rfl : c = κ e := funext fun q => ij (by rw [e2, i1])
-      refine ⟨⟨e, mem_trivialModPSubgroup_of_generators hP sf ck fun l k i => ?_⟩, f2.ge e1, e3⟩
-      rcases i with i | i
-      · rw [Sum.elim_inl, map_div, (e3 l k i).1, ← map_div]; exact pd.trans (y l k i).1
-      · rw [Sum.elim_inr, map_div, (e3 l k i).2, ← map_div]; exact pd.trans (y l k i).2
-  refine ⟨⟨V, f6, ι, f4, fun O f cf => Submodule.span_mono ?_ (A1 O f cf)⟩, fun x n U => ?_⟩
-  · rintro ψ ⟨u, v, m, w, z⟩
-    obtain ⟨S, s1, s2, s3⟩ := mem_nhds_iff.1 (o.isOpenMap_subtype_val.image_mem_nhds z)
-    obtain ⟨U, k⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one s2 s3
-    refine ⟨u, v, m, U.toOpenSubgroup, w, fun e l h σ h1 h2 x y h3 => ?_⟩
-    obtain ⟨e, t, rfl⟩ := s1 (k l)
-    rw [f5 _ σ h1 h2, f3]
-    exact t ((f7 _).2 h) x y (ij (h3.trans (i1 _ _).symm))
-  · obtain ⟨e, m, u⟩ := A2 x n (U.comap (Subgroup.subtype _) continuous_subtype_val)
-    exact ⟨e, m, fun q ⟨y, k, l⟩ => u q (ij (l.trans (i1 _ _).symm) ▸ k)⟩
 end ProPGrothendieck.SurfaceGroupOuterActions.C

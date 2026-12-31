@@ -129,9 +129,6 @@ theorem monomialForgetSecond_base (b : X → P) : monomialForgetSecond (monomial
   apply Subtype.ext; ext1 ⟨q, a⟩
   rw [monomialForgetSecond_apply, monomialBase_apply]; rfl
 
-theorem monomialForgetSecond_act (z : F) : monomialForgetSecond (monomialFirstFactorAction z : monomialPermSubgroup F X P) = monomialFirstFactorAction z := by
-  apply Subtype.ext; ext1 ⟨q, a⟩
-  rw [monomialForgetSecond_apply, monomialFirstFactorAction_apply, monomialFirstFactorAction_apply]
 end
 
 section

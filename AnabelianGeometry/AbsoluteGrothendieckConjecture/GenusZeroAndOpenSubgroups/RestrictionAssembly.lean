@@ -12,6 +12,4 @@ theorem openSubgroupTypeWithCusps_of_normalForm (h3 : AbsoluteGrothendieck.Genus
 theorem uniformWeightsCappedGroups_of_normalForm (h3 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.MarkedRelatorNormalForm p) : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.UniformWeightsCappedGroups p :=
   AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CappedGroupWeights.uniformWeightsCappedGroups_of_openSubgroupType p (openSubgroupTypeWithCusps_of_normalForm p h3)
 
-theorem restrictionToOpenSubgroup_valid : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.RestrictionStatement p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.restrictionToOpenSubgroup_holds₃ p
-
 end AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopB

@@ -46,12 +46,6 @@ theorem isMatrixInExpBasis_unique (hI : cmInd y r) (hr : 0 ≤ r) {F : Matrix (F
     (fun _ => h.1 _ _) (fun _ => h'.1 _ _) (by rw [← h.2, ← h'.2])
   exact congrFun this a
 
-theorem isMatrixInExpBasis_add (hr : 0 ≤ r) {F F' : Matrix (Fin R) (Fin R) (PowerSeries CC)}
-    {M M' : Matrix (Fin n × Fin R) (Fin n × Fin R) (PowerSeries CC)} (h : isMatrixInExpBasis y r F M) (h' : isMatrixInExpBasis y r F' M') :
-    isMatrixInExpBasis y r (F + F') (M + M') :=
-  ⟨fun k l => conv_add hr (h.1 k l) (h'.1 k l), fun u v b => by
-    simp only [Matrix.add_apply, add_mul, mul_add, Finset.sum_add_distrib, h.2, h'.2]⟩
-
 theorem isMatrixInExpBasis_X_smul {F : Matrix (Fin R) (Fin R) (PowerSeries CC)}
     {M : Matrix (Fin n × Fin R) (Fin n × Fin R) (PowerSeries CC)} (hr : 0 ≤ r) (h : isMatrixInExpBasis y r F M) :
     isMatrixInExpBasis y r ((PowerSeries.X : PowerSeries CC) • F) ((PowerSeries.X : PowerSeries CC) • M) :=

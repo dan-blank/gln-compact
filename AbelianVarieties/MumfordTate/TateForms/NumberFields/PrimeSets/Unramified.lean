@@ -40,27 +40,6 @@ theorem exists_unr (L : Type) [Field L] [NumberField L] : ∃ (p : ℕ) (I : Ide
   rw [hQc, Ideal.mem_span_singleton] at this
   exact hpm this
 
-theorem rat_unr (p : ℕ) (hp : p.Prime) : ∃ I : Ideal (𝓞 ℚ), I.IsMaximal ∧ (p : 𝓞 ℚ) ∈ I ∧ (p : 𝓞 ℚ) ∉ I ^ 2 ∧
-    Nat.card (𝓞 ℚ ⧸ I) = p := by
-  let e : 𝓞 ℚ ≃+* ℤ := Rat.ringOfIntegersEquiv
-  let f : 𝓞 ℚ →+* ℤ := e
-  let J : Ideal ℤ := Ideal.span {(p : ℤ)}
-  haveI : J.IsMaximal :=
-    PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.mp hp).irreducible
-  have hmc : Ideal.map f (Ideal.comap f J) = J := Ideal.map_comap_of_surjective f e.surjective J
-  refine ⟨Ideal.comap f J, Ideal.comap_isMaximal_of_surjective f e.surjective, ?_, ?_, ?_⟩
-  · rw [Ideal.mem_comap, map_natCast]
-    exact Ideal.mem_span_singleton_self _
-  · intro h2
-    have h3 := Ideal.mem_map_of_mem f h2
-    rw [Ideal.map_pow, hmc, Ideal.span_singleton_pow, Ideal.mem_span_singleton, map_natCast] at h3
-    have h4 : p ^ 2 ∣ p := by exact_mod_cast h3
-    have h5 := Nat.le_of_dvd hp.pos h4
-    have h6 := hp.two_le
-    nlinarith
-  · rw [Nat.card_congr ((Ideal.quotientEquiv (Ideal.comap f J) J e hmc.symm).toEquiv.trans
-      (Int.quotientSpanNatEquivZMod p).toEquiv), Nat.card_zmod]
-
 theorem prime_uniq {R : Type} [CommRing R] {I : Ideal R} (h : I ≠ ⊤) {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (a : (p : R) ∈ I) (b : (q : R) ∈ I) : p = q := by
   by_contra hne

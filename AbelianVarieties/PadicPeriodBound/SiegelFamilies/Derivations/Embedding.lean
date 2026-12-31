@@ -6,7 +6,6 @@ variable {A R κ : Type} [CommRing A] [CommRing R] {n g : ℕ}
 
 def mkD (δ : A → A) (a : ∀ x y, δ (x + y) = δ x + δ y) (m : ∀ x y, δ (x * y) = x * δ y + y * δ x) : Derivation ℤ A A :=
   Derivation.mk' (AddMonoidHom.mk' δ a).toIntLinearMap m
-theorem mkD_apply (δ : A → A) (a m x) : mkD δ a m x = δ x := rfl
 theorem liftD {j : A →+* R} (hj : Function.Injective j) (δ : Derivation ℤ R R) (h : ∀ x ∈ j.range, δ x ∈ j.range) :
     ∃ δ' : Derivation ℤ A A, ∀ a, j (δ' a) = δ (j a) := by
   choose f hf using fun a => h (j a) ⟨a, rfl⟩

@@ -158,5 +158,4 @@ theorem ev_holds : CuspOrbitProperty := by
   rw [show 2 * (d + 1) - 2 = 2 * d by omega, show 2 * g₁ = 2 * d * A₁.J.relIndex A.J + 2 by
     have : A₁.J.relIndex A.J * (2 * (d + 1)) = 2 * d * A₁.J.relIndex A.J + 2 * A₁.J.relIndex A.J := by ring
     omega]
-theorem ev_of : CuspOrbitProperty := ev_holds
 end ProPGrothendieck.CurvesOverTowers

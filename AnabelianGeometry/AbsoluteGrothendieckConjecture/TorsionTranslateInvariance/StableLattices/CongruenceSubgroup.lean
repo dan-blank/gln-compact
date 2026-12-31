@@ -77,17 +77,5 @@ theorem mem_pPowDivisibleSubgroup_iff_conj_mem (hab : ∀ i, IsHom p V fun y => 
 
 theorem pPowDivisibleSubgroup_le (hab : ∀ i, IsHom p V fun y => ab y i) (k : ℕ) : modPPowKernelSubgroup V ab hab k ≤ V := fun _ hv => hv.1
 
-theorem normal_pPowDivisibleSubgroup_subgroupOf (hab : ∀ i, IsHom p V fun y => ab y i) (k : ℕ) :
-    ((modPPowKernelSubgroup V ab hab k).subgroupOf V).Normal :=
-  ⟨fun n hn g => by
-    rw [Subgroup.mem_subgroupOf] at hn ⊢
-    exact (mem_pPowDivisibleSubgroup_iff_conj_mem hab k g.2 n).mp hn⟩
-
-theorem finite_quotient_pPowDivisibleSubgroup [IsTopologicalGroup F] [CompactSpace F] (hab : ∀ i, IsHom p V fun y => ab y i) (k : ℕ)
-    (hV : IsOpen (V : Set F)) : Finite (V ⧸ (modPPowKernelSubgroup V ab hab k).subgroupOf V) := by
-  refine Subgroup.quotient_finite_of_isOpen' V _ hV ?_
-  rw [Subgroup.coe_subgroupOf]
-  exact (isOpen_pPowDivisibleSubgroup hab k hV).preimage continuous_subtype_val
-
 end
 end AbsoluteGrothendieck.W72.Sex

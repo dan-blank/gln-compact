@@ -16,13 +16,9 @@ import ZilberPink.Modular.Tower.Graph
 import ZilberPink.Modular.Tower.Determinant
 import ZilberPink.Modular.Tower.SuperpolynomialDecay
 import ZilberPink.Modular.Tower.Main
-import ZilberPink.Modular.PointCounting.DivisorBound
 import ZilberPink.Modular.PointCounting.MaximalCounterexample
-import ZilberPink.Modular.PointCounting.LowerDescent
-import ZilberPink.Modular.PointCounting.TowerApplications
 import ZilberPink.Modular.PointCounting.ExponentialCompositions
 import ZilberPink.Modular.PointCounting.Cells
-import ZilberPink.Modular.PointCounting.Arcs
 import ZilberPink.Modular.Tower.Norm
 
 set_option autoImplicit false

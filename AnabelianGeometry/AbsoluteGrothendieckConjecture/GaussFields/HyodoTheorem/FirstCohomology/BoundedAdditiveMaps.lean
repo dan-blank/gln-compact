@@ -50,12 +50,6 @@ theorem kummerCongruenceSubgroup_mul_mem (m0 : ℕ) {σ τ : isometricAutFixing 
   intro i
   rw [kummerMap_mul_eq_add S h, map_add, hσ i, hτ i, add_zero]
 
-include h in
-theorem kummerCongruenceSubgroup_inv_mem (m0 : ℕ) {σ : isometricAutFixing S.FF} (hσ : σ ∈ kummerCongruenceSubgroup S κ m0) :
-    σ⁻¹ ∈ kummerCongruenceSubgroup S κ m0 := by
-  intro i
-  rw [kummerCharacter_apply_inv S h, map_neg, hσ i, neg_zero]
-
 theorem mem_kummerCongruenceSubgroup_of_mem_kummerKernel (m0 : ℕ) {σ : isometricAutFixing S.FF} (hσ : σ ∈ kummerKernel S κ) :
     σ ∈ kummerCongruenceSubgroup S κ m0 := by
   intro i

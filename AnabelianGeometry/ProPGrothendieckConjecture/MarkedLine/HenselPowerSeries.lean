@@ -38,15 +38,6 @@ theorem exists_bivariate_decomposition_map_eq_derivative {g} (o : φ g = 0) : �
   have e : g = C (X - C (φ (C X))) * q + (X - C (C (φ X))) * r := by simp [o] at e ⊢; linear_combination -e
   exact ⟨q, r, e, by rw [congrArg derivative e]; simp [h]⟩
 variable [IsDomain A]
-theorem derivative_ne_zero_and_root_unique {ψ χ : A[X][X] →+* A} (h1 : ∀ a, ψ (C (C a)) = a) (h2 : ∀ a, χ (C (C a)) = a) (I : Ideal A) {g} (o : φ g = 0) (o1 : ψ g = 0) (n : χ (derivative g) ∉ I)
-    (e : ψ (C X) = φ (C X)) (a : φ (C X) - χ (C X) ∈ I) (b : φ X - χ X ∈ I) (c : ψ X - χ X ∈ I) : φ (derivative g) ≠ 0 ∧ ψ X = φ X := by
-  obtain ⟨q, r, d, f⟩ := exists_bivariate_decomposition_map_eq_derivative h o
-  have u := bivariate_ringHom_sub_mem_ideal I (fun a => (h a).trans (h2 a).symm) a b
-  have w := bivariate_ringHom_sub_mem_ideal I (fun a => (h1 a).trans (h2 a).symm) (e ▸ a) c r
-  refine ⟨fun z => n (by simpa [z] using u (derivative g)), ?_⟩
-  rw [d] at o1
-  simp [h1, e, sub_eq_zero] at o1
-  exact o1.resolve_right fun z => n (by simpa [z, f] using sub_mem (sub_mem (u r) (u (derivative g))) w)
 theorem exists_mul_eq_pow_mul_add_of_derivative_ne_zero [IsNoetherianRing A] {g} (o : φ g = 0) (n : φ (derivative g) ≠ 0) (P) :
     ∃ u v r k, φ v ≠ 0 ∧ (u = 0 ∨ φ u ≠ 0) ∧ v * P = C (X - C (φ (C X))) ^ k * u + g * r := by
   obtain ⟨q, r, d, f⟩ := exists_bivariate_decomposition_map_eq_derivative h o

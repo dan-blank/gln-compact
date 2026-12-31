@@ -62,10 +62,6 @@ theorem res_eq_zero_iff_X_dvd (f : PS 1 CC) : res f = 0 ↔ X 0 ∣ f := by
 theorem res_res_eq_res (f : PS 1 CC) : res (res f) = res f := by
   ext I; rw [coeff_res_eq_ite, coeff_res_eq_ite]; split_ifs <;> rfl
 
-theorem res_C_eq_C (c : CC) : res (C c : PS 1 CC) = C c := by
-  classical
-  ext I; rw [coeff_res_eq_ite, coeff_C]; split_ifs with h1 h2 <;> simp_all
-
 theorem res_X0 : res (X 0 : PS 1 CC) = 0 := (res_eq_zero_iff_X_dvd _).2 dvd_rfl
 
 theorem coeff_X0_mul (q : PS 1 CC) (I : Fin 2 →₀ ℕ) :

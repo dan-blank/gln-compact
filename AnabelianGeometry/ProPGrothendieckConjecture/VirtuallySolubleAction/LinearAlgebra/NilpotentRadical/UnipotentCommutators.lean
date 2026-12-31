@@ -12,7 +12,6 @@ variable (J) in
 def grT (d : ℕ) : Submodule K B := ⨅ (i) (v ∈ J ^ i * ⊤), (J ^ (i + d) * ⊤).comap (LinearMap.mulRight K v)
 theorem gr_t {d x} : x ∈ grT J d ↔ ∀ i, ∀ v ∈ J ^ i * ⊤, x * v ∈ J ^ (i + d) * ⊤ := by simp [grT]
 theorem gr_1 : J ≤ grT J 1 := fun _ m => gr_t.2 fun i _ n => pow_succ_mul_top_eq (J := J) i ▸ mul_mem_mul m n
-theorem gr_10 : grT J 1 ≤ grT J 0 := fun _ m => gr_t.2 fun i v n => pow_succ_mul_top_le i (gr_t.1 m i v n)
 theorem gr_m {a b x y} (u : x ∈ grT J a) (w : y ∈ grT J b) : x * y ∈ grT J (b + a) := gr_t.2 fun i v m => by rw [mul_assoc, ← add_assoc]; exact gr_t.1 u _ _ (gr_t.1 w i v m)
 theorem gr_p {a x} (u : x ∈ grT J a) (k : ℕ) : x ^ k ∈ grT J (k * a) := by
   induction k with

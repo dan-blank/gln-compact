@@ -115,11 +115,6 @@ theorem permWreathProduct_conj_f (T M : permWreathProduct X A) (v : X) (h : M.σ
   simp only [permWreathProduct_mul_f, permWreathProduct_inv_f, mul_σ, mul_inv_rev, Equiv.Perm.mul_apply, h2, h3]
   abel
 
-theorem single_perm [DecidableEq X] (π : Equiv.Perm X) (v : X) (c0 : A) :
-    (fun w : X => (Pi.single v c0 : X → A) (π⁻¹ w)) = (Pi.single (π v) c0 : X → A) := by
-  funext w
-  simp only [Pi.single_apply, Equiv.Perm.inv_eq_iff_eq]
-
 end
 end
 end AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CuspValues

@@ -37,8 +37,6 @@ theorem normalSubgroupInclusion_mul (a b : N) : normalSubgroupInclusion M N hNB 
 theorem continuous_normalSubgroupInclusion : Continuous (normalSubgroupInclusion M N hNB) :=
   Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _
 
-theorem normalSubgroupInclusion_mk (x : M) (h : ((x : V) : F) ∈ N) : normalSubgroupInclusion M N hNB ⟨_, h⟩ = x := rfl
-
 def homRestrictToNormal : ContinuousPadicComplexHoms p M →ₗ[ℂ_[p]] ContinuousPadicComplexHoms p N where
   toFun φ := ⟨fun n => (φ : M → ℂ_[p]) (normalSubgroupInclusion M N hNB n),
     ⟨φ.2.1.comp (continuous_normalSubgroupInclusion M N hNB), fun a b => by

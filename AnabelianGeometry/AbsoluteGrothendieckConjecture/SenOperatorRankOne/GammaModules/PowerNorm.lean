@@ -6,28 +6,6 @@ open AbsoluteGrothendieck.SenOperatorRankOne.DifferenceQuotients
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem padicInt_norm_pow_sub_one_le (b : ℤ_[p]) (i : ℕ) : ‖b ^ i - 1‖ ≤ ‖b - 1‖ := by
-  rw [← geom_sum_mul, norm_mul]
-  exact mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)
-
-theorem padicInt_norm_pow_sub_one_of_not_dvd (b : ℤ_[p]) (hb : ‖b - 1‖ < 1) (y : ℕ) (hy : ¬ p ∣ y) :
-    ‖b ^ y - 1‖ = ‖b - 1‖ := by
-  rw [← geom_sum_mul, norm_mul]
-  have hy1 : ‖(y : ℤ_[p])‖ = 1 :=
-    PadicInt.norm_natCast_eq_one_iff.mpr
-      ((Nat.Prime.coprime_iff_not_dvd (Fact.out : p.Prime)).mpr hy)
-  have hd : ‖(∑ i ∈ Finset.range y, b ^ i) - y‖ < 1 := by
-    have e : (∑ i ∈ Finset.range y, b ^ i) - y = ∑ i ∈ Finset.range y, (b ^ i - 1) := by
-      rw [Finset.sum_sub_distrib]; simp
-    rw [e]
-    exact lt_of_le_of_lt (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _)
-      fun i _ => padicInt_norm_pow_sub_one_le b i) hb
-  have hs : ‖∑ i ∈ Finset.range y, b ^ i‖ = 1 := by
-    have : ∑ i ∈ Finset.range y, b ^ i = (y : ℤ_[p]) + ((∑ i ∈ Finset.range y, b ^ i) - y) := by ring
-    rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hy1]; exact hd.ne'), hy1]
-    exact max_eq_left hd.le
-  rw [hs, one_mul]
-
 theorem binom_two (t : ℤ_[p]) (i : ℕ) : ‖(1 + t) ^ i - 1 - i * t‖ ≤ ‖t‖ ^ 2 := by
   induction i with
   | zero => simp
@@ -93,20 +71,5 @@ theorem norm_pow_prime_pow_sub_one (hp3 : 3 ≤ p) (a : ℤ_[p]) (ha : ‖a - 1�
       exact (mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans ha
     rw [pow_succ, pow_mul, padicInt_norm_pow_prime_sub_one hp3 _ hle, ih, pow_succ, norm_mul, PadicInt.norm_p]
     ring
-
-theorem normPowSubOneEq_holds : normPowSubOneEq := by
-  intro p _ hp3 a ha x
-  rcases Nat.eq_zero_or_pos x with rfl | hx
-  · simp
-  obtain ⟨v, y, hy, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hx.ne' p (Fact.out : p.Prime).ne_one
-  have hpv := norm_pow_prime_pow_sub_one hp3 a ha v
-  have hlt : ‖a ^ p ^ v - 1‖ < 1 := by
-    rw [hpv]
-    have hp1 : (p : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
-    exact lt_of_le_of_lt ((mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans ha) hp1
-  have hy1 : ‖(y : ℤ_[p])‖ = 1 :=
-    PadicInt.norm_natCast_eq_one_iff.mpr
-      ((Nat.Prime.coprime_iff_not_dvd (Fact.out : p.Prime)).mpr hy)
-  rw [pow_mul, padicInt_norm_pow_sub_one_of_not_dvd _ hlt y hy, hpv, Nat.cast_mul, Nat.cast_pow, norm_mul, hy1, mul_one]
 
 end AbsoluteGrothendieck.SenOperatorRankOne.A

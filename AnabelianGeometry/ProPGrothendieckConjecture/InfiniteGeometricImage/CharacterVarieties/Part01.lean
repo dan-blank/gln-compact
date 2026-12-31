@@ -60,33 +60,5 @@ theorem det_update_mem_submodule {W : Submodule R (S → R)} {n : ℕ} (z : Fin 
   rw [mul_right_comm, Matrix.of_apply, Function.update_self]
   exact congrArg (fun A => _ * Matrix.det A * _) (Matrix.ext fun a b => by simp)
 variable [TopologicalSpace R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] [Group S] [TopologicalSpace S] {χ : S →* R}
-theorem mem_Zc_of_mul_mem {a : R} (o : a ≠ 0) {f : S → R} (m : (fun s => a * f s) ∈ ContinuousTwistedCocycles χ) : f ∈ ContinuousTwistedCocycles χ :=
-  subset_span ⟨((continuous_const_mul a).isClosedEmbedding (mul_right_injective₀ o)).continuous_iff.2 (continuous_and_cocycle_of_mem_Zc₂ m).1, fun u v => mul_left_cancel₀ o (((continuous_and_cocycle_of_mem_Zc₂ m).2 u v).trans (by ring))⟩
-theorem exists_primitive_det_cocycles [UniqueFactorizationMonoid R] {n : ℕ} (r : finrank R (ContinuousTwistedCocycles χ) = n + 1) (k : Continuous χ) (o : ⇑χ - 1 ≠ 0) (t : MulAut S) (σ : R ≃+* R) (ct : Continuous t) (cs : Continuous σ) (e : ∀ y, χ (t y) = σ (χ y)) :
-    ∃ (δ : (Fin (n + 1) → S) → R) (c : R), (∀ y j, (fun s => δ (Function.update y j s)) ∈ ContinuousTwistedCocycles χ) ∧ (∀ P, (∀ y, P ∣ δ y) → IsUnit P) ∧ IsUnit c ∧ (∀ y, δ (t ∘ y) = c * σ (δ y)) ∧
-      ∃ (z : Fin (n + 1) → ContinuousTwistedCocycles χ) (a : _), a ≠ 0 ∧ (z 0).1 = ⇑χ - 1 ∧ ∀ y, (Matrix.of fun i j => (z i).1 (y j)).det = a * δ y := by
-  obtain ⟨z, l, z0⟩ := exists_linearIndependent_head_eq (R := R) (x := (⟨⇑χ - 1, subset_span ⟨k.sub continuous_const, fun u v => by simp; ring⟩⟩ : ContinuousTwistedCocycles χ)) (fun w => o (congrArg (·.1) w)) n (by omega)
-  obtain ⟨y₀, n₀⟩ := exists_det_ne_zero_of_linearIndependent _ _ (l.map' (ContinuousTwistedCocycles χ).subtype (ker_subtype _))
-  obtain ⟨a, δ, a0, q, d⟩ := exists_eq_mul_primitive (fun y : Fin (n + 1) → S => (Matrix.of fun i j => (z i).1 (y j)).det) n₀
-  have ci : Continuous σ.symm := cs.continuous_symm_of_equiv_compact_to_t2 (f := σ.toEquiv)
-  obtain ⟨u, u0, v, w⟩ := exists_det_proportional r l fun i => ⟨σ.symm ∘ (z i).1 ∘ t, subset_span ⟨ci.comp ((continuous_and_cocycle_of_mem_Zc₂ (z i).2).1.comp ct), fun u v => by simp [(continuous_and_cocycle_of_mem_Zc₂ (z i).2).2, e]⟩⟩
-  obtain ⟨c, c1, s⟩ := exists_unit_mul_of_primitive (ε := fun y => σ.symm (δ (t ∘ y))) d (fun P m => by
-      simpa using (d (σ P) fun y => by simpa [Function.comp_def] using map_dvd σ (m (t.symm ∘ y))).map σ.symm)
-    (mul_ne_zero u0 ((map_ne_zero_iff _ σ.symm.injective).2 a0)) (v := v * a) fun y => by
-      rw [mul_assoc, mul_assoc, ← q, ← w, ← map_mul, ← q, RingEquiv.map_det]; rfl
-  exact ⟨δ, σ c, fun y j => mem_Zc_of_mul_mem a0 (by simpa only [← q] using det_update_mem_submodule z y j), d, c1.map σ, fun y => by rw [← map_mul, ← s, σ.apply_symm_apply], z, a, a0, congrArg (·.1) z0, q⟩
 end
-theorem primitiveVectorExists_of_floorBettiBounds (_ : IwasawaAlgebraBasics) (fl' : FloorBettiBounds) : PrimitiveVectorExists := by
-  intro p hp G _ _ _ t₀ pp dn U X
-  have : CompactSpace (padicIntMvPowerSeries p X.h) := inferInstanceAs (CompactSpace (_ → ℤ_[p]))
-  have := uniqueFactorizationMonoid_series_ring (p := p) (h := X.h)
-  have h0 : 0 < X.h := by
-    obtain ⟨c, l⟩ := X.li
-    have := l ⟨U, X.af.1.1⟩
-    rw [← ((fl' p G t₀ pp dn).2 U X.af.1.1).2.1 _ _ X.af] at this
-    have f := @Subgroup.index_ne_zero_of_finite _ _ U (Subgroup.quotient_finite_of_isOpen U X.af.1.1)
-    exact Nat.pos_of_ne_zero fun e => f (by simpa [e] using this)
-  obtain ⟨y, m, e⟩ := X.af.1.2.2 (Pi.single ⟨0, h0⟩ 1)
-  exact exists_primitive_det_cocycles X.rk ((continuous_th.comp (X.af.1.2.1.1.comp continuous_subtype_val)).congr fun y => (X.eq y).1.symm) (fun w => by
-    simpa [(X.eq _).1, e, groupElement_single_eq_one_add_X] using congrArg (coeff (.single ⟨0, h0⟩ 1)) (congrFun w ⟨y, m⟩)) X.t X.σ X.ct X.pg.1 fun y => by rw [(X.eq _).1, (X.eq _).1, (X.eq _).2, X.pg.2.1]
 end ProPGrothendieck.CharacterVariety

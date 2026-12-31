@@ -10,7 +10,4 @@ theorem rankFormula_holds₃ : RankFormula p := rankFormula_of_coreStatement p (
 theorem curveGroupMarkedType_holds : CurveGroupMarkedType p := curveGroupMarkedType_of_coreStatement₂ p (CurveHodgeTateWeights.curve_eigensection_count_holds p)
 theorem homologyHodgeTateWeightsLeOne_holds : HomologyHodgeTateWeightsLeOne p := homologyHodgeTateWeightsLeOne_of_coreStatement p (CurveHodgeTateWeights.curve_eigensection_count_holds p)
 theorem localTheoremConverse_holds₄ : CurveGroupLocalTheoremConverse p := localTheoremConverse_of_coreStatement p (CurveHodgeTateWeights.curve_eigensection_count_holds p)
-theorem existsGraphMovingExtension_holds₂ : ExistsMarkedExtensionInstance p := existsGraphMovingExtension_of_coreStatement p (CurveHodgeTateWeights.curve_eigensection_count_holds p)
-theorem localTheoremIff_holds : LocalTheoremIff p := localTheoremIff_of_coreStatement p (CurveHodgeTateWeights.curve_eigensection_count_holds p) (W83.localTheoremOpenSubgroup_of_towerHasBranchPoint p (W82.towerHasBranchPoint_holds₂ p))
-
 end AbsoluteGrothendieck.CurveSurfaceGroup

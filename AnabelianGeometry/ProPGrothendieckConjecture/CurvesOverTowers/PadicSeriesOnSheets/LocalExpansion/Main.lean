@@ -141,5 +141,4 @@ theorem localExpansionLemma_holds : LF := by
   refine ⟨fun i => D (E i).1 (E i).2, fun i => ⟨(hD _ _).1, fun i' g m W w w' => E.injective ?_⟩, fun i => ⟨_, (hD _ _).2.1⟩⟩
   have o := (h (E i).1).2 _ g (le.1.1 m) W ((hD _ _).2.2.1 w) ((hD _ _).2.2.1 w')
   exact Prod.ext o ((hD _ _).2.2.2 _ g m W w (o ▸ w'))
-theorem localExpansionLemma_of_valuesAtPointsOverPoint (_ : ValuesAtPointsOverPoint₂) : LF := localExpansionLemma_holds
 end ProPGrothendieck.CurvesOverTowers

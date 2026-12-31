@@ -120,9 +120,6 @@ theorem wreathInducedHom_left {P : Type} [Group P] (a0 : U) (ha : ch a0 = Multip
     (t : U' →* P) (g : U) (j : ZMod p) :
     (wreathInducedHom ch hU' a0 ha t g).left j = t ⟨kernelConjugate ch a0 j g, (hU' _).2 (char_kernelConjugate ch a0 ha j g)⟩ := rfl
 
-theorem wreathInducedHom_right {P : Type} [Group P] (a0 : U) (ha : ch a0 = Multiplicative.ofAdd 1)
-    (t : U' →* P) (g : U) : (wreathInducedHom ch hU' a0 ha t g).right = ch g := rfl
-
 theorem isLocallyConstant_wreathInducedHom {P : Type} [Group P] (a0 : U) (ha : ch a0 = Multiplicative.ofAdd 1)
     (t : U' →* P) (ht : IsLocallyConstant t) (hch : IsLocallyConstant ch) :
     IsLocallyConstant (wreathInducedHom ch hU' a0 ha t) := by

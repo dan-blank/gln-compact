@@ -72,10 +72,5 @@ theorem bd_edge (a : T.Ax p x g) : ∀ N : OpenSubgroup F, ∃ T0 : Finset F,
   · rw [cj_one_eq_self, mem_Nm_iff_cj_eq.1 (hn W (Or.inl hC.2.1) (hun.1.2.2.2.2.1 hh))]
   · rw [cj_one_eq_self, mem_Nm_iff_cj_eq.1 (hn W' (Or.inl hC.2.2.1) (hun.1.2.2.2.2.2 hh))]
 
-omit [T2Space F] in
-theorem bd_cmp (a : T.Ax p x g) (h1 : ∀ N : OpenSubgroup F, ((sysOf a).X N).IsAdmissibleLevelGraph p x g)
-    (h2 : ∀ N2 N1 : OpenSubgroup F, Nle N2 N1 → Pair ((sysOf a).X N2) ((sysOf a).X N1) ((sysOf a).ov N2 N1) x) :
-    (sysOf a).Cmp p x g := ⟨h1, h2, bd_trans a, bd_edge a⟩
-
 end
 end AbsoluteGrothendieck.VertexKernelTriviality.Bd

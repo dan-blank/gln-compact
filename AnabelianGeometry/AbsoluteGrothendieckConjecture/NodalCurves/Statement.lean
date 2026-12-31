@@ -120,15 +120,6 @@ def NodalStatement : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup
       IsOpen (E1 G : Set E) ∧ (E1 G).Normal ∧
       (∀ v : Fin (G.r + 1), (VertexStabiliser₂ G v).map π = (E1 G).map π ∧ VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype) ∧
       (∃ (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), HasCurveVertexStabilisers C ε h) ∧ (g = 0 → E1 G = ⊤) ∧ (ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π x ↔ k = 0)
-def ActionOnUnionOfTowers : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k n) (ε : ℕ → Qb p)
-    (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), Hyp p π α β x → G.Good p x g → Nodes π x G.c → CurveSurfaceGroup.Eps p ε →
-    HasCurveVertexStabilisers C ε h → ∀ (e : E) (v w : Fin (G.r + 1)), (∀ d : π.ker, d ∈ G.D v ↔ MulAut.conjNormal e d ∈ G.D w) →
-      h w = h v ∧ ∃ T : Fx (C v).π ≃+* Fx (C w).π, (C v).SemiT (C w) (π e) T ∧
-        (∀ (γ : VertexStabiliser₂ G v) (γ' : VertexStabiliser₂ G w), (γ' : E) = e * γ * e⁻¹ → (C v).ConjugatesAction (C w) T γ γ') ∧
-        ∀ T1 : Fx (C v).π ≃+* Fx (C w).π, (C v).SemiT (C w) (π e) T1 → (∀ (d : G.D v) (d' : G.D w),
-          ((d' : π.ker) : E) = e * (d : π.ker) * e⁻¹ → (C v).ConjugatesAction (C w) T1 (inc G v d) (inc G w d')) → T1 = T
 def KummerCocycleProperties : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (J : Type) (C : Cv p F E J) (ε : ℕ → Qb p)
@@ -157,18 +148,5 @@ def EdgeThicknessClass₃ : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGalo
           ContinuousOn θ (St G b1.1) ∧ (∀ γ ∈ St G b1.1, ∀ γ' ∈ St G b1.1, θ (γ * γ') = θ γ + chE π γ * θ γ') ∧
           (∀ d ∈ Cyc (G.y b1.1), θ d = 0) ∧ ∀ θ' : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ' →
             ∃ m : ℤ_[p], ∀ γ ∈ St G b1.1, θ' γ - θ γ = (chE π γ - 1) * m
-def NodalIsomTheoremFixedGraph : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker)
-    (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E'] [CompactSpace E'] [T2Space E']
-    [TotallyDisconnectedSpace E'] (π' : E' →* Γ) (g' : ℕ)
-    (α' β' : Fin g' → π'.ker) (x' : Fin n → π'.ker) (k k' : ℕ) (G : CuspidalGraphOfGroups π.ker k n) (G' : CuspidalGraphOfGroups π'.ker k' n)
-    (ε : ℕ → Qb p) (C : Cvs G) (C' : Cvs G') (h : Fin (G.r + 1) → ℤ_[p]ˣ) (h' : Fin (G'.r + 1) → ℤ_[p]ˣ),
-    Hyp p π α β x → Hyp p π' α' β' x' → G.Good p x g → Nodes π x G.c → G'.Good p x' g' → Nodes π' x' G'.c →
-    CurveSurfaceGroup.Eps p ε → HasCurveVertexStabilisers C ε h → HasCurveVertexStabilisers C' ε h' → E1 G = ⊤ → E1 G' = ⊤ →
-    (∀ Θ : E ≃* E', MkIso π π' x x' Θ → ∃! δ : GraphFieldBijection C C', δ.IsNodalDataIso ε h h' ∧ δ.Ind Θ) ∧
-    ∀ δ : GraphFieldBijection C C', δ.IsNodalDataIso ε h h' → ∃ Θ : E ≃* E', MkIso π π' x x' Θ ∧ δ.Ind Θ ∧
-      ∀ Θ1 : E ≃* E', MkIso π π' x x' Θ1 → (δ.Ind Θ1 ↔ ∃ f : π'.ker, ∀ e : E, Θ1 e = f * Θ e * (f : E')⁻¹)
-
 end
 end AbsoluteGrothendieck.MarkedGraphOfGroups

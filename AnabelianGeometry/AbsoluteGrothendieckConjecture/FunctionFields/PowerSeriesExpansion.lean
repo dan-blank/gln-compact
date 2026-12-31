@@ -1,6 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.TraceStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PrincipalDivisors
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PowerSeriesExpansion.ExpansionAtPlace
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PowerSeriesExpansion.ParameterExpansion
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PowerSeriesExpansion.CoefficientBound
 
 namespace AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
@@ -9,8 +9,6 @@ open scoped IntermediateField
 noncomputable section
 variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k] {F : Type} [Field F] [Algebra (RatFunc k) F]
   [FiniteDimensional (RatFunc k) F] [Algebra k F] [IsScalarTower k (RatFunc k) F]
-
-theorem expansion_at_place : FirstAuxiliaryStatement k F := expansion_at_place_holds
 
 open Polynomial in
 theorem expansion_algebraic (V : Place k F) {t : F} (ht : IsUnif V t) (j : V.1 →+* PowerSeries k) (hj : IsExp V t j) (z : V.1) :

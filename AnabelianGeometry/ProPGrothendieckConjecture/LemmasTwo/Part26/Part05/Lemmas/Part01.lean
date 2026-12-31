@@ -148,6 +148,3 @@ theorem ci_of (sq : CenterlessWithSurfaceGroupLayers) (pcc : ProPQuotientCocycle
     rw [← r1, LinearMap.finrank_range_of_inj inj]
     exact ci_rank pcc hp sf ψ o pq d₀ (pr.ne_one q1) H hH
 end ProPGrothendieck.MotivicMarkedExtensions.T1.E
-namespace ProPGrothendieck.MotivicMarkedExtensions.T1
-theorem tailsGiveRigidCharacters_of : CenterlessWithSurfaceGroupLayers → ProPQuotientCocyclesPass → CurveTowers.M.LC → TailsGiveRigidCharacters₂ := E.ci_of
-end ProPGrothendieck.MotivicMarkedExtensions.T1

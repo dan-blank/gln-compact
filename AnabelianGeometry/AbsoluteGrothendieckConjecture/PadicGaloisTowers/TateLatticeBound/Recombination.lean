@@ -95,45 +95,6 @@ theorem chosenLiftConjugateSum_sum {x : ℂ_[p]} (hx : x ∈ compositumWithCyclo
           (by simp) h1.2 x hx
         rw [this, padicInertia_one_smul₃]
 
-include hζ in
-theorem chosenLiftConjugateSum_bound (hMst : ∀ σ : padicInertiaSubgroup p, ∀ y ∈ M, σ • y ∈ M) {x : ℂ_[p]}
-    (hx : x ∈ compositumWithCyclotomicLayer M ζ) {γ : padicInertiaSubgroup p}
-    (hγ : ∀ i, γ • ((b i : M) : ℂ_[p]) = ((b i : M) : ℂ_[p])) (i : Fin r) :
-    ‖algebraMap ℚ_[p] ℂ_[p] ((inertiaCyclotomicChar p γ : ℤ_[p]) : ℚ_[p]) * (γ • chosenLiftConjugateSum b m N x i) -
-        chosenLiftConjugateSum b m N x i‖ ≤
-      ‖((b i : M) : ℂ_[p])‖ *
-        ‖algebraMap ℚ_[p] ℂ_[p] ((inertiaCyclotomicChar p γ : ℤ_[p]) : ℚ_[p]) * (γ • x) - x‖ := by
-  set c := algebraMap ℚ_[p] ℂ_[p] ((inertiaCyclotomicChar p γ : ℤ_[p]) : ℚ_[p]) with hc
-  have hγM := smul_eq_self_of_fixes_basis b hγ
-  have hxb : x * ((b i : M) : ℂ_[p]) ∈ compositumWithCyclotomicLayer M ζ :=
-    mul_mem hx ((le_sup_left : M ≤ compositumWithCyclotomicLayer M ζ) (b i).2)
-  have hcomm : ∀ ρ : padicInertiaSubgroup p, ∀ y ∈ compositumWithCyclotomicLayer M ζ, γ • ρ • y = ρ • γ • y := by
-    intro ρ y hy
-    rw [← padicInertia_mul_smul, ← padicInertia_mul_smul]
-    refine agree_F b ζ (fun j => ?_) ?_ y hy
-    · rw [padicInertia_mul_smul, padicInertia_mul_smul, hγ j]
-      exact hγM _ (hMst ρ _ (b j).2)
-    · rw [inertiaCyclotomicChar_cyc m ζ hζ.pow_eq_one, inertiaCyclotomicChar_cyc m ζ hζ.pow_eq_one, map_mul, map_mul,
-        mul_comm (inertiaCyclotomicChar p γ)]
-  have hterm : ∀ v ∈ N, c * (γ • (chosenInertiaLift b m v • (x * ((b i : M) : ℂ_[p])))) -
-      chosenInertiaLift b m v • (x * ((b i : M) : ℂ_[p])) =
-      chosenInertiaLift b m v • ((c * (γ • x) - x) * ((b i : M) : ℂ_[p])) := by
-    intro v _
-    rw [hcomm _ _ hxb, padicInertia_smul_mul₂ γ, hγ i]
-    have hcf : chosenInertiaLift b m v • c = c := smul_algebraMap_inertiaCyclotomicChar γ _
-    rw [sub_mul, mul_assoc, padicInertia_smul_sub₃, padicInertia_smul_mul₂ _ c, hcf, padicInertia_smul_mul₂, padicInertia_smul_mul₂]
-  have e : c * (γ • chosenLiftConjugateSum b m N x i) - chosenLiftConjugateSum b m N x i =
-      ∑ v ∈ N, chosenInertiaLift b m v • ((c * (γ • x) - x) * ((b i : M) : ℂ_[p])) := by
-    unfold chosenLiftConjugateSum
-    have hs : γ • ∑ v ∈ N, chosenInertiaLift b m v • (x * ((b i : M) : ℂ_[p])) =
-        ∑ v ∈ N, γ • (chosenInertiaLift b m v • (x * ((b i : M) : ℂ_[p]))) := Finset.smul_sum
-    rw [hs, Finset.mul_sum, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl hterm
-  rw [e]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
-    (mul_nonneg (norm_nonneg _) (norm_nonneg _)) fun v _ => ?_
-  rw [norm_inertia_smul₂, norm_mul, mul_comm]
-
 end
 
 end AbsoluteGrothendieck.PadicGaloisTowers.TateBoundApproximation

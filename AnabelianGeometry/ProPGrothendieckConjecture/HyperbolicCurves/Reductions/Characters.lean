@@ -90,5 +90,4 @@ def C0 : Prop := ForAllDichotomyData fun C _ r K => ∀ ζ (b : Matrix (Fin r) (
 def C1 : Prop := ForAllDichotomyData fun _ _ _ K => ∀ A, K.IsEventuallyStableMatrixSpace A → (∃ a ∈ A, ∃ a' ∈ A, a * a' ≠ a' * a) → ∀ b b', (∀ a ∈ A, Commute a b ∧ Commute a b') → Commute b b'
 def C2 : Prop := ForAllDichotomyData fun _ _ r K => ∀ A : Subalgebra K.F (Matrix (Fin r) (Fin r) K.F), K.IsEventuallyStableMatrixSpace A.toSubmodule → (∀ a ∈ A, ∀ b ∈ A, Commute a b) → A = ⊥
 def StableSubalgebraDichotomy : Prop := ForAllDichotomyData fun _ _ r K => ∀ A : Subalgebra K.F (Matrix (Fin r) (Fin r) K.F), K.IsEventuallyStableMatrixSpace A.toSubmodule → A = ⊥ ∨ A = ⊤
-def OfA : Prop := (CharactersCocyclesFromValues → RingLawsAndGerms ∧ FX) ∧ (CharactersCocyclesFromValues → RingLawsAndGerms → SmallGrowthVanishing) ∧ (CharactersCocyclesFromValues → RingLawsAndGerms → SmallGrowthVanishing → ExponentialRelationSplits → FreeLineConnected) ∧ (TT → ExponentialRelationSplits → L1) ∧ (TT → StableSubspacesSplitAlongLines → SL) ∧ (C0 → C1) ∧ (IR → C0 → C2) ∧ (IR → C1 → C2 → StableSubalgebraDichotomy)
 end ProPGrothendieck.HyperbolicCurves

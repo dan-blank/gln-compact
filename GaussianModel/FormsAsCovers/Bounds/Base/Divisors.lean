@@ -102,12 +102,6 @@ theorem map_mul (h : IsFlat y b v) (k : d * e ∣ y ^ b) : v (d * e) = v d + v e
   obtain ⟨c, k⟩ := k
   linarith [h.mul_le d e, k ▸ h.frobenius d e c, l.add_le (d := d) (e := e * c) h (by rw [k, mul_assoc])]
 
-theorem le_of_isFlat_of_le (h : IsFlat y b v) (k : IsFlat y b w) (e : v 0 = w 0) (le : ∀ a, v a ≤ w a) (a) : w a ≤ v a := by
-  obtain ⟨q, z, c⟩ := l.splits (dvd_refl (y ^ b)) a
-  have key {v} (h : IsFlat y b v) : v 0 = v a + v z := by
-    rw [h.congr (a := 0) (c := y ^ b) (by simp), h.congr (a := a) (c := a + y ^ b * q) (by simp), ← l.map_mul h (dvd_of_eq c.symm), ← c]
-  linarith [key h, key k, le z]
-
 theorem le_of_dvd (h : IsFlat y b v) (k : IsFlat y b w) (le : ∀ e, e ∣ y → v e ≤ w e) (small : n ≤ b) (m : d ∣ y ^ n) : v d ≤ w d := by
   induction n generalizing d with
   | zero => exact le d (m.trans (by simp))

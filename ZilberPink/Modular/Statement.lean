@@ -35,19 +35,6 @@ def MemModularRelationSet {n : ℕ} (Gs : Finset (MvPolynomial (Fin n) ℂ)) (a 
         z i * (((g i 1 0 : ℝ) : ℂ) * z (a i) + ((g i 1 1 : ℝ) : ℂ)) ∧
       (i ∈ Cm → a i = i ∧ g i 1 0 ≠ 0)
 
-def Arc {n : ℕ} (Gs : Finset (MvPolynomial (Fin n) ℂ)) (a : Fin n → Fin n) (Cm : Finset (Fin n))
-    (p : Fin n → ℂ) : Prop :=
-  ∃ (g : ℂ → Fin n → Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ → Fin n → ℂ),
-    (∀ (i : Fin n) (r s : Fin 2), AnalyticOnNhd ℂ (fun w => g w i r s) (Metric.ball 0 2)) ∧
-    (∀ i : Fin n, AnalyticOnNhd ℂ (fun w => z w i) (Metric.ball 0 2)) ∧
-    z 0 = p ∧ (∃ w ∈ Metric.ball (0 : ℂ) 2, z w ≠ z 0) ∧
-    (∀ w ∈ Metric.ball (0 : ℂ) 2, modularJTuple (z w) ∈ ZeroSet Gs ∧ ∀ i : Fin n,
-      0 < (z w i).im ∧ (g w i).det ≠ 0 ∧
-        g w i 0 0 * z w (a i) + g w i 0 1 = z w i * (g w i 1 0 * z w (a i) + g w i 1 1) ∧
-        (i ∈ Cm → g w i 1 0 ≠ 0)) ∧
-    ∀ (i i' : Fin n) (r s r' s' : Fin 2), ∃ H : MvPolynomial (Fin 2) ℂ, H ≠ 0 ∧
-      ∀ w ∈ Metric.ball (0 : ℂ) 2, MvPolynomial.eval ![g w i r s, g w i' r' s'] H = 0
-
 def rk (C : Type) {F : Type} [Field C] [Field F] [Algebra C F] (s : Set F) : ℕ∞ :=
   (AlgebraicIndependent.matroid C F).eRk s
 

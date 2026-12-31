@@ -86,27 +86,6 @@ def All (p : ∀ {K : IntermediateField ℚ ℂ} {n : ℕ} (_ : Cusped K n) (l :
   ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ) [Fact l.Prime],
     I ∈ K → Δ.Bdd l → p Δ l
 
-def Sharp : Prop := All fun {K n} Δ l _ => ∀ (J : Type) [Fintype J] (j : J → ℕ) (v : Idx n j → ℤ)
-  (U : Submodule K (Idx n j → K)) (V : Submodule ℚ (Idx n j → ℚ)) (W : Submodule ℂ (Idx n j → ℂ)) (ρ : ℕ)
-  (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)), MumfordTateTateForms.tensorPowerAction j Δ.Ω⁻¹ᵀ (fun x => (v x : ℂ)) ∈ cspan U → Δ.Within j l Set.univ v V →
-  Δ.Indep j l v γ → (∀ w ∈ cspan V, MumfordTateTateForms.tensorPowerAction j Δ.Ω⁻¹ᵀ w ∈ cspan U → w ∈ W) → ρ ≤ Module.finrank ℂ W
 def Degree : Prop := All fun {_ n} Δ l _ => ∀ (s : ℕ) (p : Fin s → Fin n × Fin n), Δ.GalIndep l p →
   (s : Cardinal) ≤ Algebra.trdeg ℚ (IntermediateField.adjoin ℚ (Set.range (Function.uncurry Δ.Ω)))
-def Stable : Prop := All fun {K n} Δ l _ => ∀ (J : Type) [Fintype J] (j : J → ℕ) (U : Submodule K (Idx n j → K))
-  (V : Submodule ℚ (Idx n j → ℚ)), (∀ w, w ∈ cspan V ↔ MumfordTateTateForms.tensorPowerAction j Δ.Ω⁻¹ᵀ w ∈ cspan U) →
-  ∀ v : Idx n j → ℤ, (fun x => (v x : ℚ)) ∈ V → Δ.Within j l Set.univ v V
-def Orbit : Prop := All fun {K n} Δ l _ => ∀ (J : Type) [Fintype J] (j : J → ℕ) (v : Idx n j → ℤ)
-  (U : Submodule K (Idx n j → K)) (V : Submodule ℚ (Idx n j → ℚ)) (γ : Fin (Module.finrank ℚ V) → (ℂ ≃ₐ[K] ℂ)),
-  MumfordTateTateForms.tensorPowerAction j Δ.Ω⁻¹ᵀ (fun x => (v x : ℂ)) ∈ cspan U → Δ.Within j l Set.univ v V → Δ.Indep j l v γ →
-  ∀ w ∈ cspan V, MumfordTateTateForms.tensorPowerAction j Δ.Ω⁻¹ᵀ w ∈ cspan U
-def Rational : Prop := ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n), I ∈ K →
-  (∀ l l' : ℕ, l.Prime → l'.Prime → Δ.Bdd (l * l')) → ∀ i k : ℕ,
-  ∃ W : Submodule ℤ (Matrix (Fin i → Fin n) (Fin k → Fin n) ℤ), ∀ (l : ℕ) [Fact l.Prime]
-    (e : Matrix (Fin i → Fin n) (Fin k → Fin n) ℤ_[l]),
-    (∀ a σ, V.tensorPowerMatrix i (Δ.r (l ^ a) σ) * e.map (PadicInt.toZModPow a) =
-      e.map (PadicInt.toZModPow a) * V.tensorPowerMatrix k (Δ.r (l ^ a) σ)) ↔
-    e ∈ Submodule.span ℤ_[l] ((fun w : Matrix _ _ ℤ => w.map (Int.cast : ℤ → ℤ_[l])) '' (W : Set _))
-
-def Head : Prop := Sharp ∧ Degree ∧ Stable ∧ Orbit
-
 end MumfordTateTateForms.Q

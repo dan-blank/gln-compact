@@ -14,13 +14,6 @@ theorem mem_scaledSubmodule_iff {s : K} {U : Submodule k V} {v : V} : v ∈ sm s
 theorem mem_cap_iff {La : Submodule k V} {W : Submodule K V} {v : V} : v ∈ cap La W ↔ v ∈ La ∧ v ∈ W := by
   simp [cap]
 
-theorem smul_mem_of_baseField {W : Submodule K V} (a : k) {v : V} (hv : v ∈ W) : a • v ∈ W := by
-  rw [← algebraMap_smul K a v]; exact W.smul_mem _ hv
-
-theorem smul_mem_cap {La : Submodule k V} {W : Submodule K V} (a : k) {v : V} (hv : v ∈ cap La W) :
-    a • v ∈ cap La W := by
-  rw [mem_cap_iff] at hv ⊢; exact ⟨La.smul_mem a hv.1, smul_mem_of_baseField a hv.2⟩
-
 theorem scaledSubmodule_cap_le {s : K} {La : Submodule k V} (hs : ∀ g ∈ La, s • g ∈ La) (W : Submodule K V) :
     sm s (cap La W) ≤ cap La W := by
   intro v hv
@@ -58,15 +51,6 @@ theorem occurs_lattice_of_occurs_cap {E : k → k} {Θ : V → V} {y : SimpleObj
   refine mem_scaledSubmodule_iff.2 ⟨u, mem_cap_iff.2 ⟨hu, ?_⟩, rfl⟩
   have := W.smul_mem s⁻¹ (mem_cap_iff.1 hv).2
   rwa [smul_smul, inv_mul_cancel₀ hs, one_smul] at this
-
-theorem not_occurs_bot {E : k → k} {Θ : V → V} {y : SimpleObjectsUpToShift E} {U' : Submodule k V} (h : IsSubquotientOf E Θ y U' ⊥) : False := by
-  obtain ⟨S, A, π, -, hA, -, hπ, -, -⟩ := h
-  have hA0 : A = ⊥ := le_bot_iff.1 hA
-  rw [hA0, Submodule.map_bot] at hπ
-  have : (Pi.single (⟨0, S.pos⟩ : Fin S.t) (1 : k) : Fin S.t → k) ∈ (⊥ : Submodule k (Fin S.t → k)) := by
-    rw [hπ]; trivial
-  rw [Submodule.mem_bot] at this
-  simpa using congrFun this ⟨0, S.pos⟩
 
 theorem map_mem_iSup_iff {ι : Type} (G : V ≃+ V) (W W' : ι → Submodule K V) (hW : ∀ i g, G g ∈ W' i ↔ g ∈ W i)
     (g : V) : G g ∈ ⨆ i, W' i ↔ g ∈ ⨆ i, W i := by

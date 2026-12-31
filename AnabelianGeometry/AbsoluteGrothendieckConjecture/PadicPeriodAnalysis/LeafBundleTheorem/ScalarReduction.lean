@@ -214,19 +214,6 @@ theorem scaledPartialDeriv_bound (n : ℕ) : ∀ f ∈ S.PolydiscTateAlgebra ⊤
         mul_le_mul_of_nonneg_left h2 (pow_nonneg (norm_nonneg _) _)
     _ = _ := by ring
 
-theorem polyShiftedDerivation_mono_bound (hW : W4Norm S) (n : ℕ) (P : Polynomial Cp) (y : Cp) (a : padicRationalSpace p S.h)
-    (f : S.PS) (hf : f ∈ S.PolydiscTateAlgebra ⊤) :
-    Polynomial.aeval (componentShiftedDerivation (S := S) n y a) P f ∈ S.PolydiscTateAlgebra ⊤ ∧
-      S.snorm (polyShiftedDerivation Y n P y (S.mono a f)) ≤
-        AbsoluteGrothendieck.PadicPeriodAnalysis.RungeTheorem.discGaussNorm (y + (p : Cp) ^ n * S.be a) (‖(p : Cp)‖ ^ n / S.rad 0) P * S.gauss f := by
-  have hμ : 0 ≤ ‖(p : Cp)‖ ^ n / S.rad 0 :=
-    div_nonneg (pow_nonneg (norm_nonneg _) _) (AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.PartA.aedeca_rad_pos S 0).le
-  have h := shift_bound (scaledPartialDeriv (S := S) n) (y + (p : Cp) ^ n * S.be a) hμ
-    (scaledPartialDeriv_bound n) P f hf
-  refine ⟨h.1, ?_⟩
-  rw [polyShiftedDerivation_mono]
-  exact (snorm_mono S hW a h.1).le.trans h.2
-
 end Mono
 
 section Sep

@@ -99,5 +99,4 @@ theorem yi_of_ru (ru : RU') : StableFamilyInclusion := by
       exact (w _).symm.trans ((congrArg (vl ⟨θ, c⟩) this).trans (map_zero _)), rfl⟩⟩ A sA
   rw [← m, ← (Gp_univ_iff_value_injective.2 i).2.2 _ tB]
   exact this
-theorem stable_family_inclusion_of_lemmas (_bf : BoundedFunctionRingProperties) (_un : SpansStabiliseUniformly) (_ul : CommonConstituentsAreRare) (_yk : YK') (_pe : RisingFamiliesPersist) (ru : RU') : StableFamilyInclusion := yi_of_ru ru
 end ProPGrothendieck.VirtuallySolubleAction

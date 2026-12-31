@@ -251,24 +251,6 @@ theorem scaledLogSubst_taylor_formula (p n : ℕ) (g : MvPowerSeries (Fin 1) K) 
   exact h
 
 
-theorem expMulLog_addition_formula (c : K) :
-    hasseMulTaylor (expMulLog c) = C (expMulLog c) * map (C : K →+* MvPowerSeries (Fin 1) K) (expMulLog c) := by
-  have hS0 := scaledLogSubst_taylor_formula (K := K) 1 0
-  have e1 : scaledLogSubst 1 0 (expScaledSeriesOneVar c) = expMulLog c := by
-    rw [scaledLogSubst_apply]
-    exact (expScaledSeriesOneVar_subst (((1 : ℕ) : K) ^ 0) c).trans (by rw [pow_zero, one_mul])
-  have hs : HasSubst
-      (fun _ : Fin 1 => C (((1 : ℕ) : K) ^ 0) * (logOneAddSeries : MvPowerSeries (Fin 1) K)) :=
-    hasSubst_of_constantCoeff_zero fun _ => logOneAddSeries_smul_const _
-  have hks : (scaledLogSubst 1 0).comp (C : K →+* MvPowerSeries (Fin 1) K) = C :=
-    RingHom.ext fun r => by rw [RingHom.comp_apply, scaledLogSubst_apply, subst_C]
-  have h2 := map_subst hs (h := (C : K →+* MvPowerSeries (Fin 1) K)) (expScaledSeriesOneVar c)
-  rw [expScaledSeriesOneVar_subst, pow_zero, one_mul] at h2
-  conv_lhs => rw [← e1, hS0, addTaylor_ex,
-    map_mul (MvPowerSeries.map (scaledLogSubst 1 0)) (C (expScaledSeriesOneVar c)) (MvPowerSeries.map C (expScaledSeriesOneVar c)), map_C,
-    MvPowerSeries.map_map, hks, subst_mul (hs.map _), subst_C, e1]
-  rw [h2, pow_zero]
-
 end Field
 
 end

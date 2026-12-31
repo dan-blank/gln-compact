@@ -151,23 +151,6 @@ theorem top_congr (s : HasSpectators Λ) (same : X.corank = W.corank) : X.top = 
   obtain ⟨_, key⟩ := exists_top_eq s t g
   simp only [key, dim_congr same]
 
-theorem Subquotient.exists_glued [Algebra ℚ Λ] (h : W.Subquotient B) (s : HasSpectators Λ) (same : X.corank = W.corank) (k : K.Short X Q) :
-    ∃ (U : Values) (B' K' X' Q' : Mod Λ U), B'.Like B ∧ K'.Like K ∧ X'.Like X ∧ Q'.Like Q ∧ X'.Subquotient B' ∧ K'.Short X' Q' := by
-  have lin {V} (W : Mod Λ V) (q : ℚ) : Hall.act W.toAct.ρ (algebraMap ℚ Λ q) = q • 𝟙 _ := by
-    rw [Algebra.algebraMap_eq_smul_one, map_rat_smul, act_one]
-  obtain ⟨g, τ, gen⟩ := exists_genericMap W.toAct.ρ X.toAct.ρ ℚ (lin W) (lin X)
-  have := gen.isIso_of_spectators s fun a => by rw [rank_toAct, rank_toAct, dim_congr same]
-  obtain ⟨L, M, N, p, q⟩ := h
-  let J := g.J.toFunctor
-  let J' := g.J'.toFunctor
-  obtain ⟨U, Y, rk, zero, short⟩ := Act.exists_modules_rank_act_and_short ![B.toAct.map J, K.toAct.map J', X.toAct.map J', Q.toAct.map J', L.toAct.map J, M.toAct.map J, N.toAct.map J]
-  have like {V} {W : Mod Λ V} {Y : Mod Λ U} (F : LenFunctor ℚ _ g.D 1) (rk : ∀ a, Y.dim (Y.im a) = rank (F.map (Hall.act W.toAct.ρ a)))
-      (zero : ∀ a, rank (F.map (Hall.act W.toAct.ρ a)) = 0 → Y.act a = 0) : Y.Like W := by
-    simp only [rank_map F.toFunctor, one_mul, rank_toAct] at rk zero
-    exact ⟨funext fun a => congrArg₂ (· - ·) (by simpa only [im_one, dim_top] using rk 1) (rk a), fun a z => zero a (by simp [im, z])⟩
-  exact ⟨U, Y 0, Y 1, Y 2, Y 3, like g.J (rk 0) (zero 0), like g.J' (rk 1) (zero 1), like g.J' (rk 2) (zero 2), like g.J' (rk 3) (zero 3),
-    ⟨_, _, _, short 5 0 6 (p.toAct.map J), short 4 5 2 ((q.toAct.map J).iso (Q' := X.toAct.map J') τ gen.comm)⟩, short 1 2 3 (k.toAct.map J')⟩
-
 theorem Tiles.congr {U j} {Y : Mod Λ U} (h : W.Tiles j Y) (e : X.top = W.top) : X.Tiles j Y := by
   induction h with
   | one k => exact .one (k.trans e.symm)
@@ -186,19 +169,6 @@ theorem IsBoxes.congr (S : 𝔹.IsBoxes m D θ l b B w) (s : HasSpectators Λ) {
   · simpa only [defect, ← Mod.corank_zero, (h i).corank] using k.flat
   · rintro v ⟨_, _, _, d, t, e⟩; exact ⟨_, _, _, d, t.congr (top i), e⟩
   · simpa only [top] using S.generic
-
-theorem IsBoxes.additive_of_ranks [Algebra ℚ Λ] {η} (S : 𝔹.IsBoxes m D θ l b B w) (r : 𝔹.IsFirm) (ref : 𝔹.IsWeight m) (h : IsGauge 𝔹.Z C μ)
-    (C0 : 0 ≤ C) (η0 : 0 < η) (steady : 𝔹.Steady η μ) (s : HasSpectators Λ) : ∀ᶠ i in l, ∀ ⦃W : Mod Λ (V i)⦄, W.Subquotient (B i) →
-      ∀ ⦃U⦄ ⦃K X Q : Mod Λ U⦄, X.Lies 𝔹.Z → X.corank = W.corank → K.Short X Q → μ K + μ Q ≤ μ X + 3 * (14 * η * (D + θ) + θ * C) := by
-  have key (ε : ℝ) (i) : ∃ (U : Values) (P : Mod Λ U), P.Like (B i) ∧ ((∀ ⦃K X Q : Mod Λ U⦄, X.Subquotient P → K.Short X Q → μ K + μ Q ≤ μ X + ε) →
-      ∀ ⦃W : Mod Λ (V i)⦄, W.Subquotient (B i) → ∀ ⦃U⦄ ⦃K X Q : Mod Λ U⦄, X.Lies 𝔹.Z → X.corank = W.corank → K.Short X Q → μ K + μ Q ≤ μ X + ε) := by
-    by_contra! bad
-    obtain ⟨-, W, sub, U, K, X, Q, lies, same, k, lt⟩ := bad _ (B i) ⟨rfl, fun _ => id⟩
-    obtain ⟨_, P, K', X', Q', p, a, x, q, sub, k'⟩ := sub.exists_glued s same k
-    have e {U V} {X : Mod Λ U} {W : Mod Λ V} (k : X.Like W) (l : W.Lies 𝔹.Z) := h.congr (l.of_zero k.zero) l (congrFun k.corank)
-    linarith [(bad _ P p).1 sub k', e x lies, e a (lies.of_zero fun _ z => (k.zero z).1), e q (lies.of_zero fun _ z => (k.zero z).2)]
-  choose U P like k using key (3 * (14 * η * (D + θ) + θ * C))
-  exact ((S.congr s like).additive r ref h C0 η0 steady).mono k
 
 end Band
 end FormsAsCovers.Bound.Flat

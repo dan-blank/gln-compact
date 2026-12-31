@@ -1,8 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.Steps.Part09
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.Part01.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.UniversalNorms.Steps.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.Centralizers.FormOfFamily
-
-namespace ProPGrothendieck.SO.FiniteOrbits₃
-theorem constantVertexExample_holds (xm : MarkedSurfaceGroups.ExistsMemberAllMovingTypes) : ConstantVertexExample := constantVertexExample_of_hypotheses MarkedSurfaceGroups.doubleExists_holds xm (U.kf_of C.intersection_numbers_exist)
-end ProPGrothendieck.SO.FiniteOrbits₃

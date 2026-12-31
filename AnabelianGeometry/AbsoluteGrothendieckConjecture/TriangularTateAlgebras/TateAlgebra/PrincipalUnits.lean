@@ -8,13 +8,6 @@ noncomputable section
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] {σ : Type}
 
-theorem tateAlgebra_norm_eq_unitGaussNorm (f : TA K σ) : ‖f‖ = gn f.val := rfl
-
-theorem tateAlgebra_normMulClass [Fintype σ] : NormMulClass (TA K σ) :=
-  ⟨fun a b => by
-    rw [tateAlgebra_norm_eq_unitGaussNorm, tateAlgebra_norm_eq_unitGaussNorm, tateAlgebra_norm_eq_unitGaussNorm, AbsoluteGrothendieck.SenFunctionGaussPoints.U.polyradiusTateAlgebra₂.val_mul]
-    exact unitGaussNorm_mul a.restricted b.restricted⟩
-
 theorem exists_restricted_inv_of_unitGaussNorm_sub_one_lt [CompleteSpace K] {u : MvPowerSeries σ K} (hu : IsInUnitTateAlgebra u) (h1 : gn (u - 1) < 1) :
     ∃ v : MvPowerSeries σ K, IsInUnitTateAlgebra v ∧ u * v = 1 ∧ gn (v - 1) = gn (u - 1) := by
   have hn : ‖(1 : TA K σ) - AbsoluteGrothendieck.SenFunctionGaussPoints.U.polyradiusTateAlgebra₂.mk u hu‖ < 1 := by

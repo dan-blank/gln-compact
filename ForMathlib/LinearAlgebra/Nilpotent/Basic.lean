@@ -1,5 +1,6 @@
 import ForMathlib.Field.Automorphism.Complex
-import ForMathlib.LinearAlgebra.Spectrum.Eigenvalue
+import ForMathlib.LinearAlgebra.MatrixPolynomial
+import ForMathlib.LinearAlgebra.Rank.Basic
 
 namespace Matrix
 
@@ -34,20 +35,5 @@ namespace Matrix
 open Polynomial
 
 variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [IsReduced R] {M : Matrix ι ι R}
-
-theorem charpoly_eq_X_pow_of_isNilpotent (hM : IsNilpotent M) :
-    M.charpoly = X ^ Fintype.card ι := by
-  have nilpotent := Polynomial.isNilpotent_iff.1 (isNilpotent_charpoly_sub_pow_of_isNilpotent hM)
-  refine sub_eq_zero.1 ?_
-  ext i
-  exact (nilpotent i).eq_zero
-
-theorem det_one_add_of_isNilpotent (hM : IsNilpotent M) : (1 + M).det = 1 := by
-  simpa [eval_charpoly] using congr(eval 1 $(charpoly_eq_X_pow_of_isNilpotent hM.neg))
-
-theorem pow_eq_zero_of_isNilpotent_of_card_le (hM : IsNilpotent M) {k : ℕ}
-    (le : Fintype.card ι ≤ k) :
-    M ^ k = 0 :=
-  pow_eq_zero_of_le le (by simpa [charpoly_eq_X_pow_of_isNilpotent hM] using M.aeval_self_charpoly)
 
 end Matrix

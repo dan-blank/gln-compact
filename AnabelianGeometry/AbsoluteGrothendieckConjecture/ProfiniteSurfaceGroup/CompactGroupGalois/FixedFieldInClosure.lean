@@ -41,9 +41,6 @@ def equivFixedFieldOfKer (h : isEquivariantClosureEmbedding af ι ρ) : KK ≃+*
       obtain ⟨z, hz⟩ := (mem_fixedField_iff_exists_embedding_eq h w).1 w.2
       exact ⟨z, Subtype.ext hz⟩⟩
 
-theorem coe_equivFixedFieldOfKer_apply (h : isEquivariantClosureEmbedding af ι ρ) (z : KK) :
-    ((equivFixedFieldOfKer h z : CrossedProductExtension.Fx ρ) : AlgebraicClosure M) = ι z := rfl
-
 theorem stab_mv (h : isEquivariantClosureEmbedding af ι ρ) {O' : ValuationSubring (AlgebraicClosure M)} {γ : GaM M}
     (hγ : ∀ w, w ∈ O' ↔ γ w ∈ O') (z : KK) :
     z ∈ O'.comap (ι : KK →+* AlgebraicClosure M) ↔ af (ρ γ) z ∈ O'.comap (ι : KK →+* AlgebraicClosure M) := by

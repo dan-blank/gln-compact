@@ -22,8 +22,6 @@ def IsGroupOfUniqueCompleteCurve : Prop := ∃! M : IntermediateField K Ω, M �
   ∀ (s : Ge L) (t : Ge M), (∀ x, t.1 x = s.1 x) → i t = h s
 variable (ι : algebraicClosure K Ω →+* PadicAlgCl p)
 def Lc : Prop := FiniteDimensional ℚ_[p] (IntermediateField.adjoin ℚ_[p] (Set.range fun c : K => ι (algebraMap K _ c)))
-def InertiaInfiniteOnSecondHomology : Prop := ∀ U : OpenSubgroup (Ω ≃ₐ[L] Ω), ∃ s ∈ U, ¬ ActsOnSecondHomologyBy₂ L p a b h s 1 ∧ ∃ σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p,
-  (∀ z, ‖z‖ ≤ 1 → ‖σ z - z‖ < 1) ∧ ∀ x y : algebraicClosure K Ω, (y : Ω) = s x → ι y = σ (ι x)
 end
 def IsSubPadic (p : ℕ) [Fact p.Prime] (K : Type) [Field K] : Prop :=
   ∃ (F : Type) (_ : Field F) (_ : Algebra ℚ_[p] F), (⊤ : IntermediateField ℚ_[p] F).FG ∧ Nonempty (K →+* F)
@@ -32,16 +30,8 @@ def ForallSurfaceQuotients (T : ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Fi
   ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (L : IntermediateField K Ω) C
     [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] (g : ℕ) (a b : Fin g → Q) (h : Ge L →* Q),
     p ≠ 2 → Cv L C → IsProPSurfaceGroup p a b → IsStableUnramifiedProPQuotient L C p h → T p K Ω Q L g a b h
-def LocalSurfaceQuotientCriterion : Prop := ForallSurfaceQuotients fun p _ _ _ _ _ _ _ L _ _ _ a b h => ∀ ι, Lc p ι → (IsGroupOfUniqueCompleteCurve L p h ↔ InertiaInfiniteOnSecondHomology L p a b h ι)
 def SurfaceQuotientSubPadicCase : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ _ a b h => IsSubPadic p K →
   (∃ U : OpenSubgroup (Ω ≃ₐ[L] Ω), ∀ s ∈ U, ActsOnSecondHomologyBy₂ L p a b h s (cyclotomicCharacter Ω p s.toRingEquiv : ℤ_[p]ˣ)) → IsGroupOfUniqueCompleteCurve L p h
 def SurfaceQuotientExamples : Prop := ∀ q g₀ : ℕ, q.Prime → q ≠ 2 → 2 ≤ g₀ → ¬ ForallSurfaceQuotients fun p _ K _ _ _ _ _ L _ _ g _ _ h =>
   p = q → g = g₀ → NumberField K → h.ker ≤ MaxProPUnramifiedKernel L ∅ p
-def ProPHomConjectureForCurves : Prop := ∀ (p : ℕ) [Fact p.Prime] (K Ω E : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]
-    (L L' : IntermediateField K Ω) C C' [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
-    (φ : (Ω ≃ₐ[L] Ω) →* E) (j : (Ω ≃ₐ[L'] Ω) →* E), p ≠ 2 → IsSubPadic p K → Cv L C → Cv L' C' → Continuous j → Function.Surjective j →
-    j.ker = (MaxProPUnramifiedKernel L' C' p).map (Ge L').subtype → (∃ x ∈ Ge L', ∃ y ∈ Ge L', j (x * y) ≠ j (y * x)) → Continuous φ →
-    IsOpen (φ.range : Set E) → (∀ s ∈ MaxProPUnramifiedKernel L C p, φ s.1 = 1) → (∀ s t, φ s = j t → ∀ x, IsAlgebraic K x → s x = t x) →
-    ∃! f : L' →ₐ[K] L, ∃ θ : Ω ≃ₐ[K] Ω, (∀ x, IsAlgebraic K x → θ x = x) ∧ (∀ z : L', θ z = f z) ∧
-      ∀ s t, (∀ x, θ (t x) = s (θ x)) → j t = φ s
 end ProPGrothendieck

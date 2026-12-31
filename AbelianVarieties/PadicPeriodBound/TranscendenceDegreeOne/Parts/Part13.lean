@@ -79,6 +79,4 @@ def Bound (S : Sed) (a : ℕ) : Prop := ∀ K₀ n g l [Fact l.Prime] (Φ : Raw 
     S Φ l K z e → Φ.PointDegOne io K z x → (∀ t, γ t ∈ Φ.Gal io K z x) → LinearIndependent ℤ_[l] (fun t => act (γ t) e) →
     (fun s => Φ.val io z x (Φ.deRhamFormOfTensor e s)) ∈ Submodule.span ℂ_[p] ((fun w s => (w s : ℂ_[p])) '' (U : Set (TensorCoordinates₂ g δ (Φ.Kx io K z x)))) →
     ρ ≤ C * (δ + 1) ^ a * Module.finrank (Φ.Kx io K z x) U
-def FinStmt : Prop := ∀ (S : Sed) (a : ℕ), Ties S a → Bound S a
-
 end TranscendenceDegreeOne.E

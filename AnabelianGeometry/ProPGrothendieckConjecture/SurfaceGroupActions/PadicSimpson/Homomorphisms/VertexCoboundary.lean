@@ -124,9 +124,6 @@ end
 def vertexHom {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] {g : ℕ} (S : NodalCurveWithGroup p Q g) (v : Fin (S.r + 1)) : S.X.PointwiseFixingSubgroup (S.M v) →* Q :=
   MonoidHom.mk' (fun s => S.π v s) fun s s' => S.mul v _ s.2 _ s'.2
 
-theorem mem_range_vertexHom {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] {g : ℕ} (S : NodalCurveWithGroup p Q g) (v : Fin (S.r + 1)) (d : Q) :
-    d ∈ (vertexHom S v).range ↔ ∃ s ∈ S.X.PointwiseFixingSubgroup (S.M v), S.π v s = d := ⟨fun ⟨s, h⟩ => ⟨s, s.2, h⟩, fun ⟨s, h, e⟩ => ⟨⟨s, h⟩, e⟩⟩
-
 theorem norm_prime_nsmul_mul_prime (p : ℕ) [Fact p.Prime] (a : ℂ_[p]) : ‖p • a‖ * p = ‖a‖ := by
   have h : ‖(p : ℂ_[p])‖ = (p : ℝ)⁻¹ := by
     rw [← map_natCast (algebraMap ℚ_[p] ℂ_[p]), norm_algebraMap', Padic.norm_p]

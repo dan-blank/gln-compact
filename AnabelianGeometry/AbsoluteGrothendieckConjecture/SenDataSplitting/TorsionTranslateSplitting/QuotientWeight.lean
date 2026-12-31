@@ -46,14 +46,6 @@ theorem cg_up_eq (O : openImageBaseOver d e act c up S) (l : Fin S.e) (v : padic
   rw [O.up_eq]
   rfl
 
-theorem ne_zero_of_point_eq_inv_mul_self {x : Cp} (O : openImageBaseOver d e act c up S)
-    (hta : ∀ j, S.ta (Fin.cast (congrArg (· + 1) O.hd).symm j) = x⁻¹ * x) : x ≠ 0 := by
-  intro hx
-  have h1 := hta 0
-  have h0 : Fin.cast (congrArg (· + 1) O.hd).symm (0 : Fin (d + 1)) = 0 := Fin.ext rfl
-  rw [h0, S.auxiliary_zero_case, hx, mul_zero] at h1
-  exact one_ne_zero h1
-
 end
 
 end AbsoluteGrothendieck.W71.TorsionTranslateSplitting

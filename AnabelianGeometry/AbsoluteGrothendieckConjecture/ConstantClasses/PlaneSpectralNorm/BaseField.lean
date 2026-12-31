@@ -22,8 +22,6 @@ theorem mem_baseGaussField_of_mem_leafConstants {c : s.G.CC} (hc : c ∈ s.S.C) 
   rw [s.io_eq]
   exact (s.G.memIffMemRangeEmbedding _).2 ⟨x, rfl⟩
 
-theorem vr_mem_baseField : s.S.vr ∈ baseGaussField s := mem_baseGaussField_of_mem_leafConstants s (s.S.K'_le_C s.S.varrho_mem)
-
 theorem vr_mem_baseGaussField (l : Fin s.S.e) : s.S.vr' l ∈ baseGaussField s := mem_baseGaussField_of_mem_leafConstants s (s.S.K'_le_C (s.S.vr'_mem l))
 
 theorem ta_mem_baseGaussField (j : Fin (s.S.d + 1)) : s.S.ta j ∈ baseGaussField s := by

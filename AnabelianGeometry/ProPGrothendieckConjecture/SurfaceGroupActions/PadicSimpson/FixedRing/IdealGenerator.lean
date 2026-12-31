@@ -85,9 +85,6 @@ theorem not_parameter_sub_const_dvd_idempotent {t B J V ρ b ε} (h : ChartRingE
   rw [this, le_inv_mul_iff₀ x0] at l
   linarith
 omit ev hp hg
-theorem ge_le {t B J V ρ b} (h : IsChartInSheetDisc t B J c V ρ b) : J ≤ X.PointwiseFixingSubgroup (insert (c.τ 0) X.ConstantField₃) := by
-  obtain ⟨-, l, rc, a, r, -, -, e⟩ := h
-  exact fixer_insert_eq_of_affine_or_inverse_parameter rc.1 c ⟨a, r, .inl e⟩ ▸ re_le rc l
 theorem smul_mem_sheet_of_mem_chart_group {t B J V ρ b} (h : IsChartInSheetDisc t B J c V ρ b) {s : X.Au} (hs : s ∈ J) {W} (w : W ∈ SheetPlacesOverDisc X t V ρ b) : s • W ∈ SheetPlacesOverDisc X t V ρ b := by
   have l := re_le h.2.2.1 h.2.1 hs
   refine ⟨smul_mem_PP_of_mem_Fx_insert_Cs l w.1, ?_⟩

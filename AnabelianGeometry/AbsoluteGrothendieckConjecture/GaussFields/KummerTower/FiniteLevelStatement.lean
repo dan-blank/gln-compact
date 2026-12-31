@@ -35,11 +35,6 @@ def ComponentMapOfInputsAt (S : gaussFieldSetting p CC) : Prop :=
   kummerImageIndexBoundAt S → rootMonomialDecompositionAt S → eulerExpansionTowerAt S →
     hasComponentMapAtLevel S (Nat.log p S.F.natDegree)
 
-def dualGeneratorsFixLevel.{u} : Prop := forAllGaussFieldSettings.{u} dualGeneratorsFixLevelAt
-def rootMonomialDecomposition.{u} : Prop := forAllGaussFieldSettings.{u} rootMonomialDecompositionAt
-def eulerExpansionTower.{u} : Prop := forAllGaussFieldSettings.{u} eulerExpansionTowerAt
-def ComponentMapOfInputs.{u} : Prop := forAllGaussFieldSettings.{u} ComponentMapOfInputsAt
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

@@ -6,10 +6,6 @@ open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SecondM
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-def surfaceSystemFormModP {F : Type} [Group F] {V : Subgroup F} {g : ℕ} (a b : Fin g → V) (l l' : F → ZMod p) :
-    ZMod p :=
-  ∑ i, (l (a i) * l' (b i) - l (b i) * l' (a i))
-
 def crossedMapKillingInvariantsLemma : Prop :=
   ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (C : Subgroup F) (u : F → measureModP p (F ⧸ C)), isCrossedMeasureMap p u → ∀ c : F,

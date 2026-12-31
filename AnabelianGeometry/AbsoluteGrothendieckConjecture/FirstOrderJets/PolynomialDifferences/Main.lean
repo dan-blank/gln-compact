@@ -4,7 +4,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.Polynomia
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Frame.Existence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Frame.GaloisStability
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Polynomial.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Integration.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Integration.Extension
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Leibniz.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FirstOrderJets.PolynomialDifferences.Invariance
 namespace AbsoluteGrothendieck.FirstOrderJetsCompleteCurves.U
@@ -18,7 +18,6 @@ theorem poly_difference_finite_dim : PolyDifferenceFiniteDim p := polyDifference
 theorem frameExists_holds : FrameExists p := frame_of p (SenOperatorExistence.ext_main p) (Top.weightVectorIsEigenvector_holds p) (poly_difference_finite_dim p) (MagnusCoordinates.magnusExpansion_holds₂ p)
 theorem bidegreeSpanBasicFacts_holds : BidegreeSpanBasicFacts p := bidegreeSpanBasicFacts_of_frameExists p (frameExists_holds p)
 theorem galois_stableUnderOpenSubgroup_holds : GaloisActionStep p := frame_gal_of p (frameExists_holds p)
-theorem freeOnDifferentials_holds : FreeOnDifferentials p := int_of p (MagnusCoordinates.magnusExpansion_holds₂ p) (bidegreeSpanBasicFacts_holds p)
 theorem directionalLeibnizRule_holds : DirectionalLeibnizRule p := directional_leibniz_rule_of p (SenOperatorExistence.ext_main p) (Top.senFunctions_innerNilpotentAlgebraStep_holds p) (Top.weightVectorIsEigenvector_holds p) (FiniteFunctionAlgebra.senOperatorEquivariance_holds p)
   (poly_difference_finite_dim p) (frameExists_holds p) (bidegreeSpanBasicFacts_holds p)
 theorem killsQuotientFunctions_holds : InvarianceStep p := tgt_inv_of p (poly_difference_finite_dim p) (Top.weightVectorIsEigenvector_holds p)

@@ -33,8 +33,6 @@ include H
 theorem H0 : dsW v D (fx (Qb p) T.af ⊤) y W := (H.lv ⊤ le_top).1
 theorem lr : a ∈ chartLocalRing (fx (Qb p) T.af ⊤) y W ↔ a ∈ ModelLocalRing (fx (Qb p) T.af ⊤) x W := Set.ext_iff.1 (chartLocalRing_eq_Lr H.x0 H.xL H.H0.hy H.ey) a
 theorem iR (h : IsIntegral (Subring.closure (ModelLocalRing (fx (Qb p) T.af ⊤) x W)) a) : a ∈ R := H.hR.2 ⟨1, one_ne_zero, by rwa [one_smul]⟩
-theorem pR {n : ℕ} (n0 : 0 < n) (h : a ^ n ∈ chartLocalRing (fx (Qb p) T.af ⊤) y W) : a ∈ R := H.iR (.of_pow n0 (isIntegral_algebraMap (A := T.KK) (x := (⟨_, Subring.subset_closure (H.lr.1 h)⟩ : Subring.closure _))))
-theorem LR (h : a ∈ chartLocalRing (fx (Qb p) T.af ⊤) y W) : a ∈ R := H.pR one_pos (by rwa [pow_one])
 theorem cR (c : Qb p) : algebraMap _ _ c ∈ R := by
   obtain rfl | o := eq_or_ne c 0
   · simp
@@ -108,27 +106,6 @@ theorem ext (h : IsPointOverUnramifiedPoint T v x W z) : ∃ y, c3H v (fractions
   have := H.lt h (sub_mem (pow_mem m n) (H.cR _)) u
   rw [(H.hom h.1).sub (pow_mem m n) (H.cR _), h.1.1, (H.hom h.1).pow m, ← c1, ← PadicComplex.norm_extends] at this
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) n0).1 (by rw [← norm_pow, norm_eq_of_norm_sub_lt_norm₂ this, PadicComplex.norm_extends, c1])
-theorem pn (h : IsDiscPoint₂ T x W z) (d : Y.Q) : IsDiscPoint₂ T x W (z ∘ T.af d) := ⟨fun c => by rw [Function.comp, T.lin.1, h.1], fun a m b m' => by
-  simpa only [Function.comp, map_add, map_mul] using h.2.1 _ (H.hR.1 (H.st d (H.hR.2 m))) _ (H.hR.1 (H.st d (H.hR.2 m'))), fun a m o => by
-  rw [Function.comp, (tower_mem_fixedField_top_iff T _).1 (mem_field_of_mem_chartLocalRing (H.lr.2 m))]; exact h.2.2 a m o⟩
-theorem pi (h : IsPointOverUnramifiedPoint T v x W z) {d : Y.Q} (o : d ∈ I) : IsPointOverUnramifiedPoint T v x W (z ∘ T.af d) := ⟨H.pn h.1 d, fun a m f l => by rw [Function.comp, f d (H.hI.1 o)]; exact h.2 a m f l⟩
-theorem pc (h : IsDiscPoint₂ T x W z) : ∃ d, IsPointOverUnramifiedPoint T v x W (z ∘ T.af d) := by
-  have Z := H.hom h
-  let B := R ⊓ integralElementsSubring₂ H.H0.hv
-  let f : B →+* W := B.subtype.codRestrict _ fun b => H.mem_valuationSubring_of_val_le_one _ b.2.1 b.2.2
-  let V := abvValuationSubring (NormedField.toAbsoluteValue ℂ_[p]) (PadicComplex.isNonarchimedean p)
-  let g : B →+* V := RingHom.codRestrict (R := B) ⟨⟨⟨fun b => z b, Z.one⟩, fun a b => Z.mu a.2.1 b.2.1⟩, by simpa using Z.nat 0, fun a b => Z.ad a.2.1 b.2.1⟩ V fun b => (Z.le b.2.1).trans b.2.2
-  have mf : ∀ b, b ∈ (IsLocalRing.maximalIdeal W).comap f ↔ W.valuation b < 1 := fun b => W.valuation_lt_one_iff _
-  have mg : ∀ b, b ∈ (IsLocalRing.maximalIdeal V).comap g ↔ ‖z b‖ < 1 := fun b => (V.valuation_lt_one_iff _).trans (abvValuationSubring_valuation_lt_one_iff (v := NormedField.toAbsoluteValue ℂ_[p]) _ (z b))
-  obtain ⟨d, e⟩ := c3_tr T.af T.lin.2 B (fun d a m => ⟨H.st d m.1, (H.vi d a).trans_le m.2⟩) _ _ fun a o => by
-    have m := H.RA' (O := ⊤) le_top a.2.1 ((tower_mem_fixedField_top_iff T _).2 o) a.2.2
-    refine (mf a).trans (.trans ⟨h.2.2 a (H.lr.1 m), fun l => ((W.valuation_le_one_iff _).2 (H.H0.mem_valuationSubring_of_mem_localRing m)).lt_of_ne fun q => ?_⟩ (mg a).symm)
-    have i := inv_mem_chartLocalRing m q
-    have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) l ((Z.le (H.LR i)).trans (H.H0.v1 i))
-    simp [← norm_mul, ← Z.mu a.2.1 (H.LR i), ne_zero_of_valuation_eq_one₂ q, Z.one] at this
-  exact ⟨d, H.pn h d, fun a m _ l => (mg _).1 (e ⟨a, H.hR.2 m, H.co.1.1 _ ((W.valuation_le_one_iff _).1 l.le)⟩ ((mf _).2 l))⟩
-theorem s0 : D s ≠ 0 := fun o => by simpa [o] using H.ds
-theorem us : c3U T D W s y s := ⟨H.lr.2 H.co.2.1, H.co.2.2.2.1, by rw [div_self H.s0, map_one]⟩
 variable (U : c3U T D W s y S)
 include U
 theorem un (o : I ≤ O) : IsParameterAt (fx (Qb p) T.af O) W S := by
@@ -150,10 +127,6 @@ theorem un (o : I ≤ O) : IsParameterAt (fx (Qb p) T.af O) W S := by
   have := L.cs c1 (t := t * h) (by rw [map_mul, L.un1 ut, abv_eq_one_of_valuation_eq_one H.co.1 h1, mul_one])
   rw [map_neg, sub_neg_eq_add, add_comm, map_mul, h1, mul_one] at this
   exact ⟨mem_field_of_mem_chartLocalRing (H.up U.1), U.2.1, fun a m l => (ut.2.2 a m l).trans_eq (this.symm.trans (congrArg _ e.symm))⟩
-theorem pts {c : ℂ_[p]} (h : ‖c‖ < 1) : ∃ z, IsPointOverUnramifiedPoint T v x W z ∧ z S = c := by
-  obtain ⟨z, h, e⟩ := H.ex S ⟨H.co.1, H.lr.1 U.1, H.un U (O := ⊤) le_top⟩ c h
-  obtain ⟨d, k⟩ := H.pc h
-  exact ⟨_, k, by rw [Function.comp, (tower_mem_fixedField_top_iff T _).1 (mem_field_of_mem_chartLocalRing U.1), e]⟩
 theorem ser (h : a ∈ R) (f : ∀ d ∈ I, T.af d a = a) : ∃ (K : IntermediateField ℚ_[p] (Qb p)) (G : Set T.KK), FiniteDimensional ℚ_[p] K ∧ a ∈ G ∧ G ⊆ fractionsUnitDenominatorAt W R ∧ isClosedUnderDivisionWithRemainder S (K : Set (Qb p)) G := by
   obtain ⟨O, o, m⟩ := c3_st f
   obtain ⟨e, e0, k⟩ := H.exists_smul_mem_chartLocalRing h m
@@ -161,25 +134,6 @@ theorem ser (h : a ∈ R) (f : ∀ d ∈ I, T.af d a = a) : ∃ (K : Intermediat
   refine ⟨K, G, h1, h2, fun g q => ?_, h4⟩
   have := mul_mem (mem_fractionsUnitDenominatorAt_of_mem (W := W) (H.cR e⁻¹)) (H.mem_fractions_of_mem_chartLocalRing (h3 g q))
   rwa [← Algebra.smul_def, inv_smul_smul₀ e0] at this
-theorem lip (h : a ∈ R) (f : ∀ d ∈ I, T.af d a = a) (k : IsPointOverUnramifiedPoint T v x W z) (k' : IsPointOverUnramifiedPoint T v x W z') : ‖z a - z' a‖ ≤ v a * ‖z S - z' S‖ := by
-  obtain ⟨K, G, -, m, le, g⟩ := H.ser U h f
-  obtain ⟨r, c, rfl, e⟩ := c3_seq g m
-  obtain ⟨o, k0, e0⟩ := H.pts U (c := 0) (by simp)
-  have mS := H.LR U.1
-  obtain ⟨o, Z, q⟩ := H.ext k0
-  have b := Z.remainder_and_coeff_le (mem_fractionsUnitDenominatorAt_of_mem mS) (fun n => le (e n).1) (fun n => (e n).2.2) H.H0.hv H.H0.hc (H.H0.un1 (H.un U (O := ⊤) le_top)) ((q S mS).trans e0)
-  have hs : ∀ z, IsPointOverUnramifiedPoint T v x W z → HasSum (fun n => (c n : ℂ_[p]) * z S ^ n) (z (r 0)) := fun z k => by
-    obtain ⟨o, Z, q⟩ := H.ext k
-    have := Z.sum (mem_fractionsUnitDenominatorAt_of_mem mS) (fun n => le (e n).1) (fun n => (e n).2.2) (by rw [q S mS]; exact H.lt k mS U.2.1) b
-    rwa [q S mS, q _ h] at this
-  refine norm_le_of_hasSum_of_forall_le ((hs z k).sub (hs z' k')) fun n => ?_
-  rw [← mul_sub, norm_mul, PadicComplex.norm_extends]
-  refine mul_le_mul (b n).2 ?_ (norm_nonneg _) (v.nonneg _)
-  cases n with
-  | zero => simp
-  | succ n => simpa using hz_pow (H.lt k mS U.2.1).le (H.lt k' mS U.2.1).le n
 omit U
-theorem ip (h : IsPointOverUnramifiedPoint T v x W z) {d : Y.Q} (k : IsPointOverUnramifiedPoint T v x W (z ∘ T.af d)) : d ∈ I := H.sep d fun O o => H.fr O z h.1 d fun a m f => by
-  simpa [(tower_mem_fixedField_top_iff T _).1 (mem_field_of_mem_chartLocalRing H.us.1), sub_eq_zero] using H.lip H.us m (fun d q => (tower_mem_fixedField_iff T _ _).1 f d (o q)) k h
 end c3S
 end ProPGrothendieck.CurveTowers.C

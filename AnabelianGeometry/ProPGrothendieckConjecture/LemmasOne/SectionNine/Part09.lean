@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasOne.SectionNine.Part08
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.Main
 
 noncomputable section
 namespace ProPGrothendieck.ProPGrothendieckLemmas.L

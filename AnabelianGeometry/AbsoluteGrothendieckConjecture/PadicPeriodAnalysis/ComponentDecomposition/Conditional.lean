@@ -14,8 +14,4 @@ theorem subfieldGroupRingComponentBound_thm (S : W4Base p Cp G) (happ : exponent
   subfieldGroupRingComponentBound_of S (AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.FixedLevel.spectralNormBasicProps_holds S) (AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.ComponentTranslation.smallTranslationIsometry_holds S)
     (AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.FixedLevel.fixedLevelComponentBound_holds S) (AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.SmallCharacters.charactersNearOneAreExp_holds S) happ
 
-theorem Dec_final (S : W4Base p Cp G) (happ : exponentIntegerApprox S) (hlift : componentBoundLiftToTate S)
-    (apply_eq_root_pow_mul : KummerSupNormMultiplicative S) : gaussFieldComponentBound S :=
-  hlift apply_eq_root_pow_mul (subfieldGroupRingComponentBound_thm S happ)
-
 end AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition

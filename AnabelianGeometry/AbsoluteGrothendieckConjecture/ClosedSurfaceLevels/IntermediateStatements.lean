@@ -68,25 +68,6 @@ def B1_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E 
         IsConjugacyRepresentatives (LevelEdges₂ π x N') N C → (∀ i : Fin a, HasCharacterRank p (Op p N) (Im p N (V i)) (ρ i)) →
         N.index * (2 * g + n - 2) + a + 1 ≤ ∑ i : Fin a, ρ i +
           (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j)).card
-open Classical in
-def G_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsClosedSurfaceWeightExtension p π α β x →
-    ∀ (N N' : Subgroup π.ker) [Fact (HasFiniteProcyclicOrbit π N)] [Fact (HasFiniteProcyclicOrbit π N')], IsOpen (N' : Set π.ker) → N' ≤ N → N ≤ nz N' →
-      ∀ (a b : ℕ) (V : Fin a → Subgroup π.ker) (C : Fin b → Subgroup π.ker), IsConjugacyRepresentatives (LevelVertices₂ π x N') N V → IsConjugacyRepresentatives (LevelEdges₂ π x N') N C →
-        (Finset.univ.filter fun i : Fin a => ¬ HasNontrivialFlagStabiliser π x N N' (V i)).card ≤
-          (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card ∧
-        ((Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card ≤
-          (Finset.univ.filter fun i : Fin a => ¬ HasNontrivialFlagStabiliser π x N N' (V i) ∧ Im p N (V i) = Op p N).card →
-          ∀ (U : Subgroup π.ker) (f : Subgroup π.ker → Prop), IsOpen (U : Set π.ker) → Op p N ≤ U → U ≤ N →
-            (∀ W ∈ LevelVertices₂ π x N', ∀ u ∈ U, f (cj u W) ↔ f W) →
-            (∀ X V1 V2 : Subgroup π.ker, Ends π x N' X V1 V2 → Im p N X ≠ Op p N → (f V1 ↔ f V2)) →
-            ∀ V1 V2 : Subgroup π.ker, HasNontrivialFlagStabiliser π x N N' V1 → HasNontrivialFlagStabiliser π x N N' V2 → (f V1 ↔ f V2)) ∧
-        ∀ (m : Fin a → ℕ) (O : Fin a → Subgroup π.ker) (z : ∀ i : Fin a, Fin (m i) → (N ⊓ nz (V i) : Subgroup π.ker))
-          (X : ∀ i : Fin a, Fin (m i) → Subgroup π.ker), (∀ i : Fin a, LsF π x N' (V i) (N ⊓ nz (V i)) (O i) (z i) (X i)) →
-          ∑ i : Fin a, (Finset.univ.filter fun j : Fin (m i) => Im p N (X i j) = Op p N).card =
-            2 * (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card +
-              (Finset.univ.filter fun j : Fin b => Inv π x N N' (C j)).card
 def Good_Cut : Prop := p ≠ 2 → ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (g n : ℕ) (α β : Fin g → F) (x : Fin n → F) (k : ℕ) (G : CuspidalGraphOfGroups F k n),
     ProP p F → IsClosedProPSurfacePresentation p α β x → IsStructureWithBivalentVertices p G x → G.Conn p → NodalSurfaceGroup.JumpMapSurjective p G →

@@ -109,32 +109,5 @@ theorem dist_eq_zero_of_local_vanishing {F : Type} [Group F] [TopologicalSpace F
     refine hn0 y y.2 ns hle z' hyz g ?_
     rw [← hKs1]; exact hg
 
-theorem automorphismFamilyMoments_of_descent (hNEO : NEOpen_Cut p) (hG5 : GroupGrowthOrderDescent p) : AutomorphismFamilyMoments p := by
-  intro F _ _ _ _ _ _ I φ χ Q j hφ hP hχ hV hconj f hf
-  classical
-  apply dist_eq_zero_of_local_vanishing p Q hP (fun V hVo => (hV V hVo).1) f
-  intro d hd
-  have hdZ : ∃ a, d ∉ EigenclassElements p (φ a) := by
-    by_contra hn
-    push_neg at hn
-    exact hd (hf d hn)
-  obtain ⟨a, hdZ⟩ := hdZ
-  have hTH : TopHyp p (φ a) (χ a) Q j :=
-    ⟨hφ a, hP, hχ a, fun V hVo => ⟨(hV V hVo).1, (hV V hVo).2.1, (hV V hVo).2.2.1,
-      (hV V hVo).2.2.2.1, (hV V hVo).2.2.2.2.1, ((hV V hVo).2.2.2.2.2 a).1,
-      ((hV V hVo).2.2.2.2.2 a).2⟩, hconj⟩
-  obtain ⟨hstep, hvan⟩ := hG5 F (φ a) (χ a) Q j hTH
-  have hPP1 : PP p (φ a) Q 1 :=
-    primitive_growth_order_one_of_descent p hstep j (primitive_growth_order_of_hasCosetGrowthOrder p (fun V hVo => (hV V hVo).2.2.2.1))
-  simp only [EigenclassElements, Set.mem_setOf_eq, not_forall] at hdZ
-  obtain ⟨V, hVo, hdV, hne⟩ := hdZ
-  have hOV : PowerTrivialModLevel p (φ a) V := ((hV V hVo).2.2.2.2.2 a).2
-  obtain ⟨O, hOo, hdO, hOVs, hO2⟩ := hNEO F (φ a) V (hφ a) hVo (hV V hVo).1 hOV d hdV hne
-  obtain ⟨M, hM⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
-    (hOo.preimage (continuous_mul_left d)) (show d * 1 ∈ O by rw [mul_one]; exact hdO)
-  refine ⟨V, O, M, hVo, hOVs, fun h1 => not_isNotEigenvector_one_of_powerTrivial p hOV (hO2 1 h1), ?_, fun k hk => hM hk⟩
-  intro z hz W hWo hWV hzW hprim
-  exact hvan hPP1 W z hWo hzW hprim (isNotEigenvector_of_le p (hφ a) hOV hWV hzW (hO2 z hz))
-
 end
 end AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent

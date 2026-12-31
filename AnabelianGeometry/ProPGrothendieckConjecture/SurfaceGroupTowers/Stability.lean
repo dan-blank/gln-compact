@@ -19,5 +19,4 @@ theorem ine_holds₂ : PadicInertiaDescription p := ine_holds_inertia p
 theorem sta_holds : SurfaceTowerSolutionStable p Q a b := surfaceTowerSolutionStable_of_fullTowerH2Character p Q a b (openSubgroupsFiniteConstants_holds p) (liftsDifferByInner_holds p _ Q a b) (rep_of p _ Q) (towerMapsRestrictExtend_holds _ Q)
   (fullTowerSemilinearStable_of p Q a b (rep_of p _ Q)) (fullTowerH2Character_of p Q a b (openSubgroupsFiniteConstants_holds p) (liftsDifferByInner_holds p _ Q a b) (rep_of p _ Q)
     (fullTowerOfCompleteCurve_of_semilinearStable p Q a b (rep_of p _ Q) (towerMapsRestrictExtend_holds _ Q) (fullTowerSemilinearStable_of p Q a b (rep_of p _ Q))))
-theorem surfaceGroupTowerExample_holds : surfaceGroupTowerExample p := mem_of p (fun Q _ _ _ _ _ _ _ a b => sta_holds p Q a b) (ine_holds₂ p)
 end ProPGrothendieck

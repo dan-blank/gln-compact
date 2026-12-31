@@ -41,8 +41,6 @@ variable {L : Lin} [Tensor L] {A B : Set (Op L)} {X : L.Sub Unit} {S T : Set Sit
 
 theorem off_subset : off A T ⊆ A := fun _ h => h.1
 
-theorem off_mono (l : A ⊆ B) : off A T ⊆ off B T := fun _ h => ⟨l h.1, h.2⟩
-
 theorem pre_copy (g : Laurent.Sym) : pre (g • a) (perm g X) = perm g (pre a X) := pre_map (perm g).toHom
 
 theorem definable_copy (h : Definable A X) (l : ∀ a ∈ A, g • a ∈ B) : Definable B (perm g X) := h.map (perm g) l
@@ -62,17 +60,6 @@ theorem definable_on (h : Definable A X) (l : ∀ a ∈ A, Lies S a) : On S X :=
   | sup _ _ h k => rw [Hom.map_sup, h, k]
   | inf _ _ h k => rw [Hom.map_inf, h, k]
   | lim _ t h => exact tendsto_nhds_unique (((perm g).isometry.continuous.tendsto _).comp t) (t.congr fun n => (h n).symm)
-
-theorem definable_conj (h : Definable A X) {θ : Op L} (e : ∀ a ∈ A, θ * a = g • a * θ) : img θ X ≤ perm g X := by
-  induction h with
-  | bot => simp
-  | top => simp
-  | img m _ h => rw [← img_mul, e _ m, img_mul, ← img_smul]; exact img_mono h
-  | pre m _ h => rw [← pre_copy, ← img_le_iff, ← img_mul, ← e _ m, img_mul]; exact (img_mono (img_le_iff.2 le_rfl)).trans h
-  | sup _ _ h k => rw [Hom.map_sup, img_sup]; exact sup_le_sup h k
-  | inf _ _ h k => rw [Hom.map_inf]; exact le_inf ((img_mono inf_le_left).trans h) ((img_mono inf_le_right).trans k)
-  | lim _ t h =>
-    exact le_of_tendsto_of_tendsto' (((lipschitz_img θ).continuous.tendsto _).comp t) (((perm g).isometry.continuous.tendsto _).comp t) h
 
 def Shared (A : Set (Op L)) (S : Set Site) : Prop := ∀ ⦃g : Laurent.Sym⦄, (∀ s ∈ S, g s = s) → ∀ a ∈ A, g • a ∈ A
 
@@ -100,13 +87,6 @@ theorem shared_ring (M : Mod k) : Shared (M.ring : Set (Op k)) M.sites := fun g 
 theorem lies_copy_compl {α : Type*} [MulAction Laurent.Sym α] {x : α} {g : Laurent.Sym} (l : Lies Tᶜ x) (f : ∀ s ∈ T, g s = s) :
     Lies Tᶜ (g • x) :=
   (l.image g).mono (by rintro _ ⟨s, n, rfl⟩ m; exact n (g.injective (f _ m) ▸ m))
-
-theorem shared_natural_matrices_sites (M : Mod k) (j : SitedFieldEmbedding k L) : Shared (M.naturalOrOffSiteOperators j) M.sites := by
-  rintro g f _ (⟨a, m, rfl⟩ | l)
-  exacts [.inl ⟨_, shared_ring M f a m, map_smul ..⟩, .inr (lies_copy_compl l f)]
-
-theorem definable_up (j : SitedFieldEmbedding k L) (h : Definable (off M.ring T) X) : Definable (off (M.naturalOrOffSiteOperators j) T) (j X) :=
-  h.map j.toEmb fun a m => ⟨.inl ⟨a, m.1, rfl⟩, (up j).lies_iff.2 m.2⟩
 
 theorem keeps_up {a : Op k} : Keeps (up j a) (j X) ↔ Keeps a X := by rw [Keeps, img_up]; exact j.le_iff
 

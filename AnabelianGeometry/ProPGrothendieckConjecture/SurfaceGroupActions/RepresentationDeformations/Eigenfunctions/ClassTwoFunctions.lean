@@ -131,16 +131,6 @@ theorem isPolynomialInHomsOn_difference_of_classTwo (q : isClassTwoFunction V f 
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, q.2.2.2.2.2.2 v v.2 y m, Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]; ring
 def isCompatibleOperator (V : Subgroup X.Q) (T : X.F →ₗ[ℂ_[p]] X.F) : Prop := T (subgroupIndicator V) = 0 ∧ ∀ c f, IsKilledByAugmentationPower V c f → IsKilledByAugmentationPower V c (T f) ∧ ((∀ x ∉ V, f x = 0) → ∀ x ∉ V, T f x = 0) ∧
   ∀ x y, T f (x * y) = T (fun v => f (v * y)) x + T (fun v => f (x * v)) y
-theorem exists_isCompatibleOperator_isInducedOperator (an : LogarithmConvergenceBounds) (op : InducedOperatorExists) (cm : InducedOperatorGroupLaw) (o : IsOpen (V : Set X.Q)) {w ν} (nt : IsNaturalTensorDerivation X.χ w ν) : ∃ T, isCompatibleOperator V T ∧ IsInducedOperator ν T ∧ ∀ T0, IsInducedOperator ν T0 → ∀ c f, IsKilledByAugmentationPower V c f → T0 f = T f := by
-  obtain ⟨T, o', pl, -⟩ := op p X w ν nt
-  have u := (pl V 1 _ _ o (subgroupIndicator_locallyConstant o).2 (subgroupIndicator_locallyConstant o).2).2.2 (subgroupIndicator_locallyConstant o).1
-  refine ⟨T, ⟨u, fun c f h => ⟨(pl V c f f o h h).1, fun s x n => ?_, (cm p X w ν T V c f nt o' o h).2⟩⟩, o', fun T0 o0 c f m => ?_⟩
-  · have := (pl V (c + 1) f _ o (polynomialOnSubgroup_mono h le_rfl c.le_succ) (polynomialOnSubgroup_mono (subgroupIndicator_locallyConstant o).2 le_rfl (by omega))).2.1
-    rw [show f * subgroupIndicator V = f from funext fun y => by by_cases n : y ∈ V <;> simp [subgroupIndicator_of_mem, s, n], u] at this
-    rw [this]; simp [subgroupIndicator_of_notMem n]
-  · obtain ⟨k, r, φ, c, -, e, -⟩ := ((an p X).2 V c o).2.2
-    obtain ⟨x, rfl⟩ := e _ m
-    rw [o0 _ r φ c, o' _ r φ c]
 variable {T : X.F →ₗ[ℂ_[p]] X.F}
 theorem compatibleOperator_classTwo_mul (o : IsOpen (V : Set X.Q)) (t : isCompatibleOperator V T) (q : isClassTwoFunction V f a b 0 0) : Continuous (T f) ∧ (∀ x ∉ V, T f x = 0) ∧
     ∀ x ∈ V, ∀ y ∈ V, T f (x * y) = T f x + T f y + T a x * b y + a x * T b y := by
@@ -155,7 +145,6 @@ def finsuppPointPairing (l : V →₀ ℂ_[p]) : X.F →ₗ[ℂ_[p]] ℂ_[p] whe
   toFun f := l.sum fun y x => x * f y
   map_add' _ _ := by simp [mul_add, Finsupp.sum_add]
   map_smul' r _ := by simp [mul_left_comm _ r, Finsupp.mul_sum]
-theorem finsuppPointPairing_congr (l : V →₀ ℂ_[p]) {f h : X.F} (e : ∀ v : V, f v = h v) : finsuppPointPairing l f = finsuppPointPairing l h := by simp [finsuppPointPairing, e]
 theorem finsuppPointPairing_operator_eq_zero (o : IsOpen (V : Set X.Q)) {T' : X.F →ₗ[ℂ_[p]] X.F} (t : isCompatibleOperator V T) (t' : isCompatibleOperator V T') (cm : ∀ f, IsKilledByAugmentationPower V 3 f → T (T' f) = T' (T f)) (l w : V →₀ ℂ_[p])
     (l0 : finsuppPointPairing l (subgroupIndicator V) = 0) (w0 : finsuppPointPairing w (subgroupIndicator V) = 0) (h : ∀ f, IsKilledByAugmentationPower V 3 f → (∀ x ∉ V, f x = 0) → (∀ y ∈ V, IsPolynomialInHomsOn V fun v => f (v * y) - f v) → ∀ v ∈ V,
       T' f v = finsuppPointPairing l ((fun y => f (y * v)) - f) + finsuppPointPairing w ((fun y => f (v * y)) - f)) (s : IsZeroExtendedHom V f) : finsuppPointPairing l (T f) = 0 := by
@@ -171,69 +160,4 @@ theorem finsuppPointPairing_operator_eq_zero (o : IsOpen (V : Set X.Q)) {T' : X.
   rw [k _ _ _ _ _ q, k _ _ _ _ _ (isClassTwoFunction_apply_of_isCompatibleOperator o t q)] at this
   simp only [map_add, map_smul, map_zero, smul_zero, add_zero, Pi.add_apply, Pi.smul_apply, smul_eq_mul, v1, mul_zero] at this
   exact (mul_eq_zero.1 (show finsuppPointPairing l (T a) * b v = 0 by linear_combination -this)).resolve_right v2
-theorem polynomial_mul_right_translate {c} (h : IsKilledByAugmentationPower V c f) (y) : IsKilledByAugmentationPower V c fun v => f (v * y) := ⟨h.1.comp (continuous_mul_const y), fun l u v => by
-  have : ∀ (l : List X.Q) x, IteratedDifference₂ l (fun v => f (v * y)) x = IteratedDifference₂ l f (x * y) := fun l => by
-    induction l with
-    | nil => exact fun _ => rfl
-    | cons z l i => exact fun x => by simp only [IteratedDifference₂, i, mul_assoc]
-  exact funext fun x => (this l x).trans (congrFun (h.2 l u v) _)⟩
-theorem leftMulVanishesOnNonzeroWeights_of_layerCohomology : LogarithmConvergenceBounds → InducedOperatorExists → LayerCohomology → InducedOperatorGroupLaw → LeftMulVanishesOnNonzeroWeights := by
-  classical
-  intro an op _ cm p _ X Θ ν T0 T1 V m φ c f n0 n1 np o0 o1 mb o hφ pl su ad
-  obtain ⟨T, t, s0, e0⟩ := exists_isCompatibleOperator_isInducedOperator an op cm o n0
-  obtain ⟨T', t', s1, e1⟩ := exists_isCompatibleOperator_isInducedOperator an op cm o n1
-  choose l w w0 dl hT using fun c => mb V c o
-  replace dl : ∀ c f h, IsPolynomialInHomsOn V f → IsPolynomialInHomsOn V h → IsKilledByAugmentationPower V c f → IsKilledByAugmentationPower V c h → finsuppPointPairing (l c) (f * h) = finsuppPointPairing (l c) f * h 1 + f 1 * finsuppPointPairing (l c) h := dl
-  have u : ∀ v : V, subgroupIndicator V v = 1 := fun v => subgroupIndicator_of_mem v.2
-  have pu : IsPolynomialInHomsOn V (subgroupIndicator V) := by unfold IsPolynomialInHomsOn; rw [funext u]; exact one_mem _
-  have l0 : ∀ c ≥ 1, finsuppPointPairing (l c) (subgroupIndicator V) = 0 := fun c k => by
-    have := dl c _ _ pu pu (polynomialOnSubgroup_mono (subgroupIndicator_locallyConstant o).2 le_rfl k) (polynomialOnSubgroup_mono (subgroupIndicator_locallyConstant o).2 le_rfl k)
-    rw [finsuppPointPairing_congr _ (h := subgroupIndicator V) fun v => by simp [u], subgroupIndicator_of_mem V.one_mem] at this
-    linear_combination -this
-  have l1 : ∀ c ≥ 3, ∀ i, finsuppPointPairing (l c) (φ i) = 0 := fun c k i => by
-    obtain ⟨h, z, z0, e⟩ := hφ i
-    have := finsuppPointPairing_operator_eq_zero o t t' (fun f m => by
-      obtain ⟨k, r, φ, c, -, e, -⟩ := ((an p X).2 V 3 o).2.2
-      obtain ⟨x, rfl⟩ := e _ m
-      simp only [s0 _ r φ c, s1 _ r φ c, mulVec_mulVec, (np _ r).2.1.eq]) (l c) (w c) (l0 c (by omega)) (by simpa [finsuppPointPairing, u] using w0 c)
-      (fun f a b d v n => (congrFun (e1 _ o1 _ _ a) v).symm.trans ((hT c f (polynomialOnSubgroup_mono a le_rfl k) b).2 d v n)) h
-    rw [← e0 _ o0 _ _ (polynomial_two_of_isOpen_of_isZeroExtendedHom o h), e, map_smul] at this
-    exact (mul_eq_zero.1 this).resolve_left z0
-  have sub : UniformWeights.PolynomialFunctionAlgebra p (fun i (v : V) => φ i v) ≤ Algebra.adjoin ℂ_[p] {φ : V → ℂ_[p] | FreeProPHodgeTateWeights.isContinuousHomToCp p V φ} :=
-    Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact isPolynomialInHomsOn_of_isZeroExtendedHom (hφ i).1)
-  have l2 : ∀ g ∈ UniformWeights.PolynomialFunctionAlgebra p (fun i (v : V) => φ i v), ∃ (n : ℕ) (h : X.F), (fun v : V => h v) = g ∧ IsKilledByAugmentationPower V n h ∧ ∀ c ≥ n, finsuppPointPairing (l c) h = 0 := fun g s => by
-    induction s using Algebra.adjoin_induction with
-    | mem _ s => obtain ⟨i, rfl⟩ := s
-                 exact ⟨3, φ i, rfl, polynomialOnSubgroup_mono (polynomial_two_of_isOpen_of_isZeroExtendedHom o (hφ i).1) le_rfl (by omega), fun c k => l1 c k i⟩
-    | algebraMap r => exact ⟨1, r • subgroupIndicator V, funext fun v => by simp [u], (evP V 1).smul_mem r (subgroupIndicator_locallyConstant o).2, fun c k => by rw [map_smul, l0 c k, smul_zero]⟩
-    | add _ _ _ _ i j =>
-      obtain ⟨n, h, rfl, a, b⟩ := i
-      obtain ⟨n', h', rfl, a', b'⟩ := j
-      exact ⟨n + n', h + h', rfl, (evP V _).add_mem (polynomialOnSubgroup_mono a le_rfl (by omega)) (polynomialOnSubgroup_mono a' le_rfl (by omega)), fun c k => by
-        rw [map_add, b c (by omega), b' c (by omega), add_zero]⟩
-    | mul _ _ r s i j =>
-      obtain ⟨n, h, rfl, a, b⟩ := i
-      obtain ⟨n', h', rfl, a', b'⟩ := j
-      exact ⟨n + n', h * h', rfl, polynomial_mul_of_add_eq _ _ _ _ _ rfl a a', fun c k => by
-        rw [dl c h h' (sub r) (sub s) (polynomialOnSubgroup_mono a le_rfl (by omega)) (polynomialOnSubgroup_mono a' le_rfl (by omega)), b c (by omega), b' c (by omega)]; simp⟩
-  obtain ⟨d, r, ψ, -, -, e, -⟩ := ((an p X).2 V c o).2.2
-  obtain ⟨C, hC⟩ : ∃ C : (Fin d → ℂ_[p]) →ₗ[ℂ_[p]] X.F, ∀ x, C x = cb ψ x := ⟨⟨⟨cb ψ, fun _ _ => funext fun q => by simp [cb, Finset.sum_add_distrib]⟩,
-    fun _ _ => funext fun q => by simp [cb, Finset.mul_sum]⟩, fun _ => rfl⟩
-  obtain ⟨N, hN⟩ := monotone_stabilizes_iff_noetherian.2 (inferInstance : IsNoetherian ℂ_[p] (Fin d → ℂ_[p]))
-    ⟨fun n => ⨅ c ≥ n, LinearMap.ker (finsuppPointPairing (l c) ∘ₗ C), fun _ _ k => biInf_mono fun _ s => k.trans s⟩
-  have l3 : ∀ v ∈ V, finsuppPointPairing (l (N + c)) (fun y => f (y * v) - f y) = 0 := fun v s => by
-    obtain ⟨n, h, h1, -, h2⟩ := l2 _ (ad v s)
-    obtain ⟨x, hx⟩ := e (fun y => f (y * v) - f y) ((evP V c).sub_mem (polynomial_mul_right_translate pl v) pl)
-    have : x ∈ ⨅ c ≥ N, LinearMap.ker (finsuppPointPairing (l c) ∘ₗ C) ↔ x ∈ ⨅ c ≥ N + n, LinearMap.ker (finsuppPointPairing (l c) ∘ₗ C) := SetLike.ext_iff.1 (hN (N + n) (by omega)) x
-    simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.comp_apply, hC, ← hx] at this
-    exact this.2 (fun c k => (finsuppPointPairing_congr _ (congrFun h1)).symm.trans (h2 c (by omega))) _ (by omega)
-  have := (hT (N + c) f (polynomialOnSubgroup_mono pl le_rfl (by omega)) su).2 fun y s => sub (ad y s)
-  convert sub_mem (Subalgebra.sum_mem _ fun y (_ : y ∈ (w (N + c)).support) => Subalgebra.smul_mem _ (ad y y.2) (w (N + c) y)) (algebraMap_mem _ (finsuppPointPairing (w (N + c)) f)) using 1
-  unfold IsPolynomialInFunctions₂
-  congr! 1
-  funext v
-  have k := w0 (N + c)
-  rw [this v v.2, show ((l (N + c)).sum fun y x => x * (f (y * v) - f y)) = 0 from l3 v v.2]
-  simp only [Finsupp.sum, finsuppPointPairing, mul_sub, Finset.sum_sub_distrib, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ← Finset.sum_mul] at k ⊢
-  rw [k]; simp
 end ProPGrothendieck.SurfaceGroupOuterActions.C

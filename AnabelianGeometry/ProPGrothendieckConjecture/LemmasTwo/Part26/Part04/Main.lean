@@ -14,6 +14,4 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPosit
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.D
 theorem discLiftsToPointField_holds : DiscLiftsToPointField := discLiftsToPointField_of_discRingIsLocalRing Z.towerLayersStatement_holds lo_holds
 theorem derivedSeries_all : DiscUnderAllSteps := discUnderAllSteps_of_lemmas Z.towerLayersStatement_holds discLiftsToPointField_holds sl_holds (solubleTameCoveringsSplit_of Z.towerLayersStatement_holds discDivisorsPrincipal_holds discLiftsToPointField_holds) stated_property_holds
-theorem d1_all : D1 := d1_of CurvesPositiveChar.d0_holds Z.towerLayersStatement_holds
-theorem th_all : TameGeneratorStatement := Z.th_of Z.df_holds Z.towerLayersStatement_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.D

@@ -120,8 +120,6 @@ theorem levelGraphOf_dartAction_mk {h : F} (hh : h ∈ SubgroupNormaliser N) (C 
   classAction_mk _ _ _ _ _ _ hh _
 theorem levelGraphOf_tgt_mk (C U U' : Subgroup F) (hC : T.AreEndsOfEdge N C U U') :
     (levelGraphOf a).tgt (T.md N C U U' hC) = T.mv N U' hC.2.2.1 := rfl
-theorem levelGraphOf_src_mk (C U U' : Subgroup F) (hC : T.AreEndsOfEdge N C U U') :
-    (levelGraphOf a).src (T.md N C U U' hC) = T.mv N U hC.2.1 := rfl
 theorem levelGraphOf_rev_mk (C U U' : Subgroup F) (hC : T.AreEndsOfEdge N C U U') : (levelGraphOf a).rev (T.md N C U U' hC) =
     T.md N C U' U ⟨hC.1, hC.2.2.1, hC.2.1, hC.2.2.2.1.symm, hC.2.2.2.2.2, hC.2.2.2.2.1⟩ := rfl
 theorem levelGraphOf_leg_eq_of_cuspGroup_le (j : Fin n) (f : F) (V : Subgroup F) (hV : V ∈ T.VertexSubgroups N) (h : CuspGroupAtLevel p N (x j) f ≤ V) :

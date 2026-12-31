@@ -29,8 +29,6 @@ theorem eulerDerivation_C₂ (a : ℂ_[p]) : LogarithmicVectorField p N (C a) = 
 
 theorem eulerDerivation_one : LogarithmicVectorField p N 1 = 0 := by simpa using eulerDerivation_C₂ N 1
 
-theorem eulerDerivation_zero : LogarithmicVectorField p N 0 = 0 := by simpa using eulerDerivation_C₂ N 0
-
 theorem eulerDerivation_C_mul (a : ℂ_[p]) (f : padicComplexPowerSeries p h) : LogarithmicVectorField p N (C a * f) = C a * LogarithmicVectorField p N f := by
   rw [eulerDerivation_mul, eulerDerivation_C₂, zero_mul, zero_add]
 

@@ -16,11 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
 
 variable (N : leafBundle S L Y) (hW : W4Norm S) (j : ℕ)
 
-include hW in
-theorem directImageIdempotent_column_mem_directImageSections {r : ℝ} (hr : r ∈ admissibleNormRadii Cp p) (x : Fin N.B.n × (Fin S.h → Fin (p ^ j))) :
-    (fun y => directImageIdempotent Y N j r y x) ∈ directImageSections N j r :=
-  ⟨fun y => directImageIdempotent_mem N hW j hr y x, mulVec_column_eq_of_mul_eq (directImageIdempotent_mul N hW j hr hr) x⟩
-
 theorem w_expand {r : ℝ} {w : Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp}
     (hw : w ∈ directImageSections N j r) : w = ∑ x, w x • (fun y => directImageIdempotent Y N j r y x) := by
   conv_lhs => rw [← hw.2]

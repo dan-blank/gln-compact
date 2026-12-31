@@ -215,10 +215,4 @@ theorem z1_holds₂ : Z1 := by
     rw [← e] at this
     exact this
 
-theorem exists_rat_closure_embedding_character (p : ℕ) [Fact p.Prime] : IsFinitelyGeneratedField ℚ ∧ ∃ (ι : algebraicClosure ℚ (AlgebraicClosure ℚ) →+* PadicAlgCl p)
-    (ψ : Gal(AlgebraicClosure ℚ/ℚ) →* ℤ_[p]ˣ), Continuous ψ ∧ ∀ᶠ s : Gal(AlgebraicClosure ℚ/ℚ) in nhds 1, IsInducedByPadicInertia ℚ ι s → ψ s = 1 :=
-  have : Algebra.IsAlgebraic ℚ (algebraicClosure ℚ (AlgebraicClosure ℚ)) := algebraicClosure.isAlgebraic ℚ _
-  ⟨isFinitelyGeneratedField_rat, (IsAlgClosed.lift : algebraicClosure ℚ (AlgebraicClosure ℚ) →ₐ[ℚ] PadicAlgCl p).toRingHom, 1, continuous_const,
-    Filter.Eventually.of_forall fun _ _ => rfl⟩
-
 end ProPGrothendieck.FreeGroupTowers

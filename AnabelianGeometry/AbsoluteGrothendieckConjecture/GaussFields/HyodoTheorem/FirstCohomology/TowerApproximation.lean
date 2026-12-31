@@ -66,15 +66,9 @@ variable {p : ℕ} [Fact p.Prime] {CC : Type*} [NontriviallyNormedField CC] [Cha
 def rootTowerLevelSubfield (S : gaussFieldSetting p CC) (r : Fin S.g → ℕ → CC) (m : ℕ) : Subfield CC :=
   (Subfield.closure ((S.FF : Set CC) ∪ Set.range (fun i => r i m))).topologicalClosure
 
-theorem rootTowerLevelSubfield_eq (S : gaussFieldSetting p CC) (r : Fin S.g → ℕ → CC) (m : ℕ) :
-    (rootTowerLevelSubfield S r m : Set CC) = rootTowerLevel S r m := rfl
-
 def rootTowerLimitSubfield (S : gaussFieldSetting p CC) (r : Fin S.g → ℕ → CC) : Subfield CC :=
   (Subfield.closure ((S.FF : Set CC) ∪
     Set.range (fun q : Fin S.g × ℕ => r q.1 q.2))).topologicalClosure
-
-theorem rootTowerLimitSubfield_eq (S : gaussFieldSetting p CC) (r : Fin S.g → ℕ → CC) :
-    (rootTowerLimitSubfield S r : Set CC) = rootsAdjoinClosure S r := rfl
 
 theorem FFm_le (S : gaussFieldSetting p CC) {r : Fin S.g → ℕ → CC} (hr : isGaussVariableRootSystem S r)
     {m m' : ℕ} (hm : m ≤ m') : rootTowerLevel S r m ⊆ rootTowerLevel S r m' := by

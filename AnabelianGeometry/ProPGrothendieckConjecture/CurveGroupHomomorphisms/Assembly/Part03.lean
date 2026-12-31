@@ -26,20 +26,12 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.SolutionSu
 namespace ProPGrothendieck
 theorem rep_holds_curveGroupHom : CurvesBelowTowersStatements.QuotientHasTower := geometricQuotientTower_of geometricGroup_comparison
 theorem genusOverAlgebraicClosure_holds : GenusOverAlgebraicClosure := genusOverAlgebraicClosure_of_groupComparison geometricGroup_comparison rep_holds_curveGroupHom
-theorem surfaceQuotientTowerComparison_holds : SurfaceQuotientTowerComparison := surfaceQuotientTowerComparison_of_galoisActsOnTower rep_holds_curveGroupHom restrictionToConstantsOpenSurjective_holds galoisActsOnTower_holds
 theorem allCurveTowerCofinalLevels_holds : allCurveTowerCofinalLevels := cof_of inF geometricGroup_comparison rep_holds_curveGroupHom (levelCompletedGroup_of inF pk allQuotientTowerExists_holds) (nonabelianTowerGenusGrowth_of inF pk)
 variable (Z : PadicConstantsStatements) (H : ConstantDescentStatements)
 include Z
 theorem allEquivariantEmbeddingUnique_holds : allEquivariantEmbeddingUnique := allEquivariantEmbeddingUnique_of_quotientTowerExists inF Z allQuotientTowerExists_holds
-theorem surfaceQuotient_curveDescent : SurfaceQuotientCurveDescent :=
-  have u : CurvesBelowTowersStatements.AllSurfaceTowerSolutionUnique := fun p _ k _ _ _ Q _ _ _ _ _ _ _ a b => Z.unq p k Q a b
-  surfaceQuotientCurveDescent_of_towerComparison (curve_gives_solutionSubfield_of_genusOverAlgebraicClosure prp_holds rep_holds_curveGroupHom genusOverAlgebraicClosure_holds) (solution_gives_curve_of_surfaceTowerSolutionUnique geometricGroup_comparison surfaceQuotientIsProfinite_holds surfaceQuotientTowerComparison_holds genusOverAlgebraicClosure_holds inF.twistAux₂ u) u surfaceQuotientIsProfinite_holds surfaceQuotientTowerComparison_holds
 include H
 theorem all_subPadic_tower_has_solution : aTS := all_subPadic_tower_solution_of_descent inF Z H
 theorem cm_TH : allCurveGroupTowerProperty := th_of inF Z H (allEquivariantEmbeddingUnique_holds Z)
 theorem allUniqueTowerMorphism_holds : allUniqueTowerMorphism := allUniqueTowerMorphism_of inF H allQuotientTowerExists_holds (allEquivariantEmbeddingUnique_holds Z) (cm_TH Z H)
-theorem localSurfaceQuotientCriterion_holds : LocalSurfaceQuotientCriterion := localSurfaceQuotientCriterion_of_curveDescent inF Z H surfaceQuotientIsProfinite_holds surfaceQuotientTowerComparison_holds (surfaceQuotient_curveDescent Z) restrictionToConstantsOpenSurjective_holds
-theorem cm_IS : SurfaceQuotientSubPadicCase := is_of H surfaceQuotientIsProfinite_holds surfaceQuotientTowerComparison_holds (surfaceQuotient_curveDescent Z) restrictionToConstantsOpenSurjective_holds (all_subPadic_tower_has_solution Z H)
-theorem proPHomConjectureForCurves_holds : ProPHomConjectureForCurves := proPHomConjectureForCurves_of_tower_statements inF H prp_holds restrictionToConstantsOpenSurjective_holds galoisActsOnTower_holds allCurveTowerCofinalLevels_holds allQuotientTowerExists_holds allOpenSubgroupTowerLevels_holds (allUniqueTowerMorphism_holds Z H)
-theorem openSubgroup_action_extends_on_fullTower : OpenSubgroupActionExtends := action_extends_of_allEquivariantEmbeddingUnique inF Z H (allEquivariantEmbeddingUnique_holds Z) (cm_TH Z H)
 end ProPGrothendieck

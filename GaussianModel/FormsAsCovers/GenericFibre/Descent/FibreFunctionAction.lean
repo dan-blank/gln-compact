@@ -62,12 +62,4 @@ def Chain.Lifts (K : C ⥤ M) {G : M} {b : ι → (G ⟶ G)} {ξ S θ} (V : C) (
 variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
   [Pretriangulated D] {M' : Type*} [Category M'] [Abelian M'] (K : D ⥤ M) (Φ : M ⥤ M') (F : D)
 
-def IsHeartFibre (ξ : End F) (S : Set (End F)) (θ : ℝ) (V : D) : Prop :=
-  ∃ (G : M) (b : End F → (G ⟶ G)), IsPart (fun f : End F => K.map (biprod.map f f)) b ∧ ∃ c : Chain b ξ S θ (K.obj V), c.Lifts K V
-
-def HasPiecesOn {σ : Stability D} {J : Type} {β : ℝ} {size : ℝ → ℕ} (W : Labels.Twists σ J β size) (t : D → ℝ) (r g t' : M' → ℝ)
-    (fibre : ℝ → D → Prop) : Prop := ∀ α > 0, ∀ ε₀ > 0, ∃ ε ∈ Ioc (0 : ℝ) ε₀, ∃ θ > 0, ∀ l ∈ Icc (1 / 4 : ℝ) 4, ∀ V, ∀ m > 0,
-  W.Regular V → len (K.obj V) ≤ m → (∀ A B, IsExt A V B → Shear.InHeart σ A → Shear.InHeart σ B → 0 ≤ W.tilt l A + ε * t A) →
-    W.tilt l V + ε * t V ≤ θ * m → fibre (θ * m) V → Floor (fun X => g X - l * r X + ε * t' X) (α * ε * m) (Φ.obj (K.obj V))
-
 end FormsAsCovers.GenericFibreTheory

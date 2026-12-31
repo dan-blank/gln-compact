@@ -31,25 +31,9 @@ def hasTailContentOneDenom (S : Type*) [CommRing S] [IsLocalRing S] {g : ℕ}
       a * algebraMap _ (contentOneLocalization S (g + 1)) (rename Fin.succ t) =
         algebraMap _ (contentOneLocalization S (g + 1)) f
 
-def nagataUnitCoeff : Prop :=
-  ∀ (S : Type u) [CommRing S] [IsLocalRing S],
-    (∀ x ∈ IsLocalRing.maximalIdeal S, IsNilpotent x) →
-    ∀ (g : ℕ) (q : MvPolynomial (Fin (g + 1)) S), q ∈ contentOneSubmonoid S (g + 1) →
-      ∃ (N : Fin g → ℕ) (D : ℕ), IsUnit ((finSuccEquiv S g (nagataPolySubst S N q)).coeff D)
-
 def unitCoeffDvdCancel : Prop :=
   ∀ (A : Type u) [CommRing A] (q h : Polynomial A) (t : A),
     (∃ D, IsUnit (q.coeff D)) → Polynomial.C t ∣ q * h → Polynomial.C t ∣ h
-
-def nagataPolynomialityCriterion : Prop :=
-  ∀ (S : Type u) [CommRing S] [IsLocalRing S],
-    (∀ x ∈ IsLocalRing.maximalIdeal S, IsNilpotent x) →
-    ∀ (g : ℕ) (q : MvPolynomial (Fin (g + 1)) S), q ∈ contentOneSubmonoid S (g + 1) →
-      ∃ N : Fin g → ℕ, ∀ (a : contentOneLocalization S (g + 1)) (b : MvPolynomial (Fin (g + 1)) S),
-        a * algebraMap _ (contentOneLocalization S (g + 1)) (nagataPolySubst S N q) =
-            algebraMap _ (contentOneLocalization S (g + 1)) (nagataPolySubst S N b) →
-          hasTailContentOneDenom S a →
-            ∃ c : MvPolynomial (Fin (g + 1)) S, a = algebraMap _ (contentOneLocalization S (g + 1)) c
 
 end
 

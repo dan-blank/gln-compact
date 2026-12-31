@@ -2,7 +2,10 @@ import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.EdgeGroupDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.LocalConverse
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.OpenSubgroupSimpleExtension.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.WeightsOfDouble.RationalCoordinates
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.Assembly
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.PlacesBaseChange
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.VertexModel
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.VertexFieldOfDefinition
 
 noncomputable section
 namespace ProPGrothendieck.MarkedSurfaceGroups
@@ -58,46 +61,4 @@ theorem vertexGroup_normalizer_spec [TopologicalSpace Q] [IsTopologicalGroup Q] 
   rw [← this, hy]
   simpa [mul_assoc] using map_mem_cyc_map₄ (κ e) (ck.comp (.prodMk_right e)) h2
 end
-theorem verticesAreCurves_holds : VerticesAreCurves := by
-  intro p _ Y Z W Q E _ _ _ _ _ _ _ _ _ _ _ j π κ ρ u g n k y G x U v k₀ gd rg nat fk C
-  obtain ⟨hρ, hj, hi, hπ, πo, hk, hκ, un⟩ := id u
-  let N := Subgroup.normalizer ((G.D v).map j : Set E)
-  obtain ⟨c1, jN, c3, c4⟩ := vertexGroup_normalizer_spec hi hκ hj G v (gd.1.1 v).1 rg nat N rfl
-  have : CharZero W.Ω := charZero_of_injective_algebraMap (algebraMap (Qb p) W.Ω).injective
-  obtain ⟨sF, law⟩ := openSubgroup_simpleExtension_holds p _ Z W x
-  have : CompactSpace N := isCompact_iff_compactSpace.1 c1.isCompact
-  have : CompactSpace (G.D v) := isCompact_iff_compactSpace.1 (gd.1.1 v).1.isCompact
-  have hr : ∀ e, ρ (W.π e) = Z.pr e := DFunLike.congr_fun hρ
-  have bx : ∀ e z (σ : Qb p → Qb p), MovesPointTo₃ (π e) σ z z → e ∈ DecompositionPreimage W π z ∧ σ = ρ (π e) := fun e z σ m => by
-    obtain ⟨f, hf⟩ := W.con.2.1 (π e)
-    rw [← hf] at m
-    obtain rfl : σ = Z.pr f := funext fun c => by
-      have := m (algebraMap _ _ c) (algebraMap _ _ (Z.pr f c)) (W.pr _ c).symm
-      rw [z.commutes, z.commutes] at this
-      exact this.symm
-    exact ⟨⟨f, (W.de _ _).2 m, hf⟩, by rw [← hf, hr]⟩
-  let i : G.D v →* N := (j.comp (G.D v).subtype).codRestrict _ fun d => (jN _).2 d.2
-  have ii : Function.Injective i := fun a b h => Subtype.ext (hi (congrArg Subtype.val h))
-  let π' := π.comp N.subtype
-  have kr : π'.ker = i.range := Subgroup.ext fun e => (SetLike.ext_iff.1 hk e.1).trans
-    ⟨fun ⟨q, a⟩ => ⟨⟨q, (jN q).1 (a ▸ e.2)⟩, Subtype.ext a⟩, fun ⟨d, a⟩ => ⟨d, congrArg Subtype.val a⟩⟩
-  obtain ⟨κ', hκ'⟩ := exists_mulAut_conj_of_normal_range i ii (kr ▸ inferInstance)
-  have kk : ∀ e d, (κ' e d).1 = κ e d := fun e d => hi ((congrArg Subtype.val (hκ' e d)).trans (hκ _ _).symm)
-  have op : IsOpen (π'.range : Set (W.Ω ≃ₐ[W.F] W.Ω)) := by
-    have := wd_open π hπ πo _ c3
-    rwa [← Subgroup.coe_map, Subgroup.map_sup, (Subgroup.map_eq_bot_iff _).2 hk.ge, sup_bot_eq, ← N.range_subtype, ← MonoidHom.range_comp] at this
-  obtain ⟨L, fL, hL⟩ := (krullTopology_mem_nhds_one_iff _ _ _).1 U.mem_nhds_one
-  have : CharZero k₀ := charZero_of_injective_algebraMap (algebraMap ℚ_[p] k₀).injective
-  have : IsAlgClosure k₀ (Qb p) := ⟨inferInstance, inferInstance⟩
-  obtain ⟨L', ρ', a1, a2, a3⟩ := NodalFibres.nodalOpenImage_holds p W.Ω (G.D v) Y.odd (emb p W.Ω W.F sF).1 W.F _ i π' κ' sF ⟨(hj.comp continuous_subtype_val).subtype_mk _, ii, hπ.comp continuous_subtype_val, op, kr, hκ'⟩
-    {p} (VertexEdgeMarkGroups G v) ℚ_[p] (Qb p) _ _ rfl ⟨ℚ_[p], _, _, IntermediateField.fg_of_noetherian ⊤, ⟨RingHom.id _⟩⟩ law (by
-      rintro _ ⟨z, mv⟩ ⟨e, rfl⟩
-      obtain ⟨a, b⟩ := bx e z _ mv
-      obtain ⟨q, c⟩ := un z e a (AlgEquiv.ext fun w => (congrFun b w).symm)
-      exact ⟨⟨j q * e, (mem_normalizer_map_iff hi hκ _ _).2 fun d => by rw [c]; rfl⟩, (map_mul π _ _).trans (by rw [proj_comp_incl_eq_one u, one_mul]; rfl), MulEquiv.ext fun d => Subtype.ext ((kk _ d).trans (by rw [c]; rfl))⟩)
-    (fun e x hx => c4 e e.2 x _ (kk e x) hx) ⟨k₀ ⊔ L, inferInstance, NodalFibres.nodalFibres_cb_holds p {p} _ k₀ _ ↥(k₀ ⊔ L) _ _ (IntermediateField.inclusion le_sup_left).toRingHom (.refl _) _ _ (fun _ => rfl) (by
-      rintro σ σ' d h ⟨e, ⟨a, -⟩, rfl⟩
-      obtain ⟨b, c⟩ := bx e x _ a
-      exact ⟨e, ⟨b, hL ((IntermediateField.mem_fixingSubgroup_iff _ _).2 fun w m => (congrFun c w).symm.trans (σ'.commutes ⟨w, (le_sup_right : L ≤ k₀ ⊔ L) m⟩))⟩, (funext h).trans c, kk e⟩) C⟩
-  exact ⟨L', i, ρ', a1, fun _ => rfl, a2, a3⟩
 end ProPGrothendieck.MarkedSurfaceGroups

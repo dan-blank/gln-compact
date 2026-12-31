@@ -33,15 +33,6 @@ theorem hd_of_vl_sub_mem (lk : LinearisedRelationProperties) (d : IsGeneratorCor
       linear_combination -this
     · rw [add_sub_right_comm]
       exact add_mem (s y hy) (t _ _)⟩
-theorem hd_map_of_mem_nonZeroDivisors (lk : LinearisedRelationProperties) (f : A →+* B) {L : Ideal B} (d : IsGeneratorCorrectionData α β K J o ξ) (j : f J ∈ nonZeroDivisors B) (h : ∀ x ∈ K, f x ∈ L) :
-    IsGeneratorCorrectionData (hrM f α) (hrM f β) L (f J) o fun x i => (ξ x i).map f :=
-  ⟨j, fun x hx => by
-    obtain ⟨S, e, s⟩ := d.2 x hx
-    refine ⟨S.map f, ?_, fun y hy => ?_⟩
-    · rw [(lk A n g α β).2.2.1 _ f _ _ (vl_hrM_eq_map _), e]
-      ext; simp
-    · convert h _ (s y hy) using 1
-      simp [single, apply_ite f]⟩
 theorem exists_vl_eq_add_of_le_jacobson (j : K ≤ Ideal.jacobson ⊥) (D : Fin g ⊕ Fin g → Matrix n n A) (h : ∀ i k l, D i k l ∈ K) : ∃ α' β', vl α' β' = vl α β + D := by
   have := isLocalHom_of_le_jacobson_bot K j
   have u : ∀ i, IsUnit (vl α β i + D i) := fun i => by

@@ -7,10 +7,6 @@ variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
 variable {H1 H' : Subgroup (padicInertiaSubgroup p)} (h : H' ≤ H1) (ρ : H1 →* MulAut F)
 
-theorem eigenfunction_restrict_action {V : Subgroup F} {H : Subgroup (padicInertiaSubgroup p)} {k : ℤ} {φ : V → ℂ_[p]} (hE : isCyclotomicEigenHom p ρ V H k φ) :
-    isCyclotomicEigenHom p (ρ.comp (Subgroup.inclusion h)) V H k φ :=
-  ⟨hE.1, fun σ hσ u hu => hE.2 (Subgroup.inclusion h σ) hσ u hu⟩
-
 theorem eig_of_eig_comp_inclusion {V : Subgroup F} {H : Subgroup (padicInertiaSubgroup p)} (hH : H ≤ H') {k : ℤ} {φ : V → ℂ_[p]}
     (hE : isCyclotomicEigenHom p (ρ.comp (Subgroup.inclusion h)) V H k φ) : isCyclotomicEigenHom p ρ V H k φ := by
   refine ⟨hE.1, fun σ hσ u hu => ?_⟩

@@ -53,8 +53,6 @@ def placeUnderFixedField₂ (O : Place (Qb p) T.KK) : Place (Qb p) (T.M V) :=
     rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]; exact O.2.1 c,
     comap_place_fixedField_ne_top T V O⟩
 
-theorem placeUnderFixedField_val (O : Place (Qb p) T.KK) : (placeUnderFixedField₂ T V O).1 = O.1.comap (algebraMap (T.M V) T.KK) := rfl
-
 theorem parameter_of_isUnif_placeUnderFixedField (O : Place (Qb p) T.KK) {t : T.M V} (ht : IsUnif (placeUnderFixedField₂ T V O) t) : T.Par V O (t : T.KK) := by
   obtain ⟨h0, h1, h2⟩ := ht
   refine ⟨t.2, fun h => h0 (Subtype.ext h), (comap_valuation_lt_one_iff₆ _ O.1 t).mp h1, fun z hz hzv => ?_⟩

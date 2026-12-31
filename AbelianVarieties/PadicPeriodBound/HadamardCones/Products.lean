@@ -31,8 +31,6 @@ theorem Perp.ip0 (h : Perp A B) (a : x ∈ A) (b : y ∈ B) : ip x y = 0 := h x 
 theorem Perp.of_le (k : IsClosedUnderAddSmul K) (k' : IsClosedUnderAddSmul K') (l : A ⊆ K) (l' : B ⊆ K') (h : ∀ x ∈ A, ∀ y ∈ B, 0 ≤ ip x y)
     (h' : ∀ x ∈ K, ∀ y ∈ K', ip x y ≤ 0) : Perp A B := fun x a y b => le_antisymm
   (isClosed_Iic.closure_subset (map_mem_closure₂ (u := Iic 0) continuous_coneInner (co_cl k l a) (co_cl k' l' b) h')) (co_nonneg h x a y b)
-theorem perp_one (h : ip x y = 0) : Perp {x} {y} := .of_le (isCone_ray₂ x) (isCone_ray₂ y) (singleton_subset_iff.2 ⟨1, one_smul _ _⟩) (singleton_subset_iff.2 ⟨1, one_smul _ _⟩)
-  (by rintro _ rfl _ rfl; exact h.ge) (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; rw [coneInner_smul_smul, h, mul_zero])
 theorem Perp.prod (h : Perp A B) (a : x ∈ co A) (a' : x' ∈ co A) (b : y ∈ co B) (b' : y' ∈ co B) :
     dist (x ⊞₂ y) (x' ⊞₂ y') ^ 2 = dist x x' ^ 2 + dist y y' ^ 2 ∧ ip (x ⊞₂ y) (x' ⊞₂ y') = ip x x' + ip y y' ∧
       (x ⊞₂ y) ⊞₂ (x' ⊞₂ y') = (x ⊞₂ x') ⊞₂ (y ⊞₂ y') := prodStmt X _ _ (cone_convexHull A) (cone_convexHull B) h x a x' a' y b y' b'
@@ -81,15 +79,6 @@ theorem Perp.assoc (h : Perp {x} {y, z}) : x ⊞₂ (y ⊞₂ z) = (x ⊞₂ y) 
   have k' := (h.prod a a b c).1
   simp only [zero_box, box_zero, coneInner_zero_right, zero_add, dist_self, zero_pow two_ne_zero] at k k'
   exact ⟨k.2.symm, h _ a _ ((cone_convexHull _).box b c), k.1, (pow_left_inj₀ dist_nonneg dist_nonneg two_ne_zero).1 k'⟩
-theorem dist_le_sqrt_add_norm (d : dist x x' ≤ nrm κ) (h : nrm κ ^ 2 ≤ ip x κ) (e : κ = y ⊞₂ z) (p : Perp {z} {y, x'}) :
-    dist x κ ≤ √(2 * (nrm x' * nrm y)) + nrm x' := by
-  have a : ip x' κ = ip y x' := by rw [e, coneInner_comm, box_comm]; exact p.assoc.2.2.1
-  have b := pow_le_pow_left₀ dist_nonneg d 2
-  have c : dist x (κ ⊞₂ x') ≤ √(2 * (nrm x' * nrm y)) := Real.le_sqrt_of_sq_le (by
-    rw [dist_sq_eq] at b ⊢
-    rw [nrm_box_sq]
-    linarith [coneInner_box_superadditive x κ x', coneInner_comm κ x', (abs_le.1 (abs_coneInner_le y x')).2])
-  linarith [dist_triangle x (κ ⊞₂ x') κ, dist_box_self κ x', dist_comm κ (κ ⊞₂ x')]
 theorem Flat.of (h : FlatCone K) (l : A ⊆ K) : Flat A := ⟨(cone_convexHull A).1, (cone_convexHull A).2.1, (cone_convexHull A).2.2, fun x a y b z c => by
   have k := co_cl (isCone_of_flatCone h) l
   have m : (x, y, z) ∈ closure (K ×ˢ K ×ˢ K) := by rw [closure_prod_eq, closure_prod_eq]; exact ⟨k a, k b, k c⟩
@@ -150,16 +139,6 @@ theorem Flat.perp (h : Flat (A ∪ B)) (p : ∀ x ∈ A, ∀ y ∈ B, ip x y = 0
 theorem perp_empty : Perp ∅ B := fun x a y _ => by
   rw [co_le (K := {0}) isClosed_singleton ⟨rfl, by simp, by simp⟩ (empty_subset _) a, coneInner_zero_left]
 theorem flat_empty : Flat (∅ : Set X) := (flat_one (0 : X)).mono (empty_subset _)
-theorem orthant (s : ℕ → X) (n : ℕ) (h : ∀ i < n, Perp {s i} (s '' Ioo i n ∪ B)) : Perp (s '' Iio n) B ∧ Flat (s '' Iio n) := by
-  have k : ∀ m ≤ n, Perp (s '' Ico m n) B ∧ Flat (s '' Ico m n) := fun m l => by
-    induction l using Nat.decreasingInduction with
-    | self => simpa using ⟨perp_empty, flat_empty⟩
-    | of_succ m l ih =>
-      have e : Ioo m n = Ico (m + 1) n := rfl
-      rw [← Ioo_insert_left l, image_insert_eq, e]
-      exact ⟨(h m l).ins ih.1, (flat_one _).union ih.2 ((h m l).mono le_rfl subset_union_left)⟩
-  have e : Iio n = Ico 0 n := by ext; simp
-  exact e ▸ k 0 n.zero_le
 theorem perp_iUnion_and_flat_iUnion {ι : Type*} (s : ι → Set X) (h : ∀ i, Perp (s i) ((⋃ k ≠ i, s k) ∪ B)) :
     Perp (⋃ i, s i) B ∧ ((∀ i, Flat (s i)) → Flat (⋃ i, s i)) := by
   classical

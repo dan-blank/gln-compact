@@ -41,8 +41,6 @@ def semidirectFixedFieldHom (e : F ⋊[ρ1] G1) : kernelFixedField π →+* kern
   map_zero' := Subtype.ext (by simp [semidirectMap])
   map_add' x y := Subtype.ext (by simp [semidirectMap])
 
-theorem semidirectFixedFieldHom_val (e : F ⋊[ρ1] G1) (z : kernelFixedField π) : (semidirectFixedFieldHom hM hc hπ e z : Ω) = semidirectMap hπ s e z := rfl
-
 theorem semidirectFixedFieldHom_mul (e e' : F ⋊[ρ1] G1) : semidirectFixedFieldHom hM hc hπ (e * e') = (semidirectFixedFieldHom hM hc hπ e).comp (semidirectFixedFieldHom hM hc hπ e') :=
   RingHom.ext fun z => Subtype.ext (semidirectMap_mul hM hc hπ e e' z.2)
 

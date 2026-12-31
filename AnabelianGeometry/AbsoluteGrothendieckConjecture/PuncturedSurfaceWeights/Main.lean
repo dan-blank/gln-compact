@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedSurfaceWeights.RankFormulas.TripodHypotheses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedSurfaceWeights.RankFormulas.OpenGroupMultiplicities
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedSurfaceWeights.WeightOrthogonality.Assembly
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedSurfaceWeights.ActionOnDouble.Main
@@ -41,11 +40,6 @@ theorem uniformWeightsOfNoStableClass_of_cuspSupport (hcuspSupport : CuspSupport
   intro H0 F _ _ _ _ _ _ ρ g n α β x hM hNS
   exact hU1Z H0 F ρ g n α β x hM (hcuspSupport H0 F ρ g n α β x hM hNS)
 
-theorem tripodWeightsZeroOne_of_uniformWeights (hZ03 : CuspSupportTripod p) (hU1Z : UniformWeightsOfCuspSupport p) : TripodWeightsZeroOne p := by
-  intro H0 F _ _ _ _ _ _ x y ρ hp h
-  have hM := RankFormulas.mHyp_tripod p x y ρ hp h
-  exact (hU1Z H0 F ρ 0 3 _ _ _ hM (hZ03 H0 F ρ 0 3 _ _ _ hM rfl rfl)).2.2 rfl
-
 theorem cuspSupportOfNoStableClass_of_filtration (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hLOC : LocalProperty p) (hSC : SC_Cut p)
     (hFIN : AuxiliaryFinalStatement p) : CuspSupportOfNoStableClass p :=
   OrthogonalWeightsDouble.cusp_support_of_no_stable_class_of_hypotheses p hDBL hGRP (ActionOnDouble.phi_main_of p hLOC) hSC hFIN (AbsoluteGrothendieck.ProcyclicUniformWeights.Top.orthogonalProcyclicFiniteness_holds p)
@@ -57,8 +51,6 @@ theorem supportFinitelyManyProcyclic_of_sharpCount (hDBL : ExistsSurfaceDouble p
 theorem cuspSupportTripod_of_sharpCount (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hCuspFormOfCuspidalRep : CuspProperties p) (hLOC : LocalProperty p)
     (hSC : SC_Cut p) (hORC : CuspLiftsOrthogonal p) (hKR3 : OrthogonalProcyclicSharpCount p) : CuspSupportTripod p :=
   OrthogonalWeightsDouble.z03_of p hDBL hGRP hCuspFormOfCuspidalRep (ActionOnDouble.phi_main_of p hLOC) hSC hORC hKR3
-
-theorem characterTreeReduced_holds : TreeReducedNoFixedVertex p := SharpEdgeCount.character_tree_reduced_no_fixed_vertex p
 
 theorem orthogonal_procyclic_sharp_count : OrthogonalProcyclicSharpCount p := SharpEdgeCount.orthogonalProcyclicSharpCount_holds p
 
@@ -80,14 +72,6 @@ theorem genusZeroWeightsOfCuspSupport_of_localVanishing (hLOC : LocalProperty p)
   exact CuspWeights.g0_of p (cuspDifferenceLowersWeight_holds₂ p) hLOC (CuspWeights.eigenhomKillsCusps_holds p) (CuspWeights.two_main p) hKAP hLNK H0 F ρ g n α β x
     hM hZ
 
-theorem tripodWeightsZeroOne_of_genusZeroWeights (hZ03 : CuspSupportTripod p) (hG0 : genusZeroWeightsOfCuspSupport p) : TripodWeightsZeroOne p := by
-  intro H0 F _ _ _ _ _ _ x y ρ hp h
-  have hM := RankFormulas.mHyp_tripod p x y ρ hp h
-  exact hG0 H0 F ρ 0 3 _ _ _ hM (hZ03 H0 F ρ 0 3 _ _ _ hM rfl rfl) rfl
-
-theorem tripodWeightsZeroOne_of_localVanishing (hLOC : LocalProperty p) (hKAP : KappaProperty p) (hLNK : MomentEqIndexMulDistribution p) : TripodWeightsZeroOne p :=
-  tripodWeightsZeroOne_of_genusZeroWeights p (cuspSupportTripod_of_localVanishing p hLOC) (genusZeroWeightsOfCuspSupport_of_localVanishing p hLOC hKAP hLNK)
-
 theorem uniformWeightsOfCuspSupport_of_localVanishing (hRHF : RiemannHurwitzFree p) (hLOC : LocalProperty p) (hKAP : KappaProperty p) (hLNK : MomentEqIndexMulDistribution p)
     (hU1i : distributionPerCuspOfCuspSupport p) : UniformWeightsOfCuspSupport p :=
   uniformWeightsOfCuspSupport_of_clauses p hRHF hU1i (genusZeroWeightsOfCuspSupport_of_localVanishing p hLOC hKAP hLNK)
@@ -104,11 +88,6 @@ theorem supportFinitelyManyProcyclic_holds : SupportFinitelyManyProcyclic p := s
 
 theorem cuspSupportTripod_holds : CuspSupportTripod p := cuspSupportTripod_of_localVanishing p (vanishingOfLocalVanishing_holds₂ p)
 
-theorem tripodWeightsZeroOne_of_cuspDistribution_of_moment (hKAP : KappaProperty p) (hLNK : MomentEqIndexMulDistribution p) : TripodWeightsZeroOne p :=
-  tripodWeightsZeroOne_of_localVanishing p (vanishingOfLocalVanishing_holds₂ p) hKAP hLNK
-
-theorem tripodWeightsZeroOne_of_cuspDistribution (hKAP : KappaProperty p) : TripodWeightsZeroOne p := tripodWeightsZeroOne_of_cuspDistribution_of_moment p hKAP (CharacterAverageTrace.momentEqIndexMulDistribution_holds p)
-
 theorem distributionPerCuspOfCuspSupport_of_cuspDistribution (hKAP : KappaProperty p) : distributionPerCuspOfCuspSupport p := CuspDistributionFormula.oneDistributionPerCusp_of_cuspDistribution p (cuspDifferenceLowersWeight_holds₂ p) hKAP (CharacterAverageTrace.momentEqIndexMulDistribution_holds p)
 
 theorem uniformWeightsOfCuspSupport_of_cuspDistribution (hRHF : RiemannHurwitzFree p) (hKAP : KappaProperty p) : UniformWeightsOfCuspSupport p :=
@@ -116,8 +95,6 @@ theorem uniformWeightsOfCuspSupport_of_cuspDistribution (hRHF : RiemannHurwitzFr
 
 theorem uniformWeightsOfNoStableClass_of_cuspDistribution (hRHF : RiemannHurwitzFree p) (hKAP : KappaProperty p) : UniformWeightsOfNoStableClass p :=
   uniformWeightsOfNoStableClass_of_localVanishing p hRHF (vanishingOfLocalVanishing_holds₂ p) hKAP (CharacterAverageTrace.momentEqIndexMulDistribution_holds p) (distributionPerCuspOfCuspSupport_of_cuspDistribution p hKAP)
-
-theorem tripodWeightsZeroOne_holds : TripodWeightsZeroOne p := tripodWeightsZeroOne_of_cuspDistribution p (CuspDistribution.kap_main p)
 
 theorem uniformWeightsOfCuspSupport_of_riemannHurwitzFree (hRHF : RiemannHurwitzFree p) : UniformWeightsOfCuspSupport p := uniformWeightsOfCuspSupport_of_cuspDistribution p hRHF (CuspDistribution.kap_main p)
 

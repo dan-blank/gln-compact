@@ -32,6 +32,4 @@ def ForallGenusZeroExtension (T : ∀ (_ _ : ℕ) (Q E : Type) [Group Q] [Group 
       (∃ a : Fin n → F, IsPuncturedLineAction p x (fun σ c => ∃ e, π e = σ ∧ ∀ q, j (c q) = e * j q * e⁻¹) a ∧ ∀ U, IsPlaceTrivialOnConstants K U → U.comap (algebraMap F Ω) ∉ D → ∀ i k l m, i ≠ l → i ≠ m → k ≠ l → k ≠ m →
         U.valuation (((a i : Ω) - a l) * (a k - a m)) = U.valuation (((a i : Ω) - a m) * (a k - a l)))
 def FZ : Prop := ForallGenusZeroExtension fun p _ _ _ _ _ _ _ A B => p ≠ 2 → A → B
-def GenusZeroConverse : Prop := ForallGenusZeroExtension fun _ _ _ _ _ _ _ _ A B => B → A
-def GenusZeroExample : Prop := ∀ q r : ℕ, q.Prime → q ≠ 2 → 4 ≤ r → ¬ ForallGenusZeroExtension fun p n _ _ _ _ j G A _ => p = q → n = r → A → ∀ e ∈ G, ∃ u, ∀ y, e * j y * e⁻¹ = j (u * y * u⁻¹)
 end ProPGrothendieck

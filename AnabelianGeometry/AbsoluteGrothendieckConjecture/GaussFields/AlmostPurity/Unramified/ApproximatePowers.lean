@@ -66,9 +66,6 @@ def approxPthPowerSubring (hp : p.Prime) (hdp : d ≤ v (p : N)) (hneg : isAppro
     have h1 : (0 : WithTop ℝ) ≤ v (-1 : N) := by rw [AddValuation.map_neg, AddValuation.map_one]
     simpa using isApproxPthPower_mul h1 hneg ha.2.2
 
-theorem mem_approxPthPowerSubring {hp : p.Prime} {hdp : d ≤ v (p : N)} {hneg : isApproxPthPower v p L d (-1)} {z : N} :
-    z ∈ approxPthPowerSubring hp hdp hneg ↔ z ∈ L ∧ 0 ≤ v z ∧ isApproxPthPower v p L d z := Iff.rfl
-
 theorem inv_mem_approxPthPowerSubring {hp : p.Prime} {hdp : d ≤ v (p : N)} {hneg : isApproxPthPower v p L d (-1)} {u : N}
     (hu : u ∈ approxPthPowerSubring hp hdp hneg) (hu0 : v u = 0) : u⁻¹ ∈ approxPthPowerSubring hp hdp hneg := by
   have hne : u ≠ 0 := by

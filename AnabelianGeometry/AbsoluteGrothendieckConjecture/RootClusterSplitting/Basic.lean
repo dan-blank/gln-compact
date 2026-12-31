@@ -138,32 +138,6 @@ theorem hasPowerGrowthLe_of_pow {T : B →L[K] B} {t : ℝ} {k : ℕ} (hk : 0 < 
         (mul_nonneg hC₂ hC₁)
     _ = C₂ * C₁ * (max 1 σ⁻¹) ^ k * σ ^ n := by ring
 
-theorem norm_coeff_mul_le_one₂ [IsUltrametricDist K] {f g : K[X]} (hf : ∀ i, ‖f.coeff i‖ ≤ 1)
-    (hg : ∀ i, ‖g.coeff i‖ ≤ 1) (i : ℕ) : ‖(f * g).coeff i‖ ≤ 1 := by
-  rw [Polynomial.coeff_mul]
-  exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun x _ => by
-    rw [norm_mul]; exact mul_le_one₀ (hf _) (norm_nonneg _) (hg _)
-
-theorem norm_coeff_pow_le_one [IsUltrametricDist K] {f : K[X]} (hf : ∀ i, ‖f.coeff i‖ ≤ 1) (n : ℕ)
-    (i : ℕ) : ‖(f ^ n).coeff i‖ ≤ 1 := by
-  induction n generalizing i with
-  | zero =>
-    rw [pow_zero, Polynomial.coeff_one]
-    split_ifs <;> simp
-  | succ n ih => rw [pow_succ]; exact norm_coeff_mul_le_one₂ ih hf i
-
-theorem hasPowerGrowthLe_aeval [IsUltrametricDist K] {T : B →L[K] B} (hT : hasPowerGrowthLe T 1) (f : K[X])
-    (hf : ∀ i, ‖f.coeff i‖ ≤ 1) : hasPowerGrowthLe (aeval T f) 1 := by
-  obtain ⟨C, hC⟩ := hT
-  have hC0 := const_nonneg_of_norm_pow_le hC
-  refine ⟨C, fun n => ?_⟩
-  rw [one_pow, mul_one, ← map_pow, aeval_eq_sum_range]
-  refine opNorm_sum_le_of_forall_le _ _ hC0 fun i _ => ?_
-  rw [norm_smul]
-  calc ‖(f ^ n).coeff i‖ * ‖T ^ i‖ ≤ 1 * (C * 1 ^ i) :=
-        mul_le_mul (norm_coeff_pow_le_one hf n i) (hC i) (norm_nonneg _) zero_le_one
-    _ = C := by simp
-
 theorem hasPowerGrowthLe_max {T : B →L[K] B} {θ : ℝ} (h : hasPowerGrowthLe T θ) : hasPowerGrowthLe T (max θ 0) := by
   rcases le_total 0 θ with hθ | hθ
   · rwa [max_eq_left hθ]

@@ -117,8 +117,6 @@ structure Tower (l : ℕ) where
     ∃ g : ∀ a, (Λ a).G, (∀ a, g a * γ a σ' y' y' = γ a σ y y * g a ∧ ∃ δ, JoinedInLine y' (δ • y') ∧ g a = c a * (Λ a).ρ δ) ∧
       ∀ {a b : ℕ} (h : l ^ a ∣ l ^ b), (g b).1.1.map (ZMod.castHom h _) = (g a).1.1
   gen : ∀ a, Subgroup.closure (Set.range (γ a · (o Δ.x) (o Δ.x)) ∪ Set.range (Λ a).ρ) = ⊤
-def Tower.χ {Δ : Fam m n k} {l : ℕ} (T : Δ.Tower l) (a : ℕ) (σ : ℂ ≃+* ℂ) : ZMod (l ^ a) := (T.T₀.r a σ⁻¹).1.det
-
 def MatrixCongruentMod₃ {S : Type} [CommRing S] (q : ℕ) (P P' : Matrix (Fin n) (Fin n) S) : Prop := ∀ a b, (q : S) ∣ P a b - P' a b
 def fm {S : Type} [CommRing S] (v : Fin m → S) (u : S) (a : Fin n) (j : ℕ) : S := aeval v (Δ.f a j) * u ^ (Δ.c * (j + 1))
 structure Phi (p C : ℕ) where
@@ -148,21 +146,6 @@ def Tower.Wit (T : Δ.Tower l) : Prop := ∃ C₀ : ℕ, ∀ ε : ℝ, 0 < ε �
       Set.ncard {z : Fin p | ¬F.Tr C (zv (z : ℤ) fun i => v i)} ≤ ε * p}}
 
 variable (Δ)
-def deRhamCoordinates₃ (u : Fin n → ℂ) (y : UniversalCover₂ Δ.x) : Fin n → ℂ := (2 * Real.pi * I)⁻¹ ^ k • u ᵥ* (Δ.Y y)⁻¹
-def Hdg (u : Fin n → ℂ) (y : UniversalCover₂ Δ.x) : Prop := ∀ b, k < Δ.h b → Δ.deRhamCoordinates₃ u y b = 0
-structure Pol (d t : ℕ) where
-  V : Pv d t
-  sl : Option (Fin m) → Fin d ⊕ ℚ
-  sl_eq : ∀ j, ∃! i, sl i = .inl j
-  s_eq : ∃ e : ℤ, e ≠ 0 ∧ ∀ w : Fin d → ℂ, aeval w V.s = e * aeval (fun i => (sl i).elim w (↑)) Δ.s
-  η : UniversalCover₂ V.x → UniversalCover₂ Δ.x
-  cont : Continuous η
-  η_eq : ∀ y i, (η y).1.1 i = (sl i).elim y.1.1 (↑)
-  ι : Matrix (Fin t) (Fin n) ℤ
-  inj : ∀ a, a ᵥ* ι = 0 → a = 0
-  mon : ∀ g, ∃ g', (∀ y, η (g • y) = g' • η y) ∧ ι * (Δ.ρ g').1 = (V.ρ g⁻¹).1ᵀ * ι
-  hdg : ∀ y (a : Fin t → ℤ), V.Hdg y (a ·) ↔ Δ.Hdg (fun i => (a ᵥ* ι) i) (η y)
-  mod : ∃ c : ℕ, ∀ y (a : Fin t → ℤ), V.Hdg y (a ·) → ‖Δ.deRhamCoordinates₃ (fun i => (a ᵥ* ι) i) (η y)‖ ^ 2 ≤ (2 + ‖V.co y‖) ^ c * (a ⬝ᵥ V.Q *ᵥ a : ℤ)
 end Fam
 
 end MumfordTateTateForms.AH

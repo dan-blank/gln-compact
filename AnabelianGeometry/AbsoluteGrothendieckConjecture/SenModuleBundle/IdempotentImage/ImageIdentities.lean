@@ -21,8 +21,6 @@ theorem lastHalfCoords_add (v v' : Fin (R + R) → A) : lastHalfCoords (v + v') 
 
 theorem firstHalfCoords_smul (c : A) (v : Fin (R + R) → A) : firstHalfCoords (c • v) = c • firstHalfCoords v := rfl
 
-theorem lastHalfCoords_smul (c : A) (v : Fin (R + R) → A) : lastHalfCoords (c • v) = c • lastHalfCoords v := rfl
-
 theorem firstHalfCoords_fromBlocks_mulVec (P Q M N : Matrix (Fin R) (Fin R) A) (v : Fin (R + R) → A) :
     firstHalfCoords ((Matrix.reindex finSumFinEquiv finSumFinEquiv (Matrix.fromBlocks P Q M N)) *ᵥ v) =
       P *ᵥ firstHalfCoords v + Q *ᵥ lastHalfCoords v := by
@@ -73,19 +71,6 @@ theorem mul_comm_of_senQuadraticRelation {s : A} {T C : Matrix (Fin R) (Fin R) A
     _ = ((1 - T) * T) * T := by noncomm_ring
     _ = (s • C) * T := by rw [hI]
     _ = s • (C * T) := Matrix.smul_mul s C T
-
-theorem senBlockIdempotent_mul_self {s : A} {T C : Matrix (Fin R) (Fin R) A} (hs : s ≠ 0) (hI : senQuadraticRelation s T C) :
-    senBlockIdempotent s T C * senBlockIdempotent s T C = senBlockIdempotent s T C := by
-  have hc := mul_comm_of_senQuadraticRelation hs hI
-  unfold senBlockIdempotent
-  rw [reindex_finSumFinEquiv_mul, Matrix.fromBlocks_multiply]
-  congr 1
-  rw [Matrix.fromBlocks_inj]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Matrix.smul_mul, Matrix.one_mul, ← hI]; noncomm_ring
-  · rw [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, Matrix.one_mul, ← smul_add]; noncomm_ring
-  · rw [Matrix.sub_mul, Matrix.one_mul, hc]; abel
-  · rw [Matrix.mul_smul, Matrix.mul_one, ← hI]; noncomm_ring
 
 theorem senBlockIdempotent_mulVec_eq_self_iff (v : Fin (R + R) → A) {s : A} {T C : Matrix (Fin R) (Fin R) A} (hs : s ≠ 0)
     (hI : senQuadraticRelation s T C) :

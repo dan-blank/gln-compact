@@ -26,13 +26,9 @@ def coordinateClosureAction (s : Ω ≃ₐ[k] Ω) (h : ∀ i, s (t i) = t i) : C
 
 variable (s : Ω ≃ₐ[k] Ω) (h : ∀ i, s (t i) = t i)
 theorem coe_coordinateClosureAction (a : CoordinateIntegralClosure k t) : (coordinateClosureAction s h a).1 = s a := rfl
-theorem coe_coordinateClosureAction_symm (a : CoordinateIntegralClosure k t) : ((coordinateClosureAction s h).symm a).1 = s.symm a := rfl
 theorem coordinateClosureAction_coordinate (i : Fin d) : coordinateClosureAction s h (tA k t i) = tA k t i := Subtype.ext (h i)
 theorem act_mv {x y : RationalPoints₂ k t} : MovesPointTo₃ s id x y ↔ ∀ a, y (coordinateClosureAction s h a) = x a :=
   ⟨fun m a => m a _ rfl, fun m a b e => by rw [show b = coordinateClosureAction s h a from Subtype.ext e]; exact m a⟩
-include h in
-theorem act_ex (x : RationalPoints₂ k t) : ∃ y, MovesPointTo₃ s id x y :=
-  ⟨x.comp (coordinateClosureAction s h).symm, (act_mv s h).2 fun a => by simp⟩
 include h in
 theorem act_ex' (y : RationalPoints₂ k t) : ∃ x, MovesPointTo₃ s id x y := ⟨y.comp (coordinateClosureAction s h), (act_mv s h).2 fun _ => rfl⟩
 variable {s}
@@ -42,10 +38,6 @@ theorem act_refl (x : RationalPoints₂ k t) : MovesPointTo₃ (AlgEquiv.refl : 
 include h in
 theorem act_trans {s' : Ω ≃ₐ[k] Ω} {x y z : RationalPoints₂ k t} (m : MovesPointTo₃ s id x y) (m' : MovesPointTo₃ s' id y z) : MovesPointTo₃ (s.trans s') id x z :=
   fun a b e => (m' (coordinateClosureAction s h a) b e).trans (m a _ rfl)
-include h in
-theorem act_uniq {x y y' : RationalPoints₂ k t} (m : MovesPointTo₃ s id x y) (m' : MovesPointTo₃ s id x y') : y = y' := AlgHom.ext fun b => by
-  obtain ⟨a, rfl⟩ := (coordinateClosureAction s h).surjective b
-  exact (m a _ rfl).trans (m' a _ rfl).symm
 include h in
 theorem coordinates_eq_of_moves_point {x y : RationalPoints₂ k t} (m : MovesPointTo₃ s id x y) : tx x = tx y := funext fun i => (m _ _ (h i).symm).symm
 include h in

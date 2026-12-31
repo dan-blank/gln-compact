@@ -59,15 +59,4 @@ theorem fullTowerSolutionEqTop_of_genus_galois (hGN : GenusBasicProperties k) (h
   obtain ⟨w, -, hw⟩ := a4 ((m V z).2 fun d hd => hd)
   exact ⟨w, hw⟩
 
-theorem exists_full_tower_trivial_group (n : ℕ) : ∃ T : BranchedGaloisCover k PUnit, T.IsFreeOnPlacesWithGenus n ∧ T.Sol n ⊤ := by
-  obtain ⟨M, _, _, h, -⟩ := exists_function_field_of_genus k n
-  have ht : fx k (1 : PUnit →* RingAut M) ⊤ = ⊤ := eq_top_iff.2 fun z _ => subset_adjoin _ _ fun _ _ => rfl
-  have hg : IsFunctionFieldOfGenus k (fx k (1 : PUnit →* RingAut M) ⊤) n :=
-    ((genusBasicProperties_holds k M _ n h).1 (RingEquiv.refl k) ((equivOfEq ht).trans topEquiv).symm.toRingEquiv
-      (fun c => AlgEquiv.commutes _ c) n).2 rfl
-  let T : BranchedGaloisCover k PUnit := ⟨M, 1, ⟨fun _ _ => rfl, fun _ => isOpen_discrete _⟩, fun _ _ _ => rfl, ⟨n, hg⟩,
-    ∅, fun _ _ hd => absurd rfl hd⟩
-  have hF : T.IsFreeOnPlacesWithGenus n := ⟨hg, fun _ _ _ => rfl⟩
-  exact ⟨T, hF, T, AlgHom.id k M, hF, fun _ _ => rfl, eq_top_iff.2 fun z _ => ⟨z, rfl⟩⟩
-
 end ProPGrothendieck

@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.LevelQuotients.TreeFiniteQuotient
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.TreeOrbitStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.UniversalNorms.Steps.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.Centralizers.FormOfFamily
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalSurfaceGroups.TreeAndCurves
@@ -9,20 +9,6 @@ open AbsoluteGrothendieck AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteG
 open ProPGrothendieck.MarkedSurfaceGroups (MarkedGroupWithDouble)
 open scoped Classical
 variable {p : ℕ} [Fact p.Prime]
-theorem exists_continuous_action_on_level {M : MarkedGroupWithDouble p} (l : MarkedLevel M) : ∃ α : M.Q →* MulAut l.Y.Q, (∀ d, Continuous (α d)) ∧ ∀ d (u v : l.O.toSubgroup), v.1 = d * u * d⁻¹ → α d (l.q u) = l.q v := by
-  have : CompactSpace l.O.toSubgroup := isCompact_iff_compactSpace.1 l.O.isClosed.isCompact
-  let κ : M.Q →* MulAut l.O.toSubgroup := MulAut.conjNormal
-  have kc : ∀ d, Continuous (κ d) := fun d => ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _
-  have : ∀ d, ∃ e : l.Y.Q →* l.Y.Q, ∀ u, e (l.q u) = l.q (κ d u) := fun d =>
-    ⟨l.q.liftOfSurjective l.sur ⟨l.q.comp (κ d).toMonoidHom, fun u h => l.ker.ge (klA (κ d).toMonoidHom (kc d) (by
-      rintro y ⟨_, rfl | ⟨c, q, rfl⟩, m⟩
-      · exact ⟨_, .inl rfl, show d * y.1 * d⁻¹ = 1 by rw [show y.1 = 1 from m]; simp⟩
-      · exact ⟨_, .inr ⟨c, d * q, rfl⟩, show d * y.1 * d⁻¹ ∈ Cyc _ by simpa [mul_assoc] using conj_mem_cyc_conj_of_mem₂ d m⟩) (l.ker.le h))⟩, l.q.liftOfRightInverse_comp_apply _ _ _⟩
-  choose e he using this
-  have m : ∀ a b y, e (a * b) y = e a (e b y) := fun a b => l.sur.forall.2 fun u => by rw [he, he, he, map_mul, MulAut.mul_apply]
-  have o : ∀ y, e 1 y = y := l.sur.forall.2 fun u => by rw [he, map_one, MulAut.one_apply]
-  refine ⟨.mk' (fun d => ⟨⟨e d, e d⁻¹, fun y => by rw [← m, inv_mul_cancel, o], fun y => by rw [← m, mul_inv_cancel, o]⟩, map_mul (e d)⟩) fun a b => MulEquiv.ext (m a b),
-    fun d => (l.con.isClosedMap.isQuotientMap l.con l.sur).continuous_iff.2 ((l.con.comp (kc d)).congr fun u => (he d u).symm), fun d u v h => (he d u).trans (congrArg _ (Subtype.ext h.symm))⟩
 variable {Y : ClosedProPSurfaceGroup p} (S : Set Y.Q)
 def tbR (c : Y.Q) : Prop := MaxCyc c ∧ ∃ a ∈ S, a ∈ Cyc c
 variable {S}

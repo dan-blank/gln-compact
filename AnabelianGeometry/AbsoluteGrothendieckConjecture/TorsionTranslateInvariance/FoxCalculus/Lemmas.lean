@@ -29,9 +29,6 @@ theorem hol_mono_of_range_subset {β : (Fin h → ℤ_[p]) → CC} {β' : (Fin h
     (hs : ∀ a, ∃ a', β' a' = β a) {f : PowerSeries CC} (hf : Hol β f) : Hol β' f :=
   fun r hr => holR_mono hs hr.le (hf r hr)
 
-theorem hol_iff_of_range_eq {β : (Fin h → ℤ_[p]) → CC} {β' : (Fin h' → ℤ_[p]) → CC}
-    (hs : ∀ a, ∃ a', β' a' = β a) (hs' : ∀ a', ∃ a, β a = β' a') (f : PowerSeries CC) :
-    Hol β f ↔ Hol β' f := ⟨hol_mono_of_range_subset hs, hol_mono_of_range_subset hs'⟩
 end
 
 section

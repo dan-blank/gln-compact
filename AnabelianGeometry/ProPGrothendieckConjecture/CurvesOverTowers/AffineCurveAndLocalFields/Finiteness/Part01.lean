@@ -20,47 +20,6 @@ theorem f2_fin {q : ℕ} (h : {x : D | q • x = 0}.Finite) (k : ℕ) : Finite (
     exact Nat.finite_of_card_ne_zero (by rw [f2_cnt (nsmulAddMonoidHom q)]; exact mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne')
 theorem f2_mono {q a b : ℕ} (h : a ≤ b) {x : D} (hx : q ^ a • x = 0) : q ^ b • x = 0 := by
   rw [← Nat.sub_add_cancel h, pow_add, mul_smul, hx, smul_zero]
-theorem f2_holds : F2 := by
-  intro q D T _ _ s _ ⟨dv, fi⟩ pr le
-  have p0 : 0 < {x : D | q • x = 0}.ncard := (Set.ncard_pos fi).2 ⟨0, smul_zero q⟩
-  have ft : {t ∈ s.range | q • t = 0}.Finite := Set.finite_of_ncard_pos (p0.trans_le le)
-  obtain ⟨k₀, hk⟩ : ∃ k₀, ∀ t ∈ {t ∈ s.range | q • t = 0}, ∃ x, s x = t ∧ q ^ k₀ • x = 0 := by
-    have := (Filter.eventually_all_finite (l := Filter.atTop) ft (p := fun t k => ∃ x, s x = t ∧ q ^ k • x = 0)).2 fun t ⟨⟨x, hx⟩, _⟩ =>
-      (pr x).elim fun k h => Filter.eventually_atTop.2 ⟨k, fun b hb => ⟨x, hx, f2_mono hb h⟩⟩
-    exact this.exists
-  let K := fun k => f2_t (q ^ k) D ⊓ s.ker
-  have fK k : Finite (K k) := Set.Finite.subset (s := (f2_t (q ^ k) D : Set D)) (f2_fin fi k) fun x hx => hx.1
-  have st k (h : k₀ ≤ k) : K k = K (k + 1) := by
-    let A := f2_t (q ^ (k + 1)) D ⊓ s.ker.comap (nsmulAddMonoidHom q)
-    have h1 := f2_cnt s A
-    have h2 := f2_cnt (nsmulAddMonoidHom q) A
-    have e1 : A ⊓ s.ker = K (k + 1) := le_antisymm (fun x hx => ⟨hx.1.1, hx.2⟩) fun x hx => ⟨⟨hx.1, s.ker.nsmul_mem hx.2 q⟩, hx.2⟩
-    have e2 : (A.map s : Set T) = {t ∈ s.range | q • t = 0} := by
-      ext t; constructor
-      · rintro ⟨x, hx, rfl⟩; exact ⟨⟨x, rfl⟩, (map_nsmul s q x).symm.trans hx.2⟩
-      · intro ht; obtain ⟨x, rfl, hx⟩ := hk t ht
-        exact ⟨x, ⟨f2_mono (by omega) hx, (map_nsmul s q x).trans ht.2⟩, rfl⟩
-    have e3 : ((A ⊓ (nsmulAddMonoidHom q).ker : AddSubgroup D) : Set D) = {x : D | q • x = 0} := by
-      ext x; refine ⟨fun hx => hx.2, fun hx => ⟨⟨f2_mono (a := 1) (by omega) (by simpa using hx), ?_⟩, hx⟩⟩
-      show s (q • x) = 0
-      rw [show q • x = 0 from hx, map_zero]
-    have e4 : A.map (nsmulAddMonoidHom q) = K k := by
-      ext y; constructor
-      · rintro ⟨x, hx, rfl⟩; exact ⟨(mul_nsmul' x _ _).symm.trans (pow_succ q k ▸ hx.1), hx.2⟩
-      · intro hy; obtain ⟨x, rfl⟩ := dv y
-        exact ⟨x, ⟨f2_m.2 (by rw [pow_succ, mul_smul]; exact hy.1), hy.2⟩, rfl⟩
-    rw [e1] at h1; rw [e4] at h2
-    rw [← e2, ← e3] at le; rw [← e3] at p0
-    have := fK (k + 1)
-    refine AddSubgroup.eq_of_le_of_card_ge (fun x hx => ⟨f2_mono (Nat.le_succ k) hx.1, hx.2⟩) (Nat.le_of_mul_le_mul_left ?_ p0)
-    calc _ ≤ Nat.card (A.map s) * Nat.card (K (k + 1)) := Nat.mul_le_mul_right _ le
-      _ = _ := by rw [mul_comm, ← h1, h2]; rfl
-  have al k : K (k₀ + k) = K k₀ := by
-    induction k with
-    | zero => rfl
-    | succ k ih => exact (st _ (Nat.le_add_right _ _)).symm.trans ih
-  refine Set.Finite.subset (s := (K k₀ : Set D)) (fK k₀) fun x hx => (pr x).elim fun k h => ?_
-  rw [← al k]; exact ⟨f2_mono (by omega) h, hx⟩
 theorem f1_holds : F1 := by
   intro q P T _ _ s hq ⟨dv, fi⟩ hF x k hx
   obtain ⟨F, F', fx, co, fk⟩ := hF x

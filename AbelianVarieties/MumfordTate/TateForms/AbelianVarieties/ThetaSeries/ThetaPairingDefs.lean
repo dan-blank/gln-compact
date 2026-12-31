@@ -154,9 +154,6 @@ def TateAll (X : GalRep K n) (j : ℕ) (W : Submodule ℚ (Ten ℚ J n)) : Prop 
     ∀ w : Ten ℤ J n, (fun i => (w i : ℚ)) ∈ W → ∀ N, N ≠ 0 → FixMod X N γ j w
 def AllFix (X : GalRep K n) (j : ℕ) (W : Submodule ℚ (Ten ℚ J n)) : Prop :=
   ∀ γ (w : Ten ℤ J n), (fun i => (w i : ℚ)) ∈ W → ∀ N, N ≠ 0 → FixMod X N γ j w
-def OnePrime (X : GalRep K n) : Prop :=
-  ∀ j : ℕ, ∃ W : Submodule ℚ (Ten ℚ (Fin (2 * j)) n), TateAll X j W ∧
-    ∀ p : ℕ, p.Prime → ∀ w, TateAt X p j w → (fun i => (w i : ℚ)) ∈ W
 end
 
 structure CMRep {K : IntermediateField ℚ ℂ} (X : GalRep K (g + g)) (b : Fin (g + g) → Fin g → ℂ) where

@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Lemmas
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part13
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part16

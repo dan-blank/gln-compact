@@ -133,15 +133,5 @@ theorem ab_pair (hG : GalHypS p H0 F ρ) (hV : IsOpen (V : Set F)) :
   · rw [hrep l hl v hv, h0]
     simp
 
-theorem ab_main : Ab_Cut p := by
-  intro X V hV
-  refine ⟨?_, fun h act ab hP hfull => ⟨ab_wt hP, ab_fac X.hyp hV hP.2.2.1 hP.2.2.2.1 hfull, fun N hL b hb => ?_⟩⟩
-  · obtain ⟨h, act, ab, hP, hfull, hc⟩ := ab_pair X.hyp hV
-    obtain ⟨N, hL⟩ := ab_lat X.hyp hV hP hfull
-    exact ⟨h, act, N, ab, hL, hP, hfull, hc⟩
-  · have := ab_mult X.hyp X.unif hV hP hfull hL (-(b : ℤ))
-    rw [if_neg (by omega), if_neg (by omega), Int.cast_neg, Int.cast_natCast] at this
-    exact this
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.OpenSubgroupAbelianisation

@@ -79,8 +79,6 @@ omit [Fintype κ] in
 theorem dp_eq {r} (t : Fin r → Y.A) (a) : Y.dp t a = ∏ s, (((a s).factorial : ℕ) : ℚ_[q])⁻¹ • t s ^ a s := by
   rw [Finset.prod_smul, Amb.dp, Nat.cast_prod, Finset.prod_inv_distrib]
 omit [Fintype κ] in
-theorem dp_zero {r} (t : Fin r → Y.A) : Y.dp t 0 = 1 := by simp [Amb.dp]
-omit [Fintype κ] in
 theorem dp_one {r} (t : Fin r → Y.A) (s) : Y.dp t (Pi.single s 1) = t s := by
   rw [dp_eq, Finset.prod_eq_single s (fun b _ e => by simp [e]) (by simp)]
   simp

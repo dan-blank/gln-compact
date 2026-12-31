@@ -171,6 +171,4 @@ theorem placesOfLargeDegree_holds : PlacesOfLargeDegree := by
     rw [Pi.zero_apply, ← f]
     simp [Matrix.vecMul, dotProduct, eval_finsetSum, PadicComplex.coe_eq, aeval_algebraMap_apply]
 
-theorem placesOfLargeDegree_of (hP : ProPGrothendieck.HyperbolicCurves.CharactersCocyclesFromValues ∧ ProPGrothendieck.HyperbolicCurves.RingLawsAndGerms ∧ ProPGrothendieck.HyperbolicCurves.FX ∧ ProPGrothendieck.HyperbolicCurves.SmallGrowthVanishing ∧ ProPGrothendieck.HyperbolicCurves.FreeLineConnected ∧ ProPGrothendieck.HyperbolicCurves.TT ∧ ProPGrothendieck.HyperbolicCurves.SL ∧ ProPGrothendieck.HyperbolicCurves.RestrictionCompositionFormRules ∧ ProPGrothendieck.HyperbolicCurves.InfiniteZerosVanishing ∧ ProPGrothendieck.HyperbolicCurves.OrderOfZeroOfForms ∧ ProPGrothendieck.HyperbolicCurves.F1 ∧ ProPGrothendieck.HyperbolicCurves.F3 ∧ ProPGrothendieck.HyperbolicCurves.FZ ∧ ProPGrothendieck.HyperbolicCurves.ExistsUnramifiedContinuousMap ∧ ProPGrothendieck.HyperbolicCurves.GaloisActionAndLayers) : ProPGrothendieck.HyperbolicCurves.PlacesOfLargeDegree :=
-  (fun _ => placesOfLargeDegree_holds) hP
 end ProPGrothendieck.HyperbolicCurves

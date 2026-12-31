@@ -74,21 +74,4 @@ theorem exists_good_thickening_through_conjugate (rp : FamiliesDerivationsFromGe
   obtain ⟨r', d1, d2, d3⟩ := w r (integralResiduallyTrivial_of_isSpecializationAt id a1 c1) c3
   obtain ⟨t2, d4⟩ := b3 r' d1 d2
   exact ⟨((id p X σ n ρ0 f).2 t ρ1 a).1 (hasScalarCommutant_of_conj j s), d, ρ, b1, b2, ⟨η, h, b3⟩, (((id p X _ n ρ b1).2 t2 r' d4).2 i).1 ((((id p X _ n α a1).2 t1 r c1).2 i).2.2 r' d1 d3 c2)⟩
-theorem derivation_property_of_familyThickening (an : LogarithmConvergenceBounds) (rp : FamiliesDerivationsFromGenerators) (op : InducedOperatorExists) (kf : InducedOperatorFirstStatement) (ar : RankAtLeastThreeRepresentation) (id : IntegralFamilyIdentityPrinciple) (th : FamilyThickening) (yf : TriangularFamily) (mi : FamilyMinors) : InducedOperatorSecondStatement := by
-  intro p _ X σ n _ _ _ _ si f ν T nt cm o fi
-  obtain ⟨T', o', -, de⟩ := op p X 0 ν nt
-  obtain ⟨ρ0, t, ρ1, ρ2, a1, a2, a3, a4, a5, a6, a7⟩ := yf p X σ n si f
-  obtain ⟨s, d, ρ, b1, b2, -, b3⟩ := exists_good_thickening_through_conjugate rp ar id th (by have := Fintype.card_pos (α := n); simp; omega) a1 a2 a3 a4 a5 0
-  have f1 : HasFiniteImageAtOrigin ρ := fun k l => by
-    rw [show (fun q => ρ q k l 0) = fun q => fromBlocks (si q) 0 0 1 k l 0 from funext fun q => by rw [← a6, b2, Finsupp.mapDomain_zero]]
-    rcases k with k | k <;> rcases l with l | l
-    exacts [fi k l, .const _, .const _, .const _]
-  obtain ⟨O, h⟩ := (rp.2 p X σ n si f).2.2.2.1 fi
-  convert a7 T' (mi p X _ _ ρ0 a1 _ ρ (cw T' ρ) _ b1 b2 (fun q k l I => congrArg (T' · q) (funext fun y => b2 y k l I)) (de _ _ ρ b1 f1) s
-    ((b3.2 _ (de _ _ ρ b1 f1)).1 (kf p X _ _ ρ b1 ν T' nt cm o' f1))) using 1
-  funext q k l I
-  obtain ⟨m, r, φ, c, -, e, -⟩ := ((an p X).2 O.toSubgroup (I.degree + 1) O.isOpen).2.2
-  obtain ⟨x, w⟩ := e _ (h k l I)
-  show T (fun y => si y k l I) q = T' (fun y => si y k l I) q
-  rw [w, o _ r φ c, o' _ r φ c]
 end ProPGrothendieck.SurfaceGroupOuterActions

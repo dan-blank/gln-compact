@@ -88,8 +88,6 @@ theorem tateRescaleHom_bij (c : F) (hc : c ≠ 0) : Function.Bijective (tateResc
 def laθ (c : F) (hc : c ≠ 0) : TT F ‖c‖ ≃+* polyradiusTateAlgebra F 1 (fun _ => (1 : ℝ)) :=
   RingEquiv.ofBijective (tateRescaleHom c) (tateRescaleHom_bij c hc)
 
-theorem laθ_apply (c : F) (hc : c ≠ 0) (f : TT F ‖c‖) : laθ c hc f = tateRescaleHom c f := rfl
-
 def laι (c : F) (hc : c ≠ 0) : TT F ‖c‖ →+* tateGaussField F 1 (fun _ => (1 : ℝ)) :=
   (algebraMap (polyradiusTateAlgebra F 1 (fun _ => (1 : ℝ))) (tateGaussField F 1 (fun _ => (1 : ℝ)))).comp (laθ c hc).toRingHom
 

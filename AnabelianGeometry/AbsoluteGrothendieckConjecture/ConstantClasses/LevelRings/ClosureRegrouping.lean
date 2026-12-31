@@ -37,9 +37,6 @@ theorem lp_P_one : D.lpP n F' 1 := by
 theorem lp_P_sum {ι : Type} (I : Finset ι) (u : ι → IteratedPowerSeries D.K) (hu : ∀ i ∈ I, D.lpP n F' (u i)) :
     D.lpP n F' (∑ i ∈ I, u i) := by
   obtain ⟨S, hS⟩ := D.lp_Psub n F'; exact (hS _).1 (sum_mem fun i hi => (hS _).2 (hu i hi))
-theorem lp_P_pow {f : IteratedPowerSeries D.K} (hf : D.lpP n F' f) (k : ℕ) : D.lpP n F' (f ^ k) := by
-  obtain ⟨S, hS⟩ := D.lp_Psub n F'; exact (hS _).1 (S.pow_mem ((hS _).2 hf) k)
-
 theorem levelComponent_bracket (hF : D.F ≤ F') {t : Fin h → ℤ_[p]} (ht : D.InLevelSublattice n t) : D.lpP n F' (D.br t) :=
   ⟨(D.br_OP_and_ga_eq_one n ht).1.1, fun i j => hF ((D.br_OP_and_ga_eq_one n ht).1.2 i j)⟩
 

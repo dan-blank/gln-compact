@@ -152,9 +152,6 @@ def NearPointStepReduction : Prop := GenusZeroDataExist p → FunAuxiliaryStatem
 
 def U_Top : Prop := GenusZeroDataExist p → EmbeddingStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → FreeModuleSplittingOnSigma p → SplittingOnTorsionTranslates p → BaseChangeStatement p →
   FunAuxiliaryStatement p → IndependenceStatement p → ClassesEqOnTorsionTranslates p
-def Step_Top : Prop := GenusZeroDataExist p → FunAuxiliaryStatement p → IndependenceStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → BaseChangeStatement p → ClassesOfPoint p → EtaExistsUnique p →
-  EtaEmbeddingNaturality p → EtaBoundByIndex p → SenCommutesTwistedEquivariantMap p → StepProperties p
-def Iso_Top : Prop := GenusZeroDataExist p → FunAuxiliaryStatement p → IndependenceStatement p → RestrictionToSigmaRingHom p → ClassesOfPoint p → SenCommutesTwistedEquivariantMap p → KernelClassesInvariant p
 def StepEx_Top : Prop := GenusZeroDataExist p → EmbeddingStatement p → TransportsAndPairsExist p → StepsExist p
 
 end

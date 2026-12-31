@@ -12,24 +12,6 @@ def SurfaceSubgroupFirstProperty : Prop := ∀ (F : Type) [Group F] [Topological
     [TotallyDisconnectedSpace F], IsProPSurfaceGroup₂ p F → ∀ y : F, y ≠ 1 →
     (∀ k : ℕ, 0 < k → y ^ k ≠ 1) ∧ ∃ c : F, Subgroup.centralizer {y} = Cyc c ∧
       Subgroup.normalizer (Cyc y : Set F) = Cyc c ∧ ∀ c' : F, y ∈ Cyc c' → Cyc c' ≤ Cyc c
-def SurjectsOntoZModPSqSquared : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F], IsProPSurfaceGroup₂ p F → ∀ N : Subgroup F, IsClosed (N : Set F) → (¬ ∃ c : F, N ≤ Cyc c) →
-    ∃ t : N →* Multiplicative (ZMod (p ^ 2) × ZMod (p ^ 2)), IsLocallyConstant t ∧ Function.Surjective t
-def SurfaceGroupFreeRankTwoCase : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F], IsProPSurfaceGroup₂ p F → ∀ N : Subgroup F, IsClosed (N : Set F) → (¬ ∃ c : F, N ≤ Cyc c) →
-    ∃ (N' : Subgroup F) (v : Fin 2 → N'), N' ≤ N ∧ IsClosed (N' : Set F) ∧ FreeSys p N' 2 v
-def NoCyclicIndexTwoNoSmallKernelPGL2Map : Prop := ∀ (P : Type) [Group P] [Finite P], IsPGroup p P →
-    ∀ t : P →* Multiplicative (ZMod (p ^ 2) × ZMod (p ^ 2)), Function.Surjective t →
-    (∀ S : Subgroup P, IsCyclic S → 2 < S.index) ∧
-    ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (f : P →* Matrix.ProjGenLinGroup (Fin 2) k),
-      2 < Nat.card f.ker
-def SurfaceSubgroupFourthProperty : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F], IsProPSurfaceGroup₂ p F → ∀ y : F, y ≠ 1 →
-    (∃ (U : Subgroup F) (l : F → ℤ_[p]), IsOpen (U : Set F) ∧ y ∈ U ∧ IsHom p U l ∧ l y ≠ 0) ∧
-    ∀ y' : F, y' ≠ 1 → Subgroup.centralizer {y} ≠ Subgroup.centralizer {y'} →
-      ∃ U : Subgroup F, IsOpen (U : Set F) ∧ y ∈ U ∧ y' ∈ U ∧ ∀ u u' : ℤ_[p],
-        (∀ l : F → ℤ_[p], IsHom p U l → u * l y + u' * l y' = 0) → u = 0 ∧ u' = 0
-
 def IsCappedOrthogonal {F : Type} [Group F] [TopologicalSpace F] {U : Subgroup F} {g n : ℕ} (α β : Fin g → U) (y : Fin n → U)
     (d d' : F) : Prop :=
   ∀ l : F → ℤ_[p], IsHom p U l → (∀ e, l (y e) = 0) →
@@ -73,31 +55,5 @@ def WeightOneFixedVector : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) 
         ∀ (l : F → ℤ_[p]) (φ : ContinuousPadicComplexHoms p V'), AbH p ρ ⊤ l → (∀ u : V', (φ : V' → ℂ_[p]) u = padicIntToComplexPadic p (l u)) →
           ‖Y φ‖ ≤ (p : ℝ) ^ ((k : ℝ) + c) * C / (V'.relIndex S : ℝ)
 
-section
-variable (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
-def θf {d : ℕ} (M : Matrix (Fin (d + 1)) (Fin (d + 1)) K) (j : Fin (d + 1)) : GaussCompletion K d :=
-  ∑ l, gaussCompletionConst K d (M j l) * gaussCompletionVar K d l
-def Emb (M' : Matrix (Fin 2) (Fin 2) K) (M : Matrix (Fin 3) (Fin 3) K) (s : Fin 3 → Fin 2)
-    (e : GaussCompletion K 1 →+* GaussCompletion K 2) : Prop :=
-  Isometry e ∧ (∀ c : K, e (gaussCompletionConst K 1 c) = gaussCompletionConst K 2 c) ∧
-    ∀ a : Fin 2, e (θf K M' a) = ∑ j ∈ Finset.univ.filter (fun j => s j = a), θf K M j
-def Eta (M' : Matrix (Fin 2) (Fin 2) K) (r : Fin 2 → Fin 2 → GaussCompletion K 1) : Prop :=
-  (∀ j k, ∑ l, gaussCompletionVar K 1 l * gaussCompletionPderiv K 1 l (r j k) = - r j k) ∧
-  (∀ j, ∑ k, θf K M' k * r j k = 0) ∧ ∀ k, ∑ j, θf K M' j * r j k = 0
-def Phi (M' : Matrix (Fin 2) (Fin 2) K) (j k : Fin 2) : GaussCompletion K 1 :=
-  (if j = k then (θf K M' j)⁻¹ else 0) - (θf K M' 0 + θf K M' 1)⁻¹
-end
-def EmbeddingStatement : Prop := ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
-    (M' : Matrix (Fin 2) (Fin 2) K), M'.det ≠ 0 →
-    ∃ (M : Matrix (Fin 3) (Fin 3) K) (M'' : Matrix (Fin 2) (Fin 2) K) (e e'' : GaussCompletion K 1 →+* GaussCompletion K 2),
-      M.det ≠ 0 ∧ M''.det ≠ 0 ∧ Emb K M' M ![0, 0, 1] e ∧ Emb K M'' M ![0, 1, 1] e''
-def AssociativityEquationRigidity : Prop := ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (M : Matrix (Fin 3) (Fin 3) K) (M' M'' : Matrix (Fin 2) (Fin 2) K)
-      (e e'' : GaussCompletion K 1 →+* GaussCompletion K 2) (r r'' : Fin 2 → Fin 2 → GaussCompletion K 1)
-      (A B : Fin 3 → Fin 3 → GaussCompletion K 2), M.det ≠ 0 → M'.det ≠ 0 → M''.det ≠ 0 →
-      Emb K M' M ![0, 0, 1] e → Emb K M'' M ![0, 1, 1] e'' → Eta K M' r →
-      (∀ j k, j = 2 ∨ k = 2 → A j k = 0) → (∀ j k, j = 0 ∨ k = 0 → B j k = 0) →
-      (∀ j k : Fin 3, A j k + e (r (![0, 0, 1] j) (![0, 0, 1] k)) = B j k + e'' (r'' (![0, 1, 1] j) (![0, 1, 1] k))) →
-      ∃ h : K, ∀ j k, r j k = gaussCompletionConst K 1 h * Phi K M' j k
 end
 end AbsoluteGrothendieck.DeterminantFactorization

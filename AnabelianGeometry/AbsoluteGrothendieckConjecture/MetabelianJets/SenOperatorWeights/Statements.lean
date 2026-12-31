@@ -45,7 +45,6 @@ def Rel_Cut : Prop := ∀ (X : SurfaceGroupLiftData p) (V : Subgroup X.F), IsOpe
 def ExOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Ab_Cut p → Rel_Cut p → MetabelianModulesExist p
 def LocOf_Cut : Prop := KoszulAnyGenusOfSemisimpleJets p → KoszulWeightMultiplicityOfSemisimpleJets p → Ab_Cut p → Rel_Cut p →
     ∀ X : SurfaceGroupLiftData p, (∀ M : OpenSubgroupAugmentationModule X, SemisimpleOnJets p M.toDat) → HasEigenbasesAtTorsionPoints X
-def TwOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Rel_Cut p → TwistedConjugationAction p
 def ShOf_Cut : Prop := Fun_Cut p → Rel_Cut p → EigenbasisWeightCount p → ClassesStatement p → SeparatedSubgroupShrinking p
 def ReductionToTorsionEigenbases : Prop := (∀ X : SurfaceGroupLiftData p, AugmentationJetsHodgeTate p X.ρ ∨ MetabelianJetsHodgeTate p X.ρ → HasEigenbasesAtTorsionPoints X) → NoNegativeWeightWithLift p →
     ThickLeavesTheorem p ∧ NoNegativeWeightOfMetabelianJets p ∧ AuxiliaryGroupStatement p

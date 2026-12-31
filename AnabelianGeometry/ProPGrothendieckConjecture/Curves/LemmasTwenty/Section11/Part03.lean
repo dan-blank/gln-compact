@@ -226,7 +226,4 @@ theorem exists_killingClassForms_pow_near (lu : SmoothLayersFormModPower) (mp : 
   refine ⟨_, ⟨W, _ ^ p ^ (i + 1), NW, lW.trans (lV.trans u), ⟨NW, kc.pow _, fun a m => ?_⟩, fun j => ⟨(key j).1, mo j (cr j c3.le)
     (((lu p Y T _ D ζ W _ (na j) (cv j) z (sm' j)).2.2.2 _ _ (kc.pow _)).2 _ g (isKummerRoot_pow_prime_pow z kg (i + 1)) (by rw [pow_add, mul_assoc]; exact (hM j).2))⟩⟩, fun j => (key j).2⟩
   rw [MonoidHom.pow_apply, MonoidHom.comp_apply, tN _ m, one_pow]
-theorem g2_of (lu : SmoothLayersFormModPower) (mp : MeanOfTwoForms) (dv : FormDivisionLemma) : G2 := fun q c₀ h₀ =>
-  let ⟨c, h, k⟩ := exists_killingClassForms_pow_near lu mp dv q c₀ h₀
-  ⟨c, h, fun p _ Y T J _ v D ζ r N => k p Y T J v D ζ r N⟩
 end ProPGrothendieck.CurveTowers.T.K

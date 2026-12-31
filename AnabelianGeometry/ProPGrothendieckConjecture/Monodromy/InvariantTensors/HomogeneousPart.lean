@@ -9,7 +9,6 @@ def lp (m : ℕ) (F : MvPowerSeries I k) : MvPolynomial I k := ∑ e ∈ univ.fi
 theorem lp_co (m) (F : MvPowerSeries I k) (e) : (lp m F).coeff e = if e.degree = m then coeff e F else 0 := by
   simp [lp, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finsupp.degree_eq_sum]
 theorem homogeneousPart_isHomogeneous (m) (F : MvPowerSeries I k) : (lp m F).IsHomogeneous m := fun e o => by_contra fun z => o (by ((first | rewrite [lp_co] | erw [lp_co] | simp only [lp_co] | skip); (first | rewrite [if_neg (by rwa [Finsupp.degree_eq_weight_one])] | erw [if_neg (by rwa [Finsupp.degree_eq_weight_one])] | simp only [if_neg (by rwa [Finsupp.degree_eq_weight_one])] | skip); (try with_reducible rfl)))
-theorem leadingForm_eq_eval_homogeneousPart (φ : R →+* MvPowerSeries I k) (m ξ r) : lf φ m ξ r = (lp m (φ r)).eval ξ := by simp [lf, lp, MvPolynomial.eval_monomial, Finsupp.prod_fintype]
 def gr : MvPowerSeries I k →+* PowerSeries (MvPolynomial I k) where
   toFun F := .mk (lp · F)
   map_zero' := by ext; simp [lp_co]

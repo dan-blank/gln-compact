@@ -137,10 +137,6 @@ abbrev QbarSubfield := IntermediateField ℚ Qbar
 
 noncomputable abbrev AbsoluteGalois (k : QbarSubfield) := fixerSubgroup (k : Set Qbar)
 
-def IsResiduePower {p : ℕ} [Fact p.Prime] (e : Qbar →+* PadicAlgCl p) (q : ℕ) (g : RingAut Qbar) :
-    Prop :=
-  ∀ z, ‖e z‖ ≤ 1 → ‖e (g z - z ^ q)‖ < 1
-
 end Galois
 
 structure AbelianScheme (F : Type) [Field F] where
@@ -230,13 +226,5 @@ structure PlaceOver (w : PrimePlace K) where
   above : ∀ z : 𝓞 K, z ∈ w.asIdeal ↔ ‖e ((z : K) : Qbar)‖ < 1
 
 attribute [instance] PlaceOver.prime
-
-def InInertia (w : PrimePlace K) (g : AbsoluteGalois K) : Prop :=
-  ∃ E : PlaceOver w, IsResiduePower E.e 1 g.1
-
-open Classical in
-noncomputable def valueAt {R : Type} [CommRing R] {Y : Scheme} (P : Spec (.of R) ⟶ Y) (U : Y.Opens)
-    (s : Γ(Y, U)) : R :=
-  if h : ⊤ ≤ P ⁻¹ᵁ U then (Scheme.ΓSpecIso (.of R)).hom (P.appLE U ⊤ h s) else 0
 
 end Abc.Arithmetic

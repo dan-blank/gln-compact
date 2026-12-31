@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.BigImage.BigImageOnOpenSubgroups
+import AnabelianGeometry.ProPGrothendieckConjecture.BigImage.WeightsGiveGoodLayers
 import AnabelianGeometry.ProPGrothendieckConjecture.BigImage.BigImageTheorems
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.BigImage.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Frame

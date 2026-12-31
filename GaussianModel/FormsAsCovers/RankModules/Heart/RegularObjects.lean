@@ -91,22 +91,6 @@ theorem mass_le_neg_tilt (a : σ.above (-(π / 2)) E) (b : σ.below (-(π / 2)) 
   unfold margin tilt
   linarith [mul_le_of_le_one_left n (show β ^ 2 ≤ 1 by nlinarith), mul_le_mul_of_nonneg_right hl (rank_nonneg_of_heart h), mul_le_mul_of_nonneg_right s m]
 
-theorem mass_le_neg_delta {t : D → ℝ} (test : IsTest σ t (margin β)) (a : σ.above (-(π / 2)) E) (b : σ.below (-(π / 2)) ((W.T W.last).obj E))
-    (hl : 1 / 4 ≤ l) : margin β * σ.mass E ≤ -(W.tilt l E + t E) := by
-  linarith [mass_le_neg_tilt a b hl, test.le E]
-
-variable (W) in
-theorem exists_regular (h : InHeart σ M) : ∃ N Q, IsExt N M Q ∧ InHeart σ N ∧ W.Regular Q ∧ ∀ l ≥ 1 / 4, 2 * margin β * σ.mass N ≤ -W.tilt l N := by
-  obtain ⟨N, Q, f, g, t, b, a⟩ := W.exists_cut (-(π / 2)) M
-  have n : InHeart σ N := ⟨t.isExt.above₁ h.above (W.above_of_twist a), (W.below_of_twist b).mono (by linarith [two_le_pi])⟩
-  exact ⟨N, Q, t.isExt, n, ⟨t.isExt.below₃ n.below h.below, a⟩, fun _ => mass_le_neg_tilt n.above b⟩
-
-theorem regular_of_semistable {t : D → ℝ} (test : IsTest σ t (margin β)) (hl : 1 / 4 ≤ l) (h : InHeart σ M)
-    (semi : ∀ A B, IsExt A M B → InHeart σ A → InHeart σ B → 0 ≤ W.tilt l A + t A) : W.Regular M := by
-  obtain ⟨N, Q, e, n, q, le⟩ := W.exists_regular h
-  obtain ⟨i⟩ := e.nonempty_iso₂₃ (σ.isZero_of_mass (by nlinarith [le l hl, semi _ _ e n q.heart, test.le N, W.margin_mem.1]))
-  exact ⟨h.below, q.above.of_iso ((W.T W.last).mapIso i.symm)⟩
-
 namespace Good
 open ZeroObject
 variable {B C : W.Good M}
@@ -124,10 +108,6 @@ theorem le_whole (h : W.Regular M) (C : W.Good M) : C ≤ whole h := ⟨C.ι, Ca
 theorem regular (C : W.Good M) (h : W.Regular M) : W.Regular C.obj := h.sub C.tri.isExt C.below (W.above_of_twist C.above)
 
 theorem regular_quot (C : W.Good M) (h : W.Regular M) : W.Regular C.quot := ⟨C.tri.isExt.below₃ C.below h.below, C.above⟩
-
-theorem regular_piece {f : B.obj ⟶ C.obj} {g : C.obj ⟶ E} (t : IsTri f g) (e : f ≫ C.ι = B.ι) : W.Regular E :=
-  have ⟨_, _, o, _⟩ := t.exists_octahedron C.tri (e ▸ B.tri)
-  ⟨t.isExt.below₃ B.below C.below, (o.isExt.map (W.T W.last)).above₁ B.above C.above⟩
 
 theorem mass_le (C : W.Good M) (h : W.Regular M) :
     β ^ 3 * (σ.mass C.obj + σ.mass C.quot) ≤ 3 * Shear.rank σ M + Shear.rank σ ((W.T W.last).obj M) := by
@@ -155,13 +135,6 @@ theorem exists_good {f : A ⟶ M} {g : M ⟶ B} (t : IsTri f g) (a : InHeart σ 
   have h := e'.above₁ b.above (W.above_of_twist C.above)
   exact ⟨C, N, (least C).1 le_rfl, e, ⟨h, (W.below_of_twist n).mono (by linarith [two_le_pi])⟩,
     fun l hl => by linarith [mass_le_neg_tilt h n hl, W.tilt_additive l e]⟩
-
-variable (W) in
-theorem exists_good_le {t : D → ℝ} (test : IsTest σ t (margin β)) (hl : 1 / 4 ≤ l) (e : IsExt A M B) (a : InHeart σ A) (b : InHeart σ B) :
-    ∃ C : W.Good M, W.tilt l C.obj + t C.obj ≤ W.tilt l A + t A := by
-  obtain ⟨f, g, e⟩ := e
-  obtain ⟨C, N, -, e, -, le⟩ := W.exists_good e a b
-  exact ⟨C, by linarith [le l hl, test.additive e, test.le N, mul_nonneg W.margin_mem.1.le (σ.mass_nonneg N)]⟩
 
 end Twists
 end FormsAsCovers.Labels

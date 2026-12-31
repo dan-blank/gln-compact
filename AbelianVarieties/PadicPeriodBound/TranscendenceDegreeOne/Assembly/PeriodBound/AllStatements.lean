@@ -33,7 +33,6 @@ import AbelianVarieties.MumfordTate.TateForms.Heights.TruncatedSeries.Main
 
 namespace TranscendenceDegreeOne.Two
 open TranscendenceDegreeOne.E
-theorem ground : UnitValuesStatement ∧ FamilyBlocksStatement ∧ SinglePlaceStatement ∧ FixedPlaceWindowProperty ∧ FreePointLengthStatement ∧ GeneralPointLengthStatement := ⟨unitValuesStatement_holds, family_blocks_holds, one_complex_place, window_proposition, freePointLengthStatement_holds, lengths_of_values_general_point⟩
 theorem cones.{u} : (MeanIndependentOfCopySet.{u} ∧ OffStatement.{u} ∧ CommutatorBesideFreeSource.{u} ∧ ConstantsTimesColumns.{u} ∧ ShiftedPointFar.{u} ∧ DistanceToMeanNonexpanding.{u} ∧ ColumnShiftStatement.{u} ∧ MeanOfShiftsStatement.{u} ∧ GradedPointExchangeMap.{u} ∧
     MeanStatement.{u} ∧ ConeEndCount.{u}) ∧ PeriodBoundChainProperty ∧ MumfordTateTateForms.LU.BasStmt ∧ BlocksOfFixedPointsAndMeans := ⟨cone_end, chainStmt, MumfordTateTateForms.LU.basStmt, blocks_of_fixed_points_and_means⟩
 theorem regs : PartsDef34 := regsStmt
@@ -49,17 +48,9 @@ theorem lift : NodeLiftStatement := lift_statement_holds
 theorem deep : DeepLevelStatement := deepStmt sideOperationFacts_statement regs lift
 theorem whittakerProperty : WholeJetsIsometricOnLow := whole_jets_isometric_on_low
 theorem bar : ValueAlongCurveStatement := bar_all whittakerProperty whole_jets_laws whole_jets_are_images
-theorem cp : JetTransferStatement := local_values_small_powers
 theorem cut : MumfordTateTateForms.LU.S.TruncationSmallJet ∧ MumfordTateTateForms.LU.S.TruncatedSeriesPolynomial ∧ MumfordTateTateForms.LU.S.TruncationLowPolynomialProperty :=
   cut_and_truncatedSeriesPolynomial_and_low
 theorem ats : AtomsStatement ∧ OrdStmt := ⟨SA.auxiliary_statement_holds₇, SA.order_statement_holds⟩
 theorem smallJetsStatement_holds : SmallJetsStatement := SB.smallJets_of_wholeJetsIsometricOnLow whittakerProperty
 theorem some : TameFramesAlongScalesExist ∧ ScaleDataExist ∧ PtStmt ∧ LocalDataExist₂ := ⟨parts_lemma71, parts_lemma85, point_proposition window_proposition, local_change_of_centre⟩
-theorem all.{u} : (UnitValuesStatement ∧ FamilyBlocksStatement ∧ SinglePlaceStatement ∧ FixedPlaceWindowProperty ∧ FreePointLengthStatement ∧ GeneralPointLengthStatement) ∧
-    ((MeanIndependentOfCopySet.{u} ∧ OffStatement.{u} ∧ CommutatorBesideFreeSource.{u} ∧ ConstantsTimesColumns.{u} ∧ ShiftedPointFar.{u} ∧ DistanceToMeanNonexpanding.{u} ∧ ColumnShiftStatement.{u} ∧ MeanOfShiftsStatement.{u} ∧ GradedPointExchangeMap.{u} ∧
-      MeanStatement.{u} ∧ ConeEndCount.{u}) ∧ PeriodBoundChainProperty ∧ MumfordTateTateForms.LU.BasStmt ∧ BlocksOfFixedPointsAndMeans) ∧ (PartsDef34 ∧ HullPointLaws) ∧
-    (BasicLawsStatement ∧ Ca.CarrierOrthogonalityProperty ∧ MovesAndCarriersStatement ∧ Ca.CarrierOrthogonality ∧ CarrierStatement) ∧ (NodesStatement ∧ NodeLiftStatement ∧ DeepLevelStatement) ∧
-    (WholeJetsIsometricOnLow ∧ ValueAlongCurveStatement ∧ JetTransferStatement ∧ (MumfordTateTateForms.LU.S.TruncationSmallJet ∧ MumfordTateTateForms.LU.S.TruncatedSeriesPolynomial ∧ MumfordTateTateForms.LU.S.TruncationLowPolynomialProperty) ∧ (AtomsStatement ∧ OrdStmt) ∧ SmallJetsStatement) ∧
-    TameFramesAlongScalesExist ∧ ScaleDataExist ∧ PtStmt ∧ LocalDataExist₂ :=
-  ⟨ground, cones, ⟨regs, hull⟩, ⟨sideOperationFacts_statement, more, und, ort, car⟩, ⟨nod, lift, deep⟩, ⟨whittakerProperty, bar, cp, cut, ats, smallJetsStatement_holds⟩, some⟩
 end TranscendenceDegreeOne.Two

@@ -68,30 +68,5 @@ end
 instance instNeZeroPrimePow (p k : ℕ) [Fact p.Prime] : NeZero (p ^ k) :=
   ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
 
-theorem SD_pgroup {Q : Type} [Group Q] (p : ℕ) [Fact p.Prime] (k : ℕ) [Finite Q]
-    (hQ : IsPGroup p Q) : IsPGroup p (functionSemidirect₂ (ZMod (p ^ k)) Q) := by
-  obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp hQ
-  apply IsPGroup.of_card (n := k * p ^ n + n)
-  rw [Nat.card_congr functionSemidirectEquivProd, Nat.card_prod, Nat.card_fun, Nat.card_zmod, hn, pow_add, pow_mul]
-
-theorem ind_crossed {Q M : Type} [Group Q] [DecidableEq Q] [AddCommGroupWithOne M]
-    (a b r : Q) :
-    ((if r = a * b then (1 : M) else 0) - if r = 1 then 1 else 0) =
-      ((if r = a then 1 else 0) - if r = 1 then 1 else 0) +
-        ((if a⁻¹ * r = b then 1 else 0) - if a⁻¹ * r = 1 then 1 else 0) := by
-  have h1 : (a⁻¹ * r = b) ↔ (r = a * b) := inv_mul_eq_iff_eq_mul
-  have h2 : (a⁻¹ * r = 1) ↔ (r = a) := by rw [inv_mul_eq_one, eq_comm]
-  rw [if_congr h1 rfl rfl, if_congr h2 rfl rfl]
-  abel
-
-theorem sum_ite_sub_ite_generator {Q M : Type} [Group Q] [DecidableEq Q] [AddCommGroupWithOne M] {h : ℕ}
-    (c : Fin h → Q) (j : Fin h) (r : Q) :
-    ∑ i, ((if i = j then (if r * (c i)⁻¹ = 1 then (1 : M) else 0) else 0) -
-        (if i = j then (if r = 1 then 1 else 0) else 0)) =
-      (if r = c j then 1 else 0) - (if r = 1 then 1 else 0) := by
-  rw [Finset.sum_eq_single j (fun i _ hij => by simp [hij])
-    (fun hj => absurd (Finset.mem_univ j) hj)]
-  rw [if_pos rfl, if_pos rfl, if_congr mul_inv_eq_one rfl rfl]
-
 end
 end AbsoluteGrothendieck.CrossedHomProP.FiniteQuotientFoxCalculus

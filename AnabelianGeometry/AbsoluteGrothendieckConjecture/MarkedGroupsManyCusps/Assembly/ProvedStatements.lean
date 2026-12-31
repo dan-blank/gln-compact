@@ -1,9 +1,17 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.Assembly.Conclusion
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.Assembly.Reduction
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.Assembly.Tripod
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.FreeBasis.Part01
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.FreeBasis.Part02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.FreeBasis.Part03
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.ActionCoefficients
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.EigenHomomorphismRows
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.StuffleRelation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.ProjectorKernelDimension.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.ProjectorDerivativeVanishing.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.FoxCalculus.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.CuspEigenvectors.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.LengthTwoWordProjection.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusDegreeThree.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.MagnusSeriesIdentities.LengthThreeCoordinates
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroAndOpenSubgroups.Restriction.Main
 namespace AbsoluteGrothendieck.MagnusFoxCusps.Top
 open AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.GenusZeroAndOpenSubgroups AbsoluteGrothendieck.MagnusFoxCusps
@@ -15,17 +23,5 @@ theorem projDerivProjVanishes_holds : ProjDerivProjVanishes p := ProjectorDeriva
 theorem diagonalisableIntegerLengthTwo_holds : DiagonalisableIntegerLengthTwo p :=
   diagonalisableIntegerLengthTwo_of_blocks p (FoxCalculus.existsFoxData_holds p) (DerivativeNaturality.nat_main p) (projDerivProjVanishes_holds p) (LengthTwoWordProjection.g4n_main p) (ReducedMagnusExpansion.g6n_main p)
     (derivTensorSumMarkedBasis_of_anyBasis p (ExistsTypeProjector.surface_generators_free_basis p) (MagnusSeriesIdentities.derivTensorSumAnyBasis_holds p)) (MagnusSeriesIdentities.lengthOneBlockDiagonalisable_holds p) (MagnusSeriesIdentities.derivSymmetricPart_holds p)
-
-theorem propositionAllCuspNumbers_holds : PropositionAllCuspNumbers p :=
-  propositionAllCuspNumbers_of_foxData p (FoxCalculus.existsFoxData_holds p) (CuspTorsionRelations.cuspRelationsAtTorsionPoints_holds p) (LengthTwoWordProjection.g4n_main p) (ReducedMagnusExpansion.g6n_main p)
-
-theorem conditionDOfWCuspidal_of_openSubgroupType (hSch : OpenSubgroupTypeWithCusps p) (hLink : LinkStatement p) : ConditionDOfWCuspidal p :=
-  conditionDOfWCuspidal_of_propositionAllCuspNumbers p hSch (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.restrictionToOpenSubgroup_holds₃ p) hLink (propositionAllCuspNumbers_holds p)
-
-theorem conditionDUnderNoStableClass_of_openSubgroupType (hSch : OpenSubgroupTypeWithCusps p) (hLink : LinkStatement p) : ConditionDUnderNoStableClass p :=
-  conditionDUnderNoStableClass_of_conditionDOfWCuspidal p (conditionDOfWCuspidal_of_openSubgroupType p hSch hLink)
-
-theorem conditionDForTripod_of_openSubgroupType (hSch : OpenSubgroupTypeWithCusps p) (hLink : LinkStatement p) : ConditionDForTripod p :=
-  conditionDForTripod_of_conditionDOfWCuspidal p (conditionDOfWCuspidal_of_openSubgroupType p hSch hLink)
 
 end AbsoluteGrothendieck.MagnusFoxCusps.Top

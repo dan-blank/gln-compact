@@ -70,11 +70,6 @@ theorem cop_mulVec_B (hr : 0 ≤ r) (hG : ∀ i j, isBoundedOnClosedDisc r (G i 
   simp only [Matrix.mulVec, dotProduct]
   exact isBoundedOnClosedDisc_sum hr _ _ fun j _ => isBoundedOnClosedDisc_mul hr (hG i j) (hf j)
 
-theorem cop_L_B (hr : 0 < r) (hE : ∀ i j, isBoundedOnClosedDisc r (E i j)) {v : ι → PowerSeries CC}
-    (hv : ∀ i, isBoundedOnClosedDisc r (v i)) (i : ι) : isBoundedOnClosedDisc r (perturbedDiffOperator l0 E y v i) :=
-  isBoundedOnClosedDisc_add hr.le (isBoundedOnClosedDisc_add hr.le (isBoundedOnClosedDisc_deriv hr (hv i)) (isBoundedOnClosedDisc_mul hr.le (isBoundedOnClosedDisc_C _) (hv i)))
-    (cop_mulVec_B hr.le hE hv i)
-
 theorem cop_unif (hr : 0 ≤ r) (h : ∀ i j, isBoundedOnClosedDisc r (G i j)) : ∃ a : ℝ, 0 ≤ a ∧ ∀ i j, Bd r a (G i j) :=
   ⟨vecGaussNorm r (fun ij : ι × ι => G ij.1 ij.2), vecGaussNorm_nonneg hr,
     fun i j => vecGaussNorm_bd (v := fun ij : ι × ι => G ij.1 ij.2) (fun ij => h ij.1 ij.2) (i, j)⟩

@@ -11,14 +11,6 @@ variable {n : ℕ}
 
 theorem coe_cayley (H : Herm n) : (cayley H : Mat n) = cayleyMat (H : Mat n) := rfl
 
-theorem continuous_cayley : Continuous (cayley (n := n)) := by
-  refine Continuous.subtype_mk ?_ _
-  unfold cayleyMat SymmetricSpaces.cayley
-  refine Continuous.mul (by fun_prop) ?_
-  have hc : Continuous fun H : Herm n => (1 - Complex.I • (H : Mat n)) := by fun_prop
-  simp only [inv_def, Ring.inverse_eq_inv']
-  exact (hc.matrix_det.inv₀ det_one_sub_ne_zero).smul hc.matrix_adjugate
-
 theorem one_add_cayley (H : Herm n) :
     1 + (cayley H : Mat n) = (2 : ℂ) • (1 - Complex.I • (H : Mat n))⁻¹ := by
   have hB := (det_one_sub_ne_zero H).isUnit
@@ -26,36 +18,9 @@ theorem one_add_cayley (H : Herm n) :
   conv_lhs => enter [1]; rw [← mul_nonsing_inv _ hB]
   rw [← add_mul, sub_add_add_cancel, add_mul, one_mul, two_smul]
 
-private theorem one_sub_cayley (H : Herm n) :
-    1 - (cayley H : Mat n) =
-      ((-2 * Complex.I) • (H : Mat n)) * (1 - Complex.I • (H : Mat n))⁻¹ := by
-  have hB := (det_one_sub_ne_zero H).isUnit
-  rw [coe_cayley, cayleyMat, SymmetricSpaces.cayley]
-  conv_lhs => enter [1]; rw [← mul_nonsing_inv _ hB]
-  rw [← sub_mul]
-  congr 1
-  module
-
 theorem det_one_add_cayley_ne_zero (H : Herm n) : (1 + (cayley H : Mat n)).det ≠ 0 := by
   rw [one_add_cayley, det_smul, det_nonsing_inv, Ring.inverse_eq_inv']
   exact mul_ne_zero (pow_ne_zero _ two_ne_zero) (inv_ne_zero (det_one_sub_ne_zero H))
-
-private theorem cayleyInvMat_cayley (H : Herm n) : cayleyInvMat (cayley H : Mat n) = H := by
-  have hB := (det_one_sub_ne_zero H).isUnit
-  have hinv : (1 + (cayley H : Mat n))⁻¹ = (2⁻¹ : ℂ) • (1 - Complex.I • (H : Mat n)) := by
-    apply inv_eq_right_inv
-    rw [one_add_cayley, smul_mul_smul_comm, nonsing_inv_mul _ hB]
-    simp
-  rw [cayleyInvMat, hinv, one_sub_cayley, mul_smul_comm, mul_assoc, nonsing_inv_mul _ hB, mul_one,
-    smul_smul, smul_smul]
-  have : Complex.I * 2⁻¹ * (-2 * Complex.I) = 1 := by
-    linear_combination (-1 : ℂ) * Complex.I_mul_I
-  rw [this, one_smul]
-
-theorem cayley_injective : Function.Injective (cayley (n := n)) := by
-  intro H K h
-  apply Subtype.ext
-  rw [← cayleyInvMat_cayley H, h, cayleyInvMat_cayley]
 
 theorem isHermitian_cayleyInvMat (U : unitaryGroup (Fin n) ℂ) (hU : (1 + (U : Mat n)).det ≠ 0) :
     (cayleyInvMat (U : Mat n)).IsHermitian := by

@@ -1,5 +1,4 @@
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Statements.PeriodBound.FamiliesAndPlaces
-import AbelianVarieties.PadicPeriodBound.ConeSystems.ConesExist
 
 open Filter Topology Matrix Fintype NumberField
 open scoped NNReal Kronecker

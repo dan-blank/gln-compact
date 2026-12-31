@@ -13,8 +13,6 @@ open NormedSpace IntermediateField Filter ProPGrothendieck.SenTheoryCharts ProPG
 open scoped Pointwise
 section
 variable {p : ℕ} [Fact p.Prime] {X : ClosedCurveField p} {c : AnnulusChart X} (M : CompletedChartRing c) (ev : PlaceValuesAndConjugacy) (hp : p ≠ 2)
-theorem ge_act {s : c.G} (hs : s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃) (W : c.Y) (a : M.A) : M.e ⟨s.1 • W.1, smul_mem_Y_of_mem_G s.2 W.2⟩ (s • a) = M.e W a := by
-  rw [M.eq s W _ a rfl, res_eq_one_iff_fixes_Cs.2 hs]; exact one_smul (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicAbsGaloisGroup p) _
 theorem ge_k {s : c.G} (hs : s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃) (z : ℂ_[p]) : s • M.k z = M.k z := by
   rw [M.k_act (fun _ hs _ m => smul_mem_Y_of_mem_G hs m), res_eq_one_iff_fixes_Cs.2 hs]
   exact congrArg M.k (one_smul (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal.padicAbsGaloisGroup p) _)

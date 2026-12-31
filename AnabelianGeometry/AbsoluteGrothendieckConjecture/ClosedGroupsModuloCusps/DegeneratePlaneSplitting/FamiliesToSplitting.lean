@@ -136,7 +136,5 @@ theorem plane_splitting_of_families_exist (hBd : Bd_Cut p) (h0 : DegeneratePlane
   · exact h0 X M z s H b hO g α β y cu hM hC hcu hTh hor hγ r hG hD
   · exact h1 X M z s H b hO g α β y cu hM hC hcu hTh hor hγ r hG hD
 
-theorem families_to_splitting_holds (p : ℕ) [Fact p.Prime] : Fin_Cut p := fun _ => plane_splitting_of_families_exist
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceClasses.DegeneratePlaneSplitting

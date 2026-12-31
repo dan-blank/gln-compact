@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Rigidity.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DescentSteps
 
 noncomputable section
 namespace ProPGrothendieck.AbsoluteGenusZero

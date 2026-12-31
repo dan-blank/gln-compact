@@ -45,9 +45,4 @@ theorem sum_zero_orders_le_rank (lm : SimpleZerosLiftsValues) (sp : ZeroSplits) 
   exact card_simple_zeros_le_rank (d := fun y => d' (finSigmaFinEquiv.symm y).1 (finSigmaFinEquiv.symm y).2) p2
     (fun y => ⟨((lm p X p2 A).1 _ _).1 (m1 _ _ ▸ zero_family_single (z' _) _), fun y' s m W a a' => finSigmaFinEquiv.symm.injective (inj _ _ s m W a a')⟩) ev
 omit p2 nb z
-theorem zeroCountUpperBound_holds_of (lm : SimpleZerosLiftsValues) (sp : ZeroSplits) : ZeroCountUpperBound := by
-  intro p hp X p2 A e r c hy _ ev he _ k d μ zm
-  obtain ⟨D, le, nb⟩ := exists_level_base_point_free p2 hy
-  obtain ⟨k₁, d₁, f, z₁, -, s₁⟩ := ((lm p X p2 A).2 D le).1 e k d μ 0 _ zm (hom_indicator_of_le he le) (by rw [pow_zero, one_smul])
-  exact Nat.le_of_mul_le_mul_right (s₁.ge.trans (sum_zero_orders_le_rank p2 nb z₁ lm sp ((ev_holds p X p2 A).2 r c D ev le))) (Nat.pos_of_ne_zero ((levelsRanksParameters_holds p X p2 A).2.1 D le).2.2.2.1)
 end ProPGrothendieck.CurvesOverTowers

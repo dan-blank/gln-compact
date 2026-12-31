@@ -183,36 +183,5 @@ theorem folner_ord {n : ℕ} (e : (Fin n → ℤ) → LengthPreservingMonotoneMa
   have := all univ
   rwa [Finset.univ_sum_single, card_univ, Fintype.card_fin] at this
 
-theorem spanGoal : SpanGoal := by
-  intro 𝒰 T _ N _ U W _ Φ Ψ n e ϱ ϱ' x inf add e0 hϱ ui fx le
-  have key : ∀ A : ℝ≥0, Φ.fil ((U.lim x).clip A) = Ψ.fil ((U.lim x).clip A) := fun A => by
-    have cc : ∀ j, ((x j).clip A).clip A = (x j).clip A := fun j => Fil.ext (funext fun a => by
-      simp only [Fil.step_clip_eq_ite]; split_ifs <;> rfl)
-    choose κ h₁ h₂ using fun j => folner_ord (e j) (inf j) (add j) (e0 j) (cc j) (ϱ' j) (ϱ j)
-    have up : Fil.UniformlySquareIntegrable 𝒰 fun j => (x j).clip A := .of_bounded A (.of_forall cc)
-    have nr : ∀ ε > 0, ∀ᶠ j in (𝒰 : Filter ℕ), dist (κ j) ((x j).clip A) ≤ ε := fun ε hε => (fx ε hε).mono fun j h =>
-      h₁ j ε fun a ha => by
-        rw [show (e j a).fil ((x j).clip A) = ((e j a).fil (x j)).clip A from Fil.mapVal_clip_comm _ _ _ _ _]
-        exact ((Fil.lipschitzWith_one_clip A).dist_le_mul _ _).trans (by simpa using h a ha)
-    have uκ : Fil.UniformlySquareIntegrable 𝒰 κ := .of_near fun ε hε => ⟨_, up, nr ε hε⟩
-    have e₁ : U.lim κ = (U.lim x).clip A := by
-      rw [← U.lim_clip ui]
-      exact eq_of_forall_dist_le fun ε hε => le_of_tendsto (U.tendsto_dist uκ up) (nr ε hε)
-    have ht : Tendsto (fun j => (n : ℝ) * (ϱ j * (2 * A / (ϱ' j + 1)))) 𝒰 (𝓝 0) := by
-      refine squeeze_zero (fun j => by positivity) (fun j => ?_) (by simpa using hϱ.const_mul (n * (2 * (A : ℝ))))
-      rw [show (n : ℝ) * (ϱ j * (2 * A / (ϱ' j + 1))) = n * (2 * A) * (ϱ j / (ϱ' j + 1)) by ring]
-      gcongr; linarith
-    obtain ⟨uz, e₂⟩ := U.lim_addConst uκ ht
-    rw [Fil.addConst_zero] at e₂
-    have an : ∀ y : ∀ j, Fil (T j), Antitone fun b => U.cls fun j => (y j).step b :=
-      fun y _ _ h => OrderHomClass.mono U.cls fun j => (y j).anti h
-    refine Fil.ext (funext fun a => eq_of_le_of_val_le ?_ (by rw [LengthPreservingMonotoneMap.fil_step, LengthPreservingMonotoneMap.fil_step, Φ.hv, Ψ.hv]))
-    rw [LengthPreservingMonotoneMap.fil_step, LengthPreservingMonotoneMap.fil_step, ← e₁]
-    conv_rhs => rw [← e₂]
-    rw [U.lim_step uκ, U.lim_step uz, map_biInf Φ.f.monotone Φ.hv (an _), map_biInf Ψ.f.monotone Ψ.hv (an _)]
-    exact iInf₂_mono fun b _ => le _ _ fun j a ha => h₂ j a ha b
-  exact tendsto_nhds_unique ((Φ.lip.continuous.tendsto _).comp (Fil.tendsto_clip _))
-    (((Ψ.lip.continuous.tendsto _).comp (Fil.tendsto_clip _)).congr fun A => (key A).symm)
-
 end Gr
 end HeightLimitLattices

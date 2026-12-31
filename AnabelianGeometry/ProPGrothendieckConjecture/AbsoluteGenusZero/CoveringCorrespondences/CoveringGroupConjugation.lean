@@ -1,7 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.ConstantAutomorphismStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.GroupGenus
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.MapSubspace
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.ConjugationByMap
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DescentSteps
 
 noncomputable section
 namespace ProPGrothendieck.AbsoluteGenusZero.N
@@ -28,9 +28,6 @@ theorem IsCyclicCoveringOfLine.tr : Transcendental (Qb p) u := fun a => by
   have t := h.2.2.1.2.1
   rw [trdeg_eq_zero] at t
   exact zero_ne_one t
-theorem IsCyclicCoveringOfLine.cont : Continuous π := have := h.alg
-  continuous_to_galoisGroup_of_eventually_eq _ fun t z => (eventually_algEquiv_apply_eq₂ t (algebraMap (Qb p) F z)).mono fun s e => (algebraMap (Qb p) F).injective (by rw [← h.2.2.2.1, ← h.2.2.2.1, e])
-theorem IsCyclicCoveringOfLine.fix (γ : GaloisGroupOverLine k u) {c : Qb p} (o : c ∈ k) : π γ c = c := (algebraMap (Qb p) F).injective ((h.2.2.2.1 γ c).symm.trans (coveringGroup_apply_algebraMap γ ⟨c, o⟩))
 theorem IsCyclicCoveringOfLine.pw (γ : GaloisGroupOverLine k u) : ∃ a : ℕ, γ y = (d ^ a) y ∧ ∃ c : k, γ y = algebraMap (Qb p) F c * y := by
   obtain ⟨-, -, -, -, -, y0, ym, ζ, z, e⟩ := h
   have : NeZero (p ^ (m + 1)) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
@@ -46,7 +43,6 @@ theorem IsCyclicCoveringOfLine.keep (γ : GaloisGroupOverLine k u) {z : F} (o : 
   refine (adjoin_le_iff (T := ((Qb p)⟮u, y⟯.toSubfield.comap γ.toRingEquiv.toRingHom).toIntermediateField fun c => show γ _ ∈ (Qb p)⟮u, y⟯ from (h.2.2.2.1 γ c).symm ▸ IntermediateField.algebraMap_mem _ _)).2
     (Set.pair_subset (show γ u ∈ (Qb p)⟮u, y⟯ from (coveringGroup_apply_coordinate γ).symm ▸ subset_adjoin _ _ (.inl rfl)) (show γ y ∈ (Qb p)⟮u, y⟯ from e ▸ mul_mem (IntermediateField.algebraMap_mem _ _) (subset_adjoin _ _ (.inr rfl)))) o
 variable [IsAlgClosed F]
-theorem IsCyclicCoveringOfLine.gal : IsGalois k⟮u⟯ F := have := h.alg; have : CharZero k := algebraRat.charZero k; isGalois_of_isAlgClosed_of_charZero _
 theorem IsCyclicCoveringOfLine.cj (γ : GaloisGroupOverLine k u) : ∃ r : Ge (Qb p)⟮u, y⟯ →* Ge (Qb p)⟮u, y⟯, Continuous r ∧ Function.Surjective r ∧ (∀ s z, γ ((r s).1 z) = s.1 (γ z)) ∧ (∀ s ∈ MaxProPUnramifiedKernel (Qb p)⟮u, y⟯ ∅ p, r s ∈ MaxProPUnramifiedKernel (Qb p)⟮u, y⟯ ∅ p) ∧
     ∀ (R : Type) (l l' : Ge (Qb p)⟮u, y⟯ → R), CarriesFunctionTo γ l l' ↔ l' = l ∘ r := by
   obtain ⟨r, a, b, c, -⟩ := homsConstantFieldExtension_of completeCurveMapsFreeValues_holds p (Qb p) F F (π γ).toRingEquiv.toRingHom γ.toRingEquiv.toRingHom _ _ (h.2.2.2.1 γ) h.2.2.1 h.2.2.1
@@ -54,16 +50,4 @@ theorem IsCyclicCoveringOfLine.cj (γ : GaloisGroupOverLine k u) : ∃ r : Ge (Q
   refine ⟨r, a, b, c, map_mem_maxProPUnramifiedKernel (π γ).toRingEquiv.toRingHom _ p (h.2.2.2.1 γ) _ _ r a b c, fun R l l' => ⟨fun o => funext fun v => o _ v fun z => (c v z).symm, ?_⟩⟩
   rintro rfl s v e
   exact congrArg l (Subtype.ext (AlgEquiv.ext fun z => γ.injective ((c v z).trans (e z))))
-theorem IsCyclicCoveringOfLine.opn (v : ∀ σ : padicAbsGaloisGroup p, (∀ c ∈ k, σ c = c) → ∃ γ, π γ = σ) {N : Set (GaloisGroupOverLine k u)} (n : N ∈ nhds 1) : ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ ∀ σ ∈ U, ∃ γ ∈ N, π γ = σ := by
-  have := h.gal
-  have := h.2.1
-  obtain ⟨N', s, o, i⟩ := mem_nhds_iff.1 n
-  obtain ⟨O, t⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o i
-  have r : k.fixingSubgroup ≤ π.range := fun σ o => v σ fun c e => o ⟨c, e⟩
-  have : (O.toSubgroup.map π).FiniteIndex := ⟨by
-    have := O.toSubgroup.quotient_finite_of_isOpen O.isOpen'
-    have := k.fixingSubgroup.quotient_finite_of_isOpen k.fixingSubgroup_isOpen
-    rw [Subgroup.index_map]
-    exact mul_ne_zero (ne_zero_of_dvd_ne_zero Subgroup.index_ne_zero_of_finite (Subgroup.index_dvd_of_le le_sup_left)) (ne_zero_of_dvd_ne_zero Subgroup.index_ne_zero_of_finite (Subgroup.index_dvd_of_le r))⟩
-  exact ⟨_, (O.toSubgroup.map π).isOpen_of_isClosed_of_finiteIndex (h.cont.isClosedMap _ (O.toSubgroup.isClosed_of_isOpen O.isOpen')), fun σ ⟨γ, a, e⟩ => ⟨γ, s (t a), e⟩⟩
 end ProPGrothendieck.AbsoluteGenusZero.N

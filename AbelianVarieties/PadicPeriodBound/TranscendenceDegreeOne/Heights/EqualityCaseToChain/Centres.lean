@@ -9,31 +9,6 @@ namespace TranscendenceDegreeOne.E.FC
 open AbcFoundations HeightLimitLattices PeriodBoundConeSystems JetModuleSystems Classical
 open JetModuleSystems.S MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw Rc Cx Cx.Pt MumfordTateTateForms.LU.S
 
-theorem sec (hS : TruncatedSeriesAuxProperty) (hV : ValuesAtPointStatement) : AllF fun {_ n g} Φ K _ _ => ∀ (p d δ B : ℕ) [Fact p.Prime] (io : ℂ →+* ℂ_[p]) z x (e : TensorCoordinates₂ g δ ℤ) (i : Fin n)
-    (U : Submodule (Φ.Kx io K z x) (TensorCoordinates₂ g δ (Φ.Kx io K z x))), z ∈ Φ.T → Φ.fld z ≤ K → Φ.PointDegOne io K z x → Transcendental ℚ (x i) → (∀ t, Φ.deRhamFormOfTensor e t z ∈ K) →
-    (fun s => Φ.val io z x (Φ.deRhamFormOfTensor e s)) ∈ Submodule.span ℂ_[p] ((fun w s => (w s : ℂ_[p])) '' (U : Set (TensorCoordinates₂ g δ (Φ.Kx io K z x)))) →
-    ∃ (m C : ℕ) (c : Fin d × Fin (Module.finrank (Φ.Kx io K z x) U) → ℂ_[p]) (φ : RegK Φ K →+* ℂ_[p]), (∀ f, φ f = Φ.val io z x (ext Φ f)) ∧
-      (∀ i, ‖x i‖ ≤ 1 ∧ Φ.val io z x (ext Φ (yy Φ i)) = x i) ∧ (∀ a, c a ∈ closure (io '' K)) ∧ ∀ᶠ κ : ℕ in atTop, ∀ M, C * (M + 1) * Nat.log 2 (M + 2) ≤ κ ^ B →
-      ∃ (w : Fin m → _) (S : (Uz δ).σ g δ → _ → _) (T : _ → _), Rat Φ K io φ (C * κ ^ B) w ∧ (∀ α a, Low (κ ^ 5) (S α a)) ∧ (∀ α, Shows d x w {i} (∑ a, c a • zi _ (S α a)) (T α)) ∧
-        ∀ α (β : Fin n →₀ ℕ), β.degree < M → (T α).coeff β = MvPowerSeries.coeff β
-          (tn (S := PadicSeriesRing p n) (fun t β => Φ.val io z x (ext Φ (dy Φ β fun τ => Φ.deRhamFormOfTensor e t τ)) / (∏ i, (β i).factorial : ℕ)) α) := by
-  intro K₀ n g l _ Φ K hF hK fin ee p d δ B _ io z x e i U zT zK pt tr eK mem
-  obtain ⟨-, x1, -, φ₀, hφ, -⟩ := hV K₀ n g l Φ K hF hK fin ee p io z x zT zK ⟨pt.1, pt.2.1, pt.2.2.1, pt.2.2.2.trans_ne one_ne_zero⟩
-  have fe : ∀ t, MumfordTateTateForms.LU.S.fl Φ (fun s => (2 * Real.pi * Complex.I : ℂ) ^ δ * e s) t = Φ.deRhamFormOfTensor e t := fun t => funext fun τ => by
-    simp only [MumfordTateTateForms.LU.S.fl, deRhamFormOfTensor, MumfordTateTateForms.slotwiseTensorAction, Finset.mul_sum, mul_left_comm]
-  obtain ⟨m, Cs, cc, hcc, hsec⟩ := hS K₀ n g l Φ K hF hK fin ee p δ io ⟨z, x, i, _, φ₀, fun i => ⟨_, zK (le_sup_right (α := IntermediateField ℚ ℂ)
-    (IntermediateField.subset_adjoin _ _ (.inr ⟨i, rfl⟩)))⟩, U, ⟨zT, zK, pt, tr⟩, ⟨fun f => (hφ f).2.1, fun _ => rfl, fun t => by rw [fe]; exact eK t⟩, by simpa only [fe] using mem⟩ d B
-  simp only [fe] at hsec
-  choose tα htα using exists_tensor_coordinate_eq (g := g) (δ := δ)
-  refine ⟨m, Cs, cc, φ₀, fun f => (hφ f).2.1, fun i => ⟨x1 i, (hφ ⟨_, Subring.subset_closure (.inl (Subring.subset_closure (.inr ⟨i, rfl⟩)))⟩).2.1.symm.trans
-    ((hφ _).2.2.2 i rfl)⟩, hcc, hsec.mono fun κ h M l => ?_⟩
-  obtain ⟨w, rt, h⟩ := h M l
-  choose S T lo sh hT using h
-  refine ⟨w, _, _, rt, fun α => lo (tα α), fun α => sh (tα α), fun α β h => ?_⟩
-  refine (hT _ β h).trans (Eq.trans ?_ (congrArg (MvPowerSeries.coeff β) (htα α (PadicSeriesRing p n) _)).symm)
-  refine (eq_div_of_mul_eq (Nat.cast_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun _ _ => Nat.factorial_ne_zero _)) ?_)
-  rw [val_iteratedDerivative_eq_tsum hF io zT x (fe _ ▸ flatSection_mem_analytic hF _ _)]; exact mul_comm _ _
-
 section
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K] {A : Arith} {l k δ : ℕ} {Ax : Type} [Fintype Ax]
   [DecidableEq Ax] {p : ℕ} [Fact p.Prime] {c : Cx A Φ K l k δ Ax} (s : Bse c p) {J : Type} [Fintype J] (U : Fin ((card (Fin n) + 2) * (3 * s.b + 1) + 3) ↪ Ax) (C : ℕ)
@@ -162,11 +137,5 @@ theorem cutTail (hP : TruncatedSeriesPolynomial) (hM : GeneratorAndPrimePowerEle
       refine ⟨_, ⟨d, (c.X j).le d.2⟩, fun u => (Nat.mul_le_mul_right _ (Nat.mul_le_mul (Nat.mul_le_mul_right _ aC.1) (n₁ u))).trans n₇, by rwa [e], fun u β => ?_⟩
       obtain ⟨f, h₁, h₂⟩ := h (MvPowerSeries.coeff β (v₁ u)) ((c₁ u).imp (fun h => by rw [h, map_zero]) fun ⟨y, h⟩ => ⟨y, β, by rw [h]; rfl⟩)
       exact ⟨⟨f, (c.X j).le f.2⟩, List.forall_mem_cons.2 ⟨⟨d.2, (h₂ _ _).1⟩, List.forall_mem_singleton.2 ⟨f.2, (h₂ _ _).2⟩⟩, by rwa [e, e]⟩
-
-theorem _root_.TranscendenceDegreeOne.E.tieToChainCutStatement_holds : TieToChainCutStatement := fun hS hP hM hO hV K₀ n g l _ Φ K hF hK fin ee _ p k δ E b _ io z x e i U zT zK pt tr eK mem => by
-  obtain ⟨m, Cs, cc, φ₀, hφ, x1, hcc, hsec⟩ := sec hS hV K₀ n g l Φ K hF hK fin ee p (2 * k) δ (E * 17) io z x e i U zT zK pt tr eK mem
-  obtain ⟨m', h⟩ := cutTail hP hM hO K₀ n g l Φ K hF hK fin ee p k δ E b io z x e i _ m Cs cc φ₀ (fun _ _ => True) ⟨pt.1, pt.2.1, pt.2.2.1, pt.2.2.2.trans_ne one_ne_zero⟩ hφ x1 hcc
-    (hsec.mono fun κ h M u => (h M u).imp fun _ h => h.imp fun _ h => h.imp fun _ h => ⟨trivial, h⟩)
-  exact ⟨m', fun A Ax _ _ c s W hE hb hi ov dj hf => (h A Ax c s W hE hb hi ov dj hf).imp fun χ h => h.1.trans (by simp)⟩
 
 end TranscendenceDegreeOne.E.FC

@@ -56,9 +56,4 @@ theorem sh_holds : ShrinkingClaim := by
       (Subgroup.mem_sup_right ⟨N.mul_mem (N.inv_mem hnN) hn', hnw⟩)
   exact mem_of_superset ((B.isOpen_of_isClosed_of_finiteIndex clB).mem_nhds B.one_mem) sub
 
-theorem sh_of : ShrinkingClaim := sh_holds
-
-theorem sh_member : (((⊥ : Subgroup Unit) : Set Unit) ∩ Set.univ) * (((⊤ : Subgroup Unit) : Set Unit) ∩ Set.univ) ∈ 𝓝 (1 : Unit) :=
-  haveI : Pf Unit := {}
-  sh_holds Unit ⊤ ⊥ Set.univ isClosed_univ (isClosed_discrete _) inferInstance univ_mem (by simp)
 end ProPGrothendieck.MotivicMarkedExtensions

@@ -28,18 +28,8 @@ theorem resH_apply (f : PS 1 CC) : restrictionRingHom₂ f = res f := (res_eq_tw
 theorem res_mul₂ (f g : PS 1 CC) : res (f * g) = res f * res g := by
   simp only [← resH_apply, map_mul]
 
-theorem res_add₂ (f g : PS 1 CC) : res (f + g) = res f + res g := by
-  simp only [← resH_apply, map_add]
-
-theorem res_sub₂ (f g : PS 1 CC) : res (f - g) = res f - res g := by
-  simp only [← resH_apply, map_sub]
-
 theorem res_sum₂ {ι : Type} (s : Finset ι) (f : ι → PS 1 CC) : res (∑ a ∈ s, f a) = ∑ a ∈ s, res (f a) := by
   simp only [← resH_apply, map_sum]
-
-theorem res_one₂ : res (1 : PS 1 CC) = 1 := by rw [← resH_apply, map_one]
-
-theorem res_zero₂ : res (0 : PS 1 CC) = 0 := by rw [← resH_apply, map_zero]
 
 theorem res_res₂ (f : PS 1 CC) : res (res f) = res f := by
   ext I; rw [coeff_res_apply_ite, coeff_res_apply_ite]; split_ifs <;> rfl

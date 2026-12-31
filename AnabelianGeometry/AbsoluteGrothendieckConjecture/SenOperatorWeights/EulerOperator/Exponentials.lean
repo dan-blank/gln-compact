@@ -32,10 +32,6 @@ theorem seriesEuler_zero (w : Fin (m + 1) → ℤ) : WeightedEulerOperator w (0 
   ext I
   simp [coeff_seriesEuler]
 
-theorem seriesEuler_neg (w : Fin (m + 1) → ℤ) (f : PS m CC) : WeightedEulerOperator w (-f) = -WeightedEulerOperator w f := by
-  ext I
-  simp [coeff_seriesEuler]
-
 theorem seriesEuler_sub (w : Fin (m + 1) → ℤ) (f g : PS m CC) : WeightedEulerOperator w (f - g) = WeightedEulerOperator w f - WeightedEulerOperator w g := by
   ext I
   simp only [coeff_seriesEuler, map_sub, mul_sub]
@@ -77,8 +73,6 @@ def seriesEulerDerivation (w : Fin (m + 1) → ℤ) : Derivation CC (PS m CC) (P
     show WeightedEulerOperator w (f * g) = f • WeightedEulerOperator w g + g • WeightedEulerOperator w f
     rw [seriesEuler_mul, smul_eq_mul, smul_eq_mul]
     ring
-
-theorem EuD_apply (w : Fin (m + 1) → ℤ) (f : PS m CC) : seriesEulerDerivation w f = WeightedEulerOperator w f := rfl
 
 theorem seriesEuler_sum {ι : Type} (w : Fin (m + 1) → ℤ) (s : Finset ι) (f : ι → PS m CC) :
     WeightedEulerOperator w (∑ j ∈ s, f j) = ∑ j ∈ s, WeightedEulerOperator w (f j) := map_sum (seriesEulerDerivation w) f s

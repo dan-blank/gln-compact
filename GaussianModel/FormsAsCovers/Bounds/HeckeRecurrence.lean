@@ -70,28 +70,4 @@ theorem exists_satisfiesRecurrence_le (unit : ∀ z ∈ s, ‖z‖ ≤ 1) (mult 
   · linarith [j.cast_nonneg (α := ℝ)]
   · simpa using mult z
 
-theorem exists_recurrence_bound (unit : ∀ z ∈ s, ‖z‖ ≤ 1) (mult : ∀ z, s.count z ≤ m + 1) :
-    ∃ c : ℝ, ∀ {ι : Type*} (l : Filter ι) (u : ι → ℕ → ℂ) (a : ι → ℝ), 0 ≤ a → (∀ i, ∀ j < s.card, ‖u i j‖ ≤ a i) →
-      (∀ j, Tendsto (fun i => (withRoots s).sum fun k h => h * u i (j + k)) l (𝓝 0)) →
-        ∀ j : ℕ, ∀ ε > 0, ∀ᶠ i in l, ‖u i j‖ ≤ c * (j + 1) ^ m * a i + ε := by
-  obtain ⟨c, hc⟩ := exists_satisfiesRecurrence_le unit mult
-  refine ⟨c, fun l u a p first lim j ε pos => ?_⟩
-  let L (i) : ℂ[X] →ₗ[ℂ] ℂ := lsum fun k => .mulRight ℂ (u i k)
-  have mono (i k z) : L i (monomial k z) = z * u i k := by simp [L]
-  have pow (i k) : L i (X ^ k) = u i k := by rw [X_pow_eq_monomial, mono, one_mul]
-  have monic : (withRoots s).Monic := monic_multiset_prod_of_monic _ _ fun z _ => monic_X_sub_C z
-  have null (q) : Tendsto (fun i => L i (withRoots s * q)) l (𝓝 0) := by
-    induction q using Polynomial.induction_on' with
-    | add p q x y => simpa [mul_add] using x.add y
-    | monomial j z =>
-      refine (zero_mul z ▸ (lim j).mul_const z).congr fun i => ?_
-      conv_rhs => rw [← (withRoots s).sum_monomial_eq]
-      simp only [Polynomial.sum, Finset.sum_mul, map_sum, monomial_mul_monomial, mono, add_comm j, mul_right_comm]
-  filter_upwards [(null (X ^ j /ₘ withRoots s)).norm.eventually_le_const (u := ε) (by simpa)] with i small
-  rw [← pow, ← modByMonic_add_div (X ^ j) (withRoots s), map_add]
-  refine norm_add_le_of_le (hc (L i ∘ₗ modByMonicHom (withRoots s)) (a i) ⟨p i, fun q => ?_, fun k lt => ?_⟩ j) small
-  · simp [(modByMonic_eq_zero_iff_dvd monic).2 (dvd_mul_left _ q)]
-  · rw [LinearMap.comp_apply, modByMonicHom_apply, (modByMonic_eq_self_iff monic).2 (degree_lt_degree (by simpa [withRoots])), pow]
-    exact first i k lt
-
 end FormsAsCovers.Bound

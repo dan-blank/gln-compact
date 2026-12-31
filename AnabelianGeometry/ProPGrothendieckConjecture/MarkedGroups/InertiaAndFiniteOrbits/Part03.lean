@@ -69,7 +69,6 @@ set_option linter.unusedSectionVars false
 theorem continuous_mulAut_conj₆ (f : Q) : Continuous (MulAut.conj f) := (continuous_const.mul continuous_id).mul continuous_const
 theorem conjSubgroup_procyclic_eq (f c : Q) : cj f (Cyc c) = Cyc (f * c * f⁻¹) := procyclic_map_of_continuous (MulAut.conj f).toMonoidHom (continuous_mulAut_conj₆ f) c
 theorem normal_of_isOpenCharacteristicSubgroup (h : IsOpenCharacteristicSubgroup N) : N.Normal := ⟨fun u m f => h.2 (MulAut.conj f) (continuous_mulAut_conj₆ f) u m⟩
-theorem isOpenCharacteristicSubgroup_inf {M : Subgroup Q} (h : IsOpenCharacteristicSubgroup N) (k : IsOpenCharacteristicSubgroup M) : IsOpenCharacteristicSubgroup (N ⊓ M) := ⟨h.1.inter k.1, fun f c u m => ⟨h.2 f c u m.1, k.2 f c u m.2⟩⟩
 theorem exists_characteristic_subset_of_isOpen (h : IsHyperbolicProfinitePresentation a b x) {W : Set Q} (o : IsOpen W) (m : 1 ∈ W) : ∃ N : Subgroup Q, IsOpenCharacteristicSubgroup N ∧ (N : Set Q) ⊆ W := by
   obtain ⟨M, hM⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o m
   have := M.toSubgroup.quotient_finite_of_isOpen M.isOpen

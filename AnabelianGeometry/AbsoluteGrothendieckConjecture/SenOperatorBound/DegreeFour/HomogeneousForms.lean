@@ -21,7 +21,6 @@ def quarticPartLinearForm (φ ψ χ ω : Fin R → ℂ_[p]) : (W0 R 4 → ℂ_[p
   map_smul' a x := by
     simp only [ev4, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum, mul_assoc]
 
-theorem ev2L_apply (φ ψ : Fin R → ℂ_[p]) (y : W0 R 4 → ℂ_[p]) : quadraticPartLinearForm p φ ψ y = ev2 p y φ ψ := rfl
 theorem ev3L_apply (φ ψ χ : Fin R → ℂ_[p]) (y : W0 R 4 → ℂ_[p]) :
     cubicPartLinearForm p φ ψ χ y = ev3 p y φ ψ χ := rfl
 theorem ev4L_apply (φ ψ χ ω : Fin R → ℂ_[p]) (y : W0 R 4 → ℂ_[p]) :

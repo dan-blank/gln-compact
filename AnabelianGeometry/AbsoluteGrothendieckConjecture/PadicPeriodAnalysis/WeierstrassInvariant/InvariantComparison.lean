@@ -13,9 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (S : W4Base p Cp G)
 
-theorem twistedOneVarAction_eq (lam : Cp) (σ : G) (φ : MvPowerSeries (Fin 1) Cp) :
-    twistedOneVarAction lam (fun x => σ • x) φ = twistedSeries lam (MulSemiringAction.toRingHom G Cp σ) φ := rfl
-
 theorem unitGaussNormOneVar_zero : unitGaussNormOneVar (0 : MvPowerSeries (Fin 1) Cp) = 0 := polyradiusGaussNorm_one_zero
 
 theorem weierstrassUnitRatio_exp (hbd : ∀ b : Cp, ‖b‖ < expConvergenceRadius p → ∀ n : ℕ, 1 ≤ n →

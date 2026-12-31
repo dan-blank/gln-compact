@@ -29,9 +29,6 @@ noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.A
 open Filter Topology Polynomial Metric Classical
 open scoped IntermediateField
-theorem a_of : AnalyticLinesImplications :=
-  ⟨am_holds, mv_holds, fun a s _ => cpt_holds a s, spl_holds, approximationGlues_of_gaussNormOnDisc, cov_holds, loc_holds, tuple_locality_of_discCoverCompactness, maximum_principle_of_gaussNormOnDisc, nz_holds, lb_holds, div_holds, id_holds, rational_on_line_of_gaussNormOnDisc,
-    fun a b _ => sumsOverFibre_of_locality a b, limitPlacesConjugate_of_maximum_principle, rat_of valuesAtPlaces_holds (prm_of_plc valuesAtPlaces_holds) (coordinatesOverSmallField_of_valuesAtPlaces valuesAtPlaces_holds)⟩
 theorem a_head : ValuationRingsMaximalIdealSurvives ∧ RankOnePartOfValuation ∧ UltrametricFieldAmalgamation ∧ OutsideClosureIsMoved ∧ ST ∧ DiscCoverCompactness ∧ BoundedFunctionLocality ∧ BoundedTupleLocality ∧ GaussNormOnDisc ∧ PolePartSplitting ∧ ApproximationGlues ∧ GluingOverCover ∧ DiscDomainNormalFormMaximumPrinciple ∧ NonzeroAnalyticApproximation ∧ PolynomialLowerBound ∧ AnalyticDifferenceQuotient ∧ ApproximablePairStatement ∧ ApproximableIsRational ∧ MeromorphicOnLineIsRational ∧ SumsOverFibre ∧ LimitPlacesConjugate ∧ SubspaceFamilyIsAlgebraic ∧ LineThroughOneTExample := by
   have am := am_holds valuationRingsMaximalIdealSurvives_holds rankOnePartOfValuation_holds
   have mv := mv_holds am
@@ -54,20 +51,4 @@ theorem a_head : ValuationRingsMaximalIdealSurvives ∧ RankOnePartOfValuation �
   exact ⟨valuationRingsMaximalIdealSurvives_holds, rankOnePartOfValuation_holds, am, mv, st, cpt, loc, nb, gv, spl, gluing₂, cov, mx, nz, lb, dv, i, approximableIsRational_holds, rl, trc, cj,
     rat_of valuesAtPlaces_holds (prm_of_plc valuesAtPlaces_holds) (coordinatesOverSmallField_of_valuesAtPlaces valuesAtPlaces_holds) cj trc rl, lineThroughOneTExample_of_valuesAtPlaces valuesAtPlaces_holds⟩
 theorem rat_holds : SubspaceFamilyIsAlgebraic := a_head.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem a_member : LineThroughOneTExample ∧ ¬ ForAllFunctionFieldCharts fun _ _ _ _ _ _ _ _ _ _ => False := by
-  refine ⟨lineThroughOneTExample_of_valuesAtPlaces valuesAtPlaces_holds, fun h => ?_⟩
-  have : Fact (Nat.Prime 3) := ⟨by norm_num⟩
-  let C := ℂ_[3]
-  let Ω := AlgebraicClosure (RatFunc C)
-  let t : Ω := algebraMap (RatFunc C) Ω RatFunc.X
-  have r : ∀ y : RatFunc C, algebraMap (RatFunc C) Ω y ∈ C⟮t⟯ := fun y => by
-    have e : ∀ q : C[X], algebraMap (RatFunc C) Ω (algebraMap C[X] (RatFunc C) q) = aeval t q := fun q => by
-      rw [aeval_algebraMap_apply, RatFunc.aeval_X_left_eq_algebraMap]
-    rw [IntermediateField.mem_adjoin_simple_iff]
-    exact ⟨y.num, y.denom, by rw [← e, ← e, ← map_div₀, RatFunc.num_div_denom]⟩
-  let _ : Algebra (RatFunc C) C⟮t⟯ := ((algebraMap (RatFunc C) Ω).codRestrict C⟮t⟯ r).toAlgebra
-  have : IsScalarTower (RatFunc C) C⟮t⟯ Ω := .of_algebraMap_eq fun _ => rfl
-  have : Algebra.IsAlgebraic C⟮t⟯ Ω := .tower_top (K := RatFunc C) _
-  refine h 3 C ?_ C Ω (RingHom.id C) t ∅ denseRange_id ((transcendental_algebraMap_iff (algebraMap (RatFunc C) Ω).injective).2 RatFunc.transcendental_X)
-  rw [← map_natCast (algebraMap ℚ_[3] C), norm_algebraMap', Padic.norm_p]
 end ProPGrothendieck.SurfaceActionLimitTower.A

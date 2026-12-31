@@ -45,7 +45,6 @@ theorem abs_average_le_one {φ : Ω → ℝ} (h : ∀ x, |φ x| ≤ 1) : |av φ|
 theorem average_prod_eq_iterated (φ : Ω × Ω' → ℝ) : av φ = av fun b => av fun a => φ (a, b) := by
   simp only [av, Fintype.sum_prod_type_right, card_prod, ← Finset.sum_div]
   push_cast; rw [div_div]
-theorem IsNearUniform.nonneg {f : Ω → Γ} (h : IsNearUniform ε f) : 0 ≤ ε := le_trans (Finset.sum_nonneg fun _ _ => abs_nonneg _) h
 theorem IsNearUniform.mono {f : Ω → Γ} (h : IsNearUniform ε f) (l : ε ≤ ε') : IsNearUniform ε' f := le_trans h l
 theorem Unif.nu [Nonempty Ω] {f : Ω → Γ} (h : Unif f) (h0 : 0 ≤ ε) : IsNearUniform ε f := by
   classical
@@ -88,9 +87,6 @@ theorem IsNearUniform.unif {f : Ω → Γ} (h : IsNearUniform 0 f) : Unif f := b
 theorem Unif.prod [Nonempty Ω] [Nonempty Ω'] {f : Ω × Ω' → Γ} {g : Ω' → Γ'} (h : ∀ b, Unif fun a => f (a, b))
     (h' : Unif g) : Unif fun w => (f w, g w.2) :=
   IsNearUniform.unif (add_zero (0 : ℝ) ▸ IsNearUniform.prod le_rfl (fun b => (h b).nu le_rfl) (h'.nu le_rfl))
-theorem Unif.prod' [Nonempty Ω] [Nonempty Ω'] {f : Ω → Γ} {g : Ω × Ω' → Γ'} (h : Unif f)
-    (h' : ∀ a, Unif fun b => g (a, b)) : Unif fun w : Ω × Ω' => (f w.1, g w) :=
-  ((Unif.prod (f := fun w : Ω' × Ω => g w.swap) h' h).precomp Prod.swap_bijective).comp_bij Prod.swap_bijective
 theorem IsNearUniform.pi {ι : Type} [Fintype ι] [DecidableEq ι] {W Δ : ι → Type} [∀ i, Fintype (W i)] [∀ i, Fintype (Δ i)]
     [∀ i, Nonempty (W i)] {f : ∀ i, W i → Δ i} (h0 : 0 ≤ ε) (h : ∀ i, IsNearUniform ε (f i)) :
     IsNearUniform (card ι * ε) fun (w : ∀ i, W i) i => f i (w i) := by
@@ -122,54 +118,7 @@ theorem IsNearUniform.pi {ι : Type} [Fintype ι] [DecidableEq ι] {W Δ : ι �
 theorem Unif.pi {ι : Type} [Fintype ι] [DecidableEq ι] {W Δ : ι → Type} [∀ i, Fintype (W i)] [∀ i, Fintype (Δ i)]
     [∀ i, Nonempty (W i)] {f : ∀ i, W i → Δ i} (h : ∀ i, Unif (f i)) : Unif fun (w : ∀ i, W i) i => f i (w i) :=
   IsNearUniform.unif (mul_zero (card ι : ℝ) ▸ IsNearUniform.pi le_rfl fun i => (h i).nu le_rfl)
-theorem unif_restrict {ι κ : Type} [Fintype ι] [DecidableEq ι] {W : ι → Type} [∀ i, Fintype (W i)] {e : κ → ι}
-    (he : Function.Injective e) : Unif fun (w : ∀ i, W i) k => w (e k) := by
-  classical
-  have := Fintype.ofInjective e he
-  refine ((unif_equiv (Equiv.piEquivPiSubtypeProd (· ∈ Set.range e) W)).comp unif_fst).comp_bij
-    (g := fun w k => w ⟨e k, k, rfl⟩) (Equiv.piCongrLeft (fun i : Set.range e => W i) (Equiv.ofInjective e he)).symm.bijective
-theorem nu_mod (M P : ℕ) [NeZero P] (hM : 0 < M) : IsNearUniform (P / M) fun x : Fin M => ((x : ℕ) : ZMod P) := by
-  classical
-  have hP : (0 : ℝ) < P := by exact_mod_cast NeZero.pos P
-  have hM' : (0 : ℝ) < M := by exact_mod_cast hM
-  refine le_trans (Finset.sum_le_sum (g := fun _ => 1 / (M : ℝ)) fun a _ => ?_) (by simp [div_eq_mul_inv])
-  have e : (Finset.univ.filter fun x : Fin M => ((x : ℕ) : ZMod P) = a).card = Nat.count (· ≡ a.val [MOD P]) M := by
-    rw [Nat.count_eq_card_filter_range]
-    refine Finset.card_bij (fun x _ => x.1) (fun x hx => ?_) (fun _ _ _ _ => Fin.ext) fun x hx => ?_
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_range] at hx ⊢
-      exact ⟨x.2, (ZMod.natCast_eq_natCast_iff _ _ _).1 (by rw [hx, ZMod.natCast_zmod_val])⟩
-    · simp only [Finset.mem_filter, Finset.mem_range] at hx
-      exact ⟨⟨x, hx.1⟩, by simpa using (ZMod.natCast_eq_natCast_iff _ _ _).2 hx.2, rfl⟩
-  have e' := Nat.count_modEq_card M (NeZero.pos P) a.val
-  have d : (M : ℝ) = P * (M / P : ℕ) + (M % P : ℕ) := by exact_mod_cast (Nat.div_add_mod M P).symm
-  have r : ((M % P : ℕ) : ℝ) < P := by exact_mod_cast Nat.mod_lt _ (NeZero.pos P)
-  have r0 : (0 : ℝ) ≤ (M % P : ℕ) := Nat.cast_nonneg _
-  generalize_proofs at e
-  rw [Fintype.card_fin, ZMod.card]
-  have key : ∀ c : ℝ, (c = (M / P : ℕ) ∨ c = (M / P : ℕ) + 1) → |c / M - 1 / P| ≤ 1 / M := fun c hc => by
-    rw [div_sub_div _ _ hM'.ne' hP.ne', abs_div, abs_of_pos (mul_pos hM' hP), div_le_div_iff₀ (mul_pos hM' hP) hM',
-      one_mul, mul_comm (M : ℝ) P]
-    refine mul_le_mul_of_nonneg_right (abs_le.2 ?_) hM'.le
-    rcases hc with rfl | rfl <;> constructor <;> nlinarith
-  refine key _ ?_
-  have e2 : ∀ inst, (@Finset.filter _ (fun x : Fin M => ((x : ℕ) : ZMod P) = a) inst Finset.univ).card =
-      M / P + if a.val % P < M % P then 1 else 0 := fun inst => by rw [← e', ← e]; congr
-  rw [e2]
-  split_ifs <;> simp
 theorem det_top (f : Ω → Γ) : Det (card Γ) ⊤ (Setoid.ker f) :=
   det_ker_iff.2 fun _ => ⟨Finset.univ, le_rfl, fun _ _ => Finset.mem_univ _⟩
 end Fin
-theorem Det.comap {Ω Ω' : Type} {m : ℕ} {Y Y' : Setoid Ω} (h : Det m Y Y') (e : Ω' → Ω) :
-    Det m (Setoid.comap e Y) (Setoid.comap e Y') := by
-  have h' : Det m Y (Setoid.ker (Quotient.mk Y')) := h.mono_right fun _ _ a => Quotient.sound a
-  refine Det.mono_right (Y' := Setoid.ker fun ω => Quotient.mk Y' (e ω)) (det_ker_iff.2 fun ω => ?_)
-    fun x y a => Quotient.exact (s := Y') (a := e x) (b := e y) a
-  obtain ⟨T, a, b⟩ := det_ker_iff.1 h' (e ω)
-  exact ⟨T, a, fun ω' k => b _ k⟩
-theorem det_int {Ω : Type} {Y : Setoid Ω} {f : Ω → ℤ} {c : ℕ} (h : ∀ ω ω', Y ω ω' → |f ω' - f ω| ≤ c) :
-    Det (2 * c + 1) Y (Setoid.ker f) := det_ker_iff.2 fun ω =>
-  ⟨Finset.Icc (f ω - c) (f ω + c), by rw [Int.card_Icc]; omega, fun ω' e => by
-    have := abs_le.1 (h ω ω' e)
-    rw [Finset.mem_Icc]; omega⟩
-
 end HeightLimitLattices

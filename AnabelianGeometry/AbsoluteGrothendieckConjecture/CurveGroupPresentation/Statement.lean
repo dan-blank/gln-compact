@@ -40,11 +40,6 @@ def CurveGroupLocalHypotheses : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbs
     IsQuotE p π.ker.subtype π x g True →
     ∃ (α β : Fin g → π.ker) (x' : Fin n → π.ker), (∀ c : Fin n, ConjCyc (x c) (x' c)) ∧ Hyp p π α β x' ∧
       IsQuotE p π.ker.subtype π x' g True
-def LocalTheoremEquivalenceForCurves : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ),
-    IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π → 1 ≤ n → 3 ≤ 2 * g + n →
-    ((∃ (α β : Fin g → π.ker) (x : Fin n → π.ker), Hyp p π α β x) ↔
-      ∃ x : Fin n → π.ker, IsQuotE p π.ker.subtype π x g True)
 def PadicInstanceOfLocalHypotheses : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
     [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M]
     (n : ℕ) (b : Fin n → Place (Qb p) M) (S : Finset (Place (Qb p) M)) (a : Γ →* RingAut M),

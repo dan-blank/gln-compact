@@ -107,27 +107,6 @@ theorem curveAndResidues_lemma3 [Algebra K HH]
   have e : algebraMap K HH = extensionConstHom K d HH := RingHom.ext hKH
   rw [IntermediateField.adjoin_toSubfield, e]
 
-theorem curveAndResidues_lemma1 [Algebra K HH] (hKH : ∀ c : K, algebraMap K HH c = extensionConstHom K d HH c)
-    (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) :
-    IntermediateField.adjoin K (Set.range (extensionVar K d HH) ∪ Set.range (u y)) =
-      IntermediateField.adjoin K
-        (Set.range (fun l : Fin d => extensionVar K d HH l.succ) ∪ Set.range (u y)) := by
-  apply le_antisymm
-  · rw [IntermediateField.adjoin_le_iff]
-    rintro _ (⟨j, rfl⟩ | ⟨j, rfl⟩)
-    · induction j using Fin.cases with
-      | zero =>
-        rw [SetLike.mem_coe, extensionVar_zero_eq_neg_sum h y]
-        refine neg_mem (sum_mem fun l _ => mul_mem ?_ ?_)
-        · exact IntermediateField.subset_adjoin K _ (Or.inl ⟨l, rfl⟩)
-        · exact IntermediateField.subset_adjoin K _ (Or.inr ⟨l.succ, rfl⟩)
-      | succ l => exact IntermediateField.subset_adjoin K _ (Or.inl ⟨l, rfl⟩)
-    · exact IntermediateField.subset_adjoin K _ (Or.inr ⟨j, rfl⟩)
-  · rw [IntermediateField.adjoin_le_iff]
-    rintro _ (⟨l, rfl⟩ | ⟨j, rfl⟩)
-    · exact IntermediateField.subset_adjoin K _ (Or.inl ⟨l.succ, rfl⟩)
-    · exact IntermediateField.subset_adjoin K _ (Or.inr ⟨j, rfl⟩)
-
 theorem curveAndResidues_lemma2 [Algebra K HH] (hKH : ∀ c : K, algebraMap K HH c = extensionConstHom K d HH c)
     (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) :
     AlgebraicIndependent (IntermediateField.adjoin K (Set.range (u y)))
@@ -275,43 +254,6 @@ theorem curveAndResidues_lemma6 (hK : isDiscretelyValuedNorm K) [Algebra K HH]
   have h2 : Algebra.trdeg K F' + d = (1 : Cardinal) + d := by
     rw [hadd, add_comm]
   exact (Cardinal.add_nat_inj d).mp h2
-
-theorem curveAndResidues_lemma5 (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) :
-    ∃ i, ∀ p : Polynomial K, p ≠ 0 → p.eval₂ (extensionConstHom K d HH) (u y i) ≠ 0 := by
-  classical
-  let _ : Algebra K HH := (extensionConstHom K d HH).toAlgebra
-  by_contra hc
-  push Not at hc
-  set F := IntermediateField.adjoin K (Set.range (u y))
-  have hint : ∀ z ∈ Set.range (u y), IsIntegral K z := by
-    rintro _ ⟨i, rfl⟩
-    obtain ⟨p, hp0, hp⟩ := hc i
-    exact IsAlgebraic.isIntegral ⟨p, hp0, by rw [Polynomial.aeval_def]; exact hp⟩
-  have : Algebra.IsAlgebraic K F := IntermediateField.isAlgebraic_adjoin hint
-  have hindK : AlgebraicIndependent K (extensionVar K d HH) := by
-    rw [algebraicIndependent_iff]
-    intro P hP
-    rw [MvPolynomial.aeval_def] at hP
-    refine θ_indep (HH := HH) (Ω := HH) P ?_
-    exact hP
-  have hindF : AlgebraicIndependent F (extensionVar K d HH) := hindK.extendScalars F
-  have huF : ∀ j, u y j ∈ F := fun j => IntermediateField.subset_adjoin K _ ⟨j, rfl⟩
-  let P : MvPolynomial (Fin (d + 1)) F :=
-    X 0 + ∑ l : Fin d, C (⟨u y l.succ, huF _⟩ : F) * X l.succ
-  have hP0 : P ≠ 0 := by
-    intro hP
-    have e := congrArg (MvPolynomial.eval (Pi.single 0 1 : Fin (d + 1) → F)) hP
-    simp [P, Fin.succ_ne_zero] at e
-  apply hP0
-  refine (algebraicIndependent_iff.mp hindF) P ?_
-  have h0 := h.2.2.2.2.2.2.2.2.2.2 y
-  rw [Fin.sum_univ_succ, h.2.2.1 y, mul_one] at h0
-  simp only [P, map_add, map_sum, map_mul, MvPolynomial.aeval_X, MvPolynomial.aeval_C]
-  rw [← h0]
-  congr 1
-  refine Finset.sum_congr rfl fun l _ => ?_
-  rw [mul_comm]
-  rfl
 
 theorem curveAndResidues_lemma4 (hK : isDiscretelyValuedNorm K) (h : isHyperplaneMomentData K d HH D' u M x) (y : Y)
     (t : HH) (ht : t ∈ pointCoordSubfield K d HH u y)

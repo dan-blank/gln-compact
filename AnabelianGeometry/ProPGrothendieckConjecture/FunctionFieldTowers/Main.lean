@@ -50,8 +50,4 @@ theorem twi_holds : SolutionsMoveAlongTwist k Q := solutionsMoveAlongTwist_of_ge
 theorem solutionAscendsConstantExtension_holds : SolutionAscendsConstantExtension k k' Q := up_of k k' Q (bcx_holds k k' Q) (glu_holds₂ k k' Q)
 theorem solutionDescendsConstantExtension_holds : SolutionDescendsConstantExtension k k' Q := dn_of k k' Q (gn_holds₂ k) (gn_holds₂ k') (ga_holds₂ k Q) (ga_holds₂ k' Q) dsc_holds₂ (twi_holds k' Q) (glu_holds₂ k k' Q)
   (kex_holds k k' Q) (finiteOrbitsTranscendenceOne_holds k Q) (rational_residue_of_isAlgebraic k) (constantExtension_existsUnique_place k k')
-theorem function_field_tower_statements_hold : GenusBasicProperties k ∧ TowerGaloisCorrespondence k Q ∧ SurfaceGroupTorsionFree₂ p Q a b ∧ CliffordBound k ∧ GaloisSubtowerOfLevelFamily p k Q a b ∧ SurfaceTowerKummerProperty p k Q a b ∧ LowGenusTowerIsFull p k Q a b ∧ FullTowerSolutionEqTop k Q ∧ SubfieldGaloisDescent ∧
-    TowerConstantExtensionExists k k' Q ∧ LinearDisjointnessGluing k k' Q ∧ SolutionAscendsConstantExtension k k' Q ∧ SolutionDescendsConstantExtension k k' Q ∧ SolutionsMoveAlongTwist k Q :=
-  ⟨gn_holds₂ k, ga_holds₂ k Q, tf_holds₂ p Q a b, clf_holds₂ k, gal_holds p k Q a b, functionFieldTower_RK p k Q a b, ram_holds p k Q a b, ful_holds k Q, dsc_holds₂,
-    bcx_holds k k' Q, glu_holds₂ k k' Q, solutionAscendsConstantExtension_holds k k' Q, solutionDescendsConstantExtension_holds k k' Q, twi_holds k Q⟩
 end ProPGrothendieck

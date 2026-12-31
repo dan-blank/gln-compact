@@ -5,9 +5,6 @@ noncomputable section
 namespace ProPGrothendieck.ProSigmaFreeGroups
 open AbsoluteGrothendieck AbsoluteGrothendieck.SecondMomentDistributions IntermediateField Polynomial ProPGrothendieck.FreeGroupTowers
 open AbsoluteGrothendieck.L0 (Qb)
-def BelyiMapExists : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (S : Finset k), (∀ z ∈ S, IsAlgebraic ℚ z) → ∃ f g : ℚ[X], IsCoprime f g ∧
-  (f.natDegree ≠ g.natDegree ∨ (f ≠ g ∧ f.leadingCoeff = g.leadingCoeff)) ∧
-  ∀ z : k, z ∈ S ∨ aeval z (derivative f * g - f * derivative g) = 0 → aeval z (f * g * (f - g)) = 0
 variable (p : ℕ) [Fact p.Prime] (P : Set ℕ) (k Q F : Type) [Field k] [CharZero k] [IsAlgClosed k]
   [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
   [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (r : ℕ)
@@ -30,5 +27,4 @@ def ProSigmaFreeQuotientCusps : Prop := IsFreeProSigmaOfRank p P Q r → ∀ (K 
     ((h.ker.map (Ge L).subtype).Normal → Max T r → ∃ D : Set (ValuationSubring L), D.Finite ∧ h.ker = NuS L D P)
 variable (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k]
 def ProSigmaFreeFamilyExists : Prop := IsFreeProSigmaOfRank p P Q r → IsSubPadic p K → ∀ T : BranchedGaloisCover k Q, T.SmallAutomorphismsLiftToTowers p T K (Tr p) → EveryFreeLevelHasCurve p r T → ∃ Z, IsLevelCurveTowerFamily p r T Z
-def FreeTowerSolutionExists : Prop := Fr p F r → FinitelyGeneratedFields.IsFinitelyGeneratedField K → ∀ T : BranchedGaloisCover k F, T.SmallAutomorphismsLiftToTowers p T K (Tr p) → ∃ K1, Sol T r K1
 end ProPGrothendieck.ProSigmaFreeGroups

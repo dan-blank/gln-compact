@@ -10,21 +10,6 @@ set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 
 variable {k V ι κ ν N : Type} [Field k] [Fintype V] [DecidableEq V] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype ν] [DecidableEq ν] {s : V → ℕ}
-def pointValuesModule (pt : ν → V → k) : JetModuleSystems.PolynomialModuleStructure V k ν := (diagonalAlgHom k).comp (Pi.algHom _ _ fun q => aeval (pt q))
-theorem pointValuesModule_apply (pt : ν → V → k) (p y x) : pointValuesModule pt p y x = if y = x then eval (pt y) p else 0 := diagonal_apply _ _ _
-theorem evalMatrix_pointValuesModule (pt : ν → V → k) (y e) : monomialEvaluationMatrix s (pointValuesModule pt) 1 y e = ∏ v, pt y v ^ (e v : ℕ) := by
-  simp [monomialEvaluationMatrix, mulVec, dotProduct, pointValuesModule_apply, eval_monomial, Finsupp.prod_fintype, mon]
-theorem grid_unit (g : ∀ v, Fin (s v) → k) (i : ∀ v, (g v).Injective) : IsUnit (of fun y e : ExponentBox₅ s => ∏ v, g v (y v) ^ (e v : ℕ)) := by
-  refine mulVec_injective_iff_isUnit.1 ((injective_iff_map_eq_zero (mulVecLin _)).2 fun x hx => funext fun e => ?_)
-  have := eq_zero_of_eval_zero_at_prod_finset (∑ e, monomial (mon e) (x e)) (fun v => Finset.univ.image (g v)) (fun v => ?_) fun z hz => ?_
-  · simpa [coeff_sum, coeff_monomial, mon_inj] using congrArg (·.coeff (mon e)) this
-  · rw [Finset.card_image_of_injective _ (i v), Finset.card_fin]
-    refine (degreeOf_sum_le _ _ _).trans_lt ((Finset.sup_lt_iff (e v).pos).2 fun c _ => lt_of_le_of_lt ?_ (c v).2)
-    by_cases z : x c = 0
-    · simp [z]
-    · exact (degreeOf_monomial_eq _ _ z).le
-  · choose y _ hy using fun v => Finset.mem_image.1 (hz v)
-    simpa [mulVec, dotProduct, hy, eval_monomial, Finsupp.prod_fintype, mon, mul_comm] using congrFun hx y
 variable {nd : ν → N} {od : ν → V →₀ ℕ} (i : ∀ x y, nd x = nd y → od x = od y → x = y) (c : ∀ y, ∀ m ≤ od y, ∃ x, nd y = nd x ∧ od x = m)
 include i c
 theorem jet_sum (P R : MvPolynomial V k) (y) :

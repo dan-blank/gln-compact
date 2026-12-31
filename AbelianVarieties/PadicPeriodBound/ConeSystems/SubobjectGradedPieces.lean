@@ -19,7 +19,6 @@ def zr (W : LeveledPartitionPartyModel F) (E : ι → Prop) : W.M.Sub ι := Sub.
 theorem mem_vanishingSub {E : ι → Prop} {x} : x ∈ (zr W E).1 ↔ ∀ a, E a → x a = 0 := by
   change act W.M.W _ x = 0 ↔ _
   simp [funext_iff, act_projection_apply]
-theorem rename_vanishingSub (g) (E : ι → Prop) : rn g (zr W E) = zr W E := by unfold rn; rw [zr, Hom.app_comap, Hom.app_bot]
 variable {d : ι → ℕ} {c : ℕ} {S S' : W.M.Sub ι} {ρ : ι → GG Name}
 theorem mem_gradedPiece {y} : y ∈ (pc d c S).1 ↔ ∃ x ∈ S.1, (∀ a, d a < c → x a = 0) ∧ ∀ a, y a = if d a = c then x a else 0 :=
   ⟨fun ⟨x, h, e⟩ => ⟨x, h.1, mem_vanishingSub.1 h.2, fun a => by rw [← e, act_projection_apply]; congr⟩,

@@ -1,17 +1,23 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.Assembly.GermsToIsomorphisms
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.Assembly.LineInstance
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.FreenessMarkingDescent
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.Curves.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.Curves.QuotientField
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.WeightOneCharacters.ShiftFunctions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.CurveQuotient.PlaceRestriction
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.VirtualSections.ProfiniteCharacters
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.CoverTower.FieldActions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.Centralisers.BasisElementCentraliser
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.Assembly.ExtensionBijection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.Assembly.IsomorphismLift
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.CuspPreservation.CuspsAndType
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.CuspPreservation.MarkingPreservation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.GluingAndThickness
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.CompleteCurves.GroupIsomorphisms
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.CompleteCurves.FieldAction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.OpenSubgroupCurve.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.SingleLevel.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.FieldIsomorphism.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.FieldIsomorphism.RamifiedPoints
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.WeightsFromJets.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupIsomorphisms.Assembly.ModelExtensions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Theorems
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LocalTheoremCompleteCurves
 
 namespace AbsoluteGrothendieck.CurveGroupIsomorphisms
@@ -19,32 +25,13 @@ section
 variable (p : ℕ) [Fact p.Prime]
 
 theorem isoPreservesCuspClasses_holds₂ : IsoPreservesCuspClasses p := CuspPreservation.isoPreservesCuspClasses_holds p
-theorem markingForAllRootSystems_holds₂ : MarkingProperty p := CuspPreservation.markingForAllRootSystems_of_preservesCuspClasses p (isoPreservesCuspClasses_holds₂ p)
 theorem isomTheoremCompleteCurves_holds : IsomTheoremCompleteCurves p := CompleteCurves.z0_isom (LocalTheoremCompleteCurves₂.completeCurve_InN p)
 theorem isomOverOpenSubgroupFromFields_holds : IsomOverOpenSubgroupFromFields p True := GermsToIsomorphisms.germIsomorphism_true_of_preservesCuspClasses (isoPreservesCuspClasses_holds₂ p) (isomTheoremCompleteCurves_holds p)
-theorem hyperbolicCurve_isom_proP_outer_action : Isom p True := GermsToIsomorphisms.curveIsomorphism_of_germIsomorphism (isomOverOpenSubgroupFromFields_holds p)
 theorem curve_group_isom_descent : Desc p True := CompleteCurves.z0_desc (isomOverOpenSubgroupFromFields_holds p)
 theorem proP_group_of_openSubgroup_curve_holds : Lev_Cut p := OpenSubgroupCurve.proP_group_of_openSubgroup_curve p
-theorem noFurtherPExtension_holds₂ : NoFurtherPExtension p := OpenSubgroupCurve.noFurtherPExtension_holds p
 theorem curve_group_ramification_holds : Ram_Cut p := FieldIsomorphism.gl_ram p
 theorem isomTheoremAtOneLevel_holds : IsomTheoremAtOneLevel p True := SingleLevel.levelIsomorphism_of_germIsomorphism (proP_group_of_openSubgroup_curve_holds p) (isomOverOpenSubgroupFromFields_holds p)
 theorem isomOfNoFurtherPExtension_holds : IsomOfNoFurtherPExtension p True := FieldIsomorphism.gl_main p (curve_group_ramification_holds p) (isomTheoremAtOneLevel_holds p)
 theorem curve_isom_lift_profinite : Lift p (kA p) := GermsToIsomorphisms.isomorphismLift_of_kernelRuleIsFunctorial GermsToIsomorphisms.kernelRuleIsFunctorial_profinite_and_proP.1
-theorem curve_isom_lift_geometrically_proP : Lift p (maxProPUnramifiedOutsideKernel p) := GermsToIsomorphisms.isomorphismLift_of_kernelRuleIsFunctorial GermsToIsomorphisms.kernelRuleIsFunctorial_profinite_and_proP.2
-theorem curveIsomEquivExtensionIsom_profinite : CurveIsomEquivExtensionIsom p (kA p) True :=
-  GermsToIsomorphisms.extensionBijection_of_noUnramifiedPQuotient (isomOfNoFurtherPExtension_holds p) (curve_isom_lift_profinite p) fun _ _ _ _ _ _ _ _ _ _ h => GermsToIsomorphisms.noUnramifiedPQuotient_of_ker_eq_inertiaClosure h
-theorem curveIsomEquivExtensionIsom_geometrically_proP : CurveIsomEquivExtensionIsom p (maxProPUnramifiedOutsideKernel p) True := GermsToIsomorphisms.extensionBijection_of_noUnramifiedPQuotient (isomOfNoFurtherPExtension_holds p) (curve_isom_lift_geometrically_proP p) (noFurtherPExtension_holds₂ p)
-theorem curve_group_isom_uniqueness : Uniq p True := GermsToIsomorphisms.curveUniqueness_of_quotientIsomorphism (isomOfNoFurtherPExtension_holds p)
-theorem exists_curve_extension_profinite : ExK p (kA p) := ExtensionExistence₂.ex_A p
-theorem exists_curve_extension_geometrically_proP : ExK p (maxProPUnramifiedOutsideKernel p) := ExtensionExistence₂.ex_P p
-theorem exists_marked_extension_profinite : ExM p (kA p) := GermsToIsomorphisms.modelExtension_exists_profinite p
-theorem exists_marked_extension_geometrically_proP : ExM p (maxProPUnramifiedOutsideKernel p) := GermsToIsomorphisms.modelExtension_exists_proP p
-theorem weightConditionFromJets_holds : WeightConditionFromJets p := WeightsFromJets.weightConditionFromJets_holds₂ p
-theorem localTheoremJets_holds : LocalTheoremJets p := GermsToIsomorphisms.localTheoremJets_of_weightConditionFromJets (weightConditionFromJets_holds p)
-theorem localTheoremJetsEquivalence_holds : LocalTheoremJetsEquivalence p := GermsToIsomorphisms.localTheoremJetsEquivalence_of_weightCondition (weightConditionFromJets_holds p)
-theorem localStepJets_holds : LocalStepJets p := GermsToIsomorphisms.localStepJets_of_weightConditionFromJets (weightConditionFromJets_holds p)
 end
-theorem globalTheoremJets_holds : GlobalTheoremJets := GermsToIsomorphisms.globalTheoremJets_of_localStepJets localStepJets_holds
-theorem rationalLineJetHypotheses_holds : RationalLineJetHypotheses := GermsToIsomorphisms.rationalLineJetHypotheses_of_localStepJets localStepJets_holds
-
 end AbsoluteGrothendieck.CurveGroupIsomorphisms

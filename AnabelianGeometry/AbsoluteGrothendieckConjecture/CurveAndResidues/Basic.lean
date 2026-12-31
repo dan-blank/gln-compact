@@ -149,11 +149,6 @@ theorem hyperplaneDerivation_θ (h : isHyperplaneMomentData K d HH D' u M x) (v 
   simp only [Fin.succ_inj, Fin.succ_ne_zero, if_false, map_zero, mul_zero, sub_zero]
   split_ifs <;> simp
 
-theorem hyperplaneDerivation_θ0 (h : isHyperplaneMomentData K d HH D' u M x) (v : Fin (d + 1) → HH) (l : Fin d) :
-    hyperplaneDerivation D' v l (extensionVar K d HH 0) = -v l.succ := by
-  rw [hyperplaneDerivation_apply, extensionVar, h.1, h.1, gaussCompletionPderiv_th, gaussCompletionPderiv_th]
-  simp [(Fin.succ_ne_zero l).symm]
-
 theorem hyperplaneDerivation_F (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) (l : Fin d) (z : HH)
     (hz : z ∈ pointCoordSubfield K d HH u y) : hyperplaneDerivation D' (u y) l z = 0 := by
   induction hz using Subfield.closure_induction with

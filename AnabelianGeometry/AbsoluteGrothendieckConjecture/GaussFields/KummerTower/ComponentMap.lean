@@ -275,10 +275,6 @@ theorem componentMapOfInputsAt_thm [CompleteSpace CC] (S : gaussFieldSetting p C
       (continuous_norm.tendsto a).mono_left nhdsWithin_le_nhds
     exact le_of_tendsto_of_tendsto h1 h2 (eventually_nhdsWithin_of_forall hRDbound)
 
-theorem componentMapOfInputs_thm : ComponentMapOfInputs.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact componentMapOfInputsAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

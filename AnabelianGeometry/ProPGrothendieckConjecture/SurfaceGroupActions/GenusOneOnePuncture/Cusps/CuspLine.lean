@@ -9,10 +9,6 @@ open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
 variable {p : ℕ} [Fact p.Prime] {X : Fr p} (M : OnePunctureMarking X)
 theorem loop_normalClosure_le (D : Subgroup X.Q) [D.Normal] (c : IsClosed (D : Set X.Q)) (h : M.x ∈ D) : Kx M.x ≤ D :=
   Subgroup.topologicalClosure_minimal _ (Subgroup.normalClosure_le_normal (by simpa using h)) c
-theorem exists_loop_pow_inv_mul_mem_open {V : Subgroup X.Q} (o : IsOpen (V : Set X.Q)) (s) : ∃ j : ℕ, (M.x ^ j)⁻¹ * M.u s ∈ V := by
-  obtain ⟨j, e⟩ := (PadicInt.denseRange_natCast (p := p)).exists_mem_open (s := {a | (M.u (.ofAdd a))⁻¹ * M.u s ∈ V})
-    (o.preimage ((M.con.1.comp continuous_ofAdd).inv.mul continuous_const)) ⟨s.toAdd, by simp⟩
-  exact ⟨j, by rwa [← map_pow, ← ofAdd_nsmul, nsmul_one]⟩
 theorem conj_loop_line_mem_normalClosure (g : X.Q) (s : ℤ_[p]) : g * M.u (.ofAdd s) * g⁻¹ ∈ Kx M.x := (Subgroup.is_normal_topologicalClosure _).conj_mem _
   (PadicInt.denseRange_natCast.induction_on (p := fun s => M.u (.ofAdd s) ∈ Kx M.x) s ((Subgroup.isClosed_topologicalClosure _).preimage (M.con.1.comp continuous_ofAdd)) fun n => by
     rw [← nsmul_one, ofAdd_nsmul, map_pow]

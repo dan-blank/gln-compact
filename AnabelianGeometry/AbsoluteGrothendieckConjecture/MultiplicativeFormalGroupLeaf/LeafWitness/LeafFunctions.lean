@@ -135,10 +135,6 @@ theorem formalActionOnSeries_subst_mulFormalPSeries (P : discreteValuedGaloisDat
     subst_comp_subst_apply (mulFormalPSeries_hasSubst p) (hasSubst_padicBinomialSeries_sub_one _ _),
     subst_comp_subst_apply (hasSubst_padicBinomialSeries_sub_one _ _) (mulFormalPSeries_hasSubst p), subst_binomial_sub_one_mulFormalPSeries, subst_mulFormalPSeries_binomial_sub_one]
 
-theorem levelRestriction_mem_tateAlgebraEqualRadius (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤ p) (n : ℕ) (x : (rankOneBase P).Ainf)
-    (hx : x ∈ (rankOneBase P).A n ⊤) : levelRestriction P n x ∈ tateAlgebraEqualRadius Cp (rankOneBase P).g (levelRadius p n) :=
-  levelRestriction_mem P hp3 n x hx
-
 structure leafSectionData (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) where
   jt : ℕ → MvPowerSeries (Fin (rankOneBase P).g) Cp → (rankOneBase P).Ainf
   levelRestriction_mem₂ : ∀ n, ∀ f ∈ tateAlgebraEqualRadius Cp (rankOneBase P).g (levelRadius p n), jt n f ∈ (rankOneBase P).A n ⊤

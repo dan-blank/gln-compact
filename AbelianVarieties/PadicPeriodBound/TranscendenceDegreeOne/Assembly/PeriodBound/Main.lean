@@ -40,9 +40,6 @@ theorem orbit : OrbitProperty := orbit_of genericTower_holds
 theorem periodBound_kedlaya_frobenius : KedlayaProposition := kedlaya_frobenius
 theorem de : DeStmt := pairs_transcendence_degree_holds
 theorem join : JoinProperty := joinProperty_holds orbit periodBound_kedlaya_frobenius
-theorem head_of (h : Sharp 1) (s : Holds fun Φ l => Φ.Seeded l) : Head :=
-  have d := de _ 1 (fun _ _ _ _ _ _ _ _ _ _ h => ⟨h.1.1, h.1.2.1⟩) ((sharp_iff 1).1 h)
-  ⟨h, (degree_iff 1).2 d, join _ d s⟩
 theorem all : TowerBasePointsProperty ∧ SizedFunctionsAreSmallPolynomials ∧ TowerDiscProperty ∧ FlatFrameAtMovingPoint ∧ CurveProperty ∧ GalStmt ∧ ThetaQuotientGenerators ∧ HatProperty ∧ BandProperty ∧ CharactersPolynomialInGenerators ∧ MostTorsionFarFromZeros ∧ CauchyEstimateWithInverses ∧ ScaleProperty ∧ SingleFormStatement ∧ DerivationCutProperty ∧ ApproximatingTowers ∧ EulerProductNewtonIdentity ∧ DegreeOnePlacePrimes ∧ GaussPolycircleCoefficientBound ∧ LegendreSharpConditions ∧ ClassStatement₃ ∧ MinusOneDiscTransport ∧ OrbitProperty ∧ KedlayaProposition ∧ DeStmt ∧ JoinProperty :=
   ⟨tow, base, disc, flat, curve, gal, gens, hat, band_statement_holds, char, most, cauchy, scale, form, cut, tower, newton, prime, gauss, leg, cls, periodBound_minusOneDiscTransport, orbit, periodBound_kedlaya_frobenius, de, join⟩
 end TranscendenceDegreeOne

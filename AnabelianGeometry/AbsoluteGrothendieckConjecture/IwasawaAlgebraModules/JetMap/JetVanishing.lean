@@ -37,21 +37,5 @@ theorem end_jet_eq {h R n j m k : ℕ} (z : Fin h → ℂ_[p]) (π : padicIntMvP
   rw [key, hjd, zero_add]
   simp only [coordinateJet, complexPadicCoordinates, hsm]
 
-theorem coordinateJet_eq_zero_of_mem_filtration {h R n j m k : ℕ} (z : Fin h → ℂ_[p]) (π : padicIntMvPowerSeries p h →ₗ[ℤ_[p]] (Fin m → ℤ_[p]))
-    (hπ : Coord p h n j π) (s : Fin m → padicIntMvPowerSeries p h) (hs : ∀ a, π (s a) = Pi.single a 1)
-    (hkj : k + 1 ≤ j)
-    (hadd : ∀ x y : Fin R → padicIntMvPowerSeries p h, padicSeriesVecJet p k z (x + y) = padicSeriesVecJet p k z x + padicSeriesVecJet p k z y)
-    (hsm : ∀ (c : ℤ_[p]) (x : Fin R → padicIntMvPowerSeries p h), padicSeriesVecJet p k z (c • x) = padicIntToComplexPadic p c • padicSeriesVecJet p k z x)
-    (hker : ∀ x : Fin R → padicIntMvPowerSeries p h, (∀ r, x r ∈ OmegaIdeal p h n ^ (k + 1)) → padicSeriesVecJet p k z x = 0) :
-    ∀ v ∈ GG p n R π (k + 1), coordinateJet p k z s v = 0 := by
-  intro v hv
-  have hle : GG p n R π (k + 1) ≤ LinearMap.ker (coordinateJetLinearMap p k z s) := by
-    refine Submodule.span_le.mpr ?_
-    rintro y ⟨x, hx, rfl⟩
-    simp only [SetLike.mem_coe, LinearMap.mem_ker]
-    show coordinateJet p k z s (complexPadicCoordinates p π x) = 0
-    rw [← end_jet_eq p z π hπ s hs hkj hadd hsm hker x]
-    exact hker x hx
-  exact hle hv
 end
 end AbsoluteGrothendieck.IwasawaAlgebraModules.JetMap₂

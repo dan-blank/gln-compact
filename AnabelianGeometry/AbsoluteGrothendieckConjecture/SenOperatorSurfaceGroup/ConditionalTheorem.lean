@@ -43,26 +43,8 @@ theorem galois_surfaceWeightTraceVanishing_of_orderBound (hB : SurfaceDistributi
 
 theorem orderBound_of_freeCover_interpolation (hI : InterpS_Cut p) : SurfaceDistributionOrderBound p := AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.surfaceDistributionOrderBound_of_interpolation p hI
 
-theorem galois_surfaceSenTraceVanishing_of_interpolation (hI : InterpS_Cut p) : GaloisSurfaceSenTraceVanishing p :=
-  galois_surfaceSenTraceVanishing_of_orderBound p (orderBound_of_freeCover_interpolation p hI)
-
-theorem galois_surfaceWeightTraceVanishing_of_interpolation (hI : InterpS_Cut p) : GaloisSurfaceWeightTraceVanishing p :=
-  galois_surfaceWeightTraceVanishing_of_orderBound p (orderBound_of_freeCover_interpolation p hI)
-
-theorem galois_surfaceSenTraceVanishing_of_seriesValueWeightSum (hC : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.SeriesValueWeightSum p) : GaloisSurfaceSenTraceVanishing p :=
-  galois_surfaceSenTraceVanishing_of_interpolation p (AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.interpS_of_id p (surfaceTraceIdentity_holds p) hC)
-
-theorem galois_surfaceWeightTraceVanishing_of_seriesValueWeightSum (hC : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.SeriesValueWeightSum p) : GaloisSurfaceWeightTraceVanishing p :=
-  galois_surfaceWeightTraceVanishing_of_interpolation p (AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.interpS_of_id p (surfaceTraceIdentity_holds p) hC)
-
 theorem seriesValueWeightSum_of_columnIdentity (hCol : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.Col_Cut p) : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.SeriesValueWeightSum p :=
   AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.seriesValueWeightSum_of_descent_of_columnIdentity p (AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.crossedHomQuotient_holds p) hCol
-
-theorem galois_surfaceSenTraceVanishing_of_columnIdentity (hCol : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.Col_Cut p) : GaloisSurfaceSenTraceVanishing p :=
-  galois_surfaceSenTraceVanishing_of_seriesValueWeightSum p (seriesValueWeightSum_of_columnIdentity p hCol)
-
-theorem galois_surfaceWeightTraceVanishing_of_columnIdentity (hCol : AbsoluteGrothendieck.SenOperatorClosedSurface.FreeCoverTraces.Col_Cut p) : GaloisSurfaceWeightTraceVanishing p :=
-  galois_surfaceWeightTraceVanishing_of_seriesValueWeightSum p (seriesValueWeightSum_of_columnIdentity p hCol)
 
 end
 end AbsoluteGrothendieck.SenOperatorClosedSurface.Final

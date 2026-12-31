@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.ProjectorExtension.VariableToZero
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.ProjectorExtension.KoszulRelations
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.Statement.Defs
 
 namespace AbsoluteGrothendieck.SurfaceGroupFreeCover

@@ -67,14 +67,6 @@ def charactersNearOneAreExp (S : W4Base p Cp G) : Prop :=
           (∀ t ∈ S.T, Y t = normedFieldExpSeries (lieCoordPairing S t δ δ')) ∧
           ∀ m : Fin S.h → ℤ, Y (scaledLatticeVector S n m) = ∏ i, y i ^ m i
 
-def componentBoundIntExponents (S : W4Base p Cp G) : Prop :=
-  W4Norm S → S.taAreMonomialVariables → ∃ K : ℝ, ∀ C1 : Subfield Cp, IsClosed (C1 : Set Cp) → S.C ≤ C1 →
-    C1 ≤ S.F' → TaMonomialOverSubfield S C1 → ∀ n : ℕ, S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h)) →
-    ∀ (s : Finset (Fin S.h → ℤ)) (cf : (Fin S.h → ℤ) → Cp), (∀ m ∈ s, cf m ∈ C1) →
-      (∀ m ∈ s, ∀ m' ∈ s, scaledLatticeVector S n m - scaledLatticeVector S n m' ∈ AddSubgroup.closure S.T →
-        m = m') →
-      ∀ m ∈ s, ‖cf m‖ ≤ K * S.snorm (∑ m' ∈ s, S.mono (scaledLatticeVector S n m') (MvPowerSeries.C (cf m')))
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition

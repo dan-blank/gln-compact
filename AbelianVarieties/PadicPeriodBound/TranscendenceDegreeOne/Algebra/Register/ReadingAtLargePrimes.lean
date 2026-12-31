@@ -91,10 +91,6 @@ theorem le_inner_of_readings {s : ℝ} (e : ∀ᶠ P in c.mostP, ∀ᶠ u in ae 
   let ⟨_, a⟩ := ((h.ip h').and (e.and (h.2.and h'.2))).exists; (le_inner_limit_of_eventually_le _ a.2.2.1.1 a.2.2.2.1 a.2.1).trans a.1.ge
 theorem inner_eq_of_tendsto {s : ℝ} (e : ∀ᶠ P in c.mostP, Tendsto (fun u : Pt ι => HCone.ip (z P u.1 u.2) (z' P u.1 u.2)) (ae ι) (𝓝 s)) : HCone.ip y y' = s :=
   let ⟨_, a⟩ := ((h.ip h').and (e.and (h.2.and h'.2))).exists; a.1.trans (inner_limit_eq_of_tendsto _ a.2.2.1.1 a.2.2.2.1 a.2.1)
-theorem inner_le_inner_of_readings {u u' : c.K.S.X ι} {s s'} (g : Rd u s) (g' : Rd u' s') (e : ∀ᶠ P in c.mostP, ∀ ε > 0, ∀ᶠ a in ae ι,
-    HCone.ip (z P a.1 a.2) (z' P a.1 a.2) ≤ HCone.ip (s P a.1 a.2) (s' P a.1 a.2) + ε) : HCone.ip y y' ≤ HCone.ip u u' :=
-  let ⟨_, a, a', e, p, p', q, q'⟩ := ((h.ip h').and ((g.ip g').and (e.and (h.2.and (h'.2.and (g.2.and g'.2)))))).exists
-  a.trans_le ((inner_limit_le_of_pointwise_le _ _ p.1 p'.1 q.1 q'.1 e).trans a'.ge)
 theorem box : Rd (y ⊞₂ y') fun P j a => z P j a ⊞₂ z' P j a := ⟨(c.isCone_boundCone _ _).box h.1 h'.1, ((eventually_reduction_box_add h.1 h'.1).and (h.2.and h'.2)).mono fun P a =>
   ⟨a.2.1.1.box a.2.2.1, a.1.trans ((congrArg₂ _ a.2.1.2 a.2.2.2).trans ((c.pl P).S.par_box _ _ a.2.1.1 a.2.2.1).symm)⟩⟩
 omit h h'
@@ -110,9 +106,6 @@ theorem bS (N : ℕ) {y : ℕ → c.K.S.X ι} {z : ℕ → Mdl ι} (h : ∀ i < 
   induction N with
   | zero => exact zero
   | succ N ih => exact (ih fun i l => h i (by first | omega | (have := c.lam_ge; omega))).box (h N (by first | omega | (have := c.lam_ge; omega)))
-theorem sN (N : ℕ) {y : ℕ → c.K.S.X ι} {z : ℕ → Mdl ι} (h : ∀ i, Rd (y i) (z i)) : Rd (sN y N) fun P j a => sN (z · P j a) N := by
-  simp only [JetTheory.sN, bS_eq]
-  exact (bS N fun i _ => h i).smul _
 theorem lim {y : ℕ → c.K.S.X ι} (a : ∀ N, y N ∈ LargePrimeAuxType ι) {ε : ℕ → ℝ} (t : Tendsto ε atTop (𝓝 0))
     (h : ∀ N, ∀ᶠ P in c.mostP, Tight _ (z P) ∧ Dist.dist (c.red P (y N)) ((c.pl P).S.par (z P)) ≤ ε N) : ∃ u, Tendsto y atTop (𝓝 u) ∧ Rd u z := by
   have : CauchySeq y := Metric.cauchySeq_iff.2 fun e p => let ⟨N, l⟩ := eventually_atTop.1 (t.eventually (gt_mem_nhds (half_pos p)))

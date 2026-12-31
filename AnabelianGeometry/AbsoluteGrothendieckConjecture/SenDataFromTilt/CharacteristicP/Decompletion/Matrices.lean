@@ -66,29 +66,10 @@ theorem tiltEntrywiseSmul_mul (TD : CyclotomicTiltData p Cb) {J : Type} (σ : ba
   funext i j
   exact map_nullColMatrix_mul_apply (MulSemiringAction.toRingHom _ Cb σ) (TD.isom σ) ⟨a, ha⟩ ⟨b, hb⟩ i j
 
-theorem tiltEntrywiseSmul_norm (TD : CyclotomicTiltData p Cb) {J : Type} (σ : baseGaloisGroup p) (Z : J → J → Cb) :
-    matrixSupNorm (tiltEntrywiseSmul p σ Z) = matrixSupNorm Z := by
-  simp only [matrixSupNorm, tiltEntrywiseSmul, TD.isom]
-
-omit [IsUltrametricDist Cb] [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] in
-theorem tiltEntrywiseSmul_sub {J : Type} (σ : baseGaloisGroup p) (a b : J → J → Cb) :
-    tiltEntrywiseSmul p σ (a - b) = tiltEntrywiseSmul p σ a - tiltEntrywiseSmul p σ b := by
-  funext i j; simp [tiltEntrywiseSmul, smul_sub]
-
-omit [IsUltrametricDist Cb] [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] in
-theorem tiltEntrywiseSmul_add {J : Type} (σ : baseGaloisGroup p) (a b : J → J → Cb) :
-    tiltEntrywiseSmul p σ (a + b) = tiltEntrywiseSmul p σ a + tiltEntrywiseSmul p σ b := by
-  funext i j; simp [tiltEntrywiseSmul, smul_add]
-
 omit [IsUltrametricDist Cb] [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] in
 theorem tiltEntrywiseSmul_one {J : Type} (σ : baseGaloisGroup p) :
     tiltEntrywiseSmul p σ (infiniteIdentityMatrix : J → J → Cb) = infiniteIdentityMatrix := by
   funext i j; simp only [tiltEntrywiseSmul, infiniteIdentityMatrix]; split_ifs <;> simp
-
-omit [IsUltrametricDist Cb] [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] in
-theorem tiltEntrywiseSmul_act {J : Type} (σ τ : baseGaloisGroup p) (Z : J → J → Cb) :
-    tiltEntrywiseSmul p σ (tiltEntrywiseSmul p τ Z) = tiltEntrywiseSmul p (σ * τ) Z := by
-  funext i j; simp [tiltEntrywiseSmul, mul_smul]
 
 omit [IsUltrametricDist Cb] [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] in
 theorem tiltEntrywiseSmul_D {I : Type} {n : ℕ} (σ : baseGaloisGroup p) (M : I → I → Cb) :

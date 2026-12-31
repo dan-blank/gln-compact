@@ -32,11 +32,6 @@ theorem subst_curveLogInv_subst_curveLog (f : S.PS) : subst D.li (subst D.l f) =
   rw [this, subst_self]
   rfl
 
-theorem subst_eq_iff (f g : S.PS) : subst D.li f = g ↔ f = subst D.l g := by
-  constructor
-  · rintro rfl; exact (subst_curveLog_subst_curveLogInv D f).symm
-  · rintro rfl; exact subst_curveLogInv_subst_curveLog D g
-
 theorem subst_C_mul_log_eq_subst_rescale (c : Cp) (f : S.PS) :
     subst (fun j : Fin S.g => (C c * D.l j : S.PS)) f =
       subst D.l (rescale (fun _ : Fin S.g => c) f) := by

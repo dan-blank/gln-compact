@@ -168,13 +168,6 @@ theorem graph_pieces {n : ℕ} (ι : Fin n ↪ Fin k)
     · exact hcP2
     · exact hcP3
 
-theorem graph_flow_lin (u v : Fin k → ZMod p) (hu : Flow p o t u) (hv : Flow p o t v) (a b : ZMod p) :
-    Flow p o t (a • u - b • v) := by
-  have hk : ∀ z, Flow p o t z ↔ graphBoundaryLinearMap o t p z = 0 := fun z =>
-    (graph_flow_iff o t p z).trans ⟨fun h => funext h, fun h ω => congrFun h ω⟩
-  rw [hk] at *
-  rw [map_sub, map_smul, map_smul, hu, hv, smul_zero, smul_zero, sub_zero]
-
 end
 
 theorem graph_main (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.FlowsByCuspEdges p := by
@@ -253,67 +246,5 @@ theorem graph_main (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.GenusZeroAndO
           · exact jumpPattern_of_ne a ha haj)
       rw [hk] at h1
       exact zero_ne_one h1
-
-theorem graph_no_three (p : ℕ) [Fact p.Prime] (Ω : Type) [Fintype Ω] [DecidableEq Ω] (k n : ℕ)
-    (o t : Fin k → Ω) (ι : Fin n ↪ Fin k) (w : Fin n → ZMod p) (hw : ∀ b, w b ≠ 0)
-    (H1 : ∀ z, Flow p o t z → (∀ b, z (ι b) = 0) → z = 0)
-    (H2 : ∀ z, Flow p o t z → ∑ b, w b * z (ι b) = 0)
-    (H3 : ∀ a : Fin n → ZMod p, ∑ b, a b = 0 → ∃ z, Flow p o t z ∧ ∀ b, w b * z (ι b) = a b)
-    (H4 : ∀ ω, 2 ≤ val o t ω)
-    (H5 : ∀ s, (∃ z, Flow p o t z ∧ z s ≠ 0) → 3 ≤ val o t (o s) ∧ 3 ≤ val o t (t s))
-    (s s' s'' : Fin k) (μ μ' : ZMod p) (h12 : s ≠ s') (h13 : s ≠ s'') (h23 : s' ≠ s'')
-    (hrel : ∀ z, Flow p o t z → z s' = μ * z s ∧ z s'' = μ' * z s) : False := by
-  have C1 := (graph_main p Ω k n o t ι w hw H1 H2 H3 H4 H5).1
-  obtain ⟨Pc, bv, hin, hdis, hcrP⟩ :=
-    graph_pieces o t p ι H1 H4 H5 C1 s s' s'' μ μ' h12 h13 h23 hrel
-  have hne : ∀ x y, x ≠ y → bv x ≠ bv y := by
-    intro x y hxy he
-    have h := hdis x y hxy _ (hin x).1
-    rw [he] at h
-    exact h (hin y).1
-  have hK : ∀ j z, Flow p o t z → z s = 0 →
-      (∀ a, a ≠ bv j → graph_in o t (Pc j) (ι a) → z (ι a) = 0) → w (bv j) * z (ι (bv j)) = 0 := by
-    intro j z hz hzs jumpPattern_of_ne
-    have hzs' : z s' = 0 := by rw [(hrel z hz).1, hzs, mul_zero]
-    have hzs'' : z s'' = 0 := by rw [(hrel z hz).2, hzs, mul_zero]
-    exact graph_key o t p ι w H2 (Pc j) z hz
-      (fun e he => by rcases hcrP j e he with h | h | h <;> rw [h] <;> assumption) (bv j) (hin j) jumpPattern_of_ne
-  have hnin : ∀ x y, x ≠ y → ¬ graph_in o t (Pc x) (ι (bv y)) := fun x y hxy h =>
-    hdis x y hxy _ h.1 (hin y).1
-  obtain ⟨u, hu, hua⟩ := H3 (Pi.single (bv 0) 1 - Pi.single (bv 1) 1) (by simp [sum_sub_distrib])
-  obtain ⟨v, hv, hva⟩ := H3 (Pi.single (bv 0) 1 - Pi.single (bv 2) 1) (by simp [sum_sub_distrib])
-  have hu0 : ∀ a, a ≠ bv 0 → a ≠ bv 1 → u (ι a) = 0 := by
-    intro a h0 h1
-    have h := hua a
-    rw [Pi.sub_apply, Pi.single_eq_of_ne h0, Pi.single_eq_of_ne h1, sub_zero] at h
-    exact (mul_eq_zero.1 h).resolve_left (hw a)
-  have hv0 : ∀ a, a ≠ bv 0 → a ≠ bv 2 → v (ι a) = 0 := by
-    intro a h0 h2
-    have h := hva a
-    rw [Pi.sub_apply, Pi.single_eq_of_ne h0, Pi.single_eq_of_ne h2, sub_zero] at h
-    exact (mul_eq_zero.1 h).resolve_left (hw a)
-  have h01 : (0 : Fin 3) ≠ 1 := by decide
-  have h02 : (0 : Fin 3) ≠ 2 := by decide
-  have h12' : (1 : Fin 3) ≠ 2 := by decide
-  have hvs : v s = 0 := by
-    have hz := graph_flow_lin o t p u v hu hv (v s) (u s)
-    have h := hK 1 _ hz (by simp [mul_comm]) (by
-      intro a ha hina
-      have ha0 : a ≠ bv 0 := by rintro rfl; exact hnin 1 0 h01.symm hina
-      have ha2 : a ≠ bv 2 := by rintro rfl; exact hnin 1 2 h12' hina
-      simp [hu0 a ha0 ha, hv0 a ha0 ha2])
-    have hv1 : v (ι (bv 1)) = 0 := hv0 _ (hne 1 0 h01.symm) (hne 1 2 h12')
-    have hu1 := hua (bv 1)
-    rw [Pi.sub_apply, Pi.single_eq_of_ne (hne 1 0 h01.symm), Pi.single_eq_same, zero_sub] at hu1
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hv1, mul_zero, sub_zero] at h
-    rw [mul_left_comm, hu1] at h
-    simpa using h
-  have h := hK 0 v hv hvs (by
-    intro a ha hina
-    have ha2 : a ≠ bv 2 := by rintro rfl; exact hnin 0 2 h02 hina
-    exact hv0 a ha ha2)
-  have hv00 := hva (bv 0)
-  rw [Pi.sub_apply, Pi.single_eq_same, Pi.single_eq_of_ne (hne 0 2 h02), sub_zero, h] at hv00
-  exact zero_ne_one hv00
 
 end AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GraphFlows

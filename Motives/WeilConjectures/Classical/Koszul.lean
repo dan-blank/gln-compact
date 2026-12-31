@@ -29,9 +29,6 @@ theorem exists_sign_map (e : τ ↪ σ) (t : τ → ℤˣ) : ∃ s : Finset τ �
 variable {γ c : σ → End K M} {W : Submodule K M} {b : Finset σ → M}
   {I : Finset σ}
 
-variable (W) in
-abbrev inDegree (n : ℤ) := Submodule.pi {I : Finset σ | #I = n} fun _ ↦ W
-
 variable (γ) in
 def koszul : End K (Finset σ → M) :=
   .pi fun I ↦ ∑ v ∈ I, (∏ w ∈ I, sign v w) • γ v ∘ₗ .proj (I.erase v)

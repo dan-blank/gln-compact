@@ -104,14 +104,6 @@ theorem norm_thetaTerm_le₂ {L y l} {z : JE g} {b R : ℝ} {n : ℕ} (hL : L.le
     mul_le_mul_of_nonneg_right Real.pi_le_four (mul_nonneg h0 ((norm_nonneg _).trans hR)),
     mul_le_mul_of_nonneg_right n' h0]
 
-theorem ser_le (hH : 1 ≤ H) (n : ℕ) : ∃ C : ℝ, ∀ (L y) (Ω : Mat ℂ g) (b : ℝ), L.length ≤ n →
-    (∀ l, b + shiftedIntegerVector l (fs y) ⬝ᵥ shiftedIntegerVector l (fs y) / H
-      ≤ shiftedIntegerVector l (fs y) ⬝ᵥ Ω.map im *ᵥ shiftedIntegerVector l (fs y)) →
-    ‖ser L y (of.symm Ω, 0)‖ ≤ C * Real.exp (-(Real.pi * b)) := by
-  obtain ⟨C, hC⟩ := exists_tsum_shiftedIntegerVector_le (g := g) hH (8 * n + 8 * 0)
-  exact ⟨C, fun L y Ω b hL h => (tsum_of_norm_bounded ((hC (fs y)).1.hasSum.mul_right _) fun l =>
-    norm_thetaTerm_le₂ (z := (of.symm Ω, 0)) hL norm_zero.le (h l)).trans (mul_le_mul_of_nonneg_right (hC _).2 (Real.exp_pos _).le)⟩
-
 theorem reg_div (hH : 1 ≤ H) {Ω : Mat ℂ g} (h : Reg H Ω) (t) :
     0 + t ⬝ᵥ t / H ≤ t ⬝ᵥ Ω.map im *ᵥ t := by
   rw [zero_add, div_le_iff₀' (by linarith)]; exact h t

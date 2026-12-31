@@ -27,8 +27,6 @@ instance : FiniteDimensional Mf (FieldWithCoordinate t) := inferInstanceAs (Fini
 instance : IsScalarTower (Qb p) (RatFunc (Qb p)) (FieldWithCoordinate t) :=
   IsScalarTower.of_algebraMap_eq fun s => ((co t).commutes s).symm
 
-theorem algebraMap_X_fieldWithCoordinate : algebraMap (RatFunc (Qb p)) (FieldWithCoordinate t) RatFunc.X = algebraMap Mf (FieldWithCoordinate t) t := co_X t
-
 variable [Algebra (RatFunc (Qb p)) Mf] [FiniteDimensional (RatFunc (Qb p)) Mf]
   [IsScalarTower (Qb p) (RatFunc (Qb p)) Mf]
 
@@ -54,12 +52,6 @@ instance instFiniteDimFieldWithCoordinate : FiniteDimensional (RatFunc (Qb p)) (
       exact Submodule.smul_mem _ r hx
   exact key z (by rw [hB]; trivial)
 
-theorem genus_fieldWithCoordinate : FunctionFieldAdelesRiemannRoch.gen (Qb p) (FieldWithCoordinate t) = FunctionFieldAdelesRiemannRoch.gen (Qb p) Mf := by
-  refine le_antisymm ?_ ((FunctionFieldAdelesRiemannRoch.curveUniqueness_holds₂ (Qb p) Mf) (FieldWithCoordinate t)).1
-  let _ : Algebra (FieldWithCoordinate t) Mf := inferInstanceAs (Algebra Mf Mf)
-  have : FiniteDimensional (FieldWithCoordinate t) Mf := inferInstanceAs (FiniteDimensional Mf Mf)
-  have : IsScalarTower (Qb p) (FieldWithCoordinate t) Mf := inferInstanceAs (IsScalarTower (Qb p) Mf Mf)
-  exact ((FunctionFieldAdelesRiemannRoch.curveUniqueness_holds₂ (Qb p) (FieldWithCoordinate t)) Mf).1
 end
 
 end

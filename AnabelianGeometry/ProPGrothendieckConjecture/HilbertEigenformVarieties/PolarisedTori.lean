@@ -38,11 +38,6 @@ structure AV (F : IntermediateField ℚ Qb) (g : ℕ) where
   Λ : AddSubgroup (TorusAmbientSpace g)
   α : ComplexAutomorphismsOver F →* AddMonoid.End (TorusAmbientSpace g ⧸ Λ)
   ok : ThetaSemilinearAction Λ α
-namespace AV
-variable {F : IntermediateField ℚ Qb} {g g' : ℕ} (A : AV F g)
-abbrev Pt : Type := TorusAmbientSpace g ⧸ A.Λ
-def Hom (A' : AV F g') (t : A.Pt →+ A'.Pt) : Prop := (∃ f : TorusAmbientSpace g →ₗ[ℂ] TorusAmbientSpace g', ∀ z : TorusAmbientSpace g, t z = f z) ∧ ∀ σ x, t (A.α σ x) = A'.α σ (t x)
-end AV
 def IntegersInComplex (K : IntermediateField ℚ ℂ) : Subring ℂ := K.toSubring ⊓ (integralClosure ℤ ℂ).toSubring
 end
 end HilbertEigenformVarieties

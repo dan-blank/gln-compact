@@ -12,8 +12,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 def inertiaInvRingHom (σ : padicInertiaSubgroup p) : ℂ_[p] →+* ℂ_[p] := MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ⁻¹
 
-theorem inv_smul_eq_inertiaInvRingHom (σ : padicInertiaSubgroup p) (z : ℂ_[p]) : σ⁻¹ • z = inertiaInvRingHom σ z := rfl
-
 theorem inertiaInvRingHom_smul (σ : padicInertiaSubgroup p) (z : ℂ_[p]) : inertiaInvRingHom σ (σ • z) = z := inv_smul_smul σ z
 
 theorem inertia_fixes_padicIntToComplexPadic (σ : padicInertiaSubgroup p) (x : ℤ_[p]) : inertiaInvRingHom σ (padicIntToComplexPadic p x) = padicIntToComplexPadic p x :=

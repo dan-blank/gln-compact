@@ -48,24 +48,4 @@ theorem action_over_larger_constants {K Ω Ω' L κ F P E : Type} [Field K] [Fie
   · rw [map_mul, map_mul, map_inv, d, hq]
     simp only [MonoidHom.comp_apply, mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left]
 
-theorem curveAtPlaceOfCurve_of_constant_extension (mx : MarkedGroupConstantExtension) : CurveAtPlaceOfCurve := by
-  classical
-  rintro p _ n K Ω P E _ _ _ _ ac _ _ _ _ _ _ X p2 ⟨Ω', _, _, _, M, C, θ, h, i, mc, -, -, hj, hθ⟩
-  have := ac.1
-  obtain ⟨ι, L₀, _, m₀⟩ := exists_embedding_padicAlgCl_finite_subextension p K Ω
-  let _ : Algebra Ω Ω' := θ.toRingHom.toAlgebra
-  have : IsScalarTower K Ω Ω' := IsScalarTower.of_algebraMap_eq fun a => (θ.commutes a).symm
-  obtain ⟨t, ht⟩ := mc.1.1
-  obtain ⟨C₁, ρ, mc₁, hρ⟩ := change_of_constants_adjoin (k' := Ω) mc ht
-  obtain ⟨F, _, _, _, J, hJ, cv, -⟩ := exists_constant_extension_trdeg_one (K := Ω') ι
-  have e₁ : adjoin (PadicAlgCl p) (t.image J : Set F) = adjoin _ (J '' adjoin Ω (t : Set Ω')) := by rw [adjoin_image_adjoin ι J hJ, Finset.coe_image]
-  have cv₁ : Cv (adjoin (PadicAlgCl p) (t.image J : Set F)) ∅ := e₁ ▸ cv _ ⟨mc₁.1.1, mc₁.1.2.1, mc₁.1.2.2.1, mc₁.1.2.2.2.1, Set.finite_empty⟩
-  obtain ⟨r, C', hr, mc'⟩ := mx p Ω Ω' F P ι J _ _ C₁ _ _ p2 hJ mc₁ cv₁ e₁
-  obtain ⟨L, fd, cv₂⟩ := exists_finite_constants_cv_adjoin (k := L₀) _ cv₁
-  have m : ∀ a, (ι.comp (algebraMap K Ω)) a ∈ L := fun a => L.algebraMap_mem ⟨_, m₀ a⟩
-  have := mc.1.2.2.2.1
-  refine ⟨L, PadicAlgCl p, _, inferInstance, _, inferInstance, ι, FiniteDimensional.trans ℚ_[p] L₀ L, ⟨inferInstance, inferInstance⟩, fun a => ⟨⟨_, m a⟩, rfl⟩,
-    action_over_larger_constants X.j.toMonoidHom X.π.toMonoidHom X.inj (fun e => (X.ex e).1) θ h i hj hθ ι J hJ _ (fun z o => ?_) cv₂ (ρ.comp r) (fun u z => (congrArg J (hρ _ _)).trans (hr u z)) mc'⟩
-  rw [Finset.coe_image, ← adjoin_image_adjoin (RingHom.codRestrict _ L m) J fun c => (congrArg J (θ.commutes c)).symm.trans (hJ _)]
-  exact subset_adjoin _ _ ⟨z, ht.ge o, rfl⟩
 end ProPGrothendieck.AbsoluteGenusZero

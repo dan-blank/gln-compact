@@ -52,7 +52,5 @@ def PlaneEigenvectorFamiliesExist (Q : Prop → Prop) : Prop := ∀ (X : Up.L0.C
     ∀ r : Fin 2 → ℝ, GenericAtAllScales (bt s) r → Dom p (bt s) r → Mid s (M.D (y 0)) r
 def DegeneratePlaneFamiliesExist : Prop := PlaneEigenvectorFamiliesExist p id
 def NondegeneratePlaneFamiliesExist : Prop := PlaneEigenvectorFamiliesExist p Not
-def Fin_Cut : Prop := Dat_Cut p → Bd_Cut p → DegeneratePlaneFamiliesExist p → NondegeneratePlaneFamiliesExist p → Up.ConstantClassPlane.PlaneSplittingModCuspVector p
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceClasses.PlaneSplitting

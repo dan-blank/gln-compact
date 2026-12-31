@@ -103,49 +103,5 @@ def IntegralWeightSums : Prop := ∀ (h n : ℕ) (x : Fin n → Fin h → ℤ_[p
       (∀ e'' : Fin n, e ≠ e' → e ≠ e'' → e' ≠ e'' → ∃ k : ℤ, φ e ζ + φ e' ζ' + φ e'' (ζ * ζ')⁻¹ = k) ∧
       ∃ k : ℤ, φ e ζ - φ e' ζ = k
 
-def LubinTateCharacterWeights : Prop := ∀ (n : ℕ) (ζ : ℂ_[p]), 0 < n → IsPrimitiveRoot ζ (p ^ n) →
-  ∃ g : padicInertiaSubgroup p → padicIntMvPowerSeries p 1, (∀ σ : padicInertiaSubgroup p, σ • ζ = ζ → IsUnit (g σ)) ∧
-    ∀ ζ' : ℂ_[p], IsPrimitiveRoot ζ' (p ^ n) →
-      ContinuousOn (fun σ => ev p ![ζ'] (g σ)) {σ : padicInertiaSubgroup p | σ • ζ = ζ} ∧
-      (∀ σ τ : padicInertiaSubgroup p, σ • ζ = ζ → τ • ζ = ζ → ev p ![ζ'] (g (σ * τ)) = ev p ![ζ'] (g σ) * ev p ![ζ'] (g τ)) ∧
-      (ζ' = ζ → HasSenWeight p (fun σ => padicLogSeries p (ev p ![ζ'] (g σ))) 1) ∧
-      (ζ' ≠ ζ → HasSenWeight p (fun σ => padicLogSeries p (ev p ![ζ'] (g σ))) 0)
-def LinearTermTorsion : Prop := p ≠ 2 → LubinTateCharacterWeights p → ∀ (H : Subgroup (padicInertiaSubgroup p)) (ν : padicInertiaSubgroup p → padicIntMvPowerSeries p 1)
-    (γ : (Fin 1 → ℂ_[p]) → ℂ_[p]), IsOpen (H : Set (padicInertiaSubgroup p)) → IsAugmentationAddCocycle p H (tw p 1) ν → HasCocycleWeights p ν γ → IsIntegralOnTorsionPoints p γ →
-    ∃ (m : ℕ) (b : ℤ_[p]), ∀ σ ∈ H, (p : ℤ_[p]) ^ m * lin p (ν σ) 0 = (inertiaCyclotomicCharVal p σ - 1) * b
-
-def IsIntegralWeightUnitCocycle {j : ℕ} (H : Subgroup (padicInertiaSubgroup p)) (J : padicInertiaSubgroup p → padicIntMvPowerSeries p j) : Prop :=
-  IsOneUnitMulCocycle p H (tw p j) J ∧ (∀ σ ∈ H, 2 ≤ (J σ - 1).order) ∧
-    ∃ γ : (Fin j → ℂ_[p]) → ℂ_[p], HasCharacterSenWeights p J γ ∧ IsIntegralOnTorsionPoints p γ
-def LogarithmCocycleRelations (ν : padicIntMvPowerSeries p 1) (J : padicIntMvPowerSeries p 2) (O : padicIntMvPowerSeries p 1) : Prop :=
-  IsIntegralLogarithm p J (push p ![![1, 0]] ν + push p ![![0, 1]] ν + push p ![![-1, -1]] ν) ∧ IsIntegralLogarithm p O (ν + push p ![![-1]] ν)
-def ps {h n : ℕ} (x : Fin n → Fin h → ℤ_[p]) (i : Fin n) : Fin h → ℤ_[p] := ∑ e ∈ Finset.univ.filter (· < i), x e
-def HasPowerFactorisation {h n : ℕ} (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
-    (x : Fin n → Fin h → ℤ_[p]) (c : padicInertiaSubgroup p → padicIntMvPowerSeries p h) : Prop :=
-  ∃ (m : ℕ) (f : padicIntMvPowerSeries p h) (ν0 : padicInertiaSubgroup p → padicIntMvPowerSeries p 1) (J : padicInertiaSubgroup p → padicIntMvPowerSeries p 2) (O : padicInertiaSubgroup p → padicIntMvPowerSeries p 1)
-    (Oc : Fin n → padicInertiaSubgroup p → padicIntMvPowerSeries p 1), 2 ≤ (f - 1).order ∧ IsIntegralWeightUnitCocycle p H J ∧ IsIntegralWeightUnitCocycle p H O ∧ (∀ e, IsIntegralWeightUnitCocycle p H (Oc e)) ∧
-    IsAugmentationAddCocycle p H (tw p 1) ν0 ∧ ∀ σ ∈ H, LogarithmCocycleRelations p (ν0 σ) (J σ) (O σ) ∧
-      c σ ^ p ^ m * f * ∏ i ∈ Finset.univ.filter (fun i : Fin n => 2 ≤ i.val ∧ i.val + 1 < n), push p ![ps p x i] (O σ) =
-        grp p (lin p (c σ ^ p ^ m)) * push p (a σ) f *
-          (∏ i ∈ Finset.univ.filter (fun i : Fin n => 1 ≤ i.val ∧ i.val + 1 < n), push p ![ps p x i, x i] (J σ)) *
-          ∏ e, push p ![x e] (Oc e σ)
-def FactorisationProperty : Prop := p ≠ 2 → LubinTateCharacterWeights p → ∀ (h n : ℕ) (H : Subgroup (padicInertiaSubgroup p))
-    (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p]) (x : Fin n → Fin h → ℤ_[p]) (c : padicInertiaSubgroup p → padicIntMvPowerSeries p h)
-    (φ : Fin n → ℂ_[p] → ℂ_[p]), 3 ≤ n → DetData p H a x c φ → HasPowerFactorisation p H a x c
-def AbelRelationForCocycles : Prop := LubinTateCharacterWeights p → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → NoStableNoncuspidalClass p ρ x →
-    ∀ (V : Subgroup F) (g' n' : ℕ) (α' β' : Fin g' → V) (y : Fin n' → V), IsOpen (V : Set F) → MarkSys p α' β' y →
-      AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf x V y → 3 ≤ n' → ∀ (d : ℕ) (b : Fin d → (⊤ : Subgroup V)), IsFreeProPBasis p ⊤ d b →
-      ∃ (H1 : Subgroup (padicInertiaSubgroup p)) (h1 : H1 ≤ H0) (ρ1 : H1 →* MulAut V)
-        (a : padicInertiaSubgroup p → Matrix (Fin d) (Fin d) ℤ_[p]) (U : padicInertiaSubgroup p → Matrix (Fin d) (Fin d) (padicIntMvPowerSeries p d))
-        (yv : Fin n' → Fin d → ℤ_[p]) (H : Subgroup (padicInertiaSubgroup p)) (w : ℤ) (c : padicInertiaSubgroup p → padicIntMvPowerSeries p d),
-        (∀ (σ : H1) (v : V), ((ρ1 σ v : V) : F) = ρ ⟨σ, h1 σ.2⟩ v) ∧ IsFoxMatrixOfAction p ρ1 b a U ∧ Coord p b y yv ∧
-        IsOpen (H : Set (padicInertiaSubgroup p)) ∧ H ≤ H1 ∧
-        (∀ σ ∈ H, (U σ).det = C ((inertiaCyclotomicChar p σ ^ w : ℤ_[p]ˣ) : ℤ_[p]) * c σ) ∧ IsOneUnitMulCocycle p H a c ∧ HasPowerFactorisation p H a yv c
-def FourthAuxiliaryStatement : Prop := ∀ (ν : padicIntMvPowerSeries p 1) (J : padicIntMvPowerSeries p 2) (O : padicIntMvPowerSeries p 1), constantCoeff ν = 0 →
-    2 ≤ (J - 1).order → 2 ≤ (O - 1).order → LogarithmCocycleRelations p ν J O →
-    push p ![![1, 0, 0], ![0, 1, 0]] J * push p ![![1, 1, 0], ![0, 0, 1]] J * push p ![![0, 1, 1]] O =
-      push p ![![0, 1, 0], ![0, 0, 1]] J * push p ![![1, 0, 0], ![0, 1, 1]] J * push p ![![1, 1, 0]] O
 end
 end AbsoluteGrothendieck.DeterminantFactorization

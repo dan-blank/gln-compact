@@ -54,21 +54,9 @@ theorem exists_open_deckAction_eq_self (z : T.KK) : ∃ N : Subgroup X.F, IsOpen
   · simp only [SemidirectProduct.right_inl, OneMemClass.coe_one]
     exact U.one_mem
 
-theorem mem_fixedField_iff_deckAction {V : Subgroup X.F} {z : T.KK} : z ∈ T.M V ↔ ∀ d ∈ T.D ⊓ V, T.a d z = z := Iff.rfl
-
 theorem mem_fixedField_of_le {V V' : Subgroup X.F} (h : V' ≤ V) {z : T.KK} (hz : z ∈ T.M V) : z ∈ T.M V' :=
   fun d hd => hz d ⟨hd.1, h hd.2⟩
 
-theorem isClosed_deckGroup : IsClosed (T.D : Set X.F) := T.D_closed
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-open Polynomial
-noncomputable section
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 end
@@ -216,8 +204,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X} (T : Pre0 A)
 def relativeFixedField {V V' : Subgroup X.F} (h : V' ≤ V) : IntermediateField (T.M V) T.KK :=
   Subfield.toIntermediateField (T.M V').toSubfield fun x => mem_fixedField_of_le T h x.2
-
-theorem mem_relativeFixedField {V V' : Subgroup X.F} (h : V' ≤ V) (z : T.KK) : z ∈ relativeFixedField T h ↔ z ∈ T.M V' := Iff.rfl
 
 theorem deckToGalois_mem_fixingSubgroup_iff {V V' : Subgroup X.F} (h : V' ≤ V) (hV' : IsOpen (V' : Set X.F)) (d : ↥(T.D ⊓ V)) :
     deckToGalois T V d ∈ (relativeFixedField T h).fixingSubgroup ↔ (d : X.F) ∈ V' := by
@@ -431,15 +417,6 @@ theorem same_trace_iff_exists_moves (hV : IsOpen (V : Set X.F)) (O O' : Place (Q
   · rintro ⟨d, hdV, hd, hm⟩ z hz
     rw [hm z, hz d ⟨hd, hdV⟩]
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 end
@@ -700,16 +677,6 @@ end
 
 section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-open Polynomial
-noncomputable section
-variable {K C : Type} [Field K] [Field C]
-variable {f : K →+* C} {A : Subfield K} {δ : K → C}
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} (G : GaussField₂ p n)
@@ -742,26 +709,6 @@ theorem derivation_point_chain_rule (io : T.KK →+* G.CC)
       rw [hDx, map_one, one_mul, sub_self]
   exact sub_eq_zero.mp (derivationAlong_eq_zero_of_isIntegral h hR hz (pn_towerIntegral T z))
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Polynomial
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {n : ℕ} (G : GaussField₂ p n)
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res Polynomial
-noncomputable section
-variable {k k' F Ω : Type} [Field k] [Field k'] [CharZero k] [CharZero k'] [Algebra k k'] [IsAlgClosed k]
-  [Field F] [Algebra (RatFunc k) F] [FiniteDimensional (RatFunc k) F] [Field Ω]
-variable [Algebra k F] [IsScalarTower k (RatFunc k) F]
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.GA
 end

@@ -22,7 +22,5 @@ def TwistedDiscActionIdentities : Prop := ∀ (X : Ctx p) (M : Mod X) (v : X.F) 
           lg p a • (J.map (zA p)).mulVec z
 
 def TwAOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Rel_Cut p → TwistedDiscActionIdentities p
-def TwistedConjugationOfIdentities : Prop := TwistedDiscActionIdentities p → TwistedConjugationAction p
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule

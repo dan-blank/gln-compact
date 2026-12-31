@@ -228,18 +228,4 @@ theorem red_uniq {F : Type} [Field F] [CharZero F] {Q : F[X]} (hm : Q.Monic) (hd
     · obtain ⟨a0, a1, a2⟩ := ih S₁ h5
       exact ⟨a0, a1, by rw [a2, mul_zero]⟩
 
-theorem weierstrassCubic_monic_natDegree_derivative {O : Type} [CommRing O] [Nontrivial O] (a b : ℤ) : (cq a b (X : O[X])).Monic ∧
-    (cq a b (X : O[X])).natDegree = 3 ∧ derivative (cq a b (X : O[X])) = cq' a X ∧ (psi a b (X : O[X])).Monic := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · unfold cq; monicity!
-  · unfold cq; compute_degree!
-  · unfold cq cq'
-    rw [← C_eq_intCast, ← C_eq_intCast]
-    simp only [derivative_add, derivative_X_pow, derivative_C_mul, derivative_X, derivative_C, map_natCast]
-    norm_num
-  · unfold psi; monicity!
-theorem cubic_derivative_bezout_discriminant {O : Type} [CommRing O] (a b : ℤ) (x : O) :
-    (27 * b - 18 * a * x) * cq a b x + (6 * a * x ^ 2 - 9 * b * x + 4 * a ^ 2) * cq' a x = 4 * a ^ 3 + 27 * b ^ 2 := by
-  unfold cq cq'; ring
-
 end MumfordTateTateForms.KE

@@ -60,10 +60,6 @@ theorem dualGeneratorsFixLevelAt_thm (S : gaussFieldSetting p CC) : dualGenerato
       exact eps_pow_add hε k m0
     · simp
 
-theorem dualGeneratorsFixLevel_thm : dualGeneratorsFixLevel.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact dualGeneratorsFixLevelAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

@@ -10,13 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {g m : ℕ} {G : GaussField₂ p g}
 open AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm AbsoluteGrothendieck.PuncturedLineInertia.HodgeTateDescent MvPowerSeries
 
-theorem padic_form_add {h : ℕ} (c : Fin h → ℂ_[p]) (a b : Fin h → ℤ_[p]) : form c (a + b) = form c a + form c b := by
-  simp [form, add_mul, Finset.sum_add_distrib]
-
-theorem padic_form_smul {h : ℕ} (c : Fin h → ℂ_[p]) (t : ℤ_[p]) (a : Fin h → ℤ_[p]) :
-    form c (t • a) = GaussFieldAbelConverse.zc p t * form c a := by
-  simp [form, Finset.mul_sum, mul_assoc]
-
 theorem beta_zero_eq_sum_theta (B : LatticeWithFormBasis G m) (a : Fin B.h → ℤ_[p]) :
     B.β 0 a = ∑ k, G.θ k * G.io (form (B.c k) a) := rfl
 
@@ -59,8 +52,6 @@ def characterKernelFixedField (Y : Gal G H0) (H : Subgroup Y.Γ) : Subfield G.CC
   zero_mem' := fun τ _ _ => smul_zero τ
   neg_mem' := fun {a} ha τ hτ h1 => by rw [smul_neg, ha τ hτ h1]
   inv_mem' := fun a ha τ hτ h1 => by rw [smul_inv'', ha τ hτ h1]
-
-theorem mem_characterKernelFixedField (Y : Gal G H0) (H : Subgroup Y.Γ) (x : G.CC) : x ∈ characterKernelFixedField Y H ↔ x ∈ Y.RestrictionKernelFixedSet H := Iff.rfl
 
 theorem io_mem_F (Y : Gal G H0) (H : Subgroup Y.Γ) (x : ℂ_[p]) : G.io x ∈ characterKernelFixedField Y H := fun τ _ h1 => by
   rw [Y.galoisEmbeddingEquivariant, h1]; exact congrArg G.io (one_smul _ x)

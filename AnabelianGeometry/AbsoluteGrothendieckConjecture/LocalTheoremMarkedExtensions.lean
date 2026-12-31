@@ -5,12 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.TreeAndVerte
 namespace AbsoluteGrothendieck.LocalTheoremMarkedExtensions
 variable (p : ℕ) [Fact p.Prime]
 
-theorem le_iff : AbsoluteGrothendieck.SmoothCurveNoNode.MarkedExtensionIsCurveGroupIff p := AbsoluteGrothendieck.SmoothCurveNoNode.curveGroupIffMarkedExtension_of_localTheorem₂ p (AbsoluteGrothendieck.MarkedGraphOfGroups.nodeGivesBranchPoint_holds₂ p) (AbsoluteGrothendieck.CrossedProductExtension.localTheoremOneCusp_holds₂ p)
-
 theorem le_conv : AbsoluteGrothendieck.SmoothCurveNoNode.CurveGroupIsMarkedExtension p := AbsoluteGrothendieck.SmoothCurveNoNode.curveGroupIsMarkedExtension_holds p (AbsoluteGrothendieck.MarkedGraphOfGroups.nodeGivesBranchPoint_holds₂ p)
-
-theorem le_inst : AbsoluteGrothendieck.SmoothCurveNoNode.SurfaceGroupExample p := AbsoluteGrothendieck.SmoothCurveNoNode.existsCurveGroupExtension_holds p (AbsoluteGrothendieck.MarkedGraphOfGroups.nodeGivesBranchPoint_holds₂ p)
-
-theorem nodeGivesBranchPoint_holds₃ : AbsoluteGrothendieck.MarkedGraphOfGroups.NodalStatement p := AbsoluteGrothendieck.MarkedGraphOfGroups.nodeGivesBranchPoint_holds₂ p
 
 end AbsoluteGrothendieck.LocalTheoremMarkedExtensions

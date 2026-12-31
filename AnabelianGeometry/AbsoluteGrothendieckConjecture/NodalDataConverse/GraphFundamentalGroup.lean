@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.GluedExtensionDatum
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.GluedExtensionCurves
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.FundamentalGroupExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.GraphFlows
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.Remarking
@@ -8,7 +8,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Fundam
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.VertexGroupInjectivity.VertexGroupsInject
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.VertexGroupInjectivity.EdgeGroupClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.GluedExtension.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.GluedExtensionWeights.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.GluedExtensionWeights.SmallInertiaSubgroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.GluedExtensionWeights.VertexGroupWeights
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.InertiaExtension.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.LocalGroups.CurveGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.LocalGroups.EdgeGroupExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.SurfaceGroupMarking.ProPMarking
@@ -25,7 +27,6 @@ theorem vertex_groups_inject_holds : Inj_Cut p := VertexGroupInjectivity.vertex_
 theorem edge_group_classes_holds : Cls_Cut p := VertexGroupInjectivity.edge_groups_maximal_nonconjugate p
 theorem gluedExtensionStatement_holds : ImageGraphProperty p := image_graph_property
 theorem amalgamation_holds : AmalgamationOfVertexExtensions p := am_main p
-theorem gluedExtensionWeightCondition_holds : GluedExtensionWeightCondition p := gluedExtensionWeightCondition_holds₂ p
 theorem gluedExtension_fixes_graph : Fix_Cut p := fix_main
 theorem reMarking_holds : ReMarking p := reMarking_of_markingTheorem graph_flow_property_holds (cupProductNondegenerateOnGraph_holds p) (CurveSurfaceGroup.mk_mark p)
 theorem groupProperty_holds₂ : GroupProperty p := as_grp graph_flow_property_holds (graphFundamentalGroupExists_holds p) (cupProductNondegenerateOnGraph_holds p) (fundamentalGroup_type_holds p) (vertex_groups_inject_holds p) (edge_group_classes_holds p)

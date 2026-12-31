@@ -21,5 +21,4 @@ def PushforwardsExistTorsionCompatible : Prop := ∀ (p : ℕ) [Fact p.Prime] (k
     (∃ (w : ℕ) (e : (Fin w → ℚ_[p]) ≃ₗ[ℚ_[p]] PadicH1OfSubfield p C), ∀ v, b C (e v) = 0 ↔ ∀ i, ‖v i‖ ≤ 1) ∧ (∀ x (n : ℕ), p ^ n • x = 0 → x ∈ (b C).range) ∧ ∀ a : ConstantPreservingAutomorphisms k F,
       (∀ s : RingAut C, (∀ z : C, a.1.1 z = s z) → ∃ U, Up s.symm.toRingHom U ∧ ∀ v v', CarriesFunctionTo a.1.1 v.1 v'.1 → b C (χ a.1.2 • v') = U (b C v)) ∧
       ∀ (X : IntermediateField k F) (e : C →ₐ[k] X) U, Cv X ∅ → a.1.2 = 1 → (∀ z : C, a.1.1 z = e z) → Up e.toRingHom U → ∃ d ≠ (0 : ℕ), ∀ v v', CarriesFunctionTo a.1.1 v.1 v'.1 → U (b X v') = d • b C v
-def OfB : Prop := (PushforwardsExistTorsionCompatible → FW.F1 → FW.F2 → CurveClassComplementsCommutants) ∧ (CurveClassComplementsCommutants → ∀ (p : ℕ) [Fact p.Prime], AbsoluteGenusZero.SemisimpleAndTateProperty p)
 end ProPGrothendieck.FreeCase

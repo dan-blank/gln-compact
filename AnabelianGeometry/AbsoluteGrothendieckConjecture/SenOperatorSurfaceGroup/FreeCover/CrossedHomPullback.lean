@@ -13,9 +13,6 @@ theorem crossedHom_apply_one {F : Type} [Group F] [TopologicalSpace F] {V : Subg
   have h := hφ.2 1 1
   simpa using h
 
-theorem coe_comapProjection {Ph F : Type} [Group Ph] [Group F] (pr : Ph →* F) (V : Subgroup F)
-    (x : V.comap pr) : ((comapProjection pr V x : V) : F) = pr (x : Ph) := rfl
-
 theorem comapProjection_surjective {Ph F : Type} [Group Ph] [Group F] (pr : Ph →* F)
     (hpr : Function.Surjective pr) (V : Subgroup F) : Function.Surjective (comapProjection pr V) := by
   intro v
@@ -79,24 +76,6 @@ theorem preservesSubgroupChar_of_comap {H0 : Subgroup (padicInertiaSubgroup p)} 
       Subtype.ext (hc σ (x : Ph)).symm
     rw [he]
     exact hK.2 σ hσ x h'
-
-theorem trace_aeval_transpose {K : Type} [Field K] {d : ℕ} (M : Matrix (Fin d) (Fin d) K)
-    (f : K[X]) : Matrix.trace (aeval Mᵀ f) = Matrix.trace (aeval M f) := by
-  rw [aeval_eq_sum_range, aeval_eq_sum_range, Matrix.trace_sum, Matrix.trace_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.trace_smul, Matrix.trace_smul, ← Matrix.transpose_pow, Matrix.trace_transpose]
-
-theorem trace_rows {K : Type} [Field K] {d : ℕ} (M : Matrix (Fin d) (Fin d) K)
-    (f : K[X]) : Matrix.trace (aeval M f) =
-      LinearMap.trace K (Fin d → K) (aeval (Matrix.toLinAlgEquiv' Mᵀ) f) := by
-  rw [Polynomial.aeval_algEquiv, AlgHom.comp_apply]
-  change _ = LinearMap.trace K (Fin d → K) (Matrix.toLin' (aeval Mᵀ f))
-  rw [Matrix.trace_toLin'_eq, trace_aeval_transpose]
-
-theorem toLinAlgEquiv_transpose_apply {K : Type} [Field K] {d : ℕ} (M : Matrix (Fin d) (Fin d) K)
-    (v : Fin d → K) : Matrix.toLinAlgEquiv' Mᵀ v = v ᵥ* M := by
-  rw [show Matrix.toLinAlgEquiv' Mᵀ v = Matrix.toLin' Mᵀ v from rfl, Matrix.toLin'_apply,
-    Matrix.mulVec_transpose]
 
 end
 

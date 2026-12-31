@@ -205,20 +205,6 @@ theorem entryNorm_exp_sub_exp_sub_le {X Y : Mat F n} {r : ℝ} (h : nm X ≤ r) 
   · rw [tsum_mul_left, tsum_geometric_two]
     linarith
 
-theorem complexify_exp (X : Mat ℝ n) : cx (NormedSpace.exp X) = NormedSpace.exp (cx X) := by
-  let φ : Mat ℝ n →+* Mat ℂ n := (Complex.ofRealHom).mapMatrix
-  have hc : Continuous φ := continuous_id.matrix_map Complex.continuous_ofReal
-  have h1 := (matrix_exp_hasSum (F := ℝ) X).map φ.toAddMonoidHom hc
-  have h2 := matrix_exp_hasSum (F := ℂ) (cx X)
-  show φ (NormedSpace.exp X) = _
-  refine h1.unique ?_
-  convert h2 using 1
-  funext k
-  show φ (((Nat.factorial k : ℝ))⁻¹ • X ^ k) = ((Nat.factorial k : ℂ))⁻¹ • (cx X) ^ k
-  rw [show cx X = φ X from rfl, ← map_pow]
-  ext i j
-  simp [φ]
-
 theorem hasDerivAt_exp_entry (X : Mat F n) (t : F) (i j) :
     HasDerivAt (fun s : F => NormedSpace.exp (s • X) i j) ((NormedSpace.exp (t • X) * X) i j) t :=
   matrix_exp_entry_hasDerivAt X t i j

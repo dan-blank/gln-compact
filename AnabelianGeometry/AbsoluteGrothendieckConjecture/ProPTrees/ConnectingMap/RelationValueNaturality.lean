@@ -53,8 +53,6 @@ theorem liftCommutator_cob (β : F → F → A) (κ : F → A) (hβ : ∀ x y, �
   simp only [liftCommutator, twistedMul₂, twistedInv, hβ, mul_inv_cancel, h1]
   abel
 
-theorem liftCommutator_fst (β : F → F → A) (x y : F) : (liftCommutator β x y).1 = x * y * x⁻¹ * y⁻¹ := rfl
-
 theorem nu_cob (β : F → F → A) (κ : F → A) (hβ : ∀ x y, β x y = κ x + κ y - κ (x * y))
     (h1 : κ 1 = 0) {g : ℕ} (a b : Fin g → F)
     (hrel : (List.ofFn fun i => a i * b i * (a i)⁻¹ * (b i)⁻¹).prod = 1) : relatorCentralPart β a b = 0 := by

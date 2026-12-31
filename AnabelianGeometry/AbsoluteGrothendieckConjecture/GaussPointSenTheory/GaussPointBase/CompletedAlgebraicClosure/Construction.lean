@@ -29,8 +29,6 @@ instance ultrametricAlgClosure_nf : NormedField (ultrametricAlgClosure H) := spe
 
 instance normedAlgebraUltrametricAlgClosure : NormedAlgebra H (ultrametricAlgClosure H) := spectralNorm.normedAlgebra H _
 
-theorem ultrametricAlgClosure_norm (x : ultrametricAlgClosure H) : ‖x‖ = spectralNorm H (ultrametricAlgClosure H) x := rfl
-
 instance isUltrametricDistUltrametricAlgClosure : IsUltrametricDist (ultrametricAlgClosure H) :=
   IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
     (isNonarchimedean_spectralNorm (K := H) (L := ultrametricAlgClosure H))
@@ -88,8 +86,6 @@ instance ultrametricAlgClosureCompletion_act : MulSemiringAction (ultrametricAbs
   smul_add σ := map_add (completedGaloisAction H σ)
   smul_one σ := map_one (completedGaloisAction H σ)
   smul_mul σ := map_mul (completedGaloisAction H σ)
-
-theorem completedAlgClosure_smul_def (σ : ultrametricAbsGaloisGroup H) (x : ultrametricAlgClosureCompletion H) : σ • x = completedGaloisAction H σ x := rfl
 
 theorem completedAlgClosure_smul_coe (σ : ultrametricAbsGaloisGroup H) (x : ultrametricAlgClosure H) :
     σ • (x : ultrametricAlgClosureCompletion H) = ((σ x : ultrametricAlgClosure H) : ultrametricAlgClosureCompletion H) := completedGaloisAction_coe H σ x

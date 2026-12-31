@@ -271,11 +271,4 @@ attribute [instance] Look.met Look.had Look.cone
 
 def SmallF (b : Base) (F : Fld) : Prop := ∃ C : ℝ, ∀ᶠ j in (b.U : Filter ℕ),
   Small (F.L j) (C * b.H₀ j) ∧ Real.log (Module.finrank ℚ (F.L j)) ≤ C * b.H₀ j
-def GroundStatement : Prop := ∀ A : Arith, Degree A → ∀ (b : Base) (F : Fld), SmallF b F →
-  ∃ (W : GlobalLocalConeSystem A b F) (W₀ : GlobalLocalConeSystem A b Rat), ∀ S : Sight b F, Nonempty (Look W W₀ S)
-def SolutionsGlobalAndModPrime : Prop := ∀ (A : Arith) (b : Base) (F : Fld) (W : GlobalLocalConeSystem A b F) (ι κ : ExponentialSizeIndexSets b) (c : IntegralTripleSystem F κ ι) (θ : Mat F.L κ ι),
-  c.Sol (fun _ => algebraMap _ _) θ → IsQuasiIsomorphism₂ θ →
-  (∀ (v : Win F) θ', c.Sol (fun j => (v j).ρ) θ' → IsQuasiIsomorphism₂ θ' → ∀ x, W.red v (W.S.op θ x) = (W.Z v).op θ' (W.red v x)) ∧
-  ∀ H, Bud b H → c.HasBoundedTripleSizeCost H → ∀ᶠ v in Most b F H, (∃ θ', c.Sol (fun j => (v j).ρ) θ') ∧ ∀ θ', c.Sol (fun j => (v j).ρ) θ' → IsQuasiIsomorphism₂ θ'
-
 end PeriodBoundConeSystems

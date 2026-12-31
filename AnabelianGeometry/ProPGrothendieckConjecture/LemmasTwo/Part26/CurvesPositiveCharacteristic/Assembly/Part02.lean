@@ -1,4 +1,7 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.Assembly.Membership
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.Assembly.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.FirstLemmas.Part13
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.FirstLemmas.Part11
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.FirstLemmas.Part14
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.CurvesPositiveCharacteristic.FirstLemmas.Part02
@@ -21,6 +24,4 @@ theorem u2_holds : U2 := u2_of rc_holds field_statement_holds hs_holds rk_holds 
 theorem u3_holds : U3 := u3_of rc_holds field_statement_holds hs_holds rk_holds curvePullbackStatement_holds reductionDivisorsAndGenus_holds u1_holds u2_holds
 theorem levelCoveringStatement_holds : LevelCoveringStatement := levelCoveringStatement_of_curvePullback curvePullbackStatement_holds
 theorem ordinaryRootCyclicCovering_holds : OrdinaryRootCyclicCovering := ou_of_hs_rk_pb_km hs_holds rk_holds curvePullbackStatement_holds levelCoveringStatement_holds
-theorem logarithmicFormsIndependent_holds : LogarithmicFormsIndependent := logarithmicFormsIndependent_of hs_holds operatorOnForms_holds
-theorem a1_mem' {q : ℕ} (h : q.Prime) (o : q ≠ 2) : ¬ A1 fun p g _ _ _ _ _ _ _ => p = q → g < 2 := a1_mem reductionDivisorsAndGenus_holds h o
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

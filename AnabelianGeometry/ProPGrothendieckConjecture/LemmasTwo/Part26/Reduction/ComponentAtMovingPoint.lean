@@ -19,5 +19,4 @@ def BoundedOrderStatement : Prop := A2 fun p g k _ _ Y d K D _ => ∀ (S : Type)
   (d : Y.F →ₗ[k] Y.F).lTensor S f * f' ∈ IsLocalRing.maximalIdeal S • (RiemannRochSubmodule₅ K).baseChange S → ∀ φ : Y.F →ₗ[k] k, φ 1 = 0 → cf S φ f' ^ p ^ g = 0
 def NoExactFormAtMovingPoint : Prop := A2 fun p g k _ _ Y d K D θ => ∀ m (f : Fin m → Y.F) (v : Fin m → MvPowerSeries (Fin g) k), (∀ a, d (f a) ∈ LL (K + p • D)) → LinearIndependent k (fun a => d (f a)) →
   (∀ i, ∀ r < p, ∑ a, v a * al θ p i r (d (f a)) = 0) → v = 0
-def MovingPointImplications : Prop := (HS → FunctionFieldAuxiliaryStatement → PrescribedPrincipalParts → DualFunctionStatement) ∧ (HS → RiemannRochWithForms → ConnectionPthPower → OperatorOnForms → BoundedOrderStatement) ∧ (HS → FunctionFieldAuxiliaryStatement → RiemannRochWithForms → PrescribedPrincipalParts → OperatorOnForms → LA → DualFunctionStatement → BoundedOrderStatement → NoExactFormAtMovingPoint) ∧ (HS → FunctionFieldAuxiliaryStatement → NonspecialPointsExist → NoExactFormAtMovingPoint → F1)
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

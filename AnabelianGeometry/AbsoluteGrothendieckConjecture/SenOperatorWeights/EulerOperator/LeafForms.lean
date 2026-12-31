@@ -18,26 +18,6 @@ theorem linearIndependent_of_single_values {CC : Type} [Field CC] {h : ℕ} {ι 
 
 variable (M : Dat p)
 
-theorem tangent_linearIndependent_single {CC : Type} [NontriviallyNormedField CC] {io : ℂ_[p] →+* CC}
-    {β : Fin (m + 1) → (Fin M.h → ℤ_[p]) → CC} {w : Fin (m + 1) → ℤ} (hT : M.Tan io β w)
-    (hw : Function.Injective w) : LinearIndependent CC fun i (l : Fin M.h) => β i (Pi.single l 1) := by
-  have := charZero_leafField io
-  refine Module.End.eigenvectors_linearIndependent' (Matrix.toLin' (M.N.map io)) (fun i => (w i : CC))
-    (fun i j hij => hw (Int.cast_injective hij)) _ fun i => ⟨Module.End.mem_eigenspace_iff.2 ?_, fun h0 => ?_⟩
-  · funext l
-    simpa [Matrix.mulVec, dotProduct] using (hT.2.2 i).2.2 l
-  · refine (hT.2.2 i).1 (funext fun a => ?_)
-    rw [(hT.2.2 i).2.1 a]
-    exact Finset.sum_eq_zero fun l _ => by rw [show β i (Pi.single l 1) = 0 from congrFun h0 l, mul_zero]
-
-theorem tangent_forms_linearIndependent {CC : Type} [NontriviallyNormedField CC] {io : ℂ_[p] →+* CC}
-    {β : Fin (m + 1) → (Fin M.h → ℤ_[p]) → CC} {w : Fin (m + 1) → ℤ} (hT : M.Tan io β w)
-    (hw : Function.Injective w) : LinearIndependent CC β := linearIndependent_of_single_values (tangent_linearIndependent_single M hT hw)
-
-theorem plane_inj (b : ℕ) : Function.Injective (![1, -(b : ℤ)] : Fin 2 → ℤ) := by
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp <;> omega
-
 variable {g : ℕ} (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p]) (b : Fin m → Fin M.h → ℂ_[p])
 
 theorem pointForm_zero (a : Fin M.h → ℤ_[p]) : M.bt G c b 0 a = ∑ k, G.θ k * G.io (form (c k) a) := rfl

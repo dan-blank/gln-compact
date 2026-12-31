@@ -51,9 +51,6 @@ theorem vertex_eq_of_cusp_le {N C V W : Subgroup π.ker} (h : IsOpen (N : Set π
   rw [key V hV hl, key W hW hl']
 theorem not_mem_edges_and_cusps₂ {N C : Subgroup π.ker} (h : IsOpen (N : Set π.ker)) (h1 : C ∈ LevelEdges₂ π x N) (h2 : C ∈ LevelCusps₂ π x N) : False :=
   Set.disjoint_left.1 (hI.one hp Γ E π g n α β x hA N h).2.2.1 h1 h2
-theorem not_mem_vertices_and_flags₂ {N C : Subgroup π.ker} (h : IsOpen (N : Set π.ker)) (h1 : C ∈ LevelVertices₂ π x N) (h2 : C ∈ LevelFlags₂ π x N) : False :=
-  ((hI.one hp Γ E π g n α β x hA N h).2.1 C h1).1 h2
-
 variable {N N' : Subgroup π.ker} (h : IsOpenNormalInExtension p π N) (h' : IsOpenNormalInExtension p π N') (hl : N' ≤ N)
 include h h' hl
 omit hI hp hA h hl in

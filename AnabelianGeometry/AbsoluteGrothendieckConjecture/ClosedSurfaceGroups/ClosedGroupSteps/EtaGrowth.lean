@@ -32,8 +32,6 @@ theorem sc_pt {z : Pt M} {z' : Pt M'} (s : Step z z') (N : ℕ) : (sc_up s).pt N
 theorem sc_cl {z : Pt M} {x : z.G.CC} (h : z.Cl x) : z.up.RepresentsMarkedClass x :=
   lt_of_lt_of_le h (Nat.sub_le _ _)
 
-theorem sc_eta (z : Pt M) (x : z.G.CC) : z.up.eta x = z.eta x := rfl
-
 theorem sc_bound {z : Pt M} {w : Up.L0.Pt M.up} (e : w = z.up) {ι : Type} (g : ι → Fin (M.d + 1)) (b : ℝ)
     (h : ∀ x, w.RepresentsMarkedClass x → ∀ i j, ‖w.eta x i (g j)‖ ≤ b) (x : z.G.CC) (hx : z.Cl x) (i : Fin M.h) (j : ι) :
     ‖z.eta x i (g j)‖ ≤ b := by

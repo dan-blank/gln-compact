@@ -32,10 +32,6 @@ theorem map_natCast_eq_one_iff {p : ℕ} (prime : p.Prime) (lt : v p < 1) {n : �
   ⟨fun unit dvd ↦ lt.ne (v.map_natCast_eq_one_of_dvd dvd unit), fun not_dvd ↦ mod_cast
     v.map_intCast_eq_one_of_isCoprime (prime.coprime_iff_not_dvd.2 not_dvd).isCoprime (mod_cast lt)⟩
 
-theorem map_natCast_eq_one_of_charP_of_ne_zero (p : ℕ) [Fact p.Prime] [CharP R p] {n : ℕ}
-    (ne : (n : R) ≠ 0) : v n = 1 :=
-  (v.map_natCast_eq_one_iff Fact.out (by simp)).2 ((CharP.cast_eq_zero_iff R p _).not.1 ne)
-
 theorem pow_le_map_factorial {m : ℕ} (hm : v m ≠ 1) (n : ℕ) : v m ^ n ≤ v n.factorial := by
   induction m using induction_on_primes with
   | zero => cases n <;> simp
@@ -66,24 +62,6 @@ theorem map_pow_sub_pow_lt {a b : R} {γ : Γ} (lt : v (a - b) < γ) (le : v b �
   induction n with
   | zero => simp
   | succ n ih => simpa only [pow_succ] using v.map_mul_sub_mul_lt ih lt (by grw [map_pow, le]) le
-
-theorem map_prod_sub_prod_lt {s : Finset ι} {x y : ι → R}
-    (close : ∀ i ∈ s, v (x i - y i) < 1 ∧ v (y i) ≤ 1) :
-    v (∏ i ∈ s, x i - ∏ i ∈ s, y i) < 1 := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s _ ih =>
-    obtain ⟨⟨lt, le⟩, rest⟩ := (Finset.forall_mem_cons ..).1 close
-    simpa using v.map_mul_sub_mul_lt lt (ih rest) le (prod_mem (S := v.integer) (rest · · |>.2))
-
-theorem map_aeval_sub_eval_lt_one {A : Type*} [CommRing A] [Algebra A R]
-    (integral : ∀ a, v (algebraMap A R a) ≤ 1) {z : ι → R} {a : ι → A}
-    (close : ∀ i, v (z i - algebraMap A R (a i)) < 1) (P : MvPolynomial ι A) :
-    v (P.aeval z - algebraMap A R (P.eval a)) < 1 := by
-  induction P using MvPolynomial.induction_on with
-  | C c => simp
-  | add P Q hP hQ => simpa [add_sub_add_comm] using v.map_add_lt hP hQ
-  | mul_X P i hP => simpa using v.map_mul_sub_mul_lt hP (close i) (integral _) (integral _)
 
 theorem map_sub_lt_one_of_map_mul_sub_mul_lt_one {x y b c : R} (hy : v y ≤ 1) (hc : v c = 1)
     (hbc : v (b - c) < 1) (hxy : v (x * b - y * c) < 1) : v (x - y) < 1 := by
@@ -136,27 +114,6 @@ theorem eq_of_pow_eq_one_of_map_sub_lt_one (v : Valuation K Γ) {n : ℕ} (unit 
   have : NeZero n := ⟨fun zero ↦ by simp [zero] at unit⟩
   v.eq_of_pow_eq_pow_of_map_sub_lt_one unit (v.map_eq_one_of_pow_eq_one hζ).ge
     (by rw [hξ, hζ]) close
-
-open Finset in
-theorem exists_map_sub_pow_mul_le_of_isPrimitiveRoot (v : Valuation K Γ) {n : ℕ} [NeZero n] {ζ : K}
-    (hζ : IsPrimitiveRoot ζ n) (x : K) : ∃ i < n, v (x - ζ ^ i) * v n ≤ v (x ^ n - 1) := by
-  have unit := v.map_eq_one_of_pow_eq_one hζ.pow_eq_one
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (NeZero.ne n)
-  obtain ⟨i, lt, nearest⟩ := (range (m + 1)).exists_min_image (fun i : ℕ ↦ v (x - ζ ^ i)) (by simp)
-  have far (k : ℕ) : v (1 - ζ ^ k) ≤ v (x - ζ ^ k * ζ ^ i) := by
-    have le : v (x - ζ ^ i) ≤ v (x - ζ ^ k * ζ ^ i) := by
-      rw [← pow_add, pow_eq_pow_mod (k + i) hζ.pow_eq_one]
-      exact nearest _ (mem_range.2 (Nat.mod_lt _ m.succ_pos))
-    simpa [← one_sub_mul, unit] using v.map_sub_le le_rfl le
-  have factor : x ^ (m + 1) - 1 = ∏ k ∈ range (m + 1), (x - ζ ^ k * ζ ^ i) := by
-    simpa [Polynomial.eval_prod] using congr(($(X_pow_sub_C_eq_prod hζ m.succ_pos
-      (α := ζ ^ i) (a := 1) (by rw [pow_right_comm, hζ.pow_eq_one, one_pow]))).eval x)
-  refine ⟨i, mem_range.1 lt, ?_⟩
-  calc v (x - ζ ^ i) * v (m + 1 : ℕ) = v (x - ζ ^ i) * ∏ k ∈ range m, v (1 - ζ ^ (k + 1)) := by
-        simp [← map_prod, hζ.prod_one_sub_pow_eq_order]
-    _ ≤ v (x - ζ ^ i) * ∏ k ∈ range m, v (x - ζ ^ (k + 1) * ζ ^ i) :=
-        mul_le_mul_right (prod_le_prod' fun k _ ↦ far (k + 1)) _
-    _ = v (x ^ (m + 1) - 1) := by simp [factor, prod_range_succ', mul_comm]
 
 end Elements
 

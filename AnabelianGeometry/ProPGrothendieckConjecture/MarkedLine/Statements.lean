@@ -25,8 +25,6 @@ def IsMagnusEmbeddingFamily (p : ℕ) [Fact p.Prime] {Q : Type} [Group Q] [Topol
     ∃ (ev : NoncommPowerSeries p n →+* MonoidAlgebra (ZMod p) P) (N : ℕ), (∀ q, ev (μ o q) = MonoidAlgebra.single (t q) 1) ∧ ∀ f ∈ J p n N, ev f = 0
 def MagnusEmbeddingsExist : Prop := ForallMarkedGroups fun p _ _ _ _ _ _ x => ∃ μ, IsMagnusEmbeddingFamily p x μ
 def MarkCentralizersAndCentre : Prop := ForallMarkedGroups fun p _ Q _ _ _ _ x => (∀ i la w z, la ≠ 0 → IsPadicPower₅ p (x i) la w → z * w = w * z → ∃ t, IsPadicPower₅ p (x i) t z) ∧ ∀ z : Q, (∀ y, z * y = y * z) → z = 1
-def M1 : Prop := ForallMarkedGroups fun p _ Q _ _ _ _ x => ∀ c : MulAut Q, PreservesMarks p x c 1 → (∀ i i' j k, MarkIndicesDistinct i i' j k → ka p x i i' j k c = 0) →
-  ∃ (q : Q) (u : _), ConjugatesMarksToPowers p x (MulAut.conj q * c :) 1 u ∧ ∀ i j k l, IsMarkDifferenceCharacter p x j k l → l (u i) = 1
 def MovesRootsByKummerValue (p : ℕ) [Fact p.Prime] {Ω : Type} [Field Ω] (ζ : ℕ → Ω) (t : ℤ_[p]) (s : Ω → Ω) (f : Ω) : Prop := ∀ m r, r ^ p ^ m = f → s r = ζ m ^ (PadicInt.toZModPow m t).val * r
 def CompatibleRootsOfUnityExist₃ : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [CharZero κ] [IsAlgClosed κ], (∃ ζ : ℕ → κ, IsCompatiblePrimitiveRootSystem₄ p ζ) ∧ ∀ ζ : ℕ → κ, IsCompatiblePrimitiveRootSystem₄ p ζ →
   (∀ m, ζ m ^ (PadicInt.toZModPow m (1 : ℤ_[p])).val = ζ m) ∧

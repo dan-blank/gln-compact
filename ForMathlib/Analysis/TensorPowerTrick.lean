@@ -44,12 +44,6 @@ theorem mul_log_eq_mul_log_of_pow_le_pow {a b : ℝ} {M N : ℕ} (hM : 0 < M) (h
   apply le_antisymm <;>
     exact le_of_forall_nat_mul_le_add (c := b * Real.log N) fun k => by linarith [abs_le.1 (near k)]
 
-theorem le_of_eventually_mul_sq_le {a b : ℝ} (c d : ℝ)
-    (h : ∀ᶠ n : ℕ in atTop, a * n ^ 2 ≤ b * n ^ 2 + c * n + d) : a ≤ b := by
-  refine le_of_frequently_nat_mul_le_add_log (c := c + |d|) (d := 0) (Eventually.frequently ?_)
-  filter_upwards [h, (eventually_ge_atTop (1 : ℝ)).natCast_atTop] with n le one_le
-  nlinarith [le_abs_self d, abs_nonneg d]
-
 theorem le_of_forall_pow_le_pow_mul_exp {x y c d : ℝ} (hy : 0 ≤ y)
     (h : ∀ n : ℕ, x ^ n ≤ y ^ n * Real.exp (c + d * Real.log (n + 1))) : x ≤ y := by
   obtain hx | hx := le_or_gt x 0

@@ -39,19 +39,5 @@ theorem finalReductionOfTower_of_surfaceQuotientGenus : DemushkinSurfaceQuotient
     (fun W V hW hV hWV => ⟨((hTow H0 F ρ g a b s hH W hW).2.2.2 V hV hWV).2.1, hHQ W V hW hV hWV⟩)
   exact eq_zero_of_lt_zero_of_neg_eq_zero hfin (by omega) k hk
 
-theorem senWeightsExistOfParts_of_finalReductionOfTower : FinalReductionOfTower p → SenWeightsExistOfParts p := by
-  intro hL hSub hSym hTow hT hDA H0 F _ _ _ _ _ _ ρ g a b s hH hJ
-  have hNN : NoNeg p ρ := hT H0 F ρ g a b hH.1 hH.2.1 hH.2.2.1 s hH.2.2.2 hJ
-  have hneg : ∀ k : ℤ, k < 0 → s k = 0 := by
-    by_contra hc
-    push Not at hc
-    obtain ⟨k, hk, hs⟩ := hc
-    exact hs (hL hSub hSym hTow H0 F ρ g a b s hH hNN (hDA H0 F ρ g a b s hH hNN ⟨k, hk, hs⟩) k hk)
-  obtain ⟨-, hsym, -⟩ := hSym H0 F ρ g a b s hH
-  refine AbsoluteGrothendieck.SenWeightsSurfaceGroups.Top.weights_zero_one_of_uniform p hH.1 hH.2.2.2 fun k h0 h1 => ?_
-  rcases lt_or_gt_of_ne h0 with h | h
-  · exact hneg k h
-  · rw [hsym k]; exact hneg _ (by omega)
-
 end
 end AbsoluteGrothendieck.UniformWeights.DemushkinWeights

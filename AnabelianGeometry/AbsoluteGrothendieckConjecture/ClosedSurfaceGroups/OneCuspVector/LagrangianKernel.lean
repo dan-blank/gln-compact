@@ -94,8 +94,5 @@ theorem m_eq_two_mul_finrank_KY (hI : invariantFrameExists p) (hB : frameNormAnd
     rw [hnd.1 a fun w => hiso a (hall a) w (hall w), hnd.1 b fun w => hiso b (hall b) w (hall w)]⟩
   exact Module.finrank_zero_of_subsingleton
 
-theorem oneCuspVectorConstantClass_of_invariantFrame (hI : invariantFrameExists p) (hB : frameNormAndGramInverseBound p) (hL : originAndTorsionPointBounds p) : oneCuspVectorKernelBound p := fun h R D =>
-  ⟨(m_eq_two_mul_finrank_KY hI hB hL h R D).1.le, (m_eq_two_mul_finrank_KY hI hB hL h R D).2⟩
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Pd

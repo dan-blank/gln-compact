@@ -16,8 +16,6 @@ def toTopSubgroupHom₂ (V : Subgroup F) : V →* (⊤ : Subgroup V) where
 theorem continuous_toTopSubgroupHom (V : Subgroup F) : Continuous (toTopSubgroupHom₂ V) :=
   Continuous.subtype_mk continuous_id _
 
-theorem toTopSubgroupHom_coe (V : Subgroup F) (x : (⊤ : Subgroup V)) : toTopSubgroupHom₂ V (x : V) = x := rfl
-
 theorem comp_toTopSubgroupHom_mem_coboundary_iff (V : Subgroup F) (ψ : (⊤ : Subgroup V) →* ℂ_[p]ˣ) (f : (⊤ : Subgroup V) → ℂ_[p]) :
     (fun v => f (toTopSubgroupHom₂ V v)) ∈ coboundarySubmodule p V (ψ.comp (toTopSubgroupHom₂ V)) ↔ f ∈ coboundarySubmodule p ⊤ ψ := by
   unfold coboundarySubmodule

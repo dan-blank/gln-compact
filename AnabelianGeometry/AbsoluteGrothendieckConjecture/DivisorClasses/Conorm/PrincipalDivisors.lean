@@ -59,8 +59,6 @@ def degreeZeroDivisorClass (D : DegreeZeroDivisors₂ X) : J X := (QuotientAddGr
 theorem degreeZeroDivisorClass_surjective (x : J X) : ∃ D : DegreeZeroDivisors₂ X, degreeZeroDivisorClass D = x :=
   QuotientAddGroup.mk_surjective (s := (PrincipalDivisors₂ X).addSubgroupOf (DegreeZeroDivisors₂ X)) x
 
-theorem rep_iff_eq_degreeZeroDivisorClass (x : J X) (D : Dv k X.F) : Rep x D ↔ ∃ h : D ∈ DegreeZeroDivisors₂ X, x = degreeZeroDivisorClass ⟨D, h⟩ := Iff.rfl
-
 theorem degreeZeroDivisorClass_eq_iff_isDiv_sub (D E : DegreeZeroDivisors₂ X) : degreeZeroDivisorClass D = degreeZeroDivisorClass E ↔ ∃ f : X.F, IsDiv X f ((D : Dv k X.F) - E) := by
   exact (QuotientAddGroup.eq_iff_sub_mem (N := (PrincipalDivisors₂ X).addSubgroupOf (DegreeZeroDivisors₂ X))).trans
     (AddSubgroup.mem_addSubgroupOf.trans (mem_Pr_iff_exists_isDiv _))

@@ -103,6 +103,4 @@ theorem vertexKernelThirdStep_of_fixedLifts (p : ℕ) [Fact p.Prime] (hL : Lift_
     exact (M : Subgroup F).mul_mem hkM
       ((Subgroup.mem_normalizer_iff.1 (hM.1.2 hy) _).1 ((M : Subgroup F).inv_mem hkM))
 
-theorem vertexKernelThirdStep_of_prime (p : ℕ) [Fact p.Prime] : VertexKernelThirdStep p := vertexKernelThirdStep_of_fixedLifts p (fixedLifts_of_prime p)
-
 end AbsoluteGrothendieck.VertexKernelTriviality.CoprimeFixedLifts

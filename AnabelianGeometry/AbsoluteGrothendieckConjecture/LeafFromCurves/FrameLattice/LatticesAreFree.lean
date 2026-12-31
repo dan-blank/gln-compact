@@ -20,8 +20,6 @@ section
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-theorem unitBallValuationSubring_smul {h : ℕ} (a : unitBallValuationSubring₃ K) (v : Fin h → K) : a • v = (a : K) • v := rfl
-
 theorem mem_span_unitBallValuationSubring_iff {h : ℕ} {ι : Type} [Fintype ι] (w : ι → Fin h → K) (x : Fin h → K) :
     x ∈ Submodule.span (unitBallValuationSubring₃ K) (Set.range w) ↔
       ∃ c : ι → K, (∀ i : ι, ‖c i‖ ≤ 1) ∧ x = ∑ i : ι, c i • w i := by

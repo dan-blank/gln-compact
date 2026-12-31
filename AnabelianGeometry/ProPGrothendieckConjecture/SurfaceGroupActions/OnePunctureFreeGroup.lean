@@ -15,5 +15,4 @@ def A1 (T : ℕ → ℕ → Prop → Prop → Prop) : Prop :=
     (∀ e, ∃ q, e * j (rel a b) * e⁻¹ = j (q * u (.ofAdd (cyclotomicCharacter Ω p (π e).toRingEquiv : ℤ_[p]ˣ)) * q⁻¹)) →
     T p g (HasOpenSymplecticImage p j π a b) (IsHyperbolicCurveArithmeticGroup p {p} (insert {1} {H | ∃ q, H = Set.range fun t => q * u t * q⁻¹}) j π)
 def OnePunctureOpenImageCriterion : Prop := A1 fun _ _ s c => s → c
-def ML1 : Prop := ∀ q r : ℕ, q.Prime → q ≠ 2 → 2 ≤ r → ¬ A1 fun p g s _ => p = q → g = r → ¬ s
 end ProPGrothendieck.SurfaceActionLimitTower

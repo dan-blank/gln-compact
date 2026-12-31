@@ -69,9 +69,6 @@ theorem untiltHom_smul' (σ : baseGaloisGroup p) (a : TiltIntegers p) :
   rw [untiltHom_apply, untiltHom_apply, tiltIntegers_smul_def, galoisHomTiltIntegers, untilt_natural,
     unitBallEndOfIsometry_apply]
 
-theorem untiltHom_smul (σ : baseGaloisGroup p) (a : TiltIntegers p) : untiltHom p (σ • a) = σ • untiltHom p a := by
-  rw [untiltHom_smul', galoisRingEquivCp_apply]
-
 theorem tiltIntegers_smul_ne_zero (σ : baseGaloisGroup p) {s : TiltIntegers p} (hs : s ≠ 0) : σ • s ≠ 0 := by
   rwa [Ne, smul_eq_zero_iff_eq]
 

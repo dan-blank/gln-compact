@@ -10,7 +10,6 @@ namespace AbsoluteGrothendieck.VertexKernelTriviality
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-theorem coprimeAction_holds : CoprimeAction p := CoprimeFixedLifts.coprimeAction_of_prime p
 theorem fixedLifts_holds : Lift_Cut p := CoprimeFixedLifts.fixedLifts_of_prime p
 theorem cuspElements_holds : Leg_Cut p := CharacterKernels.cuspElements_of_prime p
 theorem openSubgroupCharacterKernels_holds : CharacterKernelSetup p := CharacterKernels.characterKernelSetup_holds p

@@ -119,17 +119,5 @@ theorem as_conv (hI : In p) (hB : as_B p) (hC : CoreStatement₂ p) : CurveGroup
   exact ⟨_, _, _, h5, hu, hH, hE, hI.lang G1 H0 F ρ1 ρ ha (as_fg F hP (freeP_of_markSys hM)) (as_g1 hle),
     hB.w01 H0 F ρ _ _ _ _ _ hH hle, hX2⟩
 
-theorem as_iff (hI : In p) (hB : as_B p) (hC : CoreStatement₂ p) (hL : W83.LocalTheoremOpenSubgroup p) : LocalTheoremIff p := by
-  intro hp G1 H0 F _ _ _ _ _ _ ρ1 ρ g n α β x c0 hP hM hE hA hn hN
-  have ha : Act p ρ1 ρ := ⟨hE.1, hE.2.1, hE.2.2.1, hE.2.2.2.1⟩
-  constructor
-  · rintro ⟨h1, h2⟩
-    obtain ⟨k1, k2, k3⟩ := as_marked hE
-    exact hL G1 H0 F ρ1 ρ g n α β x c0 ⟨⟨hp, k1, hP, freeP_of_markSys hM, k2, h1⟩, hM, k3⟩ h2 hE
-      (hI.lang G1 H0 F ρ1 ρ ha (as_fg F hP (freeP_of_markSys hM)) h1) hA hn hN
-  · intro hX
-    obtain ⟨_, _, _, -, -, h1, -, -, h2, -⟩ := as_conv hI hB hC hp G1 H0 F ρ1 ρ g n x c0 hM.2.1 ha hX
-    exact ⟨h1.1.2.2.2.2.2, h2⟩
-
 end
 end AbsoluteGrothendieck.CurveSurfaceGroup

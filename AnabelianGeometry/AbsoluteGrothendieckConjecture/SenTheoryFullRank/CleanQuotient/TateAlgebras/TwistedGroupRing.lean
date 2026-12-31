@@ -175,8 +175,6 @@ variable {A : Type} [NormedCommRing A] [IsUltrametricDist A] (cc : symmetricTwoC
 
 instance : NormedAddCommGroup (twistedGroupRing cc) := inferInstanceAs (NormedAddCommGroup (ι → A))
 
-theorem twistedGroupRing.norm_def (x : twistedGroupRing cc) : ‖x‖ = ‖(show ι → A from x)‖ := rfl
-
 theorem twistedGroupRing.norm_co_le (x : twistedGroupRing cc) (a : ι) : ‖x.co cc a‖ ≤ ‖x‖ :=
   norm_le_pi_norm (show ι → A from x) a
 
@@ -216,8 +214,6 @@ theorem twistedGroupRing.complete [CompleteSpace A] : CompleteSpace (twistedGrou
 
 instance [CompleteSpace A] : CompleteSpace (twistedGroupRing cc) := twistedGroupRing.complete cc
 
-theorem twistedGroupRing.norm_eq_pi (x : twistedGroupRing cc) : ‖x‖ = ‖(fun a => x.co cc a : ι → A)‖ := rfl
-
 end Norm
 
 section Alg
@@ -227,10 +223,6 @@ variable (K : Type) [NormedField K] {A : Type} [NormedCommRing A] [NormedAlgebra
 
 instance twistedGroupRing.instAlgebra : Algebra K (twistedGroupRing cc) :=
   ((twistedGroupRing.incl cc).comp (algebraMap K A)).toAlgebra
-
-theorem twistedGroupRing.algebraMap_co (c : K) (k : ι) :
-    (algebraMap K (twistedGroupRing cc) c).co cc k = if k = 0 then algebraMap K A c else 0 :=
-  rfl
 
 theorem twistedGroupRing.smul_co (c : K) (x : twistedGroupRing cc) (k : ι) :
     (c • x).co cc k = c • x.co cc k := by
@@ -264,31 +256,6 @@ def twistedGroupRing.der (D : A →+ A) (β : ι → A) : twistedGroupRing cc �
     show β k * (x k + y k) + D (x k + y k) = (β k * x k + D (x k)) + (β k * y k + D (y k))
     rw [map_add]
     ring
-
-theorem twistedGroupRing.der_co (D : A →+ A) (β : ι → A) (x : twistedGroupRing cc) (k : ι) :
-    (twistedGroupRing.der cc D β x).co cc k = β k * x.co cc k + D (x.co cc k) := rfl
-
-theorem twistedGroupRing.der_mul (D : A →+ A) (hD : ∀ x y, D (x * y) = D x * y + x * D y) (β : ι → A)
-    (hβ : ∀ a b, D (cc.c a b) = (β a + β b - β (a + b)) * cc.c a b) (x y : twistedGroupRing cc) :
-    twistedGroupRing.der cc D β (x * y) = twistedGroupRing.der cc D β x * y + x * twistedGroupRing.der cc D β y := by
-  apply twistedGroupRing.ext
-  intro k
-  rw [twistedGroupRing.der_co, twistedGroupRing.co_add, twistedGroupRing.co_mul, twistedGroupRing.co_mul, twistedGroupRing.co_mul,
-    map_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [twistedGroupRing.der_co, twistedGroupRing.der_co, hD, hD, hβ]
-  have h1 : a + (k - a) = k := by abel
-  rw [h1]
-  ring
-
-theorem twistedGroupRing.der_incl (D : A →+ A) (β : ι → A) (hβ0 : β 0 = 0) (x : A) :
-    twistedGroupRing.der cc D β (twistedGroupRing.incl cc x) = twistedGroupRing.incl cc (D x) := by
-  funext k
-  show β k * (if k = 0 then x else 0) + D (if k = 0 then x else 0) = if k = 0 then D x else 0
-  split_ifs with h
-  · subst h
-    simp [hβ0]
-  · simp
 
 end Der
 

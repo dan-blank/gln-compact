@@ -41,9 +41,6 @@ theorem frame_map_base_generator (c) : M.f (M.B.z (M.e' c)) = M.z (.inl c) := (M
 theorem x_some_eq_conj_z (c) : M.x (some c) = (M.z (.inr c))⁻¹ * M.z (.inl c) * M.z (.inr c) := by
   rw [mul_assoc, eq_inv_mul_iff_mul_eq, ← frame_map_base_generator, ← (M.gen.1 c).2.1]; exact (M.gen.1 c).2.2 _
 theorem loop_none_eq_frame_map : M.x none = M.f (M.v none (.ofAdd 1)) := DFunLike.congr_fun M.gen.2.2 _
-theorem x_none_mul_prod_z_eq_one : M.x none * (List.ofFn fun c => M.z (.inl c)).prod = 1 := by
-  have := congrArg M.f M.gen.2.1
-  rwa [map_mul, map_one M.f, map_list_prod, List.map_ofFn, ← loop_none_eq_frame_map, show M.f ∘ M.B.z ∘ M.e' = _ from funext (frame_map_base_generator M)] at this
 theorem familyDerivation_loop_eq_zero_iff_lie (d : IsFamilyDerivation ρ D) {c ζ} (h : D (M.z (.inr c)) = ζ * ρ (M.z (.inr c))) : D (M.x (some c)) = 0 ↔ D (M.z (.inl c)) = ⁅ζ, ρ (M.z (.inl c))⁆ := by
   have e : M.z (.inr c) * M.x (some c) = M.z (.inl c) * M.z (.inr c) := by rw [x_some_eq_conj_z]; group
   have := congrArg D e
@@ -72,6 +69,4 @@ theorem De_apply_f_eq_of_eq_on_inl (d : IsFamilyDerivation ρ D) (d' : IsFamilyD
 theorem derivation_inner_iff_commute {ζ} (d : M.MovesFramesBy ρ ζ D) (Z) : (∀ y, D (M.f y) = Z * ρ (M.f y) - ρ (M.f y) * Z) ↔ ∀ c, Commute (ζ c - Z) (ρ (M.z (.inl c))) := by
   refine .trans ⟨fun h c => frame_map_base_generator M c ▸ h _, De_apply_f_eq_of_eq_on_inl M f d.1 (isFamilyDerivation_commutator f Z)⟩ (forall_congr' fun c => ?_)
   rw [(d.2 c).2, Ring.lie_def, Commute, SemiconjBy, sub_mul, mul_sub, sub_eq_sub_iff_sub_eq_sub]
-theorem eq_scalar_of_commute_generators (s : HasScalarCommutant₃ (ρ.comp M.f)) (Z) (h : ∀ c, Z * ρ (M.z (.inl c)) = ρ (M.z (.inl c)) * Z) : ∃ s, Z = scalar n s :=
-  s Z fun y => sub_eq_zero.1 (De_apply_f_eq_of_eq_on_inl M f (isFamilyDerivation_commutator f Z) (derivationsAlongRep₂ ρ).zero_mem (fun c => sub_eq_zero.2 (h c)) y)
 end ProPGrothendieck.SurfaceGroupOuterActions.K

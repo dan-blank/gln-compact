@@ -11,8 +11,6 @@ def ConeSystemTheorem : Prop := ∀ (n l d : ℕ) (Δ : Seeded n) (D : Datum Δ 
   Thin {p | D.Tr p (t p) ∧ (p : ℤ) ∣ c₁ * t p + c₂}
 def Has (t : ℕ → ℤ) : Prop := ∃ (n l d : ℕ) (Δ : Seeded n) (D : Datum Δ l d),
   l.Prime ∧ 0 < d ∧ D.Spread ∧ Thin {p | ¬ D.Tr p (t p)}
-def Join : Prop := ∀ t : ℕ → ℤ, ConeSystemTheorem → Has t → ∀ c₁ c₂ : ℤ, c₁ ≠ 0 →
-  (c₂ ≠ 0 ∨ Fat {p | ¬ (p : ℤ) ∣ t p}) → Thin {p | (p : ℤ) ∣ c₁ * t p + c₂}
 def HasTau : Prop := ∃ t : ℕ → ℤ, Has t ∧ Thin {p | t p ≠ tau p ∧ t p ≠ -tau p}
 def Has12 : Prop := ∃ t : ℕ → ℤ, Has t ∧
   Thin {p | ¬ (p : ℤ) ∣ r12 p - 8 - 16 * t p ∧ ¬ (p : ℤ) ∣ r12 p - 8 + 16 * t p}

@@ -5,7 +5,6 @@ section alg
 variable {K : Type} [Field K] {m : ℕ}
 theorem cls_mul (x y : Kˣ) : cls m (x * y) = cls m x + cls m y := rfl
 theorem cls_one : cls m (1 : Kˣ) = 0 := rfl
-theorem cls_inv (x : Kˣ) : cls m x⁻¹ = - cls m x := rfl
 theorem cls_pow (x : Kˣ) (n : ℕ) : cls m (x ^ n) = n • cls m x := by
   induction n with
   | zero => simp [cls_one]
@@ -61,8 +60,6 @@ theorem cl_neg (hm : Odd m) (x : K) : cl m (-x) = cl m x := by
   · simp [hx]
   · have h1 : cl m (-1 : K) = 0 := by rw [← hm.neg_one_pow (α := K), cl_pow_self]
     rw [← neg_one_mul, cl_mul (by simp) hx, h1, zero_add]
-theorem cl_sub_comm (hm : Odd m) (x y : K) : cl m (x - y) = cl m (y - x) := by
-  rw [← cl_neg hm, neg_sub]
 end alg
 variable {p : ℕ} [Fact p.Prime] {K : Type} [NormedField K] [IsUltrametricDist K] {ρ : ℝ} {e : ℕ} {ζ : K}
 theorem odd_p (h : p ≠ 2) : Odd p := (Fact.out : p.Prime).odd_of_ne_two h
@@ -110,28 +107,8 @@ theorem norm_le_of_lt_nat (B : Base p K ρ e ζ) {x : K} {n : ℕ} (h : ‖x‖ 
 theorem cl_top (F : FilB p K ρ e) {x : K} (h : ‖x‖ ≤ ρ ^ (p * e + 1)) : cl p (1 - x) = 0 := by
   obtain ⟨s, hs, -⟩ := F.root 1 x le_rfl h
   rw [← hs, cl_pow_self]
-theorem U_top (F : FilB p K ρ e) {w : UnitsModPowers K p} (h : w ∈ U p K ρ (p * e + 1)) : w = 0 := by
-  have : U p K ρ (p * e + 1) ≤ ⊥ := by
-    unfold U; rw [AddSubgroup.closure_le]; rintro _ ⟨x, hx, rfl⟩; exact cl_top F hx
-  exact this h
 def LC (K : Type) [NormedField K] (m : ℕ) (δ : ℝ) : Prop :=
   0 < δ ∧ δ < 1 ∧ ∀ x : K, ‖x‖ ≤ δ → cl m (1 - x) = 0
-theorem lc_p (F : Fil p K ρ e ζ) : LC K p (ρ ^ (p * e + 1)) :=
-  ⟨pow_pos F.pos _, pow_lt_one₀ F.pos.le F.lt (by omega), fun _ h => cl_top F.toFilB h⟩
-theorem lc_pow (F : Fil p K ρ e ζ) (a : ℕ) : LC K (p ^ a) (ρ ^ (a * (p * e) + 1)) := by
-  refine ⟨pow_pos F.pos _, pow_lt_one₀ F.pos.le F.lt (by omega), fun x h => ?_⟩
-  have key : ∀ (a : ℕ) (x : K), ‖x‖ ≤ ρ ^ (a * (p * e) + 1) → ∃ s : K, s ^ p ^ a = 1 - x := by
-    intro a
-    induction a with
-    | zero => exact fun x _ => ⟨1 - x, by simp⟩
-    | succ a ih =>
-      intro x h
-      obtain ⟨s, hs, hs'⟩ := F.root (a * (p * e) + 1) x (by omega) (by convert h using 2; ring)
-      obtain ⟨t, ht⟩ := ih (1 - s) (by
-        rw [norm_sub_rev]; exact hs'.trans (pow_le_pow_of_le_one F.pos.le F.lt.le (by omega)))
-      exact ⟨t, by rw [pow_succ, pow_mul, ht, ← hs]; simp⟩
-  obtain ⟨s, hs⟩ := key a x h
-  rw [← hs, cl_pow_self]
 theorem cl_near {m : ℕ} {δ : ℝ} (h : LC K m δ) {x y : K} (hy : y ≠ 0) (hxy : ‖x - y‖ ≤ δ * ‖y‖) :
     x ≠ 0 ∧ cl m x = cl m y := by
   have hp : 0 < ‖y‖ := norm_pos_iff.2 hy
@@ -140,42 +117,5 @@ theorem cl_near {m : ℕ} {δ : ℝ} (h : LC K m δ) {x y : K} (hy : y ≠ 0) (h
   have h3 : x = y * (1 - (y - x) / y) := by field_simp; ring
   refine ⟨by rw [h3]; exact mul_ne_zero hy h2, ?_⟩
   rw [h3, cl_mul hy h2, h.2.2 _ h1, add_zero]
-theorem approx {L : Type} [Field L] {φ : L →+* K} (hφ : DenseRange φ) (z : K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ β : L, ‖φ β - z‖ < ε := by
-  obtain ⟨β, hβ⟩ := hφ.exists_dist_lt z hε
-  exact ⟨β, by rwa [dist_comm, dist_eq_norm] at hβ⟩
-theorem small_rep (B : Base p K ρ e ζ) {m : ℕ} (hm : 0 < m) (w : UnitsModPowers K m) {ε : ℝ} (hε : 0 < ε) :
-    ∃ x : K, x ≠ 0 ∧ ‖x‖ < ε ∧ cl m x = w := by
-  obtain ⟨x, hx, rfl⟩ := cl_surj w
-  obtain ⟨π, hπ⟩ := B.unif
-  have hπ0 : π ≠ 0 := by rintro rfl; simp at hπ; exact B.pos.ne hπ
-  have hp : 0 < ‖x‖ := norm_pos_iff.2 hx
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hε hp) B.lt
-  refine ⟨x * (π ^ n) ^ m, mul_ne_zero hx (pow_ne_zero _ (pow_ne_zero _ hπ0)), ?_, ?_⟩
-  · rw [norm_mul, ← pow_mul, norm_pow, hπ]
-    have : ρ ^ (n * m) ≤ ρ ^ n := pow_le_pow_of_le_one B.pos.le B.lt.le (Nat.le_mul_of_pos_right _ hm)
-    have h2 := (lt_div_iff₀ hp).1 (this.trans_lt hn)
-    linarith [mul_comm ‖x‖ (ρ ^ (n * m))]
-  · rw [cl_mul hx (pow_ne_zero _ (pow_ne_zero _ hπ0)), cl_pow_self, add_zero]
-theorem run (B : Base p K ρ e ζ) {m : ℕ} (hm : 0 < m) {δ : ℝ} (h : LC K m δ) {L : Type} [Field L]
-    {φ : L →+* K} (hφ : DenseRange φ) (z : K) (w : UnitsModPowers K m) {ε : ℝ} (hε : 0 < ε) :
-    ∃ β : L, φ β ≠ z ∧ ‖φ β - z‖ < ε ∧ cl m (z - φ β) = w := by
-  obtain ⟨x, hx, hxε, rfl⟩ := small_rep B hm w hε
-  have hp : 0 < ‖x‖ := norm_pos_iff.2 hx
-  obtain ⟨β, hβ⟩ := approx hφ (z - x) (lt_min hε (mul_pos h.1 hp))
-  have h1 : ‖(z - φ β) - x‖ ≤ δ * ‖x‖ := by
-    rw [show z - φ β - x = -(φ β - (z - x)) by ring, norm_neg]; exact (hβ.trans_le (min_le_right _ _)).le
-  obtain ⟨h2, h3⟩ := cl_near h hx h1
-  refine ⟨β, fun h0 => h2 (by rw [h0, sub_self]), ?_, h3⟩
-  rw [show φ β - z = (φ β - (z - x)) - x by ring]
-  exact (norm_sub_le _ _).trans_lt (max_lt (hβ.trans_le (min_le_left _ _)) hxε)
-theorem unif_dense (B : Base p K ρ e ζ) {L : Type} [Field L] {φ : L →+* K} (hφ : DenseRange φ) :
-    ∃ π : L, ‖φ π‖ = ρ := by
-  obtain ⟨π, hπ⟩ := B.unif
-  obtain ⟨β, hβ⟩ := approx hφ π B.pos
-  refine ⟨β, ?_⟩
-  have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (x := φ β - π) (y := π) (by rw [hπ]; exact hβ.ne)
-  rw [sub_add_cancel, hπ] at this
-  rw [this]; exact max_eq_right hβ.le
 end
 end AbsoluteGrothendieck.LocalSteinbergForms.SteinbergSymbolBasics

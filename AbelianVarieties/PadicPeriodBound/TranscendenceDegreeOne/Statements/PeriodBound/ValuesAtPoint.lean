@@ -105,6 +105,4 @@ def WholeJetsIsometricOnLow : Prop := AllP fun {_ _ _ _ _ _ _ _ _ _ _ _ _ c _ _}
   Bar Λ e (fun _ => {u | Fam e u}) ∧ (Λ.SidesAgreeExceptOrderOne e (fun _ => False) → ∀ ι u, Fam (ι := ι) e u → Λ.Val u (Λ.bar u)) ∧ ∀ H ι, Lil c.b (fun j => max (c.b.H₀ j ^ 2) (H j)) (π.r ·) → IsoOn (Lw e H ι) Λ.bar
 def ValueAlongCurveStatement : Prop := AllP fun π e => ∀ i x H, π.Fre i x H → (Algebra.trdeg ℚ π.Kx = 1 → π.One e i x H) ∧ ∀ Λ : π.Loc, Λ.SidesAgreeExceptOrderOne e (· = i) → Λ.SideSmallnessCondition e H →
   Bar Λ e (fun _ => {u | Fam e u}) ∧ ((∀ j, x ∈ PadicFieldIntegerSubring (π.o.k j)) → ∀ ι, IsoOn (Lw e H ι) Λ.bar)
-def JetTransferStatement : Prop := AllP fun π e => ∀ Λ : π.Loc, JetsTransferToDiscPoint Λ e
-
 end TranscendenceDegreeOne.E

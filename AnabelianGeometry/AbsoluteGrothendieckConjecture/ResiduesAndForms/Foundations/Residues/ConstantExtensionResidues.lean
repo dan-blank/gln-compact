@@ -191,40 +191,6 @@ theorem placeResidue_over_of_trace {ι : F →+* F'} (hι : IsConstExt k k' ι) 
   rw [resF_eq_baseRes_trace_of_isCut V' (cut_over hι h huniq he), resF_eq_baseRes_trace_of_isCut V he,
     ← map_mul, htr, baseRes_over hι h]
 
-theorem finsum_of_over {ι : F →+* F'} (hι : IsConstExt k k' ι)
-    (hex : ∀ V : Place k F, ∃! V' : Place k' F', Over ι V' V) (f : F)
-    (hover : ∀ (V' : Place k' F') (V : Place k F), Over ι V' V →
-      placeResidue V' (ι f) = algebraMap k k' (placeResidue V f)) :
-    ∑ᶠ V' : Place k' F', placeResidue V' (ι f) = algebraMap k k' (∑ᶠ V : Place k F, placeResidue V f) := by
-  let σ : Place k F → Place k' F' := fun V => (hex V).exists.choose
-  have hσ : ∀ V, Over ι (σ V) V := fun V => (hex V).exists.choose_spec
-  have hinj : Function.Injective σ := by
-    intro V W hVW
-    have e1 : V.1 = W.1 := by
-      have a := hσ V
-      have b := hσ W
-      unfold Over at a b
-      rw [← a, ← b, hVW]
-    exact Subtype.ext e1
-  have hsub : Function.support (fun V' : Place k' F' => placeResidue V' (ι f)) ⊆ Set.range σ := by
-    intro V' hV'
-    by_contra hno
-    apply hV'
-    refine placeResidue_constExt_eq_zero_of_not_over hι (fun V hV => hno ⟨V, ?_⟩) f
-    exact ((hex V).unique (hσ V) hV)
-  rw [← finsum_mem_support, ← Set.inter_eq_right.2 hsub, finsum_mem_inter_support,
-    finsum_mem_range hinj]
-  have e2 : ∀ V, placeResidue (σ V) (ι f) = algebraMap k k' (placeResidue V f) := fun V => hover _ _ (hσ V)
-  simp only [e2]
-  by_cases hfin : (Function.support fun V : Place k F => placeResidue V f).Finite
-  · exact ((algebraMap k k').toAddMonoidHom.map_finsum hfin).symm
-  · have hinf : (Function.support fun V : Place k F => algebraMap k k' (placeResidue V f)).Infinite := by
-      have : (Function.support fun V : Place k F => algebraMap k k' (placeResidue V f)) =
-          Function.support fun V : Place k F => placeResidue V f := by
-        ext V; simp
-      rw [this]; exact hfin
-    rw [finsum_of_infinite_support hinf, finsum_of_infinite_support hfin, map_zero]
-
 end ConstExt
 
 end AbsoluteGrothendieck.ResiduesAndForms.C.Res

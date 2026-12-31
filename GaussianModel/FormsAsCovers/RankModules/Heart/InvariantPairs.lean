@@ -47,20 +47,5 @@ theorem exists_built_round (h : ∀ s ∈ W.sec W.first W.last, (σ.rankFn 0).r 
     refine le_trans (le_trans (le_of_eq ?_) ((σ.rankFn 0).right (e.hom ≫ i) _)) (near j)
     simp only [Category.assoc, ← NatTrans.naturality_assoc, hf]
 
-theorem exists_round (h : ∀ s ∈ W.sec W.first W.last, (σ.rankFn 0).r (y ≫ s.app M ≫ q) ≤ ρ) (l : ρ < ρ') (C : W.Good M) : ∃ B ≤ C,
-    (σ.rankFn 0).r (y ≫ (W.T W.first).map B.p) ≤ (σ.rankFn 0).r (y ≫ (W.T W.first).map C.p) + ρ' ∧
-      (σ.rankFn 0).r ((W.T W.last).map B.ι ≫ q) ≤ ρ' := by
-  obtain ⟨K, k, t⟩ := IsTri.cocone (y ≫ (W.T W.first).map C.p)
-  obtain ⟨B, ⟨_, -, _, _, -, _, -, le⟩, a, b⟩ :=
-    W.exists_built_round (k ≫ y) q (fun s m => by grw [Category.assoc, (σ.rankFn 0).right, h s m]) l
-  exact ⟨B, (le C).2 (by simp [t.zero]), by rw [Category.assoc] at a; linarith [r_le_left (σ.rankFn 0) t (y ≫ (W.T W.first).map B.p)], b⟩
-
-theorem exists_round' {ε : ℝ} (pos : 0 < ε) (C : W.Good M) : ∃ x ∈ W.sec W.first W.last, ∃ B ≤ C,
-    (σ.rankFn 0).r (y ≫ (W.T W.first).map B.p) ≤ (σ.rankFn 0).r (y ≫ (W.T W.first).map C.p) + ((σ.rankFn 0).r (y ≫ x.app M ≫ q) + ε) ∧
-      (σ.rankFn 0).r ((W.T W.last).map B.ι ≫ q) ≤ (σ.rankFn 0).r (y ≫ x.app M ≫ q) + ε := by
-  let φ (s : W.sec W.first W.last) := (σ.rankFn 0).r (y ≫ s.1.app M ≫ q)
-  obtain ⟨x, best⟩ := exists_lt_of_lt_ciSup (sub_lt_self (⨆ s, φ s) pos)
-  exact ⟨x, x.2, W.exists_round y q (fun s m => le_ciSup (f := φ) ⟨_, forall_mem_range.2 fun _ => (σ.rankFn 0).le_src _⟩ ⟨s, m⟩) (lt_add_of_sub_right_lt best) C⟩
-
 end Twists
 end FormsAsCovers.Labels

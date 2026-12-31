@@ -11,32 +11,9 @@ variable {C : Type} [NormedField C]
 theorem ratGaussNorm_nonneg (r : RatFunc C) (a : C) (ρ : ℝ) : 0 ≤ gv r a ρ :=
   div_nonneg (polyGaussNorm_nonneg _ _ _) (polyGaussNorm_nonneg _ _ _)
 
-theorem ratFunc_gaussNorm_pos {r : RatFunc C} (hr : r ≠ 0) (a : C) {ρ : ℝ} (h : 0 < ρ) : 0 < gv r a ρ :=
-  div_pos (polyGaussNorm_pos (RatFunc.num_ne_zero hr) a h) (polyGaussNorm_pos r.denom_ne_zero a h)
-
-theorem ratFunc_gaussNorm_zero (a : C) (ρ : ℝ) : gv (0 : RatFunc C) a ρ = 0 := by simp [gv, polynomial_gaussNorm_zero]
-
-theorem ratGaussNorm_div (p : C[X]) {q : C[X]} (hq : q ≠ 0) (a : C) {ρ : ℝ} (h : 0 < ρ) :
-    gv (algebraMap C[X] (RatFunc C) p / algebraMap C[X] (RatFunc C) q) a ρ = gp p a ρ / gp q a ρ := by
-  rw [gv, div_eq_div_iff (polyGaussNorm_pos (RatFunc.denom_ne_zero _) a h).ne' (polyGaussNorm_pos hq a h).ne', ← polynomial_gaussNorm_mul, ← polynomial_gaussNorm_mul,
-    (RatFunc.num_mul_eq_mul_denom_iff hq).2 rfl]
-
-theorem ratGaussNorm_algebraMap (p : C[X]) (a : C) (ρ : ℝ) : gv (algebraMap C[X] (RatFunc C) p) a ρ = gp p a ρ := by
-  simp [gv, polynomial_gaussNorm_one]
-
-theorem ratFunc_gaussNorm_mul (r s : RatFunc C) (a : C) {ρ : ℝ} (h : 0 < ρ) : gv (r * s) a ρ = gv r a ρ * gv s a ρ := by
-  rw [gv, gv, gv, div_mul_div_comm, ← polynomial_gaussNorm_mul, ← polynomial_gaussNorm_mul, div_eq_div_iff (polyGaussNorm_pos (RatFunc.denom_ne_zero _) a h).ne'
-    (polyGaussNorm_pos (mul_ne_zero r.denom_ne_zero s.denom_ne_zero) a h).ne', ← polynomial_gaussNorm_mul, ← polynomial_gaussNorm_mul, RatFunc.num_denom_mul]
-
 theorem ratGaussNorm_neg (r : RatFunc C) (a : C) {ρ : ℝ} (h : 0 < ρ) : gv (-r) a ρ = gv r a ρ := by
   rw [gv, gv, div_eq_div_iff (polyGaussNorm_pos (RatFunc.denom_ne_zero _) a h).ne'
     (polyGaussNorm_pos r.denom_ne_zero a h).ne', ← polynomial_gaussNorm_mul, RatFunc.num_denom_neg, polynomial_gaussNorm_mul, polyGaussNorm_neg]
-
-theorem ratFunc_gaussNorm_inv (r : RatFunc C) (a : C) {ρ : ℝ} (h : 0 < ρ) : gv r⁻¹ a ρ = (gv r a ρ)⁻¹ := by
-  by_cases hr : r = 0
-  · simp [hr, ratFunc_gaussNorm_zero]
-  · have h1 : gv (1 : RatFunc C) a ρ = 1 := by simp [gv, polynomial_gaussNorm_one]
-    exact eq_inv_of_mul_eq_one_left (by rw [← ratFunc_gaussNorm_mul _ _ _ h, inv_mul_cancel₀ hr, h1])
 
 theorem continuousAt_ratGaussNorm (r : RatFunc C) (a : C) {ρ : ℝ} (h : 0 < ρ) : ContinuousAt (gv r a) ρ :=
   (continuous_polyGaussNorm _ a).continuousAt.div (continuous_polyGaussNorm _ a).continuousAt (polyGaussNorm_pos r.denom_ne_zero a h).ne'
@@ -78,9 +55,6 @@ theorem eventually_notMem_annulus (s : Multiset C) (a : C) (σ : ℝ) : ∀ᶠ �
     · exact .of_forall fun _ h => hz h.1
 
 variable [IsUltrametricDist C]
-
-theorem ratGaussNorm_center_congr (r : RatFunc C) {a b : C} {ρ : ℝ} (h : ‖b - a‖ ≤ ρ) : gv r b ρ = gv r a ρ := by
-  rw [gv, gv, polyGaussNorm_center_congr _ h, polyGaussNorm_center_congr _ h]
 
 variable [IsAlgClosed C]
 

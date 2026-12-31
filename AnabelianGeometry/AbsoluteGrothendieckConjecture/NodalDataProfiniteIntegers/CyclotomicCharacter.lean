@@ -44,10 +44,6 @@ theorem profiniteCyclotomicChar_mul (σ τ : padicAbsGaloisGroup p) : chA p (σ 
 
 theorem profiniteCyclotomicChar_mul_inv (σ : padicAbsGaloisGroup p) : chA p σ * chA p σ⁻¹ = 1 := by rw [← profiniteCyclotomicChar_mul, mul_inv_cancel, profiniteCyclotomicChar_one]
 def profiniteCyclotomicUnit (σ : padicAbsGaloisGroup p) : ProfiniteInt₂ˣ := Units.mkOfMulEqOne _ _ (profiniteCyclotomicChar_mul_inv σ)
-theorem coe_cyclotomicUnit_eq_chA (σ : padicAbsGaloisGroup p) : (profiniteCyclotomicUnit σ : ProfiniteInt₂) = chA p σ := rfl
-theorem profiniteCyclotomicChar_conj (σ τ : padicAbsGaloisGroup p) : chA p (σ * τ * σ⁻¹) = chA p τ := by
-  rw [profiniteCyclotomicChar_mul, profiniteCyclotomicChar_mul, mul_right_comm, profiniteCyclotomicChar_mul_inv, one_mul]
-
 theorem continuous_profiniteCyclotomicChar : Continuous (chA p) := continuous_of_continuous_profiniteIntToZMod fun m => by
   obtain ⟨ζ, h⟩ := exists_isPrimitiveRoot_padicAlgClosure p m
   refine IsLocallyConstant.continuous ((IsLocallyConstant.iff_exists_open _).2 fun σ => ?_)

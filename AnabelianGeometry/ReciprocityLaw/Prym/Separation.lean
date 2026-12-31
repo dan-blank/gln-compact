@@ -1,7 +1,12 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 import AnabelianGeometry.ReciprocityLaw.Prym.SeparationPart
 import AnabelianGeometry.ReciprocityLaw.Prym.SeparationTorus
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part19
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part13
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part12
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Assembly.Descent
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part03.Lemmas.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part03.Lemmas.Part56
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part03.Lemmas.Part59

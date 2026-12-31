@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.VisiblePoints.TraceStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.VisiblePoints.EmbeddingVisiblePoint
 
 open MvPolynomial
@@ -181,7 +180,5 @@ theorem traceEqSumVisiblePoints_thm {K : Type} [NontriviallyNormedField K] [IsUl
     congr 2
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [show σ y' (vF l) = algebraMap HH Ω (u y' l) from hσ y' hs l, AlgHom.commutes]
-
-theorem traceEqSumVisiblePoints_check : traceEqSumVisiblePoints = type_of% @traceEqSumVisiblePoints_thm := rfl
 
 end AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂

@@ -72,21 +72,5 @@ variable {F E J F' E' J' : Type} [Group F] [TopologicalSpace F] [IsTopologicalGr
   {C : Cv p F E J} {C' : Cv p F' E' J'} {ι : F →* E} {ι' : F' →* E'} {ψ : C.M ≃+* C'.M} {T : Fx C.π ≃+* Fx C'.π}
   {ε : ℕ → Qb p} {pr : E →* padicAbsGaloisGroup p} {pr' : E' →* padicAbsGaloisGroup p} {y : J → F} {y' : J' → F'} {h h' : ℤ_[p]} {g g' : ℕ}
 
-theorem exists_tower_conj₂ (hC : C.IsCurveGaloisGroup ε ι pr y h g) (hC' : C'.IsCurveGaloisGroup ε ι' pr' y' h' g') (hT : C.OverT C' ψ T) (e : E) (e0 : E')
-    (h0 : ∀ z : C.M, ψ (C.a e z) = C'.a e0 (ψ z)) : ∃ e' : E', C.ConjugatesAction C' T e e' := by
-  obtain ⟨e', he'⟩ := hC'.2.2.2.2.2.2.2.2.2.1 ((T.symm.trans (C.Φ e)).trans T) fun z hz => by
-    obtain ⟨z, rfl⟩ := ψ.surjective z
-    have h1 : C.a e z = z := ψ.injective ((h0 z).trans (hz e0))
-    rw [RingEquiv.trans_apply, RingEquiv.trans_apply, ← hT z, T.symm_apply_apply, hC.2.2.2.2.2.2.2.2.1 e z, h1]
-  refine ⟨e', fun z => ?_⟩
-  rw [he', RingEquiv.trans_apply, RingEquiv.trans_apply, T.symm_apply_apply]
-
-theorem projection_eq_of_tower_conj (hC : C.IsCurveGaloisGroup ε ι pr y h g) (hC' : C'.IsCurveGaloisGroup ε ι' pr' y' h' g') (hT : C.OverT C' ψ T)
-    (hψ : ProPCurveIsomorphisms.Semi p 1 ψ) {e : E} {e' : E'} (h2 : C.ConjugatesAction C' T e e') : pr' e' = pr e := by
-  refine AlgEquiv.ext fun s => (algebraMap (Qb p) C'.M).injective ?_
-  have h1 := as_equiv hC hC' hT h2 (algebraMap (Qb p) C.M s)
-  rw [(hC.2.2.2.2.1 e).1 s, hψ, hψ, (hC'.2.2.2.2.1 e').1] at h1
-  exact h1.symm
-
 end
 end AbsoluteGrothendieck.MarkedGraphOfGroups

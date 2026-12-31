@@ -169,9 +169,6 @@ theorem measureSmul_sum (x : F) (μ : Fin k → measureModP p (procyclicCosetSpa
   ext f
   simp [measureSmul, LinearMap.sum_apply]
 
-theorem measureSmul_add {X : Type} [TopologicalSpace X] [MulAction F X] [ContinuousConstSMul F X] (x : F)
-    (μ ν : measureModP p X) : measureSmul p x (μ + ν) = measureSmul p x μ + measureSmul p x ν := rfl
-
 theorem measureSmul_sub {X : Type} [TopologicalSpace X] [MulAction F X] [ContinuousConstSMul F X] (x : F)
     (μ ν : measureModP p X) : measureSmul p x (μ - ν) = measureSmul p x μ - measureSmul p x ν := rfl
 

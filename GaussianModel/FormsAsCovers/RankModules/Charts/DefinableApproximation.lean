@@ -9,10 +9,6 @@ open FormsAsCovers.Tuples.Stable (exc_img_eq_exc_pre exc_img_img_le)
 section
 variable {D : Type*} [Category D] [Preadditive D] {A B N : D} {L : Lin} (Φ : Chart N L)
 
-theorem op_comp (u v : N ⟶ N) : Φ.op (u ≫ v) = Φ.op v * Φ.op u := Φ.op.map_mul v u
-
-theorem sub_end (u : N ⟶ N) : Φ.sub u = (Φ.op u).range := by simpa [Φ.sub_id] using Φ.sub_comp (𝟙 N) u
-
 @[simp] theorem sub_zero : Φ.sub (0 : B ⟶ N) = ⊥ := by
   simpa [show Φ.op (0 : N ⟶ N) = 0 from Φ.op.map_zero] using Φ.sub_comp (0 : B ⟶ N) 0
 
@@ -56,16 +52,6 @@ theorem bdd_shift : Bdd σ (fun i => (A i)⟦(1 : ℤ)⟧) ↔ Bdd σ A := by si
 theorem Bdd.ext₃ (t : ∀ i, IsExt (A i) (B i) (Q i)) (a : Bdd σ A) (b : Bdd σ B) : Bdd σ Q := .ext₂ (t · |>.rot) b (bdd_shift.2 a)
 
 theorem Bdd.ext₁ (t : ∀ i, IsExt (A i) (B i) (Q i)) (b : Bdd σ B) (q : Bdd σ Q) : Bdd σ A := bdd_shift.1 (.ext₃ (t · |>.rot) b q)
-
-def toLim (φ : Chart N L) (exact : ∀ {B} (f : B ⟶ N), (σ.rankFn 0).r f / σ.rk 0 N = rk (φ.sub f)) : LimChart N L σ (pure ()) where
-  op u := φ.op (u ())
-  op_mul _ _ := (φ.op_comp ..).symm
-  sub f := φ.sub (f ())
-  sub_id := φ.sub_id
-  img_sub _ _ := (φ.sub_comp ..).symm
-  sub_le h := (h ()).elim φ.sub_le
-  sub_desc _ _ := φ.sub_desc ..
-  tendsto _ f := exact (f ()) ▸ tendsto_pure_nhds _ ()
 
 variable [𝒱.NeBot] (Φ : LimChart N L σ 𝒱)
 

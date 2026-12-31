@@ -29,18 +29,6 @@ variable {p : ℕ} [Fact p.Prime] [Fact (DifferentialOfCharacter p)]
 
 variable {X : Ctx p} {A : Arith X.toBase}
 
-theorem mem_weightOneChar_congr {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (hw : w ∈ SplitWeightOneHoms A V) (h : ∀ v ∈ V, w v = w' v) :
-    w' ∈ SplitWeightOneHoms A V := by
-  obtain ⟨h1, h2, U, hU, h3⟩ := hw
-  refine ⟨h1.congr fun v hv => (h v hv).symm, fun v hv v' hv' => ?_, U, hU, fun u hu v hv => ⟨(h3 u hu v hv).1, ?_⟩⟩
-  · rw [← h v hv, ← h v' hv', ← h _ (V.mul_mem hv hv'), h2 v hv v' hv']
-  · rw [← h v hv, ← h _ (h3 u hu v hv).1, (h3 u hu v hv).2]
-
-theorem isDifferentialOf_congr (T : Pre0 A) {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} {g : T.KK} (hw : T.IsSplitFormOfHom V w g)
-    (h : ∀ v ∈ V, w v = w' v) : T.IsSplitFormOfHom V w' g := by
-  obtain ⟨n, c, P, h1, h2, h3⟩ := hw
-  exact ⟨n, c, P, h1, fun v hv => (h v hv).symm.trans (h2 v hv), h3⟩
-
 section
 variable (hg : GaloisTheoryStatement p) (ho : DifferentialOfCharacter p) (T : RamifiedPretower A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
 include hg ho hV
@@ -49,35 +37,6 @@ theorem mem_fixedField_of_isDifferentialOf {w : X.F → ℂ_[p]} (hw : w ∈ Spl
   haveI := (hg X A T.toPre0 V hV).1
   obtain ⟨g0, h0, -⟩ := (((ho X A T V hV).1 w hw).2 g h).2.1
   exact h0 ▸ g0.2
-
-theorem isDifferentialOf_add_smul {w w' : X.F → ℂ_[p]} (hw : w ∈ SplitWeightOneHoms A V) (hw' : w' ∈ SplitWeightOneHoms A V) {g g' : T.KK} (h : T.IsSplitFormOfHom V w g)
-    (h' : T.IsSplitFormOfHom V w' g') (s : Qb p) : (fun v => w v + algebraMap (Qb p) ℂ_[p] s * w' v) ∈ SplitWeightOneHoms A V ∧
-      T.IsSplitFormOfHom V (fun v => w v + algebraMap (Qb p) ℂ_[p] s * w' v) (g + algebraMap (Qb p) T.KK s * g') := by
-  haveI := (hg X A T.toPre0 V hV).1
-  exact (((ho X A T V hV).1 w hw).2 g h).2.2.2.1 w' hw' g' h' s
-
-theorem isDifferentialOf_smul {w : X.F → ℂ_[p]} (hw : w ∈ SplitWeightOneHoms A V) {g : T.KK} (h : T.IsSplitFormOfHom V w g) (s : Qb p) :
-    (fun v => algebraMap (Qb p) ℂ_[p] s * w v) ∈ SplitWeightOneHoms A V ∧
-      T.IsSplitFormOfHom V (fun v => algebraMap (Qb p) ℂ_[p] s * w v) (algebraMap (Qb p) T.KK s * g) := by
-  obtain ⟨h1, h2⟩ := isDifferentialOf_add_smul hg ho T hV hw hw h h (s - 1)
-  have e : ∀ v ∈ V, w v + algebraMap (Qb p) ℂ_[p] (s - 1) * w v = algebraMap (Qb p) ℂ_[p] s * w v := fun v _ => by
-    rw [map_sub, map_one]; ring
-  have e2 : g + algebraMap (Qb p) T.KK (s - 1) * g = algebraMap (Qb p) T.KK s * g := by rw [map_sub, map_one]; ring
-  exact ⟨mem_weightOneChar_congr h1 e, e2 ▸ isDifferentialOf_congr _ h2 e⟩
-
-theorem isDifferentialOf_sum {n : ℕ} {w : Fin (n + 1) → X.F → ℂ_[p]} {g : Fin (n + 1) → T.KK} (hw : ∀ j, w j ∈ SplitWeightOneHoms A V)
-    (h : ∀ j, T.IsSplitFormOfHom V (w j) (g j)) (a : Fin (n + 1) → Qb p) (S : Finset (Fin (n + 1))) :
-    (fun v => ∑ j ∈ S, algebraMap (Qb p) ℂ_[p] (a j) * w j v) ∈ SplitWeightOneHoms A V ∧
-      T.IsSplitFormOfHom V (fun v => ∑ j ∈ S, algebraMap (Qb p) ℂ_[p] (a j) * w j v)
-        (∑ j ∈ S, algebraMap (Qb p) T.KK (a j) * g j) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simpa using isDifferentialOf_smul hg ho T hV (hw 0) (h 0) 0
-  | insert j S hj ih =>
-    simp only [Finset.sum_insert hj]
-    obtain ⟨h1, h2⟩ := isDifferentialOf_add_smul hg ho T hV ih.1 (hw j) ih.2 (h j) (a j)
-    exact ⟨mem_weightOneChar_congr h1 fun v _ => add_comm _ _, add_comm (∑ j ∈ S, algebraMap (Qb p) T.KK (a j) * g j) _ ▸
-      isDifferentialOf_congr _ h2 fun v _ => add_comm _ _⟩
 
 end
 

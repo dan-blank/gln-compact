@@ -23,11 +23,6 @@ def SecAuxiliaryStatement : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p))
     IsOpen (H0 : Set (padicInertiaSubgroup p)) → Continuous π → Function.Surjective π → ProP p π.ker →
     MarkedE p π x → ∀ c, ∃ ρ, FromExt p π ρ ∧ isJointlyContinuousAction p H0 π.ker ρ ∧
       Marked p ρ x ∧ AtCusp p ρ (x c)
-def IndependenceStatement₂ : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-    [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (π : E →* H0) (ρ ρ' : H0 →* MulAut π.ker),
-    IsOpen (H0 : Set (padicInertiaSubgroup p)) → Continuous π → FromExt p π ρ → FromExt p π ρ' →
-    (openSubgroupHomologyHodgeTate p H0 π.ker ρ → openSubgroupHomologyHodgeTate p H0 π.ker ρ') ∧ (OnlyWeightsZeroOne p ρ → OnlyWeightsZeroOne p ρ') ∧ GaloisEigenclassElements p ρ = GaloisEigenclassElements p ρ'
-
 def ActsOnFormByCyclotomicChar {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] (ρ : H0 →* MulAut F)
     {g : ℕ} (a b : Fin g → (⊤ : Subgroup F)) : Prop :=
   ∀ (σ : H0) l l', IsHom p ⊤ l → IsHom p ⊤ l' →
@@ -57,11 +52,5 @@ def UnderNoStableClassCyclotomicH2 : Prop := ∀ (H0 : Subgroup (padicInertiaSub
       (∑ᶠ k, s k) + 2 = 2 * g ∧
       ∀ N : Subgroup F, N.Normal → IsOpen (N : Set F) → ∀ Th, ThSpec p ρ N Th → ∀ k : ℤ,
         mult p N Th k = N.index * s k + (if k = 0 then 1 else 0) + (if k = 1 then 1 else 0)
-def MarkedExtensionGenusZero : Prop := p ≠ 2 → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-    [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (π : E →* H0)
-    (n : ℕ) (x : Fin n → π.ker), IsOpen (H0 : Set (padicInertiaSubgroup p)) → Continuous π → Function.Surjective π →
-    ProP p π.ker → MarkSys p (Fin.elim0 : Fin 0 → π.ker) Fin.elim0 x → MarkedE p π x →
-    (∃ ρ, FromExt p π ρ) ∧ ∀ ρ, FromExt p π ρ → openSubgroupHomologyHodgeTate p H0 π.ker ρ → OnlyWeightsZeroOne p ρ ∧
-      (n = 3 → ∀ c, ∃ ρ', FromExt p π ρ' ∧ AtCusp p ρ' (x c) ∧ DepthAll p ρ')
 end
 end AbsoluteGrothendieck.InertiaProjectiveLifting

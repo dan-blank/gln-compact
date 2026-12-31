@@ -10,10 +10,6 @@ theorem mp_toZMod_eq_of_norm_lt {x y : ℤ_[p]} (h : ‖x - y‖ < 1) :
   rw [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, PadicInt.ker_toZMod]
   exact (IsLocalRing.mem_maximalIdeal _).2 ((PadicInt.mem_nonunits).2 h)
 
-theorem mp_norm_lt_of_toZMod_eq_zero {x : ℤ_[p]} (h : PadicInt.toZMod x = 0) : ‖x‖ < 1 := by
-  rw [← RingHom.mem_ker, PadicInt.ker_toZMod] at h
-  exact (PadicInt.mem_nonunits).1 ((IsLocalRing.mem_maximalIdeal _).1 h)
-
 theorem mp_nat_choose_pow_mul (n b j : ℕ) :
     (((p ^ n * b).choose j : ℕ) : ZMod p) =
       if p ^ n ∣ j then ((b.choose (j / p ^ n) : ℕ) : ZMod p) else 0 := by
@@ -56,11 +52,6 @@ theorem mp_choose_pow_mul (n j : ℕ) (z : ℤ_[p]) :
   rw [key]
   unfold PadicBinomialModP
   split_ifs <;> simp
-
-theorem padicBinomialModP_natCast : PadicBinomialModPNatCast p := by
-  intro i a
-  unfold PadicBinomialModP
-  rw [Ring.choose_natCast, map_natCast]
 
 theorem mp_filter_dvd (n k : ℕ) :
     (Finset.range (k + 1)).filter (fun j => p ^ n ∣ j) =
@@ -106,82 +97,6 @@ theorem padicBinomialModP_level : PadicBinomialModPLevel p := by
 
 theorem invPrimePow_pos_nat (n : ℕ) : 0 < InvPrimePow₂ p n := zpow_pos (Nat.cast_pos.2 hp.out.pos) _
 
-theorem mp_appr_close (y : ℤ_[p]) (N : ℕ) : ‖y - (PadicInt.appr y N : ℤ_[p])‖ ≤ InvPrimePow₂ p N := by
-  rw [InvPrimePow₂, PadicInt.norm_le_pow_iff_mem_span_pow]
-  exact PadicInt.appr_spec N y
-
-theorem padicBinomialModP_eq_appr_choose (N a : ℕ) (ha : a < p ^ N) (y : ℤ_[p]) :
-    PadicBinomialModP p a y = ((PadicInt.appr y N).choose a : ZMod p) := by
-  rw [padicBinomialModP_level p N a ha y _ (mp_appr_close p y N), padicBinomialModP_natCast]
-
-def mpDel (N a : ℕ) (y : ℤ_[p]) : ZMod p := if PadicInt.appr y N = a then 1 else 0
-
-theorem padicBinomialModP_eq_sum_choose_smul (N a : ℕ) (ha : a < p ^ N) :
-    (PadicBinomialModP p a : ℤ_[p] → ZMod p) =
-      ∑ t ∈ Finset.range (p ^ N), ((t.choose a : ℕ) : ZMod p) • mpDel p N t := by
-  funext y
-  rw [padicBinomialModP_eq_appr_choose p N a ha y, Finset.sum_apply]
-  rw [Finset.sum_eq_single (PadicInt.appr y N)]
-  · simp [mpDel]
-  · intro t _ ht
-    simp [mpDel, Ne.symm ht]
-  · intro h
-    exact absurd (Finset.mem_range.2 (PadicInt.appr_lt y N)) h
-
-theorem mp_del_mem (N : ℕ) :
-    ∀ d a : ℕ, a + d + 1 = p ^ N → mpDel p N a ∈
-      Submodule.span (ZMod p) (Set.range fun i : Fin (p ^ N) => (PadicBinomialModP p i : ℤ_[p] → ZMod p)) := by
-  intro d
-  induction d using Nat.strong_induction_on with
-  | _ d IH =>
-    intro a had
-    have ha : a < p ^ N := by omega
-    set W := Submodule.span (ZMod p) (Set.range fun i : Fin (p ^ N) => (PadicBinomialModP p i : ℤ_[p] → ZMod p))
-    have hbe : (PadicBinomialModP p a : ℤ_[p] → ZMod p) ∈ W :=
-      Submodule.subset_span ⟨⟨a, ha⟩, rfl⟩
-    have hsplit := padicBinomialModP_eq_sum_choose_smul p N a ha
-    rw [← Finset.add_sum_erase _ _ (Finset.mem_range.2 ha), Nat.choose_self, Nat.cast_one,
-      one_smul] at hsplit
-    have hrest : ∑ t ∈ (Finset.range (p ^ N)).erase a, ((t.choose a : ℕ) : ZMod p) • mpDel p N t ∈ W := by
-      apply Submodule.sum_mem
-      intro t ht
-      rw [Finset.mem_erase, Finset.mem_range] at ht
-      rcases lt_or_gt_of_ne ht.1 with h | h
-      · rw [Nat.choose_eq_zero_of_lt h, Nat.cast_zero, zero_smul]
-        exact W.zero_mem
-      · apply Submodule.smul_mem
-        exact IH (p ^ N - 1 - t) (by omega) t (by omega)
-    have : mpDel p N a = (PadicBinomialModP p a : ℤ_[p] → ZMod p) -
-        ∑ t ∈ (Finset.range (p ^ N)).erase a, ((t.choose a : ℕ) : ZMod p) • mpDel p N t := by
-      rw [hsplit]; abel
-    rw [this]
-    exact W.sub_mem hbe hrest
-
-theorem padicBinomialModP_span : PadicBinomialModPSpan p := by
-  intro N g hg
-  set W := Submodule.span (ZMod p) (Set.range fun i : Fin (p ^ N) => (PadicBinomialModP p i : ℤ_[p] → ZMod p))
-  have hgW : g ∈ W := by
-    have e : g = ∑ a ∈ Finset.range (p ^ N), g (a : ℤ_[p]) • mpDel p N a := by
-      funext y
-      rw [Finset.sum_apply, Finset.sum_eq_single (PadicInt.appr y N)]
-      · simp only [mpDel, Pi.smul_apply, smul_eq_mul, ↓reduceIte, mul_one]
-        exact hg _ _ (mp_appr_close p y N)
-      · intro t _ ht
-        simp [mpDel, Ne.symm ht]
-      · intro h
-        exact absurd (Finset.mem_range.2 (PadicInt.appr_lt y N)) h
-    rw [e]
-    apply Submodule.sum_mem
-    intro a ha
-    apply Submodule.smul_mem
-    exact mp_del_mem p N (p ^ N - 1 - a) a (by have := Finset.mem_range.1 ha; omega)
-  obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (ZMod p)).1 hgW
-  refine ⟨fun i => if h : i < p ^ N then c ⟨i, h⟩ else 0, fun y => ?_⟩
-  rw [← hc, Finset.sum_apply, ← Fin.sum_univ_eq_sum_range]
-  apply Finset.sum_congr rfl
-  intro i _
-  simp [i.isLt]
-
 def binomialModPLocConst (i : ℕ) : LocallyConstant ℤ_[p] (ZMod p) where
   toFun := PadicBinomialModP p i
   isLocallyConstant := by
@@ -194,11 +109,6 @@ def binomialModPLocConst (i : ℕ) : LocallyConstant ℤ_[p] (ZMod p) where
       exact padicBinomialModP_level p (i + 1) i ((Nat.lt_pow_self hp.out.one_lt).trans_le (Nat.pow_le_pow_right hp.out.pos (Nat.le_succ i))) y' y hy'
 
 @[simp] theorem binomialModPLocConst_apply (i : ℕ) (y : ℤ_[p]) : binomialModPLocConst p i y = PadicBinomialModP p i y := rfl
-
-theorem padicBinomialModPNatCast_holds : PadicBinomialModPNatCast p := padicBinomialModP_natCast p
-theorem padicBinomialModPLevel_holds : PadicBinomialModPLevel p := padicBinomialModP_level p
-theorem padicBinomialModPSpan_holds : PadicBinomialModPSpan p := padicBinomialModP_span p
-theorem padicBinomialModPAdd_holds : PadicBinomialModPAdd p := padicBinomialModP_add p
 
 end
 end AbsoluteGrothendieck.SecondMomentDistributions.ReductionModP₃

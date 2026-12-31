@@ -54,5 +54,4 @@ def ForAllEigenspaceData (T : ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] 
 def J0 : Prop := ForAllEigenspaceData fun p _ _ _ _ _ _ _ _ _ η r s _ => r ∧ (s → Algebra.adjoin ℂ_[p] (Set.range η) = ⊤)
 def J1 : Prop := ForAllEigenspaceData fun p _ F _ _ _ Y θ _ π η _ s a => s → a → ∀ (Ω : Type) [Field Ω] [Algebra (Qb p) Ω] [IsAlgClosed Ω] (r : ℕ) (C : Fin r → IntermediateField (Qb p) Ω) ε B, AbsoluteGenusZero.IsCurveMotiveRealization C π η (Subfield.closure {θ}) ε B →
   ∃ A ∈ Submodule.span ℂ_[p] B, A ≠ 0 ∧ ∃ (J : Finset F) (J' : Finset Ω), ∀ g s ρ s' ρ', AbsoluteGenusZero.IsCurvePermutingAction Y g 1 s ρ → AbsoluteGenusZero.IsCurvePermutingAction C g 1 s' ρ' → (∀ z ∈ J, s 0 z = z) → (∀ i, ∀ z ∈ J', z ∈ C i → s' i z = z) → ∀ l l', l'.1 = ρ l.1 → A l' = ρ' (A l)
-def OfN : Prop := (V0 → WeilElementsDense) ∧ (J0 → J1) ∧ (V0 → WeilElementsDense → J0 → J1 → RepresentationAuxiliaryStatement → M.LC)
 end ProPGrothendieck.CurveTowers.N

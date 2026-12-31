@@ -127,10 +127,6 @@ structure isUltrametricSizeFamily {S : Type} [CommRing S] (P : ℝ → S → Pro
   mono : ∀ {δ δ' x}, δ ≤ δ' → P δ x → P δ' x
   int : ∀ k : ℤ, P 1 (k : S)
 
-lemma isUltrametricSizeFamily_sub {S : Type} [CommRing S] {P : ℝ → S → Prop} (h : isUltrametricSizeFamily P) {δ : ℝ} {x y : S}
-    (hx : P δ x) (hy : P δ y) : P δ (x - y) := by
-  rw [sub_eq_add_neg]; exact h.add hx (h.neg hy)
-
 lemma isUltrametricSizeFamily_sum {S ι : Type} [CommRing S] {P : ℝ → S → Prop} (h : isUltrametricSizeFamily P) {δ : ℝ} (hδ : 0 ≤ δ)
     (s : Finset ι) (f : ι → S) (hf : ∀ i ∈ s, P δ (f i)) : P δ (∑ i ∈ s, f i) :=
   Finset.sum_induction f (P δ) (fun _ _ => h.add) (h.zero δ hδ) hf

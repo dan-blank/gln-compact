@@ -1,5 +1,39 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.Assembly.FreeBasisStatements
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.SenConverse
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.MagnusSeries
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.DegreeTwoSpanning
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.ActionOnCoordinates
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.Eigenfunctions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.JetDerivative
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.DerivativeUnique
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.SurfaceRelatorCoordinates
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.DegreeThreeAlgebra
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.BlockDiagonalisable
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.Twist
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.Frames
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.DerivativeCommutes
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.EigenCovectors
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.FixedVectorsSpan
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.KernelLemma
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.RelatorFixed
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.LengthTwoBlock
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.TruncatedTensorDerivation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.CauchyBinetVanishing
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.CuspFoxDerivatives
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.LeibnizRule
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.IntegralEigenvectors
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.TorsionDivision.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.Contraction.AugmentationBound
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.EigenRelation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.RingDerivative
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.Assembly
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.MinorBound
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.ProjectorRank
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.MinorsTateAlgebra
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.KernelFromRows
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SecondMoment.WeightRowsDerivative
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SecondMoment.FibreRows
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.SymmetricPart
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.LogarithmStableSubspace
 namespace AbsoluteGrothendieck.MagnusFoxCusps.Top
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorRankOne.Arch AbsoluteGrothendieck.PadicPeriodAnalysis.BoundedMatrices AbsoluteGrothendieck.SenOperatorDepthTwo
@@ -13,12 +47,6 @@ theorem basis_hypothesis_of_presentation_hypothesis (hF : SurfaceGeneratorsFreeB
     {x : Fin (m + 1) → V} {e : Multiplicative ℤ_[p] →* V} (hP : MarkedGroupHypotheses p H0 V ρ α β x e) :
     IsFreeProPContinuousAction p H0 V ρ (bs α β x) :=
   ⟨hP.1, hP.2.1, hP.2.2.1, hF H0 V ρ g m α β x e hP, hP.2.2.2.2.1⟩
-
-theorem existsMagnusSeriesMarkedBasis_of_anyBasis (hF : SurfaceGeneratorsFreeBasis p) (h : ExistsMagnusSeriesAnyBasis p) : ExistsMagnusSeriesMarkedBasis p :=
-  fun H0 V _ _ _ _ _ _ ρ g m α β x _ hP => h H0 V ρ (g * 2 + m) (bs α β x) (basis_hypothesis_of_presentation_hypothesis p hF hP)
-
-theorem magnusCoordRepMarkedBasis_of_anyBasis (hF : SurfaceGeneratorsFreeBasis p) (h : MagnusCoordRepAnyBasis p) : MagnusCoordRepMarkedBasis p :=
-  fun H0 V _ _ _ _ _ _ ρ g m α β x _ hP => h H0 V ρ (g * 2 + m) (bs α β x) (basis_hypothesis_of_presentation_hypothesis p hF hP)
 
 theorem derivTensorSumMarkedBasis_of_anyBasis (hF : SurfaceGeneratorsFreeBasis p) (h : DerivTensorSumAnyBasis p) : DerivTensorSumMarkedBasis p :=
   fun H0 V _ _ _ _ _ _ ρ g m α β x _ μ A Θ hg =>
@@ -40,25 +68,5 @@ theorem diagonalisableIntegerLengthTwo_of_blocks (hFOX : ExistsFoxData p) (hNAT 
 theorem action_eigenvectors_of_operator_eigenvectors : senConverseIntWeights p :=
   H_of_pieces p (derivOfCyclotomicTwist_holds (p := p)) (existsFramesAtEveryLevel_holds (p := p)) (derivCommutesWithAction_holds (p := p))
     (logStableImpPowStable_holds (p := p)) (stableSubspaceSpannedByFixed_holds (p := p)) (senKernelLemmaOfFrame_holds (p := p)) (senConverseOfKernelInvariants_holds (p := p))
-
-theorem propositionAllCuspNumbers_of_diagonalisable (hGN : DiagonalisableIntegerLengthTwo p) (h1 : ExistsMagnusSeriesMarkedBasis p) (h2 : VanishingOnCubeIsCoordCombination p) (h3 : CoordCombinationVanishesOnCube₂ p)
-    (h4 : MagnusCoordRepMarkedBasis p) : PropositionAllCuspNumbers p := by
-  intro H0 V _ _ _ _ _ _ ρ g m α β x e hP
-  obtain ⟨μ, hμ⟩ := h1 H0 V ρ g m α β x e hP
-  obtain ⟨A, hA⟩ := h4 H0 V ρ g m α β x e hP μ hμ 2
-  obtain ⟨H1, hH1o, hH1, Θ, hΘ, hss, -⟩ := hGN H0 V ρ g m α β x e hP μ hμ A hA
-  obtain ⟨H', hH'o, hH'1, n, c, k, hc, hspan⟩ :=
-    action_eigenvectors_of_operator_eigenvectors p (nonemptyWordLe (g * 2 + m) 2) H0 H1 A Θ hP.1 hH1o hH1 hA.2.2 hΘ hss
-  obtain ⟨heig, hsp⟩ := eigenCovectorTransfer_holds (p := p) H0 V (g * 2 + m) ρ μ A hA.1 H' n c k hc hspan
-  refine ⟨H', hH'o, le_trans hH'1 hH1, fun f hf => ?_⟩
-  obtain ⟨d, rfl⟩ := h2 H0 V ρ g m α β x e hP μ hμ f hf
-  obtain ⟨t, ht⟩ := hsp d
-  exact ⟨n, t, fun l => magnusCoordCombination p μ (c l), k,
-    fun l => ⟨h3 V (g * 2 + m) (bs α β x) μ hμ (c l), heig l⟩, ht⟩
-
-theorem propositionAllCuspNumbers_of_blocks (hFOX : ExistsFoxData p) (hNAT : SenDerivativeProperty p) (hprojDerivVanish : ProjDerivProjVanishes p) (hG4 : G4N_Cut p)
-    (hG6 : G6N_Cut p) (h1 : ExistsMagnusSeriesMarkedBasis p) (h2 : VanishingOnCubeIsCoordCombination p) (h3 : CoordCombinationVanishesOnCube₂ p) (h4 : MagnusCoordRepMarkedBasis p)
-    (hG2 : DerivTensorSumMarkedBasis p) (hG3 : LengthOneBlockDiagonalisable p) (hG5 : DerivSymmetricPart p) : PropositionAllCuspNumbers p :=
-  propositionAllCuspNumbers_of_diagonalisable p (diagonalisableIntegerLengthTwo_of_blocks p hFOX hNAT hprojDerivVanish hG4 hG6 hG2 hG3 hG5) h1 h2 h3 h4
 
 end AbsoluteGrothendieck.MagnusFoxCusps.Top

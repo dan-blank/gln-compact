@@ -33,32 +33,4 @@ theorem cliffordBound_holds : CliffordBound k := by
     · rw [sysDeg_div_eq f hf.ne_zero hu']
       exact hD
 
-theorem cliffordBound_example_line : ∃ (M : Type) (_ : Field M) (_ : Algebra k M) (n m : ℕ) (f : Fin m → M), IsFunctionFieldOfGenus k M n ∧ 2 ≤ m ∧
-    LinearIndependent k f ∧ adjoin k {z : M | ∃ i j, z = f i / f j} = ⊤ ∧ FunctionFieldAdelesRiemannRoch.sysDeg k f + 2 ≤ 2 * m := by
-  have ht := RatFunc.transcendental_X (K := k)
-  have ha : k⟮(RatFunc.X : RatFunc k)⟯ = ⊤ := RatFunc.adjoin_X
-  refine ⟨RatFunc k, _, _, _, 2, ![1, RatFunc.X], ⟨_, inferInstance, inferInstance, rfl⟩, le_rfl, ?_, ?_, ?_⟩
-  · rw [LinearIndependent.pair_iff' one_ne_zero]
-    intro c hc
-    rw [← Algebra.algebraMap_eq_smul_one] at hc
-    exact ht (hc ▸ isAlgebraic_algebraMap c)
-  · rw [eq_top_iff, ← ha]
-    refine adjoin.mono _ _ _ ?_
-    rintro z rfl
-    exact ⟨1, 0, by simp⟩
-  · have h1 := (poleDivisorDegree_holds k (RatFunc k) _ ht).2
-    rw [ha, IntermediateField.finrank_top] at h1
-    have h2 : sysDeg k ![1, (RatFunc.X : RatFunc k)] = 1 := by
-      rw [sysDeg, ← finsum_neg_distrib]
-      refine (finsum_congr fun V => ?_).trans h1.symm
-      rw [iInf_ord_eq_of_le_of_exists_eq V ![1, (RatFunc.X : RatFunc k)] (n := min 0 (ord V RatFunc.X))]
-      · omega
-      · intro i
-        fin_cases i <;> simp [ord_one]
-      · rcases le_total 0 (ord V (RatFunc.X : RatFunc k)) with h | h
-        · exact ⟨0, by simp [ord_one, h]⟩
-        · exact ⟨1, by simp [h]⟩
-    rw [h2]
-    norm_num
-
 end ProPGrothendieck

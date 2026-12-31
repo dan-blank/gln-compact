@@ -45,57 +45,6 @@ theorem cb_galois_smul {p : ℕ} [Fact p.Prime] {X : Fr p} {ι : Type} [Fintype 
   have : ∀ a, galoisExtendCompletion σ (algebraMap ℚ_[p] ℂ_[p] a) = algebraMap ℚ_[p] ℂ_[p] a := padicAbsGalois_smul_algebraMap σ
   simp only [cb, galois_smul_eq_galoisExtendCompletion, map_sum, Algebra.smul_def, map_mul, this]
 
-theorem exists_diagonalization_weights_zero_neg_one (hA : LayerCohomology) (hE : SenEigenvectors) {p : ℕ} [Fact p.Prime] {X : Fr p} {H : Subgroup (padicInertiaSubgroup p)} {s : H →* X.E} {Θ : Fam p X.E}
-    (hP : IsInertiaSectionWithSenOperators s Θ) (h1 : FreeProPHodgeTateWeights.openSubgroupHomologyHodgeTate p H X.Q (X.κ.comp s)) (h2 : CuspedSurfaceGroupWeights.OnlyWeightsZeroOne p (X.κ.comp s)) {ι : Type} [Fintype ι] [DecidableEq ι]
-    {ρ : X.E →* Matrix ι ι ℚ_[p]} {φ : ι → X.Q → ℚ_[p]} {O : Subgroup X.Q} (hT : TransformsBy ρ φ) (hH : IsHomBasisExtendedByZero O φ) :
-    ∃ (w : ι → ℤ) (P : GL ι ℂ_[p]), (∀ i, w i = 0 ∨ w i = -1) ∧ Θ ι ρ * P.1 = P.1 * diagonal (fun i => (w i : ℂ_[p])) := by
-  obtain ⟨-, -, -, -, -, inj, hb, -⟩ := hA.2 p X ι ρ φ O hT hH
-  obtain ⟨H', o', l', kp, h1⟩ := h1 O hH.1
-  obtain ⟨P, hP'⟩ := exists_gl_columns_mem_of_span_top {u : ι → ℂ_[p] | ∃ k : ℤ, (k = 0 ∨ k = -1) ∧ Θ ι ρ *ᵥ u = (k : ℂ_[p]) • u} (by
-    intro c _
-    have hc := (hb _).mp ⟨c, rfl⟩
-    obtain ⟨n, a, ψ, k, he, e⟩ := h1 (fun u => cb φ c u) ⟨hc.1.comp continuous_subtype_val, fun u v => hc.2.2 _ u.2 _ v.2⟩
-    choose F hF eF using fun i => exists_isZeroExtendedHom_restrict O O hH.1 le_rfl (ψ i) (he i).1.1 (he i).1.2
-    choose u hu using fun i => (hb _).mpr (hF i)
-    have ec : c = ∑ i, a i • u i := by
-      apply inj
-      change _ = ntL φ _
-      rw [map_sum]
-      funext q
-      simp only [map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-      change _ = ∑ i, a i * cb φ (u i) q
-      simp only [← hu]
-      by_cases hq : q ∈ O
-      · refine (congrFun e ⟨q, hq⟩).trans (Finset.sum_congr rfl fun i _ => ?_)
-        rw [← eF i ⟨q, hq⟩ hq]
-      · simp only [hc.2.1 q hq, (hF _).2.1 q hq, mul_zero, Finset.sum_const_zero]
-    rw [ec]
-    refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ?_
-    have eψ : ψ i = fun v : O => F i v := funext fun v => (eF i v v.2).symm
-    by_cases h0 : u i = 0
-    · rw [h0]; exact zero_mem _
-    have hk := h2 O H' (k i) (ψ i) hH.1 o' l' (fun h => h0 (inj (by
-      funext q
-      rw [← hu, show cb φ 0 = ntL φ 0 from rfl, map_zero]
-      by_cases hq : q ∈ O
-      · exact (eF i ⟨q, hq⟩ hq).trans (congrFun h _)
-      · exact (hF i).2.1 q hq))) (he i)
-    refine Submodule.subset_span ⟨-k i, by omega, hE p H ι (ρ.comp s) _ _ _ X.odd hP.1 (hT.1.comp hP.2.1) (hP.2.2.2.2 ι ρ hT.1) ?_⟩
-    have g := (weight_eigenfunction_eq_character_zpow_smul s O H' (k i) (F i) (hF i) kp).mp (eψ ▸ he i)
-    filter_upwards [(o'.preimage continuous_subtype_val).mem_nhds (H'.one_mem)] with t ht
-    apply inj
-    change _ = ntL φ _
-    rw [map_smul]
-    change _ = _ • cb φ (u i)
-    rw [← hu, ← g t ht, hu]
-    funext q
-    exact (combination_mulVec_of_transformsBy hT _ _ q).trans (cb_galois_smul φ t.1.1 (u i) _))
-  choose w hw e using hP'
-  refine ⟨w, P, hw, ?_⟩
-  ext k i
-  rw [mul_diagonal, mul_comm]
-  exact congrFun (e i) k
-
 section
 variable {Q A : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [NormedField A] {N O : Subgroup Q}
 

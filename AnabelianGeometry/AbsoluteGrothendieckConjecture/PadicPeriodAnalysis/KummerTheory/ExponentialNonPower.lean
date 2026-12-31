@@ -164,18 +164,6 @@ theorem expNotPthPower_of {F L : Type*} [NontriviallyNormedField F] [IsUltrametr
   have hfin := lt_of_mul_lt_mul_right hA' (pow_nonneg hV.le _)
   linarith
 
-theorem kummerExpRootAdjoinIsField_of {F L : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]
-    [NormedField L] [IsUltrametricDist L] [CompleteSpace L] {p g : ℕ} [hp : Fact p.Prime]
-    (hF : extendsPadicNorm F p) (rh : Fin g → ℝ) (hrh : ∀ i, 0 < rh i)
-    (φ : MvPolynomial (Fin g) F →+* L) (hG : isGaussFieldOfPolydisc rh φ)
-    (f : MvPolynomial (Fin g) F) (hf : isMultiaffineNoConst f)
-    (hlo : padicExpRadius p / p < ‖φ f‖) (hhi : ‖φ f‖ < padicExpRadius p) :
-    IsField (AdjoinRoot (Polynomial.X ^ p - Polynomial.C (normedFieldExpSeries₂ (φ f)))) := by
-  have : Fact (Irreducible (Polynomial.X ^ p - Polynomial.C (normedFieldExpSeries₂ (φ f)))) :=
-    ⟨X_pow_sub_C_irreducible_of_prime hp.out
-      (fun b => expNotPthPower_of hF rh hrh φ hG f hf hlo hhi b)⟩
-  exact Field.toIsField _
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.KummerTheory

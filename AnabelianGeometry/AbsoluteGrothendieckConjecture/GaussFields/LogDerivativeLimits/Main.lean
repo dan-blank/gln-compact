@@ -58,10 +58,6 @@ theorem logDerivLimitClosedForm_thm_at (S : gaussFieldSetting p CC) (ε : ℕ �
       linear_combination e
   exact logDerivLimitClosedForm_of S D hD w la (fun a i => (hd.2 a i).1) hmem h1 h2 hwe d hg
 
-theorem logDerivLimitClosedForm_thm : logDerivLimitClosedForm := by
-  intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w
-  exact logDerivLimitClosedForm_thm_at S ε r κ D P f rf ka w
-
 theorem logDerivLimitTheorem_thm : logDerivLimitTheorem := by
   intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w hS hd
   refine ⟨logDerivLimitExists_thm_at S ε r κ D P f rf ka w hS hd, fun la hla => ⟨?_, ?_, ?_, ?_⟩⟩

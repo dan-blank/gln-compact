@@ -46,9 +46,5 @@ theorem locallyConstant_prod_eq_sum_mul {X Y Z : Type} [TopologicalSpace X] [Com
   rw [Finset.sum_ite_eq s (G x) (fun c => c y), if_pos hs]
   rfl
 
-theorem locallyConstantProdEqSum_holds (p : ℕ) [Fact p.Prime] : locallyConstantProdEqSum p := by
-  intro X Y _ _ _ _ _ _ _ _ f
-  exact locallyConstant_prod_eq_sum_mul f
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.FreeActionCrossedMaps

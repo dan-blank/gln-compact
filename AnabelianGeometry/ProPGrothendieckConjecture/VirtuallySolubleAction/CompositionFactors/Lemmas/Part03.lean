@@ -9,10 +9,6 @@ def tsP : ℕ → Submodule C (Γ → C)
   | 0 => ⊥
   | d + 1 => ⨅ h : Γ, (tsP d).comap (LinearMap.funLeft C C (· * h) - LinearMap.id)
 theorem mem_tsP_succ_iff_difference_mem {d} {f : Γ → C} : f ∈ tsP C Γ (d + 1) ↔ ∀ h, (fun g => f (g * h)) - f ∈ tsP C Γ d := mem_iInf _
-theorem degreeFiltration_le_succ (d) : tsP C Γ d ≤ tsP C Γ (d + 1) := by
-  induction d with
-  | zero => exact bot_le
-  | succ d i => exact fun f m => mem_tsP_succ_iff_difference_mem.2 fun h => i (mem_tsP_succ_iff_difference_mem.1 m h)
 def tsI (W : Γ → Matrix (Fin n) (Fin n) C) (M : Submodule C (Γ → C)) : Prop := ∀ P : Γ → Matrix (Fin n) (Fin n) C, (∀ i j, (P · i j) ∈ M) → (∀ g, (W g * P g).trace = 0) → P = 0
 omit [Group Γ] in
 theorem linearMap_matrix_apply_mem_of_entries_mem {M : Submodule C (Γ → C)} {P : Γ → Matrix (Fin n) (Fin n) C} (m : ∀ i j, (P · i j) ∈ M) (l : Matrix (Fin n) (Fin n) C →ₗ[C] C) : (fun g => l (P g)) ∈ M := by

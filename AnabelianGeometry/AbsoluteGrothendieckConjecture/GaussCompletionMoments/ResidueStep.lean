@@ -22,15 +22,6 @@ theorem norm_add_eq_one_of_eq_one_of_lt_one {a b : F} (ha : ‖a‖ = 1) (hb : �
   rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [ha]; exact hb.ne'), ha]
   exact max_eq_left hb.le
 
-theorem norm_coeff_mul_le_one₃ {A B : F[X]} (hA : ∀ i, ‖A.coeff i‖ ≤ 1) (hB : ∀ i, ‖B.coeff i‖ ≤ 1) :
-    ∀ i, ‖(A * B).coeff i‖ ≤ 1 := by
-  intro i
-  rw [coeff_mul]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one ?_
-  intro x _
-  rw [norm_mul]
-  exact mul_le_one₀ (hA _) (norm_nonneg _) (hB _)
-
 theorem norm_coeff_mul_lt_one {A B : F[X]} (hA : ∀ i, ‖A.coeff i‖ ≤ 1) (hB : ∀ i, ‖B.coeff i‖ < 1) :
     ∀ i, ‖(A * B).coeff i‖ < 1 := by
   intro i

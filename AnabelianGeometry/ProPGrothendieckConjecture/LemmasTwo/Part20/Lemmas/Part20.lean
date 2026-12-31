@@ -5,7 +5,6 @@ namespace ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace
 open ProPGrothendieck.IR Filter Topology
 variable {p : ℕ} [Fact p.Prime] {V : Type} [Group V] [TopologicalSpace V]
 def k3c (ψ : V →* ℂ_[p]) (z : V → ℂ_[p]) (hz : z ∈ ContinuousTwistedCocycles ψ) : IR.TwistedFirstCohomology ψ := Submodule.Quotient.mk ⟨z, hz⟩
-theorem cohomologyClass_smul_add_smul (ψ : V →* ℂ_[p]) (a b : ℂ_[p]) {z z' : V → ℂ_[p]} (hz : z ∈ ContinuousTwistedCocycles ψ) (hz' : z' ∈ ContinuousTwistedCocycles ψ) (h) : k3c ψ (a • z + b • z') h = a • k3c ψ z hz + b • k3c ψ z' hz' := rfl
 theorem cohomologyClass_eq_zero_iff₂ {ψ : V →* ℂ_[p]} {z : V → ℂ_[p]} (hz : z ∈ ContinuousTwistedCocycles ψ) : k3c ψ z hz = 0 ↔ z ∈ TwistedCoboundaries ψ := Submodule.Quotient.mk_eq_zero _
 theorem exists_eq_cohomologyClass {ψ : V →* ℂ_[p]} (ξ : IR.TwistedFirstCohomology ψ) : ∃ z hz, ξ = k3c ψ z hz := by
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ ξ

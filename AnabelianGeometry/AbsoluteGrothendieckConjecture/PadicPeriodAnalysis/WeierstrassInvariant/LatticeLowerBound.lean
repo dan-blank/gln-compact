@@ -39,11 +39,6 @@ theorem lin_nsmul₂ (n : ℕ) (a : padicRationalSpace p S.h) (i : Fin S.g) :
     simp only [W4Base.lin, Fin.cons_succ]
     rw [map_nsmul, nsmul_eq_mul]
 
-theorem polydisc_rad_nonneg (i : Fin S.g) : 0 ≤ S.rad i := by
-  cases i using Fin.cases with
-  | zero => simp only [W4Base.rad, Fin.cons_zero]; exact norm_nonneg _
-  | succ l => simp only [W4Base.rad, Fin.cons_succ]; exact norm_nonneg _
-
 theorem gnorm_nsmul (n : ℕ) (a : padicRationalSpace p S.h) :
     S.gnorm (n • a) = ‖(n : Cp)‖ * S.gnorm a := by
   unfold W4Base.gnorm

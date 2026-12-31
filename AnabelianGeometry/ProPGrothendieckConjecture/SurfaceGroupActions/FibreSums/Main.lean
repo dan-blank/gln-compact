@@ -32,11 +32,4 @@ theorem fibre_sum_tower_statement_of_weight_criteria (n0 : SurfaceActionWeightCr
   n0 (fun _ _ _ _ _ _ _ _ _ o _ _ _ _ c _ => o → c) fun p _ Y Z W K _ _ _ _ _ F D π a b c d e f g ⟨V, hV, o⟩ =>
     have H := SurfaceActionWeightCriterion.we_ns_h2_de_of_n1_lo_cw n1 lo cw p Y Z W K F D π a b c d e f g V hV o
     kw p Y Z W K F D π a b c d e f g (fun V' hV' => ⟨we p Y Z W V hV V' hV' H.1, ho p Y Z W V hV V' hV' (SurfaceActionWeightCriterion.nr_of_forall_mem H.2.2)⟩) ((n1 p Y Z W K F D π a b c d e f g).2.2.1.2 (SurfaceActionWeightCriterion.ns_top_of_ns H.2.1))
-theorem weight_criterion_of_h2CharacterPointIndependent (ho : H2CharacterPointIndependent) : SurfaceActionWeightCriterion.CyclotomicHomologyOfDense := fun p _ Y Z W h V' hV' => by
-  obtain ⟨t, ht, tt⟩ := SurfaceActionWeightCriterion.exists_mem_transcendental_se W
-  obtain ⟨V, hV, o, -⟩ := h t (subset_adjoin _ _ ht) tt 1 one_pos
-  exact ho p Y Z W V hV V' hV' (SurfaceActionWeightCriterion.nr_of_forall_mem o)
-theorem fibre_sum_tower_consequence (fu : SurfaceActionLimitTower.OneFibreCurveCriterion) : SurfaceActionLimitTower.OneFibreCriterion := by
-  intro p _ K Ω Q E _ _ _ _ _ _ F D _ _ _ _ _ _ _ _ _ _ g a b j π h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 _ o
-  exact fu p K Ω Q E F D g a b j π h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 o
 end ProPGrothendieck.FibreSums

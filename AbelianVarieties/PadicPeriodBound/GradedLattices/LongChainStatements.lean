@@ -88,26 +88,7 @@ structure SubLaws (Lk : Ar.Lk V) : Prop where
   gr : ∀ k h, PolC h → (∀ᶠ j in (S.U : Filter ℕ), ∀ p, k j p ∈ Ar.St j) → ∀ x y,
     dist (Lk.g.f (sub Lk k h x)) (Lk.g.f (sub Lk k h y)) = dist (Lk.g.f x) (Lk.g.f y)
 variable (D : Rd S s)
-def LongChainPointOfVectors (Lk : Ar.Lk V) (ψ : Fin t → R → ℂ) : Lk.Y :=
-  boxSum (fun k => sub Lk 1 (fun _ => addRow (D.sp 1) (Rd.pad ψ k)) (c Lk (atom (D.sp 1) 0))) (t + 1)
-def Read (Lk : Ar.Lk V) : Prop := ∀ {ρ t : ℕ} (z : (∀ j, V.P j) → Rd.Fm S ρ) (k : Fin ρ) (v : R → ℤ) (ψ : Fin t → R → ℂ),
-  (∀ p, D.Good (z p) ∧ D.Nr (z p) k fun _ r => v r) → Lk.φ.In (fun p => Ar.Pl.pt (D.lo (z p) 0)) → D.On v → (∀ i, D.On (ψ i)) →
-  LinearIndependent ℂ ψ → (fun r => (v r : ℂ)) ∈ Submodule.span ℂ (Set.range ψ) →
-  1 ≤ ip ((c Lk D.κ ⊞₂ Lk.φ.fam fun p => Ar.Pl.pt (D.lo (z p) 0)) ⊞₂ LongChainPointOfVectors D Lk ψ) (c Lk (D.hi fun _ r => v r))
 variable {D}
-def Fits (Λ : Long D ρ) (P : Pre S) : Prop := Λ.Laws P.Pl P.d ∧ P.St = Λ.St ∧ P.n = Λ.n
-def Sharp (Λ : Long D ρ) (Lk : Ar.Lk V) : Prop := ∀ {t : ℕ} (z : (∀ j, V.P j) → Rd.Fm S ρ) (ψ : Fin t → R → ℂ) (lam : Fin s → R → ℤ),
-  (∀ p, Λ.Same (z p)) → (∀ j k i, Λ.z j k ⬝ᵥ (fun r => (lam i r : ZMod _)) = 0) →
-  (∀ k, Lk.φ.In fun p => D.Fk Ar.Pl (z p) k) → (∀ i, D.On (lam i)) → (∀ i, D.On (ψ i)) → LinearIndependent ℂ ψ →
-  LinearIndependent ℂ (fun i k => ψ k ⬝ᵥ fun r => (lam i r : ℂ)) → s < t →
-    ∑ k ∈ Finset.range ρ, ip (Lk.g.f ((c Lk D.κ ⊞₂ c Lk (D.lo Λ.z 0)) ⊞₂ LongChainPointOfVectors D Lk ψ))
-      (Lk.g.f (Lk.φ.fam fun p => D.Fk Ar.Pl (z p) k)) ≤ √ρ * √(t - s)
 end
-
-def LatticeSettingStatement : Prop := ∀ A : Arith, Degree A → Slow fun S => ∀ (s ρ : ℕ) (D : Rd S s) (Λ : Long D ρ),
-  ∃ (Pl : Plain S) (d : _), Λ.Laws Pl d ∧ ∀ y ∈ Pl.K, ∀ h : ℕ → S.IntegralAffineSequences, (∀ w, h w ∈ S.BoundedTranslationShearSubgroup ∧ Pl.m (dg (h w)) (h w) y = y) →
-    ∃ nb : ℕ → ℕ, Tendsto nb S.U atTop ∧ ∀ X : Ext S.reg, Nonempty (Upper A X (Pre.src ⟨Pl, d, Λ.St, Λ.n, y, h, nb⟩) Λ.n)
-def LongChainAuxStatement : Prop := ∀ {R Kd : Type} [Fintype R] [DecidableEq R] [Fintype Kd] {S : Setup R Kd} {A : Arith} {Ar : Arena A S}
-  {V} (Lk : Ar.Lk V), (∀ j, Ar.X.H₁ j ≤ V.s.et j) → SubLaws Lk
 
 end PeriodBoundGradedLattices

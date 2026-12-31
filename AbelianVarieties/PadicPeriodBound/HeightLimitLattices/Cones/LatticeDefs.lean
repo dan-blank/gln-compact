@@ -116,9 +116,6 @@ structure Pack (g : Grad 𝒰 T) where
 attribute [instance] Pack.rk
 end Ultra
 
-def ConeLatticeDataStatement : Prop := ∀ {𝒰 : Ultrafilter ℕ} {T : ℕ → Type} [∀ j, RkLat (T j)] {N : Type} [RkLat N] (U : RkLat.IsUltra 𝒰 T N)
-  (P : ℕ → Type) [∀ j, Fintype (P j)] [∀ j, Nonempty (P j)] (g : Grad 𝒰 T), (𝒰 : Filter ℕ) ≤ atTop → Nonempty (Pack U P g)
-
 section Model
 variable {F : Type} [Field F] (W : LeveledPartitionPartyModel F) (σ : Type) [Fintype σ] [Nonempty σ]
 abbrev Tm := FamT (weightAux σ) Unit (W.M.Sub σ)
@@ -189,18 +186,6 @@ abbrev Lat0.zero (Z : Lat0 dg R) : Zero A R where
   mv_one := Z.mv_one
   mv_mul := Z.mv_mul
   mv_mem := Z.mv_mem
-
-def BarGoal : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} (Z : Lat0 dg R), Nonempty (Bar Z.zero)
-def LookGoal : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} (Z : Lat0 dg R), ∃ (W : LimitConeOverField A R.tower)
-  (io : Z.zero.X → W.X), IsoOn Z.zero.K io ∧ (∀ x ∈ Z.zero.K, io x ∈ W.K) ∧ ∀ S : R.tower.Sight, (∀ j, R.H₀ j ≤ S.s.et j) →
-    Nonempty (Look W S Z.zero.K io fun k t => Z.zero.mv (fun j => R.π j (k j)⁻¹) fun j => intCastMatrix₂ ℚ (t j))
-def SpanGoal : Prop := ∀ {𝒰 : Ultrafilter ℕ} {T : ℕ → Type} [∀ j, RkLat (T j)] {N : Type} [RkLat N] (U : RkLat.IsUltra 𝒰 T N)
-  (W : Type 1) [RkLat W] (Φ Ψ : LengthPreservingMonotoneMap N W) (n : ℕ) (e : ∀ j, (Fin n → ℤ) → LengthPreservingMonotoneMap (T j) (T j)) (ϱ ϱ' : ℕ → ℕ) (x : ∀ j, Fil (T j)),
-  (∀ j a, (e j a).Inf) → (∀ j a b z, (e j (a + b)).f z = (e j a).f ((e j b).f z)) → (∀ j z, (e j 0).f z = z) →
-  Tendsto (fun j => ((ϱ j : ℝ) + 1) / (ϱ' j + 1)) 𝒰 (𝓝 0) → Fil.UniformlySquareIntegrable 𝒰 x →
-  (∀ ε > 0, ∀ᶠ j in (𝒰 : Filter ℕ), ∀ a : Fin n → ℤ, (∀ i, |a i| ≤ ϱ' j) → dist ((e j a).fil (x j)) (x j) ≤ ε) →
-  (∀ s z : ∀ j, T j, (∀ j (a : Fin n → ℤ), (∀ i, |a i| ≤ ϱ j) → (e j a).f (s j) ≤ z j) → Φ.f (U.cls s) ≤ Ψ.f (U.cls z)) →
-  Φ.fil (U.lim x) = Ψ.fil (U.lim x)
 
 end Gr
 end HeightLimitLattices

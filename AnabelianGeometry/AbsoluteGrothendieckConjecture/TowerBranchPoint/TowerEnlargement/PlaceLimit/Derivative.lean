@@ -24,12 +24,6 @@ theorem sum_theta_mul_ne_zero {n : ℕ} (G : GaussField₂ p n) (S : Finset (Fin
 variable (p) in
 def derivativeWrtParameter (t z : F) : F := dx (Qb p) F z / dx (Qb p) F t
 
-theorem placeDerivative_self {t : F} (ht : dx (Qb p) F t ≠ 0) : derivativeWrtParameter p t t = 1 := div_self ht
-
-variable (p) in
-theorem placeDerivative_add (t a c : F) : derivativeWrtParameter p t (a + c) = derivativeWrtParameter p t a + derivativeWrtParameter p t c := by
-  simp only [derivativeWrtParameter, map_add, add_div]
-
 theorem placeDerivative_pow_mul {t : F} (ht : dx (Qb p) F t ≠ 0) (n : ℕ) (K : F) :
     derivativeWrtParameter p t (t ^ n * K) = (n : F) * t ^ (n - 1) * K + t ^ n * derivativeWrtParameter p t K := by
   simp only [derivativeWrtParameter]

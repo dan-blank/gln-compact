@@ -29,13 +29,11 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Deformations.BorderedRegularity
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.CupProduct.ProductDecomposition
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.CupProduct.Properties
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Derivations.CocycleValue
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Derivations.RationalRelations
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Derivations.TraceCompatibility
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Derivations.FormInvariance
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Deformations.HenselCorrection
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Derivations.OperatorExistence
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.IntegralFamilies.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Assembly.Combination
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.IntegralFamilies.FiniteImageAtOrigin
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Assembly.GoodThickening
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Assembly.OpenImageReduction
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.JordanDecomposition
@@ -54,38 +52,12 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.NilpotentPart
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ZeroWeight
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ClassTwoFunctions
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.Jets
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ExtensionByZero
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.UniformAction.Uniformity
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.PolynomialFunctions.OrbitBound
 
 namespace ProPGrothendieck.SurfaceGroupOuterActions
 theorem openImage_an_holds : LogarithmConvergenceBounds := A.logarithm_bounds_of_parts (A.a1_main A.padicCharacterCoordinates_holds) A.a2_main
 theorem rp_holds₂ : FamiliesDerivationsFromGenerators := A.families_from_generators_of_bounds openImage_an_holds A.r1_main
-theorem openImageDeformation_k0 : A.K0 := A.k0_of openImage_an_holds
-theorem li_holds₂ : WordsAreLogarithmCombinations := A.words_logarithm_combinations_of_bounds openImage_an_holds openImageDeformation_k0
-theorem os_holds : A.ActionBySymplecticSimilitudes := A.actionBySymplecticSimilitudes_of_characterCoordinates A.padicCharacterCoordinates_holds
 theorem fm_holds₂ : A.GradedRingOneRelation := A.gradedRingOneRelation_of rp_holds₂
-theorem openImageDeformation_sk : A.LeadingTermCalculusRules := A.sk_of openImage_an_holds openImageDeformation_k0 fm_holds₂ os_holds
 theorem inducedOperatorExists_holds : InducedOperatorExists := op_of_an_of_rp openImage_an_holds rp_holds₂
-theorem openImage_me_holds : FrattiniTrivialActionExists := A.frattiniTrivialActionExists_of_similitudesLift A.padicCharacterCoordinates_holds (A.similitudesLift_of_padicCharacterCoordinates A.padicCharacterCoordinates_holds)
-theorem wordGrading_of_hypotheses (sp : A.HandleSymplecticLieAlgebra) (gc : A.SurfaceLeadingTermLieRepresentative) : WordGrading := A.gr_of (A.groupAlgebraDegreeOneProjector_of openImage_an_holds openImageDeformation_k0 A.padicCharacterCoordinates_holds os_holds sp) (A.projectorActionOnWords_of openImage_an_holds openImageDeformation_k0) gc
-theorem fh_of_sp_of_gr_of_nc_of_lk (sp : A.HandleSymplecticLieAlgebra) (gr : WordGrading) (nc : NonScalarLeadingTerm → A.NonscalarOffHandleTermExists) (lk : B.LinearisedRelationProperties) (ek : B.PowerSeriesEvaluationSubalgebra) (cc : B.SecondCohomologyAction) (gc : B.GoodnessMinorCriterion) (cu : DerivationCupProduct) (nf : UnboundedOrbitRank → NoFixedCyclicClass) (av : C.AV) (cm : C.InducedOperatorGroupLaw) : SurfaceActionLimitTower.OpenImageImpliesWeights := by
-  have an := openImage_an_holds
-  have rp := rp_holds₂
-  have op := inducedOperatorExists_holds
-  have ha := C.layerCohomology_holds
-  have eg := C.senEigenvectors_of_senTheoryOnInertia se_holds₂
-  have dc := B.dc an
-  have ar := B.ar rp (A.co_of' A.c1_main (A.c3_main gr (A.n1_of openImageDeformation_sk gr sp (nc (A.nonScalarLeadingTerm_of_noProjectiveDeformation an rp gr openImageDeformation_k0 A.padicCharacterCoordinates_holds (A.noProjectiveDeformation_of_hypothesis sp))) (A.evenSymplecticOffHandleTerm_of_wordGrading openImageDeformation_sk fm_holds₂ gr)) (A.sz_main sp) sp))
-    (B.ld an rp lk B.ck gc) ek lk (B.hr lk)
-  have id := B.id_of an rp ek lk B.ck gc
-  have th := B.th rp ek lk (B.hr lk)
-  have yf := B.yf rp ek lk
-  have go := B.go an li_holds₂ rp ar id th yf ek dc
-  have sf := C.stableFunctionSpaceDescent_of_senEigenvectors an se_holds₂ eg
-  have zw := C.integralWeightsOnJets_of_inducedOperatorExists an op ha cm
-  exact fh_of_wh_of_se_of_ww_of_nf wh_holds₂ se_holds₂ (weightsZeroOneOfRigid_of_integralEigenvalues op jordanDecomposition_holds (mb_of_an_of_rp_of_op_of_ni an rp op (derivation_property_of_familyThickening an rp op (B.kf an rp op cu B.ck (B.ka an cc) (B.kb an li_holds₂ dc) dc) ar id th yf (mi_of_rp rp)))
-    (C.powerTraceOfRigid_of_layerTraceBound (C.largeOrbitsLoewyLength_of_orbit_bounds C.o1_holds (C.o2_of an go)) ha av (C.senTraceDuality_of_layerCohomology ha) (C.layerTraceBound_of_padicSimpsonCocycles (C.lp_of se_holds₂ C.adaptedBasisExists_holds₂ (C.lc_of C.l1_holds)).1 C.hs_holds C.basisDualToPoints_holds ha)) (C.integralEigenvaluesOfRigid_of_layerCohomology os_holds ha av)
-    (C.g1_of an op sf cm zw) (C.jj_of_an_of_op_of_sf_of_cm_of_zw_of_jn an op sf cm zw (C.leftMulVanishesOnNonzeroWeights_of_layerCohomology an op ha cm)) (C.uniformSenWeights_of_senEigenvectors ha C.invariantHomomorphismsExtend_holds av eg)) (nf go)
 end ProPGrothendieck.SurfaceGroupOuterActions

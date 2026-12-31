@@ -1,6 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.RatioField.SectionIndependence
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.WeightOneDimension.InertiaGroupCondition
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.WeightFreeStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.JetConditionStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeightMultiplicities.WeightZero
 
@@ -66,39 +64,7 @@ theorem as_tw (hS : GalHypS p H0 F ρ) (hA : CurveSurfaceGroup.Act p ρ1 ρ) (hH
     rw [AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CappedGroupWeights.mem_cyc_conj_iff_conj_mem]
     simpa [mul_assoc] using h1
 
-theorem weights_zero_one_of_metabelian_jets (hW : UniformWeights.WcP p (UniformWeights.cM p)) (h1 : GalHypS p H0 F ρ) (h2 : SurfSys p ⊤ g a b) (h3 : CurveSurfaceGroup.Act p ρ1 ρ)
-    (h4 : H2G p ρ1 a b) (h6 : UniformWeights.HasHodgeTateMetabelianJets p ρ) (h7 : NoStableNoncuspidalProcyclic p ρ1 (nil F)) : OnlyWeightsZeroOne p ρ := by
-  have h5 : InertiaProjectiveLifting.ActsOnFormByCyclotomicChar p ρ a b := fun σ l l' hl hl' => by
-    rw [← h3.2.2.2 σ ⟨_, (h3.2.2.1 σ).1 σ.2⟩ rfl]
-    exact h4 _ l l' hl hl'
-  obtain ⟨-, ⟨s, -, -, -, -, hs⟩, -⟩ := AbsoluteGrothendieck.SenWeightsSurfaceGroups.weightTheoremNoStableClass_holds p H0 F ρ g a b h1 h2 h5
-    (WeightOneDimension.noStableProcyclicClass_of_restrict ⟨h1, h2, h5⟩ h3.1 h3.2.1 h3.2.2.1 h3.2.2.2 h7)
-  exact hW H0 F ρ g a b s ⟨h1, h2, h5, hs⟩ h6
 end
-
-theorem localTheoremWithoutWeights_of_completeCurves (hW : UniformWeights.WcP p (UniformWeights.cM p)) (hL : LocalTheoremCompleteCurves p) : LocalTheoremWithoutWeights p :=
-  fun G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b h1 h2 h3 h4 h6 h7 =>
-    hL G1 H0 F ρ1 ρ g a b h1 h2 h3 h4 (weights_zero_one_of_metabelian_jets hW h1 h2 h3 h4 h6 h7) h6 h7
-
-theorem equivalenceWithoutWeights_of_local (hW : UniformWeights.WcP p (UniformWeights.cM p)) (hI : LocalTheoremEquivalence p) : EquivalenceWithoutWeights p := by
-  intro hp G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b hP hS hA hN
-  rw [← hI hp G1 H0 F ρ1 ρ g a b hP hS hA hN]
-  refine ⟨fun ⟨h1, h3, h4⟩ => ⟨h1, ?_, h3, h4⟩, fun h => ⟨h.1, h.2.2⟩⟩
-  obtain ⟨G3, H3, ρ3, ρ', k1, k2, k3, k4⟩ := h4
-  have hG : GalHypS p H0 F ρ := by
-    refine ⟨hp, ?_, hP, ⟨g, a, b, hS⟩, ?_, h1⟩
-    · have e : (H0 : Set (padicInertiaSubgroup p)) = Subtype.val ⁻¹' (G1 : Set (padicAbsGaloisGroup p)) := Set.ext hA.2.2.1
-      rw [e]
-      exact hA.1.preimage continuous_subtype_val
-    · have e : (fun q : H0 × F => ρ q.1 q.2) = fun q : H0 × F => ρ1 ⟨_, (hA.2.2.1 q.1).1 q.1.2⟩ q.2 :=
-        funext fun q => by rw [hA.2.2.2 q.1 _ rfl]
-      show Continuous fun q : H0 × F => ρ q.1 q.2
-      rw [e]
-      exact hA.2.1.comp
-        ((((continuous_subtype_val.comp continuous_subtype_val).comp continuous_fst).subtype_mk _).prodMk
-          continuous_snd)
-  obtain ⟨l1, l2, l3, l4⟩ := as_tw hG hA h3 k1 k2 k3
-  exact l3 (weights_zero_one_of_metabelian_jets hW l1 hS k2 l2 k4 (l4 hN))
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CompleteCurveRecognition

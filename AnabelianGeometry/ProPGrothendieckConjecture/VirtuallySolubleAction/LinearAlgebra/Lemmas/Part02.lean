@@ -63,5 +63,4 @@ theorem op_holds : LineForCountablyManyWalls := by
   · rintro ψ ⟨b1, b2, b3⟩
     by_contra o
     exact b3 (s2 m ψ b1 (fun b k => b2 (k _ (L1 _))) fun y k e => o (Set.mem_biUnion k ⟨IsLocallyConstant.continuous b1, b2, e⟩))
-theorem op_of : BoundedRingNoetherianFactorial → LineForCountablyManyWalls := fun _ => op_holds
 end ProPGrothendieck.VirtuallySolubleAction

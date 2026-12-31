@@ -16,34 +16,6 @@ def PencilGaussBound : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℂ_[p] Ω] (
 
 def Bd (U : Ultrafilter ℕ) {CC : ℕ → Type} [∀ t, NormedField (CC t)] (x : ∀ t, CC t) : Prop :=
   ∃ B : ℝ, ∀ᶠ t in (U : Filter ℕ), ‖x t‖ ≤ B
-def IsNormedUltraproduct (U : Ultrafilter ℕ) (CC : ℕ → Type) [∀ t, NormedField (CC t)] (Ω : Type) [NormedField Ω]
-    (sp : (∀ t, CC t) → Ω) : Prop :=
-  (∀ x y : ∀ t, CC t, Bd U x → Bd U y → sp (x + y) = sp x + sp y ∧ sp (x * y) = sp x * sp y) ∧ sp 1 = 1 ∧
-  (∀ x : ∀ t, CC t, Bd U x → Tendsto (fun t => ‖x t‖) (U : Filter ℕ) (𝓝 ‖sp x‖)) ∧
-  ∀ ω : Ω, ∃ x : ∀ t, CC t, Bd U x ∧ sp x = ω
-
-def UltraproductExists : Prop := ∀ (U : Ultrafilter ℕ) (CC : ℕ → Type) [∀ t, NontriviallyNormedField (CC t)]
-    [∀ t, IsUltrametricDist (CC t)] [∀ t, IsAlgClosed (CC t)] [∀ t, Algebra ℂ_[p] (CC t)],
-    (U : Filter ℕ) ≤ atTop → (∀ t a, ‖algebraMap ℂ_[p] (CC t) a‖ = ‖a‖) →
-    ∃ (Ω : Type) (_ : NontriviallyNormedField Ω) (_ : IsUltrametricDist Ω) (_ : CompleteSpace Ω) (_ : CharZero Ω)
-      (_ : IsAlgClosed Ω) (_ : NormedAlgebra ℂ_[p] Ω) (sp : (∀ t, CC t) → Ω), IsNormedUltraproduct U CC Ω sp ∧
-      ∀ a : ℂ_[p], sp (fun t => algebraMap ℂ_[p] (CC t) a) = algebraMap ℂ_[p] Ω a
-
-def UltraproductMapProperties : Prop :=
-  (∀ (U : Ultrafilter ℕ) (CC : ℕ → Type) [∀ t, NormedField (CC t)] (Ω : Type) [NormedField Ω]
-    (sp : (∀ t, CC t) → Ω), IsNormedUltraproduct U CC Ω sp →
-    (∀ x y : ∀ t, CC t, Bd U x → Tendsto (fun t => ‖x t - y t‖) (U : Filter ℕ) (𝓝 0) → Bd U y ∧ sp x = sp y) ∧
-    (∀ (C0 : Type) [NormedField C0] (j : ∀ t, C0 →+* CC t), (∀ t a, ‖j t a‖ = ‖a‖) →
-      ∃ J : C0 →+* Ω, (∀ a, ‖J a‖ = ‖a‖) ∧ (∀ a, sp (fun t => j t a) = J a) ∧
-        ∀ (a : ℕ → C0) (a0 : C0), Tendsto a (U : Filter ℕ) (𝓝 a0) → sp (fun t => j t (a t)) = J a0) ∧
-    ∀ (CC' : ℕ → Type) [∀ t, NormedField (CC' t)] (Ω' : Type) [NormedField Ω'] (sp' : (∀ t, CC' t) → Ω')
-      (φ : ∀ t, CC t →+* CC' t), IsNormedUltraproduct U CC' Ω' sp' → (∀ᶠ t in (U : Filter ℕ), ∀ a, ‖φ t a‖ = ‖a‖) →
-      ∃ Φ : Ω →+* Ω', (∀ a, ‖Φ a‖ = ‖a‖) ∧ (∀ x, Bd U x → Φ (sp x) = sp' fun t => φ t (x t)) ∧
-        ((∀ᶠ t in (U : Filter ℕ), Function.Surjective (φ t)) → Function.Surjective Φ)) ∧
-  ∀ (U : Ultrafilter ℕ) (K : IntermediateField ℚ_[p] (PadicAlgCl p)) (a : ℕ → PadicAlgCl p) (B : ℝ),
-    FiniteDimensional ℚ_[p] K → (∀ᶠ t in (U : Filter ℕ), a t ∈ K ∧ ‖a t‖ ≤ B) →
-    ∃ a0 ∈ K, Tendsto a (U : Filter ℕ) (𝓝 a0)
-
 abbrev BigradedPolynomial (n : ℕ) : Type := MvPolynomial (Fin n ⊕ Fin n) ℂ_[p]
 def Supp {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω] {n : ℕ} (Ch : BigradedPolynomial p n) (y : Fin n → Ω) : Prop :=
   ∀ t w : Fin n → Ω, ∑ i, t i * y i = 0 → ∑ i, w i * y i = 0 → MvPolynomial.aeval (Sum.elim t w) Ch = 0
@@ -94,20 +66,6 @@ def GenericPointStatement₅ : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℂ_[
     ∀ (Ω' : Type) [Field Ω'] [Algebra ℂ_[p] Ω'] [Algebra (PadicAlgCl p) Ω'] [IsScalarTower (PadicAlgCl p) ℂ_[p] Ω']
       (y' : Fin n → Ω'), (Spec p y y' ↔ IsSpecializationOverAlgClosure p y y') ∧
       (IsSpecializationOverAlgClosure p y y' → (∃ j k, ∀ a : PadicAlgCl p, y' j / y' k ≠ algebraMap (PadicAlgCl p) Ω' a) → IsSpecializationOverAlgClosure p y' y)
-
-def ChowFormUltralimit : Prop := ∀ (U : Ultrafilter ℕ) (CC : ℕ → Type) [∀ t, NormedField (CC t)]
-    [∀ t, IsUltrametricDist (CC t)] [∀ t, IsAlgClosed (CC t)] [∀ t, Algebra ℂ_[p] (CC t)] (Ω : Type) [NormedField Ω]
-    [Algebra ℂ_[p] Ω] (sp : (∀ t, CC t) → Ω) (n δ : ℕ) (Cht : ℕ → BigradedPolynomial p n) (Ch : BigradedPolynomial p n), IsNormedUltraproduct U CC Ω sp →
-    (∀ t a, ‖algebraMap ℂ_[p] (CC t) a‖ = ‖a‖) →
-    (∀ a : ℂ_[p], sp (fun t => algebraMap ℂ_[p] (CC t) a) = algebraMap ℂ_[p] Ω a) →
-    (∀ᶠ t in (U : Filter ℕ), SplitsOnHyperplanes p (CC t) δ (Cht t)) → Ch ≠ 0 →
-    (∀ m, Tendsto (fun t => (Cht t).coeff m) (U : Filter ℕ) (𝓝 (Ch.coeff m))) →
-    SplitsOnHyperplanes p Ω δ Ch ∧
-    (∀ y : ∀ t, Fin n → CC t, (∀ᶠ t in (U : Filter ℕ), ‖y t‖ = 1 ∧ Supp p (Cht t) (y t)) →
-      (fun j => sp fun t => y t j) ≠ 0 ∧ Supp p Ch fun j => sp fun t => y t j) ∧
-    ∀ (θ : ∀ t, Fin n → CC t) (c : ∀ t, CC t) (y : ∀ t, Fin δ → Fin n → CC t), (∀ j, Bd U fun t => θ t j) →
-      (∀ᶠ t in (U : Filter ℕ), polynomialInSecondVariables p (Cht t) (θ t) = linProd (c t) (y t) ∧ ∀ i, ‖y t i‖ = 1) →
-      Bd U c ∧ polynomialInSecondVariables p Ch (fun j => sp fun t => θ t j) = linProd (sp c) fun i j => sp fun t => y t i j
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers

@@ -1,6 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenDataFromTilt.FormalGroupOperator.Operator.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.BoundedMatrices.MatrixAlgebra
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.DifferenceQuotients.VectorNorms
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.DifferenceQuotients.Statement
 
 namespace AbsoluteGrothendieck.SenDataFromTilt.FormalGroupOperator
 
@@ -137,58 +137,6 @@ theorem op_app_sum {ι : Type} {Th : J → J → ℂ_[p]} (hTh : isNullColMatrix
       op_app_add hTh (hv a (Finset.mem_insert_self a s)) (op_c0_sum s hs), ih hs]
 
 end C0
-
-section Dict
-
-variable {R : ℕ}
-
-theorem coeff_seqToPowerSeries_eq_mul_inv (c : ℂ_[p]) (v : Fin R × ℕ → ℂ_[p]) (i : Fin R) (m : Fin 1 →₀ ℕ) :
-    MvPowerSeries.coeff m (seqToPowerSeries p c v i : MvPowerSeries (Fin 1) ℂ_[p]) =
-      v (i, m 0) * (c ^ m 0)⁻¹ := rfl
-
-theorem seqToPowerSeries_map_add (c : ℂ_[p]) (v w : Fin R × ℕ → ℂ_[p]) :
-    seqToPowerSeries p c (v + w) = seqToPowerSeries p c v + seqToPowerSeries p c w := by
-  funext i
-  refine MvPowerSeries.ext fun m => ?_
-  show (v + w) (i, m 0) * (c ^ m 0)⁻¹ = v (i, m 0) * (c ^ m 0)⁻¹ + w (i, m 0) * (c ^ m 0)⁻¹
-  rw [Pi.add_apply, add_mul]
-
-theorem seqToPowerSeries_smul_apply (c a : ℂ_[p]) (v : Fin R × ℕ → ℂ_[p]) (i : Fin R) :
-    seqToPowerSeries p c (a • v) i = MvPowerSeries.C a * seqToPowerSeries p c v i := by
-  refine MvPowerSeries.ext fun m => ?_
-  rw [MvPowerSeries.coeff_C_mul]
-  show (a • v) (i, m 0) * (c ^ m 0)⁻¹ = a * (v (i, m 0) * (c ^ m 0)⁻¹)
-  rw [Pi.smul_apply, smul_eq_mul, mul_assoc]
-
-theorem seqToPowerSeries_map_zero (c : ℂ_[p]) : seqToPowerSeries p c (0 : Fin R × ℕ → ℂ_[p]) = 0 := by
-  funext i
-  refine MvPowerSeries.ext fun m => ?_
-  show (0 : Fin R × ℕ → ℂ_[p]) (i, m 0) * (c ^ m 0)⁻¹ = 0
-  rw [Pi.zero_apply, zero_mul]
-
-theorem seqToPowerSeries_map_sub (c : ℂ_[p]) (v w : Fin R × ℕ → ℂ_[p]) :
-    seqToPowerSeries p c (v - w) = seqToPowerSeries p c v - seqToPowerSeries p c w := by
-  have h := seqToPowerSeries_map_add c (v - w) w
-  rw [sub_add_cancel] at h
-  rw [h, add_sub_cancel_right]
-
-theorem seqToPowerSeries_sum {ι : Type} (c : ℂ_[p]) (s : Finset ι) (v : ι → Fin R × ℕ → ℂ_[p]) :
-    seqToPowerSeries p c (∑ l ∈ s, v l) = ∑ l ∈ s, seqToPowerSeries p c (v l) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, seqToPowerSeries_map_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, seqToPowerSeries_map_add, ih]
-
-theorem eq_of_seqToPowerSeries_eq {c : ℂ_[p]} (hc : c ≠ 0) {v w : Fin R × ℕ → ℂ_[p]}
-    (h : seqToPowerSeries p c v = seqToPowerSeries p c w) : v = w := by
-  funext b
-  obtain ⟨i, l⟩ := b
-  have h1 := congrArg (fun f => MvPowerSeries.coeff (Finsupp.single (0 : Fin 1) l)
-    (f i : MvPowerSeries (Fin 1) ℂ_[p])) h
-  simp only [coeff_seqToPowerSeries_eq_mul_inv, Finsupp.single_eq_same] at h1
-  exact mul_right_cancel₀ (inv_ne_zero (pow_ne_zero _ hc)) h1
-
-end Dict
 
 end
 

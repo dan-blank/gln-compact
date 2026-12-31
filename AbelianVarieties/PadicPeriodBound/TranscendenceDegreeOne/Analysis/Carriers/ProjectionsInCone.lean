@@ -70,8 +70,6 @@ theorem P1 (c : IsClosed C) (k : IsClosedUnderAddSmul C) (z : X) : proj C z ∈ 
 theorem P2c (v : IsClosedConvexNonempty C) (i : LipschitzWith 1 σ) (m : MapsTo σ C C) (f : σ z = z) : σ (proj C z) = proj C z :=
   proj_unique v (m (proj_mem v z)) (by simpa [f] using i.dist_le_mul z (proj C z))
 theorem P3 (c : IsClosedConvex D) (m : F ∈ D) (s : ∀ σ ∈ E.S, ∀ y ∈ D, σ y ∈ D) : E.av F ∈ D := IsometryFamily.average_mem_of_closedConvex c (IsometryFamily.orb_le m s)
-theorem S0 (e : x ⊞₂ F = y ⊞₂ F) (z : X) : ip x z + ip F z ≤ ip (y ⊞₂ F) z := by
-  rw [← e, coneInner_comm x, coneInner_comm F, coneInner_comm _ z]; exact coneInner_box_superadditive _ _ _
 theorem nrm_le (a : nrm x ^ 2 ≤ ip y x) : nrm x ≤ nrm y := by
   have := sq_nonneg (dist y x)
   rw [dist_sq_eq] at this
@@ -83,11 +81,6 @@ theorem least_uniq (v : IsClosedConvex C) {m : ℝ} (l : ∀ z ∈ C, m ≤ nrm 
     exact (pow_le_pow_iff_left₀ (nrm_nonneg _) (nrm_nonneg _) two_ne_zero).1 (d.trans (l _ (proj_mem k 0))))
   rw [q x a a', ← q y b b']
 
-theorem fix_conj {a b g : X → X} (i : Function.Injective g) (e : a (g z) = g (b z)) (f : g z = z) (k : a z = z) : b z = z :=
-  i (by rw [← e, f, k])
-theorem drop_fix (k : E.Comm ρ) (i : Iso ρ) (f : ρ (c ⊞₂ x) = c ⊞₂ x) (fr : E.Free x) (o : E.Pos x) (m : c ∈ E.Fix) (q : 0 ≤ ip x c) : ρ c = c := by
-  have := k.fix i f
-  rwa [fr.drop o m q] at this
 theorem See.av (s : See K r) (m : x ∈ K) (e : ∀ σ ∈ E.S, ∀ y ∈ K, σ y ∈ K ∧ ∃ σ' ∈ E'.S, r (σ y) = σ' (r y))
     (e' : ∀ σ' ∈ E'.S, ∀ y ∈ K, ∃ σ ∈ E.S, r (σ y) = σ' (r y)) : E.av x ∈ K ∧ r (E.av x) = E'.av (r x) ∧
       ∀ τ, dist (r (E.av x)) (E'.av τ) ≤ dist (r x) τ := by

@@ -18,18 +18,6 @@ def ht_Rep {ι : Type} [Fintype ι] (e : ι → (⊤ : Subgroup F)) (π : ι →
   (∀ j, IsHom p ⊤ (π j)) ∧ ∀ φ : (⊤ : Subgroup F) → ℂ_[p], isContinuousHomToCp p ⊤ φ →
     ∀ u, φ u = ∑ j, φ (e j) * (rankOneBaseCp p).ι (π j u)
 
-theorem ht_rep [IsTopologicalGroup F] [CompactSpace F] {g m : ℕ} {α β : Fin g → F} {x : Fin (m + 1) → F}
-    (hM : MarkSys p α β x) : ∃ π : (Fin g ⊕ Fin g) ⊕ Fin m → F → ℤ_[p], ht_Rep (iso0_gen α β x) π := by
-  classical
-  obtain ⟨π, hπ, hπe, -⟩ := exists_dual_homs p (iso0_mmgen p hM)
-  refine ⟨π, hπ, fun φ hφ u => ?_⟩
-  have hh : φ - (fun u : (⊤ : Subgroup F) => ∑ j, φ (iso0_gen α β x j) * (rankOneBaseCp p).ι (π j u)) ∈
-      ContinuousPadicComplexHoms p (⊤ : Subgroup F) := Submodule.sub_mem _ hφ (ht_comb hπ _)
-  have h0 := markSys_hom_eq_zero_of_generators p hM hh fun k => by
-    simp only [Pi.sub_apply, hπe, apply_ite (rankOneBaseCp p).ι, map_one, map_zero, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true, sub_self]
-  exact sub_eq_zero.1 (congrFun h0 u)
-
 theorem ht_inv {ι : Type} [Fintype ι] {e : ι → (⊤ : Subgroup F)} {π : ι → F → ℤ_[p]} (hR : ht_Rep e π)
     (S : Set F) (z z' : F) (hl : ∀ l : F → ℤ_[p], IsHom p ⊤ l → (∀ d ∈ S, l d = 0) → l z' = l z)
     {φ : (⊤ : Subgroup F) → ℂ_[p]} (hφ : isContinuousHomToCp p ⊤ φ) (h0 : ∀ d ∈ S, φ (iso0_t d) = 0) :

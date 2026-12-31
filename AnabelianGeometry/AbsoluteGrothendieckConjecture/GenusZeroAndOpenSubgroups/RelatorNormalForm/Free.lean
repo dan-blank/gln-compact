@@ -28,19 +28,6 @@ theorem a3_free_of_sys {R : ℕ} (v : Fin R → (⊤ : Subgroup V)) (hv : FreeSy
   rw [← this]
   rfl
 
-theorem a3_sys_of_free {R : ℕ} (x : Fin R → V) (hx : a3_Free p x) :
-    FreeSys p ⊤ R (fun i => (⟨x i, Subgroup.mem_top _⟩ : (⊤ : Subgroup V))) := by
-  intro P _ _ hP α
-  obtain ⟨t, ⟨ht0, ht1⟩, htu⟩ := hx P hP α
-  refine ⟨t.comp (Subgroup.subtype ⊤), ⟨ht0.comp_continuous continuous_subtype_val, ht1⟩, ?_⟩
-  rintro t1 ⟨h10, h11⟩
-  have := htu (t1.comp (Subgroup.topEquiv (G := V)).symm.toMonoidHom)
-    ⟨h10.comp_continuous (by
-      show Continuous fun y : V => (⟨y, Subgroup.mem_top _⟩ : (⊤ : Subgroup V))
-      exact Continuous.subtype_mk continuous_id _), h11⟩
-  rw [← this]
-  rfl
-
 theorem a3_free_reindex {ι κ : Type} (e : κ ≃ ι) (x : ι → V) (hx : a3_Free p x) :
     a3_Free p (fun k => x (e k)) := by
   intro P _ _ hP α

@@ -21,11 +21,6 @@ def FrobeniusGroupData₂.Ax : Prop := W.G.Normal ∧ W.Z.Normal ∧ IsClosed (W
     (Module.finrank (PadicAlgCl p) V = 1 → ∀ x : U, x.1 ∈ W.G → IsOfFinOrder (ρ x)) ∧ (HasNoProperStableSubspace ρ → ∃ w, W.WeightsSatisfy ρ (· = w)) ∧
     ∀ w > -1, W.WeightsSatisfy ρ (· = w) → ∀ c, W.IsContinuousVanishingOnOpenFibre c → (∀ x y, c (x * y) = c x + ρ x (c y)) → ∃ v, ∀ x : U, x.1 ∈ W.G → c x = ρ x v - v
 end
-def HyperbolicMarkedExtension.IsPureOfWeightOne {p : ℕ} [Fact p.Prime] {g n : ℕ} (X : HyperbolicMarkedExtension p g n) (ι : PadicAlgCl p →+* ℂ) (x : X.B) (q : ℝ) : Prop :=
-  ∀ (O : OpenSubgroup X.F) (e : X.E) (l : O →ₜ* Multiplicative (PadicAlgCl p)) (α : PadicAlgCl p), X.M.π e = x → l ≠ 1 →
-    (∀ y : O, ∃ z : O, X.M.j z = e * X.M.j y * e⁻¹ ∧ (l z).toAdd = α * (l y).toAdd) → ‖ι α‖ ^ 2 = q
-def B0 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g : ℕ) (X : HyperbolicMarkedExtension p g 0) (W : FrobeniusGroupData₂ p X.B), p ≠ 2 → W.Ax → W.Z = ⊥ → W.χ = X.χ → X.IsZariskiDenseInSymplectic (W.G.comap X.M.π.toMonoidHom) →
-  ∀ x q, (x, q) ∈ W.Ph → X.IsPureOfWeightOne W.ι x q
 section
 variable (k : Type) {K Ω : Type} [Field k] [Field K] [Algebra k K] [Field Ω] [Algebra K Ω] (S : Set (ValuationSubring K))
 def IsFrobeniusOffSet (s : Ω ≃ₐ[K] Ω) (q : ℕ) : Prop := ∃ A : ValuationSubring Ω, A ≠ ⊤ ∧ A.comap (algebraMap K Ω) ∉ S ∧ ∀ y ∈ A, A.valuation (s y - y ^ q) < 1
@@ -36,8 +31,4 @@ def ForAllFunctionFieldQuotients (T : ∀ (p : ℕ) [Fact p.Prime] (B : Type) [G
     Function.Surjective r → (∀ s, IsFrobeniusOffSet S s 1 → r s = 1) → W.G = (fixingSubgroup _ {y : Ω | IsOfFinOrder y}).map r.toMonoidHom → W.Z = ⊥ →
     W.Ph = {z | ∃ s q, 1 < q ∧ IsFrobeniusOffSet S s q ∧ z = (r s, (q : ℝ))} → (∀ s, W.χ (r s) = cy p K Ω s) → T p B W
 def WK : Prop := ForAllFunctionFieldQuotients fun _ _ _ _ _ _ W => W.Ax
-def DenseActionsArePure : Prop := ForAllFunctionFieldQuotients fun p _ B _ _ _ W => ∀ (g : ℕ) (F E : Type) [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E] (M : Mx W.χ g 0 F E) hy ct,
-  p ≠ 2 → (HyperbolicMarkedExtension.mk B F E W.χ M hy ct).IsZariskiDenseInSymplectic (W.G.comap M.π.toMonoidHom) → ∀ x q, (x, q) ∈ W.Ph → (HyperbolicMarkedExtension.mk B F E W.χ M hy ct).IsPureOfWeightOne W.ι x q
-theorem BC_of_B0_of_WK (h : B0) (h' : WK) : DenseActionsArePure := fun p _ k K Ω _ _ _ _ _ _ _ S B _ _ _ r W a b c d e f g i j l _ F E _ _ _ _ _ _ M hy ct hp =>
-  h p _ (HyperbolicMarkedExtension.mk B F E W.χ M hy ct) W hp (h' p k K Ω S B r W a b c d e f g i j l) i rfl
 end ProPGrothendieck.MarkedExtensions₂

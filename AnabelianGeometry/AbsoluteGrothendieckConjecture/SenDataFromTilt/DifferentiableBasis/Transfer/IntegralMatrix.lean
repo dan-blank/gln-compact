@@ -29,9 +29,6 @@ theorem sharpRoot_smul (TD : CyclotomicTiltData p Cb) (N : ℕ) (σ : baseGalois
   rw [froot_smul]
   exact TD.sharp_equiv σ _
 
-theorem sharpRoot_one (TD : CyclotomicTiltData p Cb) (N : ℕ) : sharpRoot p TD N 1 = 1 := by
-  simp [sharpRoot]
-
 theorem sharp_one_add (TD : CyclotomicTiltData p Cb) {s : Cb} (hs : ‖s‖ ≤ 1) :
     ‖TD.sharp (1 + s) - 1‖ ≤ max (p : ℝ)⁻¹ ‖s‖ := by
   have key := TD.sharp_add 1 s (by simp) hs

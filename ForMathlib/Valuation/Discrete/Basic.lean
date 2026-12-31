@@ -40,9 +40,6 @@ theorem apply_eq_exp_neg_ord (hx : x ≠ 0) : v x = exp (-v.ord x) := by
 theorem le_ord_iff (hx : x ≠ 0) {n : ℤ} : n ≤ v.ord x ↔ v x ≤ exp (-n) := by
   rw [v.apply_eq_exp_neg_ord hx, exp_le_exp, neg_le_neg_iff]
 
-theorem ord_le_ord_iff (hx : x ≠ 0) (hy : y ≠ 0) : v.ord x ≤ v.ord y ↔ v y ≤ v x := by
-  rw [v.le_ord_iff hy, v.apply_eq_exp_neg_ord hx]
-
 theorem ord_nonneg_iff : 0 ≤ v.ord x ↔ v x ≤ 1 := by
   obtain rfl | hx := eq_or_ne x 0
   · simp

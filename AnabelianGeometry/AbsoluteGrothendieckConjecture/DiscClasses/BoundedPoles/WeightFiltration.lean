@@ -13,10 +13,6 @@ theorem weightVanishing_of_le (hx : Van w x n i) (hn : n' ≤ n) : Van w x n' i 
   obtain ⟨B, g, e, h⟩ := hx
   exact ⟨B, g, e, fun I h1 h2 => h I h1 (by linarith)⟩
 
-theorem Van_mono_i (hx : Van w x n i) (hi : i' ≤ i) : Van w x n i' := by
-  obtain ⟨B, g, e, h⟩ := hx
-  exact ⟨B, g, e, fun I h1 h2 => h I (by omega) h2⟩
-
 theorem weightVanishing_zero : Van w (0 : LeafSeriesFractionField m CC) n i := ⟨0, 0, by simp, by simp⟩
 
 theorem Van_neg (hx : Van w x n i) : Van w (-x) n i := by
@@ -65,12 +61,6 @@ theorem Van_monomial (w : Fin (m + 1) → ℤ) (J : Fin (m + 1) →₀ ℕ) (c :
     simp at h'
   · rfl
 
-theorem Van_X (w : Fin (m + 1) → ℤ) (j : Fin (m + 1)) (i : ℕ) :
-    Van w (ik (MvPowerSeries.X j : PS m CC)) (w j) i := by
-  have := Van_monomial w (Finsupp.single j 1) (1 : CC) i
-  rw [multiIndexWeight_single] at this
-  simpa [MvPowerSeries.X_def] using this
-
 theorem boundedPoles_Van_C (w : Fin (m + 1) → ℤ) (c : CC) (i : ℕ) : Van w (ik (MvPowerSeries.C c : PS m CC)) 0 i := by
   have := Van_monomial w 0 c i
   simpa [multiIndexWeight] using this
@@ -94,9 +84,6 @@ theorem Van_zpow_iff (hw : w 0 = 1) (k : ℤ) : Van w (sK m CC ^ k * x) (n + k) 
   refine ⟨fun h => ?_, Van_zpow_mul hw k⟩
   have := Van_zpow_mul hw (-k) h
   rwa [← mul_assoc, ← zpow_add₀ fractionCoord_ne_zero, neg_add_cancel, zpow_zero, one_mul, add_neg_cancel_right] at this
-
-theorem Van_inv_mul (hw : w 0 = 1) (hx : Van w x n i) : Van w ((sK m CC)⁻¹ * x) (n - 1) i := by
-  simpa [sub_eq_add_neg] using Van_zpow_mul hw (-1) hx
 
 theorem euler_X_zero_pow (w : Fin (m + 1) → ℤ) (B : ℕ) : WeightedEulerOperator w (MvPowerSeries.X 0 ^ B : PS m CC) =
     MvPowerSeries.C ((w 0 * B : ℤ) : CC) * MvPowerSeries.X 0 ^ B := by

@@ -15,9 +15,6 @@ def Gpd (p : ℕ) [Fact p.Prime] (C C' : FunctionFieldGaloisData) (κ : C.k →+
     ∀ z z' : C'.M, γ (algebraMap _ _ z) = algebraMap _ _ z' → (z ∈ (β V).1 ↔ z' ∈ (β V').1)
 def GenericPointSpecialisations : Prop := ∀ (p : ℕ) [Fact p.Prime] (C : FunctionFieldGaloisData), ∃ (C' : FunctionFieldGaloisData) (κ : C.k →+* C'.k) (b₁ b₂ : C'.G →* C.G) (b₀ : (C'.Ω ≃ₐ[C'.M] C'.Ω) →* (C.Ω ≃ₐ[C.M] C.Ω))
   (β : Place C.k C.M ↪ Place C'.k C'.M) (η : Place C'.k C'.M) (O : ValuationSubring C'.Ω), Gpd p C C' κ b₁ b₂ b₀ β η O ∧ IsSpecialisationToPoints p C C' κ b₁ b₂ b₀ β η O
-theorem genericPoint_GP_of_GQ (h : GenericPointSpecialisations) : ExistsConstantFieldExtension := fun p _ C => by
-  obtain ⟨C', κ, b₁, b₂, b₀, β, η, O, h, -⟩ := h p C
-  exact ⟨C', κ, b₁, b₂, b₀, β, η, O, h⟩
 def IsProPCurveGroupWithData {p : ℕ} [Fact p.Prime] {g n : ℕ} {B F E : Type} [Group B] [TopologicalSpace B] [Group F] [TopologicalSpace F] [Group E] [TopologicalSpace E]
   {χ : B →* ℤ_[p]ˣ} (M : ProPGrothendieck.CuspidalExtension.Mx χ g n F E) (C : FunctionFieldGaloisData) (i : C.G →* E) (S : Finset (Place C.k C.M)) (b : Fin n → Place C.k C.M) (ε : ℕ → C.k) (π : (C.Ω ≃ₐ[C.M] C.Ω) →* F) : Prop :=
   Continuous i ∧ AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.gen C.k C.M = g ∧ (∀ γ, χ (M.π (i γ)) = cy p C.L C.Ω γ) ∧ AbsoluteGrothendieck.CurveSurfaceGroup.Eps p ε ∧ Grp p S π ∧
@@ -39,10 +36,6 @@ def FillingLastCuspLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F
   (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (P E' : Type) [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (r : B →* E) (A : AddedCusp M r P E')
   (C : FunctionFieldGaloisData) (i : C.G →* E') (S : Finset (Place C.k C.M)) (b : Fin (n + 1) → Place C.k C.M) (ε : ℕ → C.k) (π : (C.Ω ≃ₐ[C.M] C.Ω) →* P), 2 < 2 * g + n → (∀ x, M.π (r x) = x) →
   IsProPCurveGroupWithData A.N C i S b ε π → ∃ S₀, IsProPCurveGroupWithData M C (A.f.toMonoidHom.comp i) S₀ (b ∘ Fin.castSucc) ε (A.φ.toMonoidHom.comp π)
-theorem pullbackSectionLemma1_of (h : FillingLastCuspLemma) : PullbackSectionLemma1 := by
-  intro p _ g n B F E _ _ _ _ _ _ _ _ _ χ M P E' _ _ _ _ _ _ r A C i hn hr ⟨d1, d2, d3, S, b, ε, π, d⟩
-  obtain ⟨S₀, e1, e2, e3, e⟩ := h p g n B F E χ M P E' r A C i S b ε π hn hr ⟨d1, d2, d3, d⟩
-  exact ⟨e1, e2, e3, _, _, _, _, e⟩
 def CurveKernelActsTrivially : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
   (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (C : FunctionFieldGaloisData) (i : C.G →* E) (P E' : Type) [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (A : AddedCusp M i P E'),
   2 < 2 * g + n → Continuous χ → (∃ γ, ¬ IsOfFinOrder (χ (M.π (i γ)))) → IsProPCurveGroup₂ M C i → ∀ x, i x = 1 → x ∈ A.Z

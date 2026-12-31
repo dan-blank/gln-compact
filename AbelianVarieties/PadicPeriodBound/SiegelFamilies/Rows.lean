@@ -87,7 +87,6 @@ def LargeJoin : Prop := DepRow → ParRow → UnitRow → SheetL
 def OpnRow : Prop := ∀ g (Ω : Mat ℂ g), Sieg Ω → ∀ U ∈ nhds Ω, ∀ᶠ x in nhds (nul Ω), x ∈ Zs (XC g) → ∃ Ω' ∈ U, Sieg Ω' ∧ ∃ a : ℂ, x = a • nul Ω'
 def ImmRow : Prop := ∀ g (Ω W : Mat ℂ g) (c : ℂ), Sieg Ω → W.IsSymm → (∀ β, deriv (fun t : ℂ => nul (Ω + t • W) β) 0 = c * nul Ω β) → W = 0
 def SmoRow : Prop := ∀ g (Ω : Mat ℂ g), Irr (XC g) ∧ (Sieg Ω → Smt (XC g) (dm g) (nul Ω))
-def SmoJoin : Prop := ModStmt → OpnRow → ImmRow → DepRow → ParRow → SmoRow
 def AllV (P : ∀ {p : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ], Subfield ℂ_[p] → Set (MP σ ℂ_[p]) → Set (MP σ ℂ_[p]) → ℕ → (σ → ℂ_[p]) → Prop) : Prop :=
   ∀ p [Fact p.Prime] (σ : Type) [Fintype σ] (k : Subfield ℂ_[p]) (S J : Set (MP σ ℂ_[p])) r x₀, S ⊆ J → Frm J k → Irr S → ¬Dm S r →
     (∀ x ∈ Zs S \ Zs J, Smt S r x) → x₀ ∈ Zs S \ Zs J → (∀ i, x₀ i ∈ k) → P k S J r x₀
@@ -141,18 +140,7 @@ def Smo [Fintype κ] : Prop := X.Om 0 ∧ ∀ i (h : X.L ≤ X.B {i}), (Subring.
 def Tf (q : ℕ) : Prop := (∀ x : A, q * x = 0 → x = 0) ∧ (∀ x : A, q * x ∈ X.L → x ∈ X.L) ∧ (∀ s (x : A), s.Nonempty → q * x ∈ X.B s → x ∈ X.B s) ∧
   let π := Ideal.Quotient.mk (Ideal.span {(q : A)}); Coh (X.L.map π) (fun s => (X.B s).map π) fun i k => π (X.ph i k)
 end Dat
-def cob {N r : ℕ} {W : Type} [AddCommGroup W] (f : (Fin r ↪o Fin N) → W) : (Fin (r + 1) ↪o Fin N) → W :=
-  fun t => ∑ j : Fin (r + 1), (-1 : ℤ) ^ (j : ℕ) • f ((Fin.succAboveOrderEmb j).trans t)
 end
-def Ser (free : Prop) (N r : ℕ) : Prop := ∀ (A W : Type) [CommRing A] [AddCommGroup W] [Module A W] (L : Subring A) [IsNoetherianRing L]
-  (x : Fin (N + 1) → Aˣ) (m : ℕ) (w : Fin m → W) (e : Fin m → ℤ), (free → AlgebraicIndependent L (fun i => (x i : A)) ∧ LinearIndependent A w) →
-  let M := fun s : Set (Fin (N + 1)) => Submodule.span (chB L (fun i j => ((x j / x i : Aˣ) : A)) s) {v | ∃ i ∈ s, ∃ a, v = (x i ^ e a) • w a}
-  ∃ (k : ℕ) (z : Fin k → (Fin (r + 1) ↪o Fin (N + 1)) → W), (∀ a, cob (z a) = 0 ∧ ∀ t : Fin (r + 1) ↪o Fin (N + 1), z a t ∈ M (Set.range t)) ∧
-    ∀ f : (Fin (r + 1) ↪o Fin (N + 1)) → W, cob f = 0 → (∀ t : Fin (r + 1) ↪o Fin (N + 1), f t ∈ M (Set.range t)) → ∃ (a : Fin k → L) (h : (Fin r ↪o Fin (N + 1)) → W), (∀ t : Fin r ↪o Fin (N + 1), h t ∈ M (Set.range t)) ∧ f = ∑ i, a i • z i + cob h
-def SerFree : Prop := ∀ N r, Ser True N r
-def SerStep : Prop := ∀ N r, Ser True N r → Ser False N (r + 1) → Ser False N r
-def SerRow : Prop := ∀ N r, Ser False N r
-
 section
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} (Φ : Raw K₀ n g)
 abbrev Tot (S : Set (Fin n → ℂ)) := {w : (Fin n → ℂ) × (Fin (g + g) → ℂ) // w.1 ∈ S ∧ ∀ i, Φ.Ψ i w.2 w.1 0 ≠ 0}
@@ -188,9 +176,6 @@ def RelRow : Prop := AllB fun Φ _ _ _ => ∀ z ∈ Φ.T, ∀ r F, F.IsHomogeneo
   {F' | ∃ H : _ → MP Φ.ι ℂ, F' = H z ∧ (∀ d, (fun y => (H y).coeff d) ∈ Φ.Reg) ∧ ∀ y ∈ Φ.T, (H y).IsHomogeneous (2 ^ r) ∧ frm Φ y (H y) = 0}
 def FlRow : Prop := AllB fun Φ _ _ _ => Both Φ (fun K _ => K) fun _ _ _ _ X => ∀ s (h : X.L ≤ X.B s), (Subring.inclusion h).Flat
 def ChowRow : Prop := AllB fun Φ _ _ _ => ∀ z ∈ Φ.T, ∀ x ∈ Zs {F | (∃ e, F.IsHomogeneous e) ∧ frm Φ z F = 0}, ∃ v, ∃ a : ℂ, ∀ i, x i = a * Φ.θ i z v
-def JacRow : Prop := ∀ (K B : Type) [Field K] [CharZero K] [CommRing B] [IsDomain B] [Algebra K B] [Algebra.FiniteType K B] (r : ℕ)
-  (δ : Fin r → Derivation K B B), Algebra.trdeg K B = r → (∀ J : Ideal B, (∀ i, ∀ x ∈ J, δ i x ∈ J) → J = ⊥ ∨ J = ⊤) →
-  Submodule.span B (Set.range fun x i => δ i x) = ⊤ → Algebra.Smooth K B ∧ Submodule.span B (Set.range δ) = ⊤
 def SiegelFamiliesDef4 : Prop := AllB fun Φ _ _ _ => Both Φ (fun K _ => K) fun _ _ _ _ X => X.Smo
 def SiegelFamiliesDef5 : Prop := AllB fun Φ _ _ _ => Both Φ (fun K M => IntegersAwayFrom₂ K M) fun _ _ _ _ X => X.Smo
 def dbar {g : ℕ} (k : Fin g) (f : (Fin g → ℂ) → ℂ) (v : Fin g → ℂ) : ℂ := (fderiv ℝ f v (Pi.single k 1) + I * fderiv ℝ f v (Pi.single k I)) / 2
@@ -367,13 +352,6 @@ def TorusRow : Prop := AllS fun {g} Ω => Dm (It Ω) (g + 1) ∧ (∀ y ∈ Zs (
   ∀ (σ : ℂ ≃+* ℂ) Ω' (a : ℂ), Sieg Ω' → σ (ee (1 / 8)) = ee (1 / 8) → σ ∘ nul Ω = a • nul Ω' → MvPolynomial.map σ.toRingHom '' It Ω = It Ω'
 def DimX : Prop := ∀ g, ¬Dm (XC g) (dm g)
 
-def GRow : Prop := ∀ (F σ τ J : Type) [Field F] [IsAlgClosed F] [Fintype σ] [Finite J] (f : J → MP σ (MP τ F)) (s₀ : τ → F), (∀ j, ∃ e, (f j).IsHomogeneous e) →
-  let Z := fun s : τ → F => Zs (Set.range fun j => MvPolynomial.map (MvPolynomial.eval s) (f j))
-  Z s₀ = ∅ → ∃ h : MP τ F, MvPolynomial.eval s₀ h ≠ 0 ∧ ∀ s, MvPolynomial.eval s h ≠ 0 → Z s = ∅
-def FinRow : Prop := ∀ (P A : Type) [CommRing P] [IsDomain P] [CharZero P] [IsIntegrallyClosed P] [CommRing A] [IsDomain A] [Algebra P A] [Module.Finite P A]
-  [FaithfulSMul P A] (a : A), (∀ (L : Type) [Field L] [IsAlgClosed L] (η : P →+* L) t, (minpoly P a).eval₂ η t = 0 ↔ ∃ x : A →+* L, x.comp (algebraMap P A) = η ∧ x a = t) ∧
-    ((minpoly P a).natDegree = Module.finrank P A → ∀ z, Polynomial.aeval a (minpoly P a).derivative * z ∈ Algebra.adjoin P {a})
-def DnsRow : Prop := ∀ (σ : Type) [Fintype σ] (S : Set (MP σ ℂ)) h, Frm S Set.univ → Irr S → ¬Van S h → Zs S ⊆ closure {x ∈ Zs S | MvPolynomial.eval x h ≠ 0}
 def ShtRow : Prop := ∀ (σ : Type) [Fintype σ] r (M : Set (Fin r → ℂ)) (ν : (Fin r → ℂ) → σ → ℂ) e (h : MP σ ℂ), IsOpen M → Convex ℝ M → AnalyticOnNhd ℂ ν M →
   (∀ m ∈ M, ν m ≠ 0 ∧ ∀ v (c : ℂ), fderiv ℂ ν m v = c • ν m → v = 0) →
   let S : Set (MP σ ℂ) := {F | (∃ e, F.IsHomogeneous e) ∧ ∀ m ∈ M, MvPolynomial.eval (ν m) F = 0}
@@ -441,8 +419,6 @@ theorem dil_of (a : ProjRow) (b : FrameRow) (c : ConnRow) (k : KleinRow) (t : Ap
   obtain ⟨K, n, Φ, Z, w, x1, x2, x3, x4, x5, x6⟩ := c g p io Ω l h0 l1 l2 l3 (b g p io Ω l h0 l1 l2 l3 (a g p io Ω l h0 l1 l2 l3 h1 h2))
   have R : Rel Φ Φ.Reg := x5.1.mono fun _ h => h.1
   exact s g p io Ω l h0 l1 l2 l3 ⟨K, n, Φ, Z, w, x1, x2, x3, x4, x5, x6 (k r K n g Φ Z 0 l x1 x2 R) (t K n g Φ Z 0 l x1 x2 R)⟩
-
-def ShA : Prop := AllS fun {g} Ω => ∀ β (x : Vr g) m, X0 Ω β ((8 : ℝ) • (x + zr m)) = ee (32 * RealAlternatingForm x (zr m)) * X0 Ω β ((8 : ℝ) • x)
 
 def Head1 : Prop := ChartLarge ∧ Mem ∧ OneMem
 def Head2 : Prop := Head1 ∧ AlgMem ∧ Slow2 ∧ FrobStmt

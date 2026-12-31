@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNode.Statement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.WeightFreeStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SmoothCurveNoNode.GroupTheory.ProcyclicSubgroups
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CurveTowerFromActions
@@ -31,13 +30,6 @@ theorem smoothCurveGroupNoNode_of_points (hC : N.CurveStatement p) (hT : N.Tower
   have hD : T.D = ⊤ := eq_top_iff.2 fun d _ => show _ ∈ T.E from hE ▸ Subgroup.mem_top _
   exact hK X A T' V (hP X A hM)
     ⟨T, hT X A T hE hg', show IsOpen (T.D : Set X.F) by rw [hD]; exact isOpen_univ⟩ h2 h3 h1
-
-theorem completeCurveCharacterisation_of_noNode (hI : EquivalenceWithoutWeights p) (hN : N.SmoothCurveGroupNoNode p) : N.CompleteCurveCharacterisation p := by
-  intro hp G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b hP hS hA
-  refine ⟨fun ⟨h1, h2, h3, h4⟩ => (hI hp G1 H0 F ρ1 ρ g a b hP hS hA h4).1 ⟨h1, h2, h3⟩, fun h => ?_⟩
-  have h4 := hN hp G1 H0 F ρ1 ρ g hS.1 hA h
-  obtain ⟨h1, h2, h3⟩ := (hI hp G1 H0 F ρ1 ρ g a b hP hS hA h4).2 h
-  exact ⟨h1, h2, h3, h4⟩
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CurveTowerFromActions

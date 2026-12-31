@@ -11,11 +11,6 @@ theorem vecMulVec_mul_eq_vecMul {A : Type} [CommRing A] {R : ℕ} (m δ : Fin R 
   ext i j
   simp only [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.vecMul, dotProduct, Finset.mul_sum, mul_assoc]
 
-theorem mul_vecMulVec_eq_mulVec {A : Type} [CommRing A] {R : ℕ} (m δ : Fin R → A) (B : Matrix (Fin R) (Fin R) A) :
-    B * Matrix.vecMulVec m δ = Matrix.vecMulVec (B.mulVec m) δ := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.vecMulVec_apply, Matrix.mulVec, dotProduct, Finset.sum_mul, mul_assoc]
-
 theorem vecMulVec_add_vecMulVec {A : Type} [CommRing A] {R : ℕ} (m m' δ : Fin R → A) :
     Matrix.vecMulVec m δ + Matrix.vecMulVec m' δ = Matrix.vecMulVec (m + m') δ := by
   ext i j

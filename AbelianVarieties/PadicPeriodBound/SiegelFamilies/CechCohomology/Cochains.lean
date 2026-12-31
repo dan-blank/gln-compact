@@ -72,8 +72,6 @@ def dL : (Finset ι → W) →ₗ[L] (Finset ι → W) where
   map_smul' c F := by funext s; simp [dd, smul_sum, smul_comm c]
 lemma coboundaryLinear_apply (F : Finset ι → W) : dL L F = dd F := rfl
 lemma coboundary_sub₃ (F G : Finset ι → W) : dd (F - G) = dd F - dd G := map_sub (dL ℤ) F G
-lemma coboundary_add₄ (F G : Finset ι → W) : dd (F + G) = dd F + dd G := map_add (dL ℤ) F G
-
 def Co (M : Finset ι → Submodule L W) (r : ℕ) : Submodule L (Finset ι → W) :=
   Submodule.pi Set.univ fun s => if s.card = r then M s else ⊥
 lemma mem_Co {M : Finset ι → Submodule L W} {r : ℕ} {F : Finset ι → W} :

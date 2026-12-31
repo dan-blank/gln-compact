@@ -8,8 +8,6 @@ noncomputable section
 namespace PB
 variable {p : ℕ} [Fact p.Prime] {h : ℕ} (D : PB p h) {n : ℕ} {F' : Subfield D.K}
 
-theorem lp_A_iff {f : IteratedPowerSeries D.K} : D.A n F' f ↔ ∃ T g, D.IsLevelDecomposition₂ n F' f T g := Iff.rfl
-
 theorem lp_A_of (hF : D.F ≤ F') {ι : Type} (I : Finset ι) (e : ι → Fin h → ℤ_[p]) (u : ι → IteratedPowerSeries D.K)
     (hu : ∀ i ∈ I, D.lpP n F' (u i)) : D.A n F' (∑ i ∈ I, D.br (e i) * u i) := by
   obtain ⟨S, G, h1, -⟩ := D.lp_family hF I e u hu

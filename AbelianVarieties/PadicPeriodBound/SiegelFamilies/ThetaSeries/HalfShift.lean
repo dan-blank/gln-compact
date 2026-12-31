@@ -144,12 +144,4 @@ theorem halfRow_of (hS : Stk) (hP : SupRow) : HalfRow := by
     simp only [r]
     field_simp
 
-theorem shA_of (hS : Stk) : ShA := by
-  intro g Ω s β x m
-  have e : (8 : ℝ) • zr m = zr (4 • (2 • m)) := funext fun i => by simp [zr]; ring
-  rw [smul_add, e, per4 (hS.facts g).toFacts s, ← e]
-  congr 2
-  simp only [RealAlternatingForm, mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]
-  ring
-
 end MumfordTateTateForms.LG.LevelRing

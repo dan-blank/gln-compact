@@ -119,8 +119,6 @@ theorem renameData_operatorColumn (Z : gaussPointOperatorData (C' := C') ρ n m)
   rw [renameOperator_comp]
   rfl
 
-theorem renameData_ε (Z : gaussPointOperatorData (C' := C') ρ n m) : (renameData σ ρ τ h Z).ε0 = Z.ε0 := rfl
-
 end
 
 end AbsoluteGrothendieck.LeafBundles.RadiusChange

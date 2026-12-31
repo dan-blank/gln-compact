@@ -83,48 +83,4 @@ theorem IsCenterlessProjection.eq_zero (hb : IsInvariantBracket br) (h : IsCente
   rw [off, c4, c5, add_zero]
   rfl
 
-omit [FiniteDimensional ℝ L] in
-private theorem IsCenterlessProjection.norm_le (h : IsCenterlessProjection br P) : ‖P‖ ≤ 1 :=
-    P.opNorm_le_bound zero_le_one fun x => by
-  have a : ‖P x‖ ^ 2 ≤ ‖x‖ * ‖P x‖ := by
-    rw [← real_inner_self_eq_norm_sq, h.symm, h.idem]
-    exact real_inner_le_norm _ _
-  rcases (norm_nonneg (P x)).eq_or_lt with e | e
-  · rw [← e]; positivity
-  · nlinarith
-
-theorem isCompact_isCenterlessProjection {C : ℝ} (bd : ∀ P, IsCenterlessProjection br P →
-    ∀ x, ∀ ε > 0, (∀ y, ‖br (P x) (P y)‖ ≤ ε * ‖P y‖) → ‖P x‖ ≤ C * ε) :
-    IsCompact {P | IsCenterlessProjection br P} := by
-  refine Metric.isCompact_of_isClosed_isBounded (isSeqClosed_iff_isClosed.1 fun u P hu lim => ?_)
-    (Metric.isBounded_closedBall.subset fun P (h : IsCenterlessProjection br P) => mem_closedBall_zero_iff.2 h.norm_le)
-  have ap {f : ℕ → L} {x : L} (hf : Tendsto f atTop (𝓝 x)) : Tendsto (fun m => u m (f m)) atTop (𝓝 (P x)) :=
-    (isBoundedBilinearMap_apply.continuous.tendsto (P, x)).comp (lim.prodMk_nhds hf)
-  have ab {f g : ℕ → L} {x y : L} (hf : Tendsto f atTop (𝓝 x)) (hg : Tendsto g atTop (𝓝 y)) :
-      Tendsto (fun m => br (f m) (g m)) atTop (𝓝 (br x y)) :=
-    (br.continuous₂.tendsto (x, y)).comp (hf.prodMk_nhds hg)
-  have a0 (x) := ap (tendsto_const_nhds (x := x))
-  refine ⟨fun x y => tendsto_nhds_unique ((a0 x).inner tendsto_const_nhds)
-      ((tendsto_const_nhds.inner (a0 y)).congr fun m => ((hu m).symm x y).symm),
-    fun x => tendsto_nhds_unique (ap (a0 x)) ((a0 x).congr fun m => ((hu m).idem x).symm),
-    fun x y => tendsto_nhds_unique (ap (ab (a0 x) (a0 y))) ((ab (a0 x) (a0 y)).congr fun m => ((hu m).closed x y).symm),
-    fun z hz h => ?_⟩
-  have t : Tendsto (fun m => 2 * ‖br‖ * ‖u m - P‖ * ‖z‖) atTop (𝓝 0) := by
-    simpa using ((tendsto_iff_norm_sub_tendsto_zero.1 lim).const_mul (2 * ‖br‖)).mul_const ‖z‖
-  have key (ε : ℝ) (hε : 0 < ε) : ‖z‖ ≤ C * ε := by
-    refine le_of_tendsto (by simpa only [hz] using (a0 z).norm)
-      ((t.eventually (gt_mem_nhds hε)).mono fun m hm => bd _ (hu m) z ε hε fun y => ?_)
-    generalize hw : u m y = w
-    have e : br (u m z) w = br ((u m - P) z) w + br z ((u m - P) w) := by
-      simp [hz, h, ← hw, (hu m).idem]
-    rw [e]
-    have b1 := (br.le_opNorm₂ ((u m - P) z) w).trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_left ((u m - P).le_opNorm z) br.opNorm_nonneg) (norm_nonneg w))
-    have b2 := (br.le_opNorm₂ z ((u m - P) w)).trans
-      (mul_le_mul_of_nonneg_left ((u m - P).le_opNorm w) (by positivity))
-    nlinarith [norm_add_le (br ((u m - P) z) w) (br z ((u m - P) w)), norm_nonneg w]
-  refine norm_le_zero_iff.1 (ge_of_tendsto (f := fun ε : ℝ => C * ε) (x := 𝓝[>] 0) ?_
-    (eventually_nhdsWithin_of_forall key))
-  simpa using ((continuous_const_mul C).tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds
-
 end Science.CompactGroups

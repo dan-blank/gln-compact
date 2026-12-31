@@ -12,11 +12,6 @@ variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] {σ τ : T
 theorem polyradius_prod_pow_pos {ρ : σ → ℝ} (hρ : ∀ i, 0 < ρ i) (t : σ →₀ ℕ) : 0 < t.prod (ρ · ^ ·) :=
   Finset.prod_pos fun i _ => pow_pos (hρ i) _
 
-theorem polyradius_prod_pow_add (ρ : σ → ℝ) (s t : σ →₀ ℕ) :
-    (s + t).prod (ρ · ^ ·) = s.prod (ρ · ^ ·) * t.prod (ρ · ^ ·) := by
-  classical
-  exact Finsupp.prod_add_index' (by simp) (fun i a b => pow_add _ _ _)
-
 theorem hasGaussNorm_of_isRestricted {ρ : σ → ℝ} {f : MvPowerSeries σ K} (hf : IsRestricted ρ f) :
     HasGaussNorm (fun a : K => ‖a‖) ρ f :=
   Filter.Tendsto.bddAbove_range_of_cofinite hf

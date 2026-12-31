@@ -91,8 +91,6 @@ theorem kummerMonoidHom_ker (hζ : IsPrimitiveRoot ζ m) :
 def kummerMapPowerClasses (hζ : IsPrimitiveRoot ζ m) : UnitsModPowers E m →+ (E.fixingSubgroup → ZMod m) :=
   MonoidHom.toAdditive (QuotientGroup.lift _ (kummerMonoidHom E hζ) (kummerMonoidHom_ker E hζ))
 
-theorem A_cls (hζ : IsPrimitiveRoot ζ m) (x : Eˣ) : kummerMapPowerClasses E hζ (cls m x) = kummerCharacter₂ E hζ x := rfl
-
 theorem kum_of_isPrimitiveRoot (hζ : IsPrimitiveRoot ζ m) : IsKummerCharacterMod p E m ζ (kummerMapPowerClasses E hζ) := by
   have hA : ∀ x : Eˣ, kummerMapPowerClasses E hζ (cls m x) = kummerCharacter₂ E hζ x := fun x => rfl
   refine ⟨?_, ?_, ?_, ?_, ?_⟩

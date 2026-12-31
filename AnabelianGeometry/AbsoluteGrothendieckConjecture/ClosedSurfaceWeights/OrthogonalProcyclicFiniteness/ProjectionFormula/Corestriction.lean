@@ -147,10 +147,5 @@ theorem nonempty_fintype_quotient_subgroupOf [CompactSpace F] {U W : Subgroup F}
 
 end Top
 
-theorem corestrictionIsContinuousHom_holds : corestrictionIsContinuousHom p := by
-  intro F _ _ _ _ _ _ U W _ hW _ m hm
-  obtain ⟨_⟩ := nonempty_fintype_quotient_subgroupOf (U := U) hW
-  exact homCorestriction_isHom p hW hm
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.OrthogonalProcyclicFiniteness₂

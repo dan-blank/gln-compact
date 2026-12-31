@@ -14,8 +14,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
 
 def gaussWeightTerm (f : S.PS) (t : Fin S.g →₀ ℕ) : ℝ := ‖coeff t f‖ * t.prod (S.rad · ^ ·)
 
-lemma w_gauss_eq (f : S.PS) : S.gauss f = ⨆ t, gaussWeightTerm S f t := rfl
-
 lemma w_radPow_pos (t : Fin S.g →₀ ℕ) : 0 < t.prod (S.rad · ^ ·) :=
   Finset.prod_pos fun i _ => pow_pos (aedeca_rad_pos S i) _
 

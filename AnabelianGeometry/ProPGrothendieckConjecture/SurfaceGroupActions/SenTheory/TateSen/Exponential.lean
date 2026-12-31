@@ -110,7 +110,4 @@ theorem ey_holds₂ : ExponentialIntertwiners := fun p _ E _ _ _ _ h2 _ x hx => 
   rw [exp_eq_tsum ℚ_[p] (𝔸 := E')]
   refine ((expSeries_hasSum_exp_of_mem_ball' x (ex_ball h2 hx)).map f hf).tsum_eq.symm.trans ?_
   simp only [Function.comp_def, map_inv_natCast_smul f ℚ_[p] ℚ_[p], map_pow]⟩
-theorem ex_member (p : ℕ) [Fact p.Prime] (h2 : p ≠ 2) : ‖exp (p : ℚ_[p]) - 1‖ = (p : ℝ)⁻¹ := by
-  have := ((ex_holds₂ p ℚ_[p] h2 norm_one.le).1 p 0 Padic.norm_p.le (by simp)).2.1
-  rwa [exp_zero, sub_zero, Padic.norm_p] at this
 end ProPGrothendieck.SenTheoryCharts

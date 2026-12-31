@@ -59,11 +59,6 @@ structure Tight (P : L.Sub Unit) (ρ : ℝ) (X : L.Sub Unit) : Prop where
   keeps {a} : a ∈ own M.toMod → exc (img (up j a) X) X ≤ ρ
   tilt : M.tilt j X ≤ ρ
 
-def HaveIsomorphicGradings [Fintype ι] (η ρ : ℝ) (n : ℕ) (P P' : L.Sub Unit) : Prop :=
-  ∃ (Q Q' : L.Sub Unit) (G : Grading ∅ Q) (G' : Grading ∅ Q'), G.n ≤ n ∧ G'.n ≤ n ∧ dist Q P ≤ ρ ∧ dist Q' P' ≤ ρ ∧
-    (∀ l, M.Tight j P ρ (G.step l)) ∧ (∀ l, M.Tight j P' ρ (G'.step l)) ∧
-    NearIso η G.total G'.total (fun i => G.gr (up j (M.letter i))) fun i => G'.gr (up j (M.letter i))
-
 variable {Γ : Type*} [Preorder Γ]
 
 def Rounds (κ : Γ → L.Sub Unit) (𝒮 : Set Γ) (X : L.Sub Unit) : Prop :=

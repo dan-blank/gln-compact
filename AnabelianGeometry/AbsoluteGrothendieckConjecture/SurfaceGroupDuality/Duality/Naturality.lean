@@ -18,9 +18,6 @@ theorem as_rel_psi {V R : Type} [Group V] [CommRing R] {g n : ℕ} (ψ : V →* 
     (h : surfaceRelator₄ s = 1) : surfaceRelator₄ (ψ ∘ s) = 1 := by
   rw [← map_surfaceRelator₅, h, map_one]
 
-theorem as_inv_comp {V R : Type} [Group V] [CommRing R] {g n : ℕ} (ψ : V →* Rˣ) (s : Gen g n → V) :
-    (ψ⁻¹ : V →* Rˣ) ∘ s = (ψ ∘ s)⁻¹ := rfl
-
 theorem as_cob {V R : Type} [Group V] [TopologicalSpace V] [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] (ψ : V →* Rˣ) (h : Continuous fun v : V => (ψ v : R)) :
     IsCoc ψ fun v : V => (ψ v : R) - 1 :=

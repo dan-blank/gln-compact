@@ -149,22 +149,4 @@ theorem spanning_dimension_zero (L : Type) [Field L] : Sp k fun _ : Unit => (1 :
 end V
 open V
 
-theorem denJoin : DenJoin := by
-  intro hW hA hO hT hL K₀ n g Φ Y c l _ hS hF k
-  rcases g.eq_zero_or_pos with rfl | g0
-  · obtain ⟨z, hz⟩ := hA K₀ n 0 Φ Y c l hS hF
-    obtain ⟨C, hC⟩ := hW K₀ n 0 Φ Y c l hS hF z hz
-    obtain ⟨q, le, hq⟩ := Nat.exists_infinite_primes C
-    haveI := Fact.mk hq
-    obtain ⟨j⟩ := (fieldRow.1 q).1
-    have G := (hC q j.toRingHom le).1
-    obtain ⟨s, y, e, γ, H⟩ := den_of (k := k) hL hS hF j.toRingHom hz.1 isSymplectic_one (funext fun i => i.elim0) (spanning_dimension_zero _) (spanning_dimension_zero _) fun _ =>
-      ⟨z, 1, 1, 1, one_ne_zero, hz, G, ⟨hz.1, fun i => by simp, value_at_centre hF _ hz.1 _, fun a m m' _ => ⟨1, fun i => by
-        rw [value_at_centre hF _ hz.1, one_mul, show m = m' from funext fun i => i.elim0]⟩⟩, ⟨1, funext fun i => i.elim0⟩,
-        funext fun i => i.elim0, funext fun i => i.elim0, funext fun i => i.elim0⟩
-    exact ⟨q, _, _, z, s, y, e, γ, hz, G, H⟩
-  · obtain ⟨q, _, j, z, δ, G, _, m, m', a, b, d, p, ns, i1, i2, H⟩ := hO K₀ n g Φ Y c l hS hF g0
-    obtain ⟨s, y, e, γ, H⟩ := den_of (k := k) hL hS hF j a.1 d p (hT G _ m g k i1 ns) (hT G _ m' g k i2 ns) H
-    exact ⟨q, _, _, z, s, y, e, γ, a, b, H⟩
-
 end MumfordTateTateForms.LG.LevelRing

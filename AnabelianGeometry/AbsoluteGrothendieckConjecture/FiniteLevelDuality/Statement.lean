@@ -52,28 +52,6 @@ def FreeSystemCharactersExist : Prop :=
       ∃ (ε₁ : Fin d → Φ → ZMod p) (ε₂ : Fin d → Fin d → Φ → ZMod p),
         IsDualCharacterFamily p d x ε₁ ∧ IsUnitriangularCoordFamily p d x ε₁ ε₂
 
-def CommutatorPoincareDualityInstance : Prop :=
-  ∀ (Φ : Type) [Group Φ] [TopologicalSpace Φ] [IsTopologicalGroup Φ] [CompactSpace Φ] [T2Space Φ]
-    [TotallyDisconnectedSpace Φ] (x : Fin 2 → (⊤ : Subgroup Φ)),
-    ProP p Φ → FreeSys p ⊤ 2 x →
-      ∃ β₀ : Φ → ZMod p,
-        β₀ ((x 0 : Φ) * x 1 * (x 0 : Φ)⁻¹ * (x 1 : Φ)⁻¹) ≠ 0 ∧
-        ∀ (U : Subgroup Φ) [U.Normal], IsOpen (U : Set Φ) →
-          (Subgroup.normalClosure {(x 0 : Φ) * x 1 * (x 0 : Φ)⁻¹ * (x 1 : Φ)⁻¹}).topologicalClosure
-            ≤ U →
-          HasPoincareDualityClassAtLevel p (Subgroup.normalClosure
-            {(x 0 : Φ) * x 1 * (x 0 : Φ)⁻¹ * (x 1 : Φ)⁻¹}).topologicalClosure β₀ U
-
-def CrossedLiftCharacterVanishing : Prop :=
-  ∀ (H : Type) [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [T2Space H]
-    [TotallyDisconnectedSpace H] (χ : H → ZMod p),
-    (∀ k : ℕ, IsOpen {g : H | ∀ t : H →* Multiplicative (ZMod (p ^ k)), IsLocallyConstant t →
-      t g = 1}) →
-    (∀ (U : Subgroup H) [U.Normal], IsOpen (U : Set H) →
-      ∃ c, Crossed p U c ∧ ∀ g, aug p U (c g) = χ g) →
-    ∀ (g : H) (k : ℕ), (∀ (j : ℕ) (t : H →* Multiplicative (ZMod (p ^ j))), IsLocallyConstant t →
-      t (g ^ p ^ k) = 1) → χ g = 0
-
 section KOS
 abbrev KoszulGroupRing (t k : ℕ) := AddMonoidAlgebra 𝓞_ℂ_[p] (Fin t → ZMod (p ^ k))
 
@@ -91,23 +69,6 @@ def KoszulDivisibility : Prop :=
     (∀ j, ∑ i, KoszulGenerator p t k i * C i j = γ • g * KoszulGenerator p t k j) →
     (∀ ψ : KoszulGroupRing p t k →ₐ[𝓞_ℂ_[p]] ℂ_[p], (C.map ψ).rank ≤ σ) →
       ((p : 𝓞_ℂ_[p]) ^ (k * t)) ∣ γ ^ σ * KoszulAugmentation p t k g ^ (σ + 1) * (p : 𝓞_ℂ_[p]) ^ (k * σ)
-
-def KoszulNormProductInstance : Prop :=
-  ∀ t k : ℕ, 0 < t →
-    (∀ j, ∑ i, KoszulGenerator p t k i * (0 : Matrix (Fin t) (Fin t) (KoszulGroupRing p t k)) i j =
-      (1 : 𝓞_ℂ_[p]) • (∏ i, KoszulNormElement p t k i) * KoszulGenerator p t k j) ∧
-    (∀ ψ : KoszulGroupRing p t k →ₐ[𝓞_ℂ_[p]] ℂ_[p],
-      ((0 : Matrix (Fin t) (Fin t) (KoszulGroupRing p t k)).map ψ).rank ≤ 0) ∧
-    KoszulAugmentation p t k (∏ i, KoszulNormElement p t k i) = (p : 𝓞_ℂ_[p]) ^ (k * t)
-
-def KoszulDivisibilityFailsAtZeroScalar : Prop :=
-  ∀ t k : ℕ, 0 < t → 0 < k →
-    (∀ j, ∑ i, KoszulGenerator p t k i * (0 : Matrix (Fin t) (Fin t) (KoszulGroupRing p t k)) i j =
-      (0 : 𝓞_ℂ_[p]) • (1 : KoszulGroupRing p t k) * KoszulGenerator p t k j) ∧
-    (∀ ψ : KoszulGroupRing p t k →ₐ[𝓞_ℂ_[p]] ℂ_[p],
-      ((0 : Matrix (Fin t) (Fin t) (KoszulGroupRing p t k)).map ψ).rank ≤ 0) ∧
-    ¬ ((p : 𝓞_ℂ_[p]) ^ (k * t)) ∣
-      (0 : 𝓞_ℂ_[p]) ^ 0 * KoszulAugmentation p t k 1 ^ (0 + 1) * (p : 𝓞_ℂ_[p]) ^ (k * 0)
 
 def NormMapsLatticeIntoPrimeMultiple : Prop :=
   ∀ (n k : ℕ) (x : Module.End ℤ_[p] (Fin n → ℤ_[p]))

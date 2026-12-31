@@ -56,52 +56,10 @@ theorem traceInner_lie {A : Matrix n n ℝ} (hA : Aᵀ = -A) (X Y : Matrix n n �
   rw [Ring.lie_def, Ring.lie_def, map_sub, LinearMap.sub_apply, traceInner_mul_left, traceInner_mul_right, hA]
   simp [sub_eq_add_neg, add_comm]
 
-theorem traceInner_conj {g : Matrix n n ℝ} (hg : g ∈ Matrix.orthogonalGroup n ℝ) (X Y : Matrix n n ℝ) :
-    ⟪g * X * gᵀ, g * Y * gᵀ⟫ = ⟪X, Y⟫ := by
-  rw [traceInner_mul_right, traceInner_mul_left, Matrix.transpose_transpose, mul_assoc (g * Y),
-    (Matrix.mem_orthogonalGroup_iff' n ℝ).1 hg, mul_one, ← mul_assoc, (Matrix.mem_orthogonalGroup_iff' n ℝ).1 hg, one_mul]
-
-theorem lie_eq_zero_of_orthogonal (skew : ∀ X ∈ 𝔨, Xᵀ = -X) {Z : Matrix n n ℝ}
-    (orth : ∀ X ∈ 𝔨, ∀ Y ∈ 𝔨, ⟪⁅X, Y⁆, Z⟫ = 0) {X : Matrix n n ℝ} (hX : X ∈ 𝔨) (mem : ⁅X, Z⁆ ∈ 𝔨) : ⁅X, Z⁆ = 0 := by
-  rw [← traceInner_self_eq_zero, traceInner_lie (skew X hX), traceInner_comm, orth X hX _ mem, neg_zero]
-
-theorem transpose_exp {X : Matrix n n ℝ} (hX : Xᵀ = -X) : (exp X)ᵀ = exp (-X) := by
-  rw [← Matrix.exp_transpose, hX]
-
-theorem exp_conj {g : Matrix n n ℝ} (hg : g ∈ Matrix.orthogonalGroup n ℝ) (X : Matrix n n ℝ) :
-    exp (g * X * gᵀ) = g * exp X * gᵀ :=
-  Matrix.exp_units_conj (Unitary.toUnits ⟨g, hg⟩) X
-
-theorem exp_mem {X : Matrix n n ℝ} (hX : X ∈ 𝔨) : exp X ∈ reachable (𝔨 : Set (Matrix n n ℝ)) :=
-  Submonoid.subset_closure ⟨1, zero_le_one, X, hX, by rw [one_smul]⟩
-
 theorem reachable_eq_closure :
     reachable (𝔨 : Set (Matrix n n ℝ)) = Submonoid.closure (exp '' (𝔨 : Set (Matrix n n ℝ))) :=
   congrArg Submonoid.closure (Set.ext fun _ => ⟨fun ⟨t, _, _, hX, e⟩ => ⟨_, 𝔨.smul_mem t hX, e.symm⟩,
     fun ⟨X, hX, e⟩ => ⟨1, zero_le_one, X, hX, by rw [one_smul, e]⟩⟩)
-
-theorem reachable_le_orthogonalGroup (skew : ∀ X ∈ 𝔨, Xᵀ = -X) :
-    reachable (𝔨 : Set (Matrix n n ℝ)) ≤ Matrix.orthogonalGroup n ℝ := by
-  rw [reachable_eq_closure, Submonoid.closure_le]
-  rintro _ ⟨X, hX, rfl⟩
-  rw [SetLike.mem_coe, Matrix.mem_orthogonalGroup_iff, transpose_exp (skew X hX),
-    ← Matrix.exp_add_of_commute _ _ (Commute.refl X).neg_right, add_neg_cancel, exp_zero]
-
-theorem transpose_mem_reachable (skew : ∀ X ∈ 𝔨, Xᵀ = -X) {g : Matrix n n ℝ}
-    (hg : g ∈ reachable (𝔨 : Set (Matrix n n ℝ))) : gᵀ ∈ reachable (𝔨 : Set (Matrix n n ℝ)) := by
-  rw [reachable_eq_closure] at hg
-  induction hg using Submonoid.closure_induction with
-  | mem _ h => obtain ⟨X, hX, rfl⟩ := h; exact transpose_exp (skew X hX) ▸ exp_mem (neg_mem hX)
-  | one => rw [Matrix.transpose_one]; exact one_mem _
-  | mul _ _ _ _ a b => rw [Matrix.transpose_mul]; exact mul_mem b a
-
-open scoped Matrix.Norms.Operator in
-theorem conj_mem (skew : ∀ X ∈ 𝔨, Xᵀ = -X) {g X : Matrix n n ℝ} (hg : g ∈ reachable (𝔨 : Set (Matrix n n ℝ)))
-    (hX : X ∈ 𝔨) : g * X * gᵀ ∈ 𝔨 := by
-  have o := reachable_le_orthogonalGroup skew hg
-  have := lieAlgebraOf_reachable_subset (conj_mem_lieAlgebraOf hg (transpose_mem_reachable skew hg) o.2 o.1
-    fun t => exp_mem (𝔨.smul_mem t hX))
-  rwa [LieSubalgebra.lieSpan_eq] at this
 
 theorem inverse_eq_transpose {g : Matrix n n ℝ} (hg : g ∈ Matrix.orthogonalGroup n ℝ) : Ring.inverse g = gᵀ :=
   Ring.inverse_unit (Unitary.toUnits ⟨g, hg⟩)

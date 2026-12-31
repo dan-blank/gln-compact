@@ -16,9 +16,6 @@ scoped instance (priority := high) instAlgebraTopLevelField (T : Pre0 A) (V : Su
 scoped instance (priority := high) instModuleTopLevelField (T : Pre0 A) (V : Subgroup X.F) : Module (T.M ⊤) (T.M V) :=
   (instAlgebraTopLevelField T V).toModule
 
-theorem coe_algebraMap_M_top (T : Pre0 A) (V : Subgroup X.F) (z : T.M ⊤) :
-    ((algebraMap (T.M ⊤) (T.M V) z : T.M V) : T.KK) = z := rfl
-
 scoped instance instIsScalarTowerConstantsLevel (T : Pre0 A) (V : Subgroup X.F) : IsScalarTower (Qb p) (T.M ⊤) (T.M V) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 

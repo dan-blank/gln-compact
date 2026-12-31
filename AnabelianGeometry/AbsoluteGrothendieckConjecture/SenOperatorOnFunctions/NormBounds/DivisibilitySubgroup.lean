@@ -25,9 +25,6 @@ def nrm_N {F : Type} [Group F] [TopologicalSpace F] (V : Subgroup F) (k : ℕ) :
     have e : l x⁻¹ = -l x := by linear_combination -h
     rw [e]; exact dvd_neg.2 (hx.2 l hl)⟩
 
-theorem nrm_N_mem {F : Type} [Group F] [TopologicalSpace F] (V : Subgroup F) (k : ℕ) (v : F) :
-    v ∈ nrm_N p V k ↔ v ∈ V ∧ ∀ l, IsHom p V l → (p : ℤ_[p]) ^ k ∣ l v := Iff.rfl
-
 theorem nrm_N_le {F : Type} [Group F] [TopologicalSpace F] (V : Subgroup F) (k : ℕ) :
     nrm_N p V k ≤ V := fun _ h => h.1
 

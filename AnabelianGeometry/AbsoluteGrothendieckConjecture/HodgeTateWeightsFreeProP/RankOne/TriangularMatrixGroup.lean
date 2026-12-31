@@ -66,11 +66,6 @@ instance instGroup : Group (triangularMatrixGroup R μ u) :=
         first | exact inv_mul_cancel _ | ring1 | linear_combination m.ea * h |
           linear_combination (-m.ea) * h)
 
-def zHom : triangularMatrixGroup R μ u →* μ where
-  toFun := ez
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
 def map {S : Type*} [CommRing S] {v : μ →* S} (f : R →+* S) (hf : ∀ z, f (u z) = v z) :
     triangularMatrixGroup R μ u →* triangularMatrixGroup S μ v where
   toFun m := mk (f m.ea) m.ez (f m.eb) (f m.ed)
@@ -89,13 +84,6 @@ def map {S : Type*} [CommRing S] {v : μ →* S} (f : R →+* S) (hf : ∀ z, f 
 
 instance instFinite [Finite R] [Finite μ] : Finite (triangularMatrixGroup R μ u) :=
   inferInstanceAs (Finite (R × μ × R × R))
-
-theorem isPGroup (p : ℕ) [Fact p.Prime] [Finite R] [Finite μ] (i : ℕ) (hR : Nat.card R = p ^ i)
-    (hμ : IsPGroup p μ) : IsPGroup p (triangularMatrixGroup R μ u) := by
-  obtain ⟨j, hj⟩ := (IsPGroup.iff_card).mp hμ
-  refine (IsPGroup.iff_card).mpr ⟨i + (j + (i + i)), ?_⟩
-  change Nat.card (R × μ × R × R) = _
-  rw [Nat.card_prod, Nat.card_prod, Nat.card_prod, hR, hj, pow_add, pow_add, pow_add]
 
 end triangularMatrixGroup
 

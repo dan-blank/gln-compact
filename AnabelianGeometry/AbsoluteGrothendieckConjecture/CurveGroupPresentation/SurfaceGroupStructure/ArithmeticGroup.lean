@@ -55,12 +55,6 @@ theorem curveGroupLocalHypotheses_of_localTheoremConverse (hT : TypeTheorem) (hU
   obtain ⟨γ', g3, g4⟩ := t4 c
   exact as_cc q4 ((hU (Qb p) M ε ε' (b c) q13 t3).2 γ γ' g1 g3) g2 g4
 
-theorem localTheoremEquivalence_of_curveGroupLocalHypotheses (h2 : IsGaloisGroupUnramifiedOutside p) (hC : CurveGroupLocalHypotheses p) : LocalTheoremEquivalenceForCurves p := by
-  intro hp Γ E _ _ _ _ _ _ π g n a1 a2 a3 a4 a5
-  refine ⟨fun ⟨α, β, x, h⟩ => ⟨x, h2 hp Γ E π g n α β x a1 a2 a3 a4 a5 h.1 h.2.1 h.2.2⟩, fun ⟨x, h⟩ => ?_⟩
-  obtain ⟨α, β, x', -, h', -⟩ := hC hp Γ E π g n x a1 a2 a3 a4 a5 h
-  exact ⟨α, β, x', h'⟩
-
 theorem as_instP (hT : TypeTheorem) (hX : Ex_Cut p) (hM : BranchCycleArgument p) (hQ : PuncturedLineGroup.CurveQuotientField p) (hC : PuncturedLineGroup.LocalTheoremConverse p) :
     PadicInstanceOfLocalHypotheses p := by
   intro hp Γ M _ _ _ _ _ n b S a h1 h2 h3 h4 h5

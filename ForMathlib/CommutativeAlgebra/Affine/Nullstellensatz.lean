@@ -10,15 +10,6 @@ theorem Ideal.exists_isMaximal_notMem_finite (A : Type*) {B : Type*} [CommRing A
   let := Quotient.field 𝔪
   exact ⟨𝔪, le, maximal, notMem, finite_of_finite_type_of_isJacobsonRing A _⟩
 
-theorem IsAlgClosed.exists_algHom_apply_ne_zero (k L : Type*) {B : Type*} [Field k] [Field L]
-    [Algebra k L] [IsAlgClosed L] [CommRing B] [Algebra k B] [Algebra.FiniteType k B] {I : Ideal B}
-    {b : B} (hb : b ∉ I.radical) : ∃ φ : B →ₐ[k] L, I ≤ RingHom.ker φ ∧ φ b ≠ 0 := by
-  obtain ⟨𝔪, le, _, notMem, _⟩ := Ideal.exists_isMaximal_notMem_finite k hb
-  let := Ideal.Quotient.field 𝔪
-  let φ := (IsAlgClosed.lift : B ⧸ 𝔪 →ₐ[k] L).comp (Ideal.Quotient.mkₐ k 𝔪)
-  have eq_zero_iff (x : B) : φ x = 0 ↔ x ∈ 𝔪 := by simp [φ, Ideal.Quotient.eq_zero_iff_mem]
-  exact ⟨φ, fun x hx ↦ (eq_zero_iff x).2 (le hx), mt (eq_zero_iff b).1 notMem⟩
-
 instance instIsJacobsonRingInt : IsJacobsonRing ℤ := isJacobsonRing_iff_prime_eq.2 fun P _ ↦ by
   obtain rfl | ne := eq_or_ne P ⊥
   · refine eq_bot_iff.2 fun x hx ↦ show x = 0 from ?_

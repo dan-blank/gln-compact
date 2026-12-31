@@ -51,16 +51,6 @@ def kummerLogDerivApprox.{u} : Prop :=
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
     kummerLogDerivApproxAt S
 
-def kummerLogDerivAlgebraicUnit.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    kummerLogDerivAlgebraicUnitAt S
-
-def valueGroupDensityAndBounds.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    valueGroupEqConstantsAt S ∧ algebraicElementsDenseAt S ∧ kummerMapNearOneVanishesAt S ∧ logDerivationNormBoundAt S
-
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 
 end

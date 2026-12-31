@@ -12,12 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     [MulSemiringAction G Cp]
     {S : W4Base p Cp G} {L : LeafData S} {Y : leafFunctionData S L}
 
-theorem leafFunctionData_act_zero (σ : G) : Y.act σ 0 = 0 := by
-  have h := powerSeries_act_add Y σ 0 0
-  rw [add_zero] at h
-  calc Y.act σ 0 = Y.act σ 0 + Y.act σ 0 - Y.act σ 0 := by ring
-    _ = 0 := by rw [← h, sub_self]
-
 theorem directImageAction_semi (N : leafBundle S L Y) (j : ℕ) (σ : N.H) (f : MvPowerSeries (Fin S.g) Cp)
     (w : Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp) :
     directImageAction N j σ (f • w) = Y.act σ f • directImageAction N j σ w := by

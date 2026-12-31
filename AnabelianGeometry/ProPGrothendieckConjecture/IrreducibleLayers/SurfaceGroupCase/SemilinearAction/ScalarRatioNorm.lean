@@ -53,43 +53,4 @@ theorem semilinearMap_iterate_smul (n : ℕ) (s : K) (v : Fin r → K) : (ttT τ
   | zero => rfl
   | succ n ih => simp only [Function.iterate_succ_apply', ih, semilinearMap_smul]
 theorem comp_vecMul_eq_vecMul_map (v : Fin r → K) (M : Matrix (Fin r) (Fin r) K) : τ ∘ (v ᵥ* M) = (τ ∘ v) ᵥ* M.map τ := funext fun _ => RingHom.map_vecMul ..
-theorem isUnit_of_semilinearMap_iterate_eq_smul (h : ∀ v, (ttT τ A)^[n + 1] v = a • v) (a0 : a ≠ 0) : IsUnit A := vecMul_surjective_iff_isUnit.1 fun v => ⟨_, by
-  have := h (a⁻¹ • v)
-  rwa [Function.iterate_succ_apply', smul_inv_smul₀ a0] at this⟩
-theorem tt_tr (u : IsUnit A) {M M' : Matrix (Fin r) (Fin r) K} (h : M.map τ * A = A * M') : M'.trace = τ M.trace := by
-  obtain ⟨B, rfl⟩ := u
-  rw [← trace_units_conj B, ← h, Units.mul_inv_cancel_right, AddMonoidHom.map_trace]
-theorem scalar_ratio_eq_norm (bn : EqualTracesIntertwiner) (r0 : r ≠ 0) {N : Type} [Monoid N] (ρ ρ' : N →* Matrix (Fin r) (Fin r) K) (sp : Submodule.span K (Set.range ρ) = ⊤) (t0 : ∀ u, (ρ' u).trace ≠ 0)
-    (ml : ∀ u v, (ρ (u * v)).trace * ((ρ' u).trace * (ρ' v).trace) = (ρ u).trace * (ρ v).trace * (ρ' (u * v)).trace)
-    (cj : ∀ u', ∃ u, (ρ u).map τ * A = A * ρ u' ∧ (ρ' u).map τ * A' = A' * ρ' u') (h : ∀ v, (ttT τ A)^[n + 1] v = a • v) (h' : ∀ v, (ttT τ A')^[n + 1] v = a' • v) (a0 : a ≠ 0) (a1 : a' ≠ 0) :
-    ∃ s : K, a = (∏ i ∈ Finset.range (n + 1), τ^[i] s) * a' := by
-  let ρ₁ : N →* Matrix (Fin r) (Fin r) K := ⟨⟨fun u => ((ρ u).trace / (ρ' u).trace) • ρ' u, by
-    have := t0 1
-    simp only [map_one] at this ⊢
-    rw [div_self this, one_smul]⟩, fun u v => by
-    dsimp only
-    rw [smul_mul_smul_comm, div_mul_div_comm, (div_eq_div_iff (t0 _) (mul_ne_zero (t0 _) (t0 _))).2 (ml u v), map_mul]⟩
-  have e₁ : ∀ u, ρ₁ u = ((ρ u).trace / (ρ' u).trace) • ρ' u := fun _ => rfl
-  obtain ⟨f, hf⟩ := bn K N r ρ ρ₁ sp fun u => by
-    rw [e₁, trace_smul, smul_eq_mul, div_mul_cancel₀ _ (t0 u)]
-  have f1 := (hf f).2 ⟨1, (one_smul _ _).symm⟩
-  obtain ⟨B, rfl⟩ := isUnit_of_semilinearMap_iterate_eq_smul h' a1
-  obtain ⟨s, hs⟩ := (hf (B⁻¹.1 * (f.1.map τ * A))).1 fun u' => by
-    obtain ⟨u, c, c'⟩ := cj u'
-    have d : (ρ₁ u).map τ * B = B * ρ₁ u' := by
-      rw [e₁, e₁, mul_smul_comm, ← c', tt_tr (isUnit_of_semilinearMap_iterate_eq_smul h a0) c, tt_tr B.isUnit c', ← map_div₀, ← smul_mul_assoc]
-      congr 1; ext; simp
-    rw [mul_assoc, mul_assoc, ← c, ← mul_assoc _ _ A, ← Matrix.map_mul, f1, Matrix.map_mul, Units.inv_mul_eq_iff_eq_mul, ← mul_assoc B.1, ← d]
-    simp [mul_assoc]
-  rw [Units.inv_mul_eq_iff_eq_mul] at hs
-  have k : ∀ m v, (ttT τ A)^[m] (v ᵥ* f.1) = (∏ i ∈ Finset.range m, τ^[i] s) • (ttT τ B)^[m] v ᵥ* f.1 := fun m => by
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      intro v
-      rw [Function.iterate_succ_apply, ttT, comp_vecMul_eq_vecMul_map, vecMul_vecMul, hs, mul_smul_comm, vecMul_smul, semilinearMap_iterate_smul, ← vecMul_vecMul, ih, smul_smul, Finset.prod_range_succ, mul_comm]
-      rfl
-  have := k (n + 1) (1 ᵥ* f⁻¹.1)
-  rw [h, h', smul_vecMul, smul_smul, vecMul_vecMul, Units.inv_mul, vecMul_one] at this
-  exact ⟨s, by simpa using congrFun this ⟨0, Nat.pos_of_ne_zero r0⟩⟩
 end ProPGrothendieck.IR

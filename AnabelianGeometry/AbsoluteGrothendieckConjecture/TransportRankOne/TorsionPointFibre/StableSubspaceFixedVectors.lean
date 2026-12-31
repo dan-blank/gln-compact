@@ -27,10 +27,6 @@ theorem cyclotomicCharPow_neg_one_mul_chi (σ : padicInertiaSubgroup p) : cyclot
   rw [← pow_one (chi p (σ : padicAbsGaloisGroup p)), chi_pow_eq_cyclotomicCharPow, chiPow_add]
   simp [cyclotomicCharPow]
 
-theorem fix_chi (σ τ : padicInertiaSubgroup p) (n : ℕ) : τ • chi p (σ : padicAbsGaloisGroup p) ^ n = chi p (σ : padicAbsGaloisGroup p) ^ n := by
-  rw [chi_pow_eq_cyclotomicCharPow]
-  exact AbsoluteGrothendieck.LeafBundles.LeafBundleExample.ι_fix _ τ _
-
 theorem tate_eq_zero_of_weight_ne_zero (hp : 3 ≤ p) {H : Subgroup (padicInertiaSubgroup p)} (hH : IsOpen (H : Set (padicInertiaSubgroup p))) {k : ℤ}
     (hk : k ≠ 0) {z : ℂ_[p]} (hz : ∀ σ ∈ H, cyclotomicCharPow p σ k * (σ • z) = z) : z = 0 :=
   AbsoluteGrothendieck.SenSplittingMarkedGroup.WeightOneOccurrence.tateTwistNoInvariants_holds (by omega) H k z hH hk hz

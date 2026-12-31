@@ -19,5 +19,4 @@ def ProductStepKilledAlongDirection : Prop := ForAllGroupsAndSublayers fun p _ Q
   ∃ a b : ℂ_[p], (a ≠ 0 ∨ b ≠ 0) ∧ ∃ D, IsDerivationAlong₅ χ ((a • l + b • m) ∘ (↑)) D ∧ ∀ k ∈ rs K O, D (ts A' A k) = 0
 def RU' : Prop := ForAllPointPairsOnDivisor fun p _ _ _ _ G U O ψ χ => ∀ C' C D : Fa p O, IsRationalStableFamily G C' → IsRationalStableFamily G C → IsRationalStableFamily G D → C' ≤ C → HoldsForSimpleQuotients G U C' → HoldsForSimpleQuotients G U C → HoldsForDeepGroups p G O fun N => ∀ S Ψ, IsPrimeDivisorOfDisc S ∨ S = Set.univ → IsGenericPointOf S Ψ →
   (∃ ω : Pt p U, ψ (ω.coprod 1) = 1 ∧ ∀ θ : Pt p O, Continuous θ → ω.coprod θ ∈ S) → ∀ A, IsStableCocycleSubmodule N (ψ Ψ) A → HasUniqueSplitting N (ψ Ψ) (χ Ψ) A (C' (χ Ψ)) (C (χ Ψ)) (D (ψ Ψ * χ Ψ))
-def OfS : Prop := GenericPointDerivations₂ → StepsDeterminedByTraces → ProductStepKilledAlongDirection ∧ (TensorAtIndependentPointsSimple → ProductStepKilledAlongDirection → RU')
 end ProPGrothendieck.VirtuallySolubleAction

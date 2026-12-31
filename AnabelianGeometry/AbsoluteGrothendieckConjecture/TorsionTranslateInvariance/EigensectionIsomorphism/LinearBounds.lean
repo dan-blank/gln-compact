@@ -41,11 +41,6 @@ theorem cong_zero_sub {k : ℕ} {a b : Fin h → ℤ_[p]} (ha : Cong k a 0) (hb 
   have := dvd_sub (ha i) (hb i)
   simpa using this
 
-theorem cong_zero_of_sub {k : ℕ} {a b : Fin h → ℤ_[p]} (hab : Cong k (a - b) 0) (hb : Cong k b 0) : Cong k a 0 := by
-  intro i
-  have := dvd_add (hab i) (hb i)
-  simpa using this
-
 theorem mul_norm_ne_expConvergenceRadius (hL : Lin io β) {r : ℝ} (hr : 0 < r) {n : ℕ} {ζ : Fin n → Fin h → ℤ_[p]}
     (hS : Sys β r ζ) (a : Fin h → ℤ_[p]) : r * ‖β a‖ ≠ expConvergenceRadius p := by
   intro he

@@ -165,8 +165,4 @@ structure Look {A : Arith} {R : Reg} (W : LimitConeOverField A R.tower) (S : R.t
     act θ (φ.fam y) = φ.fam y
 attribute [instance] Look.met Look.had Look.cone
 
-def GroundStatement : Prop := ∀ (A : Arith), Degree A → ∀ R : Reg, ∃ (Z : Zero A R) (_ : Bar Z) (W : LimitConeOverField A R.tower)
-  (io : Z.X → W.X), IsoOn Z.K io ∧ (∀ x ∈ Z.K, io x ∈ W.K) ∧ ∀ S : R.tower.Sight, (∀ j, R.H₀ j ≤ S.s.et j) →
-    Nonempty (Look W S Z.K io fun k t => Z.mv (fun j => R.π j (k j)⁻¹) fun j => intCastMatrix₂ ℚ (t j))
-
 end HeightLimitLattices

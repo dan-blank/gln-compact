@@ -75,5 +75,4 @@ theorem v0_holds : V0 := by
   · rintro ⟨x, x', o, rfl⟩
     obtain rfl := (a _ _ _).1 o
     exact ⟨⟨_, x, rfl⟩, rfl⟩
-theorem v0_of (_ge : GermsNatural) : V0 := v0_holds
 end ProPGrothendieck.AbsoluteGenusZero.N

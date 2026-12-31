@@ -158,6 +158,4 @@ theorem star (p : PolynomialPresentation) (L : h.OLaw) : h.Star := by
       (congrArg₂ (· + ·) ((e.2.2.2.1 u p').1 p) ((e.2.2.2.1 u p').2 ω)))))
   · exact .inl ((q.and (hz none)).mono fun j q => by rw [q.2, Function.update_of_ne fun z => v ⟨_, z.symm⟩, q.1.1 u v])
 end TS
-theorem starred_atom (p : MumfordTateTateForms.LU.PolynomialPresentation) : StarredAtomStatement := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ M H X => TS.star ⟨M, H, X⟩ p
-
 end TranscendenceDegreeOne.E

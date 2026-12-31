@@ -5,7 +5,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGrou
 
 namespace AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness
 
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.LeafBundles.LeafBundleExample AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionSections AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.TwoAsm
+open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.LeafBundles.LeafBundleExample AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionSections AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
   AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneTaylorMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Cauchy MvPowerSeries
 
 noncomputable section
@@ -48,50 +48,10 @@ theorem taylorSectionCompatible_of_scaledLogTaylorFormula (P : discreteValuedGal
   rw [coeff_map, hkj] at e1
   exact e1.trans ((coeff_baseTaylorMap_eq_coeff_hasseMulTaylor P f I).symm.trans (hkj _).symm)
 
-theorem witness_final2 {p : ℕ} [Fact p.Prime] (T2 : unramifiedDiscreteProps p) (hp3 : 3 ≤ p) (k : ℕ)
-    (hk : 1 ≤ k) (hT : scaledLogTaylorFormula p ℂ_[p]) :
-    W4Norm (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) ∧ (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).taAreMonomialVariables ∧
-      (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).h = 1 ∧
-      ∃ N : leafBundle (rankOneBase (galoisDataOfUnramifiedDiscrete T2))
-          (rankOneLeafData (galoisDataOfUnramifiedDiscrete T2)
-            (kummerDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 hT)))
-          (multiplicativeLeaf (galoisDataOfUnramifiedDiscrete T2) _
-            (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 hT))),
-        N.B.m = 2 ∧
-        ∀ i j : Fin 2, i ≠ j →
-          (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 hT)) k hk).x i -
-            (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 hT)) k hk).x j ∉
-              leafClassLattice (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) :=
-  witness_final T2 hp3 k hk hT (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 hT)
-
 end
 
 theorem scaledLogTaylorFormula_holds (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharZero K] :
     scaledLogTaylorFormula p K :=
   fun n g => AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Log.scaledLogSubst_taylor_formula p n g
-
-theorem witness_main {p : ℕ} [Fact p.Prime] (T2 : unramifiedDiscreteProps p) (hp3 : 3 ≤ p) (k : ℕ)
-    (hk : 1 ≤ k) :
-    W4Norm (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) ∧ (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).taAreMonomialVariables ∧
-      (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).h = 1 ∧
-      ∃ N : leafBundle (rankOneBase (galoisDataOfUnramifiedDiscrete T2))
-          (rankOneLeafData (galoisDataOfUnramifiedDiscrete T2)
-            (kummerDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
-              (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p]))))
-          (multiplicativeLeaf (galoisDataOfUnramifiedDiscrete T2) _
-            (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
-              (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])))),
-        N.B.m = 2 ∧
-        ∀ i j : Fin 2, i ≠ j →
-          (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
-                (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p]))) k hk).x i -
-            (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p])
-                (taylorSectionCompatible_of_scaledLogTaylorFormula (galoisDataOfUnramifiedDiscrete T2) hp3 (scaledLogTaylorFormula_holds p ℂ_[p]))) k hk).x j ∉
-              leafClassLattice (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) :=
-  witness_final2 T2 hp3 k hk (scaledLogTaylorFormula_holds p ℂ_[p])
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

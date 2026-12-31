@@ -83,12 +83,6 @@ theorem af1_KerTheta_thm : af1_KerTheta R p := by
   · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
     exact hξ.1
 
-theorem af1_QuotXi_thm : af1_QuotXi R p := by
-  intro ξ hT hF hξ
-  refine ⟨(Ideal.quotEquivOfEq (af1_KerTheta_thm R p ξ hT hξ).symm).trans
-    (RingHom.quotientKerEquivOfSurjective (surjective_fontaineTheta hF)), fun a => ?_⟩
-  rfl
-
 end
 
 end AbsoluteGrothendieck.GaussFields.H1

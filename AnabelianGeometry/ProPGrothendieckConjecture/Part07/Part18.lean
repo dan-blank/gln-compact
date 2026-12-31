@@ -130,20 +130,5 @@ theorem Cv_adjoin_of_transcendental {F Ω : Type} [Field F] [Field Ω] [Algebra 
     rw [RatFunc.algebraMap_eq_C, ← hc, e.apply_symm_apply] at this
     exact this.symm
 
-theorem exists_padic_not_mem_range_embedding (p : ℕ) [Fact p.Prime] {F A : Type} [Field F] [Field A] [Algebra F A]
-    [Algebra.IsAlgebraic F A] (h : IsFinitelyGeneratedField F) (ι : A →+* PadicAlgCl p) :
-    ∃ τ : ℚ_[p], ∀ a, ι a ≠ algebraMap _ _ τ := by
-  by_contra! H
-  choose f hf using H
-  have h0 : Function.Injective f := fun a b hab =>
-    (algebraMap ℚ_[p] (PadicAlgCl p)).injective (by rw [← hf, ← hf, hab])
-  obtain ⟨s, hs⟩ := h
-  have h1 := Subfield.cardinalMk_closure_le_max (s : Set F)
-  rw [hs, Subfield.topEquiv.toEquiv.cardinal_eq, max_eq_right Cardinal.mk_le_aleph0] at h1
-  have h2 := Algebra.IsAlgebraic.cardinalMk_le_max F A
-  rw [max_eq_right h1] at h2
-  exact absurd (((continuum_le_cardinal_of_nontriviallyNormedField ℚ_[p]).trans
-    (Cardinal.mk_le_of_injective h0)).trans h2) Cardinal.aleph0_lt_continuum.not_ge
-
 end FinitelyGeneratedFields
 end ProPGrothendieck

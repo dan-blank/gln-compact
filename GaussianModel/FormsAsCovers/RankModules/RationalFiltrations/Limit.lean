@@ -95,39 +95,4 @@ theorem eventually_sameGraded [Fintype ι] {a : ι → ∀ n, Op (L n)} (x : Cha
 
 end Steps
 
-theorem KroneckerSequence.eventually_hasSteps [Fintype ι] [RamanujanBound.IsHard (FieldUltraproduct 𝒰 k)] (closed : ∀ n, SeparablyClosed (k n)) (t : Tendsto γ 𝒰 (𝓝 0)) (p : ∀ n, 0 < γ n)
-    (semi : ∀ n X, (M.term n).Rational X → -γ n ≤ (M.term n).tilt (j n) (j n X)) (top : ∀ n, (M.term n).tilt (j n) ⊤ ≤ γ n)
-    (h : ∀ n, (M.term n).IsSub (j n) (P n)) (tight : ∀ n, (M.term n).tilt (j n) (P n) ≤ γ n) (pos : 0 < η) {W} {Y : ∀ n, (k n).Sub Unit}
-    {Q : ∀ n, (k n).Sub Unit → Prop} {ζ : ℕ → ℝ} (s : M.lim.Shadows (.uprod 𝒰 j) W (ulim 𝒰 P) (ulim 𝒰 Y))
-    (keeps : ∀ n, ∀ a ∈ off (M.term n).ring W, Keeps a (Y n)) (twin : ∀ n, Q n (Y n))
-    (low : ∀ n, (M.term n).tilt (j n) (j n (Y n)) ≤ (M.term n).tilt (j n) (P n) + ζ n) :
-    ∀ᶠ n in 𝒰, (M.term n).HasSteps (j n) (Q n) η (γ n) (ζ n) (P n) := by
-  have cW := s.countable
-  have d : Disjoint (M.sites ∪ M.spare) W := s.apart
-  have sub n := Set.union_subset_union (M.sites_le n) (M.spare_le n)
-  have lies n := on_of_keeps cW (keeps n)
-  obtain ⟨T, m, D, D', Z, Z', c, dT, a, a', o, o', z, e, b, b', same⟩ := s.steps (closed_uprod closed) (isSub j h)
-    (matched t fun n => Kron.matched (p n) (semi n) (top n)) (le_of_tendsto_of_tendsto' (M.tendsto_tilt j P) t tight) (η := η / 4) (by positivity)
-  obtain ⟨D, f, rfl⟩ := exists_chain_terms c a
-  obtain ⟨D', f', rfl⟩ := exists_chain_terms c a'
-  obtain ⟨Z, Z', spec, rfl, rfl⟩ := exists_spectator_terms ((M.countable.union M.spare_countable).union cW) o o' e
-  simp only [SitedFieldEmbedding.uprod_ultralimit, ← Maass.ultralimit_inf, lim_letter, up_ultralimitOperator] at b b' same
-  have chains (Q : ∀ n, (L n).Sub Unit) {D : ℕ → ∀ n, (k n).Sub Unit} (f : ∀ n, (M.term n).IsChain T m (D · n)) : Chains m fun l n => Q n ⊓ j n (D l n) :=
-    ⟨fun n _ _ l => inf_le_inf_left _ ((j n).mono ((f n).mono l)), fun n => by simp [(f n).zero], fun n l b => by simp [(f n).last b, (f n).last le_rfl]⟩
-  have small {X} (x : Chains m X) (b : ∀ l, M.lim.tilt (.uprod 𝒰 j) (ulim 𝒰 (X l)) ≤ 0) :
-      ∀ᶠ n in 𝒰, ∀ l, (m + 1) * (M.term n).tilt (j n) (X l n) ≤ η * rk (Z n) :=
-    eventually_steps (m := m) (fun l => (((M.tendsto_tilt j (X l)).const_mul (m + 1 : ℝ)).eventually_lt ((tendsto_rk_ultralimit 𝒰 Z).const_mul η)
-      ((mul_nonpos_of_nonneg_of_nonpos (by positivity) (b l)).trans_lt (mul_pos pos z))).mono fun _ => le_of_lt) fun l n b h => by rwa [x.last n l b]
-  have q := mul_pos pos z
-  filter_upwards [small (chains _ f) b, small (chains _ f') b', (t.const_mul (m + 1 : ℝ)).eventually_le_const (u := η) (by simpa),
-    eventually_sameGraded (η' := η / 2 * rk (ulim 𝒰 Z)) (chains _ f) (chains _ f') same (by linarith),
-    ((tendsto_rk_ultralimit 𝒰 Z).const_mul η).eventually_const_le (u := η / 2 * rk (ulim 𝒰 Z)) (by linarith)] with n x x' g iso big
-  obtain ⟨⟨U, u, cU, fU⟩, oz, r⟩ := spec n
-  obtain ⟨V, v, cV, fV⟩ := id oz
-  have := sub n
-  simp only [lim_sites, lim_spare] at dT
-  exact ⟨T ∪ W ∪ U ∪ V, Y n, m, _, _, Z n, Z' n, ((c.union cW).union cU).union cV, by grind, twin n, On.mono (lies n) (by grind),
-    fun a m => keeps n a ⟨m.1, m.2.mono (by grind)⟩, low n, (f n).wider (by grind), (f' n).wider (by grind), ⟨U, by grind, cU, fU⟩,
-    ⟨V, by grind, cV, fV⟩, ⟨_, lies n, On.mono oz (by grind)⟩, pos_of_mul_pos_right (by linarith) pos.le, r, g, x, x', iso.mono big⟩
-
 end FormsAsCovers.Labels

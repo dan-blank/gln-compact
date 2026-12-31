@@ -40,7 +40,6 @@ theorem curveGivesTower_deduced : CurveStatement p := ProPIsomorphismAssembly.cu
 theorem cuspSectionOpenSubgroup_of_hypotheses : CuspSectionOpenSubgroup p := Pr.exists_cusp_section_open_subgroup h
 theorem field_isomorphisms_deduced : Fun_Cut p := Fn.field_iso_induces_group_iso h
 theorem groupIsoFromFieldIso_deduced : GroupIsoFromFieldIso p := ProPIsomorphismAssembly.groupIsoFromFieldIso_of_cuspTowerTransport h (cuspTowerTransport_deduced h) (curveGivesTower_deduced h) (place_stabilisers_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h)
-theorem curveIsoIffGroupIso_deduced : CurveIsoIffGroupIso p := ProPIsomorphismAssembly.curveIsoIffGroupIso_of_groupIsoFromFieldIso h (centralisers_torsion_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h) (field_isomorphisms_deduced h) (groupIsoFromFieldIso_deduced h)
 theorem descentTheorem_deduced : DescentTheorem p := ProPIsomorphismAssembly.descentTheorem_of_groupIsoFromFieldIso h (place_stabilisers_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h) (groupIsoFromFieldIso_deduced h)
 theorem stable_open_subgroup_deduced : Sub_Cut p := StableOpenSubgroup.exists_stable_open_subgroup_two_cusps h (centralisers_torsion_deduced h)
 theorem quotient_tower_deduced : Quot_Cut p := QuotientTower.tower_quotient_open_normal h (centralisers_torsion_deduced h) (place_stabilisers_deduced h) curveIso_riemannHurwitz_with_points
@@ -52,7 +51,6 @@ theorem stableOpenNormalSubgroups_deduced : StableOpenNormalSubgroups₂ p := Pr
 theorem tower_restriction_deduced : Res_Cut p := TowerRestriction₂.restriction_full_tower_full h (centralisers_torsion_deduced h)
 theorem cuspSectionTransport_deduced : CuspSectionTransport p := ProPIsomorphismAssembly.cuspSectionTransport_of_cuspTowerTransport h (centralisers_torsion_deduced h) (cuspTowerTransport_deduced h) (stableOpenNormalSubgroups_deduced h) (tower_restriction_deduced h)
 theorem groupIsoFromFieldIsoPosCusps_deduced : GroupIsoFromFieldIsoPosCusps p := ProPIsomorphismAssembly.groupIsoFromFieldIsoPosCusps_of_transport h (cuspSectionTransport_deduced h) (curveGivesTower_deduced h) (place_stabilisers_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h)
-theorem curveIsoIffGroupIsoPosCusps_deduced : CurveIsoIffGroupIsoPosCusps p := ProPIsomorphismAssembly.curveIsoIffGroupIsoPosCusps_of_groupIso h (centralisers_torsion_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h) (field_isomorphisms_deduced h) (groupIsoFromFieldIsoPosCusps_deduced h)
 theorem curveDescentPosCusps_deduced : CurveDescentPosCusps p := ProPIsomorphismAssembly.curveDescentPosCusps_of_groupIso h (place_stabilisers_deduced h) (cuspSectionOpenSubgroup_of_hypotheses h) (groupIsoFromFieldIsoPosCusps_deduced h)
 
 end AbsoluteGrothendieck.ProPCurveIsomorphisms

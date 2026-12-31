@@ -296,17 +296,6 @@ theorem norm_sharp_add_le (x y : PreTilt R p) :
   rw [← mul_add_one, map_mul, norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg _) (norm_sharp_le _)).trans (le_max_right _ _)
 
-theorem norm_sharp_add_sub (x y : PreTilt R p) :
-    ‖sharp p R C (x + y) - (sharp p R C x + sharp p R C y)‖ ≤
-      ‖(p : C)‖ * max ‖sharp p R C x‖ ‖sharp p R C y‖ := by
-  wlog h : ‖sharp p R C x‖ ≤ ‖sharp p R C y‖ generalizing x y
-  · simpa only [add_comm, max_comm] using this y x (not_le.1 h).le
-  obtain ⟨z, rfl⟩ := dvd_of_norm_sharp_le h
-  have := norm_sharp_add_sub' (C := C) z 1
-  rw [map_one] at this
-  rw [max_eq_right h, ← mul_add_one, map_mul, map_mul, ← mul_add_one, ← mul_sub, norm_mul, mul_comm]
-  gcongr
-
 theorem norm_sharp_neg (x : PreTilt R p) : ‖sharp p R C (-x)‖ = ‖sharp p R C x‖ := by
   have (x : PreTilt R p) : ‖sharp p R C (-x)‖ ≤ ‖sharp p R C x‖ := by
     rw [← neg_one_mul, map_mul, norm_mul]

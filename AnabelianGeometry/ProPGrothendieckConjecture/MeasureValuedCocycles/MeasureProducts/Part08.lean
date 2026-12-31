@@ -14,9 +14,4 @@ theorem ps_aux {P R X : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup
     simp only [List.ofFn_succ]
     exact (ih _ (fun i => hk i.succ) _ (hg.mul (hk 0))).sub (ih _ (fun i => hk i.succ) _ hg)
 
-theorem measure_product_lemma_eight : PS := by
-  intro p _ P _ _ _ A R _ j Φ hΦ
-  refine ps_aux hΦ j (fun i (t : Fin j → ℤ_[p]) => A.Y (t i) 1) (fun i => ?_) _ continuous_const
-  unfold FreePair₂.Y
-  fun_prop
 end ProPGrothendieck.MeasureValuedCocycles

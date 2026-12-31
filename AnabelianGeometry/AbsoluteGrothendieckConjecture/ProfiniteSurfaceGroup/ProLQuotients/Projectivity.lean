@@ -42,11 +42,6 @@ theorem gr_sec_inv (a : F ⧸ U) : (gr_sec U a)⁻¹ • a = ((1 : F) : F ⧸ U)
     _ = (((gr_sec U a)⁻¹ * gr_sec U a : F) : F ⧸ U) := rfl
     _ = _ := by rw [inv_mul_cancel]
 
-theorem gr_sec_tr (a b : F ⧸ U) : (gr_sec U a * (gr_sec U b)⁻¹)⁻¹ • a = b := by
-  rw [mul_inv_rev, inv_inv, mul_smul, gr_sec_inv]
-  show ((gr_sec U b * 1 : F) : F ⧸ U) = b
-  rw [mul_one, gr_sec_mk]
-
 variable {Q : Type} [Group Q]
 
 def cosetCocycle (t : U →* Q) (f : F) (a : F ⧸ U) : Q := t ⟨_, gr_mem U f a⟩

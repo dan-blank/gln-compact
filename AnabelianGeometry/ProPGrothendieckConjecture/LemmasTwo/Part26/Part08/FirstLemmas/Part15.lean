@@ -148,7 +148,5 @@ theorem g6_of (h1 : H1) (h2 : H2) (h3 : H3) : G6 := by
       rw [this]
       exact hmem j
 
-theorem t1h_g6 (h1 : H1) (h2 : H2) (h3 : H3) : G6 := g6_of h1 h2 h3
-
 end
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

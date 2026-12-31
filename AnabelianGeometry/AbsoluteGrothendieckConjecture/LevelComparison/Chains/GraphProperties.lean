@@ -80,11 +80,5 @@ theorem vanishing_and_inverted_edges_count (c : TwoLevelCombinatorics π x N N')
   simp only [k1, k2, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.card_filter] at s1
   rw [← s1, Finset.card_filter, Fintype.sum_sigma]
   simp only [Finset.card_filter]
-theorem level_graph_properties_of_levelTrees (hL : LevelTrees p) (hO : OneCaseStatement p) (hD : InvertedEdgeVanishes p) : G_Cut p := by
-  intro hp Γ E _ _ _ _ _ _ π g n α β x hH N N' h1 h2 h3 a b V C hV hC
-  have c := twoLevelCombinatorics_of_isOpen hL hO hD hp hH h1 h2 h3
-  exact ⟨card_vanishing_vertices_le_card_vanishing_edges c hV hC, iff_of_hasNonvanishingFlag_of_edge_invariant c hV hC, fun m O z X h =>
-    vanishing_and_inverted_edges_count c hV hC (fun i j => ⟨((h i).1 j).1, ((h i).1 j).2.1⟩) fun i => (h i).2⟩
-
 end
 end AbsoluteGrothendieck.LevelTreeComparison.Ch

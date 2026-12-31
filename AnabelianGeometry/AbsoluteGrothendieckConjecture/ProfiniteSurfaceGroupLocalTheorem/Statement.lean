@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Statement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.WeightFreeStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.Statement
 
 namespace AbsoluteGrothendieck.ProfiniteSurfaceLocalTheorem
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorClosedSurface AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.ClassGroupPTorsion
@@ -182,9 +182,6 @@ def Tr_Cut : Prop := p ≠ 2 → ∀ (F1 : Type) [Group F1] [TopologicalSpace F1
     Continuous φ → (∃ W : Subgroup (padicAbsGaloisGroup p), IsOpen (W : Set (padicAbsGaloisGroup p)) ∧ ∀ d : D, pr d ∈ W →
       ∃ d' : D, pr d' = σ * pr d * σ⁻¹ ∧ ∀ f : F1, φ (κ d f) = κ d' (φ f)) →
     ∃! θ : KK ≃+* KK', ProPCurveIsomorphisms.Semi p σ θ ∧ ∀ (f : F1) (z : KK), θ (af f z) = af' (φ f) (θ z)
-def Sec_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ),
-    IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π → 2 ≤ g → cC p g Γ E π → HasOpenHodgeTateSection p π
 def Lvl_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
     (α β : Fin g → π.ker) (U : Subgroup π.ker) (EU : Subgroup E), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π → 2 ≤ g → PreAll α β (nil π.ker) →

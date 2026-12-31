@@ -1,5 +1,4 @@
 import AbelianVarieties.PadicPeriodBound.JetModuleSystems.Levels.TwoLevels
-import AbelianVarieties.PadicPeriodBound.JetModuleSystems.HodgeFamilies.SmallFractions
 
 open Filter Topology Matrix Fintype NumberField Metric
 open scoped NNReal Kronecker
@@ -40,8 +39,6 @@ def Std : Prop := (∀ d : Fin n → ℕ, (∀ p, d p ≤ 2 * k) → c.IsH d (c.
 def IsY (i : ℕ) (y : c.K.X (one c.b) c.a₁) : Prop := y ∈ c.HeightIndexedElementSet (fun j => c.D j / c.D₁ j) _ ∧ c.K.St _ (c.kp i) y ∧ ∀ᶠ v in c.most,
   c.red v y = (c.pl v).kk _ (c.un' fun j => frm 1 (c.qi v (2 * k) j • 1)) (c.red v (c.hat c.a₁ 0 i))
 def ys (i : ℕ) := @epsilon _ ⟨0⟩ (c.IsY i)
-def Sharp : Prop := ∀ i, c.IsY i (c.ys i)
-
 def IsA : Option c.V → Prop := fun u => ∃ y, u = some (.inr y)
 abbrev aX (a : MonomialBoxLevel c.b c.V) := a.only fun u => ¬c.IsA u
 abbrev aA (a : MonomialBoxLevel c.b c.V) := (a.only c.IsA).ix
@@ -83,29 +80,6 @@ structure Jet : Prop where
   jet : ∀ S s i, c.Sg₁ S → c.see S c.J₁ (c.hat c.a₁ s i) = (c.g.lk S).red (c.K.cn _ (c.K.cell₃ _ (c.μ s) 1 some i))
   sp : ∀ M S (Γ : ∀ j, c.FirstLevelIndexType j → Prop) (y : c.K.X M c.a₁) (h : ∀ j, c.G j → c.FirstLevelIndexType j), c.SightCondition (c.ρ ^ 2 * c.D₁) c.Q S → (∀ j, Γ j 1) → c.K.St _ Γ y → (∀ j g, Γ j (h j g)) →
     kC S _ (fun j g _ => h j g) (c.see S (c.jj (M' := M) _ 1 1) y) = c.see S (c.jj (M' := M) _ 1 1) y
-def ς (u : Fin n → ℤ) (j : ℕ) : c.FirstLevelIndexType j := PeriodBoundGradedLattices.unitOrOne₂ (blockShear₂ 0 1 (lam (u ·)))
-def Class (u : Fin n → ℤ) : Prop := Slow c.σ (c.D ·) fun S => ∀ z, z = c.see S c.J₁ (c.ys 1 ⊞₂ c.K.cn _ (c.xp k none 0)) →
-  dist (kC S _ (fun j _ _ => c.ς u j) z) z ^ 2 ≤ 50 * (n + 1) * k * c.δ
-structure SH (u : Fin n → ℤ) where
-  M : ExponentialSizeIndexSets c.b
-  M' : ExponentialSizeIndexSets c.b
-  t : Mat (fun _ => ℂ) M' M
-  χ : ∀ j, M'.ι j → (c.Zn j)ˣ
-  gal : ∀ j (σ : ℂ ≃+* ℂ), σ Complex.I = Complex.I → ∃ e : Equiv.Perm (M'.ι j), ∀ r, σ ∘ t j r = t j (e r) ∧ (χ j (e r) : c.Zn j) = (χ j r : c.Zn j) * T.χ _ σ
-  int : ∃ C : ℝ, ∀ᶠ j in c.UU, ∃ d : ℕ, d ≠ 0 ∧ d ≤ Real.exp (C * c.D₁ j) ∧ ∀ r r', IsIntegral ℤ (d * t j r r') ∧ ‖t j r r'‖ ≤ Real.exp (C * c.D₁ j)
-  θ : ∀ j, c.G j → M'.ι j → c.FirstLevelIndexType j
-  θ_eq : ∀ j g r, (θ j g r).1 = frm ((χ j r)⁻¹ ^ k).1 (((χ j r)⁻¹ ^ (2 * k)).1 • g.1.1)
-  S : Bool → Sight c.b c.F
-  S_eq : c.SightCondition c.D c.Q (S true) ∧ c.Sg₁ (S false) ∧ ∀ e, Sight.Tame (S := S e) (fun j _ => c.jj c.a₁ θ t j) ∧ Sight.Bd (S := S e) fun j _ => c.jj c.a₁ θ t j
-  𝓜 : Set (c.K.X M c.a₁)
-  cn : IsClosedUnderAddSmul 𝓜 ∧ IsClosed 𝓜 ∧ 𝓜 ⊆ c.HeightIndexedElementSet c.D₁ _ ∧ (∀ h, Set.MapsTo (c.K.kk _ h) 𝓜 𝓜) ∧
-    ∀ (σ : Type) [Fintype σ] μ u e i, c.K.cn _ (c.K.cell₃ M (σ := σ) μ u e i) ∈ 𝓜
-  sp : ∀ y ∈ 𝓜, ∀ e (Γ : ∀ j, Subgroup (c.FirstLevelIndexType j)) (h : ∀ j, c.G j → (c.Zn j)ˣ → Γ j), (∀ h : ∀ j, Γ j, c.K.kk _ (fun j => h j) y = y) →
-    kC (S e) _ (fun j g r => h j g (χ j r)) (c.see _ (c.jj _ 1 t) y) = c.see _ (c.jj _ 1 t) y
-  y : c.K.X M c.a₁
-  mem : y ∈ 𝓜
-  jet : c.see (S false) (c.jj _ θ t) y = (c.g.lk _).red (c.K.cn _ (c.K.cell₃ _ (c.μ 0) 1 some 1 ⊞₂ c.K.cell₃ _ (c.μ 0) 1 (fun _ : Unit => none) 0))
-  sh : dist (kC (S true) _ (fun j _ _ => c.ς u j) (c.see _ (c.jj _ θ t) y)) (c.see _ (c.jj _ θ t) y) ^ 2 ≤ 50 * (n + 1) * k * c.δ
 end Cx
 
 def All (p : ∀ {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : UniversalCover₂ Δ.x}, Cx A T x → Prop) : Prop :=
@@ -118,50 +92,12 @@ structure Cx.ContextProperties (c : Cx A T x) : Prop where
   cols : c.Cols
   hats : c.HatLadderFrobenius
   std : c.Std
-def CoverStatement : Prop := All fun c => c.Cov
 def RegisterStatement : Prop := All fun c => c.Reg
-def StandardObjectStatement : Prop := All fun c => c.Std
-def ColumnsStatement : Prop := All fun c => c.Reg → c.Cols
-def CarrierProperty : Prop := All fun c => c.Cov → c.CarrierLaws
-def HatProperty : Prop := All fun c => c.Cov → c.CarrierLaws → c.Cols → c.HatLadderFrobenius
-def ReadingAuxiliaryStatement : Prop := All fun c => c.ContextProperties → c.Wit → c.TwoLevelCondition
 def DeepLevelStatement : Prop := All fun c => c.ContextProperties → c.TwoLevelCondition → ∀ᶠ v in c.most, Cx.Deep v
-def TieStatement : Prop := All fun {_ n k _ _ _ _ _} c => c.ContextProperties → (∀ᶠ v in c.most, Cx.Deep v) → ∀ d : Fin n → ℕ, (∀ p, d p ≤ 2 * k) → Nonempty (c.Tie d)
 def JetProperty : Prop := All fun c => c.ContextProperties → c.Jet
-def OffStatement : Prop := All fun {_ _ k _ _ _ _ _} c => c.ContextProperties → ∀ t : c.Tie fun _ => 2 * k, t.Off
-def SharpnessProperty : Prop := All fun c => c.ContextProperties → c.Sharp
-def TruncationProperty : Prop := All fun {_ _ k _ Δ _ _ _} c => c.ContextProperties → c.Sharp → (∀ᶠ v in c.most, Cx.Deep v ∧ ∀ s, Cx.Onto v s) →
-  ∀ t : c.Tie (2 * k - Δ.h ·), t.Cut
-def ClassStatement₃ : Prop := All fun {_ n k _ Δ _ _ x} c => c.ContextProperties → c.Sharp → c.Jet → ∀ t : c.Tie (2 * k - Δ.h ·), t.Cut →
-  ∀ u : Fin n → ℤ, Δ.Hdg (u ·) x → c.Class u
-def DualityProperty : Prop := All fun c => c.ContextProperties → c.Sharp → c.Jet → ∀ u, c.Class u → Nonempty (c.SH u)
-def AuxiliaryReadingProperty : Prop := All fun {_ n _ _ Δ _ _ x} c => c.Wit → ∀ u : Fin n → ℤ, Δ.Hdg (u ·) x → Nonempty (c.SH u)
 def JoinProperty : Prop := ∀ (m n k l : ℕ) (Δ : Fam m n k) (T : Δ.Tower l), 0 < k → l.Prime → Δ.Crys → T.Wit → ∃ (A : Arith) (dg : Degree A) (𝒮 : _) (𝒮₁ : _),
   ∀ᶠ C : ℕ in atTop, ∀ x B (U : Ultrafilter ℕ) (Q : ℕ → ℕ), 8 * (3 ^ (2 * k + 5) * C) ≤ B → ↑U ≤ (atTop : Filter ℕ) → Tendsto Q atTop atTop →
     ∃ c : Cx A T x, c.g.dg = dg ∧ c.𝒮 = 𝒮 ∧ c.𝒮₁ = 𝒮₁ ∧ c.C = C ∧ c.E = 3 ^ (2 * k + 5) * C ∧ c.B = B ∧ c.b.U = U ∧ c.Q = Q
-def FinalLevelProperty : Prop := JoinProperty → AuxiliaryReadingProperty → SpanningWitnessOf → Frac
 def WitnessStatement : Prop := JoinProperty → All (fun c => c.ContextProperties) → SpanningWitnessOf
-
-theorem contextProperties_of_parts (a : CoverStatement) (b : RegisterStatement) (s : StandardObjectStatement) (o : ColumnsStatement) (r : CarrierProperty) (h : HatProperty) : All fun c => c.ContextProperties := by
-  intro m n k l Δ A T dg 𝒮 𝒮₁
-  filter_upwards [a m n k l Δ A T dg 𝒮 𝒮₁, b m n k l Δ A T dg 𝒮 𝒮₁, s m n k l Δ A T dg 𝒮 𝒮₁, o m n k l Δ A T dg 𝒮 𝒮₁, r m n k l Δ A T dg 𝒮 𝒮₁,
-    h m n k l Δ A T dg 𝒮 𝒮₁] with C a b s o r h x c e₁ e₂ e₃ e₄
-  have a := a x c e₁ e₂ e₃ e₄
-  have b := b x c e₁ e₂ e₃ e₄
-  exact ⟨a, b, r x c e₁ e₂ e₃ e₄ a, o x c e₁ e₂ e₃ e₄ b, h x c e₁ e₂ e₃ e₄ a (r x c e₁ e₂ e₃ e₄ a) (o x c e₁ e₂ e₃ e₄ b), s x c e₁ e₂ e₃ e₄⟩
-theorem sh_of (t : All fun c => c.ContextProperties) (q : ReadingAuxiliaryStatement) (d : DeepLevelStatement) (i : TieStatement) (j : JetProperty) (o : OffStatement) (s : SharpnessProperty) (u : TruncationProperty)
-    (a : ClassStatement₃) (w : DualityProperty) : AuxiliaryReadingProperty := by
-  intro m n k l Δ A T dg 𝒮 𝒮₁
-  filter_upwards [t m n k l Δ A T dg 𝒮 𝒮₁, q m n k l Δ A T dg 𝒮 𝒮₁, d m n k l Δ A T dg 𝒮 𝒮₁, i m n k l Δ A T dg 𝒮 𝒮₁, j m n k l Δ A T dg 𝒮 𝒮₁,
-    o m n k l Δ A T dg 𝒮 𝒮₁, s m n k l Δ A T dg 𝒮 𝒮₁, u m n k l Δ A T dg 𝒮 𝒮₁, a m n k l Δ A T dg 𝒮 𝒮₁, w m n k l Δ A T dg 𝒮 𝒮₁]
-    with C t q d i j o s u a w x c e₁ e₂ e₃ e₄ hw y hy
-  have t := t x c e₁ e₂ e₃ e₄
-  have d := d x c e₁ e₂ e₃ e₄ t (q x c e₁ e₂ e₃ e₄ t hw)
-  have s := s x c e₁ e₂ e₃ e₄ t
-  have j := j x c e₁ e₂ e₃ e₄ t
-  obtain ⟨t₁⟩ := i x c e₁ e₂ e₃ e₄ t d (fun _ => 2 * k) fun _ => le_rfl
-  obtain ⟨t₂⟩ := i x c e₁ e₂ e₃ e₄ t d (2 * k - Δ.h ·) fun _ => Nat.sub_le _ _
-  exact w x c e₁ e₂ e₃ e₄ t s j y (a x c e₁ e₂ e₃ e₄ t s j t₂ (u x c e₁ e₂ e₃ e₄ t s
-    (d.and (eventually_all.2 fun r => t₁.onto (fun _ => rfl) r (o x c e₁ e₂ e₃ e₄ t t₁ r))) t₂) y hy)
 
 end JetModuleSystems.S

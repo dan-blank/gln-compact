@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart08.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part07
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.FamilyAssembly
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part34
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part19
 
 noncomputable section

@@ -95,5 +95,4 @@ theorem x0_holds : X0 := by
     refine ⟨(ProPGrothendieck.Ge L ⊔ Z) ⊔ N.toSubgroup, inferInstance, Subgroup.finiteIndex_of_le le_sup_right, le_sup_left, fun m => ?_⟩
     obtain ⟨a, ha, w, hw, rfl⟩ := (Subgroup.normal_mul _ _).le m
     exact n hw (by simpa using ha)
-theorem x0_of (gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) : ProPGrothendieck.HyperbolicCurves.X0 := (fun _ _ => x0_holds) gs sm
 end ProPGrothendieck.HyperbolicCurves

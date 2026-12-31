@@ -11,8 +11,6 @@ variable {CC : Type} [NontriviallyNormedField CC] [IsUltrametricDist CC] [Comple
 
 instance isometricAutFixingMulSemiringAction : MulSemiringAction (isometricAutFixing H) CC := inferInstance
 
-theorem isometricAut_smul_def (σ : isometricAutFixing H) (x : CC) : σ • x = σ.1 x := rfl
-
 def isometricAutKrullTopology : TopologicalSpace (isometricAutFixing H) := TopologicalSpace.induced (isometricAutRestrict H) inferInstance
 
 theorem isTopologicalGroup_isometricAutFixing : @IsTopologicalGroup (isometricAutFixing H) (isometricAutKrullTopology H) _ := topologicalGroup_induced (isometricAutRestrict H)

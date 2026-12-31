@@ -10,8 +10,6 @@ def closedUnitBallAddSubgroup : AddSubgroup K where
   zero_mem' := by simp
   neg_mem' {a} h := by simpa using h
 
-theorem mem_closedUnitBallAddSubgroup {y : K} : y ∈ closedUnitBallAddSubgroup K ↔ ‖y‖ ≤ 1 := Iff.rfl
-
 variable (K) in
 def openUnitBallAddSubgroup : AddSubgroup (closedUnitBallAddSubgroup K) where
   carrier := {y | ‖(y : K)‖ < 1}

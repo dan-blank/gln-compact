@@ -28,7 +28,6 @@ theorem IsDualBasisOfForms.z (b : IsDualBasisOfForms U l x) {m : Q → ℤ_[p]} 
 theorem IsOpenInvariant.mul (a : IsOpenInvariant k U) (b : IsOpenInvariant s U) : IsOpenInvariant (k * s) U := ⟨a.1, fun y => (a.2 _).trans (b.2 y)⟩
 theorem IsOpenInvariant.inv (a : IsOpenInvariant k U) : IsOpenInvariant k⁻¹ U := ⟨a.1, fun y => by rw [← a.2]; simp⟩
 theorem IsOpenInvariant.pow (a : IsOpenInvariant k U) (n : ℕ) : IsOpenInvariant (k ^ n) U := n.rec ⟨a.1, fun _ => .rfl⟩ fun _ q => pow_succ k _ ▸ q.mul a
-theorem IsNormalIn.ke (h : IsNormalIn U O) (o : IsOpen (O : Set Q)) {y} (m : y ∈ U) : IsOpenInvariant (conj y) O := ⟨o, fun z => (h.2 m z).symm⟩
 theorem continuous_coe_pow (c : Continuous k) (n : ℕ) : Continuous ⇑(k ^ n) := n.rec continuous_id fun _ q => pow_succ k _ ▸ q.comp c
 theorem IsFrattiniTrivial.pow (h : IsFrattiniTrivial p k) (n : ℕ) : IsFrattiniTrivial p (k ^ n) := ⟨continuous_coe_pow h.1 n, fun f o => n.rec rfl fun _ q => by rw [pow_succ]; exact (congrArg (· ∘ k) q).trans (h.2 f o)⟩
 def mx (l : I → Q → ℤ_[p]) (x : I → Q) (k : MulAut Q) : Matrix I I ℤ_[p] := .of fun i j => l i (k (x j))
@@ -36,18 +35,6 @@ theorem IsDualBasisOfForms.one (b : IsDualBasisOfForms U l x) : mx l x 1 = 1 := 
 theorem IsDualBasisOfForms.mul (b : IsDualBasisOfForms U l x) (c : Continuous k) (e : IsOpenInvariant k U) (s) : mx l x (k * s) = mx l x k * mx l x s :=
   Matrix.ext fun i j => (b.z (isForm_comp_of_isOpenInvariant (b.1 i).1 c e) (s (x j))).trans (Finset.sum_congr rfl fun _ _ => mul_comm _ _)
 theorem IsDualBasisOfForms.pow (b : IsDualBasisOfForms U l x) (c : Continuous k) (e : IsOpenInvariant k U) (n : ℕ) : mx l x (k ^ n) = mx l x k ^ n := n.rec b.one fun n q => by rw [pow_succ', b.mul c e, q, pow_succ']
-theorem IsDualBasisOfForms.tr (b : IsDualBasisOfForms U l x) (c : Continuous k) (e : IsOpenInvariant k U) : tr p k U = zC p (mx l x k).trace := by
-  let v : I → Submodule.span ℂ_[p] {l : Q → ℂ_[p] | IsZeroExtendedHom U l} := fun i => ⟨_, Submodule.subset_span (isForm_padicComplex_comp (b.1 i).1)⟩
-  have ex : ∀ m, ∑ i, m.1 (x i) • v i = m := fun m => Subtype.ext (funext fun y => by simp [v, b.2 _ (Ho_of_mem_span m.2) y, mul_comm])
-  let β := Module.Basis.mk (v := v) (Fintype.linearIndependent_iff.2 fun g o j => by simpa [v, (b.1 _).2.2, apply_ite] using congrFun (congrArg Subtype.val o) (x j))
-    fun m _ => ex m ▸ sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_range_self i))
-  have w := Classical.epsilon_spec (p := fun A : Module.End ℂ_[p] (Submodule.span ℂ_[p] {l : Q → ℂ_[p] | IsZeroExtendedHom U l}) => ∀ l, (A l).1 = l.1 ∘ k)
-    ⟨(LinearMap.funLeft _ _ k).restrict fun m o => Submodule.subset_span (isForm_comp_of_isOpenInvariant (Ho_of_mem_span o) c e), fun _ => rfl⟩
-  rw [C.tr]
-  generalize (Classical.epsilon _ : Module.End ℂ_[p] (Submodule.span ℂ_[p] {l : Q → ℂ_[p] | IsZeroExtendedHom U l})) = A at w ⊢
-  rw [LinearMap.trace_eq_matrix_trace _ β, Matrix.trace, Matrix.trace, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.diag, LinearMap.toMatrix_apply, ← ex (A (β i)), show v = β from (Module.Basis.coe_mk _ _).symm, β.repr_sum_self, w, Module.Basis.coe_mk]; rfl
 theorem exists_surjective_zmod_le_ker_of_isPGroup {G : Type} [Group G] [Finite G] (h : IsPGroup p G) {H : Subgroup G} (n : H ≠ ⊤) : ∃ f : G →* Multiplicative (ZMod p), Function.Surjective f ∧ H ≤ f.ker := by
   obtain ⟨M, c, le⟩ := (eq_top_or_exists_le_coatom H).resolve_left n
   have := h.isNilpotent
@@ -65,29 +52,6 @@ omit [IsTopologicalGroup Q] in
 theorem continuous_inv_mulAut_of_t2 [T2Space Q] (c : Continuous k) : Continuous ⇑k⁻¹ := c.continuous_symm_of_equiv_compact_to_t2 (f := k.toEquiv)
 omit [IsTopologicalGroup Q] in
 theorem Ke_of_Cr [T2Space Q] (h : IsOpenCharacteristicSubgroup O) (c : Continuous k) : IsOpenInvariant k O := ⟨h.1, fun y => ⟨fun m => by simpa using h.2 _ (continuous_inv_mulAut_of_t2 c) _ m, h.2 k c y⟩⟩
-theorem exists_pow_trivial_on_level [O.Normal] (e : IsOpenInvariant k O) : ∃ n ≠ 0, (∀ y, y⁻¹ * (k ^ n) y ∈ O) ∧ (AbsoluteGrothendieck.SecondMomentDistributions.ProP p Q → IsFrattiniTrivial p k → ∃ a, n = p ^ a) := by
-  have := O.quotient_finite_of_isOpen e.1
-  let c : MulAut (Q ⧸ O) := QuotientGroup.congr O O k (Subgroup.ext fun y => ⟨fun ⟨z, m, o⟩ => o ▸ (e.2 z).2 m, fun m => ⟨k⁻¹ y, (e.inv.2 y).2 m, k.apply_symm_apply y⟩⟩)
-  have cn : ∀ (n : ℕ) (y : Q), (c ^ n) y = (k ^ n) y := fun n => n.rec (fun _ => rfl) fun n q y => by rw [pow_succ, pow_succ]; exact q (k y)
-  refine ⟨orderOf c, (orderOf_pos c).ne', fun y => QuotientGroup.eq.1 (by rw [← cn, pow_orderOf_eq_one]; rfl), fun pr h => ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd (orderOf_pos c).ne' fun {r} r1 r2 => by_contra fun ne => ?_⟩⟩
-  have := Fact.mk r1
-  have g : IsPGroup p (Q ⧸ O) := (pr O e.1 ‹_›).elim fun _ => .of_card
-  have o := orderOf_pow_orderOf_div (orderOf_pos c).ne' r2
-  generalize orderOf c / r = n at o
-  obtain ⟨f, f1, f2⟩ := exists_surjective_zmod_le_ker_of_isPGroup g (H := (c ^ n).toMonoidHom.eqLocus (.id _)) fun t => r1.ne_one (o.symm.trans (orderOf_eq_one_iff.2 (MulEquiv.ext fun y => t.ge (Subgroup.mem_top y))))
-  have := QuotientGroup.discreteTopology e.1
-  have i : ∀ y, f ((c ^ n) y) = f y := (QuotientGroup.mk_surjective).forall.2 fun y => cn n y ▸ congrFun ((h.pow n).2 (fun y => (f y).toAdd) ⟨(continuous_of_discreteTopology (f := fun y => (f y).toAdd)).comp QuotientGroup.continuous_mk, by simp, by simp⟩) y
-  obtain ⟨y, hy⟩ := f1 (.ofAdd 1)
-  let σ : Function.End f.ker := fun z => ⟨y⁻¹ * (c ^ n) (y * z), by simp [MonoidHom.mem_ker, i, show f z = 1 from z.2]⟩
-  have w : ∀ (j : ℕ) z, ((σ ^ j) z).1 = y⁻¹ * ((c ^ n) ^ j) (y * z) := fun j => j.rec (by simp [Function.End.one_def]) fun j q z => by rw [pow_succ, pow_succ]; exact (q _).trans (by simp [σ])
-  classical
-  have := Fintype.ofFinite f.ker
-  have u := Equiv.Perm.card_fixedPoints_modEq (f := σ) (p := r) (n := 1) (funext fun z => Subtype.ext (by rw [w, pow_one, ← o, pow_orderOf_eq_one]; simp [Function.End.one_def]))
-  obtain ⟨a, t⟩ := IsPGroup.iff_card.1 (g.to_subgroup f.ker)
-  obtain ⟨z, m⟩ : Nonempty (Function.fixedPoints σ) := Fintype.card_pos_iff.1 (Nat.pos_of_ne_zero fun q => ne ((Nat.prime_dvd_prime_iff_eq r1 hp.1).1 (r1.dvd_of_dvd_pow (n := a) (by rw [← t, Nat.card_eq_fintype_card]; exact Nat.modEq_zero_iff_dvd.1 (q ▸ u)))))
-  have := f2 (show y * z ∈ _ from inv_mul_eq_iff_eq_mul.1 (congrArg Subtype.val m))
-  rw [MonoidHom.mem_ker, map_mul, hy, show f z = 1 from z.2, mul_one] at this
-  exact one_ne_zero (α := ZMod p) this
 variable (Y : ClosedProPSurfaceGroup p)
 theorem proP_surfaceGroup : AbsoluteGrothendieck.SecondMomentDistributions.ProP p Y.Q := fun N o _ => Y.pro ⟨N, o⟩
 theorem exists_Cr_subset_of_isOpen {W : Set Y.Q} (o : IsOpen W) (m : 1 ∈ W) : ∃ N : Subgroup Y.Q, IsOpenCharacteristicSubgroup N ∧ (N : Set Y.Q) ⊆ W := by
@@ -119,7 +83,4 @@ theorem exists_surface_generators_dual_basis {U : Subgroup Y.Q} (o : IsOpen (U :
   obtain ⟨h, -, -, x, -, s⟩ := (SurfaceActionWeightCriterion.systemsCocyclesSecondHomology_holds p Y U).1 o
   exact (exists_dual_basis_of_isProPSurfaceGroup Y o s).elim fun l b => ⟨h, x, l, s, b⟩
 variable {Y}
-theorem trace_conj_of_isOpenInvariant {U : Subgroup Y.Q} {k s : MulAut Y.Q} (c : Continuous k) (d : Continuous s) (e : IsOpenInvariant k U) (f : IsOpenInvariant s U) : tr p (s * k * s⁻¹) U = tr p k U := by
-  obtain ⟨h, x, l, -, b⟩ := exists_surface_generators_dual_basis Y e.1
-  rw [b.tr ((d.comp c).comp (continuous_inv_mulAut_of_t2 d)) ((f.mul e).mul f.inv), b.tr c e, b.mul (k := s * k) (d.comp c) (f.mul e), Matrix.trace_mul_comm, ← b.mul (continuous_inv_mulAut_of_t2 d) f.inv, inv_mul_cancel_left]
 end ProPGrothendieck.SO.C

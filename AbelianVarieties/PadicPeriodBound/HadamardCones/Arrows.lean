@@ -22,14 +22,6 @@ theorem eq (h : Arr σ x y) : σ x ⊞₂ y = x ⊞₂ y := by
   rwa [h.iso.box, h.fix] at this
 theorem of_eq (i : Iso σ) (p : ip x y = 0) (f : σ y = y) (h : σ x ⊞₂ y = x ⊞₂ y) : Arr σ x y := ⟨i, p, f, by rw [i.box, f, h]⟩
 theorem congr (h : Arr σ x y) (i : Iso τ) (e : τ x = σ x) (f : τ y = y) : Arr τ x y := of_eq i h.perp f (e ▸ h.eq)
-theorem both (h : Arr σ x y) (k : Arr τ x y) (i : Iso ρ) (e : ∀ z, σ z = z → τ z = z → ρ z = z) : Arr ρ x y := ⟨i, h.perp, e _ h.fix k.fix, e _ h.sum k.sum⟩
-theorem survive (h : Arr σ x y) (f : σ y' = y') (p : Perp {x} {y, y'} ∨ Perp {y'} {x, y}) : Arr σ x (y ⊞₂ y') := by
-  have : x ⊞₂ (y ⊞₂ y') = (x ⊞₂ y) ⊞₂ y' ∧ ip x (y ⊞₂ y') = 0 := by
-    rcases p with p | p
-    · exact ⟨p.assoc.1, p.assoc.2.1⟩
-    · have q := (pair_comm x y ▸ p).assoc
-      exact ⟨by rw [box_comm x, box_comm y, ← q.1, box_comm, box_comm y], by rw [coneInner_comm, box_comm, q.2.2.1, coneInner_comm, h.perp]⟩
-  exact ⟨h.iso, this.2, by rw [h.iso.box, h.fix, f], by rw [this.1, h.iso.box, h.sum, f]⟩
 theorem add (h : Arr σ x y) (k : Arr σ x' y') (p : Perp {x, x'} {y, y'}) : Arr σ (x ⊞₂ x') (y ⊞₂ y') := ⟨h.iso,
   p _ ((cone_convexHull _).box (sub_co _ (by simp)) (sub_co _ (by simp))) _ ((cone_convexHull _).box (sub_co _ (by simp)) (sub_co _ (by simp))),
   by rw [h.iso.box, h.fix, k.fix], by rw [← p.four.2, h.iso.box, h.sum, k.sum]⟩
@@ -61,9 +53,6 @@ theorem drop (h : Arr σ x (y ⊞₂ w)) (k : E.Comm σ) (fr : E.Free w) (o : E.
   have s := k.fix h.iso h.sum
   rw [box_comm x, box_comm y, ← q.1, box_comm, fr.drop o (E.cone_fixedSet.box fy fx) q.2.1.ge, box_comm] at s
   exact ⟨h.iso, by rw [coneInner_comm, ← q.2.2.1, coneInner_comm, box_comm, h.perp], by simpa only [fr.drop o fy b] using k.fix h.iso h.fix, s⟩
-theorem drop_all (h : Arr σ x w) (k : E.Comm σ) (fr : E.Free w) (o : E.Pos w) (fx : x ∈ E.Fix) : σ x = x := by
-  have := k.fix h.iso h.sum
-  rwa [fr.drop o fx (h.perp.ge.trans_eq (coneInner_comm _ _))] at this
 theorem comp (h : Arr σ x y) (k : Arr τ y w) (sw : σ w = w) (tx : τ x = x) (i : Iso ρ) (e : ∀ z, σ z = z → τ z = z → ρ z = z)
     (m : E.Comm ρ) (fr : E.Free y) (o : E.Pos y) (fx : x ∈ E.Fix) (fw : w ∈ E.Fix) (p : ip x w = 0) : Arr ρ x w := by
   have P := fr.perp (B := {x, w}) (pair_subset fx fw) (by rintro _ (rfl | rfl); exacts [h.perp.ge.trans_eq (coneInner_comm _ _), k.perp.ge])
@@ -73,24 +62,9 @@ theorem comp (h : Arr σ x y) (k : Arr τ y w) (sw : σ w = w) (tx : τ x = x) (
   exact ⟨i, p, e _ sw k.fix, s⟩
 theorem red {σ' : Y → Y} (h : Arr σ x y) (s : Sh r) (i : Iso σ') (e : ∀ z, r (σ z) = σ' (r z)) (p : ip (r x) (r y) ≤ 0) :
     Arr σ' (r x) (r y) := ⟨i, p.antisymm (h.perp.ge.trans (s.inner_le_inner_map₂ x y)), by rw [← e, h.fix], by rw [← s.box (p.trans h.perp.ge), ← e, h.sum]⟩
-theorem pull {σ' : Y → Y} (h : Arr σ' (r x) (r y)) (s : IsoOn K r) (k : IsClosedUnderAddSmul K) (i : Iso σ) (a : x ∈ K) (b : y ∈ K) (a' : σ x ∈ K)
-    (f : σ y = y) (e : r (σ x) = σ' (r x)) : Arr σ x y := of_norm_sq_le_inner i (by rw [← s.cone_inner_map_map_of_mem k a b, h.perp]) f (by
-  rw [← s.cone_inner_map_map_of_mem k (k.box a b) a', s.box a b, e, h.inner_eq_norm_sq, s.nrm_eq k a])
 theorem O (h : Arr σ x' y) (e : x' ⊞₂ σ x' = x' ⊞₂ x) (p : Perp {x'} {x, y}) : nrm x' ^ 2 ≤ ip x y := by
   have a := coneInner_box_superadditive (x' ⊞₂ y) x' (σ x')
   rw [e, h.inner_eq_norm_sq, (p.mono (A' := {x', x'}) (B' := {y, x}) (by simp) (pair_comm _ _).le).four.1, coneInner_comm, inner_box_self₄, h.perp, coneInner_self] at a
   linarith [coneInner_comm x y]
 end Arr
-theorem O' (i : Iso σ) (f : σ (x ⊞₂ y) = x ⊞₂ y) (e : c ⊞₂ σ c = x' ⊞₂ y') (p : Perp {x, x', c} {y, y'}) :
-    2 * ip x c ≤ ip x x' + ip y y' := by
-  have a := coneInner_box_superadditive (x ⊞₂ y) c (σ c)
-  have b := i.cone_inner_map_map (x ⊞₂ y) c
-  have d := (p.symm.mono (A' := {y}) (B' := {x, c}) (by simp) (by simp [insert_subset_iff])).assoc.2.2.1
-  rw [e, (p.mono (A' := {x, x'}) (by simp [insert_subset_iff]) le_rfl).four.1] at a
-  rw [f] at b; rw [box_comm] at d; linarith
-theorem inner_nonneg_of_fixed_box (i : Iso σ) (f : σ (y ⊞₂ y') = y ⊞₂ y') (p : Perp {y'} {y, c}) (a : 0 ≤ ip y (σ c)) (b : 0 ≤ ip y' (σ c)) :
-    0 ≤ ip y c := by
-  rw [← p.assoc.2.2.1, box_comm, ← i.cone_inner_map_map, f, coneInner_comm]
-  linarith [coneInner_box_superadditive (σ c) y y', coneInner_comm y (σ c), coneInner_comm y' (σ c)]
-
 end HadamardCones

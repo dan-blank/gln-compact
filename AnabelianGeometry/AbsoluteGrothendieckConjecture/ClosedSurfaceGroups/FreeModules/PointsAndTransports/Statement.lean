@@ -36,49 +36,10 @@ end
 
 section
 
-namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Pn
-open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def TwistedCoboundarySolutionExists : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (L : Subfield z.G.CC) (x0 : z.G.CC)
-    (F : Polynomial z.G.CC) (hL : GaussFieldAbelConverse.GenOver z.G.FF L x0 F) (A : GaussFieldAbelConverse.GaussFieldArithmeticForm (z.G.ext hL))
-    (res : isometricAutFixing A.H →* A.U) (cc : RingAut z.G.CC → X.F), A.io = z.G.io → GaussFieldAbelConverse.IsRes A res → z.Grp A.U →
-    (∀ σ : isometricAutFixing A.H, cc σ.1 ∈ M.V) →
-    (∀ (σ τ : isometricAutFixing A.H) (u : X.H0), (u : padicInertiaSubgroup p) = res σ → cc (σ * τ).1 = cc σ.1 * X.ρ u (cc τ.1)) →
-    (∀ W : Subgroup X.F, IsOpen (W : Set X.F) →
-      factorsThroughFiniteQuotient A.H fun σ => (QuotientGroup.mk (cc σ.1) : X.F ⧸ W)) →
-    (∀ k, ∑ j, z.G.θ j * z.G.frm (z.c j) (fun i => z.G.hy (fun δ => M.ab (cc δ.1)) i k) = 0) →
-    ∃ x : z.G.CC, ∀ σ : isometricAutFixing A.H,
-      z.G.io (chi p ((res σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p)) * σ.1 x - x = - z.β (M.ab (cc σ.1))
-
-def KernelEigensectionExists : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (L : Subfield z.G.CC) (x0 : z.G.CC)
-    (F : Polynomial z.G.CC) (hL : GaussFieldAbelConverse.GenOver z.G.FF L x0 F) (A : GaussFieldAbelConverse.GaussFieldArithmeticForm (z.G.ext hL))
-    (res : isometricAutFixing A.H →* A.U) (cc : RingAut z.G.CC → X.F), A.io = z.G.io → GaussFieldAbelConverse.IsRes A res → z.Grp A.U →
-    (∀ σ : isometricAutFixing A.H, cc σ.1 ∈ M.V) →
-    (∀ (σ τ : isometricAutFixing A.H) (u : X.H0), (u : padicInertiaSubgroup p) = res σ → cc (σ * τ).1 = cc σ.1 * X.ρ u (cc τ.1)) →
-    (∀ W : Subgroup X.F, IsOpen (W : Set X.F) →
-      factorsThroughFiniteQuotient A.H fun σ => (QuotientGroup.mk (cc σ.1) : X.F ⧸ W)) →
-    z.G.hy (fun δ => M.ab (cc δ.1)) ≠ 0 →
-    (∀ k, ∑ j, z.G.θ j * z.G.frm (z.c j) (fun i => z.G.hy (fun δ => M.ab (cc δ.1)) i k) = 0) →
-    ∀ x : z.G.CC, (∀ σ : isometricAutFixing A.H,
-      z.G.io (chi p ((res σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p)) * σ.1 x - x = - z.β (M.ab (cc σ.1))) → z.RepresentsMarkedClass x
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Pn
-end
-
-section
-
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 Filter Topology
 noncomputable section
-
-section
-variable {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h R : ℕ}
-variable {p : ℕ} [Fact p.Prime]
-end
 
 variable (p : ℕ) [Fact p.Prime]
 
@@ -102,9 +63,6 @@ def BU : Prop := MarkedGroupDataExist p → EmbeddingStatement p → Restriction
   FunAuxiliaryStatement p → Cmp_Cut p → Tau_Cut p → ClassesEqOnTorsionTranslates p
 def StepBoundStatement : Prop := MarkedGroupDataExist p → FunAuxiliaryStatement p → SplittingProperty p → BaseChangeStatement p → ClassesOfPoint p → Cmp_Cut p → Iso_Cut p →
   Fox_Cut p → Eta_Cut p → StepProperties p
-
-def U_Top : Prop := MarkedGroupDataExist p → EmbeddingStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → FreeModuleSplittingOnSigma p → SplittingOnTorsionTranslates p → BaseChangeStatement p →
-  FunAuxiliaryStatement p → IndependenceStatement p → ClassesEqOnTorsionTranslates p
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
@@ -145,9 +103,6 @@ def TransportedAction : Prop := ∀ (X X1 : Ctx p) (M : Mod X) (M1 : Mod X1) (y 
           Φ.map (iA p) * T'.map (twistedSubstitutionCp p y.σ (latticeMapMatrix₂ p y.q))
 
 def TransportedActionReduction : Prop := galoisDataGivesSenOperator → SenCommutesTwistedEquivariantMap p → TransportedAction p
-def TransportInvariantsOfInputs : Prop := MarkedGroupDataExist p → FunAuxiliaryStatement p → RestrictionToSigmaRingHom p → SecAuxiliaryStatement p → ClassesOfPoint p → EtaExistsUnique p → EtaEmbeddingNaturality p →
-  TransportedAction p → TransportPreservesMultiplicity p
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.TransportRankOne
 end

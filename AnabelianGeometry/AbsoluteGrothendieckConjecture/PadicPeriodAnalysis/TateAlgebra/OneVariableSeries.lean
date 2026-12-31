@@ -8,9 +8,6 @@ noncomputable section
 
 variable {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]
 
-theorem coeff_fin_one_eq_apply (φ : MvPowerSeries (Fin 1) F) (t : Fin 1 →₀ ℕ) :
-    coeff t φ = φ t := rfl
-
 theorem fin_one_prod_one_pow (t : Fin 1 →₀ ℕ) : t.prod ((fun _ : Fin 1 => (1 : ℝ)) · ^ ·) = 1 := by
   simp [Finsupp.prod]
 

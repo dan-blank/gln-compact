@@ -40,9 +40,6 @@ theorem om_congr_of_isMaximal {d d' : Ideal (𝓞 K) → A} {I : Ideal (𝓞 K)}
 theorem idealExtension_map (f : A →* B) (d : Ideal (𝓞 K) → A) (I : Ideal (𝓞 K)) : om (fun q => f (d q)) I = f (om d I) := by
   simp only [om, map_multiset_prod, Multiset.map_map, Function.comp_def]
 
-theorem om_mul_fun (d d' : Ideal (𝓞 K) → A) (I : Ideal (𝓞 K)) : om (fun q => d q * d' q) I = om d I * om d' I := by
-  simp only [om, Multiset.prod_map_mul]
-
 theorem idealExtension_const_one (I : Ideal (𝓞 K)) : om (fun _ => (1 : A)) I = 1 := by simp [om]
 
 theorem idealExtension_mem_subgroup (d : Ideal (𝓞 K) → A) (H : Subgroup A) {I : Ideal (𝓞 K)} (h : ∀ q, q.IsMaximal → I ≤ q → d q ∈ H) : om d I ∈ H := by
@@ -93,7 +90,6 @@ theorem idealCoprime_span_of_dvd_sub_one {m : ℕ} {ν : 𝓞 K} (h0 : ν ≠ 0)
 end
 section
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω]
-theorem galoisRestrictScalars_apply (E : IntermediateField K Ω) (g : Ω ≃ₐ[E] Ω) (z : Ω) : rs E g z = g z := rfl
 theorem galoisRestrictScalars_smul (E : IntermediateField K Ω) (g : Ω ≃ₐ[E] Ω) (z : 𝓞 Ω) : rs E g • z = g • z := rfl
 theorem range_galoisRestrictScalars (E : IntermediateField K Ω) : (rs E).range = E.fixingSubgroup := by
   ext g

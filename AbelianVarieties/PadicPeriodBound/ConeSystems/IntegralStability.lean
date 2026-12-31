@@ -1,5 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.ConeSystems.ConeSystemLemmas
-import AbelianVarieties.PadicPeriodBound.JetGap.DefectHeightLoss
+import AbelianVarieties.PadicPeriodBound.JetGap.IntegralCoordinates
 import AbelianVarieties.PadicPeriodBound.JetGap.TorsionOfCuts
 
 open Filter Topology Matrix Fintype NumberField
@@ -86,9 +86,6 @@ theorem mul_blockMatrix_apply (t : Matrix κ (ι × β') K) (x y) : (t * bk q ι
 omit [Fintype β'] in
 theorem blockMatrix_mul₃ {β'' : Type} (q' : Matrix β β'' K) : bk (q * q') ι = bk q ι * bk q' ι := by
   ext x y; rw [block_matrix_mul_apply]; by_cases e : x.1 = y.1 <;> simp [bk, e, Matrix.mul_apply]
-omit [Fintype β'] in
-theorem act_blockMatrix_apply {W : Type} [AddCommGroup W] [Module K W] (x : ι × β → W) (y) : act W (bk q ι) x y = ∑ b, q y.2 b • x (y.1, b) := by
-  simp [act_apply, bk, Fintype.sum_prod_type, ite_smul]
 theorem blockMatrix_mul_projection (E : ι → Prop) : bk q ι * pj K (fun x : ι × β => E x.1) = pj K (fun x : ι × β' => E x.1) * bk q ι := by
   ext ⟨a', c⟩ ⟨a, b⟩
   rw [block_matrix_mul_apply, mul_blockMatrix_apply]

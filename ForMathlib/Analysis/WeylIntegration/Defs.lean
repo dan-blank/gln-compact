@@ -54,20 +54,6 @@ instance instCompactSpaceSuTorus (n : ℕ) : CompactSpace (suTorus n) := by
 instance instSecondCountableTopologySuTorus (n : ℕ) : SecondCountableTopology (suTorus n) :=
   TopologicalSpace.Subtype.secondCountableTopology (suTorus n : Set (Fin n → Circle))
 
-def suAngles {n : ℕ} (θ : Fin n → ℝ) : suTorus (n + 1) :=
-  ⟨Fin.snoc (α := fun _ => Circle) (fun i => Circle.exp (θ i)) (Circle.exp (-∑ i, θ i)), by
-    change ∏ i, _ = (1 : Circle)
-    rw [Fin.prod_univ_castSucc]
-    simp only [Fin.snoc_castSucc, Fin.snoc_last]
-    have h : ∏ i, Circle.exp (θ i) = Circle.exp (∑ i, θ i) := by
-      induction (Finset.univ : Finset (Fin n)) using Finset.induction_on with
-      | empty => simp
-      | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, Circle.exp_add, ih]
-    rw [h, ← Circle.exp_add, add_neg_cancel, Circle.exp_zero]⟩
-
-def eigenangles {n : ℕ} (U : unitaryGroup (Fin n) ℂ) (i : Fin n) : ℝ :=
-  (((U : Matrix (Fin n) (Fin n) ℂ).charpoly.roots.map Complex.arg).sort (· ≤ ·)).getD i 0
-
 abbrev Herm (n : ℕ) : Type := selfAdjoint (Matrix (Fin n) (Fin n) ℂ)
 
 def hermOfCoords {n : ℕ} (x : (Fin n → ℝ) × (LabelPair n → ℂ)) : Herm n :=
@@ -97,23 +83,11 @@ theorem Herm.isHermitian {n : ℕ} (H : Herm n) : (H : Matrix (Fin n) (Fin n) �
 def hermEigenvalues {n : ℕ} (H : Herm n) (i : Fin n) : ℝ :=
   (Herm.isHermitian H).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)
 
-def complexGaussian (v : ℝ≥0) : Measure ℂ :=
-  Measure.map (fun p : ℝ × ℝ => (⟨p.1, p.2⟩ : ℂ))
-    ((gaussianReal 0 (v / 2)).prod (gaussianReal 0 (v / 2)))
-
-def gue (n : ℕ) (v : ℝ≥0) : Measure (Herm n) :=
-  Measure.map hermOfCoords
-    ((Measure.pi fun _ : Fin n => gaussianReal 0 v).prod
-      (Measure.pi fun _ : LabelPair n => complexGaussian v))
-
 def alternant {n : ℕ} (k : Fin n → ℤ) (z : Fin n → ℂ) : ℂ := (of fun i j => z i ^ k j).det
 
 def delta (n : ℕ) (j : Fin n) : ℤ := (n : ℤ) - 1 - (j : ℕ)
 
 def schur {n : ℕ} (l : Fin n → ℤ) (z : Fin n → ℂ) : ℂ :=
   alternant (l + delta n) z / alternant (delta n) z
-
-def schurU {n : ℕ} (l : Fin n → ℤ) (U : unitaryGroup (Fin n) ℂ) : ℂ :=
-  schur l fun i => Complex.exp (eigenangles U i * Complex.I)
 
 end Science.WeylIntegration

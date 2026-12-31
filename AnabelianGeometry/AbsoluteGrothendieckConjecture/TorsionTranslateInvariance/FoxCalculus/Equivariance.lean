@@ -16,10 +16,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] {H0 : Subgroup (padicInertiaS
   {D : F → Fin R → padicIntMvPowerSeries p h} {U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p h)}
   {D' : F → Fin R' → padicIntMvPowerSeries p h'} {U' : padicInertiaSubgroup p → Matrix (Fin R') (Fin R') (padicIntMvPowerSeries p h')}
 
-theorem semilinear_mulVec_apply {N : ℕ} (act : OpenInertiaAction p h) (U : padicInertiaSubgroup p → Matrix (Fin N) (Fin N) (padicIntMvPowerSeries p h))
-    (σ : padicInertiaSubgroup p) (x : Fin N → padicIntMvPowerSeries p h) (r : Fin N) :
-    auxiliaryActionDatum p act U σ x r = ∑ s, U σ r s * openActionSubst p act σ (x s) := rfl
-
 theorem foxMatrix_intertwines (hF : IsFoxDerivationMatrix (R := R) (m := 0) p ρ V V act ab b Fin.elim0 D U)
     (hF' : IsFoxDerivationMatrix (R := R') (m := 0) p ρ V' V' act' ab' b' Fin.elim0 D' U') (hP' : Pair p ρ V' act' ab')
     (hle : V' ≤ V) (M : Fin h' → Fin h → ℤ_[p])

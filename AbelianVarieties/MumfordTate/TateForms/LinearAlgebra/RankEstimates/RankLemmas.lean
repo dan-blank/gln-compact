@@ -129,15 +129,6 @@ theorem rank_functionMatrix_of_injective {e : ι → κ} (h : Function.Injective
     simp [h.eq_iff, eq_comm]
   calc card ι = (1 : Matrix ι ι k).rank := (Matrix.rank_one).symm
     _ ≤ _ := by rw [← h1]; exact Matrix.rank_mul_le_right _ _
-theorem rk_cols (A : Matrix κ ι k) (s : Finset ι) (h : ∀ a, ∀ b ∉ s, A a b = 0) : A.rank ≤ s.card := by
-  rw [← Matrix.rank_transpose]
-  refine Matrix.rank_le_card_of_support_subset _ s ?_
-  intro b hb
-  by_contra hbs
-  apply hb
-  funext a
-  exact h a b hbs
-
 theorem matrix_rank_sub_le_add (A B : Matrix κ ι k) : (A - B).rank ≤ A.rank + B.rank := by
   rw [sub_eq_add_neg]
   refine (rk_add _ _).trans ?_

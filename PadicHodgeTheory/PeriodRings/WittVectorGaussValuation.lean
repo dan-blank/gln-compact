@@ -200,10 +200,4 @@ theorem gaussValuation_ne_zero {x : 𝕎 O} (hx : x ≠ 0) : gaussValuation hv �
   simpa [gaussTerm, teichmullerCoeff, ρ.2.1.ne', map_eq_zero_iff _ hv.hom_inj] using
     (gaussTerm_le hv ρ x n).trans h.le
 
-theorem gaussValuation_mono {ρ₁ ρ₂ : Set.Ioo (0 : ℝ≥0) 1} (h : ρ₁ ≤ ρ₂) (x : 𝕎 O) :
-    gaussValuation hv ρ₁ x ≤ gaussValuation hv ρ₂ x := by
-  refine (gaussValuation_le_iff hv ρ₁).2 fun n ↦ le_trans ?_ (gaussTerm_le hv ρ₂ x n)
-  unfold gaussTerm
-  gcongr
-
 end WittGaussValuation

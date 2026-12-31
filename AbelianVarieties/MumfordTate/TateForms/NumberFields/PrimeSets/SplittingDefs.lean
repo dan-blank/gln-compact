@@ -30,8 +30,6 @@ structure Spl (V : Vals G) : Type 1 where
   surj : Function.Surjective res
   fix : ∀ s, V.r s = 1 → s Complex.I = Complex.I → res s = 1
 attribute [instance] Spl.fld Spl.nf Spl.gal
-def Spl.Fr {V : Vals G} (S : Spl V) (p : ℕ) (I : Ideal (𝓞 S.L)) (s : ℂ ≃+* ℂ) : Prop :=
-  ∀ x y : 𝓞 S.L, S.ι y = s (S.ι x) → y - x ^ p ∈ I
 def rkI {R ι κ : Type} [CommRing R] [Fintype ι] (I : Ideal R) (A : Matrix κ ι R) : ℕ := (A.map (Ideal.Quotient.mk I)).rank
 
 end MumfordTateTateForms.N

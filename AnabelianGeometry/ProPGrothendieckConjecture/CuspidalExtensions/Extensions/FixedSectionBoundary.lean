@@ -30,8 +30,6 @@ def sectionCongr (j : ℕ) (s s' : F →* Q) : Prop := ∀ f, s f * (s' f)⁻¹ 
 def sectionDiff (j : ℕ) (s s' : F →* Q) : F → TestFunctionFunctional p (Fin j → F) := fun f => Γ.pr j (s f * (s' f)⁻¹)
 variable {Γ} {j : ℕ} {s s' s'' : F →* Q}
 omit [TopologicalSpace Q] in
-theorem sectionCongr_refl : sectionCongr Γ j s s := fun f => by simp [one_mem]
-omit [TopologicalSpace Q] in
 theorem sectionCongr_symm (h : sectionCongr Γ j s s') : sectionCongr Γ j s' s := fun f => by simpa using inv_mem (h f)
 omit [TopologicalSpace Q] in
 theorem sectionCongr_trans (h : sectionCongr Γ j s s') (h' : sectionCongr Γ j s' s'') : sectionCongr Γ j s s'' := fun f => by
@@ -123,14 +121,6 @@ theorem mem_H_succ_of_sectionCongr [Pf F] (hCI : NoInvariantFunctional) (S : Pro
     have h3 := (Γ.ms _ _ hj).1 k (φ - LocallyConstant.const _ (φ 1)) (LocallyConstant.const _ (φ 1))
     rw [sub_add_cancel, Γ.co _ _ hj, add_zero] at h3
     exact h3.trans h2
-theorem isMeasureCoboundary_sub {o o' : F → TestFunctionFunctional p (Fin j → F)} (h : IsMeasureCoboundary₂ o) (h' : IsMeasureCoboundary₂ o') : IsMeasureCoboundary₂ (o - o') := by
-  obtain ⟨m, ⟨⟨a1, a2⟩, a3⟩, a4⟩ := h
-  obtain ⟨m', ⟨⟨b1, b2⟩, b3⟩, b4⟩ := h'
-  refine ⟨m - m', ⟨⟨fun k φ ψ => ?_, fun k k' θ φ ψ hT => ?_⟩, fun k r => ?_⟩, fun x k φ ψ hT => ?_⟩
-  · simp only [Pi.sub_apply, a1, b1]; ring
-  · simp only [Pi.sub_apply, a2 k k' θ φ ψ hT, b2 k k' θ φ ψ hT, map_sub]
-  · simp [a3, b3]
-  · simp only [Pi.sub_apply, a4 x k φ ψ hT, b4 x k φ ψ hT]; ring
 theorem isMeasureCoboundary_sectionDiff_of_fixed [Pf F] (hCI : NoInvariantFunctional) (S : ProPSurfaceGroup p g n F) (hy : 2 < 2 * g + n) (h1 : isInnerSection la ac s) {b b' : Q} (e1 : la b = la b') (e2 : ac b = ac b')
     (hb' : sectionConjAction ac b' s = s) (h : sectionCongr Γ (j + 1) (sectionConjAction ac b s) s) : IsMeasureCoboundary₂ (sectionDiff Γ (j + 1) (sectionConjAction ac b s) s) := by
   have e : sectionConjAction ac b s = sectionConjAction ac (b * b'⁻¹) s := by

@@ -48,7 +48,6 @@ variable (H : Tendsto b.H₀ b.U atTop)
 include H
 theorem related_iff_modular_and_eq (T : Til a' a r) : TwoSidesRelated S y y' ↔ S.Mod a y ∧ uP S a' r y = y' := and_congr_right fun m => by
   rw [(vw H S V).full a _ _ _ y (congrFun (upM_eq (blk R a r))) (up_iff.2 T) m]
-theorem TwoSidesRelated.refl (m : S.Mod a y) : TwoSidesRelated S y y := ⟨m, value_eq_self_of_modular (c := false) H m⟩
 theorem TwoSidesRelated.mod (h : TwoSidesRelated S y y') (T : Til a' a r) : S.Mod a' y' := ((related_iff_modular_and_eq H T).1 h).2 ▸ ((vw H S V).up a' a r (JetModuleFamily R a) y (up_iff.2 T) h.1).1
 theorem TwoSidesRelated.vl (h : TwoSidesRelated S y y') (T : Til a' a r) (ψ : PolynomialModuleFamily R V μ) : S.vl a' ψ y' = S.vl a ψ y := ((related_iff_modular_and_eq H T).1 h).2 ▸ ((vw H S V).up a' a r ψ y (up_iff.2 T) h.1).2
 theorem TwoSidesRelated.two {x : S.X (ι.mul e.ix)} (h : TwoSidesRelated S x y) (h' : TwoSidesRelated S x y') (T : Til a e r) : TwoSidesRelated S y y' := ⟨h.mod H T, (h.vl H T _).trans h'.2⟩

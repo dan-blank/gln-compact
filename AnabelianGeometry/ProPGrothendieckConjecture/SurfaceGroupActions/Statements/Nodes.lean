@@ -19,12 +19,9 @@ variable (p : ℕ) [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] (a b
 def HasOpenImageGenusOne : Prop := ∃ N : ℕ, ∀ v w : Fin 1 → Q, (∀ l m : Q →* Multiplicative ℤ_[p], Continuous l → Continuous m → om p v w l m = om p a b l m) →
   (∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ i, (p : ℤ_[p]) ^ N ∣ (l (v i / a i)).toAdd ∧ (p : ℤ_[p]) ^ N ∣ (l (w i / b i)).toAdd) →
   ∃ e ∈ G, ∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ i, l (e (a i)) = l (v i) ∧ l (e (b i)) = l (w i)
-def Tr (e : Q → Q) : Prop := ∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ y, l (e y) = l y
 variable {p}
 def IsLoopNormalizedCocycle (n : ℕ) (ψ : Q →* ℂ_[p]) (c : Q → ℂ_[p]) : Prop := Continuous ψ ∧ (∀ y, ψ y ^ p ^ n = 1) ∧ Continuous c ∧ c (rel a b) = 1 ∧ ∀ y z, c (y * z) = c y + ψ y * c z
 variable (p)
-def AgreeingCharactersOneClass (n : ℕ) : Prop := ∃ (y : Q) (l : Q →* Multiplicative ℤ_[p]), Continuous l ∧ (l y).toAdd = 1 ∧ ∀ (ψ ψ' : Q →* ℂ_[p]) c c', IsLoopNormalizedCocycle a b n ψ c → IsLoopNormalizedCocycle a b n ψ' c' → ψ y = ψ' y → ψ y ≠ 1 →
-  ∀ e ∈ G, Tr p e → ∀ z z', (c (e z) - c z) * (ψ' z' - 1) = (c' (e z') - c' z') * (ψ z - 1)
 end
 structure OnePunctureMarking {p : ℕ} [Fact p.Prime] (X : Fr p) where
   B : Fr p
@@ -122,22 +119,4 @@ def WeightsAtPoint : Prop := A2 fun p _ Q _ _ _ a b u => ∀ (Γ E : Type) [Grou
   r (B : Subgroup Γ) In (j : Q →* E) (π : E →* Γ) (κ : E →* MulAut Q), isBasePointData r B In → Continuous j → Function.Injective j → Continuous π → Function.Surjective π → π.ker = j.range →
   (∀ e q, j (κ e q) = e * j q * e⁻¹) → (∀ e, In (π e) → ∃ q, κ e = MulAut.conj q) → (∀ e, ∃ q, κ e (rel a b) = q * u (.ofAdd (padicCyclotomicChar (r (π e)) : ℤ_[p]ˣ)) * q⁻¹) →
   HasOpenImageGenusOne p a b (κ '' {e | r (π e) = 1}) → HasWeightsZeroOneAlong p (fun e => κ e) (r ∘ π) (π ⁻¹' B)
-def IsOneLoop {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (x : Q) (G : Set (MulAut Q)) : Prop := ∃ y t : Q, (Subgroup.closure {y, t}).topologicalClosure = ⊤ ∧
-  ∀ D, D = (Subgroup.closure {y, t * y * t⁻¹}).topologicalClosure → x ∈ D ∧ ∀ e ∈ G, e x ∈ Cyc x → ∀ d ∈ D, e d ∈ D
-def CurveOrNode : Prop := A4 fun p _ _ _ _ _ _ _ _ g n _ _ x _ r κ => g = 1 → n = 1 → ∀ c, IsOneLoop (x c) (Set.range κ) ∨ ∃ k : IntermediateField ℚ_[p] (PadicAlgCl p), FiniteDimensional ℚ_[p] k ∧ k.fixingSubgroup = r.range ∧
-  SurfaceActionLimitTower.IsHyperbolicCurveOuterAction p {p} (insert {1} {S | ∃ c q, S = Cyc (q * x c * q⁻¹)}) fun (σ : PadicAlgCl p ≃ₐ[k] PadicAlgCl p) c => ∃ e, ⇑σ = r e ∧ c = κ e
-def NonSplitPoint : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → MarkedLine.ForallCurvesOverPadicFields p fun _ Ω _ _ _ F D _ => ∀ (U : OpenSubgroup (Ω ≃ₐ[F] Ω)) (I : Type) [Finite I] (c : I → U → PadicAlgCl p),
-  (∀ i, Continuous (c i) ∧ FiniteDimensional ℚ_[p] (Submodule.span ℚ_[p] (Set.range (c i))) ∧ (∀ s t, c i (s * t) = c i s + (ProPGrothendieck.ck p s.1 : ℚ_[p]) • c i t) ∧
-    (∀ V, SurfaceActionLimitTower.LiesOverPointOutsideDivisor D V → ∀ s : U, (∀ y ∈ V, V.valuation (s.1 y - y) < 1) → c i s = 0) ∧ ∃ s : U, s.1 ∈ ProPGrothendieck.Ge F ∧ c i s ≠ 0) →
-  ∃ V, SurfaceActionLimitTower.LiesOverPointOutsideDivisor D V ∧ ∀ i a, ∃ s : U, (∀ y, s.1 y ∈ V ↔ y ∈ V) ∧ c i s ≠ ((ProPGrothendieck.ck p s.1 : ℚ_[p]) - 1) • a
-def NodesAtAllPoints : Prop := A2 fun p _ Q _ _ _ a b u => MarkedLine.ForallCurvesOverPadicFields p fun _ Ω _ _ _ F D _ => ∀ (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] (π : E →* (Ω ≃ₐ[F] Ω)) (κ : E →* MulAut Q) n,
-  Continuous π → Function.Surjective π → (Continuous fun z : E × Q => κ z.1 z.2) → (∀ e, κ e (rel a b) = u (.ofAdd (ProPGrothendieck.ck p (π e)))) →
-  (∀ V, SurfaceActionLimitTower.LiesOverPointOutsideDivisor D V → IsOneLoop (rel a b) (κ '' {e | ∀ y, π e y ∈ V ↔ y ∈ V}) ∧ ∀ e, (∀ y ∈ V, V.valuation (π e y - y) < 1) → ∃ s, κ e = MulAut.conj (u s)) → AgreeingCharactersOneClass p a b (κ '' {e | π e ∈ ProPGrothendieck.Ge F}) n
-def A5 (T : ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q], (_ _ : Fin 1 → Q) → Set (MulAut Q) → Prop → Prop) : Prop := A2 fun p _ Q _ _ _ a b _ => ∀ (G : Subgroup (MulAut Q))
-  (ch : Q →* PS p Unit) (c : Q → PS p Unit), (∀ e ∈ G, Continuous e ∧ e (rel a b) = rel a b) → HasOpenImageGenusOne p a b G → (∀ I, (Continuous fun y => ch y I) ∧ Continuous fun y => c y I) → ch (a 0) = 1 + MvPowerSeries.X () →
-    ch (b 0) = 1 → c (a 0) = 0 → c (b 0) = 1 → (∀ y z, c (y * z) = c y + ch y * c z) → T p Q a b G (∀ e ∈ G, Tr p e → ∃ k : ℂ_[p], c (e (a 0)) = k • MvPowerSeries.X () ^ 2)
-def P1 : Prop := A5 fun p _ _ _ _ a b G h => (∀ n, AgreeingCharactersOneClass p a b G n) → h
-def P2 : Prop := A5 fun _ _ _ _ _ _ _ _ h => ¬ h
-def OfE : Prop := (LeadingTermCalculus → LineCharactersExist → LA → N0) ∧ (LeadingTermCalculus → N0 → N1) ∧ (LeadingTermCalculus → SymplecticMovesLeadingTerms → N1 → C5) ∧ (LeadingTermCalculus → TwoMinorsCriterion ∧ (TwoMinorsCriterion → MarkedLeadingTerms ∧ MarkedFamilyIdentityPrinciple)) ∧ (C4 → C5 → MarkedLeadingTerms → MarkedFamilyIdentityPrinciple → GoodMarkedFamilyExists) ∧ (MarkedFamilyOperatorStatement → GoodMarkedFamilyExists → OperatorFiniteImageCondition) ∧ (GoodMarkedFamilyExists → LF → InducedFamilyExtraLine → MarkedLargeOrbits) ∧ (LeadingTermCalculus → ChangeOfCentre → LA → N1 → NP) ∧
-  (LeadingTermCalculus → IndependentFormsCriterion) ∧ (LineCharactersExist → NP → IndependentFormsCriterion → MarkedSubgroupExists) ∧ (I0 → I1) ∧ (MarkedSubgroupExists → I0 → I1 → MarkedIntegralWeights) ∧ (OperatorFiniteImageCondition → MarkedIntegralWeights → WW) ∧ (CuspLoopProperties → MarkedLargeOrbits → WW → WeightsAtPoint) ∧ (CuspLoopProperties → NonSplitPoint → NodesAtAllPoints) ∧ (LA → P2) ∧ (CuspLoopProperties → WeightsAtPoint → CurveOrNode → NodesAtAllPoints → P1 → P2 → SurfaceActionLimitTower.HyperbolicOneFibreCriterion → SurfaceActionLimitTower.FLe)
 end ProPGrothendieck.SurfaceGroupOuterActions.K.E

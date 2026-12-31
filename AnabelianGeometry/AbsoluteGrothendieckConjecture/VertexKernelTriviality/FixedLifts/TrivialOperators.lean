@@ -20,16 +20,6 @@ theorem trivialOperator_mul (ok : a.Ok) (h : a.Tr B M e) (h' : a.Tr B M e') : a.
   rw [map_mul, map_inv, mul_assoc, inv_mul_cancel_left] at this
   rw [map_mul, MulAut.mul_apply]
   exact this
-theorem trivialOperator_inv (ok : a.Ok) (h : a.Tr B M e) : a.Tr B M e⁻¹ := by
-  refine ⟨operator_inv_preserves h.1, fun v => ?_, fun d => ?_, fun f hf => ?_⟩
-  · have := vertexOperator_inv_apply_apply ok h.1 v
-    rwa [h.2.1] at this
-  · have := dartOperator_inv_apply_apply ok h.1 d
-    rwa [h.2.2.1] at this
-  · refine (h.1 _).1 ?_
-    have := M.inv_mem (h.2.2.2 f hf)
-    rw [map_mul, map_inv, map_inv, MulAut.apply_inv_self]
-    rwa [mul_inv_rev, inv_inv] at this
 theorem trivialOperator_pow (ok : a.Ok) (h : a.Tr B M e) (i : ℕ) : a.Tr B M (e ^ i) := by
   induction i with
   | zero => rw [pow_zero]; exact trivialOperator_one ok B M
@@ -65,9 +55,6 @@ theorem preserves_vertexKernel_of_fixed (ok : a.Ok) (h : PreservesSubgroup (a.κ
     rwa [hv] at h1
 theorem preserves_vertexKernel_inf_of_fixed (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) (h' : PreservesSubgroup (a.κ e) A) {v : (S.X M).V} (hv : a.ev M e v = v) :
     PreservesSubgroup (a.κ e) ((S.X M).K v ⊓ (A : Subgroup F)) := fun f : F => and_congr (preserves_vertexKernel_of_fixed ok h hv f) (h' f)
-theorem commutator_le_vertexKernel_of_fixed (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) {v : (S.X M).V} (hv : a.ev M e v = v) {L : Subgroup F}
-    (hL : L ≤ (S.X M).K v) : CmA L (a.κ e) ≤ (S.X M).K v := autCommutator_le_of_forall_mem fun k hk =>
-  Subgroup.mul_mem _ (hL hk) (Subgroup.inv_mem _ ((preserves_vertexKernel_of_fixed ok h hv k).2 (hL hk)))
 theorem kernelCommutator_le_vertexKernel_inf {p g : ℕ} (hX : (S.X M).IsAdmissibleLevelGraph p (nil F) g) (ok : a.Ok) (hA : M ≤ A) (h : PreservesSubgroup (a.κ e) M)
     (h' : PreservesSubgroup (a.κ e) A) {v : (S.X M).V} (hv : a.ev M e v = v) :
     Cv a A M e v ≤ (S.X M).K v ⊓ (A : Subgroup F) :=

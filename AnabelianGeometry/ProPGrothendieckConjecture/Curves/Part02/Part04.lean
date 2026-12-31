@@ -96,8 +96,6 @@ def c2m (k : ℕ) : T.KK := if k = 0 then m else D (u k) / u k
 variable {T v D x ζ τ T₀ m u}
 theorem mem_iff_pow_dvd {d : Y.Q} {k : ℕ} : d ∈ CyclicTowerLevel τ k ↔ (p : ℤ_[p]) ^ k ∣ (τ d).toAdd := Ideal.mem_span_singleton
 theorem c2_o0 : CyclicTowerLevel τ 0 = ⊤ := eq_top_iff.2 fun d _ => mem_iff_pow_dvd.2 (by simp)
-theorem c2_top (k : ℕ) : fx (Qb p) T.af ⊤ ≤ fx (Qb p) T.af (CyclicTowerLevel τ k) := fun z h => (tower_mem_fixedField_iff T _ z).2 fun d _ => (tower_mem_fixedField_iff T _ z).1 h d trivial
-theorem c2_mono (k : ℕ) : fx (Qb p) T.af (CyclicTowerLevel τ k) ≤ fx (Qb p) T.af (CyclicTowerLevel τ (k + 1)) := fun z h => (tower_mem_fixedField_iff T _ z).2 fun d o => (tower_mem_fixedField_iff T _ z).1 h d (mem_iff_pow_dvd.2 ((pow_dvd_pow _ k.le_succ).trans (mem_iff_pow_dvd.1 o)))
 theorem conj_mem_levelSubgroup₄ {d : Y.Q} {k : ℕ} (h : d ∈ CyclicTowerLevel τ k) (g : Y.Q) : g⁻¹ * d * g ∈ CyclicTowerLevel τ k := mem_iff_pow_dvd.2 (by simpa using mem_iff_pow_dvd.1 h)
 theorem levelForm_succ_eq_logDeriv₂ (k : ℕ) : c2m T D m u (k + 1) = D (u (k + 1)) / u (k + 1) := if_neg k.succ_ne_zero
 variable (H : c2H T v D x ζ τ T₀ m u)
@@ -115,8 +113,6 @@ theorem zeta_add_pow_prime_pow₂ (k j : ℕ) : ζ (k + j) ^ p ^ j = ζ k := by
 theorem levelParameter_mem_fixedField (k : ℕ) : u k ∈ fx (Qb p) T.af (CyclicTowerLevel τ k) := (tower_mem_fixedField_iff T _ _).2 fun d o => (g2_kf H.hz (H.hu k).1 ⟨d, trivial⟩).2 (mem_iff_pow_dvd.1 o)
 theorem c2_quo {O : Subgroup Y.Q} {e : O →* Multiplicative ℤ_[p]} {k : ℕ} {y y' : T.KK} (h : Km T ζ e k y) (h' : Km T ζ e k y') : y / y' ∈ fx (Qb p) T.af O := (tower_mem_fixedField_iff T _ _).2 fun d o => by
   rw [map_div₀, h.2 ⟨d, o⟩, h'.2 ⟨d, o⟩, Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((map_ne_zero _).2 (pow_ne_zero _ ((H.hz k).1.ne_zero (pow_ne_zero _ hp.1.ne_zero))))]
-theorem kummer_pow_mem_fixedField₂ {O : Subgroup Y.Q} {e : O →* Multiplicative ℤ_[p]} {k : ℕ} {y : T.KK} (h : Km T ζ e k y) : y ^ p ^ k ∈ fx (Qb p) T.af O := (tower_mem_fixedField_iff T _ _).2 fun d o => by
-  rw [map_pow, h.2 ⟨d, o⟩, smul_pow, pow_right_comm, (H.hz k).1.1, one_pow, one_smul]
 theorem c2_rel (k j : ℕ) : ∃ g ∈ fx (Qb p) T.af ⊤, v g = 1 ∧ u k = g * u (k + j) ^ p ^ j ∧ v (p ^ j * (D (u (k + j)) / u (k + j)) - D (u k) / u k) ≤ 1 := by
   have h := c2_quo H (isKummerRoot_pow_prime_pow H.hz (H.hu k).1 j) (isKummerRoot_pow H.hz (H.hu (k + j)).1 (p ^ j))
   have u0 := pow_ne_zero (p ^ j) (H.hu (k + j)).1.1
@@ -140,24 +136,8 @@ theorem val_pow_mul_levelForm_sub_lt_one (k : ℕ) : v (p ^ k * c2m T D m u k - 
     rw [levelForm_succ_eq_logDeriv₂, v.map_sub, pow_add _ (k + 1), mul_div_assoc, mul_assoc, ← mul_sub, mul_comm, pow_succ]
     exact abv_mul_lt_one e (abv_mul_lt_one (st_p1 (val_prime_lt_one H).le _) (val_prime_lt_one H))
 theorem c2_v1 (k : ℕ) : v p ^ k * v (c2m T D m u k) = 1 := by rw [← map_pow, ← map_mul]; exact g2_one H.hv (val_pow_mul_levelForm_sub_lt_one H k) H.lg.1
-theorem c2_m0 (k : ℕ) : c2m T D m u k ≠ 0 := fun e => by simpa [e] using c2_v1 H k
 theorem c2_v2 (k : ℕ) : v (p * c2m T D m u (k + 1)) = v (c2m T D m u k) :=
   mul_left_cancel₀ (pow_ne_zero k (c2_p0 H)) (by rw [map_mul, ← mul_assoc, ← pow_succ, c2_v1 H, c2_v1 H])
-theorem c2_v3 (k : ℕ) {a : T.KK} (h : v a ≤ 1) : v (a / c2m T D m u (k + 1)) ≤ v p := by
-  rw [div_eq_mul_inv]; refine st_mul h ?_
-  rw [map_inv₀, ← eq_inv_of_mul_eq_one_left (c2_v1 H _), pow_succ]
-  exact mul_le_of_le_one_left (v.nonneg _) (pow_le_one₀ (v.nonneg _) (val_prime_lt_one H).le)
-theorem mem_fixedField_of_functionCondition {m' : T.KK} (h : TowerFunctionCondition T v D m') : m' ∈ fx (Qb p) T.af ⊤ := by
-  obtain ⟨h, y, h1, rfl⟩ := h
-  rw [mul_div_assoc, ← g2_dp D (by rintro rfl; simp at h)]
-  exact div_mem (H.sm.2.2.2.2 _ h1).1 h1
-theorem levelForm_mem_fixedField_top₂ (k : ℕ) : c2m T D m u k ∈ fx (Qb p) T.af ⊤ := by
-  cases k with
-  | zero => exact mem_fixedField_of_functionCondition H H.lg
-  | succ k =>
-    have h := kummer_pow_mem_fixedField₂ H (H.hu (k + 1)).1
-    have := div_mem (div_mem (H.sm.2.2.2.2 _ h).1 h) (_root_.natCast_mem _ (p ^ (k + 1)))
-    rwa [g2_dp D (H.hu _).1.1, mul_div_cancel_left₀ _ (by rw [Nat.cast_pow]; exact pow_ne_zero _ (v.ne_zero_iff.1 (c2_p0 H)))] at this
 theorem c2_sup (k : ℕ) : Subgroup.zpowers (T₀ ^ p ^ k) ⊔ CyclicTowerLevel τ (k + 1) = CyclicTowerLevel τ k := by
   refine le_antisymm (sup_le (Subgroup.zpowers_le.2 (mem_iff_pow_dvd.2 (by rw [toAdd_map_generator_pow H, Nat.cast_pow]))) fun d o => mem_iff_pow_dvd.2 ((pow_dvd_pow _ k.le_succ).trans (mem_iff_pow_dvd.1 o))) fun d o => ?_
   obtain ⟨t, ht⟩ := mem_iff_pow_dvd.1 o
@@ -185,18 +165,5 @@ theorem c2_st {k : ℕ} {s : T.KK} (h : IsSmoothWithCoordinate v D (fx _ T.af (C
   obtain ⟨a1, -, -, a2⟩ := y_ST p T.KK v D _ Y.odd H.hv H.hc (ζ 1) 1 _ (u (k + 1)) (u (k + 1) - 1) σ _ _
     ⟨hζ, (g2_nz hζ).1.trans_eq norm_one.symm, norm_one.le, s3, by simp, by simp, c2_a1 H k⟩ e4.symm rfl
   exact ⟨a1, fun a ha => ⟨(a2 a ha).1, by have := (a2 a ha).2.1; rwa [norm_one, mul_one] at this⟩⟩
-theorem exists_parameter_val_deriv_eq_val_levelForm (k : ℕ) : ∃ s, IsSmoothWithCoordinate v D (fx _ T.af (CyclicTowerLevel τ k)) s ∧ v (D s) = v (c2m T D m u k) := by
-  induction k with
-  | zero => exact ⟨x, c2_o0 (τ := τ) ▸ H.sm, by rw [H.dx, v.map_one]; exact H.lg.1.symm⟩
-  | succ k ih =>
-    obtain ⟨s, h, h'⟩ := ih
-    exact ⟨_, (c2_st H h h').1, by rw [levelForm_succ_eq_logDeriv₂, map_sub, D.map_one_eq_zero, sub_zero, map_div₀, (H.hu _).2, div_one]⟩
-theorem c2_th (k : ℕ) : ∀ a ∈ fx (Qb p) T.af (CyclicTowerLevel τ k), D a / c2m T D m u k ∈ fx (Qb p) T.af (CyclicTowerLevel τ k) ∧ v (D a / c2m T D m u k) ≤ v a := fun a ha => by
-  obtain ⟨s, h, h'⟩ := exists_parameter_val_deriv_eq_val_levelForm H k
-  exact ⟨div_mem (h.2.2.2.2 a ha).1 (c2_top k (levelForm_mem_fixedField_top₂ H k)), abv_div_le_of_le_mul (v.nonneg _) (h' ▸ (h.2.2.2.2 a ha).2)⟩
-theorem c2_dec (k : ℕ) : ∀ a ∈ fx (Qb p) T.af (CyclicTowerLevel τ (k + 1)),
-    (∃ b : Fin p → fx (Qb p) T.af (CyclicTowerLevel τ k), a = ∑ i, (b i).1 * (u (k + 1) - 1) ^ i.1 ∧ ∀ i, v (b i) ≤ v a) ∧ v (T.af (T₀ ^ p ^ k) a - a) ≤ ‖ζ 1 - 1‖ * v a := by
-  obtain ⟨s, h, h'⟩ := exists_parameter_val_deriv_eq_val_levelForm H k
-  exact (c2_st H h h').2
 end
 end ProPGrothendieck.CurveTowers.C

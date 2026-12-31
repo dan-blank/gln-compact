@@ -29,15 +29,8 @@ theorem graphFixingElements_holds : E1_Cut p := FaithfulTowerSystems.graphFixing
 theorem vertexCurve_holds : Vtx_Cut p :=
   VertexCurve₂.vertexCurve_of_surfaceGroupLocal procyclicGeneratorLifting_holds (graphFixingElements_holds p) (ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_End p) (ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_Full p) ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_Fr ProfiniteSurfaceGroupLocal.perfectnessStatement_holds
 theorem nodal_typeTheorem_holds : TypeTheorem p := GraphOfGroupsLevels.typeTheorem_of_generators p CurveGroupType.curveGroup_typeTheorem_holds CurveFundamentalGroupGenerators.fundamentalGroupExists_holds CurveFundamentalGroupGenerators.padicAlgClCardContinuum_holds
-theorem baseLevel_holds : Base_Cut p := NodalLevelChain.baseLevel_of_malnormality (ProfiniteSurfaceGroupLocal.malnormality_holds p)
-theorem higherLevel_holds : Up_Cut p := NodalLevelChain.higherLevel_statement
-theorem levelFields_holds : LevelFieldsStatement p := NodalLevelChain.levelFields_statement
-theorem levelGroups_holds : LevelGroupsStatement p := LevelGroups.levelGroups_statement p
 theorem nodalTheoremProfinite_of_chainOfLevels (h : ChainStatement p) : NodalTheoremProfinite p :=
   GraphOfGroupsLevels.nodalTheoremProfinite_of_chain h (nodal_typeTheorem_holds p) ProfiniteSurfaceGroupLocal.curve_group_quotient_holds ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_Fr (chainLimit_holds p) (rootedMaximalTree_holds p) (treeMatching_holds p) (homomorphismCount_holds p)
     (treeRelations_holds p) surfaceVertexGroups_holds (graphFixingElements_holds p) (vertexCurve_holds p)
 theorem chainOfLevels_of_levelStatements (h : In p) : ChainStatement p := NodalLevelChain.chainOfLevels_of_malnormality_of_freeness h (ProfiniteSurfaceGroupLocal.malnormality_holds p) ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_Fr
-theorem nodalTheoremProfinite_of_levelStatements (h1 : LevelTreeComparison.LevelTrees p) (h2 : LevelTreeComparison.OneCaseStatement p) (h3 : LevelTreeComparison.LevelKernelGroupsProperty p) (h4 : LevelTreeComparison.TwistedConjugationAction p)
-    (h5 : LevelTreeComparison.TreeComparison p) (h6 : LevelTreeComparison.TowerComparison p) (h7 : LevelTreeComparison.RiemannHurwitzFormula p) (h8 : LevelTreeComparison.LevelExtensionStatement p) : NodalTheoremProfinite p :=
-  nodalTheoremProfinite_of_chainOfLevels p (chainOfLevels_of_levelStatements p ⟨h1, h2, h4, h5, h6, h7, h8, VertexKernelTriviality.vertexKernelsTrivial_of_levelComparison p h1 h2 h3 h5 h7 h8⟩)
 end AbsoluteGrothendieck.ProfiniteNodalTheorem

@@ -49,7 +49,6 @@ def IsSmallSubspace (w : ℝ) (W : Submodule K E) : Prop := W.FG ∧ finrank K W
 variable {w w' : ℝ} {W W' : Submodule K E}
 theorem IsSmallSubspace.bot : IsSmallSubspace 0 (⊥ : Submodule K E) := ⟨Submodule.fg_bot, by simp⟩
 theorem IsSmallSubspace.le (h : IsSmallSubspace w W) (l : w ≤ w') : IsSmallSubspace w' W := ⟨h.1, h.2.trans l⟩
-theorem IsSmallSubspace.nn (h : IsSmallSubspace w W) : 0 ≤ w := (Nat.cast_nonneg _).trans h.2
 theorem IsSmallSubspace.sup (h : IsSmallSubspace w W) (h' : IsSmallSubspace w' W') : IsSmallSubspace (w + w') (W ⊔ W') := ⟨h.1.sup h'.1, by
   have := Module.Finite.iff_fg.2 h.1; have := Module.Finite.iff_fg.2 h'.1
   exact le_trans (by exact_mod_cast Submodule.finrank_add_le_finrank_add_finrank W W') (add_le_add h.2 h'.2)⟩
@@ -94,9 +93,6 @@ theorem SeriesOrderGe.pow (h : SeriesOrderGe n f) : ∀ q : ℕ, SeriesOrderGe (
   | 0 => by simpa using SeriesOrderGe.single (n := 0) 1
   | q + 1 => by rw [pow_succ]; exact ((h.pow q).mul h).le (by push_cast; linarith)
 theorem ge_order (f : LL V k) : SeriesOrderGe f.order f := fun _ => HahnSeries.coeff_eq_zero_of_lt_order
-theorem ex_ge {J : Type} [Fintype J] (f : J → LL V k) : ∃ P : ℕ, ∀ i, SeriesOrderGe (-P) (f i) :=
-  ⟨Finset.univ.sup fun i => (f i).order.natAbs, fun i => (ge_order _).le (by
-    have := Finset.le_sup (f := fun i => (f i).order.natAbs) (Finset.mem_univ i); omega)⟩
 theorem SeriesOrderGe.cut (h : SeriesOrderGe n f) (P : ℕ) : SeriesOrderGe (n + P) (f - ∑ i : Fin P, f.coeff (n + i) • HahnSeries.single (n + i) 1) := fun r a => by
   simp only [HahnSeries.coeff_sub, HahnSeries.coeff_sum, HahnSeries.coeff_smul, HahnSeries.coeff_single, smul_eq_mul, mul_ite, mul_one, mul_zero]
   by_cases l : r < n
@@ -118,10 +114,6 @@ theorem polynomialSeries_eq_comp : pl V k = ((HahnSeries.ofPowerSeries ℤ _).co
   ringHom_ext (fun c => by simp [polynomialSeries_C, cst]; rfl) fun v => by cases v <;> simp [polynomialSeries_X, xv]
 theorem polynomialSeries_coeff (p) (r : ℕ) : (pl V k p).coeff r = algebraMap _ _ ((optionEquivLeft k V p).coeff r) := by simp [polynomialSeries_eq_comp]
 theorem polynomialSeries_orderGe_zero (p) : SeriesOrderGe 0 (pl V k p) := fun r a => by rw [polynomialSeries_eq_comp]; exact (PowerSeries.coeff_coe _ r).trans (if_pos a)
-theorem polynomialToSeries_rename_some (D : MvPolynomial V k) : pl V k (rename some D) = HahnSeries.C (algebraMap _ _ D) :=
-  DFunLike.congr_fun (ringHom_ext (f := (pl V k).comp (rename some).toRingHom) (g := HahnSeries.C.comp (algebraMap _ _))
-    (fun c => by simp [polynomialSeries_C, cst]; rfl) fun v => by simp [polynomialSeries_X, xv]) D
-theorem polynomialSeries_X_none_pow (n : ℕ) : pl V k (X none ^ n) = HahnSeries.single (n : ℤ) 1 := by simp [polynomialSeries_X, xv]
 theorem polynomialSeries_coeff_eq_zero_iff {p : MvPolynomial (Option V) k} {r : ℕ} : (pl V k p).coeff r = 0 ↔ ∀ m : Option V →₀ ℕ, m none = r → p.coeff m = 0 := by
   rw [polynomialSeries_coeff, FaithfulSMul.algebraMap_eq_zero_iff]
   refine ⟨fun h m e => by rw [← optionEquivLeft_coeff_some_coeff_none, e, h]; rfl, fun h => MvPolynomial.ext _ _ fun d => ?_⟩

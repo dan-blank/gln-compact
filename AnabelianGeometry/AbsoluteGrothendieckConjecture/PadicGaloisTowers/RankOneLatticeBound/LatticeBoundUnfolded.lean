@@ -39,9 +39,6 @@ theorem norm_inertiaCyclotomicChar_mul_sub_one_le (σ τ : padicInertiaSubgroup 
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (le_of_eq ?_)
   rw [norm_mul, PadicInt.norm_units, one_mul, max_comm]
 
-theorem inertiaCyclotomicChar_conj₂ (γ τ : padicInertiaSubgroup p) : inertiaCyclotomicChar p (γ * τ * γ⁻¹) = inertiaCyclotomicChar p τ := by
-  rw [map_mul, map_mul, map_inv, mul_comm (inertiaCyclotomicChar p γ), mul_assoc, mul_inv_cancel, mul_one]
-
 theorem smul_algebraMap_inertiaCyclotomicChar (σ τ : padicInertiaSubgroup p) :
     τ • algebraMap ℚ_[p] ℂ_[p] ((inertiaCyclotomicChar p σ : ℤ_[p]) : ℚ_[p]) =
       algebraMap ℚ_[p] ℂ_[p] ((inertiaCyclotomicChar p σ : ℤ_[p]) : ℚ_[p]) :=

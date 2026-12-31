@@ -1,11 +1,11 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenTheoryFullRank.GaussPoints.LeafPullback.PowerSeries
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenTheoryFullRank.GaussPoints.OpenImageStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenTheoryFullRank.GaussPoints.LeafPullback.ActionCommutes
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenTheoryFullRank.GaussPoints.LeafPullback.EulerOperator
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.Assembly.MaximalIdealGaussNorms
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.DifferenceQuotients.Operators
 
 namespace AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.OpenImageLeafPullback
 
-open AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.Stmt AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.OpenImageBaseStatements
+open AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.Stmt
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt AbsoluteGrothendieck.SenModuleBundle.Stmt AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt
   AbsoluteGrothendieck.GaussPointSenTheory.Stmt MvPowerSeries Filter Topology
 
@@ -62,78 +62,6 @@ theorem map_padicInt_mem_tateAlgebraEqualRadius {h : ℕ} (f : padicIntMvPowerSe
   exact mul_le_of_le_one_left (by positivity) (PadicInt.norm_le_one _)
 
 end Gen
-
-section Leaf
-
-variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp]
-    {d e : ℕ} {act : padicInertiaSubgroup p →* (padicRationalSpace p (d + 1 + e) ≃ₗ[ℚ_[p]] padicRationalSpace p (d + 1 + e))}
-    {c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])} {up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])}
-    {S : W4Base p Cp G} {L : LeafData S}
-
-def openImagePadicIntPullbackHom (O : liesOverOpenImage d e act c up S) (Y : leafFunctionData S L) : padicIntMvPowerSeries p (d + 1 + e) →+* S.PS :=
-  (openImagePullbackRingHom O Y).comp (MvPowerSeries.map (rankOneBaseCp p).ι)
-
-theorem openImagePadicIntPullbackHom_apply (O : liesOverOpenImage d e act c up S) (Y : leafFunctionData S L) (f : padicIntMvPowerSeries p (d + 1 + e)) :
-    openImagePadicIntPullbackHom O Y f = openImagePadicIntPullback O Y f := by
-  rw [openImagePadicIntPullback_eq_complexPullback, ← openImagePullbackRingHom_apply]
-  rfl
-
-theorem openImagePadicIntPullback_eq_coe_hom (O : liesOverOpenImage d e act c up S) (Y : leafFunctionData S L) :
-    openImagePadicIntPullback O Y = ⇑(openImagePadicIntPullbackHom O Y) :=
-  funext fun f => (openImagePadicIntPullbackHom_apply O Y f).symm
-
-end Leaf
-
-theorem openImagePulledCocycleIntegral_holds : openImagePulledCocycleIntegral := by
-  intro p _ _ d e act c up F S O L Y _ _ _ R H0 U _ σ _ i j
-  rw [Matrix.map_apply]
-  exact openImagePadicIntPullback_mem_integralPowerSeries O Y _
-
-theorem openImage_pulled_cocycle_one : openImagePulledCocycleAtOne := by
-  intro p _ _ d e act c up F S O L Y _ _ _ R H0 U hGD
-  rw [map_one, hGD.2.1, openImagePadicIntPullback_eq_coe_hom]
-  exact Matrix.map_one _ (map_zero _) (map_one _)
-
-theorem openImagePulledCocycleMul_holds : openImagePulledCocycleMul := by
-  intro p _ _ d e act c up F S O L Y hHT _ _ R H0 U hGD σ hσ τ hτ
-  have hσ' : O.res σ ∈ H0 := hσ
-  have hτ' : O.res τ ∈ H0 := hτ
-  rw [map_mul, hGD.2.2.1 _ hσ' _ hτ', openImagePadicIntPullback_eq_coe_hom, Matrix.map_mul]
-  congr 1
-  ext i j
-  simp only [Matrix.map_apply]
-  rw [openImagePadicIntPullbackHom_apply, openImagePadicIntPullbackHom_apply, act_openImagePadicIntPullback hHT O Y σ]
-
-theorem openImagePulledCocycleContinuous_holds : openImagePulledCocycleContinuous := by
-  intro p _ _ d e act c up F S O L Y _ _ _ R H0 U hGD r hr ε hε
-  have hr0 : 0 < r :=
-    lt_of_lt_of_le (Real.rpow_pos_of_pos (by exact_mod_cast (Fact.out : p.Prime).pos) _) hr.1
-  have hr1 : r < 1 := hr.2.1
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have hρ1 : max r (p : ℝ)⁻¹ < 1 := max_lt hr1 (inv_lt_one_of_one_lt₀ hp1)
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one hε hρ1
-  have hcont := hGD.2.2.2.1 k
-  have ht : Tendsto O.res (𝓝 1) (𝓝 1) := by
-    have := O.res_cont.tendsto 1
-    rwa [map_one] at this
-  filter_upwards [ht.eventually hcont] with σ hσ hσH i j
-  have hmem := hσ hσH i j
-  have e1 : (U (O.res σ)).map (openImagePadicIntPullback O Y) i j - (1 : Matrix (Fin R) (Fin R) S.PS) i j =
-      openImagePadicIntPullback O Y (U (O.res σ) i j - (1 : Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e))) i j) := by
-    rw [Matrix.map_apply, ← openImagePadicIntPullbackHom_apply, ← openImagePadicIntPullbackHom_apply, map_sub]
-    congr 1
-    rw [Matrix.one_apply, Matrix.one_apply]
-    split_ifs
-    · exact (map_one _).symm
-    · exact (map_zero _).symm
-  rw [e1, openImagePadicIntPullback_eq_complexPullback]
-  have htate := map_padicInt_mem_tateAlgebraEqualRadius (U (O.res σ) i j - (1 : Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e))) i j)
-    hr0.le hr1
-  refine ((openImagePadicComplexPullback_mem_and_gaussNorm_le O Y hr htate).2).trans ?_
-  exact (gaussNorm_map_le_max_inv_pow hmem hr0.le hr1.le).trans hk.le
 
 end
 

@@ -137,9 +137,6 @@ def locConstFunsMap (i : A →ₗ[ZMod p] B) : locConstFuns p G A →ₗ[ZMod p]
 
 theorem Em_app (i : A →ₗ[ZMod p] B) (f : locConstFuns p G A) (y : G) : (locConstFunsMap p i f).1 y = i (f.1 y) := rfl
 
-theorem locConstFunsMap_locConstRep (i : A →ₗ[ZMod p] B) (z : G) (f : locConstFuns p G A) :
-    locConstFunsMap p i (locConstRep p G A z f) = locConstRep p G B z (locConstFunsMap p i f) := rfl
-
 theorem Em_S (i : A →ₗ[ZMod p] B) (hi : ∀ y a, i (rA y a) = rB y (i a)) :
     orbitFuns rA ≤ (orbitFuns rB).comap (locConstFunsMap p i) := by
   rintro f ⟨m, hm⟩
@@ -155,9 +152,6 @@ theorem quotientFunctionsMap_equivariant (i : A →ₗ[ZMod p] B) (hi : ∀ y a,
     locConstQuotientMap p i hi (locConstQuotientRep rA z q) = locConstQuotientRep rB z (locConstQuotientMap p i hi q) := by
   obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ q
   rfl
-
-theorem locConstFunsMap_injective (i : A →ₗ[ZMod p] B) (h : Function.Injective i) : Function.Injective (locConstFunsMap (G := G) p i) :=
-  fun f g e => Subtype.ext (funext fun y => h (congrArg (fun F => F.1 y) e))
 
 theorem locConstFunsMap_surjective (π : B →ₗ[ZMod p] C) (h : Function.Surjective π) :
     Function.Surjective (locConstFunsMap (G := G) p π) := by

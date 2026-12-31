@@ -15,20 +15,6 @@ theorem transfer_eq_prod_conjNormal {G A ι : Type} [Group G] [CommGroup A] [Fin
   refine Eq.trans (by simp) (congrArg φ (a₁ := ⟨_, m⟩ * MulAut.conjNormal (g i)⁻¹ s * (⟨_, m⟩ : N)⁻¹) (Subtype.ext ?_))
   simp [Subgroup.smul_apply_eq_smul_apply_inv_smul, e, mul_assoc]
 variable {p : ℕ} [hp : Fact p.Prime] {G : Type} [Group G] [TopologicalSpace G]
-theorem c1_sym {g : ℕ} (W : Submodule (ZMod p) (Fin g ⊕ Fin g → ZMod p)) {y} (n : y ∉ W) (h : ∀ x ∈ W, ∀ z, z = y ∨ z ∈ W → ∑ i, (x (.inl i) * z (.inr i) - x (.inr i) * z (.inl i)) = 0) :
-    Module.finrank (ZMod p) W < g := by
-  classical
-  let β : LinearMap.BilinForm (ZMod p) (Fin g ⊕ Fin g → ZMod p) := .mk₂ _ (fun x y => ∑ i, (x (.inl i) * y (.inr i) - x (.inr i) * y (.inl i)))
-    (fun _ _ _ => by simp [← Finset.sum_add_distrib, -Finset.sum_sub_distrib, add_mul, add_sub_add_comm]) (fun _ _ _ => by simp [Finset.mul_sum, mul_sub, mul_assoc])
-    (fun _ _ _ => by simp [← Finset.sum_add_distrib, -Finset.sum_sub_distrib, mul_add, add_sub_add_comm]) (fun _ _ _ => by simp [Finset.mul_sum, mul_sub, mul_left_comm])
-  have nd : β.Nondegenerate := ⟨fun x h => funext fun j => by cases j with
-    | inl i => simpa [β, Pi.single_apply] using h (Pi.single (.inr i) 1)
-    | inr i => simpa [β, Pi.single_apply] using h (Pi.single (.inl i) 1), fun x h => funext fun j => by cases j with
-    | inl i => simpa [β, Pi.single_apply] using h (Pi.single (.inr i) 1)
-    | inr i => simpa [β, Pi.single_apply] using h (Pi.single (.inl i) 1)⟩
-  have k := Submodule.finrank_lt_finrank_of_lt (s := W) (t := β.orthogonal W) (SetLike.lt_iff_le_and_exists.2 ⟨fun z a x b => h x b z (.inr a), y, fun x b => h x b y (.inl rfl), n⟩)
-  rw [LinearMap.BilinForm.finrank_orthogonal nd, Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_fin] at k
-  omega
 theorem eqOn_of_pairing_eq {O : Subgroup G} {h : ℕ} {a b : Fin h → O} (S : SurfSys p O h a b) {l l' : G → ℤ_[p]} (hl : IsHom p O l) (hl' : IsHom p O l')
     (k : ∀ m, IsHom p O m → SecondMomentModules.om p a b l m = SecondMomentModules.om p a b l' m) : ∀ d ∈ O, l d = l' d := by
   obtain ⟨π, hπ, he⟩ := u0_h2_dual p S
@@ -39,8 +25,6 @@ theorem eqOn_of_pairing_eq {O : Subgroup G} {h : ℕ} {a b : Fin h → O} (S : S
   cases j <;> simpa [SecondMomentModules.om, h1, h2] using k
 theorem c1_lin {O : Subgroup G} {l m : G → ℤ_[p]} (hl : IsHom p O l) (hm : IsHom p O m) (c : ℤ_[p]) : IsHom p O fun d => l d + c * m d :=
   ⟨hl.1.add (continuousOn_const.mul hm.1), fun x a y b => by simp only [hl.2 x a y b, hm.2 x a y b]; ring⟩
-theorem isHom_comp_continuous₂ {l : G → ℤ_[p]} (hl : IsHom p ⊤ l) {t : G →* G} (c : Continuous t) : IsHom p ⊤ fun d => l (t d) :=
-  ⟨((continuousOn_univ.1 hl.1).comp c).continuousOn, fun x _ y _ => by simp only [map_mul, hl.2 _ trivial _ trivial]⟩
 def c1M {O : Subgroup G} {l : G → ℤ_[p]} (hl : IsHom p O l) : O →* Multiplicative ℤ_[p] := .mk' (fun d => ofAdd (l d)) fun x y => congrArg ofAdd (hl.2 _ x.2 _ y.2)
 variable [IsTopologicalGroup G]
 theorem c1_lc {A : Type} [Group A] (φ : G →* A) (o : IsOpen (φ.ker : Set G)) : IsLocallyConstant φ := (IsLocallyConstant.iff_eventually_eq _).2 fun x =>
@@ -60,46 +44,6 @@ theorem c1_lift (c : (⊤ : Subgroup G) →* Multiplicative (ZMod p)) (h : IsLoc
   · change toZMod (l _) = toAdd _
     simp [e]
 variable [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
-theorem exists_isHom_isUnit_om_comp {t : G →* G} (tc : Continuous t) (tt : ∀ y, t (t y) = t y) (n : Nat.card {l : (⊤ : Subgroup G) →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d, t d.1 = 1 → l d = 1} = p ^ g)
-    {τ : G → ℤ_[p]} (hτ : IsHom p ⊤ τ) (t0 : ∀ d, τ (t d) = 0) {T : G} (T1 : t T = 1) (T2 : τ T = 1) : ∃ m, IsHom p ⊤ m ∧ IsUnit (SecondMomentModules.om p A B (fun d => m (t d)) τ) := by
-  classical
-  by_contra! nu
-  let t' : (⊤ : Subgroup G) →* (⊤ : Subgroup G) := (t.comp (Subgroup.subtype _)).codRestrict _ fun _ => trivial
-  obtain ⟨z, hz⟩ := surfaceForm_proportional p G ⊤ _ _ A B (t' ∘ A) (t' ∘ B) S (by
-    have := congrArg t' S.2.1
-    rw [map_list_prod, List.map_ofFn, map_one] at this
-    simpa only [Function.comp_def, map_mul, map_inv] using this)
-  replace hz : ∀ l m, IsHom p ⊤ l → IsHom p ⊤ m → SecondMomentModules.om p A B (fun d => l (t d)) (fun d => m (t d)) = z * SecondMomentModules.om p A B l m := hz
-  obtain ⟨l, hl, kl⟩ := u0_h2_orthExists p S (y := T) trivial
-  obtain rfl : z = 0 := by simpa [kl _ hτ, T2, t0, SecondMomentModules.om] using ((hz l τ hl hτ).trans (by rw [kl _ hτ, T2, mul_one])).symm
-  let r : (G → ℤ_[p]) → Fin g ⊕ Fin g → ZMod p := fun l j => toZMod (l (Sum.elim A B j :))
-  have b : ∀ l m, ∑ i, (r l (.inl i) * r m (.inr i) - r l (.inr i) * r m (.inl i)) = toZMod (SecondMomentModules.om p A B l m) := fun l m => by simp [r, SecondMomentModules.om]
-  have z : IsHom p ⊤ fun _ : G => (0 : ℤ_[p]) := ⟨continuousOn_const, by simp⟩
-  let W : Submodule (ZMod p) (Fin g ⊕ Fin g → ZMod p) :=
-    { carrier := {x | ∃ l, IsHom p ⊤ l ∧ x = r fun d => l (t d)}
-      zero_mem' := ⟨_, z, funext fun _ => (map_zero _).symm⟩
-      add_mem' := by
-        rintro _ _ ⟨l, a, rfl⟩ ⟨m, b, rfl⟩
-        exact ⟨_, c1_lin a b 1, funext fun _ => by simp [r]⟩
-      smul_mem' := by
-        rintro c _ ⟨l, a, rfl⟩
-        exact ⟨_, c1_lin z a c.val, funext fun _ => by simp [r]⟩ }
-  have k := c1_sym W (y := r τ) (by
-    rintro ⟨l, a, e⟩
-    obtain ⟨π, hπ, he⟩ := u0_h2_dual p S
-    have := congrArg toZMod (u0_h2_rep p S hπ he (c1_lin hτ (isHom_comp_continuous₂ a tc) (-1)) T trivial)
-    have e : ∀ j, toZMod (τ _) = toZMod (l _) := congrFun e
-    simp [T1, T2, isHom_map_one₂ p a, e, -Fintype.sum_sum_type] at this) (by
-    rintro _ ⟨m, c, rfl⟩ _ (rfl | ⟨l, a, rfl⟩)
-    · exact (b (fun d => m (t d)) τ).trans (ker_toZMod.ge (nu m c))
-    · exact (b (fun d => m (t d)) fun d => l (t d)).trans (by rw [hz _ _ c a, zero_mul, map_zero]))
-  have := Nat.card_le_card_of_injective (β := W) (fun c : {l : (⊤ : Subgroup G) →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d, t d.1 = 1 → l d = 1} => ⟨fun j => toAdd (c.1 (Sum.elim A B j)), by
-    obtain ⟨l, a, e⟩ := c1_lift S c.1 ((IsLocallyConstant.iff_continuous _).2 c.2.1)
-    refine ⟨l, a, funext fun j => Eq.trans (congrArg toAdd ?_) (e (t' _)).symm⟩
-    rw [← inv_mul_eq_one, ← map_inv, ← map_mul]
-    exact c.2.2 _ (show t (_⁻¹ * t _) = 1 by simp [tt])⟩) fun c c' e => Subtype.ext (eq_of_isLocallyConstant_of_eq_on_generators S ((IsLocallyConstant.iff_continuous _).2 c.2.1) ((IsLocallyConstant.iff_continuous _).2 c'.2.1) (congrFun (congrArg Subtype.val e)))
-  rw [n, Module.natCard_eq_pow_finrank (K := ZMod p), Nat.card_zmod, Nat.pow_le_pow_iff_right hp.out.one_lt] at this
-  omega
 theorem c1_step {O N : Subgroup G} [N.Normal] [N.FiniteIndex] (le : N ≤ O) (oN : IsOpen (N : Set G)) {h h' : ℕ} {a b : Fin h → O} {a' b' : Fin h' → N} (S₁ : SurfSys p O h a b) (S₂ : SurfSys p N h' a' b')
     (e₁ : ∀ l l', IsHom p ⊤ l → IsHom p ⊤ l' → SecondMomentModules.om p a b l l' = O.index * SecondMomentModules.om p A B l l') (e₂ : ∀ l l', IsHom p ⊤ l → IsHom p ⊤ l' → SecondMomentModules.om p a' b' l l' = N.index * SecondMomentModules.om p A B l l')
     (u : Fin p → O) (bj : Function.Bijective fun i => (u i : O ⧸ N.subgroupOf O)) {s : G} {l l' : G → ℤ_[p]} (hl : IsHom p O l) (hl' : IsHom p N l')

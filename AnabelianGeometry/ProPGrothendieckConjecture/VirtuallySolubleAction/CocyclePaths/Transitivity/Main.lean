@@ -115,5 +115,4 @@ theorem psp_main (bf : BoundedFunctionRingProperties) (yi : StableFamilyInclusio
   refine ⟨_, h3_up fU ab R1, fun χ u ω w q q' ζ z c m m' c' k => ?_⟩
   have f : ζ ∈ FiniteOrderCharacters₂ p U := mem_finiteOrderCharacters_of_isOpen_le_ker (U := O.subgroupOf U) (cO.1.preimage continuous_subtype_val) fun y m => (DFunLike.congr_fun z (⟨y, m⟩ : O) :)
   exact ps_pa' B H u w f z m c' (R2 _ (IsLocallyConstant.mul u f) _ (IsLocallyConstant.mul w f) (q ζ z).1 (q' ζ z).1 c m m' k)
-theorem psp_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (cy : BoundedStepsSpanAndReadSplittings) : PS' := psp_main h.1 h.2.2.2.2.2.2 cy
 end ProPGrothendieck.VirtuallySolubleAction

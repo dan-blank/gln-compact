@@ -25,5 +25,4 @@ theorem bi_of_e2_eq_mul_e2_mulVec {D : Type} [Field D] [Infinite D] {h r : ℕ} 
     · exact MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i _ => hX (.inr i) _
   · rw [MvPolynomial.eval_rename, ev, ev, H, H, e2_comm_of_bi b]
     rfl
-theorem bi_mvPolynomial_map {D E J : Type} [Field D] [Field E] (j : D →+* E) {r : ℕ} {F0 : MvPolynomial (J ⊕ J) D} : IsSymmetricBihomogeneous r F0 → IsSymmetricBihomogeneous r (MvPolynomial.map j F0) := bi_map j
 end ProPGrothendieck.NodalCurveReduction

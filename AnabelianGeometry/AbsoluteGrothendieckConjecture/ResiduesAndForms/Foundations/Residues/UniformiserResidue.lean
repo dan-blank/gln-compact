@@ -73,34 +73,6 @@ theorem unif_exists_aux (V : Place k F) {π : F} (hπ0 : π ≠ 0)
         _ < 1 := by rw [one_mul]; exact hπ W hW
     exact Valuation.map_one_add_of_lt _ hlt
 
-theorem placeResidue_eq_zero_of_mem_of_X_sq_mul_mem (W : Place k F) {f : F} (hf : f ∈ W.1)
-    (hfx : algebraMap (RatFunc k) F RatFunc.X ^ 2 * f ∈ W.1) : placeResidue W f = 0 := by
-  obtain ⟨ε, hε⟩ := exists_isCut_thm W f
-  rw [resF_eq_baseRes_trace_of_isCut W hε]
-  have hW1 : ε * f ∈ W.1 := by
-    have : ε * f = (ε - 1) * f + f := by ring
-    rw [this]; exact add_mem hε.1.1 hf
-  have hW2 : algebraMap (RatFunc k) F RatFunc.X ^ 2 * (ε * f) ∈ W.1 := by
-    have : algebraMap (RatFunc k) F RatFunc.X ^ 2 * (ε * f) =
-        algebraMap (RatFunc k) F RatFunc.X ^ 2 * ((ε - 1) * f) +
-          algebraMap (RatFunc k) F RatFunc.X ^ 2 * f := by ring
-    rw [this]; exact add_mem hε.1.2 hfx
-  have hall : ∀ W' : Place k F, W'.1.comap (algebraMap (RatFunc k) F) =
-      W.1.comap (algebraMap (RatFunc k) F) →
-        ε * f ∈ W'.1 ∧ algebraMap (RatFunc k) F RatFunc.X ^ 2 * (ε * f) ∈ W'.1 := by
-    intro W' hW'
-    by_cases h : W' = W
-    · subst h; exact ⟨hW1, hW2⟩
-    · exact hε.2 W' h hW'
-  by_cases hinf : LiesOverInfty W
-  · rw [baseRes_of_liesOverInfty hinf]
-    exact resInfty_trace_eq_zero_of_forall_mem
-      (fun W' hW' => hall W' (comap_eq_of_liesOverInfty hW' hinf))
-  · obtain ⟨p, hp, hirr, hWp⟩ := not_not.mp ((not_congr (liesOverInfty_iff_thm W)).mp hinf)
-    rw [baseRes_of_liesOver hp hirr hWp]
-    exact res_trace_eq_zero_of_forall_mem hp hirr
-      (fun W' hW' => (hall W' (comap_eq_of_liesOver hp hirr hW' hWp)).1)
-
 theorem placeResidue_dx_div_self_eq_one_of_integral [IsAlgClosed k] (V : Place k F) {t : F} (ht : IsUnif V t)
     (hgood : ∀ W : Place k F, W.1.comap (algebraMap (RatFunc k) F) =
       V.1.comap (algebraMap (RatFunc k) F) → W ≠ V → W.1.valuation t = 1)

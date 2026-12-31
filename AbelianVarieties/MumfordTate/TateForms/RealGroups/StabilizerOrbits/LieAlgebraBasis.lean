@@ -49,15 +49,6 @@ theorem inv_mem_stabilizerGroup (h : T ∈ stabG W) : T⁻¹ ∈ stabG W := by
   refine mem_stabilizerGroup_iff.2 ⟨(mem_stabilizerGroup_iff.1 h).1.inv, fun w hw => ?_⟩
   obtain ⟨u, hu, rfl⟩ := exists_tensorEval_eq_of_mem_stabilizer h hw
   rw [tensorEval_tensorEval_inv (mem_stabilizerGroup_iff.1 h).1]; exact hu
-theorem conj_mem_stabilizerLie (h : T ∈ stabG W) (h' : X ∈ stabL W) : T * X * T⁻¹ ∈ stabL W := by
-  have hT := (mem_stabilizerGroup_iff.1 h).1
-  refine mem_stabilizerLie_iff.2 ⟨(mem_stabilizerLie_iff.1 h').1.conj hT, fun w hw => ?_⟩
-  have hR : T⁻¹ * (T * X * T⁻¹) = X * T⁻¹ := by
-    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, symplectic_matrix_inv_mul_cancel hT, Matrix.one_mul]
-  have e := der_ev hR (ev w T)
-  rw [tensorEval_tensorEval_inv hT] at e
-  rw [e]
-  exact (mem_stabilizerGroup_iff.1 (inv_mem_stabilizerGroup h)).2 _ ((mem_stabilizerLie_iff.1 h').2 _ ((mem_stabilizerGroup_iff.1 h).2 w hw))
 theorem commutator_mem_stabilizerLie (h : X ∈ stabL W) (h' : Y ∈ stabL W) : X * Y - Y * X ∈ stabL W := by
   refine mem_stabilizerLie_iff.2 ⟨(mem_stabilizerLie_iff.1 h).1.lie (mem_stabilizerLie_iff.1 h').1, fun w hw => ?_⟩
   rw [der_comm]

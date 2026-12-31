@@ -30,5 +30,4 @@ def FrameOverFractionField : Prop := MonodromyTensorLemmas.K.ForAllNonisotropicC
     ((∀ F, IsSaturatedBetween ρ d F → (∀ g, ∀ w ∈ F, (J g).1 *ᵥ (σ g ∘ w) ∈ F) → (∀ w ∈ F, wg ρ w = 0) ∨ ∀ w, d ⬝ᵥ w = 0 → w ∈ F) → IsSemilinearIrreducible (.range γ)) ∧
     ((∀ y δ (f q : R), y = ![true, false, true, false] → f ≠ 0 → q ≠ 0 → IsPrimitiveVector₂ δ → IsSlotTensor ρ d y δ → (∀ g, (u g ^ 2 * σ g f * q) • ac y (J g) *ᵥ (σ g ∘ δ) = (1 ^ 2 * f * σ g q) • δ) → od φ δ ≤ 4 ∧ (φ f).order = (φ q).order) → ReducesToTransvectionInvariants (.range γ)) ∧
     (KeepsLineOfBilinearForms (.range γ) → ∃ δ, IsPrimitiveVector₂ δ ∧ IsSlotTensor ρ d ![true, true] δ ∧ ∀ g, ∃ a ≠ (0 : R), ∃ b : R, a • ac ![true, true] (J g) *ᵥ (σ g ∘ δ) = b • δ)
-def TrichotomyImplications : Prop := (CommutantOfTransvections → StableSubspaceTrichotomy) ∧ (StableSubspaceTrichotomy → NormalMonoidLieAlgebraTrichotomy)
 end ProPGrothendieck.BigImage₂

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Statements.LeafBundleTheorem
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Defs.LeafBundle
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Statements.Invariants
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Statements.Splitting
 
 namespace AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem
@@ -12,17 +13,9 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp]
 
-def actionIsRingAutHom (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) : Prop :=
-  ∃ act' : G →* RingAut (MvPowerSeries (Fin S.g) Cp), ∀ σ f, act' σ f = Y.act σ f
-
 def leafActionSetting (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) : Prop :=
   ∀ act' : G →* RingAut (MvPowerSeries (Fin S.g) Cp), (∀ σ f, act' σ f = Y.act σ f) →
     isPolydiscActionSetting p (MulSemiringAction.toRingAut G Cp) act' (vectorFieldDerivation Y.gc)
-
-def invarianceAllOpenSubgroups (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) : Prop :=
-  W4Norm S → S.taAreMonomialVariables → openSubgroupLatticeActionStatement S → almostInvariantTheoremMonomial →
-  ∀ act' : G →* RingAut (MvPowerSeries (Fin S.g) Cp), (∀ σ f, act' σ f = Y.act σ f) →
-    ∀ H : Subgroup G, IsOpen (H : Set G) → invariantsBoundAllOpenSubgroups (act'.comp H.subtype)
 
 def connectionTwistFactor (S : W4Base p Cp G) (cs : Cp) (σ : G) : Cp :=
   S.ι (((S.chi σ)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * cs / (σ • cs)
@@ -44,13 +37,6 @@ def componentSpectralBound (S : W4Base p Cp G) : Prop :=
 
 
 def latticeModPowRep (h j : ℕ) (κ : Fin h → Fin (p ^ j)) : padicRationalSpace p h := fun i => ((κ i : ℕ) : ℚ_[p])
-
-def levelExtensionFree (S : W4Base p Cp G) : Prop :=
-  W4Norm S → ∀ n j : ℕ, S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h)) →
-    (∀ x ∈ S.A (n + j) ⊤, ∃ c : (Fin S.h → Fin (p ^ j)) → S.Ainf, (∀ κ, c κ ∈ S.A n ⊤) ∧
-      x = ∑ κ, S.mono (((p : ℚ_[p]) ^ (n + j))⁻¹ • latticeModPowRep S.h j κ) 1 * c κ) ∧
-    ∃ C : ℝ, ∀ c : (Fin S.h → Fin (p ^ j)) → S.Ainf, (∀ κ, c κ ∈ S.A n ⊤) →
-      ∀ κ, S.snorm (c κ) ≤ C * S.snorm (∑ κ', S.mono (((p : ℚ_[p]) ^ (n + j))⁻¹ • latticeModPowRep S.h j κ') 1 * c κ')
 
 def isogenyComponentsExist (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionData S L) : Prop :=
   W4Norm S → ∀ j n : ℕ, L.n0 + j ≤ n → ∃ C : ℝ, ∀ g ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n),

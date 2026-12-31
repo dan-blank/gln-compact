@@ -8,9 +8,6 @@ abbrev Idx (n : ℕ) {J : Type} (j : J → ℕ) := (i : J) × (Fin (j i) → Fin
 def tensorPowerAction {n : ℕ} {S J : Type} [CommRing S] (j : J → ℕ) (M : Matrix (Fin n) (Fin n) S) (v : Idx n j → S) :
     Idx n j → S := fun x => ∑ b : Fin (j x.1) → Fin n, (∏ s, M (x.2 s) (b s)) * v ⟨x.1, b⟩
 
-noncomputable def cspan {F I : Type} [Field F] [Algebra F ℂ] (U : Submodule F (I → F)) : Submodule ℂ (I → ℂ) :=
-  Submodule.span ℂ ((fun w x => algebraMap F ℂ (w x)) '' (U : Set (I → F)))
-
 structure Carrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1 where
   R : Type
   [fin : Fintype R]
@@ -34,6 +31,4 @@ structure Carrier (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ) : Type 1 wher
   level_sp_eq_zero : ∀ k, lv (sp k) = 0
   θ_top : ∀ S [CommRing S] M (w : Idx n j → S), Function.extend top w 0 ᵥ* θ S M = Function.extend top (tensorPowerAction j Mᵀ w) 0
 attribute [instance] Carrier.fin Carrier.dec Carrier.finι
-def TensorPowerAuxProperty : Prop := ∀ (n : ℕ) {J : Type} [Fintype J] (j : J → ℕ), Nonempty (Carrier n j)
-
 end MumfordTateTateForms

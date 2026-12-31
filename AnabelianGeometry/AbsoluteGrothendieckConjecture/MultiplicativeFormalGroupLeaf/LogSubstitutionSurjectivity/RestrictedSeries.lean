@@ -126,14 +126,6 @@ theorem residueClassReindex_coeff (π c : K) (q : ℕ) (g : MvPowerSeries (Fin 1
       coeff (Finsupp.single 0 ((i : ℕ) + q * (Finsupp.single (0 : Fin 1) j) 0)) g = _
   rw [Finsupp.single_eq_same]
 
-theorem residueClassReindex_sub (π c : K) (q : ℕ) (g h : MvPowerSeries (Fin 1) K) :
-    residueClassReindex π c q (g - h) = residueClassReindex π c q g - residueClassReindex π c q h := by
-  funext i
-  refine MvPowerSeries.ext fun t => ?_
-  obtain ⟨j, rfl⟩ : ∃ j, t = Finsupp.single 0 j := ⟨t 0, finsupp_fin_one_eq_single₅ t⟩
-  rw [Pi.sub_apply, map_sub, residueClassReindex_coeff, residueClassReindex_coeff, residueClassReindex_coeff, map_sub]
-  ring
-
 theorem ph0_inv {q : ℕ} (hq : 1 ≤ q) {π c : K} (hπ : π ≠ 0) (hc : c ≠ 0)
     (g : MvPowerSeries (Fin 1) K) :
     scaledMonomialSubstSum (monomial (Finsupp.single 0 q) c) π q (residueClassReindex π c q g) = g := by

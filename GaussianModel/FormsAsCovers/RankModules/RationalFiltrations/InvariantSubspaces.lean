@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.RankModules.Ultraproducts.Main
+import GaussianModel.FormsAsCovers.RankModules.Ultraproducts.Transport
+import GaussianModel.FormsAsCovers.RankModules.Ultraproducts.Limit
 
 noncomputable section
 namespace FormsAsCovers.Labels

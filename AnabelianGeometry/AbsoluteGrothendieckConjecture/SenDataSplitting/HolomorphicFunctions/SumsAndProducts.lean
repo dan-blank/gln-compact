@@ -35,16 +35,6 @@ theorem boundedRepresentation_sum_es_mul (S : fn_Set io β r Ξ) {κ : Type*} (K
     rw [hk'.2] at hs
     simpa using fn_Bd_mul S.hr.le zero_le_one (es_coeff_bound_one S.hL S.hr.le hs) (hg k hk'.1).2
 
-theorem coeff_bound_of_hasBoundedRep (S : fn_Set io β r Ξ) (hF : hasBoundedRep β r Ξ F c) {G : (Fin h → ℤ_[p]) → PowerSeries CC}
-    (hG : Rep β r F Ξ G) : ∀ ξ ∈ Ξ, fn_Bd r c (G ξ) := by
-  obtain ⟨G0, hG0, hb⟩ := hF
-  have h0 : Rep β r 0 Ξ (fun ξ => G ξ - G0 ξ) := by
-    refine ⟨?_, fun ξ hξ => fn_conv_sub S.hr.le (hG.2 ξ hξ) (hG0.2 ξ hξ)⟩
-    simp only [mul_sub, Finset.sum_sub_distrib, ← hG.1, ← hG0.1, sub_self]
-  intro ξ hξ
-  have := fn_uniq S.hL S.hβ S.hr S.hrω S.hΞ _ h0 ξ hξ
-  rw [sub_eq_zero.mp this]; exact hb ξ hξ
-
 theorem hasBoundedRep_mono (h1 : hasBoundedRep β r Ξ F c) (hc : c ≤ c') : hasBoundedRep β r Ξ F c' := by
   obtain ⟨G, hG, hb⟩ := h1
   exact ⟨G, hG, fun ξ hξ => fn_Bd_mono (hb ξ hξ) hc⟩

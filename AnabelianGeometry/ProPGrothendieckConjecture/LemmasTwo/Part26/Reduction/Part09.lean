@@ -43,5 +43,4 @@ def FX : Prop := A1 fun p _ k _ _ Y d _ K => ConstantFieldCondition p k → ∀ 
 def F9 : Prop := A1 fun p g k _ _ Y _ _ K => 2 ≤ g → p ≠ 2 → ∀ (a : ℕ) (S : Set Y.F), S.Finite → S ⊆ LL (p ^ a • K) → (∀ V : Place k Y.F, ∃ s ∈ S, s ∉ LL (p ^ a • K - single V 1)) → ∀ᶠ z in atTop,
   LL (p ^ (a + z + 1) • K) ⊆ AddSubgroup.closure {y | ∃ s ∈ S, ∃ b : Fin (p - 1) → Y.F, (∀ i, b i ∈ LL (p ^ (a + z) • K)) ∧ y = s ^ p ^ z * ∏ i, b i}
 def TorsionRank : Prop := A1 fun p g k _ _ Y _ _ _ => ConstantFieldCondition p k → ∀ (l : ℕ) [Fact l.Prime] r (f : Fin r → Y.F), AbsoluteGrothendieck.ClassGroupPTorsion.Ind l f → (∀ i, DivisorDivisibleBy k l (f i)) → r ≤ 2 * g
-def OfH : Prop := (CurvePullbackStatement → LevelCoveringStatement) ∧ (HS → RiemannRochWithForms → BB → CurvePullbackStatement → LevelCoveringStatement → F1 → F2 → NewOrdinaryPartEmbeds) ∧ (HS → OperatorOnForms → CurvePullbackStatement → RatiosAndCoordinates ∧ (RatiosAndCoordinates → EqualJets ∧ CoveringAuxiliaryStatement ∧ (EqualJets → CoveringAuxiliaryStatement → FixedSectionPowerIsForm) ∧ (F4 → FX))) ∧ (F8 → F4) ∧ (RiemannRochWithForms → F9)
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

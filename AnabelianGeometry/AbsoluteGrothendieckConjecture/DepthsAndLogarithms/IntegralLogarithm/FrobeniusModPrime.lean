@@ -26,10 +26,6 @@ theorem frobenius_series_mul {h : ℕ} (f g : MvPowerSeries (Fin h) ℚ_[p]) :
     frob p (f * g) = frob p f * frob p g :=
   subst_mul (hasSubst_one_add_X_pow_sub_one₄ p ℚ_[p] h) f g
 
-theorem frobenius_series_pow {h : ℕ} (f : MvPowerSeries (Fin h) ℚ_[p]) (n : ℕ) :
-    frob p (f ^ n) = frob p f ^ n :=
-  subst_pow (hasSubst_one_add_X_pow_sub_one₄ p ℚ_[p] h) f n
-
 theorem constantCoeff_subst_one_add_X_pow_sub_one {R : Type*} [CommRing R] {h : ℕ} (f : MvPowerSeries (Fin h) R) :
     constantCoeff (f.subst (fun i : Fin h => ((1 + X i : MvPowerSeries (Fin h) R) ^ p - 1))) =
       constantCoeff f := by

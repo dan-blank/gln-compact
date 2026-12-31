@@ -179,9 +179,6 @@ def TowerStabiliserGroup : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X �
     ∀ (l : ℕ) (y' : Φ.J l → Φ.C 0), Spec p (fun j => τ (f l j)) y' → y' ≠ 0 →
       ∑ j, (Φ.z 0).G.θ j * y' (Φ.ι0 l j) = 0 →
       ∃ (τ' : T.KK →+* Φ.C 0) (la : Φ.C 0), Φ.MapsGeneratorsToChain₃ a T f τ' ∧ ∀ j, y' j = la * τ' (f l j)
-def TowerPersistence : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∃ κ : Kap X, ∀ Φ : Fam A, Φ.Big κ →
-    ∀ (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F),
-      Φ.IsClosedTowerGeneratedByMatrixFamily T f → Φ.MapsGeneratorsToChain₃ a T f τ → Φ.IsDecompositionLift₂ T τ q → PP Φ a T f τ q
 def TowerFieldIsUnionOfCurveFields : Prop := ∀ (X : Ctx p) (A : Arith X.toBase), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (T : Pre A)
     (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F), Φ.IsClosedTowerGeneratedByMatrixFamily T.toPre0 f →
     Φ.MapsGeneratorsToChain₃ a T.toPre0 f τ → Φ.IsDecompositionLift₂ T.toPre0 τ q → PP Φ a T.toPre0 f τ q → T.Tower

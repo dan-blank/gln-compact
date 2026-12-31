@@ -14,9 +14,6 @@ theorem a2_kC₂ (σ : D.Γ) (a : D.K) : D.a2 σ (kC a) = kC (σ • a) := by
 
 theorem smul_ck (σ τ : D.Γ) : σ • D.ck τ = D.ck τ := D.planePadicIntFixed σ _
 
-theorem ck_ne_zero₂ (σ : D.Γ) : D.ck σ ≠ 0 := by
-  intro h0; have := D.toPB.norm_ck_eq_one σ; rw [h0, norm_zero] at this; exact zero_ne_one this
-
 theorem kappa_mul_cocycle₃ (σ τ : D.Γ) : D.κ (σ * τ) = D.κ σ + D.act σ (D.κ τ) := by
   apply D.toPB.β_inj
   have e : D.β (D.act σ (D.κ τ)) = D.ck σ * σ • D.β (D.κ τ) := D.β_act σ _

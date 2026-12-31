@@ -179,7 +179,4 @@ theorem var (S : h.Sho) : B.Var := by
   rw [← (B.iso (α.add (NameMap₂.ap 1 (ξ.x V n 0)))).dist_eq, ρ, one_ap, act_nameAdd_hullPoint B T l fx, Z_eq B T l oα lx, dist_comm, dist_comm _ z] at this
   exact (S σ α ξ d n _ sb oα fun i i' => IsometryFamily.fix_of.1 (IsometryFamily.average_mem_fix (T.X.id.sw ξ) _) (i, i')).trans (pow_le_pow_left₀ dist_nonneg this 2)
 end TE
-theorem hullConclusion_holds : HullConclusion := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ M H X P _ _ _ _ _ _ B => TE.fin B ⟨M, H, X⟩ P
-theorem hull_variance : HullPointThirdProperty := fun _ _ _ _ _ => .of_forall fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ M H X P S _ _ _ _ _ _ B _ => TE.var B ⟨M, H, X⟩ P S
-
 end TranscendenceDegreeOne.E

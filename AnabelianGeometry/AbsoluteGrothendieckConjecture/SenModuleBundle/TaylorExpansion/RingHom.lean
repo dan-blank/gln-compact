@@ -73,10 +73,6 @@ theorem taylorExpansionAtChar_eq_ainfTaylorHom (χ : AddChar (padicRationalSpace
   conv_rhs => rw [← Ideal.Quotient.mk_out x]
   rfl
 
-theorem taylorIndepOfRepresentative_holds : taylorIndepOfRepresentative S := by
-  intro χ hχ y
-  rw [taylorExpansionAtChar_eq_ainfTaylorHom S χ hχ, tayRep_eq, ainfTaylorHom, Ideal.Quotient.lift_mk]
-
 theorem taylorExpansionRingHom_holds (L : LeafData S) (Y : leafFunctionData S L) : taylorExpansionRingHom S L Y := by
   intro χ hχ
   simp only [taylorExpansionAtChar_eq_ainfTaylorHom S χ hχ]

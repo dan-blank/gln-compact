@@ -26,9 +26,6 @@ def indicatorMulEnd (hUo : IsOpen (U : Set G)) : Module.End (ZMod p) (locConstFu
     show (if y ∈ U then c • f.1 y else 0) = c • (if y ∈ U then f.1 y else 0)
     split_ifs <;> simp)
 
-theorem eE_apply_eq_ite (hUo : IsOpen (U : Set G)) (f : locConstFuns p G M) (y : G) :
-    (indicatorMulEnd M hUo f).1 y = if y ∈ U then f.1 y else 0 := rfl
-
 theorem hasE_E (hc : isCharacterWithKernel₂ p U x χ) (hUo : IsOpen (U : Set G)) : IdIsNormOfEndomorphism p U x (locConstRep p G M) := by
   refine ⟨indicatorMulEnd M hUo, fun u hu => ?_, ?_⟩
   · refine LinearMap.ext fun f => Subtype.ext (funext fun y => ?_)

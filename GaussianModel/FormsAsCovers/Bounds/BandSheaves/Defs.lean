@@ -65,39 +65,10 @@ structure Band extends Equation σ where
   kills_src {g u E} : g ∈ inj → 0 ≤ u → y u E = 0 → y u (g.src.obj E) = 0
   support_src {g E} : g ∈ inj → support E → support (g.src.obj E)
 
-namespace Band
-variable {σ} (B : Band σ)
-
-structure IsSheafOfDepth (u : ℝ) (E : D) : Prop where
-  nonneg : 0 ≤ u
-  kills : B.y u E = 0
-  support : B.support E
-
-def Survives (t : D → ℝ) (Δ : ℝ) : Prop := ∀ ⦃E k L⦄ ⦃u θ : ℝ⦄, Graded E k L → B.support E → k * u ≤ 1 →
-  (∀ j < k, B.IsSheafOfDepth u (L j) ∧ σ.Between θ (θ + π / 2) (L j)) → |t E - ∑ j ∈ .range k, t (L j)| ≤ Δ * ∑ j ∈ .range k, σ.mass (L j)
-
-end Band
 end
 
 variable {ι : Type*} {D : ι → Type*} [∀ i, Category (D i)] [∀ i, Preadditive (D i)] [∀ i, HasZeroObject (D i)] [∀ i, HasShift (D i) ℤ]
   [∀ i (n : ℤ), (shiftFunctor (D i) n).Additive] [∀ i, Pretriangulated (D i)] {σ : ∀ i, Stability (D i)} (B : ∀ i, Band (σ i))
   (l : Filter ι) (ρ : ι → ℝ) (T : (∀ i, D i) → Prop) (t : ∀ i, D i → ℝ) (A : ℝ)
-
-structure IsClass : Prop where
-  sub {X Y Z : ∀ i, D i} : (∀ i, IsExt (X i) (Y i) (Z i)) → T Y → T Z → T X
-  quot {X Y Z : ∀ i, D i} : (∀ i, IsExt (X i) (Y i) (Z i)) → T X → T Y → T Z
-  cut (θ : ι → ℝ) {X} : T X → T fun i => (σ i).lo (θ i) (X i)
-  up {u X} : u ∈ Icc 0 1 → T X → T fun i => ((B i).up u).obj (X i)
-  twist {g : ∀ i, Section (σ i)} {X} : (∀ i, g i ∈ (B i).inj ∧ (g i).deg ≤ 1) → T X →
-    T (fun i => (g i).src.obj (X i)) ∧ T fun i => (g i).tgt.obj (X i)
-  thick {X} : T X → Tendsto (fun i => (σ i).mass (cone ((B i).y (ρ i) (X i)))) l (𝓝 0)
-
-def BoundsShort : Prop := ∀ ⦃E : ∀ i, D i⦄ ⦃g : ∀ i, Section (σ i)⦄ (θ : ι → ℝ), (∀ i, g i ∈ (B i).inj ∧ (g i).deg ≤ 1) →
-  let K := fun i => Ker (σ i) (θ i) ((g i).hom.app (E i))
-  T E → T K → (∀ i, (B i).IsSheafOfDepth 1 (E i) ∧ (B i).IsSheafOfDepth 1 (K i)) → ∀ ε > 0, ∀ᶠ i in l, |t i (K i)| ≤ A * (σ i).mass (K i) + ε
-
-def BoundsGeneric : Prop := ∃ δ > (0 : ℝ), ∃ᶠ c : ℕ in atTop, ∃ η > (0 : ℝ), ∃ d : ℕ, ∀ᶠ i in l, ∀ ⦃L θ⦄, (B i).IsSheafOfDepth (c * ρ i) L →
-  (σ i).Between θ (θ + π / 2) L → (σ i).mass (cone ((B i).y (ρ i) L)) ≤ δ * (σ i).mass L →
-  (∀ g ∈ (B i).inj, g.deg ≤ d * ρ i → (σ i).mass (cone (g.hom.app L)) ≤ η * (σ i).mass L) → |t i L| ≤ A * (σ i).mass L
 
 end FormsAsCovers.Bound.Layers

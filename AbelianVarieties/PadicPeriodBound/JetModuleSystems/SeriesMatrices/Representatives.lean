@@ -36,10 +36,6 @@ theorem exists_small_subspace_of_order_ge {m d : ℕ} (h : ∀ a' a, SeriesOrder
   ⟨_, (IsSmallSubspace.span fun a : Fin d × κ => zi V k a.2 (n - m - d + m + a.1)).le (by simp), fun _ hx =>
     mem_of_ge (ge_mulVec h hx) d (fun _ a => Submodule.mem_sup_left fun i => (a i).le (by omega))
       fun i r => Submodule.mem_sup_right (Submodule.subset_span ⟨(r, i), rfl⟩)⟩
-theorem mapsOrderModulo_of_monomials {m : ℕ} {W} (h : ∀ i, ∀ r : ℕ, m ≤ r → φ *ᵥ zi V k i r ∈ Lat V k κ n ⊔ W) : MapsOrderModulo m n φ W := fun x hx => by
-  obtain ⟨P, p⟩ := ex_ge fun a : κ × ι => φ a.1 a.2
-  exact mem_of_ge (W := (Lat V k κ n ⊔ W).comap (mK φ)) hx (P + n) (fun y a => Submodule.mem_sup_left fun i =>
-    (ge_mulVec (fun a' a => p (a', a)) a i).le (by omega)) fun i r => h i (m + r) le_self_add
 variable (s) in
 def R0 (w u : ℝ) (φ : Matrix κ ι (LL V k)) (θ : Matrix (κ × Box s) (ι × Box s) k) : Prop := ∃ (W : SeriesVectorSubspace V k κ) (U : Submodule k (ι × Box s → k)),
   IsSmallSubspace w W ∧ cod U ≤ u ∧ MapsOrderModulo (s none) (s none) φ W ∧ ∀ x ∈ U, emb (θ *ᵥ x) - φ *ᵥ emb x ∈ Lat V k κ (s none) ⊔ W
@@ -47,7 +43,6 @@ theorem rep_iff {ε} : Rep ε s φ θ ↔ R0 s (ε * (s none * card ι)) (ε * c
   and_assoc.symm.trans (and_congr_right fun _ => and_congr_left fun _ => by rw [cod]; constructor <;> intro <;> linarith)
 namespace R0
 theorem le (h : R0 s w u φ θ) (l : w ≤ w') (l' : u ≤ u') : R0 s w' u' φ θ := let ⟨W, U, a, c, d⟩ := h; ⟨W, U, a.le l, c.trans l', d⟩
-theorem nn (h : R0 s w u φ θ) : 0 ≤ w ∧ 0 ≤ u := let ⟨_, _, a, c, _⟩ := h; ⟨a.nn, (cod_nn _).trans c⟩
 theorem add (h : R0 s w u φ θ) (h' : R0 s w' u' φ' θ') : R0 s (w + w') (u + u') (φ + φ') (θ + θ') :=
   let ⟨W, U, a, c, d, e⟩ := h; let ⟨W', U', a', c', d', e'⟩ := h'
   ⟨W ⊔ W', U ⊓ U', a.sup a', (cod_inf _ _).trans (add_le_add c c'), fun x hx => by rw [add_mulVec]; exact add_mem (memL (d x hx)) (memR (d' x hx)),

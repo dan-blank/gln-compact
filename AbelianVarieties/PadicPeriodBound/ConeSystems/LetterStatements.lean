@@ -45,17 +45,6 @@ structure Sys.PointsFollowRenamings {ι : ExponentialSizeIndexSets b} {R : Type}
   ren : ∀ g Z, Lt.Uni Z → S.ren (Λ.π g) (y Z) = y (Lt.mv g Z)
   congr : ∀ Z Z', (∀ᶠ j in (b.U : Filter ℕ), Z j = Z' j) → y Z = y Z'
 end
-def AllSys (p : ∀ {b : Base} {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)},
-    Sys W b k → Lt b → ExponentialSizeIndexSets b → Prop) : Prop := ∀ (b : Base) (F k : ℕ → Type) [∀ j, Field (F j)] [∀ j, Field (k j)]
-  (W : ∀ j, LeveledPartitionPartyModel (F j)) (S : Sys W b k) Λ ι, p S Λ ι
-def LetterPointsStatement : Prop := AllSys fun {b _ _ _ _ _} S Λ ι => PtSys (b.U : Filter ℕ) Λ.t (S.pt (Λ := Λ) ι) ∧
-  ∀ g Y, HasFewClasses (b.U : Filter ℕ) Λ.t Y → S.ren (Λ.π g) (S.pt ι Y) = S.pt ι fun j => Setoid.comap (g j).symm (Y j)
-def BandProperty : Prop := ∀ (A : Arith) (b : Base) (Λ : Lt b) (Y : Λ.Var) (Wd : ∀ j, Set (Equiv.Perm (Λ.Ω j))) (m : ℕ → ℕ),
-  HasFewClasses (b.U : Filter ℕ) Λ.t Y → Tendsto (fun j => Real.log (m j) ^ 2 / Λ.t j) b.U (𝓝 0) →
-  (∀ᶠ j in (b.U : Filter ℕ), ((fun g : Equiv.Perm (Λ.Ω j) => Setoid.comap g.symm (Y j)) '' Wd j).ncard ≤ m j ∧ ∀ g ∈ Wd j,
-    Det (m j) (Y j) (Setoid.comap g.symm (Y j)) ∧ Det (m j) (Setoid.comap g.symm (Y j)) (Y j)) →
-  WordsMoveStepsByLittleO b (fun j => Λ.fil A.toLeveledPartitionPartyModel j (Y j)) fun j => (Λ.ν j).π '' Wd j
-
 structure Cx (A : Arith) {n l d : ℕ} {Δ : Seeded n} (D : Datum Δ l d) : Type 2 where
   prime : l.Prime
   pos : 0 < d
@@ -133,48 +122,7 @@ def four {S : Type} [CommRing S] (g g' : Matrix (Fin n) (Fin n) S) :
     Matrix ((Unit ⊕ Fin n) ⊕ (Fin n × Fin n) ⊕ Fin n × Fin n) ((Unit ⊕ Fin n) ⊕ (Fin n × Fin n) ⊕ Fin n × Fin n) S :=
   fromBlocks (fromBlocks 1 0 0 g) 0 0 (fromBlocks (g ⊗ₖ g) 0 0 (g ⊗ₖ g'))
 abbrev K4 : c.Kind := { R := _, θ := fun _ s s' => four (D.r _ s⁻¹).1 (D.r _ s'⁻¹).1 }
-abbrev FirstLevelKind : c.Kind := { R := Fin d × Fin d, θ := fun _ s s' => D.F _ s ⊗ₖ D.F _ s' }
-abbrev SecondLevelKind : c.Kind := { R := Unit, θ := fun _ s _ _ _ => (D.form _ s).choose }
 def Descent : Prop := ∀ μ, c.Side μ → c.ForAllLargeIndexSets fun ι => Seed ι c.K4 (cells ι _ μ)
-def Seeds : Prop := ∀ ι (T : c.Kind) rd, (∀ j s s', IsUnit (T.θ j s s')) → c.W₀.S.PointsFollowRenamings (c.W₀.K c.S.et ι) rd → Seed ι T rd →
-  Nonempty (Car ι T rd)
-def Carried : Prop := ∀ μ, c.Side μ → c.ForAllLargeIndexSets fun ι => Nonempty (Car ι c.FirstLevelKind (cells ι _ μ)) ∧ Nonempty (Car ι c.SecondLevelKind (cells ι _ μ))
-def Alpha (ι : ExponentialSizeIndexSets c.b) (α : c.Λ.LetterFamily Unit → c.W₀.S.X ι) : Prop := c.W₀.S.PointsFollowRenamings (c.W₀.K c.S.et ι) α ∧
-  ∀ᶠ v in c.most Rat, ∀ G, Lt.Uni G → c.W₀.red v (α G) = (c.W₀.Z v).pt ι (Lt.low (fun j => (v j).p.1) G)
-def RunOne : Prop := c.ForAllLargeIndexSets fun ι => ∃ α, c.Alpha ι α
-def RunTwo : Prop := c.ForAllLargeIndexSets fun ι => ∀ α, c.Alpha ι α → Nonempty (Car ι c.SecondLevelKind α)
-def Shear : Prop := ∀ ι α (V : Car ι c.SecondLevelKind α) μ (η : Car ι c.SecondLevelKind (cells ι _ μ)) (v : Win c.F) (G Y : c.Λ.LetterFamily Unit) (a : ℕ → ℤ),
-  c.Alpha ι α → c.Side μ → c.IsAdmissibleWindow v → Lt.Uni (Λ := c.Λ) (fun j ω => Sum.elim (G j ω) (Y j ω)) →
-  (∀ᶠ j in (c.b.U : Filter ℕ), c.X j ^ 2 ≤ μ j ∧ c.X j * μ j ≤ l ^ c.a j ∧ ((v j).p.1 : ℤ) ∣ a j ∧ |a j| * μ j ≤ l ^ c.a j) →
-  c.W.red v (V.y₂ (fun j ω => G j ω + a j • Y j ω) ⊞₂ η.y₂ Y) = c.W.red v (V.y₂ G ⊞₂ η.y₂ Y)
-def With (q : ∀ j, ℕ → ℤ → Matrix (Fin d) (Fin d) (c.Zn j) → Prop) : Prop := IsHeavyPlaceFamily c.b (F := c.F) c.S.et fun j => {v |
-  c.c₀ * c.X j ≤ v.p.1 ∧ v.p.1 ≤ c.X j ∧ ∃ t : ℤ, |t| ≤ v.p.1 ^ D.C ∧ (D.F (c.a j) (c.φ j v)).trace = t ∧ q j v.p.1 t (D.F _ (c.φ j v))}
-structure Both (c₁ c₂ : ℤ) (b₀ s e : ℕ) where
-  cop : IsCoprime c₁ c₂
-  dvd : ∀ j, e ∣ c.a j
-  le : ∀ j, l ^ e ∣ l ^ c.a j
-  g : Fin s → Matrix (Fin d) (Fin d) ℤ
-  span : ∀ y : Matrix (Fin d) (Fin d) (ZMod (l ^ e)) × ZMod (l ^ e),
-    l ^ b₀ • y ∈ Submodule.span (ZMod (l ^ e)) (Set.range fun k => (MumfordTateTateForms.Q.md _ (g k), (1 : ZMod (l ^ e))))
-  bad : ∀ k, c.With fun j p t f => (p : ℤ) ∣ c₁ * t + c₂ ∧ f.map (ZMod.castHom (le j) (ZMod (l ^ e))) = MumfordTateTateForms.Q.md _ (g k)
-  good : c₂ ≠ 0 ∨ c.With fun _ p t _ => ¬ (p : ℤ) ∣ t
 end Cx
-
-def AllCx (p : ∀ {A : Arith} {n l d : ℕ} {Δ : Seeded n} {D : Datum Δ l d}, Cx A D → Prop) : Prop :=
-  ∀ (A : Arith) (n l d : ℕ) (Δ : Seeded n) (D : Datum Δ l d) (c : Cx A D), p c
-def LetterConclusionStatement : Prop := ∀ (n l d : ℕ) (Δ : Seeded n) (D : Datum Δ l d) (b₀ s : ℕ), ∃ e, 0 < e ∧ ∀ (A : Arith) (c : Cx A D) c₁ c₂,
-  c.Carried → c.RunOne → c.RunTwo → c.Shear → IsEmpty (c.Both c₁ c₂ b₀ s e)
-def ScaleProperty : Prop := ∀ (n l d : ℕ) (Δ : Seeded n) (D : Datum Δ l d) (t : ℕ → ℤ) (c₁ c₂ : ℤ),
-  l.Prime → 0 < d → D.Spread → IsCoprime c₁ c₂ → (c₂ ≠ 0 ∨ Fat {p | D.Tr p (t p) ∧ ¬ (p : ℤ) ∣ t p}) →
-  ¬ Thin {p | D.Tr p (t p) ∧ (p : ℤ) ∣ c₁ * t p + c₂} → ∃ b₀ s, ∀ e, 0 < e → ∃ (A : Arith) (c : Cx A D), Nonempty (c.Both c₁ c₂ b₀ s e)
-
-theorem coneSystem_conclusion_of_scale_of_end (hS : ScaleProperty) (hE : LetterConclusionStatement) (h : AllCx fun c => c.Carried ∧ c.RunOne ∧ c.RunTwo ∧ c.Shear) : ConeSystemTheorem := by
-  intro n l d Δ D t c₁ c₂ a₁ a₂ a₃ a₄ a₅
-  by_contra k
-  obtain ⟨b₀, s, hs⟩ := hS n l d Δ D t c₁ c₂ a₁ a₂ a₃ a₄ a₅ k
-  obtain ⟨e, he, h'⟩ := hE n l d Δ D b₀ s
-  obtain ⟨A, c, ⟨x⟩⟩ := hs e he
-  obtain ⟨k₁, k₂, k₃, k₄⟩ := h A n l d Δ D c
-  exact (h' A c c₁ c₂ k₁ k₂ k₃ k₄).elim x
 
 end PeriodBoundConeSystems

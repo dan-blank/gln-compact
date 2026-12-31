@@ -233,6 +233,4 @@ theorem curveStatement_holds : NP := by
     exact hp.out.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right (dvd_pow_self p (by omega))).1 (ha ▸ o.mul_left 2)))
   · rw [div_pow, div_div_eq_mul_div, ← hV]
     exact norm_div_sub_one_lt_of_norm_sub_lt (by rwa [cl_e0.1 c6, mul_one])
-omit ba [FiniteDimensional K F] hp in
-theorem ramification_statement_holds : NP := curveStatement_holds
 end ProPGrothendieck.CurveTowers.T.R

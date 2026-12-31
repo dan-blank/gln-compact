@@ -168,10 +168,6 @@ def integralTwistedSubst (P : discreteValuedGaloisData p Cp G) (σ : G) : (rankO
   ((twistedBinomialSubst P σ).comp (rankOneBase P).integralPowerSeries.subtype).codRestrict (rankOneBase P).integralPowerSeries
     fun f => twistedBinomialSubst_int P σ f f.2
 
-theorem integralTwistedSubst_coe (P : discreteValuedGaloisData p Cp G) (σ : G) (f : (rankOneBase P).integralPowerSeries) :
-    ((integralTwistedSubst P σ f : (rankOneBase P).integralPowerSeries) : MvPowerSeries (Fin (rankOneBase P).g) Cp) =
-      twistedBinomialSubst P σ f := rfl
-
 theorem integralTwistedSubst_mul (P : discreteValuedGaloisData p Cp G) (hcomp : binomialCompositionLaw P) (σ τ : G) :
     integralTwistedSubst P (σ * τ) = (integralTwistedSubst P σ).comp (integralTwistedSubst P τ) := by
   ext f : 1
@@ -203,11 +199,6 @@ theorem formalActionOfLaws_coe (P : discreteValuedGaloisData p Cp G) (hcomp : bi
     (σ : G) (f : (rankOneBase P).integralPowerSeries) :
     ((formalActionOfLaws P hcomp hone σ f : (rankOneBase P).integralPowerSeries) : MvPowerSeries (Fin (rankOneBase P).g) Cp) =
       twistedBinomialSubst P σ f := rfl
-
-theorem twistedBinomialSubst_C (P : discreteValuedGaloisData p Cp G) (σ : G) (c : Cp) :
-    twistedBinomialSubst P σ (C c) = C (σ • c) := by
-  rw [twistedBinomialSubst_apply, powerSeriesCoeffAction, map_C, subst_C]
-  rfl
 
 theorem twistedBinomialSubst_C_mul (P : discreteValuedGaloisData p Cp G) (σ : G) (c : Cp)
     (f : MvPowerSeries (Fin (rankOneBase P).g) Cp) :
@@ -254,20 +245,6 @@ theorem formalActionOfLaws_preserves_C_mul (P : discreteValuedGaloisData p Cp G)
       rw [formalActionOfLaws_coe, hf, twistedBinomialSubst_C_mul, ← mul_assoc, ← map_mul]
       congr 2
       rw [mul_comm κ, mul_assoc, inv_mul_cancel₀ hκ, mul_one]
-
-theorem X_mem_integralPowerSeries₄ (P : discreteValuedGaloisData p Cp G) :
-    (X 0 : MvPowerSeries (Fin (rankOneBase P).g) Cp) ∈ (rankOneBase P).integralPowerSeries := by
-  intro I
-  rw [coeff_X]
-  split_ifs <;> simp
-
-theorem formalActionOfLaws_X (P : discreteValuedGaloisData p Cp G) (hcomp : binomialCompositionLaw P) (hone : binomialOneLaw P)
-    (σ : G) :
-    (formalActionOfLaws P hcomp hone σ ⟨X 0, X_mem_integralPowerSeries₄ P⟩ : MvPowerSeries (Fin (rankOneBase P).g) Cp) =
-      baseBinomialSeries P (characterExponentPadicInt P σ) - 1 := by
-  rw [formalActionOfLaws_coe, twistedBinomialSubst_apply]
-  show subst _ (powerSeriesCoeffAction (rankOneBase P) σ (X 0)) = _
-  rw [powerSeriesCoeffAction, map_X, subst_X (hasSubst_baseBinomialSeriesSubOne P _), baseBinomialSeriesSubOne_eq]
 
 end
 

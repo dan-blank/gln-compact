@@ -21,13 +21,10 @@ theorem ratFunc_eval_div_polynomial {p q : C[X]} (h : q.eval t ≠ 0) : (algebra
   have := congrArg (eval t) e
   rw [eval_mul, eval_mul] at this
   rw [ev_def, div_eq_div_iff d h, this]
-theorem ev_poly (p : C[X]) (t : C) : ev (algebraMap C[X] (RatFunc C) p) t = p.eval t := by simp [ev_def]
-theorem hasNoPoleOn_polynomial (p : C[X]) (A : Set C) : HasNoPoleOn (algebraMap C[X] (RatFunc C) p) A := fun t _ => by simp
 theorem ev_C (c t : C) : ev (RatFunc.C c) t = c := by simp [ev_def]
 theorem hasNoPoleOn_C (c : C) (A : Set C) : HasNoPoleOn (RatFunc.C c) A := fun t _ => by simp
 theorem ev_zero (t : C) : ev (0 : RatFunc C) t = 0 := by simp [ev_def]
 theorem hasNoPoleOn_zero (A : Set C) : HasNoPoleOn (0 : RatFunc C) A := fun t _ => by simp
-theorem ev_one (t : C) : ev (1 : RatFunc C) t = 1 := by simp [ev_def]
 theorem dn_add (h : r.denom.eval t ≠ 0) (g : s.denom.eval t ≠ 0) : (r + s).denom.eval t ≠ 0 := fun o => by
   obtain ⟨u, hu⟩ := RatFunc.denom_add_dvd r s
   have := congrArg (eval t) hu
@@ -53,13 +50,6 @@ theorem dn_sub (h : r.denom.eval t ≠ 0) (g : s.denom.eval t ≠ 0) : (r - s).d
   rw [sub_eq_add_neg]; exact dn_add h (dn_neg g)
 theorem ev_sub (h : r.denom.eval t ≠ 0) (g : s.denom.eval t ≠ 0) : ev (r - s) t = ev r t - ev s t := by
   rw [sub_eq_add_neg, ev_add h (dn_neg g), ev_neg g, sub_eq_add_neg]
-theorem ev_inv (h : ev r t ≠ 0) : r⁻¹.denom.eval t ≠ 0 ∧ ev r⁻¹ t = (ev r t)⁻¹ := by
-  have n : r.num.eval t ≠ 0 := fun o => h (by rw [ev_def, o, zero_div])
-  have e : r⁻¹ = algebraMap C[X] (RatFunc C) r.denom / algebraMap C[X] (RatFunc C) r.num := by
-    conv_lhs => rw [← RatFunc.num_div_denom r]
-    rw [inv_div]
-  rw [e]
-  exact ⟨(ratFunc_eval_div_polynomial n).1, by rw [(ratFunc_eval_div_polynomial n).2, ev_def, inv_div]⟩
 theorem hasNoPoleOn_add (h : HasNoPoleOn r A) (g : HasNoPoleOn s A) : HasNoPoleOn (r + s) A := fun t m => dn_add (h t m) (g t m)
 theorem hasNoPoleOn_sub (h : HasNoPoleOn r A) (g : HasNoPoleOn s A) : HasNoPoleOn (r - s) A := fun t m => dn_sub (h t m) (g t m)
 theorem hasNoPoleOn_mul (h : HasNoPoleOn r A) (g : HasNoPoleOn s A) : HasNoPoleOn (r * s) A := fun t m => dn_mul (h t m) (g t m)
@@ -69,10 +59,6 @@ theorem ev_contAt (h : r.denom.eval t ≠ 0) : ContinuousAt (ev r) t := by
   have : ev r = fun t => r.num.eval t / r.denom.eval t := funext (ev_def r)
   rw [this]
   exact r.num.continuous.continuousAt.div r.denom.continuous.continuousAt h
-theorem ev_not_both (r : RatFunc C) (t : C) (h : r.denom.eval t = 0) : r.num.eval t ≠ 0 := fun o => by
-  obtain ⟨a, b, e⟩ := r.isCoprime_num_denom
-  have := congrArg (eval t) e
-  simp [h, o] at this
 theorem ev_bound {S : Set C} {M : ℝ} (o : IsOpen A) (d : Dense S) (n : HasNoPoleOn r A) (h : ∀ t ∈ A ∩ S, ‖ev r t‖ ≤ M) : ∀ t ∈ A, ‖ev r t‖ ≤ M := fun t m => by
   have c : t ∈ closure (A ∩ S) := d.open_subset_closure_inter o m
   have := ((ev_contAt (n t m)).norm.continuousWithinAt (s := A ∩ S)).mem_closure_image c
@@ -87,9 +73,6 @@ theorem ap_congr {c c' : C → C} (h : IsRationallyApproximableOn c A) (e : ∀ 
   obtain ⟨r, n, b⟩ := h ε p; exact ⟨r, n, fun t m => e t m ▸ b t m⟩
 theorem isBoundedApproximableOn_congr {c c' : C → C} (h : IsBoundedApproximableOn c A) (e : ∀ t ∈ A, c t = c' t) : IsBoundedApproximableOn c' A := by
   obtain ⟨⟨M, b⟩, a⟩ := h; exact ⟨⟨M, fun t m => e t m ▸ b t m⟩, ap_congr a e⟩
-theorem ap_ev (h : HasNoPoleOn r A) : IsRationallyApproximableOn (ev r) A := fun ε p => ⟨r, h, fun t _ => by simpa using p.le⟩
-theorem isBoundedApproximableOn_const (c : C) (A : Set C) : IsBoundedApproximableOn (fun _ => c) A :=
-  ⟨⟨‖c‖, fun _ _ => le_rfl⟩, ap_congr (ap_ev (hasNoPoleOn_C c A)) fun t _ => ev_C c t⟩
 theorem exists_norm_le_of_isClosedDiscsLessOpenDiscs {W : Set C} (h : IsClosedDiscsLessOpenDiscs W) : ∃ M, ∀ t ∈ W, ‖t‖ ≤ M := by
   obtain ⟨P, N, ⟨x, hx⟩, -, rfl⟩ := h
   exact ⟨‖x.2‖ + ‖x.1‖, fun t m => by have := m.1 x hx; have := norm_le_norm_sub_add t x.1; linarith⟩
@@ -188,13 +171,5 @@ theorem many_classes [IsUltrametricDist C] [IsAlgClosed C] (M : ℕ) : ∃ a : F
     refine ⟨Fin.cons t a, fun i => Fin.cases t1 h i, fun i j => ?_⟩
     refine Fin.cases (Fin.cases (fun n => absurd rfl n) (fun j _ => k j) j) (fun i => Fin.cases (fun _ => ?_) (fun j n => g i j fun e => n (by rw [e])) j) i
     simpa [norm_sub_rev] using k i
-theorem ci_nonempty [IsUltrametricDist C] [IsAlgClosed C] (a : C) {c : C} (h : c ≠ 0) (F : Finset C) : (DiscLessResidueDiscs a c F).Nonempty := by
-  obtain ⟨t, t1, t2⟩ := new_class (F.image fun f => (f - a) / c)
-  refine ⟨a + c * t, by simpa using mul_le_of_le_one_right (norm_nonneg c) t1, fun f m => ?_⟩
-  have := t2 _ (Finset.mem_image_of_mem _ m)
-  rw [show a + c * t - f = c * (t - (f - a) / c) by field_simp; ring, norm_mul]
-  exact le_mul_of_one_le_right (norm_nonneg c) this
-theorem isClosedDiscsLessOpenDiscs_discLessResidueDiscs (a : C) {c : C} (h : c ≠ 0) (F : Finset C) : IsClosedDiscsLessOpenDiscs (DiscLessResidueDiscs a c F) :=
-  ⟨{(a, c)}, F.image fun f => (f, c), by simp, by simpa using h, by ext t; simp [DiscLessResidueDiscs]⟩
 end
 end ProPGrothendieck.SurfaceActionLimitTower.A

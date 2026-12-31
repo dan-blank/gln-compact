@@ -11,17 +11,6 @@ def homCorestriction {F : Type} [Group F] (U W : Subgroup F) (m : F → ℤ_[p])
     ∑ᶠ q : U ⧸ W.subgroupOf U, m ((q.out⁻¹ * ⟨x, hx⟩ * ((⟨x, hx⟩ : U)⁻¹ • q).out : U) : F)
   else 0
 
-def corestrictionIsContinuousHom : Prop :=
-  ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (U W : Subgroup F), IsOpen (U : Set F) → IsOpen (W : Set F) → W ≤ U →
-    ∀ m, IsHom p W m → IsHom p U (homCorestriction p U W m)
-
-def corestrictionTransitive : Prop :=
-  ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (U V W : Subgroup F), IsOpen (U : Set F) → IsOpen (V : Set F) →
-    IsOpen (W : Set F) → W ≤ V → V ≤ U → ∀ m, IsHom p W m →
-      ∀ x ∈ U, homCorestriction p U V (homCorestriction p V W m) x = homCorestriction p U W m x
-
 def surfaceFormNondegenerate : Prop :=
   ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (U : Subgroup F) (g : ℕ) (a b : Fin g → U), SurfSys p U g a b →

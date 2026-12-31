@@ -37,9 +37,5 @@ theorem cuspidalGroupWeights_of_closedGroupWeights (J : inertiaActionProperty p)
     exact hHo.inter hyp1.1.2.1
   exact weight_top_eq_zero_or_one J hQ hU hJQ hWc ρ1 hyp1 (hZ1 hZ) hJ1 (H ⊓ H1) hHo1 inf_le_right k φ1 hφ10 hφ1
 
-theorem cappingFromHodgeTateJets_holds : CappingFromHodgeTateJets p := by
-  intro hQ hU hJQ hJR hWc
-  exact cuspidalGroupWeights_of_closedGroupWeights p (fun _ _ _ _ _ ρ => AugmentationJetsHodgeTate p ρ) hQ hU hJQ hJR hWc
-
 end
 end AbsoluteGrothendieck.UniformWeights.CapQ

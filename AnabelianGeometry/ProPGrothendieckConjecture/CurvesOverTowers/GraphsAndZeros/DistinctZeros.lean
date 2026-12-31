@@ -163,5 +163,4 @@ theorem zeroSplits_aux : ZeroSplits := by
   obtain ⟨d₁, x1, x2⟩ := exists_nonconjugate_sheets_of_distinct_zeros p2 pn (La a) (y := Fin.cons d.z y) (Fin.cons_injective_iff.2 ⟨fun ⟨j, o⟩ => (H j).1 o, i⟩) (μ := Fin.cons ν fun _ => 1)
     (Fin.cases ⟨nz, n0, lw _, show dv _ d.z ν ≠ 0 by rw [dl, a0 ν l', zero_add]; exact mul_ne_zero c0 b1⟩ hy)
   exact ⟨_, d₁, _, x1, by rw [Fin.sum_cons]; simp [add_assoc], fun i => ⟨(x2 i).1, Fin.cases (.inr ⟨rfl, (x2 0).2 rfl⟩) (fun _ => .inl rfl) i⟩⟩
-theorem zeroSplits_holds : ZeroSplits := zeroSplits_aux
 end ProPGrothendieck.CurvesOverTowers

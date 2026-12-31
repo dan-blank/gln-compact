@@ -300,14 +300,6 @@ theorem gaussCompletionPderiv_comm (i j : Fin (d + 1)) (x : GaussCompletion K d)
   · intro f
     rw [D_ι_eq, D_ι_eq, D_ι_eq, D_ι_eq, rationalPderiv_comm]
 
-theorem norm_D_le (j : Fin (d + 1)) (x : GaussCompletion K d) : ‖gaussCompletionPderiv K d j x‖ ≤ ‖x‖ := by
-  have hc := gaussCompletionPderiv_continuous (K := K) j
-  refine isClosed_property (p := fun x => ‖gaussCompletionPderiv K d j x‖ ≤ ‖x‖) denseRange_ι ?_ ?_ x
-  · exact isClosed_le (continuous_norm.comp hc) continuous_norm
-  · intro f
-    rw [D_ι_eq, norm_toGaussCompletion_eq_rationalGaussAbs, norm_toGaussCompletion_eq_rationalGaussAbs]
-    exact fractionPderivAddHom_le j _ rationalGaussAbs_div_eq_mvGaussNorm_div f
-
 theorem D_iter_ι (j : Fin (d + 1)) (n : ℕ) (f : MvRationalFunctionField K d) :
     (gaussCompletionPderiv K d j)^[n] (toGaussCompletion K d f) = toGaussCompletion K d ((fractionPderivAddHom j)^[n] f) := by
   induction n with

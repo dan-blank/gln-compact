@@ -72,11 +72,6 @@ theorem conj_mem_lieAlgebra (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set 
     obtain ⟨x, hx, e⟩ := (mem_lieAlgebra hσ hH).1 hX t
     exact ⟨_, h x hx, by rw [← smul_mul_assoc, ← mul_smul_comm, exp_map_conj, ← e, map_mul, map_mul]⟩
 
-theorem mem_lieAlgebra_iff_conj_mem (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set G)) {g : G}
-    (h : ∀ x, x ∈ H ↔ g * x * g⁻¹ ∈ S) : X ∈ lieAlgebra σ H ↔ σ g * X * σ g⁻¹ ∈ lieAlgebra σ S :=
-  ⟨conj_mem_lieAlgebra hσ hH hS fun x => (h x).1, fun hX => map_inv_conj (σ := σ) g X ▸
-    conj_mem_lieAlgebra hσ hS hH (fun x hx => (h _).2 (by simpa [mul_assoc] using hx)) hX⟩
-
 open scoped Matrix.Norms.Operator in
 theorem commute_of_mem_lieAlgebra (closed : IsClosed (H : Set G)) (h : ∀ g ∈ H, Commute (σ g) B)
     (hX : X ∈ lieAlgebra σ H) : Commute X B := by
@@ -132,11 +127,6 @@ theorem isOpen_subgroupOf (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set G)
   obtain ⟨X, hX, -, e⟩ := hg ⟨g, g.2, rfl⟩
   obtain ⟨x, hx, e'⟩ := exists_map_eq_exp hσ hS (h (LieSubalgebra.subset_lieSpan hX))
   exact show g.1 ∈ S from inj (e'.trans e) ▸ hx
-
-theorem finite_quotient_subgroupOf (hH : IsClosed (H : Set G)) (hS : IsClosed (S : Set G))
-    (h : lieAlgebra σ H ≤ lieAlgebra σ S) : Finite (H ⧸ S.subgroupOf H) :=
-  have : CompactSpace H := isCompact_iff_compactSpace.1 hH.isCompact
-  Subgroup.quotient_finite_of_isOpen _ (isOpen_subgroupOf hσ inj hH hS h)
 
 theorem exists_isMulCommutative {𝔞 : Submodule ℝ (Matrix n n ℝ)} (le : ∀ X ∈ 𝔞, X ∈ lieAlgebra σ ⊤)
     (comm : ∀ X ∈ 𝔞, ∀ Y ∈ 𝔞, Commute X Y) : ∃ T : Subgroup G,

@@ -45,10 +45,5 @@ theorem log_eig {I : Type} [Fintype I] (H1 Hv : Subgroup (padicInertiaSubgroup p
 theorem inertia_smul_padicIntToComplexPadic (σ : padicInertiaSubgroup p) (z : ℤ_[p]) : σ • padicIntToComplexPadic p z = padicIntToComplexPadic p z :=
   AbsoluteGrothendieck.LeafBundles.LeafBundleExample.ι_fix (rankOneBaseCp p) σ z
 
-theorem log_fix_q (σ : padicInertiaSubgroup p) (a b : ℕ) : σ • ((a : ℂ_[p]) / (b : ℂ_[p])) = (a : ℂ_[p]) / (b : ℂ_[p]) := by
-  have h := map_div₀ (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ) (a : ℂ_[p]) (b : ℂ_[p])
-  rw [map_natCast, map_natCast] at h
-  exact h
-
 end
 end AbsoluteGrothendieck.TruncatedMagnusSeries.TruncatedLogarithm₂

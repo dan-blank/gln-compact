@@ -36,19 +36,6 @@ abbrev subfieldNontriviallyNormedField₃ {S : Type*} [SetLike S ℂ_[p]] [Subfi
     NontriviallyNormedField F :=
   { (inferInstance : NormedField F) with non_trivial := ⟨⟨_, inv_prime_mem_subfield p F⟩, one_lt_norm_inv_prime₂ p⟩ }
 
-theorem spectralNormEmbeddingEq_holds : spectralNormEmbeddingEq.{u} p := by
-  intro F hF E _ _ _ ι x
-  let : NontriviallyNormedField F := subfieldNontriviallyNormedField₃ p F
-  have : CompleteSpace F := hF.completeSpace_coe
-  have : IsUltrametricDist F := IsUltrametricDist.subtype _
-  exact spectralNorm_eq_norm_map_of_complete p ι.toRingHom (fun k => by
-    show ‖ι (algebraMap F E k)‖ = ‖k‖
-    rw [ι.commutes]; rfl) x
-
-theorem spectralNorm_intermediateField_eq_norm : spectralNormIntermediateFieldEq p := by
-  intro F hF E _ x
-  exact spectralNormEmbeddingEq_holds p F hF E (IsScalarTower.toAlgHom F E ℂ_[p]) x
-
 theorem isClosed_finite_intermediateField : finiteIntermediateFieldClosed p := by
   intro F hF E _
   let : NontriviallyNormedField F := subfieldNontriviallyNormedField₃ p F

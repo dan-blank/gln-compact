@@ -47,28 +47,4 @@ instance instGroupHeisenbergCentralProduct (Z : centralZModHom p P) : Group (hei
       simp [centralZModHom_zero]
     · simp [extensionGroup_mul_s, heisenbergCentralProduct_inv_s, extensionGroup_one_s]
     · simp [extensionGroup_mul_t, extensionGroup_inv_t, extensionGroup_one_t])
-def heisenbergCentralProductEquiv (Z : centralZModHom p P) : heisenbergCentralProduct Z ≃ P × ZMod p × ZMod p :=
-  ⟨fun u => (u.x, u.s, u.t), fun q => ⟨q.1, q.2.1, q.2.2⟩, fun _ => rfl, fun _ => rfl⟩
-theorem heisenbergCentralProduct_commutator (u v : heisenbergCentralProduct Z) : u * v * u⁻¹ * v⁻¹ =
-    ⟨u.x * v.x * u.x⁻¹ * v.x⁻¹ * Z.z (u.s * v.t - v.s * u.t), 0, 0⟩ := by
-  ext
-  · simp only [extensionGroup_mul_x, extensionGroup_mul_s, extensionGroup_mul_t, extensionGroup_inv_x, heisenbergCentralProduct_inv_s, extensionGroup_inv_t, ← mul_assoc]
-    rw [centralZModHom_mul_right_comm Z _ u.x⁻¹]
-    simp only [centralZModHom_mul_mul_eq_add]
-    rw [centralZModHom_mul_right_comm Z _ v.x⁻¹, centralZModHom_mul_mul_eq_add]
-    congr 2
-    ring
-  · simp [extensionGroup_mul_s, heisenbergCentralProduct_inv_s]
-  · simp [extensionGroup_mul_t, extensionGroup_inv_t]
-theorem heisenbergCentralProduct_list_prod : ∀ (g : ℕ) (c : Fin g → P) (r : Fin g → ZMod p),
-    (List.ofFn fun i => (⟨c i * Z.z (r i), 0, 0⟩ : heisenbergCentralProduct Z)).prod = ⟨(List.ofFn c).prod * Z.z (∑ i, r i), 0, 0⟩
-  | 0, _, _ => by ext <;> simp [extensionGroup_one_x, extensionGroup_one_s, extensionGroup_one_t, centralZModHom_zero]
-  | g + 1, c, r => by
-    rw [List.ofFn_succ, List.prod_cons, heisenbergCentralProduct_list_prod g, List.ofFn_succ, List.prod_cons, Fin.sum_univ_succ]
-    ext
-    · simp only [extensionGroup_mul_x, ← mul_assoc]
-      rw [centralZModHom_mul_right_comm Z _ (List.ofFn _).prod, centralZModHom_mul_mul_eq_add, centralZModHom_mul_mul_eq_add]
-      simp
-    · simp [extensionGroup_mul_s]
-    · simp [extensionGroup_mul_t]
 end AbsoluteGrothendieck.DeterminantFactorization.SurfaceGroupHomomorphisms

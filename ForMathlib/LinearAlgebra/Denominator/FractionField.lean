@@ -14,11 +14,6 @@ theorem Matrix.mapAlgebraMap_smul_one [DecidableEq ι] (a : O) :
     (a • (1 : Matrix ι ι O)).mapAlgebraMap K = algebraMap O K a • 1 := by
   simp [mapAlgebraMap, Matrix.map_smul']
 
-theorem Matrix.mapAlgebraMap_smul (a : O) (t : Matrix κ ι O) :
-    (a • t).mapAlgebraMap K = algebraMap O K a • t.mapAlgebraMap K := by
-  ext
-  simp
-
 variable [Fintype ι] [Fintype κ]
 
 theorem Matrix.exists_mapAlgebraMap_eq_algebraMap_smul [IsDomain O] [IsFractionRing O K]

@@ -118,7 +118,6 @@ theorem nonhyperelliptic_and_basePointFree (nh : ∀ t : M, Module.finrank (Inte
     rw [zero_add]
     exact (f2 V).1 (h f f1)
 theorem Nh_of_finrank_ne_two (nh : ∀ t : M, Module.finrank (IntermediateField.adjoin (Qb p) {t}) M ≠ 2) : A.NonhyperellipticSeparation := (nonhyperelliptic_and_basePointFree A G hJ i nh).1
-theorem exists_Lw_ev_ne_zero_of_finrank_ne_two (nh : ∀ t : M, Module.finrank (IntermediateField.adjoin (Qb p) {t}) M ≠ 2) : ∀ V : A.P, ∃ G, A.Lw ⊤ G ∧ X.ev V G ≠ 0 := (nonhyperelliptic_and_basePointFree A G hJ i nh).2
 theorem Do_of_cyclotomic_equivariant (st : NodalCurveWithGroup p Y.Q Y.g) (w : ∀ (x : Y.Q) (l : MetabelianPolynomialFunctions (PadicAlgCl p) Y.Q), Ad' l → l.1 x ≠ 0 → ∃ (m : Y.Q → ℂ_[p]) (S : Finset X.Ω), Continuous m ∧ (∀ a b, m (a * b) = m a + m b) ∧ m x ≠ 0 ∧
       ∀ (s : X.Ω ≃ₐ[ℚ_[p]] X.Ω) (σ : ℂ_[p] →+* ℂ_[p]), (∀ y ∈ S, s y = y) → Continuous σ →
         (∀ c d : PadicAlgCl p, s (algebraMap _ X.Ω c) = algebraMap _ X.Ω d → σ c = d) → ∀ u v : ProPGrothendieck.Ge M, (∀ y, v.1 (s y) = s (u.1 y)) →

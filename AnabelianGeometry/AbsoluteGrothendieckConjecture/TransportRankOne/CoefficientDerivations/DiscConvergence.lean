@@ -38,11 +38,5 @@ theorem conv_D {K : Subfield CC} {D : CC → CC} {M : ℝ} (hM : ∀ a ∈ K, �
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hM _ (hgK n)) (pow_nonneg hr n)
 
-theorem convergesOnDisc_one : Conv r (1 : PowerSeries CC) := by
-  refine tendsto_const_nhds.congr' ?_
-  filter_upwards [eventually_ge_atTop 1] with n hn
-  rw [PowerSeries.coeff_one, if_neg (by omega)]
-  simp
-
 end
 end AbsoluteGrothendieck.TransportRankOne.Der

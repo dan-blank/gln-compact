@@ -1,65 +1,13 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.MarkedExtensions.GaloisActionOnGenerators
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.ConstantExtension.CanonicalGenerators
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.TsenAndLineGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.MarkedExtensions.CharacterConjugation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.KummerTheory.MaximalProPExtension
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.MarkAtInfinityStatements
 
 namespace AbsoluteGrothendieck.ThricePuncturedLine
 open AbsoluteGrothendieck.SecondMomentDistributions (ProP)
 open AbsoluteGrothendieck.LocalLinesDensityOne (Kb AbsGaloisGroup₂ Chi Eps Geo Ine IsPlaceOverPoint ClosedCyclicSubgroup₂)
 open AbsoluteGrothendieck.GenusZeroProLGluing
-
-theorem conj_generatorAtInfinity_eq_cyclotomic_pow (l : ℕ) [Fact l.Prime] {k : Type} [Field k] [NumberField k] {Ω : Type} [Field Ω] [Algebra k Ω]
-    [Algebra (RatFunc k) Ω] [IsScalarTower k (RatFunc k) Ω] [IsAlgClosure (RatFunc k) Ω] {ι : Kb k →+* Ω}
-    {ε : ℕ+ → Kb k} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] {pr : E →* AbsGaloisGroup₂ k} {π : (Ω ≃ₐ[RatFunc k] Ω) →* E} (hε : Eps ε) (ho : IsEmbeddingOverBase k ι)
-    (hc : Continuous pr) (hP : ProP l pr.ker) (hπc : Continuous π)
-    (hM : ∀ (γ : Ω ≃ₐ[RatFunc k] Ω) (s : Kb k), ι (pr (π γ) s) = γ (ι s)) (hπ : Function.Surjective π)
-    {ν : Ω ≃ₐ[RatFunc k] Ω} (hI : CanI k (fun M : ℕ+ => ι (ε M)) ν) {z : pr.ker} (hz : (z : E) = π ν) (e : E) :
-    ∃ g : pr.ker, IsPadicPower₂ l z (chi l k (pr e) : ℤ_[l]) (g * MulAut.conjNormal e z * g⁻¹) := by
-  have := co_cpt hc
-  have := AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia.isAlgClosed_of_isAlgClosure_ratFunc k Ω
-  have := IsAlgClosure.isAlgebraic (R := RatFunc k) (K := Ω)
-  obtain ⟨τ, rfl⟩ := hπ e
-  obtain ⟨O, hK, hX, hν, hr⟩ := hI
-  obtain ⟨δ, d1, d2⟩ := AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia.decomposition_surjective_at_infinity k Ω O τ ⟨hK, hX⟩
-  have hζ : ∀ M : ℕ+, IsPrimitiveRoot (ι (ε M)) (M : ℕ) := fun M => (hε.1 M).map_of_injective ι.injective
-  have hδ : pr (π δ) = pr (π τ) := proj_eq_of_embedding_eq hM fun s => by rw [hM, d2 _ (co_alg ho s)]
-  have hinv : ∀ w : Ω, δ (δ⁻¹ w) = w := fun w => δ.apply_symm_apply w
-  have hμ : Ine k O (δ * ν * δ⁻¹) := ⟨conj_mem_geo hν.1 δ, fun w => by
-    rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ← d1, ← hν.2, d1 (δ⁻¹ w), hinv]⟩
-  have hcy := (AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia.canonical_generator_generates_inertia_at_infinity k Ω O ν _ ⟨hK, hX⟩ hν hζ hr _).1 hμ
-  have hu : π δ * (π τ)⁻¹ ∈ pr.ker := by rw [MonoidHom.mem_ker, map_mul, map_inv, hδ, mul_inv_cancel]
-  refine ⟨⟨_, hu⟩, pw_chi_of_forall_open_normal l hP fun N hN hNo => ?_⟩
-  have : Finite (E ⧸ N) := Subgroup.quotient_finite_of_isOpen N hNo
-  let M : ℕ+ := ⟨N.index, Nat.pos_of_ne_zero Subgroup.index_ne_zero_of_finite⟩
-  obtain ⟨a, ha⟩ := AbsoluteGrothendieck.LocalLinesDensityOne.MarkedExtensions.gr_chi (pr (π τ)) M
-  refine ⟨a, ha, ?_⟩
-  obtain ⟨r, hrM⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap (RatFunc k) Ω RatFunc.X)⁻¹ M.pos
-  have hr0 : r ≠ 0 := by
-    rintro rfl
-    rw [zero_pow M.ne_zero] at hrM
-    exact hX ((inv_eq_zero.1 hrM.symm) ▸ O.zero_mem)
-  have h1 : (δ * ν * δ⁻¹) r = ι (ε M) ^ a * r := by
-    have h2 : (δ⁻¹ r) ^ (M : ℕ) = (algebraMap (RatFunc k) Ω RatFunc.X)⁻¹ := by
-      rw [← map_pow, hrM, map_inv₀, AlgEquiv.commutes]
-    rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, hr M _ h2, map_mul, hinv, ← hM, hδ, ha _ (hε.1 M).pow_eq_one,
-      map_pow]
-  have hopen : IsOpen {γ : Ω ≃ₐ[RatFunc k] Ω | π (δ * ν * δ⁻¹) * (π γ)⁻¹ ∈ N ∧ γ r = (δ * ν * δ⁻¹) r} :=
-    (hNo.preimage (continuous_const.mul hπc.inv)).inter ((AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia.ge_ev_lc r).isOpen_fiber _)
-  have hcl : δ * ν * δ⁻¹ ∈ closure (Subgroup.zpowers ν : Set (Ω ≃ₐ[RatFunc k] Ω)) := by
-    rw [← Subgroup.topologicalClosure_coe]; exact hcy
-  obtain ⟨γ, ⟨h3, h4⟩, hγ⟩ := mem_closure_iff.1 hcl _ hopen ⟨by rw [mul_inv_cancel]; exact N.one_mem, rfl⟩
-  obtain ⟨m, rfl⟩ := Subgroup.mem_zpowers_iff.1 hγ
-  have hζ0 : ι (ε M) ≠ 0 := (hζ M).ne_zero M.ne_zero
-  rw [zpow_apply_eq_zpow_mul hζ0 (hν.1 _ (co_alg ho _)) (hr M r hrM), h1] at h4
-  have h5 : ι (ε M) ^ (m - a) = 1 := by
-    rw [zpow_sub₀ hζ0, mul_right_cancel₀ hr0 h4, zpow_natCast, div_self (pow_ne_zero _ hζ0)]
-  obtain ⟨s, hs'⟩ := ((hζ M).zpow_eq_one_iff_dvd _).1 h5
-  have h6 : π ν ^ (m - a) ∈ N := by
-    rw [hs', zpow_mul, zpow_natCast]
-    exact N.zpow_mem (Subgroup.pow_index_mem N _) s
-  convert N.mul_mem h3 h6 using 1
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, MulAut.conjNormal_apply, map_mul, map_inv, map_zpow]
-  rw [hz]
-  group
 
 theorem exists_compatible_rootsOfUnity (k : Type) [Field k] [CharZero k] : ∃ ε : ℕ+ → Kb k, Eps ε := by
   have step : ∀ (n : ℕ) (a : {a : Kb k // IsPrimitiveRoot a (n + 1).factorial}),

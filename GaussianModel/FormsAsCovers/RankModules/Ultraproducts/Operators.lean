@@ -74,27 +74,6 @@ variable {a X} in
 theorem keeps_ultralimitOperator (h : ∀ n, Keeps (a n) (X n)) : Keeps (ultralimitOperator a) (ulim 𝒰 X) := (img_ultralimitOperator a X).trans_le (Maass.ultralimit_mono₄ (.of_forall h))
 end
 
-theorem isClosed_setOf_ulim [Finite ι] {𝒟 : ∀ n, Set ((K n).Sub ι)} (ne : ∀ n, (𝒟 n).Nonempty) :
-    IsClosed {Y | ∃ D : ∀ n, (K n).Sub ι, (∀ n, D n ∈ 𝒟 n) ∧ ulim 𝒰 D = Y} := isClosed_of_closure_subset fun Y m => by
-  obtain ⟨X, -, rfl⟩ := Maass.exists_ultralimit_eq Y
-  choose D d l using fun n : ℕ => (Metric.infDist_lt_iff (x := X n) (ne n)).1 (lt_add_of_pos_right _ (Nat.one_div_pos_of_nat (n := n)))
-  refine ⟨D, d, (eq_of_forall_dist_le fun ε p => ?_).symm⟩
-  obtain ⟨_, ⟨E, e, rfl⟩, near⟩ := Metric.mem_closure_iff.1 m ε p
-  refine (le_of_tendsto_of_tendsto' (tendsto_dist_ultralimit 𝒰 X D) ((tendsto_dist_ultralimit 𝒰 X E).add tendsto_one_div_add_one_ultrafilter) fun n => ?_).trans (by linarith)
-  linarith [l n, Metric.infDist_le_dist_of_mem (x := X n) (e n)]
-
-theorem exists_definable_terms {A : Set (Op (FieldUltraproduct 𝒰 K))} {B : ∀ n, Set (Op (K n))} {Y}
-    (l : ∀ a ∈ A, ∃ x : ∀ n, Op (K n), (∀ n, x n ∈ B n) ∧ ultralimitOperator x = a) (h : Definable A Y) :
-    ∃ D : ∀ n, (K n).Sub Unit, (∀ n, Definable (B n) (D n)) ∧ ulim 𝒰 D = Y := by
-  induction h with
-  | bot => exact ⟨_, fun _ => .bot, Maass.ultralimit_bot⟩
-  | top => exact ⟨_, fun _ => .top, Maass.ultralimit_top₂⟩
-  | img m _ h => obtain ⟨D, d, rfl⟩ := h; obtain ⟨x, b, rfl⟩ := l _ m; exact ⟨_, fun n => (d n).img (b n), (img_ultralimitOperator ..).symm⟩
-  | pre m _ h => obtain ⟨D, d, rfl⟩ := h; obtain ⟨x, b, rfl⟩ := l _ m; exact ⟨_, fun n => (d n).pre (b n), (pre_ultralimitOperator ..).symm⟩
-  | sup _ _ h k => obtain ⟨D, d, rfl⟩ := h; obtain ⟨E, e, rfl⟩ := k; exact ⟨_, fun n => (d n).sup (e n), Maass.ultralimit_sup ..⟩
-  | inf _ _ h k => obtain ⟨D, d, rfl⟩ := h; obtain ⟨E, e, rfl⟩ := k; exact ⟨_, fun n => (d n).inf (e n), Maass.ultralimit_inf ..⟩
-  | lim _ t h => exact (isClosed_setOf_ulim (𝒟 := fun n => {D | Definable (B n) D}) fun _ => ⟨⊥, Definable.bot⟩).mem_of_tendsto t (.of_forall h)
-
 section
 variable {L : Lin} [Tensor L] [Complete L] [Products L]
 
@@ -204,8 +183,6 @@ omit [∀ n, Complete (K n)] [∀ n, Products (K n)]
 
 theorem step_eq (l) : ulim 𝒰 (fun n => (F.term n).step l) = G.step l := by
   simp only [Grading.step, ← F.e_eq, ← map_sum, range_ultralimitOperator, Finset.sum_apply]
-theorem space_eq : ulim 𝒰 F.space = Q := by
-  simpa only [fun n => (F.term n).step_of_le (F.n_eq n).le, G.step_of_le le_rfl] using F.step_eq G.n
 theorem gr_eq (a : ∀ n, Op (K n)) : ultralimitOperator (fun n => (F.term n).gr (a n)) = G.gr (ultralimitOperator a) := by
   simp only [Grading.gr, ← F.e_eq, ← map_mul, ← map_sum, F.n_eq]; congr 1; ext1; simp
 theorem total_eq : ultralimitOperator (fun n => (F.term n).total) = G.total := by simpa using F.gr_eq 1

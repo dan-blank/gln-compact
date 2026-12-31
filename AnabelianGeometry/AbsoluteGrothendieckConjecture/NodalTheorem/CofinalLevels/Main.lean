@@ -97,13 +97,5 @@ theorem levelChainCofinal_holds₄ : CofinalityStatement p := by
     additiveTransfer_mul (U.subgroupOf V) (fun a => x (restrictToSubgroupOf V q a)) fun a b => by rw [restrictToSubgroupOf_mul, xa]⟩, k, U', hk, hU', he'⟩
   exact (hqc.comp ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _)).subtype_mk _
 
-theorem existsCompleteCurveInstance_of_levelChainCofinal (hI : CurveGroupType.ExistsMarkedExtensionInstance p) (hC : CofinalityStatement p) : ExistsCompleteCurveInstance p := by
-  intro hp g n hn hg
-  obtain ⟨Γ, E, _, _, _, _, _, _, π, α, β, x, hΓ, hπ, hs, hP, hM, hW⟩ := hI hp g n hn hg
-  refine ⟨Γ, E, _, _, inferInstance, inferInstance, inferInstance, inferInstance, π, α, β, x, hΓ, hπ, hs, hn, hg,
-    hP, hM, hC Γ E π hπ fun N hN => ?_⟩
-  obtain ⟨U, hU, hm, EU, Γ1, E1, i1, i2, i3, i4, i5, i6, π1, Q, q, _, _, _, _, hQ, -, -, hE, -⟩ := hW N hN
-  exact ⟨U, hU, hm, EU, Γ1, E1, i1, i2, i3, i4, i5, i6, π1, Q, q, hQ, hE⟩
-
 end
 end AbsoluteGrothendieck.ProfiniteNodalTheorem.CofinalLevels

@@ -74,8 +74,6 @@ def TieOverFieldFirstPart : Prop := AllS fun {_ n _ _ _ _ _ _ k δ _ _ _ _} c N 
 def TieOverFieldSecondPart : Prop := AllS fun c _ e => ∀ N', AtQ (c := c) N' e fun {v κ} t => CarrierChartLaws t (dq v t.a κ.T t.x)
 def TieOverFieldThirdPart : Prop := AllS fun {_ _ _ _ _ _ _ _ k _ _ _ _ _} c N e => ∀ N' y, IsG (dw k false) N.G e y → AtQ (c := c) N' e fun {v κ} t => CarrierChartLaws t (dq v t.a κ.T t.x) → LiftsAndTestPointProducts t N
 def TieOverFieldFourthPart : Prop := AllS fun c _ e => ∀ N', AtQ (c := c) N' e fun t => RowAtomsProperty t
-def TieOverFieldKeyStatement : Prop := AllS fun {_ _ _ _ _ _ _ _ k _ _ _ _ _} c N e => ∀ N' y, IsG (dw k false) N.G e y →
-  Nm' (c := c) N' → AtQ (c := c) N' e fun {v κ} t => CarrierChartLaws t (dq v t.a κ.T t.x) → LiftsAndTestPointProducts t N → RowAtomsProperty t → Key t N y
 def TieOverFieldUpwardStatement : Prop := AllS fun c N e => ∀ N' e' (u : X₁ e) (u' : X₁ e'), Up u u' → AtQ (c := c) N' e fun {_ κ} t => LiftsAndTestPointProducts t N → ∀ t' : κ.ThinCarrierOverSide e',
   ∃ φ, Iso φ ∧ φ (t.lf u) = t'.lf u' ∧ ∀ i, φ (t.V i) = t'.V i ∧ φ (t.L N i) = t'.L N i ∧
     St (NodeModuleSystem _) (ρq _) t'.a (fun _ => {1}) (t'.V i) ∧ St (NodeModuleSystem _) (ρq _) t'.a (fun _ => {1}) (t'.L N i)

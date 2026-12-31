@@ -17,10 +17,6 @@ variable {v : Win c.F} {r : ℕ} {e : c.Fm σ} {f : ℕ → σ → NameSampleSpa
 theorem IsReadAsWeightedJetSum.emb {σ' : Type} [Fintype σ'] {V : IntegerVariableFamily ι σ} {y ϱ} {a : ∀ (P : Win c.F) j, JetWeights₂ σ (P j).p.1 1} (g : σ' ↪ σ) (h : IsReadAsWeightedJetSum y (fun P j u => a P j (g u.1, u.2)) fun j s α => V j s (g α))
     (w : ∀ P j, U.Wt ϱ (a P j)) (z : ∀ P j u, u.1 ∉ Set.range g → a P j u = 0) (e : ∀ᶠ P in c.mostP, Hh (pp P) 1 c.lg V) : IsReadAsWeightedJetSum y a V :=
   Rd.congr h ((e.and scP).mono fun P s => ⟨tight_intJetSum s.2 (w P) V, (limit_intJetSum_restrict_embedding s.2 (w P) _ g (z P) s.1).symm⟩)
-theorem IsReadAsWeightedJetSum.box {V : IntegerVariableFamily ι σ} {y y' a a'} (h : IsReadAsWeightedJetSum y a V) (h' : IsReadAsWeightedJetSum y' a' V) : IsReadAsWeightedJetSum (y ⊞₂ y') (fun P j => a P j + a' P j) V := by
-  have := Rd.box h h'
-  simp only [← intJetSum_add] at this
-  exact this
 theorem Kit.Run.all (hv : κ.Run v) (h : c.Sm' e f) (i : Ind (c := c) (pp v) e) {o d : σ → ℕ} (l : ∀ α, o α + d α ≤ 2 * k) {X}
     (z : IsReadAsWeightedJetSum X (fun P j u => c.rw' (o u.1) (d u.1) P j ((), u.2)) (FormVector v e f)) : c.red v X = pz c.𝒮 c.lg (c.g.toGlobalLocalConeSystem.Z v) (c.qw v d) (FormVector v e f) := by
   have n := eventually_most_primes_of_small_fst hv.1 h
@@ -99,25 +95,8 @@ theorem ghS (hv : κ.Run v) (ha : Alg v) (a : c.AllK fun v _ _ r e f => AffS v r
       (fun P j u n => if_neg fun z => n ⟨⟨_, z⟩, rfl⟩) (eventually_most_primes_of_small_fst hv.1 h)
     convert this using 4 with P j u
     rw [rw', ← sum_rev (c.bw · P j) (l u.1), Finset.sum_apply, Finset.sum_apply, sum_act (fun r => c.bw (2 * k - 1 - r) P j ((), u.2)) (l u.1)]
-abbrev tw' (c : Rc A 𝕂 k ℛ 𝒞) (R : σ → ℕ → Prop) (P : Win c.F) (j : ℕ) : JetWeights₂ (σ × Fin (2 * k)) (P j).p.1 1 :=
-  fun u => if R u.1.1 u.1.2 then c.bw (2 * k - 1 - u.1.2) P j ((), u.2) else 0
-theorem tw_le (R : σ → ℕ → Prop) (P j) : U.Wt 1 (c.tw' R P j) := fun α u =>
-  le_trans (Finset.sum_le_sum fun _ _ => by dsimp only [tw']; split_ifs; exacts [le_rfl, zero_le]) (starWeight_le_one (2 * k - 1 - α.2) P j () u)
 variable (κ) (hv : c.WindowInRange v) (ha : Alg v) (h : c.Sm' e f)
 include κ hv ha h
-theorem honestAtom_reading_turn (l : r < 2 * k) : IsReadAsWeightedJetSum (ev v c.K (hon v r e f)) (c.tw' fun _ r' => r' = r) (AllTurnsVector v e f) :=
-  .emb ⟨fun α => (α, ⟨r, l⟩), fun _ _ e => congrArg Prod.fst e⟩ (by
-    convert honestAtom_reading hv ha κ l h using 4 with P j u
-    · exact if_pos rfl
-    all_goals rfl) (tw_le _) (fun _ _ u n => if_neg fun z => n ⟨u.1.1, Prod.ext rfl (Fin.ext z.symm)⟩) (eventually_most_primes_of_small_snd hv h)
-theorem run_reading_turns {o d} (l : o + d ≤ 2 * k) : IsReadAsWeightedJetSum (ev v c.K (run v o d e f)) (c.tw' fun _ r => o ≤ r ∧ r < o + d) (AllTurnsVector v e f) := by
-  rw [run, (ev_iso ha).boxSum]
-  convert IsReadAsWeightedJetSum.bS d fun r p => honestAtom_reading_turn κ hv ha h (r := o + r) (by first | omega | (have := c.lam_ge; omega)) using 3 with P j
-  funext u
-  rw [Finset.sum_apply, ← sum_act (fun r => c.tw' (fun _ r' => r' = r) P j u) l, Finset.sum_eq_single_of_mem _ (Finset.mem_range.2 u.1.2.2) fun r _ n => by
-    simp only [tw', if_neg n.symm, ite_self]]
-  simp only [tw', if_true]
-  congr
 end Rc
 theorem rGh (hA : PartsDef26) (hF : PartsDef25) : PartsDef28 := fun c κ => κ.run.mono fun v h _ _ _ _ => Rc.ghS h (hA c κ v h.1) (hF c κ)
 

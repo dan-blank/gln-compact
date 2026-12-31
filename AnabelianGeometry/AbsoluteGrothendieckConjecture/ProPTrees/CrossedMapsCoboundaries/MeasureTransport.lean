@@ -12,10 +12,6 @@ def homeomorphPullback₂ (η : X ≃ₜ Y) (f : locallyConstantModP p Y) : loca
 
 theorem homeomorphPullback_apply (η : X ≃ₜ Y) (f : locallyConstantModP p Y) (x : X) : homeomorphPullback₂ p η f x = f (η x) := rfl
 
-theorem homeomorphPullback_symm_pullback (η : X ≃ₜ Y) (f : locallyConstantModP p Y) : homeomorphPullback₂ p η.symm (homeomorphPullback₂ p η f) = f := by
-  ext z
-  simp [homeomorphPullback_apply]
-
 theorem homeomorphPullback_pullback_symm (η : X ≃ₜ Y) (f : locallyConstantModP p X) : homeomorphPullback₂ p η (homeomorphPullback₂ p η.symm f) = f := by
   ext z
   simp [homeomorphPullback_apply]

@@ -42,8 +42,6 @@ theorem derivation_phi_mem_chartRing (i t k) : Y.X.d t (Y.X.ph i k) ∈ Y.X.B {i
 theorem derivation_sum_mul_primitive (a : Fin g → Y.A) (ha : ∀ k, a k ∈ Y.X.L) (i l) : Y.X.d (wi l) (∑ k, a k * Y.X.ph i k) = -a l := by
   rw [map_sum, Finset.sum_congr rfl fun k _ => by rw [derivation_const_mul _ (h.rules.1.base.1 _ _ (ha k)), (h.rules.1.dph i l _).1]]
   simp
-theorem norm_primitive_le_one (i k) : ‖Y.X.ph i k‖ ≤ 1 := (B.satG h i).2.1 _ (B.pG h (Set.mem_singleton i) k)
-
 theorem glob {m : Y.A} (hm : ∀ j, m ∈ Y.X.G {j}) (ha : ∀ t, Y.X.d t m ∈ Y.X.L) (t) : Y.X.d t m = 0 := by
   have h1 : ∀ j, m + ∑ k, Y.X.d (wi k) m * Y.X.ph j k ∈ Y.X.B {j} := fun j => (h.sat.2 {j} ⟨j, rfl⟩).2.2 _
     (add_mem (hm j) (sum_mem fun k _ => mul_mem (B.localisation_B_le_G h _ (B.localisation_L_le_B h _ (ha _))) (B.pG h (Set.mem_singleton j) k))) fun l => by

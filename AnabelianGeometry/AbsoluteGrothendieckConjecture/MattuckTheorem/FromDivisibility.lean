@@ -8,7 +8,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.ChartsAtS
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.Reflection.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.LocalGroupLaw.StrictDerivative
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.SmallSubgroup.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.NumberFields.DecompositionGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.NumberFields.GaloisOrbits
 
 namespace AbsoluteGrothendieck.CurvePlaceCharts
 open AbsoluteGrothendieck.CurvePicardCorrespondences
@@ -20,7 +20,5 @@ theorem coreStatement_of_complete_algClosed {C : Type} [NontriviallyNormedField 
 theorem descentTheorem_of_divisible_of_torsionCard (hV : JacobianDivisibleCharZero) (hD : TorsionCardCharZero) : DescentTheorem :=
   descentTheorem_of_complete_field hV hD (fun _ _ _ _ X => ⟨local_ring_at_simple_point X, placeIsSimplePointOfPlaneModel_holds X, classIsSumOfGenusPoints_holds X, constantFieldExtension_holds X⟩)
     fun _ _ _ _ _ _ X => coreStatement_of_complete_algClosed X
-
-theorem mattuck_of_divisible_of_torsionCard (hV : JacobianDivisibleCharZero) (hD : TorsionCardCharZero) : Mat := mattuck_numberField_of_descentTheorem (descentTheorem_of_divisible_of_torsionCard hV hD)
 
 end AbsoluteGrothendieck.CurvePlaceCharts

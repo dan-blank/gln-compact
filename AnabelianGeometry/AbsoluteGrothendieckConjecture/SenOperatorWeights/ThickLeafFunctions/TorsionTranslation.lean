@@ -67,12 +67,6 @@ theorem characterTranslation_sum (hτ : isCharacterTranslation β r χ τ) {ι :
       ∑ x ∈ s, ex (fun i => β i (a x i)) * (MvPowerSeries.C (χ (a x)) * g x) := by
   rw [map_sum]; exact Finset.sum_congr rfl fun x hx => hτ _ _ (hg x hx)
 
-theorem Tr_HLe (hτ : isCharacterTranslation β r χ τ) (hr : ∀ i, 0 ≤ r i) (hn : ∀ a, ‖χ a‖ ≤ 1) {f : PS m CC} {K : ℝ}
-    (hf : HLe β r f K) : HLe β r (τ f) K := by
-  obtain ⟨T, g, rfl, hg⟩ := hf
-  exact ⟨T, _, characterTranslation_sum hτ T id g fun a ha => (hg a ha).1, fun a ha => gaussLe_mono
-    (gaussLe_mul hr (gaussLe_C _) (hg a ha)) (mul_le_of_le_one_left (Le_nonneg hr (hg a ha)) (hn a))⟩
-
 theorem Tr_restr (hτ : isCharacterTranslation β r χ τ) (hβ0 : ∀ i, β i 0 = 0) {g : PS m CC}
     (hg : MvPowerSeries.IsRestricted r g) : τ g = g := by
   have := hτ 0 g hg
@@ -96,19 +90,6 @@ theorem characterTranslation_mul (hτ : isCharacterTranslation β r χ τ) (hβ 
   have := hτ (a + b) _ (MvPowerSeries.isRestricted.mul r (hu a ha).1 (hv b hb).1)
   rw [e, AddChar.map_add_eq_mul, map_mul MvPowerSeries.C] at this
   rw [hτ a _ (hu a ha).1, hτ b _ (hv b hb).1, mul_mul_mul_comm, this]; ring
-
-theorem characterTranslation_comp (hτ : isCharacterTranslation β r χ τ) (hτ' : isCharacterTranslation β r χ' τ') : isCharacterTranslation β r (χ' * χ) (τ' ∘ₗ τ) := fun a g hg => by
-  rw [LinearMap.comp_apply, hτ a g hg,
-    hτ' a _ (MvPowerSeries.isRestricted.mul r (MvPowerSeries.isRestricted_C r _) hg), AddChar.mul_apply, map_mul,
-    mul_assoc]
-
-theorem characterTranslation_unique (hτ : isCharacterTranslation β r χ τ) (hτ' : isCharacterTranslation β r χ τ') {f : PS m CC} (hf : f ∈ HolomorphicFunctions β r) : τ f = τ' f := by
-  obtain ⟨_, T, u, rfl, hu⟩ := hf
-  exact (characterTranslation_sum hτ T id u fun a ha => (hu a ha).1).trans (characterTranslation_sum hτ' T id u fun a ha => (hu a ha).1).symm
-
-theorem characterTranslation_left_inv (hτ : isCharacterTranslation β r χ τ) (hτ' : isCharacterTranslation β r χ' τ') (h1 : χ' * χ = 1) {f : PS m CC}
-    (hf : f ∈ HolomorphicFunctions β r) : τ' (τ f) = f :=
-  characterTranslation_unique (characterTranslation_comp hτ hτ') (τ' := LinearMap.id) (fun a g _ => by simp [h1]) hf
 
 theorem Tr_pderiv (hτ : isCharacterTranslation β r χ τ) (hr : ∀ i, 0 < r i) (j : Fin (m + 1)) {f : PS m CC} (hf : f ∈ HolomorphicFunctions β r) :
     MvPowerSeries.pderiv (R := CC) j (τ f) = τ (MvPowerSeries.pderiv (R := CC) j f) := by

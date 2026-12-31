@@ -195,10 +195,6 @@ theorem thm_support_subset (f : F) :
     exact (thm_mem_over (p1_monic_of_mem hpm)
       (UniqueFactorizationMonoid.irreducible_of_normalized_factor p hpm) V).mpr hVp
 
-theorem finite_support_placeResidue (f : F) :
-    (Function.support fun V : Place k F => placeResidue V f).Finite :=
-  (Finset.finite_toSet _).subset (thm_support_subset f)
-
 theorem finsum_placeResidue_eq_zero (f : F) : ∑ᶠ V : Place k F, placeResidue V f = 0 := by
   set T := (UniqueFactorizationMonoid.normalizedFactors (thmDen k f)).toFinset ∪
     (UniqueFactorizationMonoid.normalizedFactors (Algebra.trace (RatFunc k) F f).denom).toFinset

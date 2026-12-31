@@ -9,8 +9,6 @@ variable (p : ℕ) [Fact p.Prime]
 theorem senFunctions_polynomialFunctionsSpan_holds : PolynomialFunctionStatement p := PolynomialFunctionDifferences.poly_of p (MagnusCoordinates.magnusExpansion_holds₂ p) (frameExists_holds₂ p) (bidegreeSpaceBasicProperties_holds p)
 theorem senOperatorBoundFirst_of_traceBound (hB : BoundStatement p) : SenOperatorBoundFirst p := top_s1_of p (SenOperatorExistence.ext_main p) (eigenSpanSpannedByWeightVectors_holds p) (polyDifferenceFiniteDim_holds p)
   (galois_stableUnderOpenSubgroup_holds₂ p) (directionalLeibnizRule_holds₂ p) (bidegreeSpaceBasicProperties_holds p) (senFunctions_polynomialFunctionsSpan_holds p) (w60_P1_of p hB)
-theorem senOperatorBoundSecond_of_traceBound (hB : BoundStatement p) (hD : DepthFourStatement p) : SenOperatorBoundSecond p := top_s2_of p (SenOperatorExistence.ext_main p) (eigenSpanSpannedByWeightVectors_holds p)
-  (polyDifferenceFiniteDim_holds p) (galois_stableUnderOpenSubgroup_holds₂ p) (directionalLeibnizRule_holds₂ p) (bidegreeSpaceBasicProperties_holds p) (senFunctions_polynomialFunctionsSpan_holds p) (w60_P2_of p hB hD)
 theorem inertiaFrobeniusOutsideFiniteSet_of_traceBound (hB : BoundStatement p) (hD : DepthFourStatement p) : GoodnessStatement p := top_good_of p (SenOperatorExistence.ext_main p)
   (eigenSpanSpannedByWeightVectors_holds p) (polyDifferenceFiniteDim_holds p) (galois_stableUnderOpenSubgroup_holds₂ p) (directionalLeibnizRule_holds₂ p) (bidegreeSpaceBasicProperties_holds p) (senFunctions_polynomialFunctionsSpan_holds p) (w60_P3_of p hB hD)
 theorem hodgeTateJetsOfOpenSubgroup_of_traceBound (hB : BoundStatement p) (hD : DepthFourStatement p) : HodgeTateJetsOfOpenSubgroup p := hodgeTateJetsOfOpenSubgroup_of_polynomialFunctionsSpan p (SenOperatorExistence.ext_main p)

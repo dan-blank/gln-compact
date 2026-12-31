@@ -24,16 +24,5 @@ theorem isHomModPrimePow_toZModPow (m : ℕ) {F : Type} [Group F] [TopologicalSp
   rw [map_sub] at h3
   exact sub_eq_zero.1 h3
 
-theorem isHomModPrimePow_zero (m : ℕ) {F : Type} [Group F] [TopologicalSpace F] (G : Subgroup F) :
-    IsHomModPrimePow p m G (fun _ => 0) :=
-  ⟨IsLocallyConstant.const 0, fun _ _ _ _ => (add_zero 0).symm⟩
-
-theorem sum_flags {A : Type} [AddCommMonoid A] {k R : ℕ} (ωs : Fin k × Bool → Fin R) (ω : Fin R)
-    (T : Fin k × Bool → A) :
-    ∑ f ∈ Finset.univ.filter (fun f => ωs f = ω), T f =
-      ∑ s, ((if ωs (s, true) = ω then T (s, true) else 0) +
-        (if ωs (s, false) = ω then T (s, false) else 0)) := by
-  rw [Finset.sum_filter, Fintype.sum_prod_type]
-  exact Finset.sum_congr rfl fun s _ => Fintype.sum_bool _
 end
 end AbsoluteGrothendieck.ProPTreeDecomposition.VertexRelation

@@ -78,16 +78,6 @@ def GaloisActionStep : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F :
     [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
     ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∃ H : Subgroup (padicInertiaSubgroup p), IsOpen (H : Set (padicInertiaSubgroup p)) ∧ H ≤ H0 ∧
       ∀ D, ∀ σ ∈ H, ∀ f ∈ CuspQuotientBidegreeFunctionals p ρ V D, (fun y => σ⁻¹ • f (ac p ρ σ y)) ∈ CuspQuotientBidegreeFunctionals p ρ V D
-def FreeOnDifferentials : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ (R : ℕ) (b : Fin R → (⊤ : Subgroup V)), IsFreeProPBasis p ⊤ R b →
-    ∀ D : Set (ℕ × ℕ), D.Finite → IsLowerSet D →
-      (∀ e : F → ℂ_[p], Continuous e → e 1 = 0 → (∀ r, dy p V e ((b r : V) : F) ∈ BidegreeSpan p ρ V D) →
-        (∀ q : F ⧸ V, q.out ∉ V → dy p V e q.out ∈ BidegreeSpan p ρ V D) → e ∈ CuspQuotientBidegreeFunctionals p ρ V D) ∧
-      ∀ (u : Fin R → V → ℂ_[p]) (u' : F ⧸ V → V → ℂ_[p]), (∀ r, u r ∈ BidegreeSpan p ρ V D) → (∀ q, u' q ∈ BidegreeSpan p ρ V D) →
-        ∃ h ∈ CuspQuotientBidegreeFunctionals p ρ V D, (∀ r, dy p V h ((b r : V) : F) = u r) ∧
-          (∀ q : F ⧸ V, q.out ∉ V → dy p V h q.out = u' q) ∧
-          ∀ C : ℝ, 0 ≤ C → (∀ r v, ‖u r v‖ ≤ C) → (∀ q v, ‖u' q v‖ ≤ C) → ∀ y, ‖h y‖ ≤ C
 def DirectionalLeibnizRule : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
     [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ → ∀ T : Module.End ℂ_[p] (F → ℂ_[p]), IsSen p (ac p ρ) T →
     ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ j : ℕ, ∃ (R : ℕ) (w : Fin R → ℕ) (L : Fin R → Module.End ℂ_[p] (F → ℂ_[p])), (∀ i, w i ≤ 1) ∧
@@ -121,37 +111,6 @@ def HomSmallOnLevel : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : 
     [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
     ∀ V : Subgroup F, IsOpen (V : Set F) → ∀ φ : V → ℂ_[p], isContinuousHomToCp p V φ → KillsInterCuspSubgroup V φ →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (v : V), MemKerAbelianisationModPow p V k v → ‖φ v‖ ≤ C * (p : ℝ) ^ (-(k : ℝ))
-def TopBidegreeCoeffHom : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ (D : Set (ℕ × ℕ)) (t : ℕ × ℕ), D.Finite → IsLowerSet D → (∀ d, d < t → d ∈ D) →
-      ∀ f ∈ CuspQuotientBidegreeFunctionals p ρ V (insert t D), ∃ (m : ℕ) (M : Fin m → V → ℂ_[p]) (c : Fin m → F → ℂ_[p]),
-        (∀ i, M i ∈ Mon p ρ V t ∧ (isContinuousHomToCp p V fun v => c i v) ∧
-          ((ClosedNormalSubgroupData.N : Subgroup F) ≤ V → FactorsThroughCuspQuotient f → KillsInterCuspSubgroup V fun v : V => c i v)) ∧
-        ∀ y, dy p V f y - ∑ i, c i y • M i ∈ BidegreeSpan p ρ V D
 
-section
-variable {F : Type} [Group F] [TopologicalSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} (ρ : H0 →* MulAut F)
-def FallingFactorialKillsBidegree (T : Module.End ℂ_[p] (F → ℂ_[p])) (D : Set (ℕ × ℕ)) (n : ℕ) : Prop :=
-  ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → (ClosedNormalSubgroupData.N : Subgroup F) ≤ V → ∀ f ∈ CuspQuotientBidegreeFunctionals p ρ V D, PP T n f = 0
-def FallingFactorialKillsQuotientBidegree (T : Module.End ℂ_[p] (F → ℂ_[p])) (D : Set (ℕ × ℕ)) (n : ℕ) : Prop :=
-  ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → (ClosedNormalSubgroupData.N : Subgroup F) ≤ V → ∀ f ∈ CuspQuotientBidegreeFunctionals p ρ V D, FactorsThroughCuspQuotient f → PP T n f = 0
-def Tgt (T : Module.End ℂ_[p] (F → ℂ_[p])) : Prop :=
-  ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → (ClosedNormalSubgroupData.N : Subgroup F) ≤ V → ∀ (q : F) (a : ℕ),
-    (∀ m ∈ Mon p ρ V (a, 0), T (xt p V q m) = 0) ∧ ∀ m ∈ Mon p ρ V (a, 1), PP T 2 (xt p V q m) = 0
-end
-
-def LevelGainExceedsBound : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ T : Module.End ℂ_[p] (F → ℂ_[p]), IsSen p (ac p ρ) T →
-    ∀ (D : Set (ℕ × ℕ)) (t : ℕ × ℕ) (n : ℕ), D.Finite → IsLowerSet D → (∀ d, d < t → d ∈ D) → n ≤ t.1 + t.2 →
-      FallingFactorialKillsBidegree p ρ T D n → (∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → (ClosedNormalSubgroupData.N : Subgroup F) ≤ V → ∀ q : F,
-        ∀ m ∈ Mon p ρ V t, PP T n (xt p V q m) = 0) → FallingFactorialKillsQuotientBidegree p ρ T (insert t D) n
-def DerivativeOnTarget : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ T : Module.End ℂ_[p] (F → ℂ_[p]), IsSen p (ac p ρ) T → FallingFactorialKillsQuotientBidegree p ρ T (TotalDegreeBelow 1) 2 → Tgt p ρ T
-def P3_Cut : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    [T2Space F] [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] (ρ : H0 →* MulAut F), Ctx p ρ →
-    ∀ T : Module.End ℂ_[p] (F → ℂ_[p]), IsSen p (ac p ρ) T → ∀ j : ℕ,
-    FallingFactorialKillsBidegree p ρ T (TotalAndWeightOneDegreeBelow j 1) 2 → FallingFactorialKillsBidegree p ρ T (TotalAndWeightOneDegreeBelow j 2) 3 → FallingFactorialKillsBidegree p ρ T (TotalDegreeBelow j) (j + 1)
 end
 end AbsoluteGrothendieck.FirstOrderJetsCompleteCurves

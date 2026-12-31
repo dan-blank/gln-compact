@@ -19,10 +19,6 @@ theorem mk_map_prod {G Q : Type} [Monoid G] [Monoid Q] (T : G →* Q) {n : ℕ} 
   rw [map_list_prod, List.map_ofFn]
   rfl
 
-theorem mk_prod_last {G : Type} [Monoid G] {m : ℕ} (x : Fin (m + 1) → G) :
-    (List.ofFn x).prod = (List.ofFn fun i => x i.castSucc).prod * x (Fin.last m) := by
-  rw [List.ofFn_succ', List.concat_eq_append, List.prod_append, List.prod_singleton]
-
 theorem mk_prod_central {G : Type} [Group G] : ∀ {n : ℕ} (a b : Fin n → G), (∀ c, a c ∈ Subgroup.center G) →
     (List.ofFn fun c => a c * b c).prod = (List.ofFn a).prod * (List.ofFn b).prod
   | 0, _, _, _ => by simp

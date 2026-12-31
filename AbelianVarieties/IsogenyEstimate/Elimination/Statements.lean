@@ -44,14 +44,6 @@ def IsState {F : Type*} [Field F] (x : Fin 10 → F) (z δ : ℕ) (ξ : Fin 10 �
 def Generic {F : Type*} [Field F] (z δ : ℕ) (ξ : Fin 10 → F) : Prop :=
   ∀ G : MvPolynomial (Fin 10) ℤ, G ≠ 0 → G.vars ⊆ sVars z → HasDegreeAndNormLe G (Theta δ) → aeval ξ G ≠ 0
 
-def E1a : Prop :=
-  ∀ (n : ℕ) (j : Fin n) (G : MvPolynomial (Fin n) ℤ), G ≠ 0 → G.vars ⊆ below j →
-    ∀ (L : Type) [Field L] [CharZero L] (l0 : L) (l1 : Fin n → L),
-      (l0 ≠ 0 ∨ ∃ i, i < j ∧ l1 i ≠ 0) →
-        ∃ c : Fin n → ℕ, (∀ i, c i ≤ G.totalDegree + 1) ∧ (∀ i, j ≤ i → c i = 0) ∧
-          l0 + ∑ i ∈ Finset.univ.filter (fun i => i < j), l1 i * (c i : L) ≠ 0 ∧
-          HasPurePowerLeadingTerm j (bind₁ (shear j c) G)
-
 def E1b : Prop :=
   ∀ (n : ℕ) (j : Fin n) (c : Fin n → ℕ) (b : ℕ), (∀ i, c i ≤ b) → ∀ H : MvPolynomial (Fin n) ℤ,
     (bind₁ (shear j c) H).totalDegree = H.totalDegree ∧

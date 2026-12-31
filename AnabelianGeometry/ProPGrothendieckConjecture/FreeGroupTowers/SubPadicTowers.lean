@@ -24,18 +24,4 @@ example : (∀ (T : BranchedGaloisCover k G) (A : Set (Subgroup G × ℕ)), IsSu
     exact ⟨T1, θ, a, b⟩
 end
 
-theorem aTS_of_localTowerTheorem (hC : allFreeProPSchreier) (hB : allHomologyCoordinates) (hE : allConstantExtension) (hL : allLocalTowerTheorem) : aTS := by
-  intro p _ k _ _ _ G _ _ _ _ _ _ r K _ _ _ hF hK T P c h
-  obtain ⟨K0, k0, _, _, _, _, _, _, hc, j, ι, T0, T0', J, -, e, -, h0⟩ := exists_tower_descent_countable (hC p G r hF).2.1 p K T T _ h
-  obtain ⟨ι0, hf⟩ := (emb p k0 K0 (subPadic_of_ringHom p j hK)).2 hc
-  obtain ⟨h1, h2, -⟩ := hL p k0 G r K0 hF ι0 T0 hf (tower_stable_self_of_stable p h0)
-  obtain ⟨K1, s⟩ := h2 fun N o => (c N o).imp fun V ⟨l, oV, nV, w, a, b⟩ => ⟨l, oV, nV, w, a, by
-    obtain ⟨w0, ⟨B, h3⟩, -⟩ := h1 V oV
-    obtain ⟨σ, hσ, σ0, τ, κ, hs, o, hR, hi⟩ := exists_lift_inertia_infinite_order hF.1 hf h0 B
-    obtain ⟨y, hy, h4⟩ := hR V w b
-    rw [topPowerAction_unique (hB p G r) hF oV ((ga_holds₂ k0 G T0).2.2.1 _ _ _ _ o) hy (h3 σ hσ σ0 τ κ hs o), ← pow_mul, ← pow_mul] at h4
-    have := (Fact.out : p.Prime).one_lt
-    obtain rfl : w0 = w := Nat.eq_of_mul_eq_mul_right (by omega) (hi _ _ h4)
-    exact ⟨B, h3⟩⟩
-  exact ⟨_, (hE k0 k G r ι T0 T J e).2.2.1 K1 s⟩
 end ProPGrothendieck.FreeGroupTowers

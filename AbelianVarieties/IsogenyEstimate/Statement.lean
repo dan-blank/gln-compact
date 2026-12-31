@@ -28,21 +28,6 @@ def AbcPoly (A : ℝ) (B : ℕ) : Prop :=
 noncomputable instance decidableEq_algebraicClosure (K : Type) [Field K] : DecidableEq (AlgebraicClosure K) :=
   Classical.decEq _
 
-abbrev Pt {K : Type} [Field K] (W : WeierstrassCurve K) : Type :=
-  (W.toAffine⁄(AlgebraicClosure K)).Point
-
-abbrev gal {K : Type} [Field K] (W : WeierstrassCurve K)
-    (σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) : Pt W →+ Pt W :=
-  Point.map (W' := W.toAffine) (σ : AlgebraicClosure K →ₐ[K] AlgebraicClosure K)
-
-def StableCyclic {K : Type} [Field K] (W : WeierstrassCurve K) (N : ℕ) : Prop :=
-  ∃ T : Pt W, addOrderOf T = N ∧
-    ∀ σ : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K, gal W σ T ∈ AddSubgroup.zmultiples T
-
-def IsogenyBoundConstant (A : ℝ) (B : ℕ) (d : ℕ) : ℕ := ⌈1024 * A * (6 * (d : ℝ)) ^ (B + 4)⌉₊
-
-def k1 : ℕ := 10 ^ 53
-
 end
 
 end IsogenyEstimate

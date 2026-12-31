@@ -15,13 +15,10 @@ attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section
 variable {𝔞 𝔟 R ι μ : Type} [CommRing 𝔞] [CommRing 𝔟] [CommRing R] [Fintype ι] [DecidableEq ι] [Fintype μ] [DecidableEq μ] (r : 𝔞 →+* Matrix μ μ R)
 def blockMatrixSubstitutionHom : Matrix ι ι 𝔞 →+* Matrix (ι × μ) (ι × μ) R := (compRingEquiv ι μ R).toRingHom.comp r.mapMatrix
-theorem blockSubst_eq_blockMatrixSubstitutionHom (t : Matrix ι ι 𝔞) : thr r t = blockMatrixSubstitutionHom r t := rfl
 theorem blockSubst_mul (s t : Matrix ι ι 𝔞) : thr r (s * t) = thr r s * thr r t := map_mul (blockMatrixSubstitutionHom r) s t
-theorem blockSubst_one : thr r (1 : Matrix ι ι 𝔞) = 1 := map_one (blockMatrixSubstitutionHom r)
 theorem isUnit_blockSubst {t : Matrix ι ι 𝔞} (h : IsUnit t) : IsUnit (thr r t) := h.map (blockMatrixSubstitutionHom r)
 omit [Fintype ι] [DecidableEq ι]
 theorem blockSubst_map (f : 𝔟 →+* 𝔞) (t : Matrix ι ι 𝔟) : thr r (t.map f) = thr (r.comp f) t := rfl
-theorem map_blockSubst (f : R →+* 𝔟) (t : Matrix ι ι 𝔞) : (thr r t).map f = thr (f.mapMatrix.comp r) t := rfl
 theorem blockSubst_intCast_eq_kronecker (t : Matrix ι ι ℤ) : thr r (t.map (Int.castRingHom 𝔞)) = t.map (Int.castRingHom R) ⊗ₖ (1 : Matrix μ μ R) := by
   ext y z; simp [thr, ← diagonal_intCast, diagonal_apply, one_apply]
 theorem blockSubst_scalar_eq_kronecker (t : Matrix ι ι R) : thr (scalar μ) t = t ⊗ₖ (1 : Matrix μ μ R) := by
@@ -88,30 +85,9 @@ theorem big_map (f : R →+* R') : big (Aff.map f h) = (big h).map f := by
 end
 namespace Cx
 variable {c : Cx A T x} (v : Win c.F) (j : ℕ)
-theorem affM_mul (g g' : ℕ → BlockAffineMaps n (c.J j) R) : affM v j (g * g') = affM v j g' * affM v j g := by
-  simp only [affM, ← substMatrix_comp (weightPreserving_affine _ _), aff_comp, Pi.mul_apply, big_mul, ← big_b]; rfl
-theorem affM_congr {g g' : ℕ → BlockAffineMaps n (c.J j) R} (h : ∀ r < 2 * k, g r = g' r) : affM v j g = affM v j g' :=
-  congrArg (matP _ _) (algHom_ext fun y => by simp only [aff, aeval_X, h _ y.2.2])
-theorem affM_one : affM v j (1 : ℕ → BlockAffineMaps n (c.J j) R) = 1 :=
-  (congrArg (matP _ _) (algHom_ext fun y => by simp [aff, big_one, one_apply, apply_ite C])).trans substMatrix_id
-theorem affM_map (f : R →+* R') (g : ℕ → BlockAffineMaps n (c.J j) R) : (affM v j g).map f = affM v j fun r => Aff.map f (g r) :=
-  substMatrix_map₂ fun p => by simp only [aff_map, big_map]; rfl
-theorem affM_unit {g : ℕ → BlockAffineMaps n (c.J j) R} (h : IsUnit g) : IsUnit (affM v j g) := let ⟨u, e⟩ := h
-  .of_mul_eq_one (affM v j u.inv) (by rw [← affM_mul, ← e, u.inv_val, affM_one])
 theorem tauM_mul (h h' : BlockAffineMaps n (c.J j) (Wt v j R)) : tauM v j (h * h') = tauM v j h' * tauM v j h := by
   simp only [tauM, ← substMatrix_comp (weightPreserving_wittAffine _ _), tau_comp, big_mul, big_b]
 theorem tauM_one : tauM v j (1 : BlockAffineMaps n (c.J j) (Wt v j R)) = 1 := (congrArg (matP _ _) (by rw [big_one]; exact tau_one)).trans substMatrix_id
-theorem tauM_map (f : R →+* R') (h : BlockAffineMaps n (c.J j) (Wt v j R)) : (tauM v j h).map f = tauM v j (Aff.map (WittVector.map f) h) :=
-  substMatrix_map₂ fun p => by simp only [tau_map, big_map]; rfl
-theorem tauM_congr {h h' : BlockAffineMaps n (c.J j) (Wt v j R)} (a : ∀ y z, h.a y z - h'.a y z ∈ VI _ R (2 * k)) (b : ∀ y z, h.b y z - h'.b y z ∈ VI _ R (2 * k)) :
-    tauM v j h = tauM v j h' := congrArg (matP _ _) (tau_congr (fun y z => by
-  simp only [big, kroneckerMap_apply, ← sub_mul]; exact Ideal.mul_mem_right _ _ (a _ _)) fun _ => b _ _)
-theorem gamM_map (f : R →+* R') : (gamM v j R).map f = gamM v j R' := substMatrix_map₂ ((ghostStatement_holds _ R).2.2.1 R' f)
-theorem tauM_gamM (h : BlockAffineMaps n (c.J j) (Wt v j R)) : tauM v j h * gamM v j R = gamM v j R * affM v j fun r => Aff.map (WittVector.ghostComponent r) h := by
-  simp only [tauM, gamM, affM, ← substMatrix_comp weightPreserving_gamma, ← substMatrix_comp (weightPreserving_affine _ _), tau_gam, big_map]; rfl
-theorem jet_map (f : R →+* R') : (jet v j R).map f = jet v j R' := by
-  ext d e; simp [jet, ← coeff_map, tau_map]
-theorem evM_map (f : R →+* R') : (evM v j R).map f = evM v j R' := by ext d e; simp [evM]
 end Cx
 
 end JetModuleSystems.S

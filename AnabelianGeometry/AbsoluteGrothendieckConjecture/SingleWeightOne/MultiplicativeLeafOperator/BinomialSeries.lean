@@ -221,9 +221,6 @@ def galoisSubst (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p]) 
 
 variable {p}
 
-theorem galoisSubst_eq {act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h)} (σ : padicInertiaSubgroup p) :
-    latticeActionSubst p act σ = galoisSubst p (latticeActionMatrixEntry p act) σ := rfl
-
 theorem map_padicBinomialPow_eq_subst {K : Type} [CommRing K] (φ : ℤ_[p] →+* K) (i : Fin h) (b : ℤ_[p]) :
     MvPowerSeries.map φ (onePlusXPadicPow p i b) =
       subst (fun _ : Fin 1 => (X i : MvPowerSeries (Fin h) K)) (padicBinomialSeries₂ φ b) := by

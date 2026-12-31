@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Birational.RankOneValuationStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.CurveOverAlgebraicNumbers
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.FractionMapStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Automorphisms.CountingHomomorphisms
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.SubPadicFields.CommutingLinearMap
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.PuncturedCurves.TripodFreeFactor.PlaceBelow
@@ -89,20 +90,4 @@ theorem geometric_group_over_closed_constants (P : Set ℕ) {K Ω : Type} [Field
     eq_bot_of_isAlgClosed_of_isAlgebraic _, hb, (hS C c).image Subtype.val⟩, r0, fun t => ?_, h⟩
   rw [klE, klE]
   exact ⟨klB ρ r1 r2 (by rw [ρ.range_eq_top.2 r5]; exact isOpen_univ) (fun x _ => r5 x) (fun _ u g => klS g.1 rfl u) r3.le le_rfl, klA ρ r1 r3.ge⟩
-theorem openCurveGroupBaseChange_holds : OpenCurveGroupBaseChange := by
-  rintro p _ X Y C D J - - dX dY c d ⟨i⟩ hJ e h
-  have : IsAlgClosed X.kb := IsAlgClosure.isAlgClosed X.L
-  have : IsAlgClosed Y.kb := IsAlgClosure.isAlgClosed Y.L
-  obtain ⟨C', ρ, a1, a2, a3, a4⟩ := geometric_group_over_closed_constants Set.univ X.fg dX c
-  obtain ⟨D', σ, b1, b2, b3, b4⟩ := geometric_group_over_closed_constants Set.univ Y.fg dY d
-  let ι : X.kb →+* Y.kb := (J.comp (algebraMap _ X.Ω)).codRestrict Y.kb fun z => (hJ _).2 z.2
-  obtain ⟨r, r1, r2, r3⟩ := exists_surjective_geometric_closed_constants Set.univ a1 ι J i (fun _ => rfl) (by
-    rw [GeometricFunctionField, GeometricFunctionField, AbsoluteGenusZero.adjoin_image_adjoin ι J fun _ => rfl]
-    exact restrictScalars_injective Y.L (by rw [restrictScalars_adjoin_eq_sup, restrictScalars_adjoin_eq_sup, adjoin_self, sup_comm, e, sup_comm])) b1 fun V v => by
-      have w : ProPGrothendieck.IsPlaceTrivialOnConstants Y.L V := ⟨v.1, fun x a => v.2 x ((isAlgebraic_algebraicClosure_iff_base x).2 a)⟩
-      rw [b4 V w, h V w]
-      exact and_congr_right fun n => (a4 _ ⟨n, fun x a => w.2 _ (mem_algebraicClosure_iff.1 ((hJ x).2 (mem_algebraicClosure_iff.2 a)))⟩).symm
-  refine ⟨ρ.toMonoidHom.comp (r.comp σ.symm.toMonoidHom), ρ.surjective.comp (r1.comp σ.symm.surjective), σ.surjective.forall.2 fun u x => ?_, SetLike.ext (σ.surjective.forall.2 fun u => ?_)⟩
-  · simp [a2, b2, r2]
-  · rw [b3, ← r3]; simp [a3]
 end ProPGrothendieck.Birational₂

@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.ZariskiDenseImageDefs
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.ConverseDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.Part01.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OneFibre.Steps.Part07
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.UniformAction.BasePoint
@@ -57,52 +57,4 @@ theorem infinite_range_cyclotomicCharacter_of_subPadic {F Ω : Type} [Field F] [
   exact ⟨⟨z, fun s => (cyclotomicCharacter_eq_one_iff _).1 s.2 m z hz.pow_eq_one⟩, .of_map_of_injective (f := algebraMap L Ω) hz (algebraMap L Ω).injective⟩
 omit hp
 
-theorem positiveGenusSubPadicCriterion_of (ud : DenseImpliesOpenScalarSplits) (xt : AllTypesOverSubPadicField) : PositiveGenusSubPadicCriterion := by
-  rintro p _ K _ hp hK Ω Q E _ _ _ F _ A R _ _ _ _ _ _ _ _ _ _ j π hA hR hj hi hπ ho hk hu g n a b x G hs hpro - hG g1 hx ⟨dn, d2⟩
-  have : CharZero K := by
-    obtain ⟨L, _, _, -, ⟨f⟩⟩ := hK
-    have : CharZero L := charZero_of_injective_algebraMap (algebraMap ℚ_[p] L).injective
-    exact f.charZero
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have : T2Space Q := T2Space.of_injective_continuous hi hj
-  have := isGalois_of_isAlgClosed_of_charZero F
-  have : j.range.Normal := hk ▸ inferInstance
-  obtain ⟨κ, ck, hκ⟩ := SurfaceGroupOuterActions.C.exists_continuous_conj_action_on_normal hj hi
-  have hF : IsSubPadic p F := OpenSubgroupCriterionThirdCase.oneFibre_SF_holds p K _ hK (fg_top_iff.2 (essFiniteType_iff.2 ⟨A, hA.symm⟩))
-  have pp : ProP p Q := fun N h _ => hpro ⟨N, h⟩
-  choose w u cu u1 _ using fun c => MarkedGraphOfGroups.exists_padicPower pp (x c) 1
-  have hx' : ∀ c e, ∃ q, e * j (x c) * e⁻¹ = j (q * u c (.ofAdd (cyclotomicCharacter Ω p (π e).toRingEquiv : ℤ_[p]ˣ)) * q⁻¹) := fun c e => by
-    obtain ⟨q, w, h, k⟩ := hx e c
-    exact ⟨q, k.trans (by rw [MarkedGraphOfGroups.padicPower_unique h ⟨u c, cu c, u1 c, rfl⟩])⟩
-  obtain ⟨Y, i, i', ρ, τ, o, hd, h1⟩ := doubleExists_holds p Q g n a b x hp pp hs
-  let M : MarkedGroupWithDouble p :=
-    { Q := Q, g := g, n := n, a := a, b := b, x := x, u := u, Y := Y, i := i, i' := i', r := ρ, t := τ, o := o, pro := pp, mk' := hs
-      lop := fun c => ⟨cu c, u1 c⟩, dbl := hd, one := h1 }
-  have nm : (Ge F).Normal := ⟨fun k a g => (_root_.mem_fixingSubgroup_iff _).2 fun x (b : IsAlgebraic K x) => by
-    have : k (g.symm x) = g.symm x := (_root_.mem_fixingSubgroup_iff _).1 a _ (b.algHom (g.symm.restrictScalars K).toAlgHom)
-    change g (k (g.symm x)) = x
-    rw [this, g.apply_symm_apply]⟩
-  have cl : IsClosed (Ge F : Set (Ω ≃ₐ[F] Ω)) := by
-    rw [show (Ge F : Set (Ω ≃ₐ[F] Ω)) = ⋂ z ∈ {z : Ω | IsAlgebraic K z}, MulAction.stabilizer (Ω ≃ₐ[F] Ω) z from Set.ext fun s => by
-      simp [Ge, _root_.mem_fixingSubgroup_iff]]
-    exact isClosed_biInter fun z _ => Subgroup.isClosed_of_isOpen _ (stabilizer_isOpen_of_isIntegral (K := F) z)
-  have on : ∀ e ∈ (Ge F).comap π, cyclotomicCharacter Ω p (π e).toRingEquiv = 1 := fun e m => (cyclotomicCharacter_eq_one_iff _).2 fun k z h =>
-    (_root_.mem_fixingSubgroup_iff _).1 m z (IsAlgebraic.of_pow (pow_pos (Fact.out : p.Prime).pos k) (h ▸ isAlgebraic_one))
-  have eG : G = (fun e => (κ e : Q → Q)) '' (Ge F).comap π := hG.trans (Set.ext fun k => exists_congr fun e => and_congr Iff.rfl
-    ⟨fun h => funext fun v => hi ((hκ e v).trans (h v).symm), fun h v => (congrArg j (congrFun h v)).symm.trans (hκ e v)⟩)
-  have eG' : {k ∈ G | IsConj (x 0) (k (x 0))} = G := Set.sep_eq_self_iff_mem_true.2 (by
-    rw [eG]
-    rintro _ ⟨e, m, rfl⟩
-    obtain ⟨q, h⟩ := hx' 0 e
-    rw [on e m, Units.val_one, u1, ← hκ] at h
-    exact isConj_iff.2 ⟨q, (hi h).symm⟩)
-  obtain ⟨v1, v2⟩ := ud p M E κ (fun e => cyclotomicCharacter Ω p (π e).toRingEquiv) ((Ge F).comap π) ck (fun e => by
-    choose q hq using fun c => hx' c e
-    exact ⟨q, ck.comp (.prodMk_right e), fun c => hi ((hκ _ _).trans (hq c))⟩) (cl.preimage hπ) on
-  rw [eG', eG] at dn
-  have ob := v1.1 dn
-  have d1 := (v2 (nm.comap π) (ho.range_comp (fun s : Ω ≃ₐ[F] Ω => cyclotomicCharacter Ω p s.toRingEquiv) ▸ infinite_range_cyclotomicCharacter_of_subPadic hF) ob).1 (eG ▸ d2)
-  refine xt p K hp hK Ω Q E F A R g n a b x j π u hA hR hs hpro hj hi hπ ho hk hu (fun c => ⟨cu c, u1 c, hx' c⟩) ?_
-  rw [← hG, eG]
-  exact .inr ⟨g1, ob, d1⟩
 end ProPGrothendieck.MarkedSurfaceGroups

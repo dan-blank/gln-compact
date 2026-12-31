@@ -114,5 +114,4 @@ theorem i2_min (bf : BoundedFunctionRingProperties) (yi : StableFamilyInclusion)
   rw [(le_inf (zI _ d) (aI _ d)).antisymm w.1.1, l0.antisymm (l2.trans l1)]
   exact w.2.2 _ c' n1
 
-theorem i2_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (cx : SplittingsReadOnFiniteRegularForms) (ft : FT) (il : SplittingsLinearSymmetric) (sa : SplittingFromCoveringToBlocks) : I2 := i2_min h.1 h.2.2.2.2.2.2 cx ft il sa
 end ProPGrothendieck.VirtuallySolubleAction

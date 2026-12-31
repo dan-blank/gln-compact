@@ -45,6 +45,4 @@ theorem exists_isPullbackCoeff (K : Type) [NontriviallyNormedField K] [IsUltrame
   rw [Derivation.liftKaehlerDifferential_comp_D]
   rfl
 
-theorem formPullbackExists_check : formPullbackExists = type_of% @exists_isPullbackCoeff := rfl
-
 end AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂

@@ -103,5 +103,4 @@ theorem cocyclePathSteps_of_torsionBases (bf : BoundedFunctionRingProperties) (g
   obtain ⟨n, n0, T, w, A, b1, b2⟩ := g7_C bf f1 cj hζ hM hN (fun i => (e i).2) (holdsOffThinSubset_mono th fun _ _ _ o ψ χ a b => ⟨(o ψ χ a b).1, (o ψ χ a b).2.1⟩) (P' := OnlyTrivialCommonConstituent (rs (dr (HomologyTrivialStabilizer p κ.range O') d) U)) (P := fun ψ => ∀ S' S, IsSimpleStep₃ (rs (dr (HomologyTrivialStabilizer p κ.range O') d) U) ψ S' S → ¬ yk (rs (dr (HomologyTrivialStabilizer p κ.range O') d) U) ψ S ≤ S') (holdsOffThinSubset_mono H₃ fun _ _ _ o => o _ _ rfl rfl) H₄ gt pr c₀ n₀ u.2.1.1
     fun Ψ => ⟨(kz Ψ _ rfl).1, (kz Ψ _ rfl).2.1⟩
   exact ⟨O', l0, d, e0, n, n0, cr', T, w, A, (·.comp (Subgroup.inclusion le)), fun _ => rfl, b1, b2⟩
-theorem g7_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : TorsionBasesOffWalls → NoCommonConstituentGeneralPairs → BoundedStepsSpanAndReadSplittings → LoopsPreserveNoProperSubspace → G7 := cocyclePathSteps_of_torsionBases h.1
 end ProPGrothendieck.VirtuallySolubleAction

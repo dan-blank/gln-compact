@@ -31,13 +31,5 @@ def GraphOfGroupsVertexTheorem : Prop := ∀ (H0 : Subgroup (padicInertiaSubgrou
         TwistOn p ρ (D v) H1 h f ρ1 ∧ MarkedGaloisHypotheses p H1 (D v) ρ1 (α' v) (β' v) (y v) ∧
         GaloisEigenclassElements p ρ1 ⊆ Cusp (y v) ∧ (OnlyWeightsZeroOne p ρ → OnlyWeightsZeroOne p ρ1)
 
-def TreeStabilisersFree : Prop := p ≠ 2 →
-  ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)) (k : ℕ) (c : Fin k → F),
-    AbsoluteGrothendieck.ProcyclicUniformWeights.OrthogonalProcyclicFiniteness₂.orthogonalProcyclicHypotheses p g a b c → 0 < k →
-    ∃ (r : ℕ) (D : Fin r → Subgroup F) (o t : Fin k → Fin r) (u u' : Fin k → F) (gv nv : Fin r → ℕ)
-      (α β : ∀ v, Fin (gv v) → D v) (y : ∀ v, Fin (nv v) → D v),
-      GraphOf p (Fin.elim0 : Fin 0 → F) c D o t u u' gv nv α β y ∧ ∑ v, nv v = 2 * k ∧
-      (∑ v, gv v) + k + 1 = g + r
 end
 end AbsoluteGrothendieck.ProPTreeDecomposition

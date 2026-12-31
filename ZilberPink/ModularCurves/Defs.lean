@@ -20,9 +20,6 @@ def modularJComplex₂ (z : ℂ) : ℂ := modularJ (UpperHalfPlane.ofComplex z)
 
 def modularJTuple₂ {n : ℕ} (z : Fin n → ℂ) : Fin n → ℂ := fun k => modularJComplex₂ (z k)
 
-def aC {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] (l : ℕ) (f : ℂ → F) (ζ : ℂ) : F :=
-  ((l.factorial : ℂ)⁻¹) • iteratedDeriv l f ζ
-
 structure Piece (n : ℕ) where
   e : Fin n → ℕ
   φ : Fin n → ℂ → ℂ
@@ -63,34 +60,6 @@ def Indep {n : ℕ} (P : Piece n) (S : Finset (Fin n)) : Prop := IndepFn P.β S
 
 def MobiusRel (g : Matrix (Fin 2) (Fin 2) ℤ) (z w : ℂ) : Prop :=
   0 < g.det ∧ (g 0 0 : ℂ) * z + (g 0 1 : ℂ) = w * ((g 1 0 : ℂ) * z + (g 1 1 : ℂ))
-
-def Class {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
-    (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) (U : Set ℂ) : Prop :=
-  ∃ (t : ℂ → ℂ) (ch : (a : ι) → ℂ → κ a → ℂ),
-    (∀ u ∈ U, ‖t u‖ ≤ r) ∧
-      (∀ a, DifferentiableOn ℂ (ch a) (ball 0 1)) ∧
-        (∀ a, ∀ q ∈ ball (0 : ℂ) 1, ‖ch a q‖ ≤ 2) ∧
-          (∀ a, ‖ch a 0‖ = 1) ∧
-            ∀ u ∈ U, ∀ a, ∃ l : ℂ, ‖l • c a u - ch a (t u)‖ ≤ η
-
-def Cov {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
-    (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) (U : Set ℂ) (N : ℝ) : Prop :=
-  ∃ (m : ℕ) (W : Fin m → Set ℂ), (m : ℝ) ≤ N ∧ U ⊆ ⋃ j, W j ∧
-    ∀ j, Class c r η (W j) ∨ (W j).Subsingleton
-
-def Class_mono : Prop :=
-  ∀ (ι : Type) [Fintype ι] (κ : ι → Type) [∀ a, Fintype (κ a)] (c : (a : ι) → ℂ → κ a → ℂ)
-    (r r' η η' : ℝ) (U U' : Set ℂ), r ≤ r' → η ≤ η' → U' ⊆ U → Class c r η U → Class c r' η' U'
-
-def Cov_mono : Prop :=
-  ∀ (ι : Type) [Fintype ι] (κ : ι → Type) [∀ a, Fintype (κ a)] (c : (a : ι) → ℂ → κ a → ℂ)
-    (r r' η η' : ℝ) (U U' : Set ℂ) (N N' : ℝ), r ≤ r' → η ≤ η' → U' ⊆ U → N ≤ N' →
-      Cov c r η U N → Cov c r' η' U' N'
-
-def Cov_iUnion : Prop :=
-  ∀ (ι : Type) [Fintype ι] (κ : ι → Type) [∀ a, Fintype (κ a)] (c : (a : ι) → ℂ → κ a → ℂ)
-    (r η : ℝ) (m : ℕ) (U : Fin m → Set ℂ) (N : Fin m → ℝ), (∀ j, Cov c r η (U j) (N j)) →
-      Cov c r η (⋃ j, U j) (∑ j, N j)
 
 def moebiusActionComplex (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℂ) : ℂ :=
   ((g 0 0 : ℂ) * z + (g 0 1 : ℂ)) / ((g 1 0 : ℂ) * z + (g 1 1 : ℂ))
@@ -159,10 +128,6 @@ def Piece.constI (n : ℕ) : Piece n where
   im_ge := fun _ _ _ => by simp
 
 instance (n : ℕ) : Inhabited (Piece n) := ⟨Piece.constI n⟩
-
-theorem cov_empty {ι : Type} [Fintype ι] {κ : ι → Type} [∀ a, Fintype (κ a)]
-    (c : (a : ι) → ℂ → κ a → ℂ) (r η : ℝ) : Cov c r η ∅ 0 :=
-  ⟨0, Fin.elim0, by simp, Set.empty_subset _, fun j => Fin.elim0 j⟩
 
 end
 

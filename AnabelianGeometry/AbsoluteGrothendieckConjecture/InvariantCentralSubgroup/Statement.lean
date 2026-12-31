@@ -77,22 +77,6 @@ def SurfaceGroupMagnusLeadingForms : Prop :=
     [TotallyDisconnectedSpace G], ProP l G → Surf l (⊤ : Subgroup G) →
     ∃ (Y : Type) (wt : Y → ℕ) (K : ℕ → Subgroup G) (ld : ℕ → G → T l Y), IsLocallyFinitePositiveWeight wt ∧ Lead l wt K ld
 
-def InvariantCentralInCommutator : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-    [TotallyDisconnectedSpace G] (P : Type) [Group P] [Finite P] (act : P →* MulAut G)
-    (ι : Type) [Finite ι] (B : ι → Subgroup G) (U : Subgroup G),
-    ProP l G → Surf l (⊤ : Subgroup G) → ¬ l ∣ Nat.card P → (∀ π : P, Continuous (act π)) →
-    (∀ i : ι, IsClosed (B i : Set G) ∧ B i ≤ Der G ∧ ¬ IsProcyclicSubgroup (B i)) → IsOpen (U : Set G) →
-    ∃ M C : Subgroup G, Cen l act B U M C
-
-def FormStatement : Prop :=
-  ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
-    [TotallyDisconnectedSpace G] (P : Type) [Group P] [Finite P] (act : P →* MulAut G)
-    (ι : Type) [Finite ι] (B : ι → Subgroup G) (U : Subgroup G),
-    ProP l G → Surf l (⊤ : Subgroup G) → ¬ l ∣ Nat.card P → (∀ π : P, Continuous (act π)) →
-    (∀ i : ι, ¬ IsProcyclicSubgroup (⁅B i, B i⁆ : Subgroup G).topologicalClosure ∧ IsClosed (B i : Set G)) →
-    IsOpen (U : Set G) → ∃ M C : Subgroup G, Cen l act B U M C
-
 def InvariantCentralNonProcyclic : Prop :=
   ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
     [TotallyDisconnectedSpace G] (Φ : Type) [Group Φ] (act : Φ →* MulAut G) (N : Subgroup Φ)

@@ -22,24 +22,4 @@ theorem exists_hom_zmod_le_ker_of_ne_top (p : ℕ) [Fact p.Prime] (P : Type) [Gr
   let i : (P ⧸ M) ≃* Multiplicative (ZMod p) := mulEquivOfPrimeCardEq q (by simp)
   have k : (i.toMonoidHom.comp (QuotientGroup.mk' M)).ker = M := Subgroup.ext fun x => by simp
   exact ⟨_, k.symm ▸ l, k.symm ▸ c.1⟩
-theorem hallAutomorphismTheorem_holds : HallAutomorphismTheorem := fun p _ P _ _ H g a => by
-  classical
-  refine IsPGroup.of_card (Nat.eq_prime_pow_of_unique_prime_dvd Nat.card_pos.ne' fun {l} lp d => by_contra fun n => ?_)
-  have := Fact.mk lp
-  obtain ⟨h, o⟩ := exists_prime_orderOf_dvd_card' (G := H) l d
-  have e : h.1.toMonoidHom.eqLocus (.id P) = ⊤ := by_contra fun t => by
-    obtain ⟨f, u, v⟩ := exists_hom_zmod_le_ker_of_ne_top p P g _ t
-    refine v (eq_top_iff.2 fun x _ => ?_)
-    have := Fintype.ofFinite P
-    obtain ⟨k, c⟩ := IsPGroup.iff_card.1 (g.to_subgroup f.ker)
-    have c' : Fintype.card {y // f y = f x} = p ^ k := by
-      rw [← c, ← Nat.card_eq_fintype_card]
-      exact Nat.card_congr ((Equiv.mulLeft x).subtypeEquiv fun y => by simp).symm
-    have w : MulAut.toPerm P h.1 ^ l ^ 1 = 1 := by rw [pow_one, ← map_pow, ← Subgroup.coe_pow, ← o, pow_orderOf_eq_one, Subgroup.coe_one, map_one]
-    obtain ⟨y, z⟩ := Equiv.Perm.exists_fixed_point_of_prime (p := l) (n := 1) (σ := (MulAut.toPerm P h.1).subtypePerm (p := fun y => f y = f x) fun y => by rw [← a h h.2 f y]; rfl)
-      (c' ▸ fun b => n ((Nat.prime_dvd_prime_iff_eq lp Fact.out).1 (lp.dvd_of_dvd_pow b))) (by rw [Equiv.Perm.subtypePerm_pow]; ext y; simp only [w]; rfl)
-    exact y.2.symm.trans (u (congrArg Subtype.val z))
-  have : h = 1 := Subtype.ext (MulEquiv.ext fun x => e.ge (Subgroup.mem_top x))
-  rw [this, orderOf_one] at o
-  exact lp.ne_one o.symm
 end ProPGrothendieck.ForallProSigmaSurfaceQuotients

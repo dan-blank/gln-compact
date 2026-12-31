@@ -24,7 +24,6 @@ theorem gm_iff_eventually_germFilter {P : X.Au → Prop} : AutomorphismCondition
 theorem gm_and_germ {P Q : X.Au → Prop} (a : AutomorphismCondition X P) (b : AutomorphismCondition X Q) : AutomorphismCondition X fun s => P s ∧ Q s := gm_iff_eventually_germFilter.2 ((gm_iff_eventually_germFilter.1 a).and (gm_iff_eventually_germFilter.1 b))
 theorem gm_mono_germ {P Q : X.Au → Prop} (a : AutomorphismCondition X P) (b : ∀ s, P s → Q s) : AutomorphismCondition X Q := gm_iff_eventually_germFilter.2 ((gm_iff_eventually_germFilter.1 a).mono b)
 theorem gm_of_forall {P : X.Au → Prop} (b : ∀ s, P s) : AutomorphismCondition X P := gm_iff_eventually_germFilter.2 (.of_forall b)
-theorem apply_one_of_gm {P : X.Au → Prop} (a : AutomorphismCondition X P) : P 1 := a.choose_spec.2 1 (one_mem _)
 theorem gm_mem_of_rc (h : IsUnramifiedContinuousRep X t B J ρ) : AutomorphismCondition X (· ∈ J) := (h.2.2.2.2.2.1 1 one_pos).imp fun _ a => ⟨a.1, fun s hs => (a.2 s hs).1⟩
 theorem gm_of_rc_of_forall_mem (h : IsUnramifiedContinuousRep X t B J ρ) {P : X.Au → Prop} (b : ∀ s ∈ J, P s) : AutomorphismCondition X P := gm_mono_germ (gm_mem_of_rc h) b
 theorem tendsto_germFilter_one_iff : Tendsto ρ (automorphismGermFilter X) (𝓝 1) ↔ ∀ ε > 0, AutomorphismCondition X fun s => ∀ i j, ‖(ρ s - 1) i j‖ ≤ ε := by
@@ -45,21 +44,10 @@ theorem rc_map_continuous_pair {τ : X.Au → Matrix (Fin k) (Fin k) ℂ_[p]} (h
 theorem rc_map_continuous (h : IsUnramifiedContinuousRep X t B J ρ) (F : Matrix (Fin n) (Fin n) ℂ_[p] → Matrix (Fin m) (Fin m) ℂ_[p])
     (hF : Continuous F) (o : F 1 = 1) (e : ∀ s ∈ J, ρ' s = F (ρ s)) (a : ∀ s ∈ J, ∀ s' ∈ J, ρ' (s * s') = ρ' s * ρ' s') : IsUnramifiedContinuousRep X t B J ρ' :=
   rc_map_continuous_pair h h (fun q => F q.1) (hF.comp continuous_fst) o e a
-theorem rc_congr_on_subgroup (h : IsUnramifiedContinuousRep X t B J ρ) (e : ∀ s ∈ J, σ s = ρ s) : IsUnramifiedContinuousRep X t B J σ :=
-  rc_map_continuous h id continuous_id rfl e fun s hs s' hs' => by rw [e s hs, e s' hs', e _ (mul_mem hs hs'), h.2.2.2.2.1 s hs s' hs']
 theorem rc_of_eq_one (h : IsUnramifiedContinuousRep X t B J ρ) (e : ∀ s ∈ J, ρ' s = 1) : IsUnramifiedContinuousRep X t B J ρ' :=
   rc_map_continuous h (fun _ => 1) continuous_const rfl e fun s hs s' hs' => by rw [e s hs, e s' hs', e _ (mul_mem hs hs'), mul_one]
-theorem rc_trivial_of_rc (h : IsUnramifiedContinuousRep X t B J ρ) : IsUnramifiedContinuousRep X t B J (n := 0) 1 := rc_of_eq_one h fun _ _ => rfl
 theorem rc_of_le_subgroup (h : IsUnramifiedContinuousRep X t B J ρ) (h' : IsUnramifiedContinuousRep X t B J' ρ') (le : J' ≤ J) : IsUnramifiedContinuousRep X t B J' ρ :=
   rc_of_mul_tendsto_unramified h' (fun s hs s' hs' => h.2.2.2.2.1 s (le hs) s' (le hs')) h.2.2.2.1 (tendsto_germFilter_one_of_rc h) fun V hV s hs e => (h.2.2.2.2.2.2 V hV s hs e).2
-theorem rc_inf (h : IsUnramifiedContinuousRep X t B J ρ) (h' : IsUnramifiedContinuousRep X t B J' ρ') : IsUnramifiedContinuousRep X t B (J ⊓ J') ρ :=
-  ⟨h.1, h.2.1, inf_le_left.trans h.2.2.1, h.2.2.2.1, fun s hs s' hs' => h.2.2.2.2.1 s hs.1 s' hs'.1,
-    fun e he => gm_and_germ (gm_and_germ (gm_mem_of_rc h) (gm_mem_of_rc h')) (tendsto_germFilter_one_iff.1 (tendsto_germFilter_one_of_rc h) e he),
-    fun V hV s hs e => ⟨⟨(h.2.2.2.2.2.2 V hV s hs e).1, (h'.2.2.2.2.2.2 V hV s hs e).1⟩, (h.2.2.2.2.2.2 V hV s hs e).2⟩⟩
-theorem rc_inf_fx (h : IsUnramifiedContinuousRep X t B J ρ) : IsUnramifiedContinuousRep X t B (J ⊓ X.PointwiseFixingSubgroup {t}) ρ :=
-  ⟨h.1, h.2.1, inf_le_left.trans h.2.2.1, h.2.2.2.1, fun s hs s' hs' => h.2.2.2.2.1 s hs.1 s' hs'.1,
-    fun e he => gm_and_germ (gm_and_germ (gm_mem_of_rc h) ⟨{t}, Set.finite_singleton t, fun _ hs => Fx_le_Fx_of_subset Set.subset_union_left hs⟩) (tendsto_germFilter_one_iff.1 (tendsto_germFilter_one_of_rc h) e he),
-    fun V hV s hs e => ⟨⟨(h.2.2.2.2.2.2 V hV s hs e).1, Fx_le_Fx_of_subset (by simp) hs⟩, (h.2.2.2.2.2.2 V hV s hs e).2⟩⟩
 theorem rc_subrepresentation (h : IsUnramifiedContinuousRep X t B J ρ) (L : Matrix (Fin m) (Fin n) ℂ_[p]) (R : Matrix (Fin n) (Fin m) ℂ_[p]) (o : L * R = 1) (e : ∀ s ∈ J, R * ρ' s = ρ s * R) : IsUnramifiedContinuousRep X t B J ρ' := by
   have q : ∀ s ∈ J, ρ' s = L * (ρ s * R) := fun s hs => by rw [← e s hs, ← Matrix.mul_assoc, o, Matrix.one_mul]
   refine rc_map_continuous h (fun A => L * (A * R)) (by fun_prop) (by simp [o]) q fun s hs s' hs' => ?_

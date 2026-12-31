@@ -170,9 +170,5 @@ theorem crossedMapsCoboundaryOfFree_holds : crossedMapsCoboundaryOfFree p := by
       LinearMap.flip_apply, LinearMap.flip_apply, ← huf, hΦ f g, LinearMap.sub_apply, hact]
   | add t1 t2 h1 h2 => rw [map_add, map_add, map_add, h1, h2]
 
-theorem crossedMapsCoboundarySurfaceGroup_holds : crossedMapsCoboundarySurfaceGroup p := by
-  intro hV0 F _ _ _ _ _ _ g a b hP hS X _ _ _ _ _ _ hfree u hu
-  exact crossedMapsCoboundaryOfFree_holds p F (hV0 F g a b hP hS) X hfree u hu
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.FreeActionCrossedMaps

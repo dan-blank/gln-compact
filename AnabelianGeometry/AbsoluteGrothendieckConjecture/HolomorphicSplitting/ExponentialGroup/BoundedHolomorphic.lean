@@ -21,19 +21,9 @@ theorem boundedHolomorphic_congr {U : Set ℂ} {f g : ℂ → E} (h : IsBoundedH
 theorem boundedHolomorphic_const (U : Set ℂ) (a : E) : IsBoundedHolomorphicOn U fun _ : ℂ => a :=
   ⟨differentiableOn_const a, ‖a‖, fun _ _ => le_rfl⟩
 
-theorem boundedHolomorphic_add {U : Set ℂ} {f g : ℂ → E} (hf : IsBoundedHolomorphicOn U f) (hg : IsBoundedHolomorphicOn U g) :
-    IsBoundedHolomorphicOn U fun u : ℂ => f u + g u := by
-  obtain ⟨h1, C, hC⟩ := hf
-  obtain ⟨h2, D, hD⟩ := hg
-  exact ⟨h1.add h2, C + D, fun u hu => (norm_add_le _ _).trans (add_le_add (hC u hu) (hD u hu))⟩
-
 theorem boundedHolomorphic_neg {U : Set ℂ} {f : ℂ → E} (hf : IsBoundedHolomorphicOn U f) : IsBoundedHolomorphicOn U fun u : ℂ => -f u := by
   obtain ⟨h1, C, hC⟩ := hf
   exact ⟨h1.neg, C, fun u hu => by rw [norm_neg]; exact hC u hu⟩
-
-theorem boundedHolomorphic_sub {U : Set ℂ} {f g : ℂ → E} (hf : IsBoundedHolomorphicOn U f) (hg : IsBoundedHolomorphicOn U g) :
-    IsBoundedHolomorphicOn U fun u : ℂ => f u - g u :=
-  boundedHolomorphic_congr (boundedHolomorphic_add hf (boundedHolomorphic_neg hg)) fun _ _ => sub_eq_add_neg _ _
 
 theorem boundedHolomorphic_mul {U : Set ℂ} {f g : ℂ → E} (hf : IsBoundedHolomorphicOn U f) (hg : IsBoundedHolomorphicOn U g) :
     IsBoundedHolomorphicOn U fun u : ℂ => f u * g u := by
@@ -41,11 +31,6 @@ theorem boundedHolomorphic_mul {U : Set ℂ} {f g : ℂ → E} (hf : IsBoundedHo
   obtain ⟨h2, D, hD⟩ := hg
   exact ⟨h1.mul h2, C * D, fun u hu => (norm_mul_le _ _).trans
     (mul_le_mul (hC u hu) (hD u hu) (norm_nonneg _) ((norm_nonneg _).trans (hC u hu)))⟩
-
-theorem boundedHolomorphic_smul {U : Set ℂ} {f : ℂ → E} (c : ℂ) (hf : IsBoundedHolomorphicOn U f) : IsBoundedHolomorphicOn U fun u : ℂ => c • f u := by
-  obtain ⟨h1, C, hC⟩ := hf
-  exact ⟨h1.const_smul c, ‖c‖ * C, fun u hu => by
-    rw [norm_smul]; exact mul_le_mul_of_nonneg_left (hC u hu) (norm_nonneg _)⟩
 
 variable [CompleteSpace E]
 

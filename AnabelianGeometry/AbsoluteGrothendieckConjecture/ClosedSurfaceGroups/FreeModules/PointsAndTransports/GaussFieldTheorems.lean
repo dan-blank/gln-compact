@@ -1,11 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.PointMapFoxDerivatives
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.ClassesOfPoint
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.EigensectionOfPoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.FoxMatrixSurjective
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.PairingSenOperatorDuality
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.WeightOneFormsSpan
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.SectionGivesBlock
 
 section
 
@@ -27,10 +25,6 @@ variable (p : ℕ) [Fact p.Prime]
 theorem freeModule_classesOfPoint : ClassesOfPoint p :=
   Ch.classesOfPoint_of_descent (freeModule_existence p) (discFunctionProperties_holds₃ p) (restrictionToSigmaRingHom_holds p) (freeModuleSplittingOnSigma_holds p) (splittingProperty_holds p) (equivariantMapCommutesWithTheta_holds p) (restrictionEquivariance_holds p) (denseArithmeticFormsExist_holds p) (etaExistsUnique_holds₂ p)
     (etaBoundByIndex_holds p) GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂ GaussFieldAbelConverse.axFixedFieldsTwistedInvariants_holds₂ GaussFieldAbelConverse.etaFormProperties_holds₂ GaussFieldAbelConverse.descentTheorem_holds₄ GaussFieldAbelConverse.eigenvectorSumsEqKernel_holds₂
-theorem section_gives_block : MarkedSectionGivesBlock p :=
-  Pn.section_gives_block_of_eigensection (etaExistsUnique_holds₂ p) (freeModule_classesOfPoint p) (Ch.kernelEigensectionExists_of_jets (freeModule_existence p) (discFunctionProperties_holds₃ p) (restrictionToSigmaRingHom_holds p) (freeModule_classesOfPoint p) (restrictionEquivariance_holds p)
-    (etaExistsUnique_holds₂ p) GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂ (higgsComponentsHolomorphic_holds p) (pureWeightJetsOnSigma_holds p) (w71_Cont p))
-
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
 end
 

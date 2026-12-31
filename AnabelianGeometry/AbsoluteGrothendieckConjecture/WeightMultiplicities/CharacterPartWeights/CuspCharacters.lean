@@ -13,10 +13,6 @@ def rootPowerSubOne (m : ℕ) (ζ : ℂ_[p]) (t : ZMod (p ^ m)) : LocallyConstan
 theorem rootPowerSubOne_apply (m : ℕ) (ζ : ℂ_[p]) (t : ZMod (p ^ m)) (a : ℤ_[p]) :
     rootPowerSubOne p m ζ t a = (ζ ^ (t * PadicInt.toZModPow m a).val)⁻¹ - 1 := rfl
 
-theorem rootPowerSubOne_zero (m : ℕ) (ζ : ℂ_[p]) : rootPowerSubOne p m ζ 0 = 0 := by
-  ext a
-  simp [rootPowerSubOne_apply]
-
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
 
 theorem isLocallyConstant_character_of_trivial_on_open (ψ : (⊤ : Subgroup F) →* ℂ_[p]ˣ) (M : Subgroup F) (hM : IsOpen (M : Set F))
@@ -53,30 +49,6 @@ theorem character_padic_pow_eq_root_pow (ψ : (⊤ : Subgroup F) →* ℂ_[p]ˣ)
     rfl
   rw [e2, map_pow, Units.val_pow_eq_pow_val, h1, ← pow_mul, pow_eq_pow_mod _ hζ, map_natCast,
     ZMod.val_mul, ZMod.val_natCast, Nat.mul_mod_mod]
-
-theorem isPGroup_multiplicative_zmod_pow₄ (m : ℕ) : IsPGroup p (Multiplicative (ZMod (p ^ m))) :=
-  IsPGroup.of_card (n := m) (Nat.card_zmod (p ^ m))
-
-theorem exists_character_cusp_values_of_sum_eq_zero₂ {g n : ℕ} {α β : Fin g → F} {x : Fin n → F} (hM : MarkSys p α β x) (m : ℕ)
-    (ζ : ℂ_[p]) (hζ : ζ ^ (p ^ m) = 1) (τ : Fin n → ZMod (p ^ m)) (hτ : ∑ c, τ c = 0) :
-    ∃ (ψ : (⊤ : Subgroup F) →* ℂ_[p]ˣ) (M : Subgroup F), IsOpen (M : Set F) ∧ M.Normal ∧
-      (∀ v : (⊤ : Subgroup F), (v : F) ∈ M → ψ v = 1) ∧
-      ∀ c, (ψ ⟨x c, Subgroup.mem_top _⟩ : ℂ_[p]) = ζ ^ (τ c).val := by
-  have : NeZero (p ^ m) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
-  have hrel : rel (fun _ : Fin g => (1 : Multiplicative (ZMod (p ^ m)))) (fun _ => 1)
-      (fun j => Multiplicative.ofAdd (τ j)) = 1 := by
-    simp only [rel, mul_one, inv_one, List.ofFn_const, List.prod_replicate, one_pow, one_mul]
-    rw [List.prod_ofFn, ← ofAdd_sum, hτ, ofAdd_zero]
-  obtain ⟨T, ⟨hT, -, -, hTx⟩, -⟩ :=
-    hM.2.2.2 (Multiplicative (ZMod (p ^ m))) (isPGroup_multiplicative_zmod_pow₄ p m) _ _ _ hrel
-  refine ⟨((AddChar.zmodChar (p ^ m) hζ).toMonoidHom.toHomUnits).comp
-    (T.comp (Subgroup.subtype ⊤)), T.ker, hT.isOpen_fiber 1, inferInstance, ?_, ?_⟩
-  · intro v hv
-    have hv1 : T (v : F) = 1 := hv
-    simp only [MonoidHom.comp_apply, Subgroup.subtype_apply, hv1, map_one]
-  · intro c
-    simp only [MonoidHom.comp_apply, Subgroup.subtype_apply, hTx, MonoidHom.coe_toHomUnits]
-    rfl
 
 end
 end AbsoluteGrothendieck.SenWeightsSurfaceGroups.U1

@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part19.Part06
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part19.Part08
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part19.Part29
 
 noncomputable section
@@ -12,53 +11,11 @@ variable {p : ℕ} [hp : Fact p.Prime] {Y : Su p} {T : BranchedGaloisCover (Qb p
   (na : IsNonarchimedean v) (cv : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (z : ∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) {O : OpenSubgroup Y.Q}
 theorem mem_mapsIntoFinitePadicExtension_iff_exists {e : H →* Multiplicative ℤ_[p]} : g ∈ CurveTowers.T.B.CharacterLevelSubgroup₂ e n ↔ ∃ h : g ∈ H, (p : ℤ_[p]) ^ n ∣ (e ⟨g, h⟩).toAdd := ⟨by rintro ⟨d, m, rfl⟩; exact ⟨d.2, Ideal.mem_span_singleton.1 m⟩, fun ⟨h, m⟩ => ⟨⟨g, h⟩, Ideal.mem_span_singleton.2 m, rfl⟩⟩
 theorem cl_op {e : O.toSubgroup →* Multiplicative ℤ_[p]} (c : Continuous e) : IsOpen (CurveTowers.T.B.CharacterLevelSubgroup₂ e n : Set Y.Q) := O.isOpen.isOpenMap_subtype_val _ ((congrArg IsOpen (Set.ext fun d => (PadicInt.norm_le_pow_iff_mem_span_pow (e d).toAdd n).symm.trans mem_closedBall_zero_iff.symm)).mpr ((IsUltrametricDist.isOpen_closedBall (0 : ℤ_[p]) (r := (p : ℝ) ^ (-n : ℤ)) (zpow_ne_zero _ (NeZero.ne _))).preimage (continuous_toAdd.comp c)))
-theorem cl_ap (x : ℤ_[p]) (n : ℕ) : (p : ℤ_[p]) ^ n ∣ x - x.appr n := Ideal.mem_span_singleton.1 (PadicInt.appr_spec n x)
-variable (T ζ H E n y) in
-def ClusterAuxiliaryCondition : Prop := y ≠ 0 ∧ ∀ x ∈ H, T.af x y = ζ n ^ (E x).appr n • y
 include z
-theorem root_pow_eq_iff_prime_pow_dvd_sub {i j : ℕ} : ζ n ^ i = ζ n ^ j ↔ (p : ℤ_[p]) ^ n ∣ i - j := by
-  rw [((z n).1.isOfFinOrder (pow_ne_zero _ hp.out.ne_zero)).pow_eq_pow_iff_modEq, ← (z n).1.eq_orderOf, ← ZMod.natCast_eq_natCast_iff, ← Ideal.mem_span_singleton, ← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, map_natCast, map_natCast, sub_eq_zero]
-theorem Kq_div_of_dvd_sub (k : ClusterAuxiliaryCondition T ζ y n H E) (k' : ClusterAuxiliaryCondition T ζ y' n H E') {G : Y.Q → ℤ_[p]} (h : ∀ x ∈ H, (p : ℤ_[p]) ^ n ∣ E x - E' x - G x) : ClusterAuxiliaryCondition T ζ (y / y') n H G := ⟨div_ne_zero k.1 k'.1, fun x m => by
-  rw [map_div₀, k.2 x m, k'.2 x m, show ζ n ^ (E x).appr n = ζ n ^ ((E' x).appr n + (G x).appr n) from (root_pow_eq_iff_prime_pow_dvd_sub z).2 (by
-    convert (((h x m).sub (cl_ap (E x) n)).add (cl_ap (E' x) n)).add (cl_ap (G x) n) using 1; push_cast; ring), pow_add]
-  simp only [Algebra.smul_def, map_mul, mul_assoc]
-  rw [mul_div_mul_left _ _ ((_root_.map_ne_zero _).2 (pow_ne_zero _ ((z n).1.ne_zero (pow_ne_zero _ hp.out.ne_zero)))), mul_div_assoc]⟩
-theorem af_eq_self_iff_pow_dvd_of_Kq (k : ClusterAuxiliaryCondition T ζ y n H E) (m : g ∈ H) : T.af g y = y ↔ (p : ℤ_[p]) ^ n ∣ E g := by
-  rw [k.2 g m, Algebra.smul_def, mul_eq_right₀ k.1, map_eq_one_iff _ (algebraMap (Qb p) T.KK).injective, ← pow_zero (ζ n), root_pow_eq_iff_prime_pow_dvd_sub z, Nat.cast_zero, sub_zero]
-  exact (dvd_iff_dvd_of_dvd_sub (cl_ap _ n)).symm
-theorem Kq_iterate_af_div (h : ∀ x ∈ H, g⁻¹ * x * g ∈ H) (k : ClusterAuxiliaryCondition T ζ y n H E) (j : ℕ) : ClusterAuxiliaryCondition T ζ ((fun y => T.af g y / y)^[j] y) n H ((clD g)^[j] E) := j.rec k fun j k => by
-  rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-  exact Kq_div_of_dvd_sub z (E := fun x => (clD g)^[j] E (g⁻¹ * x * g)) ⟨(_root_.map_ne_zero _).2 k.1, fun x m => by rw [← fieldAction_smul, ← k.2 _ (h x m)]; simp⟩ k fun x _ => by simp [clD]
-theorem kummerRoot_pow_prime_of_succ (k : ClusterAuxiliaryCondition T ζ y (n + 1) H E) : ClusterAuxiliaryCondition T ζ (y ^ p) n H E := ⟨pow_ne_zero _ k.1, fun x m => by
-  rw [map_pow, k.2 x m, _root_.smul_pow, pow_right_comm, (z n).2, (root_pow_eq_iff_prime_pow_dvd_sub z (i := (E x).appr (n + 1)) (j := (E x).appr n)).2 (by convert (cl_ap (E x) n).sub ((pow_dvd_pow _ n.le_succ).trans (cl_ap (E x) (n + 1))) using 1; ring)]⟩
 include na
-theorem abv_sub_lt_of_lead_of_lead {e : O.toSubgroup →* Multiplicative ℤ_[p]} (l : IsLeadApproximation T v D ζ e ξ ρ) (l' : IsLeadApproximation T v D ζ e ξ' ρ) : v (ξ - ξ') < ρ := by
-  obtain ⟨m, a, b⟩ := (l.2.and l'.2).exists
-  obtain ⟨w, c⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z O e l.1 m
-  simpa using K.absoluteValue_sub_lt_of_lt₂ na (b w c) (a w c)
-omit z in
-theorem cl_no (iso : ∀ d a, v (T.af d a) = v a) (on : SubgroupPairCondition₂ (DistinguishedElements T v) O ⊤) (m : a ∈ fx (Qb p) T.af O) (l : v a ≤ 1) : ∃ c ∈ fx (Qb p) T.af ⊤, HasSameResidue v c (a ^ O.toSubgroup.index) := by
-  have := O.toSubgroup.quotient_finite_of_isOpen O.isOpen
-  have := Fintype.ofFinite (Y.Q ⧸ O.toSubgroup)
-  have e (x : Y.Q) : T.af (x : Y.Q ⧸ O.toSubgroup).out a = T.af x a := (QuotientGroup.mk_out_eq_mul O.toSubgroup x).elim fun h q => by rw [q, map_mul, RingAut.mul_apply, (tower_mem_fixedField_iff T _ _).1 m _ h.2]
-  refine ⟨∏ q : Y.Q ⧸ O.toSubgroup, T.af q.out a, (tower_mem_fixedField_iff T _ _).2 fun d _ => ?_, ?_⟩
-  · rw [map_prod]; exact Fintype.prod_equiv (MulAction.toPerm d) _ _ fun q => by rw [MulAction.toPerm_apply, ← MulAction.Quotient.coe_smul_out, e, smul_eq_mul, map_mul, RingAut.mul_apply]
-  rw [Subgroup.index, Nat.card_eq_fintype_card, ← Finset.card_univ]
-  refine Finset.cons_induction (by simp [HasSameResidue]) (fun q s _ i => ?_) Finset.univ
-  obtain ⟨d, u, w⟩ := on q.out trivial
-  rw [Finset.prod_cons, Finset.card_cons, pow_succ']
-  refine HasSameResidue.mul na ⟨l, ?_⟩ i
-  rw [← inv_mul_cancel_right q.out d, map_mul, RingAut.mul_apply, ← congrArg (HSub.hSub _) ((tower_mem_fixedField_iff T _ _).1 m _ w), ← map_sub, iso]
-  exact u a l
 include cv
 variable (sm : IsSmoothWithCoordinate v D (fx (Qb p) T.af O) s)
 include sm
-omit na z in
-theorem exists_abv_smul_eq_one_of_pow_mem (n0 : n ≠ 0) (m : y ^ n ∈ fx (Qb p) T.af O) (y0 : y ≠ 0) : ∃ c : Qb p, v (c • y) = 1 := by
-  obtain ⟨M, ϖ, -, m1, -, m2⟩ := sm.2.1 {⟨_, m⟩}
-  obtain ⟨j, m2⟩ := (m2 _ (m1 _ (Finset.mem_singleton_self _))).1 (pow_ne_zero _ y0)
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (ϖ ^ j)⁻¹ (Nat.pos_of_ne_zero n0)
-  exact ⟨c, (pow_eq_one_iff_of_nonneg (v.nonneg _) n0).1 (by rw [← v.map_pow, _root_.smul_pow, abv_smul_eq_norm_mul cv, hc, norm_inv, norm_zpow, ← m2, inv_mul_cancel₀ (v.pos (pow_ne_zero _ y0)).ne'])⟩
 theorem hasSameResidue_action_sub_derivation (n0 : n ≠ 0) (yO : y ^ p ^ n ∈ fx (Qb p) T.af O) {ω} (hω : ω = p ^ n * D y / y) (h : v ω = v (D s)) (gO : g ∈ O) (hg : T.af g y = ζ n • y) (m : ∀ d ∈ O, T.af d y = y → T.af d a = a) (l : v a ≤ 1) :
     HasSameResidue v ((ζ n - 1)⁻¹ • (T.af g a - a)) (p ^ n * D a / ω) := by
   have w0 := (v.pos sm.2.2.2.1).trans_eq h.symm

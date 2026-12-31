@@ -69,8 +69,6 @@ theorem mul_measureSmul (x y : F) (μ : measureModP p X) : measureSmul p (x * y)
 
 theorem measureSmul_sub_distrib (x : F) (μ ν : measureModP p X) : measureSmul p x (μ - ν) = measureSmul p x μ - measureSmul p x ν := rfl
 
-theorem measureSmul_neg (x : F) (μ : measureModP p X) : measureSmul p x (-μ) = -measureSmul p x μ := rfl
-
 theorem map_one_eq_zero_of_crossed (u : F → measureModP p X) (hu : ∀ g h, u (g * h) = u g + measureSmul p g (u h)) :
     u 1 = 0 := by
   have h := hu 1 1

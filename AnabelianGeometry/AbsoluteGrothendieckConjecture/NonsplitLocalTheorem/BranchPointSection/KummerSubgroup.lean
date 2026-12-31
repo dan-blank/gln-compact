@@ -46,12 +46,6 @@ theorem fixesRoots_one₂ (hs : ∀ k, s k ≠ 0) : spP T O s 1 := by
   have : T.act 1 (s k) = s k := by rw [map_one]; rfl
   rw [this, div_self (hs k)]; exact congruentToConstant_one
 
-def spH (hs : ∀ k, s k ≠ 0) : Subgroup T.E where
-  carrier := {e | spP T O s e}
-  mul_mem' ha hb := fixesRoots_mul₂ T O hs ha hb
-  one_mem' := fixesRoots_one₂ T O hs
-  inv_mem' ha := fixesRoots_inv₂ T O hs ha
-
 theorem eq_one_of_fixesRoots_of_right_eq_one₂ {t : T.M ⊤} (ht : IsUnif (placeBelow₅ T ⊤ O) t)
     (hsv : ∀ k, O.1.valuation (s k) ^ p ^ k = O.1.valuation (t : T.KK))
     {e : T.E} (he : (e : GroupCrossedProduct A).right = 1) (hP : spP T O s e) : e = 1 := by

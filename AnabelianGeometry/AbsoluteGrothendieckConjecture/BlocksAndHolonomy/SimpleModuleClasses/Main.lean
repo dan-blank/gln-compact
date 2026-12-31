@@ -14,9 +14,6 @@ theorem twist_intCast_eq_self {tn : k → SimpleObjectsUpToShift E → SimpleObj
   rw [← h1]
   exact Quot.sound ⟨j, LinearEquiv.refl _ _, fun v => connection_add_smul_one _ _ _⟩
 
-theorem connection_apply_zero (h : Der E) {t : ℕ} (B : Matrix (Fin t) (Fin t) k) : nb E B 0 = 0 := by
-  funext i; simp [nb, der_map_zero h]
-
 theorem isSubquotientOf_twist_conjugate {tn : k → SimpleObjectsUpToShift E → SimpleObjectsUpToShift E} {ac : (k ≃+* k) → SimpleObjectsUpToShift E → SimpleObjectsUpToShift E} {V V1 : Type} [AddCommGroup V] [Module k V]
     [AddCommGroup V1] [Module k V1] {Θ : V → V} {Θ1 : V1 → V1} (hA : Acts E tn ac) (h1 : Leib E Θ1)
     (f : V →+ V1) (τ : k ≃+* k) (c : k) (j : ℤ) (y : SimpleObjectsUpToShift E) (U' U : Submodule k V) (U1' U1 : Submodule k V1)

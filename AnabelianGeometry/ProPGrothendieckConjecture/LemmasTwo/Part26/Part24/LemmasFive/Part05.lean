@@ -13,9 +13,6 @@ theorem relativeAverageProjection_mem_of_stable {S : Submodule R M} (h : ∀ c �
     rw [LinearMap.smul_apply, LinearMap.sum_apply]
     exact S.smul_mem _ (S.sum_mem fun b _ => h b (hA b.2) x hx)
   exact S.sub_mem (k B hB) (k C le_rfl)
-theorem relativeAverageProjection_selfAdjoint (ω : LinearMap.BilinForm R M) (h : ∀ g x y, ω (ρ g x) (ρ g y) = ω x y) (x y : M) : ω (relativeAverageProjection ρ u B C x) y = ω x (relativeAverageProjection ρ u B C y) := by
-  unfold relativeAverageProjection
-  rw [LinearMap.sub_apply, LinearMap.sub_apply, map_sub, map_sub, LinearMap.sub_apply, v1_ad ω h, v1_ad ω h]
 variable (hu : ∀ B : Subgroup G, u B * (Nat.card B : R) = 1)
 include hu
 theorem relativeAverageProjection_idempotent (hB : B ≤ C) : relativeAverageProjection ρ u B C * relativeAverageProjection ρ u B C = relativeAverageProjection ρ u B C := by
@@ -47,8 +44,5 @@ theorem relativeAverageProjection_mem_of_sub_mem {D : Submodule R M} (hB : B ≤
   have : relativeAverageProjection ρ u B C x = (subgroupAverage₂ ρ u B x - x) - (subgroupAverage₂ ρ u C x - x) := by unfold relativeAverageProjection; rw [LinearMap.sub_apply]; abel
   rw [this]
   exact D.sub_mem (k B hB) (k C le_rfl)
-theorem v1_fam {ι : Type} (s : Finset ι) (β : ι → Subgroup G) (h1 : ∀ i ∈ s, β i ≤ C) (h2 : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → β i ⊔ β j = C) (hc : ∀ b ∈ C, ∀ b' ∈ C, b' * b = b * b') {i : ι} (hi : i ∈ s) :
-    relativeAverageProjection ρ u (β i) C * ∑ j ∈ s, relativeAverageProjection ρ u (β j) C = relativeAverageProjection ρ u (β i) C := by
-  rw [Finset.mul_sum, Finset.sum_eq_single i (fun j hj n => relativeAverageProjection_mul_eq_zero hu (h1 i hi) (h1 j hj) (h2 i hi j hj n.symm) hc) fun n => (n hi).elim, relativeAverageProjection_idempotent hu (h1 i hi)]
 end
 end ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames

@@ -86,31 +86,6 @@ theorem exists_open_normal_pPower_index_of_conjugates_dvd (c : Continuous τ) (k
     exact ⟨_, pow_prime_pow_mem_level F 1 ⟨_, pow_prime_pow_mem_level τ k _⟩, rfl⟩
   · simpa using ((m _).1 (a o⁻¹)).2
   · simpa using (m _).2 ⟨conj_mem_level₄ τ o⁻¹ a.1, a.2 o⁻¹⟩
-theorem exists_padic_character_eq_prime_pow_mul_surjective (c : Continuous τ) (n : ∃ d, τ d ≠ 1) : ∃ (j : ℕ) (σ : G →* Multiplicative ℤ_[p]) (T : G), Continuous σ ∧ σ T = ofAdd 1 ∧ ∀ d, (τ d).toAdd = p ^ j * (σ d).toAdd := by
-  classical
-  have p0 (j : ℕ) : (p : ℤ_[p]) ^ j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  have ex : ∃ j, ∃ d, ¬ (p : ℤ_[p]) ^ (j + 1) ∣ (τ d).toAdd := by
-    obtain ⟨d, n⟩ := n
-    by_contra! a
-    refine n (PadicInt.ext_of_toZModPow.1 fun j => ?_ : (τ d).toAdd = 0)
-    rw [map_zero, ← RingHom.mem_ker, PadicInt.ker_toZModPow, Ideal.mem_span_singleton]
-    exact (pow_dvd_pow _ j.le_succ).trans (a j d)
-  obtain ⟨j, ⟨d, n⟩, al⟩ : ∃ j, (∃ d, ¬ (p : ℤ_[p]) ^ (j + 1) ∣ (τ d).toAdd) ∧ ∀ d, (p : ℤ_[p]) ^ j ∣ (τ d).toAdd := by
-    refine ⟨_, Nat.find_spec ex, fun d => ?_⟩
-    rcases e : Nat.find ex with _ | i
-    · simp
-    · exact not_not.1 fun a => Nat.find_min ex (m := i) (by omega) ⟨d, a⟩
-  choose s hs using al
-  let σ : G →* Multiplicative ℤ_[p] := MonoidHom.mk' (fun d => ofAdd (s d)) fun a b => by
-    rw [← ofAdd_add]; congr 1; apply mul_left_cancel₀ (p0 j); rw [mul_add, ← hs, ← hs, ← hs, map_mul, toAdd_mul]
-  have cs : Continuous s := ((continuous_const_mul ((p : ℤ_[p]) ^ j)).isClosedEmbedding (mul_right_injective₀ (p0 j))).isInducing.continuous_iff.2
-    ((continuous_toAdd.comp c).congr hs)
-  obtain ⟨u, hu⟩ : IsUnit (s d) := not_not.1 fun a => n (by
-    rw [hs, pow_succ]; exact mul_dvd_mul_left _ ((PadicInt.norm_lt_one_iff_dvd _).1 (PadicInt.not_isUnit_iff.1 a)))
-  have : ∀ x : ℤ_[p], x * s d ∈ Set.range s := fun x => PadicInt.denseRange_natCast.induction_on x ((isCompact_range cs).isClosed.preimage (continuous_mul_const _))
-    fun i => ⟨d ^ i, by rw [← nsmul_eq_mul]; exact congrArg toAdd (map_pow σ d i)⟩
-  obtain ⟨T, hT⟩ := this ↑u⁻¹
-  exact ⟨j, σ, T, continuous_ofAdd.comp cs, by rw [← hu, u.inv_mul] at hT; exact congrArg ofAdd hT, hs⟩
 end
 section
 variable {p : ℕ} [hp : Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] {w w' : AbsoluteValue F ℝ} {u : F}
@@ -134,28 +109,5 @@ theorem norm_natCast_prime_lt_one₂ : ‖(p : Qb p)‖ < 1 := by
   rw [← map_natCast (algebraMap ℚ_[p] _), norm_algebraMap']
   exact Padic.norm_p_lt_one
 theorem algebraMap_const_mem_place {V : ValuationSubring F} (h : IsPlaceTrivialOnConstants (Qb p) V) (c : Qb p) : algebraMap _ F c ∈ V := h.2 _ (isAlgebraic_algebraMap c)
-theorem exists_denominator_hasNoPoleOverDisc (h4 : H4) (t : Transcendental (Qb p) u) (al : Algebra.IsAlgebraic (Qb p)⟮u⟯ F) (z : F) :
-    ∃ q ∈ (Qb p)⟮u⟯, q ≠ 0 ∧ HasNoPoleOverDisc p u (q * z) ∧ ∀ w, LiesOverDiscBoundary p w u → w (q * z) ≤ 1 := by
-  obtain ⟨q, q0, hq⟩ := (IntermediateField.isAlgebraic_adjoin_iff.1 (al.1 z)).exists_integral_multiple
-  obtain ⟨S, hS⟩ := exists_finset_liesOverDiscBoundary_on_adjoin h4 t al (q * z) 0
-  obtain ⟨n, hn⟩ := ((eventually_all_finset S).2 fun w _ => ((tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (norm_natCast_prime_lt_one₂ (p := p))).mul_const (w (q * z))).eventually_le_const
-    (by simp : 0 * w (q * z) < 1)).exists
-  refine ⟨algebraMap (Qb p) F (p ^ n) * q, mul_mem (IntermediateField.algebraMap_mem _ _) (algebra_adjoin_le_adjoin _ _ q.2),
-    mul_ne_zero ((map_ne_zero _).2 (pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero))) (by simpa using q0), fun V c pl _ l => ?_, fun w g => ?_⟩
-  · rw [mul_assoc]
-    refine mul_mem (algebraMap_const_mem_place pl _) ?_
-    have m : u ∈ V := by simpa using add_mem ((V.valuation_le_one_iff _).1 l.le) (algebraMap_const_mem_place pl c)
-    have le : ∀ x ∈ Algebra.adjoin (Qb p) {u}, x ∈ V := fun x o => by
-      induction o using Algebra.adjoin_induction with
-      | mem x o => exact o ▸ m
-      | algebraMap r => exact algebraMap_const_mem_place pl r
-      | add _ _ _ _ a b => exact add_mem a b
-      | mul _ _ _ _ a b => exact mul_mem a b
-    let φ : Algebra.adjoin (Qb p) {u} →+* V := (Algebra.adjoin (Qb p) {u}).val.toRingHom.codRestrict V fun x => le x x.2
-    obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 (hq.map_of_comp_eq φ (RingHom.id F) rfl)
-    exact (show y.1 = q * z from hy) ▸ y.2
-  · obtain ⟨v, v1, -, v3⟩ := hS w g
-    rw [mul_assoc, map_mul, g.1.2, norm_pow, v3 _ (subset_adjoin _ _ (by simp))]
-    exact hn v v1
 end
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

@@ -60,17 +60,6 @@ theorem h6_lip (h : NormalizedValueCondition p ν) {x x0 : B} {R A : ℝ} (hR : 
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hR hi') (ν.nonneg _)) hA0
     _ = ν (x - x0) * (A * R ^ f.natDegree) := by ring
 
-theorem h6_up (h : NormalizedValueCondition p ν) {x : B} {R A : ℝ} (hR : 1 ≤ R) (hx : ν x ≤ R) (f : (Qb p)[X])
-    (hA : ∀ i, ‖f.coeff i‖ ≤ A) : ν (aeval x f) ≤ A * R ^ f.natDegree := by
-  have hA0 : 0 ≤ A := (norm_nonneg _).trans (hA 0)
-  have hR0 : 0 ≤ R := by linarith
-  rw [aeval_eq_sum_range]
-  refine h6_sum h _ _ (mul_nonneg hA0 (pow_nonneg hR0 _)) fun i hi => ?_
-  rw [Algebra.smul_def, map_mul, h.2, map_pow]
-  have hi' : i ≤ f.natDegree := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
-  exact mul_le_mul (hA i) ((pow_le_pow_left₀ (ν.nonneg _) hx i).trans (pow_le_pow_right₀ hR hi'))
-    (pow_nonneg (ν.nonneg _) _) hA0
-
 end
 
 section

@@ -32,15 +32,6 @@ def vanishingOrderIdealDecomp : Prop :=
           (p : ℝ) ^ j * polyradiusGaussNorm (fun _ => torsionPointRadius p k) f) ∧
       f = ∑ t, torsionIdealGenPow p k (β t) * g t
 
-def higherOrderTorsionDivision : Prop :=
-  ∀ (h k j : ℕ) (f : MvPowerSeries (Fin h) ℂ_[p]),
-    f ∈ tateAlgebraEqualRadius ℂ_[p] h (torsionPointRadius p k) → vanishesToOrderAtTorsion p k j f →
-    ∀ w : List (Fin h), w.length = j → ∃ c : (Fin h → ZMod (p ^ k)) → ℂ_[p],
-      (∀ a, ‖c a‖ ≤ (p : ℝ) ^ (2 * (h : ℝ) + 2 * j - j * k) *
-        polyradiusGaussNorm (fun _ => torsionPointRadius p k) f) ∧
-      ∀ z : Fin h → ℂ_[p], isLevelTorsionPoint p k z →
-        evalCpPowerSeries p z (invariantDerivationWord p w f) = ∑ a, c a * ∏ m, (1 + z m) ^ (a m).val
-
 end
 
 end AbsoluteGrothendieck.DepthThreeHigherOrderDivision.HigherOrderDivision

@@ -58,19 +58,6 @@ theorem dimension_le_of_card_le (m : ℕ) (h : Fintype.card σ ≤ m) : Dm S m :
   · simpa [e.injective.extend_apply] using k (e i)
 end
 
-theorem hom_ext {B A L : Type} [CommRing B] [CommRing A] [IsDomain A] [Algebra B A] [Algebra.IsIntegral B A] [Field L] [IsAlgClosed L]
-    (hi : Function.Injective (algebraMap B A)) (ψ : B →+* L) : ∃ x : A →+* L, x.comp (algebraMap B A) = ψ := by
-  haveI := RingHom.ker_isPrime ψ
-  obtain ⟨Q, hQ, e⟩ := Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain (S := A) (RingHom.ker ψ)
-    (by rw [(RingHom.injective_iff_ker_eq_bot _).1 hi]; exact bot_le)
-  haveI : Q.LiesOver (RingHom.ker ψ) := ⟨e.symm⟩
-  letI := (RingHom.kerLift ψ).toAlgebra
-  haveI : FaithfulSMul (B ⧸ RingHom.ker ψ) L := (faithfulSMul_iff_algebraMap_injective _ _).2 (RingHom.kerLift_injective ψ)
-  haveI : Module.IsTorsionFree (B ⧸ RingHom.ker ψ) (A ⧸ Q) :=
-    Module.isTorsionFree_iff_algebraMap_injective.2 (FaithfulSMul.algebraMap_injective _ _)
-  haveI : Module.IsTorsionFree (B ⧸ RingHom.ker ψ) L := Module.isTorsionFree_iff_algebraMap_injective.2 (RingHom.kerLift_injective ψ)
-  let φ : (A ⧸ Q) →ₐ[B ⧸ RingHom.ker ψ] L := IsAlgClosed.lift
-  exact ⟨φ.toRingHom.comp (Ideal.Quotient.mk Q), RingHom.ext fun b => φ.commutes (Ideal.Quotient.mk _ b)⟩
 end L
 open L
 
@@ -98,45 +85,5 @@ theorem parRow_of : ParRow := by
     exacts [⟨⟨e, he⟩, fun _ => trivial⟩, hS f k]
   · have := hg x (sub hx)
     rwa [map_add, map_mul, hx.2 h (.inl rfl), mul_zero, zero_add] at this
-
-open Polynomial in
-theorem finRow_of : FinRow := by
-  intro P A _ _ _ _ _ _ _ _ _ a
-  have ha : IsIntegral P a := Algebra.IsIntegral.isIntegral a
-  refine ⟨fun L _ _ η t => ⟨fun h => ?_, ?_⟩, fun h z => ?_⟩
-  · haveI : Algebra.IsIntegral (Algebra.adjoin P {a}) A := Algebra.IsIntegral.tower_top P
-    let e := minpoly.equivAdjoin ha
-    obtain ⟨x, hx⟩ := hom_ext (B := Algebra.adjoin P {a}) (A := A) Subtype.val_injective
-      ((AdjoinRoot.lift η t h).comp e.symm.toRingEquiv.toRingHom)
-    have k : ∀ u, x (e u).1 = AdjoinRoot.lift η t h u := fun u => (RingHom.congr_fun hx (e u)).trans (congrArg _ (e.symm_apply_apply u))
-    refine ⟨x, RingHom.ext fun c => ?_, ?_⟩
-    · have := k (algebraMap P _ c)
-      rwa [e.commutes, AdjoinRoot.algebraMap_eq, AdjoinRoot.lift_of] at this
-    · have := k (AdjoinRoot.root _)
-      rw [AdjoinRoot.lift_root] at this
-      rw [← this]
-      simp [e, AdjoinRoot.Minpoly.toAdjoin]
-  · rintro ⟨x, rfl, rfl⟩
-    rw [← hom_eval₂, ← aeval_def, minpoly.aeval, map_zero]
-  · let K := FractionRing P
-    let L := FractionRing A
-    letI : Algebra K L := FractionRing.liftAlgebra P L
-    haveI : FiniteDimensional K L := .of_isLocalization P A (nonZeroDivisors P)
-    let j := IsScalarTower.toAlgHom P A L
-    have e := minpoly.isIntegrallyClosed_eq_field_fractions K L ha
-    have top : Algebra.adjoin K {algebraMap A L a} = ⊤ := by
-      rw [← IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic (Algebra.IsAlgebraic.isAlgebraic _),
-        (Field.primitive_element_iff_minpoly_natDegree_eq K _).2 (by
-          rw [e, (minpoly.monic ha).natDegree_map, h, IsFractionRing.finrank_eq P K A L]), IntermediateField.top_toSubalgebra]
-    have m : algebraMap A L z ∈ (Algebra.traceForm K L).dualSubmodule (Algebra.adjoin P {algebraMap A L a}).toSubmodule := by
-      intro y hy
-      have : IsIntegral P y := adjoin_le_integralClosure (ha.map j) hy
-      exact Submodule.mem_one.2 (IsIntegrallyClosed.isIntegral_iff.1
-        (Algebra.isIntegral_trace (((Algebra.IsIntegral.isIntegral z).map j).mul this)))
-    have ne := (Algebra.IsSeparable.isSeparable K (algebraMap A L a)).aeval_derivative_ne_zero (minpoly.aeval K (algebraMap A L a))
-    rw [traceForm_dualSubmodule_adjoin P K top (ha.map j), Submodule.mem_smul_iff_inv_mul_mem (inv_ne_zero ne), inv_inv, e,
-      derivative_map, aeval_map_algebraMap, aeval_algebraMap_apply, ← map_mul, Subalgebra.mem_toSubmodule] at m
-    obtain ⟨y, hy, u⟩ := (j.map_adjoin_singleton a).ge m
-    exact IsFractionRing.injective A L u ▸ hy
 
 end MumfordTateTateForms.LG.LevelRing

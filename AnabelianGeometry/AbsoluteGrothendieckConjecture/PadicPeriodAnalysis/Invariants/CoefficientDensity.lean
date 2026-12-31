@@ -39,10 +39,6 @@ theorem isAlgebraic_of_subfield_le {K₁ K₂ : Subfield Cp} (h : K₁ ≤ K₂)
   rw [Polynomial.aeval_def, Polynomial.eval₂_map]
   exact hq
 
-theorem baseField_le_fix (S : W4Base p Cp G) (H : Subgroup G) : S.F' ≤ S.fix H := by
-  intro x hx σ hσ
-  exact (Subgroup.mem_inf.1 hσ).2 x hx
-
 section Mono
 
 variable (S : W4Base p Cp G)

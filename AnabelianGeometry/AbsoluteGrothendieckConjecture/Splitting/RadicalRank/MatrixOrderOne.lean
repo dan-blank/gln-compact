@@ -17,9 +17,6 @@ theorem evA_eq {d : ℕ} (ζ : Fin d → ℂ_[p]) (f : padicComplexPowerSeries p
     evA p ζ f = evalCpPowerSeries p (fun k => ζ k - 1) f :=
   AbsoluteGrothendieck.TransportRankOne.Res.constantCoeff_shift₂ ζ f
 
-theorem ofId_comp_KAug_apply {d n : ℕ} (x : KoszulGroupRing p d n) :
-    ((Algebra.ofId 𝓞_ℂ_[p] ℂ_[p]).comp (KoszulAugmentation p d n)) x = ((KoszulAugmentation p d n x : 𝓞_ℂ_[p]) : ℂ_[p]) := rfl
-
 theorem z_ofId_comp_KAug_eq_one {d n : ℕ} : algHomGeneratorValue p ((Algebra.ofId 𝓞_ℂ_[p] ℂ_[p]).comp (KoszulAugmentation p d n)) = 1 := by
   funext k
   simp [algHomGeneratorValue, KoszulAugmentation, AddMonoidAlgebra.lift_single]

@@ -13,10 +13,7 @@ theorem newton_eulerProductLogDeriv_holds : NewtonEulerProductLogDeriv := zn
 theorem classesOnLine_holds₂ : ClassesStatement := zc
 theorem pRankBoundOfDivisorCount_holds : PRankBoundOfDivisorCount := pRankBoundOfDivisorCount_of_newtonEulerProduct zn zc
 theorem riemannRochLargeDegree_holds₂ : RiemannRochLargeDegreeAnyChar := C.rrs
-theorem frobeniusTheoremCyclic_holds₂ : FrobeniusStatement := fr
 theorem picardPRankBoundFiniteField_holds : PicardPRankBoundFiniteFieldClosure := pf fr pRankBoundOfDivisorCount_holds
-theorem degreePreservingSpecialization_holds : DegreePreservingSpecialization := sp
-
 variable (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M]
   [Algebra (RatFunc k) M] [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M]
 

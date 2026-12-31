@@ -28,7 +28,4 @@ theorem auxiliary_group_statement_of : TorsionFreeNonabelianGroupStatement := by
     refine ⟨tf, na, Y, T, ι, ρ, i1, r1, DFunLike.congr_fun ((existsUnique_lift_of_isFreeProPOn hQ f a).unique (y₁ := ρ.comp ι) (y₂ := .id Q)
       ⟨r1.comp i1, (congrArg (ρ ∘ ·) i2).trans (funext fun i => ?_)⟩ ⟨continuous_id, rfl⟩)⟩
     exact (congrFun r2 (.inl (Fin.cast y.symm i))).trans (congrArg a (Fin.ext rfl))
-theorem exists_isSurfaceOrFreeGroup_proP (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) : ∃ Y : ClosedProPSurfaceGroup p, IsSurfaceOrFreeGroup p Y.Q ∧ ∀ U : OpenSubgroup Y.Q, ∃ e, U.toSubgroup.index = p ^ e :=
-  let ⟨Y, _, _, _⟩ := exists_smoothStructure_of_two_le_genus hp 2 le_rfl
-  ⟨Y, .inl ⟨_, _, _, Y.sf⟩, Y.pro⟩
 end ProPGrothendieck.SurfaceGroupCocycleLayers

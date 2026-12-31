@@ -187,22 +187,6 @@ theorem powerGrowth_sub_of_one_cluster [IsUltrametricDist K] [IsAlgClosed K] [Is
       rwa [hdegN, ← hQdeg] at this) hZ
   exact hasPowerGrowthLe_of_mul_idem he hsub hs.le hC
 
-theorem hasPowerGrowthLe_sub_of_roots_near [IsUltrametricDist K] [IsAlgClosed K] [IsUltrametricDist B]
-    {U : B →L[K] B} {P : K[X]} (hP : P.Monic) (hm : 0 < P.natDegree) (a : K) {s : ℝ}
-    (hroots : ∀ b ∈ P.roots, ‖b - a‖ ≤ s) (hs : 0 < s) (hZ : ‖aeval U P‖ ≤ s ^ P.natDegree) :
-    hasPowerGrowthLe (subScalarContinuousLinearMap U a) s := by
-  have hdeg : (P.comp (X + C a)).natDegree = P.natDegree := by
-    rw [natDegree_comp, natDegree_X_add_C, mul_one]
-  have haev : aeval (subScalarContinuousLinearMap U a) (P.comp (X + C a)) = aeval U P := by
-    rw [aeval_comp]; simp [subScalarContinuousLinearMap]
-  obtain ⟨C, hC⟩ := exists_norm_pow_mul_le_const_mul_pow (X := subScalarContinuousLinearMap U a) (e := 1) IsIdempotentElem.one
-    (Commute.one_right _) (hP.comp_X_add_C a) (by rwa [hdeg]) hs le_rfl
-    (fun k hk => by
-      have := norm_coeff_comp_X_add_C_le hP a hroots (k := k) (by rw [← hdeg]; exact hk)
-      rwa [← hdeg] at this)
-    (by rw [haev, mul_one, hdeg]; exact hZ)
-  exact ⟨C, fun n => by simpa using hC n⟩
-
 end
 
 end AbsoluteGrothendieck

@@ -7,30 +7,10 @@ noncomputable section
 def isDiscretelyValuedNorm (K : Type) [NontriviallyNormedField K] : Prop :=
   ∃ ϖ : K, 0 < ‖ϖ‖ ∧ ‖ϖ‖ < 1 ∧ ∀ x : K, x ≠ 0 → ∃ n : ℤ, ‖x‖ = ‖ϖ‖ ^ n
 
-def interKerPartialEqSubfield : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (d : ℕ) (J : Set (Fin (d + 1))),
-      {f : GaussCompletion K d | ∀ j ∈ J, gaussCompletionPderiv K d j f = 0} = omitVarsClosure K d J
-
 def fullConstantsEqBase : Prop :=
   ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
     isDiscretelyValuedNorm K → ∀ (d : ℕ) (f : GaussCompletion K d),
       (∀ j, gaussCompletionPderiv K d j f = 0) → ∃ c : K, f = gaussCompletionConst K d c
-
-def polynomialOfPartialPowEqZero : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (d : ℕ) (j : Fin (d + 1)) (N : ℕ) (f : GaussCompletion K d),
-      (gaussCompletionPderiv K d j)^[N] f = 0 →
-        ∃ e : Fin N → GaussCompletion K d, (∀ i, e i ∈ omitVarsClosure K d {j}) ∧
-          f = ∑ i, e i * gaussCompletionVar K d j ^ (i : ℕ)
-
-def rationalOfSeparatelyRational : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (d : ℕ) (f : GaussCompletion K d),
-      (∀ j : Fin (d + 1), ∃ P Q : Polynomial (GaussCompletion K d),
-        (∀ i, P.coeff i ∈ omitVarsClosure K d {j}) ∧ (∀ i, Q.coeff i ∈ omitVarsClosure K d {j}) ∧
-        Q.eval (gaussCompletionVar K d j) ≠ 0 ∧ f * Q.eval (gaussCompletionVar K d j) = P.eval (gaussCompletionVar K d j)) →
-      f ∈ Set.range (toGaussCompletion K d)
 
 def partialsExtendToGalois : Prop :=
   ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],

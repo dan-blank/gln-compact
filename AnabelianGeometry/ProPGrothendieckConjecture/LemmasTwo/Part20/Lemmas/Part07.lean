@@ -74,5 +74,4 @@ theorem gc_holds : GraphOfClosedGroup := by
   refine ⟨k, G, α, k0, gd, rg, hα, fun v => ?_⟩
   obtain ⟨k₀, fd, cm⟩ := vx v
   exact ProPGrothendieck.MotivicMarkedExtensions.G.isLocalCurveAction_vertexGroup X G cl sb op jA hκ' rg nat v (gd.1.1 v).1 k₀ fd cm
-theorem gc_of : GraphOfClosedGroup := gc_holds
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace

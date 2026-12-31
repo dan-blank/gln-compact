@@ -23,9 +23,6 @@ theorem a_C_normal : ((⁅surfaceRelatorClosure gen, surfaceRelatorClosure gen�
   have := a_R_normal gen
   exact Subgroup.is_normal_topologicalClosure _
 
-theorem a_x_mem : w21_x gen ∈ surfaceRelatorClosure gen :=
-  Subgroup.le_topologicalClosure _ (Subgroup.subset_normalClosure (Set.mem_singleton _))
-
 theorem a_R_ker {A : Type} [CommGroup A] [TopologicalSpace A] [T1Space A] (L : Ph →* A)
     (hL : Continuous L) : ∀ r ∈ surfaceRelatorClosure gen, L r = 1 := by
   have hle : surfaceRelatorClosure gen ≤ L.ker := by

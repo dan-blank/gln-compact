@@ -75,7 +75,5 @@ theorem mobiusSubst_mobiusSubstInv_apply (α : k) (r : RatFunc k) : mobiusSubst�
     simp
   exact congrArg (fun f => f r) this
 
-theorem mobiusSubst_surjective (α : k) : Function.Surjective (mobiusSubst₂ α) := fun r => ⟨_, mobiusSubst_mobiusSubstInv_apply α r⟩
-
 end
 end AbsoluteGrothendieck.CrossedProductTowers.DE

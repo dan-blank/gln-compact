@@ -22,11 +22,6 @@ def isCharacterComponents (S : gaussFieldSetting p CC) (ε : ℕ → CC) (r : Fi
   (∀ b j, ∀ a ∈ rootTowerLevel S r (m0 + k), comp b ((s j).1 a) = ε k ^ (b j : ℕ) * comp b a) ∧
   (∀ a ∈ rootTowerLevel S r (m0 + k), comp 0 a ∈ rootTowerLevel S r m0)
 
-def hasCharacterComponents (S : gaussFieldSetting p CC) : Prop :=
-  ∀ (ε : ℕ → CC) (r : Fin S.g → ℕ → CC) (κ : Fin S.g → isometricAutFixing S.FF → ℤ_[p]),
-    isKummerData S ε r κ → ∀ (m0 : ℕ) (s : Fin S.g → isometricAutFixing S.FF), isKummerDualGenerators S κ m0 s → ∀ k : ℕ,
-    ∃ comp : (Fin S.g → Fin (p ^ k)) → CC → CC, isCharacterComponents S ε r m0 s k comp
-
 theorem le_mul_of_mul_le_of_inv_le {A Q z : ℝ} (hp : 0 < (p : ℝ)) (hz : (p : ℝ)⁻¹ ≤ z) (hA : 0 ≤ A)
     (h : A * z ≤ Q) : A ≤ p * Q := by
   have h1 : A * (p : ℝ)⁻¹ ≤ Q := le_trans (mul_le_mul_of_nonneg_left hz hA) h

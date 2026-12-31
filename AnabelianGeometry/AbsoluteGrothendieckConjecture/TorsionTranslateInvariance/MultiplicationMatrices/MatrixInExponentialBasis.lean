@@ -15,10 +15,6 @@ def IsMultiplicationMatrix (y : Fin n → CC) (F : PowerSeries CC) (m : Matrix (
 theorem isMultiplicationMatrix_one : IsMultiplicationMatrix y 1 (1 : Matrix (Fin n) (Fin n) (PowerSeries CC)) := fun b => by
   simp [Matrix.one_apply]
 
-theorem isMultiplicationMatrix_add (h : IsMultiplicationMatrix y F m) (h' : IsMultiplicationMatrix y G m') : IsMultiplicationMatrix y (F + G) (m + m') := fun b => by
-  rw [add_mul, h b, h' b, ← Finset.sum_add_distrib]
-  simp [mul_add]
-
 theorem isMultiplicationMatrix_sub (h : IsMultiplicationMatrix y F m) (h' : IsMultiplicationMatrix y G m') : IsMultiplicationMatrix y (F - G) (m - m') := fun b => by
   rw [sub_mul, h b, h' b, ← Finset.sum_sub_distrib]
   simp [mul_sub]

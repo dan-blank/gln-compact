@@ -26,9 +26,6 @@ theorem gnorm_lt_of_small {t : padicRationalSpace p S.h} (hs : t ∈ aedeca_smal
   · obtain ⟨i, hi⟩ := Finite.exists_max fun j => S.rad j * ‖S.lin t j‖
     exact lt_of_le_of_lt (ciSup_le hi) (hs i)
 
-theorem gnorm_lt_of_mem_closure_small : ∀ t ∈ AddSubgroup.closure S.T, S.gnorm t < expConvergenceRadius p := fun _ ht =>
-  gnorm_lt_of_small S (aedeca_closure_le S ht)
-
 theorem zero_mem_T : (0 : padicRationalSpace p S.h) ∈ S.T :=
   gnorm_lt_of_small S (aedeca_small S).zero_mem
 

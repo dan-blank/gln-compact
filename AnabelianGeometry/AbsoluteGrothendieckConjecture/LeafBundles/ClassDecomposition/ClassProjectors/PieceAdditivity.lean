@@ -83,17 +83,6 @@ theorem splittingIdempotent_mul_e_of_le {g : ℕ} {H : Type*} [Group H] [Topolog
   · exact (hB.2.2.1 R hR r hr hrR x hx).2
   · rw [← (hB.2.2.1 R hR r hr hrR y hy).2, ← mul_assoc, (hB.2.1 r hr x hx).2.2.2.2.1 y hy hyx, zero_mul]
 
-theorem E_mulVec_radius {g : ℕ} {H : Type*} [Group H] [TopologicalSpace H]
-    {act : H → MvPowerSeries (Fin g) Cp → MvPowerSeries (Fin g) Cp}
-    {d : Derivation Cp (MvPowerSeries (Fin g) Cp) (MvPowerSeries (Fin g) Cp)}
-    {B : polydiscConnectionBundle p Cp g act d} {X : Finset Cp}
-    {E : Cp → ℝ → Matrix (Fin B.n) (Fin B.n) (MvPowerSeries (Fin g) Cp)} (hB : splittingConclusions B X E)
-    {r R : ℝ} (hr : r ∈ admissibleNormRadii Cp p) (hR : R ∈ admissibleNormRadii Cp p) (hrR : r ≤ R) {x : Cp} (hx : x ∈ X)
-    {u : Fin B.n → MvPowerSeries (Fin g) Cp} (hu : u ∈ idempotentBundleSections (B.e R) R) :
-    (E x r).mulVec u = (E x R).mulVec u := by
-  conv_lhs => rw [← hu.2]
-  rw [Matrix.mulVec_mulVec, splittingIdempotent_mul_e_of_le hB hr hR hrR hx]
-
 theorem eq_sum_cols {n : ℕ} {R : Type*} [CommRing R] (M : Matrix (Fin n) (Fin n) R)
     {w : Fin n → R} (hw : M.mulVec w = w) : w = ∑ l, w l • fun i => M i l := by
   conv_lhs => rw [← hw]

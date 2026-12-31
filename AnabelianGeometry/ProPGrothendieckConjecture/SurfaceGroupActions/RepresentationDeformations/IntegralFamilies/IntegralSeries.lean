@@ -61,13 +61,6 @@ omit [Group V] in
 theorem mk_cl {f h : V → PS p σ} (a : ∀ I, Continuous fun v => f v I) (b : ∀ I, Continuous fun v => h v I) : IsClosed {v | f v = h v} := by
   convert isClosed_iInter fun I => isClosed_eq (a I) (b I)
   exact Set.ext fun v => ⟨fun e => Set.mem_iInter.2 (congrFun e), fun e => funext fun I => (Set.mem_iInter.1 e I :)⟩
-def s3M {R : Type} [CommRing R] (e u : R) (h : e * e = e) : R × R →* Matrix (Fin 3) (Fin 3) R where
-  toFun x := !![x.1 * x.2, e * (x.1 - 1) * x.2, e * (1 - x.2 + u * (x.1 * x.2 - 1)); 0, x.2, e * (x.2 - 1); 0, 0, 1]
-  map_one' := by simp [one_fin_three]
-  map_mul' x y := by
-    rw [mul_fin_three]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp <;> first | ring1 | linear_combination -(x.1 - 1) * x.2 * (y.2 - 1) * h
 theorem s3_alg {R : Type} [CommRing R] [NoZeroDivisors R] {A B A' B' s s1 s2 b1 b2 e n n' : R} {Z : Matrix (Fin 3) (Fin 3) R} (s0 : s ≠ 0) (a : A - 1 ≠ 0) (b : B - 1 ≠ 0) (b0 : B ≠ 0)
     (a' : A' - 1 ≠ 0) (b' : B' - 1 ≠ 0) (b0' : B' ≠ 0) {M M' : Matrix (Fin 3) (Fin 3) R} (m : M = !![A * B, (A - 1) * B, e; 0, B, B - 1; 0, 0, 1])
     (m' : M' = !![A' * B', 0, 0; 0, B', 0; 0, 0, 1]) (h1 : s * ((s1 + b1) * (A - 1) * B) = (Z * M - M * Z) 0 1) (h2 : s * ((s2 + b2) * (B - 1)) = (Z * M - M * Z) 1 2)
@@ -95,8 +88,6 @@ theorem upperTriangularThree_mul₂ (A' B' c' d' f' : R) : s3N A B c d f * s3N A
   ext i j
   fin_cases i <;> fin_cases j <;> simp [s3N, mul_apply, Fin.sum_univ_three] <;> ring
 theorem upperTriangularThree_one₂ : s3N 1 1 0 0 0 = (1 : Matrix (Fin 3) (Fin 3) R) := by simp [s3N, one_fin_three]
-theorem apply_one_add_eq_upperTriangularThree (e u x y : R) (h) : s3M e u h (1 + x, 1 + y) = s3N (1 + x) (1 + y) (e * x) (e * y) (e * (u * ((1 + x) * (1 + y) - 1) - y)) := by
-  simp [s3M, s3N, sub_eq_neg_add]
 theorem upperTriangularThree_entry_of_entries {V : Type} {P : (V → R) → Prop} (A B c d f : V → R) (h : P (A * B) ∧ P (c * B) ∧ P f ∧ P B ∧ P d ∧ P 0 ∧ P 1) (k l) :
     P fun v => s3N (A v) (B v) (c v) (d v) (f v) k l := by
   obtain ⟨a1, a2, a3, a4, a5, a6, a7⟩ := h

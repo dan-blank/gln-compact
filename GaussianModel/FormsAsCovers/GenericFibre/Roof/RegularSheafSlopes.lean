@@ -66,61 +66,6 @@ theorem slopes_of_close (up : ∀ {θ E}, σ.below θ E → σ.below θ (F.obj E
     linarith [abs_le.1 p, mul_nonpos_of_nonpos_of_nonneg (sin_nonpos_of_nonpos_of_neg_pi_le l.2 (by linarith [l.1])) q]
   linarith [add c, add (c.map F), (mid ((t.below₃ x.2 e.2).between_hi 0).mono).2]
 
-theorem mass_biproduct_le (σ : Stability D) : ∀ {n} (A : Fin n → D), σ.mass (⨁ A) ≤ ∑ i, σ.mass (A i)
-  | 0, A => (σ.mass_zero ((IsZero.iff_id_eq_zero _).2 (biproduct.hom_ext _ _ nofun))).le
-  | n + 1, A => by
-    obtain ⟨C, ⟨i⟩⟩ := exists_biprod_of_retract ⟨biprod.lift (biproduct.π A 0) (biproduct.lift fun i : Fin n => biproduct.π A i.succ),
-      biprod.desc (biproduct.ι A 0) (biproduct.desc fun i : Fin n => biproduct.ι A i.succ), by
-        rw [biprod.lift_desc, biproduct.lift_desc, ← biproduct.total, Fin.sum_univ_succ]⟩
-    have := σ.mass_iso i
-    rw [σ.mass_biprod, σ.mass_biprod] at this
-    rw [Fin.sum_univ_succ]; linarith [mass_biproduct_le σ fun i : Fin n => A i.succ, σ.mass_nonneg C]
-
-theorem mass_twist_le {P : Perfect D r} (pos : P.Positive σ) (slow : σ.Raises σ.toSlicing (P.T (-1)).obj (1 / 2)) (m : a ∈ Icc 0 1) (E : D) :
-    σ.mass ((P.T a).obj E) ≤ 2 * (r + 1) * σ.mass E := by
-  have := pi_gt_three
-  replace slow : σ.Raises σ.toSlicing (P.T (-a)).obj (1 / 2) := (pos.raises slow 1 (by simpa using m.2)).mono
-  refine σ.thin_induction (P := fun E => σ.mass ((P.T a).obj E) ≤ 2 * (r + 1) * σ.mass E) one_half_pos (fun θ E e => ?_)
-    (fun _ _ _ _ c p q => by rw [σ.mass_cuts c]; linarith [σ.isNorm.le_add (c.1.map (P.T a))]) E
-  have k : σ.Between (θ - 1) (θ + 1) ((P.T a).obj E) := ⟨(Perfect.lowers_of_raises slow (neg_add_cancel a) e.1).mono, (pos m.1 e.2).mono⟩
-  obtain ⟨s, -, gen⟩ := P.gen_step σ m.1 (zero_add a)
-  obtain ⟨Q, q, t⟩ := IsTri.cone (biproduct.desc fun i => (s i).app E)
-  have z := gen (q ≫ σ.hiπ (θ - π / 2) Q) (fun j => (pos.raises slow (j + 1) (by push_cast; linarith) e.2).mono (by
-    push_cast; nlinarith [j.cast_nonneg (α := ℝ)])) (σ.above_hi ..) fun i => by simpa using biproduct.ι _ i ≫= t.zero_assoc (σ.hiπ (θ - π / 2) Q)
-  have b : σ.below (θ + 1 / 2) (⨁ fun _ : Fin (r + 1) => (P.T 0).obj E) := σ.below_iff.2 fun _ h f =>
-    biproduct.hom_ext' _ _ fun _ => ((e.2.of_iso (P.unit.app E).symm).perp h le_rfl _).trans comp_zero.symm
-  replace z : σ.hiπ (θ - π / 2) Q = 0 := t.cancel_right ((b.shift (θ := θ - π / 2) 1).perp (σ.above_hi ..)) (by simpa)
-  have l := σ.rk_le₂ t.isExt θ
-  rw [σ.rk_of_below (E := Q) (a := θ - π / 2) (isZero_hi.1 (Perp.isZero fun _ => (σ.above_hi ..).hom_ext (by simp [z]))), σ.rk_eq_proj k.mono] at l
-  have s := (σ.rk_le_mass θ _).trans (mass_biproduct_le σ fun _ : Fin (r + 1) => (P.T 0).obj E)
-  rw [Finset.sum_const, σ.mass_iso (P.unit.app E), Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_succ, Functor.id_obj] at s
-  linarith [mass_le_proj k]
-
 end
-
-theorem exists_slopes (r n : ℕ) [NeZero r] : ∃ v, ∀ s : Scale r, v ≤ s.v → ∀ {G B S : Type} [AddCommGroup G] [Module ℝ G] [DecidableEq G] [Ring B] [SetLike S B]
-    [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {𝔸 : Axes 𝒜 r} (_ : Tests.Ample 𝔸) {R : Type} [Ring R] [Algebra ℚ R] [BigLength R]
-    {σ : Stability (𝔸.Mod R)}, Standard s σ → ∀ E, σ.Between (-1) 1 E → Slopes σ (fun E => Shear.rank σ ((tw 𝔸 R (n • 𝔸.h)).obj E)) (1 / 2) 2 E := by
-  obtain ⟨N, p, l⟩ := ((Filter.eventually_gt_atTop 0).and ((tendsto_const_div_atTop_nhds_zero_nat (2 * (2 ^ (r + 1) - 1) * (2 * (r + 1)) : ℝ)).eventually
-    (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 4)))).exists
-  refine ⟨(r + 1) * N * n + n + 1, fun s big G B S _ _ _ _ _ _ 𝒜 _ 𝔸 A R _ _ _ σ h E e => ?_⟩
-  have := s.le; have := pi_gt_three
-  have down {m : ℕ} (b : m ≤ s.v) : σ.Raises σ.toSlicing (tw 𝔸 R (-(m • 𝔸.h))).obj s.ε :=
-    (show (-m : ℤ) • 𝔸.h = -(m • 𝔸.h) by simp) ▸ (h.turns_twist (n := -m) (by simpa)).1
-  have up {g θ E} (k : g ∈ A.nef) : σ.below θ E → σ.below θ ((tw 𝔸 R g).obj E) :=
-    A.below (Raises.mono (one_nsmul 𝔸.h ▸ down (m := 1) (by omega) : σ.Raises _ (tw 𝔸 R (-𝔸.h)).obj s.ε)) k
-  have nef := nsmul_mem A.mem ((r + 1) * N * n)
-  have slow : σ.Raises σ.toSlicing (tw 𝔸 R ((-1 : ℝ) • ((r + 1) * N * n) • 𝔸.h)).obj (1 / 2) := by rw [neg_one_smul]; exact (down (by omega)).mono
-  refine slopes_of_close (up (nsmul_mem A.mem n)) (natCast_zsmul 𝔸.h n ▸ ((h.turns_twist (n := n) (by simp; omega)).mono (by linarith)).2) (fun θ E => ?_) e
-  have := (perfect R A nef).abs_twist_sub_le (isTest_proj σ θ) (fun a m => mass_twist_le (P := perfect R A nef) (fun _ _ _ p => up (A.nef.smul_mem p nef)) slow m) p E
-  rw [perfect_T, mul_smul, ← Nat.cast_smul_eq_nsmul ℝ ((r + 1) * N), inv_smul_smul₀ (by positivity)] at this
-  exact this.trans (mul_le_mul_of_nonneg_right l (σ.mass_nonneg E))
-
-theorem slopes_tilt {G B S : Type} [AddCommGroup G] [Module ℝ G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]
-    {r n : ℕ} {𝔸 : Axes 𝒜 r} {A : Tests.Ample 𝔸} {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {σ : Stability (𝔸.Mod R)} {β steps E}
-    (fit : (perfect R A (nsmul_mem A.mem n)).Fits σ β steps) {J : Type} (d : J → ℝ) (mem) {first last} (zero : d first = 0) (one : d last = 1)
-    (h : Slopes σ (fun E => Shear.rank σ ((tw 𝔸 R (n • 𝔸.h)).obj E)) (1 / 2) 2 E) : Slopes σ ((fit.twists d mem zero one).tilt 0) (1 / 2) 2 E := by
-  convert h using 2
-  rw [Twists.tilt, Perfect.Fits.twists_T, Perfect.Fits.twists_last, one, perfect_T, one_smul, zero_mul, sub_zero]
 
 end FormsAsCovers.GenericFibreTheory.Roofs

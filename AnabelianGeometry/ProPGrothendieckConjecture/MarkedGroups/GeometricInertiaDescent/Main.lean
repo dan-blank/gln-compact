@@ -51,6 +51,4 @@ theorem p0_holds : P0 := by
   have := mul_lt_one_of_lt_of_le (k z (m.1.2 z a)) (W.valuation_le_one ⟨_, i⟩)
   rw [← map_mul, mul_inv_cancel₀ (show π e z - z ≠ 0 from n), map_one] at this
   exact lt_irrefl _ this
-theorem p0_member : ∃ Θ, EventuallyMatrixRelation Set.univ id (1 : padicAbsGaloisGroup 3 →* Matrix Unit Unit ℚ_[3]) (SurfaceGroupOuterActions.C.SenExponentialRelation Θ) :=
-  ((p0_holds 3 (by decide)).fp _ Unit (.id _) 1 continuous_id (by simp) continuous_const (by simp) fun _ _ => rfl).imp fun _ h => h.1
 end ProPGrothendieck.MarkedSurfaceGroups

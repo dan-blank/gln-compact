@@ -32,5 +32,4 @@ def Q8 : Prop := ForallGroupWithNormalSubgroupData fun p _ P G _ _ _ _ _ _ _ N�
   ∃ ψ : P →* G, IsLocallyConstant ψ ∧ (∀ i, (z i)⁻¹ * ψ (x i) ∈ L) ∧ (∀ d ∈ M, ψ d ∈ L) ∧ ∀ e ∈ A, ∃ α : G →* G, ∀ y, ψ (e y) = α (ψ y)
 def Q9 : Prop := ∀ (p : ℕ) [Fact p.Prime] (I : Type) [Finite I], ∃ U : ℕ → Subgroup (FreeGroup I), Antitone U ∧ (∀ j, (U j).Normal ∧ (∃ e, (U j).index = p ^ e) ∧ ∀ f : FreeGroup I →* FreeGroup I, ∀ u ∈ U j, f u ∈ U j) ∧
   ∀ (H : Type) [Group H] [Finite H], IsPGroup p H → ∃ j, ∀ f : FreeGroup I →* H, U j ≤ f.ker
-def OfG1 : Prop := (Q1 → Q2 ∧ (ClassesAndPairing → Q7)) ∧ (Q2 → Q3 → Q5 → Q4) ∧ (ClassesAndPairing → Q6) ∧ (Q4 → Q5 → Q7 → Q8) ∧ (Q5 → Q6 → Q8 → Q9 → G1)
 end ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames

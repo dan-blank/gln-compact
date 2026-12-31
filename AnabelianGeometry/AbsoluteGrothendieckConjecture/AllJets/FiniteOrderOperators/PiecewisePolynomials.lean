@@ -51,11 +51,6 @@ theorem isOpen_level_subgroup (hC : Ctx p ρ) (hVo : IsOpen (V : Set F)) (k : �
 
 variable {k : ℕ} {D : Set (ℕ × ℕ)} {ψ : V → ℂ_[p]}
 
-theorem piecewisePolynomial_mono {k' : ℕ} {D' : Set (ℕ × ℕ)} (hk : k ≤ k') (hD : D ⊆ D') (h : ψ ∈ piecewisePolynomials ρ V k D) :
-    ψ ∈ piecewisePolynomials ρ V k' D' := fun y => by
-  obtain ⟨q, h1, h2⟩ := h y
-  exact ⟨q, bidegreeSpan_mono p ρ V hD h1, fun m hm => h2 m (level_subgroup_antitone hk hm)⟩
-
 theorem piecewisePolynomial_of_mem_QQ (hD : IsLowerSet D) (h : ψ ∈ BidegreeSpan p ρ V D) (k : ℕ) : ψ ∈ piecewisePolynomials ρ V k D :=
   fun y => ⟨_, translate_mem_bidegreeSpan_of_isLowerSet p ρ V D hD h y, fun _ _ => rfl⟩
 

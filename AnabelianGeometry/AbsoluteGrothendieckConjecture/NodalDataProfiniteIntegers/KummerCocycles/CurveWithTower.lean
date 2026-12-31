@@ -35,10 +35,6 @@ theorem tower_act_algebraMap_const (hI : IsMaximalUnramifiedTower C ε ι pr y h
     C.Φ e (algebraMap (Qb p) (Fx C.π) c) = algebraMap (Qb p) (Fx C.π) (pr e c) := by
   rw [algebraMap_tower_const_eq, algebraMap_tower_const_eq, hI.2.2.2.2.2.2.2.2.1, (hI.2.2.2.2.1 e).1 c]
 
-theorem geometric_tower_act_comp_algebraMap (hI : IsMaximalUnramifiedTower C ε ι pr y h g) (d : F) (m : C.M) :
-    (C.Φ.comp ι) d (algebraMap C.M (Fx C.π) m) = algebraMap C.M (Fx C.π) m := by
-  rw [MonoidHom.comp_apply, hI.2.2.2.2.2.2.2.2.1, geometric_act_functionField_eq_self hI]
-
 theorem stabilizes_comap_iff_exists_lift (hI : IsMaximalUnramifiedTower C ε ι pr y h g) {O1 : ValuationSubring (AlgebraicClosure C.M)} (d : F) :
     stabilizesValuationSubring (C.Φ.comp ι) (O1.comap (algebraMap (Fx C.π) (AlgebraicClosure C.M))) d ↔
       ∃ δ : GaM C.M, (∀ z, z ∈ O1 ↔ δ z ∈ O1) ∧ C.π δ = d := by

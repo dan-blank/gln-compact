@@ -184,11 +184,6 @@ theorem restrictionSection_mulInvariantDerivation (hI : levelRestrictionInjectiv
   rw [levelRestriction_ainfDerivation, levelRestriction_restrictionSection P hO n f hf] at e
   exact e
 
-theorem levelRestriction_succ_eq_subst_multiplicativePSeries (n : ℕ) (x : (rankOneBase P).Ainf) :
-    levelRestriction P (n + 1) x = MvPowerSeries.subst (multiplicativePSeries (rankOneBase P)) (levelRestriction P n x) := by
-  rw [levelRestriction_succ_eq_subst_one_add_X_pow_sub_one, multiplicativePSeries_eq_mulFormalPSeries]
-  rfl
-
 theorem integralPowerSeries_mem_tateAlgebra_levelRadius (n : ℕ) (f : (rankOneBase P).integralPowerSeries) :
     f.1 ∈ tateAlgebraEqualRadius Cp 1 (levelRadius p n) :=
   AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.mem_tateAlgebraEqualRadius_of_integralPowerSeries (levelRadius_mem_admissibleNormRadii p (rankOneBase P).norm_p n) f.2

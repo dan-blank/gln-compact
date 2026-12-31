@@ -11,61 +11,6 @@ theorem c3_per {M : Type} [AddCommGroup M] {f : ℕ → M} {q : ℕ} (h : ∀ j,
     have := (Finset.sum_range_succ' (fun j => f (j + n)) q).symm.trans (Finset.sum_range_succ _ q)
     rw [h, zero_add, add_left_inj, ih] at this
     exact .trans (Finset.sum_congr rfl fun j _ => by rw [add_right_comm, add_assoc]) this
-theorem c3_root {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] {v : AbsoluteValue F ℝ} {D : Derivation (Qb p) F F} {L : IntermediateField (Qb p) F} {y : F} {W : ValuationSubring F} (H : dsW v D L y W)
-    (ur : ∀ V t, IsPlaceTrivialOnConstants (Qb p) V → IsParameterAt L V t → ∀ w, V.valuation w < 1 → V.valuation w ≤ V.valuation t) {q : ℕ} (q0 : q ≠ 0) {a : F} (a0 : a ≠ 0) (m : a ^ q ∈ L) :
-    ∃ g ∈ L, (g * a) ^ q ∈ chartLocalRing L y W ∧ W.valuation ((g * a) ^ q - 1) < 1 := by
-  obtain ⟨s, hs, hu⟩ := H.par
-  have k : ∀ n (a : F), a ^ q ∈ chartLocalRing L y W → v (a ^ q) = 1 → W.valuation s ^ n ≤ W.valuation (a ^ q) → ∃ g ∈ L, (g * a) ^ q ∈ chartLocalRing L y W ∧ W.valuation ((g * a) ^ q - 1) < 1 := fun n => by
-    induction n using Nat.strong_induction_on with | _ n ih =>
-    intro a m a1 hn
-    obtain l | l := ((W.valuation_le_one_iff _).2 (H.mem_valuationSubring_of_mem_localRing m)).eq_or_lt
-    · obtain ⟨c, e⟩ := H.val m
-      have c1 : ‖c.1‖ = 1 := by rw [← H.hc]; exact abv_eq_one_of_valuation_eq_one H.pt ((W.valuation.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, l])).trans l)
-      obtain ⟨b, hb⟩ := IsAlgClosed.exists_pow_nat_eq c.1⁻¹ (Nat.pos_of_ne_zero q0)
-      have i : ‖c.1⁻¹‖ ≤ 1 := by simp [c1]
-      refine ⟨_, L.algebraMap_mem b, ?_⟩
-      rw [mul_pow, ← map_pow, hb]
-      refine ⟨mul_mem ((chartLocalRing L y W).algebraMap_mem ⟨_, i⟩) m, (congrArg _ ?_).trans_lt (valuation_mul_lt_one_of_lt_one_of_mem e (H.pt.2.2.1 _ i))⟩
-      rw [sub_mul, mul_comm, show algebraMap _ F c = algebraMap _ F c.1 from rfl, ← map_mul, mul_inv_cancel₀ (norm_ne_zero_iff.1 (c1 ▸ one_ne_zero)), map_one]
-    obtain ⟨V, pl, hV, l'⟩ := H.exists_place_containing_chartLocalRing m a1 l
-    obtain ⟨c, hc⟩ := H.sz pl hV hs
-    have c1 := (H.loc pl hV hs hc).2 hu.2.1
-    have ut := H.unc hu c1
-    have uV := H.unV hs hu pl hV hc
-    have mt := sub_mem hs ((chartLocalRing L y W).algebraMap_mem ⟨c, c1.le⟩)
-    have wt := H.cs c1 (H.un1 hu)
-    change s - algebraMap _ F c ∈ _ at mt
-    generalize s - algebraMap _ F c = t at *
-    have t1 := H.un1 ut
-    have t0 : t ≠ 0 := v.ne_zero_iff.1 (t1 ▸ one_ne_zero)
-    have t2 := zero_lt_iff.2 ((map_ne_zero V.valuation).2 t0)
-    have y1 := ur V t pl uV a (by rwa [map_pow, pow_lt_one_iff q0] at l')
-    have : ∀ k ≤ q, a ^ q / t ^ k ∈ chartLocalRing L y W := fun k => by
-      induction k with
-      | zero => simp [m]
-      | succ k i =>
-        intro l
-        obtain ⟨d, b, mb, e⟩ := H.star mt ut (i (by omega))
-        have : d.1 = 0 := value_unique_of_Pl pl (a := a ^ q / t ^ k) ((congrArg _ (sub_eq_iff_eq_add'.2 e)).trans_lt (valuation_mul_lt_one_of_lt_one_of_mem hc (hV b mb))) (by
-          rw [map_zero, sub_zero, map_div₀, map_pow V.valuation t, div_lt_one₀ (pow_pos t2 _), map_pow]
-          exact (pow_le_pow_left' y1 q).trans_lt (pow_lt_pow_right_of_lt_one₀ t2 hc l))
-        rwa [pow_succ, ← div_div, e, show algebraMap _ F d = algebraMap _ F d.1 from rfl, this, map_zero, zero_add, mul_div_cancel_left₀ _ t0]
-    have w0 := H.w0 hu
-    obtain _ | n := n
-    · exact absurd l (not_lt.2 (by simpa using hn))
-    obtain ⟨g, mg, o⟩ := ih n n.lt_succ_self (a / t) (div_pow a t q ▸ this q le_rfl) (by simp only [div_pow, map_div₀, a1, map_pow v t, t1, one_pow, div_one]) (by
-      rw [div_pow, map_div₀, map_pow W.valuation t, wt, le_div_iff₀ (pow_pos w0 _), ← pow_add]
-      exact (pow_le_pow_right_of_le_one' hu.2.1.le (by omega)).trans hn)
-    exact ⟨g / t, div_mem mg ut.1, by rwa [div_mul_eq_mul_div, mul_div_assoc]⟩
-  obtain ⟨c, -, -, c1⟩ := H.nrm' m (pow_ne_zero q a0)
-  obtain ⟨b, hb⟩ := IsAlgClosed.exists_pow_nat_eq c⁻¹ (Nat.pos_of_ne_zero q0)
-  obtain ⟨r, r1, r2⟩ := H.den (L.smul_mem m) c1.le
-  have e : (b • r * a) ^ q = r ^ (q - 1) * (r * c⁻¹ • a ^ q) := by rw [mul_pow, smul_pow, hb, ← mul_assoc, pow_sub_one_mul q0, smul_mul_assoc, mul_smul_comm]
-  have m' : (b • r * a) ^ q ∈ chartLocalRing L y W := e ▸ mul_mem (pow_mem (H.mem_chartLocalRing_of_mem_polynomialRing (mem_integralPolynomialRing_of_isNormOneDenominator r1)) _) (mem_chartLocalRing_of_mem_dsB r2)
-  have a1 : v ((b • r * a) ^ q) = 1 := by rw [e, map_mul, map_mul, map_pow, c1, H.vD r1, one_pow, one_mul, one_mul]
-  obtain ⟨n, hn⟩ := H.ord hs hu m' a1
-  obtain ⟨g, mg, o⟩ := k n _ m' a1 hn
-  exact ⟨g * b • r, mul_mem mg (L.smul_mem (mem_field_of_mem_chartLocalRing (H.mem_chartLocalRing_of_mem_polynomialRing (mem_integralPolynomialRing_of_isNormOneDenominator r1)))), by rwa [mul_assoc]⟩
 variable {p : ℕ} [hp : Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {T : BranchedGaloisCover (Qb p) Y.Q} {v : AbsoluteValue T.KK ℝ} {D : Derivation (Qb p) T.KK T.KK} {x : T.KK} {W : ValuationSubring T.KK} {s y : T.KK} {I : Subgroup Y.Q} {R : Subring T.KK}
   {a u : T.KK} {k : ℕ} {ξ : Qb p} {T₀ : Y.Q} (z : IsPrimitiveRoot ξ (p ^ k)) (hu : ∀ d, ∃ n : ℕ, T.af d u = ξ ^ n • u) (t0 : T₀ ∈ I) (t1 : T.af T₀ u = ξ • u)
 include t1 in

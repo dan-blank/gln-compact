@@ -230,23 +230,4 @@ theorem norm_sub_taylorSeries_partialSum_le {R M θ : ℝ} (hR : 0 < R) (hF : An
     rw [one_smul] at key
     exact key.trans hfin
 
-theorem card_degree_le (D : ℕ) (s : Finset (σ →₀ ℕ)) (hs : ∀ d ∈ s, d.degree ≤ D) :
-    s.card ≤ (D + 1) ^ Fintype.card σ := by
-  have hle : ∀ d ∈ s, ∀ k, d k < D + 1 := by
-    intro d hd k
-    have h1 := hs d hd
-    rw [Finsupp.degree_eq_sum] at h1
-    have h2 : d k ≤ ∑ i, d i := Finset.single_le_sum (fun i _ => Nat.zero_le _) (Finset.mem_univ k)
-    omega
-  let φ : (σ →₀ ℕ) → (σ → Fin (D + 1)) := fun d k => if h : d k < D + 1 then ⟨d k, h⟩ else 0
-  have hinj : Set.InjOn φ (s : Set (σ →₀ ℕ)) := by
-    intro a ha b hb hab
-    ext k
-    have h3 := congrFun hab k
-    simp only [φ, dif_pos (hle a (Finset.mem_coe.mp ha) k), dif_pos (hle b (Finset.mem_coe.mp hb) k)] at h3
-    simpa [Fin.ext_iff] using h3
-  calc s.card ≤ (Finset.univ : Finset (σ → Fin (D + 1))).card :=
-        Finset.card_le_card_of_injOn φ (by intro d _; exact Finset.mem_univ _) hinj
-    _ = (D + 1) ^ Fintype.card σ := by simp
-
 end MumfordTateTateForms

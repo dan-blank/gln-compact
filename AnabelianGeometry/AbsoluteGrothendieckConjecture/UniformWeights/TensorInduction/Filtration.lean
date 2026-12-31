@@ -42,10 +42,6 @@ def factorFiltration (P : Finset (ZMod p) → Module.End (ZMod p) M) (j : ℕ) :
     simp only [Set.mem_setOf_eq] at ha
     rw [map_smul, ha S hS, smul_zero]
 
-omit hP in
-theorem mem_factorFiltration_iff (j : ℕ) (m : M) : m ∈ factorFiltration P j ↔ ∀ S : Finset (ZMod p), S.card < j → P S m = 0 :=
-  Iff.rfl
-
 theorem projector_mem_factorFiltration (j : ℕ) (S : Finset (ZMod p)) (m : M) (hm : m ∈ factorFiltration P j) : P S m ∈ factorFiltration P j := by
   intro T hT
   rw [projector_projector_eq_ite hP]

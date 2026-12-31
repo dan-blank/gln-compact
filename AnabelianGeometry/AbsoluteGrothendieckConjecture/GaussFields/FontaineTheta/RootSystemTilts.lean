@@ -99,9 +99,6 @@ def unitBallMapOfIsometry (σ : K ≃+* K) (hσ : ∀ x, ‖σ x‖ = ‖x‖) :
     show ‖σ (x : K)‖ ≤ 1
     rw [hσ]; exact x.2
 
-theorem coe_unitBallMapOfIsometry_apply (σ : K ≃+* K) (hσ : ∀ x, ‖σ x‖ = ‖x‖) (x : ultrametricClosedUnitBallSubring K) :
-    ((unitBallMapOfIsometry σ hσ x : ultrametricClosedUnitBallSubring K) : K) = σ x := rfl
-
 theorem af1_tiltMap_flat (σ : K ≃+* K) (hσ : ∀ x, ‖σ x‖ = ‖x‖) (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1)
     (hr : ∀ n, r (n + 1) ^ p = r n) :
     af1_tiltMap p (unitBallMapOfIsometry σ hσ) (af1_flat r h0 hr) =

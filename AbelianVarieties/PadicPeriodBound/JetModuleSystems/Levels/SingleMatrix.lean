@@ -73,12 +73,6 @@ theorem add (h : S.MatrixCarriesInto t x y) (h' : S.MatrixCarriesInto t' x y) : 
   (Into.union h h').one (.of_forall fun _ => add_mem (Submodule.subset_span (.inl rfl)) (Submodule.subset_span (.inr rfl)))
 theorem smul (h : S.MatrixCarriesInto t x y) (c : ∀ j, R j) : S.MatrixCarriesInto (fun j => c j • t j) x y :=
   Into.one h (.of_forall fun _ => Submodule.smul_mem _ _ (Submodule.subset_span rfl))
-theorem zero : S.MatrixCarriesInto (fun _ => 0) x y := of_iff.2 fun _ => ⟨⊤, ⊥, le_top.trans (S.U ι).cls_top.ge, (S.U κ).cls_bot.le.trans bot_le,
-  .of_forall fun _ _ m => by rw [m, Sub.map_zero_matrix]; exact bot_le⟩
-theorem sum {I : Type} (s : Finset I) {t : I → Mat R κ ι} (h : ∀ i ∈ s, S.MatrixCarriesInto (t i) x y) : S.MatrixCarriesInto (fun j => ∑ i ∈ s, t i j) x y := by
-  induction s using Finset.induction_on with
-  | empty => exact zero
-  | insert a s n i => simpa only [Finset.sum_insert n] using (h a (by simp)).add (i fun _ m => h _ (by simp [m]))
 theorem op (q : S.AsymptoticMatrixCondition t) (x) : S.MatrixCarriesInto t x (S.op t x) := le_of_rep fun c => let ⟨s, e⟩ := (S.U ι).surj (x.step c); ⟨s, e.ge, (S.op_step q x e).ge⟩
 theorem eq (h : S.MatrixCarriesInto t x y) (q : S.AsymptoticMatrixCondition t) (l : y.mean ≤ x.mean) : S.op t x = y :=
   (congrArg _ (rename_eq_self_of_forall_eq_one (g := 1) (fun _ => rfl) x)).symm.trans (Into.eq h (.of_forall fun _ => ⟨rfl, rfl⟩) q l)
@@ -98,7 +92,6 @@ theorem MatrixCarriesInto.carriesInto_aux_transfer (h : S.MatrixCarriesInto (ι 
   refine S.cls_le (.of_forall fun j => ?_)
   rw [S.e_mp, S.embed_copies_one_eq_pi, S.embed_copies_one_eq_pi, S.e_mp, ← pi_bd]
   exact (congrArg (Sub.map · _) (by ext; simp [blockDiagonal_apply, one_apply])).le
-theorem op_mean (q : S.AsymptoticMatrixCondition t) (x) : (S.op t x).mean = x.mean := by rw [S.op_eq q, mean_map_filtration]
 theorem op_one' (x : S.X ι) : S.op (fun _ => 1) x = x := MatrixCarriesInto.eq (le_of_rep fun c => let ⟨s, e⟩ := (S.U ι).surj (x.step c)
   ⟨s, e.ge, (S.cls_le (.of_forall fun _ => ((S.e_mp _ _).trans (Sub.map_one _)).le)).trans e.le⟩) AsymptoticMatrixCondition.one le_rfl
 theorem le_bd {θ : ∀ j, ν.ι j → Matrix (κ.ι j) (ι.ι j) (R j)} (Q : S.AsymptoticMatrixCondition (blockDiagonalFamily θ)) (q : ∀ j, ν.ι j) (Q' : S.AsymptoticMatrixCondition fun j => θ j (q j)) (x : S.X ι) :

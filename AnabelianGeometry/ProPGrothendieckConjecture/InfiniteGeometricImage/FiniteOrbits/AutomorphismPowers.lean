@@ -30,20 +30,6 @@ theorem sl_ex {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedP
   refine ⟨N * r, mul_ne_zero N0 r0.ne', f, ?_⟩
   rw [pow_mul, pow_mul, ← z, show ((s ^ N) ^ r) x = _ from w x]
   simpa [mul_assoc] using as_ex pr (_ ^ r : MulAut Y.Q).toMonoidHom (C.continuous_coe_pow hk.1 r) (padicPower_mulAut_pow hk.1 a r) xc
-theorem sl_of : SL := by
-  intro p _ Y s u hm nu ne
-  have ck : ∀ k ∈ Subgroup.zpowers s, Continuous k := by
-    rintro _ ⟨n | n, rfl⟩
-    exacts [C.continuous_coe_pow hm.1 n, by simpa only [zpow_negSucc] using C.continuous_inv_mulAut_of_t2 (C.continuous_coe_pow hm.1 (n + 1))]
-  have fc : ∀ {a b}, ConjCyc a b → HasFiniteLineOrbit (.zpowers s) a → HasFiniteLineOrbit (.zpowers s) b := fun e => Exists.imp fun T h k m => (h k m).imp fun t w => ⟨w.1, conjCyc_trans w.2 (conjCyc_map_of_continuous₃ (ck k m) e)⟩
-  have ex : ∀ a, HasFiniteLineOrbit (.zpowers s) a → ExponentIsMultiplier s u a := fun a ⟨T, h⟩ => by
-    choose t t1 t2 using fun n : ℕ => h _ (Subgroup.npow_mem_zpowers s n)
-    obtain ⟨i, j, l, e⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem t1 T.finite_toSet
-    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt l
-    obtain ⟨q, w⟩ := conjCyc_map_of_continuous₃ (C.continuous_inv_mulAut_of_t2 (C.continuous_coe_pow hm.1 i)) (conjCyc_trans (conjCyc_symm₂ (t2 i)) (e.symm ▸ t2 (i + d + 1)))
-    exact sl_ex sm s1 hm nu d.succ_ne_zero (q := q) (by simpa [add_assoc, pow_add s i] using w.le (M.self_mem_cyc₆ _))
-  obtain ⟨k, G, -, gd, -, hc⟩ := M.exists_graphOfGroups_edges_roots (S := {y | MaxCyc y ∧ HasFiniteLineOrbit (.zpowers s) y}) ne (fun h => h.1.1 rfl) (fun a h b o => multiplierLinesOrthogonal_holds p Y s u hm nu a b (ex a h.2) (ex b o.2)) fun t a h => ⟨maxCyc_conj_of_maxCyc t h.1, fc ⟨t, rfl⟩ h.2⟩
-  exact ⟨k, G, gd, fun y m => .trans ⟨fun h => ⟨m, y, ⟨m, h⟩, M.self_mem_cyc₆ y⟩, fun ⟨_, a, h, o⟩ => fc ⟨1, by simpa using maxCyc_eq_of_common_element h.1 m h.1.1 (M.self_mem_cyc₆ a) o⟩ h.2⟩ (hc y)⟩
 theorem finiteOrbits_s1_holds : FiniteOrbits₃.S1 := by
   intro p _ Y E _ _ _ α c _
   obtain ⟨I, h⟩ := U.exists_isIntersectionPairingFamily C.intersection_numbers_exist Y

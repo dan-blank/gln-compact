@@ -40,10 +40,6 @@ def cl_act {h : ℕ} (G : Subgroup (padicInertiaSubgroup p)) (hG : IsOpen (G : S
 
 variable {p}
 
-theorem cl_act_G {h : ℕ} {G : Subgroup (padicInertiaSubgroup p)} {hG : IsOpen (G : Set (padicInertiaSubgroup p))}
-    {M : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p]} {h1 : M 1 = 1}
-    {hmul : ∀ σ ∈ G, ∀ τ ∈ G, M (σ * τ) = M σ * M τ} : (cl_act p G hG M h1 hmul).G = G := rfl
-
 open Classical in
 theorem cl_act_in {h : ℕ} {G : Subgroup (padicInertiaSubgroup p)} {hG : IsOpen (G : Set (padicInertiaSubgroup p))}
     {M : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p]} {h1 : M 1 = 1}

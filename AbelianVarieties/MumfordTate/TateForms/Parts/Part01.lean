@@ -84,15 +84,6 @@ def Wit (d : ℕ∞) (q : ℕ → ℕ → (ℕ → MX n) → Prop) : Prop := ∃
         ∀ a (ha : l ^ e ∣ l ^ a), ∃ γ, Moves (D.T.Λ a) σ y γ ∧ γ.1.1.trace = t ∧
           γ.1.1.map (ZMod.castHom ha (ZMod (l ^ e))) = md _ (g k)).card
 def fm (q : ℕ) (a : Fin n) (j : ℕ) : ZMod q := D.f a j * (D.T.M : ZMod q)⁻¹ ^ j
-def Full (p C : ℕ) (P : ℕ → MX n) : Prop := ∀ j, 0 < j → Cg (p ^ j) (P (j + 1)) (D.s ^ (C * p) • P j) ∧
-  (∀ a b, X ^ (C * p * j) ∣ P j a b) ∧
-  Cg (p ^ j) (expand ℤ p D.s ^ D.i • ((P j)ᵀ * D.B * P j)) (((p : ℤ[X]) ^ w * D.s ^ (2 * (C * p * j) + D.i)) • D.B.map (expand ℤ p)) ∧
-  ∀ a, ∑ b, ((P j a b).map (Int.castRingHom (ZMod (p ^ j))) : PowerSeries (ZMod (p ^ j))) *
-      PowerSeries.mk (fun m => if p ∣ m then D.fm (p ^ j) b (m / p) else 0) =
-    ((D.s ^ (C * p * j)).map (Int.castRingHom (ZMod (p ^ j))) : PowerSeries (ZMod (p ^ j))) * .mk (D.fm (p ^ j) a)
-def PartsDef7 : Prop := ∀ a b, (h a + 1 < h b → D.A a b = 0) ∧ (w < h a + h b → D.B a b = 0)
-def Van (k : ℕ) : Prop := ∀ (y : UniversalCover₂ D.Δ.x) (u : Fin n → ℤ), Transcendental ℚ y.1.1 →
-  (∀ a, h a < k → (D.Y y *ᵥ fun b => (u b : ℂ)) a = 0) → u = 0
 end Dat
 
 def Semi {n : ℕ} (Δ : Seeded n) : Prop := ∀ U : Submodule ℚ (Fin n → ℚ), (∀ g, ∀ v ∈ U, (Δ.ρ g).1.map (↑) *ᵥ v ∈ U) →
@@ -112,21 +103,6 @@ structure Lin (n : ℕ) (J : Matrix (Fin n) (Fin n) ℤ) where
   f_eq : ∀ a u, 0 < u.im → At (f a) (Δ.κ u).1.1 ((Y (Δ.κ u) *ᵥ fun b => (Δ.δ b : ℂ)) a)
   form : ∃ (B : Matrix (Fin n) (Fin n) ℂ[X]) (s : ℂ[X]), (∀ z ∉ Δ.S, s.eval z ≠ 0) ∧
     ∀ y, (Y y)ᵀ * B.map (eval y.1.1) * Y y = s.eval y.1.1 • J.map (↑)
-
-structure Are (n N w : ℕ) where
-  J : Matrix (Fin n) (Fin n) ℤ
-  Pt : Type
-  [fin : Fintype Pt]
-  lin : Pt → Lin n J
-  G : Subgroup (GL (Fin n) (ZMod N))
-  sim : ∀ g ∈ G, ∃ c : ZMod N, g.1ᵀ * md N J * g.1 = c ^ w • md N J
-  ρ : ∀ π, FundamentalGroup (Pl (lin π).Δ.S) (lin π).Δ.x →* G
-  ρ_eq : ∀ π γ, (ρ π γ).1.1 = md N ((lin π).Δ.ρ γ).1
-  h : ∀ π, G → G → UniversalCover₂ (lin π).Δ.x → ℂ
-  hol : ∀ π k g, Hol (h π k g)
-  mon : ∀ π k g γ y, h π k g (γ • y) = h π k (g * ρ π γ) y
-  Δ₀ : Seeded 2
-  simple₀ : Simple Δ₀
 
 def Dat.lin {n l w : ℕ} (D : Dat n l w) : Lin n D.J where
   Δ := D.Δ
@@ -158,8 +134,5 @@ def Dat.lin {n l w : ℕ} (D : Dat n l w) : Lin n D.J where
       congr 2
       ext a b
       simp only [Matrix.map_apply, Function.comp, eval_map_algebraMap]
-
-def PartsDef3 : Prop := ∀ (n l w a : ℕ) (D : Dat n l w), ∃ A : Are n (l ^ a) w, A.J = D.J ∧ A.Pt = Unit ∧ A.G = (D.T.Λ a).G ∧
-  A.Δ₀ = D.Δ₀ ∧ ∀ π, HEq (A.lin π) D.lin ∧ HEq (A.h π) (D.T.Λ a).h
 
 end MumfordTateTateForms.A

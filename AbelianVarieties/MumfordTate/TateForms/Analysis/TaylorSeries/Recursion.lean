@@ -268,19 +268,4 @@ theorem coeff_taylorSeries_exp (l : σ → ℂ) (d : σ →₀ ℕ) :
   · intro x _ hx
     rw [Finsupp.count_toMultiset, Finsupp.notMem_support_iff.mp hx, pow_zero]
 
-theorem seriesRecursion_taylorSeries {κ : Type} [Fintype κ] (c : σ → κ → κ → κ → ℂ) (w : κ → (σ → ℂ) → ℂ) (an : ∀ a, AnalyticAt ℂ (w a) 0)
-    (h : ∀ k a, ∀ᶠ z in nhds (0 : σ → ℂ), partialDerivAt k (w a) z = ∑ p, ∑ q, c k a p q * (w p z * w q z)) :
-    SerRec c fun a => tc (w a) := by
-  intro k a d
-  show ((d k : ℂ) + 1) * coeff (d + Finsupp.single k 1) (tc (w a))
-    = ∑ p, ∑ q, c k a p q * coeff d (tc (w p) * tc (w q))
-  rw [← coeff_taylorSeries_partialDeriv (an a) k d,
-    taylorSeries_congr₂ (G := fun z => ∑ p, ∑ q, c k a p q * (w p z * w q z)) (h k a)]
-  have hs := taylorCoeff_sum (Finset.univ : Finset (κ × κ)) (fun x => c k a x.1 x.2)
-    (fun x z => w x.1 z * w x.2 z) (fun x _ => (an x.1).mul (an x.2)) d
-  simp only [Fintype.sum_prod_type] at hs
-  rw [hs]
-  refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => ?_
-  rw [taylorSeries_mul₄ (an p) (an q)]
-
 end MumfordTateTateForms

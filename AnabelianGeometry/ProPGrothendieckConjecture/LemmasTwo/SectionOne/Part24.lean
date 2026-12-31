@@ -58,25 +58,4 @@ theorem mu_action_eq_cy_mul_mu_single (C : FunctionFieldGaloisData) (t : C.L) (V
   refine .trans ?_ ((h1 (f i) (f j) (f4 i) (f4 j)).trans (by simp [CuspidalExtension.ProPSurfaceGroup.om, mu, f1, f2]))
   show mu (fun k => (f i (π (c (x k)))).toAdd) (fun k => (f j (π (c (x k)))).toAdd) = _
   simp only [t2, hx]; rfl
-theorem exists_vecMul_fixed_of_similitude {F : Type} [Field F] {g : ℕ} (l : (Fin g ⊕ Fin g → F) →ₗ[F] F) : ∃ m : Fin g ⊕ Fin g → F, (m = 0 → l = 0) ∧ ∀ (J : Matrix _ _ F) (u : F), u ≠ 0 → (∀ i j, mu (J i) (J j) = u * mu (Pi.single i 1) (Pi.single j 1)) →
-    (∀ i, u * l (Pi.single i 1) = l (J i)) → m ᵥ* J = m := by
-  let B : (Fin g ⊕ Fin g → F) →ₗ[F] (Fin g ⊕ Fin g → F) →ₗ[F] F := .mk₂ F mu (fun _ _ _ => by simp [mu, ← Finset.sum_add_distrib, -Finset.sum_sub_distrib]; congr! 1; ring) (fun _ _ _ => by simp [mu, Finset.mul_sum, mul_sub, mul_assoc])
-    (fun _ _ _ => by simp [mu, ← Finset.sum_add_distrib, -Finset.sum_sub_distrib]; congr! 1; ring) fun _ _ _ => by simp [mu, Finset.mul_sum, mul_sub, mul_left_comm]
-  have bi : ∀ m, B m = 0 → m = 0 := fun m h => funext fun i => by cases i with
-    | inl i => simpa [B, mu, Pi.single_apply] using DFunLike.congr_fun h (Pi.single (.inr i) 1)
-    | inr i => simpa [B, mu, Pi.single_apply] using DFunLike.congr_fun h (Pi.single (.inl i) 1)
-  obtain ⟨m, rfl⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank Subspace.dual_finrank_eq.symm).1 ((injective_iff_map_eq_zero B).2 bi) l
-  refine ⟨m, fun h => by simp [h], fun J u n h k => sub_eq_zero.1 (bi _ ?_)⟩
-  have e : B.compl₁₂ J.vecMulLinear J.vecMulLinear = u • B := by ext i j; simpa [B, Matrix.row] using h i j
-  have s := LinearMap.injective_iff_surjective.1 ((injective_iff_map_eq_zero J.vecMulLinear).2 fun v o => bi v ((smul_eq_zero_iff_right n).1 ((DFunLike.congr_fun e v).symm.trans (by ext; simp [o, -vecMulLinear_apply]))))
-  refine (LinearMap.cancel_right s).1 (LinearMap.pi_ext' fun i => LinearMap.ext_ring ?_)
-  simpa [sub_eq_zero, k, Matrix.row] using LinearMap.congr_fun₂ e m (Pi.single i 1)
-theorem eq_one_of_bw [Pf (Multiplicative ℤ_[p])] {Γ : Subgroup (Multiplicative ℤ_[p])} {a} (h : IR.SingleIrreducibleLayer.IsWeightedBase p Γ a) : ∀ x ∈ Γ, x = 1 := by
-  obtain ⟨B, _, _, _, W, t, ax, z, rfl, -⟩ := h
-  rintro _ ⟨x, m, rfl⟩
-  obtain ⟨v, e⟩ := (ax.2.2.2.2.2.2.2.2.2 ⊤ (PadicAlgCl p) 1 ⟨isOpen_univ, inferInstance, fun v => ⟨fun l => continuous_const (y := l (v - v)), .of_forall fun _ _ => sub_self _⟩⟩).2.2 0 (by simp) (fun x q α _ o => ⟨0, rfl, by
-    obtain ⟨v, e⟩ := o.exists_hasEigenvector
-    simp [(mul_eq_right₀ e.2).1 e.apply_eq_smul.symm]⟩) (fun y => algebraMap ℚ_[p] _ (t y.1).toAdd) ⟨fun l => ((continuous_mul_const (l 1)).congr fun y => by rw [← smul_eq_mul, ← map_smul, smul_eq_mul, mul_one]).comp ((continuous_algebraMap _ _).comp (continuous_subtype_val.comp (t.continuous.comp continuous_subtype_val))),
-      .of_forall fun y o => by simp [show y = 1 from Subtype.ext (z.le o)]⟩ (by simp)
-  simpa using e ⟨x, trivial⟩ m
 end ProPGrothendieck.MotivicMarkedExtensions

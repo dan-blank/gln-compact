@@ -151,7 +151,6 @@ theorem sm_rows (hK : Stk) (hD : DerRow) (hR : RelRow) : SiegelFamiliesDef4 ∧ 
   · exact ⟨⟨1, one_ne_zero, fun _ _ _ => a.1⟩, fun z hz k => ⟨1, one_ne_zero, fun _ _ _ => (b z hz k).1⟩⟩
   · exact ⟨a.2, fun z hz k => (b z hz k).2⟩
 
-theorem smQRow_of (hK : Stk) (hD : DerRow) (hR : RelRow) : SiegelFamiliesDef4 := (sm_rows hK hD hR).1
 theorem smZRow_of (hK : Stk) (hD : DerRow) (hR : RelRow) : SiegelFamiliesDef5 := (sm_rows hK hD hR).2
 
 end MumfordTateTateForms.LG.LevelRing

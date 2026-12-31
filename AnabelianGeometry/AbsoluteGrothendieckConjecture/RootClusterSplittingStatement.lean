@@ -32,21 +32,6 @@ def limsupGrowthLeSubspace {K B : Type*} [NontriviallyNormedField K] [NormedAddC
     rw [map_smul, norm_smul, mul_assoc]
     exact mul_le_mul_of_nonneg_left (h n) (norm_nonneg _)
 
-def geometricGrowthSubspace {K B : Type*} [NontriviallyNormedField K] [NormedAddCommGroup B] [NormedSpace K B]
-    (U : B →L[K] B) (a : K) (r : ℝ) : Submodule K B where
-  carrier := {v | ∃ C : ℝ, ∀ n : ℕ, ‖((subScalarContinuousLinearMap U a) ^ n) v‖ ≤ C * r ^ n}
-  zero_mem' := ⟨0, fun n => by simp⟩
-  add_mem' := by
-    intro v w ⟨C₁, h₁⟩ ⟨C₂, h₂⟩
-    refine ⟨C₁ + C₂, fun n => ?_⟩
-    rw [map_add, add_mul]
-    exact (norm_add_le _ _).trans (add_le_add (h₁ n) (h₂ n))
-  smul_mem' := by
-    intro x v ⟨C, h⟩
-    refine ⟨‖x‖ * C, fun n => ?_⟩
-    rw [map_smul, norm_smul, mul_assoc]
-    exact mul_le_mul_of_nonneg_left (h n) (norm_nonneg _)
-
 def approxPolynomialRelation {K B : Type*} [NontriviallyNormedField K] [NormedAddCommGroup B] [NormedSpace K B]
     (U V : B →L[K] B) (P : K[X]) (c : K) : Prop :=
   ‖U‖ ≤ 1 ∧ ‖V‖ ≤ 1 ∧ U * V = V * U ∧ P.Monic ∧ (∀ a ∈ P.roots, ‖a‖ ≤ 1) ∧ ‖c‖ < 1 ∧
@@ -68,27 +53,6 @@ def rootClusterSplitting : Prop :=
 def rootClusterRepresentativesExist : Prop :=
   ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] (P : K[X]) (r : ℝ),
     0 ≤ r → ∃ R : Finset K, isRootClusterRepresentatives P r R
-
-def rootClusterSummandsStable : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K]
-    (B : Type) [NormedAddCommGroup B] [NormedSpace K B] [IsUltrametricDist B] [CompleteSpace B]
-    (U V : B →L[K] B) (P : K[X]) (c : K), approxPolynomialRelation U V P c → ∀ a ∈ P.roots,
-      ∀ v ∈ limsupGrowthLeSubspace U a (normRootRadius c P.natDegree),
-        U v ∈ limsupGrowthLeSubspace U a (normRootRadius c P.natDegree) ∧
-          V v ∈ limsupGrowthLeSubspace U a (normRootRadius c P.natDegree)
-
-def rootClusterSummandsPowerGrowth : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K]
-    (B : Type) [NormedAddCommGroup B] [NormedSpace K B] [IsUltrametricDist B] [CompleteSpace B]
-    (U V : B →L[K] B) (P : K[X]) (c : K), approxPolynomialRelation U V P c → c ≠ 0 → ∀ a ∈ P.roots,
-      limsupGrowthLeSubspace U a (normRootRadius c P.natDegree) = geometricGrowthSubspace U a (normRootRadius c P.natDegree)
-
-def twoClusterExample : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K],
-    ∃ (U V : (Fin 2 → K) →L[K] (Fin 2 → K)) (P : K[X]) (c : K) (a b : K),
-      approxPolynomialRelation U V P c ∧ c ≠ 0 ∧ aeval U P ≠ 0 ∧ a ∈ P.roots ∧ b ∈ P.roots ∧
-        normRootRadius c P.natDegree < ‖a - b‖ ∧
-        limsupGrowthLeSubspace U a (normRootRadius c P.natDegree) ≠ ⊥ ∧ limsupGrowthLeSubspace U b (normRootRadius c P.natDegree) ≠ ⊥
 
 end
 

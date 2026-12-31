@@ -272,49 +272,4 @@ theorem th_ne : ∀ τ ∈ LambdaComplexDomain, tA τ ≠ 0 ∧ tB τ ≠ 0 ∧ 
   simp only [tC]
   rw [show th3 τ ^ 4 = (th3 τ ^ 2) ^ 2 by ring, e]; ring
 
-theorem th_jac : ∀ τ ∈ LambdaComplexDomain, tA τ + tB τ = tC τ ∧ tC τ = f0 τ ^ 2 ∧ lam τ ∉ S01 := by
-  obtain ⟨lA, lB, lC, -⟩ := theta_constants_tendsto_atImInfty
-  have hv := van 4 (fun τ => (tA τ + tB τ - tC τ) ^ 2)
-    (fun τ hτ => ((((theta_constants_differentiableAt τ hτ).1.add (theta_constants_differentiableAt τ hτ).2.1).sub
-      (theta_constants_differentiableAt τ hτ).2.2.1).pow 2).differentiableWithinAt)
-    (fun τ hτ => by obtain ⟨h1, h2, h3, -⟩ := th_T τ hτ; rw [h1, h2, h3]; ring)
-    (fun τ hτ => by obtain ⟨h1, h2, h3⟩ := th_S τ hτ; rw [h1, h2, h3]; ring)
-    (by simpa using ((lA.add lB).sub lC).pow 2)
-    (Or.inl (by norm_num))
-  intro τ hτ
-  have hj : tA τ + tB τ = tC τ := by
-    have := hv τ hτ
-    exact sub_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp this)
-  obtain ⟨hA, hB, hC, -⟩ := th_ne τ hτ
-  refine ⟨hj, by simp only [tC, f0]; ring, ?_⟩
-  simp only [S01, Finset.mem_insert, Finset.mem_singleton, not_or, lam]
-  refine ⟨div_ne_zero hA hC, fun e => hB ?_⟩
-  rw [div_eq_one_iff_eq hC] at e
-  linear_combination hj - e
-
-theorem th_diff : DifferentiableOn ℂ tA LambdaComplexDomain ∧ DifferentiableOn ℂ tB LambdaComplexDomain ∧ DifferentiableOn ℂ tC LambdaComplexDomain ∧
-    DifferentiableOn ℂ f0 LambdaComplexDomain ∧ DifferentiableOn ℂ lam LambdaComplexDomain :=
-  ⟨fun τ hτ => (theta_constants_differentiableAt τ hτ).1.differentiableWithinAt,
-    fun τ hτ => (theta_constants_differentiableAt τ hτ).2.1.differentiableWithinAt,
-    fun τ hτ => (theta_constants_differentiableAt τ hτ).2.2.1.differentiableWithinAt,
-    fun τ hτ => (theta_constants_differentiableAt τ hτ).2.2.2.differentiableWithinAt,
-    fun τ hτ => ((theta_constants_differentiableAt τ hτ).1.div (theta_constants_differentiableAt τ hτ).2.2.1 (th_ne τ hτ).2.2.1).differentiableWithinAt⟩
-
-theorem lam_q : (∃ a : ℤ⟦X⟧, constantCoeff a = 1 ∧ HasQExpansion₂ 1 (fun τ => lam τ / (16 * exp (π * I * τ))) (zs a)) ∧
-    ∃ b, HasQExpansion₂ 1 (fun τ => (1 - lam τ)⁻¹) (zs b) := by
-  obtain ⟨a, b, c, ha, hb, hc, qa, qb, qc⟩ := th_q
-  obtain ⟨c', hc', qc'⟩ := HasQExpansion₂.inv qc hc fun τ hτ => (th_ne τ hτ).2.2.2
-  obtain ⟨b', -, qb'⟩ := HasQExpansion₂.inv qb hb fun τ hτ => (th_ne τ hτ).2.1
-  refine ⟨⟨a * c' ^ 2, by simp [ha, hc'],
-    qExpansion_level_one_congr (HasExponentialExpansion.mul qa (qExpansion_level_one_pow qc' 2)) (by simp [zs]) fun w hw => ?_⟩,
-    c ^ 2 * b', qExpansion_level_one_congr (HasExponentialExpansion.mul (qExpansion_level_one_pow qc 2) qb') (by simp [zs]) fun w hw => ?_⟩
-  · simp only [lam, tC, f0]; ring
-  · obtain ⟨hj, -, -⟩ := th_jac w hw
-    obtain ⟨-, hB, hC, -⟩ := th_ne w hw
-    have e : tB w / tC w = 1 - tA w / tC w := by
-      rw [eq_sub_iff_add_eq, ← add_div, add_comm, hj, div_self hC]
-    simp only [lam]
-    rw [← e, inv_div]
-    simp only [tC, f0]; ring
-
 end MumfordTateTateForms.Q.Le

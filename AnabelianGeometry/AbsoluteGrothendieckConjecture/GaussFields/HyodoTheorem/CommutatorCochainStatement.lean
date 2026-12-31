@@ -48,16 +48,6 @@ def cupCoefficientBoundKummerAt (S : gaussFieldSetting p CC) : Prop :=
       ∀ j j', ‖S.de * (p : CC) ^ (3 + 2 * m0) *
         (cupCoefficientMatrix S m c ψ β j j' - cupCoefficientMatrix S m c ψ β j' j)‖ ≤ (p : ℝ) ^ (-(k : ℝ))
 
-def cupCoefficientBound.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    cupCoefficientBoundAt S
-
-def cupCoefficientBoundKummer.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    cupCoefficientBoundKummerAt S
-
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 
 end

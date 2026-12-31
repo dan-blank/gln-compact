@@ -32,43 +32,4 @@ theorem leafBundleDecomposes_of_exponentDecompositionExists (N : leafBundle S L 
 
 end
 
-def leafDecompositionParts : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.sDom) (_ : S.taAreMonomialVariables)
-    (L : LeafData S) (Y : leafFunctionData S L), openSubgroupLatticeActionStatement S → ∀ N : leafBundle S L Y,
-      levelConnectionProps N ∧ projectorLimitOfTriangular N ∧ fibreBijectiveOfTriangular N ∧ exponentDecompositionExists N
-
-theorem L_of_pieces (h : leafDecompositionParts) : leafBundleSplittingTheorem := by
-  intro p _ Cp _ _ _ _ _ G _ _ _ _ S hN hD hT L Y hTT N
-  obtain ⟨h1, h2, h3, h4⟩ := h p Cp G S hN hD hT L Y hTT N
-  exact leafBundleDecomposes_of_exponentDecompositionExists N hN hD h1 h2 h3 h4
-
-def leafDecompositionRemainder : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.sDom) (_ : S.taAreMonomialVariables)
-    (L : LeafData S) (Y : leafFunctionData S L), openSubgroupLatticeActionStatement S → ∀ N : leafBundle S L Y,
-      projectorLimitOfTriangular N ∧ fibreInjective N ∧ exponentDecompositionExists N
-
-theorem leaf_decomposition_of_remainder (h : leafDecompositionRemainder) : leafBundleSplittingTheorem := by
-  intro p _ Cp _ _ _ _ _ G _ _ _ _ S hN hD hT L Y hTT N
-  obtain ⟨h2, h3, h4⟩ := h p Cp G S hN hD hT L Y hTT N
-  exact leafBundleDecomposes_of_exponentDecompositionExists N hN hD (levelConnectionProps_thm N) h2 (fibre_bijective_of_injective N h3) h4
-
-def leafDecompositionInjectivePart : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.sDom) (_ : S.taAreMonomialVariables)
-    (L : LeafData S) (Y : leafFunctionData S L), openSubgroupLatticeActionStatement S → ∀ N : leafBundle S L Y,
-      fibreInjective N ∧ exponentDecompositionExists N
-
-theorem leaf_decomposition_of_injective_part (h : leafDecompositionInjectivePart) : leafBundleSplittingTheorem := by
-  intro p _ Cp _ _ _ _ _ G _ _ _ _ S hN hD hT L Y hTT N
-  obtain ⟨h3, h4⟩ := h p Cp G S hN hD hT L Y hTT N
-  exact leafBundleDecomposes_of_exponentDecompositionExists N hN hD (levelConnectionProps_thm N) (six_thm N) (fibre_bijective_of_injective N h3) h4
-
 end AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem

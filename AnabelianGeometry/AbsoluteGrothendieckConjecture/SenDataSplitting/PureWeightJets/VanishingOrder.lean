@@ -11,9 +11,6 @@ def seriesVanishesToOrder (k : ℕ) (f : PowerSeries CC) : Prop := ∀ i ≤ k, 
 theorem vanishingCoeffs_add {k : ℕ} {f g : PowerSeries CC} (hf : seriesVanishesToOrder k f) (hg : seriesVanishesToOrder k g) : seriesVanishesToOrder k (f + g) :=
   fun i hi => by rw [map_add, hf i hi, hg i hi, add_zero]
 
-theorem vanishingCoeffs_sub {k : ℕ} {f g : PowerSeries CC} (hf : seriesVanishesToOrder k f) (hg : seriesVanishesToOrder k g) : seriesVanishesToOrder k (f - g) :=
-  fun i hi => by rw [map_sub, hf i hi, hg i hi, sub_zero]
-
 theorem vanishingCoeffs_sum {ι : Type} (k : ℕ) (s : Finset ι) (f : ι → PowerSeries CC) (hf : ∀ i, seriesVanishesToOrder k (f i)) :
     seriesVanishesToOrder k (∑ i ∈ s, f i) := fun i hi => by
   rw [map_sum]

@@ -67,10 +67,6 @@ def isScaledLog (y ν : padicIntMvPowerSeries p h) : Prop :=
   ∀ I, ((coeff I ν : ℤ_[p]) : ℚ_[p]) =
     ∑' k : ℕ, scaledLogCoeff p k * ((coeff I (y ^ (k + 1)) : ℤ_[p]) : ℚ_[p])
 
-theorem isFrobeniusLog_iff (c ν : padicIntMvPowerSeries p h) :
-    isFrobeniusLog p c ν ↔ ∃ y : padicIntMvPowerSeries p h,
-      c ^ p = seriesFrobenius p c * (1 + C (p : ℤ_[p]) * y) ∧ isScaledLog y ν := Iff.rfl
-
 theorem summable_scaledLogCoeff_mul_coeff (y : padicIntMvPowerSeries p h) (I : Fin h →₀ ℕ) :
     Summable fun k : ℕ => scaledLogCoeff p k * ((coeff I (y ^ (k + 1)) : ℤ_[p]) : ℚ_[p]) := by
   refine NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ?_
@@ -88,32 +84,9 @@ theorem isScaledLog_ex (y : padicIntMvPowerSeries p h) : ∃ ν : padicIntMvPowe
   let ν : padicIntMvPowerSeries p h := fun I => ⟨_, hle I⟩
   exact ⟨ν, fun I => rfl⟩
 
-theorem isScaledLog_uniq {y ν ν' : padicIntMvPowerSeries p h} (h1 : isScaledLog y ν) (h2 : isScaledLog y ν') :
-    ν = ν' := by
-  ext I
-  exact Subtype.ext ((h1 I).trans (h2 I).symm)
-
 theorem padicInt_norm_le_zpow_iff_pow_dvd (x : ℤ_[p]) (M : ℕ) :
     ‖x‖ ≤ (p : ℝ) ^ (-(M : ℤ)) ↔ (p : ℤ_[p]) ^ M ∣ x := by
   rw [PadicInt.norm_le_pow_iff_mem_span_pow, Ideal.mem_span_singleton]
-
-theorem series_eq_zero_of_forall_pow_dvd {f : padicIntMvPowerSeries p h}
-    (hf : ∀ M : ℕ, ∃ w : padicIntMvPowerSeries p h, f = C ((p : ℤ_[p]) ^ M) * w) : f = 0 := by
-  ext I
-  rw [map_zero]
-  have hn : ∀ M : ℕ, ‖coeff I f‖ ≤ (p : ℝ) ^ (-(M : ℤ)) := by
-    intro M
-    obtain ⟨w, hw⟩ := hf M
-    rw [hw, coeff_C_mul, padicInt_norm_le_zpow_iff_pow_dvd]
-    exact Dvd.intro _ rfl
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  have ht : Tendsto (fun M : ℕ => (p : ℝ) ^ (-(M : ℤ))) atTop (𝓝 0) := by
-    have := tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity : (0 : ℝ) ≤ (p : ℝ)⁻¹)
-      (inv_lt_one_of_one_lt₀ hp1)
-    refine this.congr fun M => ?_
-    rw [zpow_neg, zpow_natCast, inv_pow]
-  have h0 : ‖coeff I f‖ ≤ 0 := ge_of_tendsto' ht hn
-  exact norm_le_zero_iff.1 h0
 
 theorem exists_scaledLogCoeff_tail_le (M : ℕ) : ∃ K0 : ℕ, ∀ k, K0 ≤ k → ‖scaledLogCoeff p k‖ ≤ (p : ℝ) ^ (-(M : ℤ)) := by
   have hp0 : (0 : ℝ) < (p : ℝ) ^ (-(M : ℤ)) := zpow_pos (by exact_mod_cast (Fact.out : p.Prime).pos) _

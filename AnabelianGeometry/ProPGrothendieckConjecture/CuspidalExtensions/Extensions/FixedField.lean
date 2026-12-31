@@ -111,48 +111,4 @@ theorem exists_surjective_galois_restriction {X L N Ω : Type} [Group X] [Topolo
   · let T : N ≃ₐ[L] N := { (Φ e : N ≃+* N) with commutes' := h1 e }
     exact ⟨T.liftNormal Ω, (un _ _).2 fun z => (T.liftNormal_commutes Ω z).symm⟩
 
-theorem exists_cuspidal_data_restrictScalars (p : ℕ) [Fact p.Prime] {Γ : Subgroup (padicAbsGaloisGroup p)} {X F : Type} [Group X] [TopologicalSpace X] [IsTopologicalGroup X] [CompactSpace X]
-    [Group F] [TopologicalSpace F] (ι : F →* X) (pr : X →* Γ) (hs : Function.Surjective pr) {n : ℕ} (x : Fin n → F) (g : ℕ)
-    (h : AbsoluteGrothendieck.CrossedProductExtension.IsCurveE p ι pr x g) : ∃ (C : FunctionFieldGaloisData) (i : C.G →* X), Continuous i ∧ Function.Surjective i ∧ AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch.gen C.k C.M = g ∧
-      (∀ γ, padicCyclotomicChar (pr (i γ) : padicAbsGaloisGroup p) = cy p C.L C.Ω γ) ∧
-      ∃ (S : Finset (Place C.k C.M)) (b : Fin n → Place C.k C.M) (ε : ℕ → C.k) (π : (C.Ω ≃ₐ[C.M] C.Ω) →* F), AbsoluteGrothendieck.CurveSurfaceGroup.Eps p ε ∧ Grp p S π ∧
-        IsCuspGeneratorFamily p ε S π b x ∧ ∀ γ, i (γ.restrictScalars C.L) = ι (π γ) := by
-  obtain ⟨M, _, _, _, _, _, b, S, π, a, ε, Φ, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩ := h
-  let Ω := AlgebraicClosure M
-  let N := AbsoluteGrothendieck.CrossedProductExtension.Fx π
-  let L := ringAutFixedField a
-  have : CharZero M := charZero_of_injective_algebraMap (algebraMap (Qb p) M).injective
-  have nM : Normal L M := normal_of_isOpen_stabilizer_of_fixed (a.comp pr) (fun z => by
-      convert h9 (algebraMap M N z) using 2 with e
-      ext e
-      rw [h11]
-      exact (algebraMap M N).injective.eq_iff.symm)
-    fun z hz => ⟨⟨z, fun σ => by obtain ⟨e, rfl⟩ := hs σ; exact hz e⟩, rfl⟩
-  have nN : Normal L N := normal_of_isOpen_stabilizer_of_fixed Φ h9 fun z hz => by
-    have hb : (z : Ω) ∈ (⊥ : IntermediateField M Ω) := by
-      rw [← InfiniteGalois.fixedField_bot]
-      intro γ
-      exact (h10 γ z).symm.trans (congrArg Subtype.val (hz _))
-    obtain ⟨y, hy⟩ := IntermediateField.mem_bot.1 hb
-    obtain rfl : algebraMap M N y = z := Subtype.ext hy
-    refine ⟨⟨y, fun σ => ?_⟩, rfl⟩
-    obtain ⟨e, rfl⟩ := hs σ
-    exact (algebraMap M N).injective ((h11 e y).symm.trans (hz e))
-  have : Algebra.IsAlgebraic L Ω := Algebra.IsAlgebraic.trans L M Ω
-  have : IsAlgClosure L Ω := ⟨inferInstance, this⟩
-  have : IsGalois L Ω := inferInstance
-  obtain ⟨i, i1, i2, i3⟩ := exists_surjective_galois_restriction (L := L) (N := N) (Ω := Ω) (fun _ => rfl) Φ h8 h9 (fun e y => (h11 e y).trans (congrArg _ (y.2 _))) fun T hT =>
-    h12 T fun z hz => hT ⟨z, hz⟩
-  have k1 : ∀ (γ : Ω ≃ₐ[L] Ω) (c : Qb p), γ (algebraMap M Ω (algebraMap (Qb p) M c)) =
-      algebraMap M Ω (algebraMap (Qb p) M ((pr (i γ) : padicAbsGaloisGroup p) c)) := fun γ c => by
-    have t := (i3 γ _).1 rfl (algebraMap M N (algebraMap (Qb p) M c))
-    rw [h11, (h7 _).1] at t
-    exact t.symm
-  refine ⟨{ k := Qb p, M := M, Ω := Ω, L := L, kp := fun γ c => ⟨_, k1 γ c⟩ }, i, i1, i2, h1,
-    fun γ => padicCyclotomicChar_eq_of_compatible p ((algebraMap M Ω).comp (algebraMap (Qb p) M)) γ _ (k1 γ), S, b, ε, π, h13, ⟨h4, h5, fun γ => (h6 γ).trans ?_⟩,
-    ⟨h2, h3, fun c => ?_⟩, fun γ => (i3 _ _).2 (h10 γ)⟩
-  · exact ⟨fun H N' a1 a2 a3 a4 => H N' a1 a2 a3 fun V O c1 c2 δ c3 => a4 V O δ c1 ⟨c2, c3⟩,
-      fun H N' a1 a2 a3 a4 => H N' a1 a2 a3 fun V O δ c1 c2 => a4 V O c1 c2.1 δ c2.2⟩
-  · obtain ⟨O, γ, a1, a2, a3, a4⟩ := h14 c
-    exact ⟨γ, ⟨O, ⟨a1, a2⟩, a4⟩, a3⟩
 end ProPGrothendieck.CuspidalExtension

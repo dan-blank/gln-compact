@@ -228,12 +228,6 @@ variable {HH : Type} [Field HH] [Algebra (GaussCompletion K d) HH]
   {D' : Fin (d + 1) → Derivation ℤ HH HH} {Y : Type} [Fintype Y] {u : Y → Fin (d + 1) → HH}
   {M : Y → HH} {Γ : Type} [Fintype Γ] {x : Γ → Fin (d + 1) → K}
 
-theorem mem_of_mem_closure_of_derivation_eq_zero {L : Type*} [Field L] [CharZero L] (k : Subfield L) (t : L)
-    (ht : ∀ p : Polynomial k, p ≠ 0 → Polynomial.aeval t p ≠ 0)
-    (δ : Derivation ℤ L L) (hk : ∀ c ∈ k, δ c = 0) (ht1 : δ t = 1)
-    (f : L) (hf : f ∈ Subfield.closure ((k : Set L) ∪ {t})) (hδ : δ f = 0) : f ∈ k :=
-  mem_of_mem_closure_of_derivation_eq_zero_aux k t ht δ hk ht1 f hf hδ
-
 theorem D'_mem (hK : isDiscretelyValuedNorm K) (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) (i : Fin (d + 1)) (z : HH)
     (hz : z ∈ thetaPointCoordSubfield K d HH u y) : D' i z ∈ thetaPointCoordSubfield K d HH u y := by
   have : CharZero (GaussCompletion K d) :=

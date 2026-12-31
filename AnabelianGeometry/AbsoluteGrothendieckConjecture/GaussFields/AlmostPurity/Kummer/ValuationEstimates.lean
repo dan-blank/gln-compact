@@ -32,11 +32,6 @@ theorem le_addValuation_sum {ι : Type*} (s : Finset ι) (f : ι → N) {a : Wit
   Finset.sum_induction f (fun z => a ≤ v z) (fun _ _ h1 h2 => le_addValuation_add v h1 h2)
     (by simp) h
 
-theorem nonneg_prod {ι : Type*} (s : Finset ι) (f : ι → N)
-    (h : ∀ i ∈ s, 0 ≤ v (f i)) : 0 ≤ v (∏ i ∈ s, f i) :=
-  Finset.prod_induction f (fun z => 0 ≤ v z)
-    (fun _ _ h1 h2 => by simpa using add_le_addValuation_mul_withTop v h1 h2) (by simp) h
-
 theorem nonneg_pow {x : N} (hx : 0 ≤ v x) (n : ℕ) : 0 ≤ v (x ^ n) := by
   rw [v.map_pow]; exact nsmul_nonneg hx n
 
@@ -70,12 +65,6 @@ theorem coe_sub_le_addValuation_div {x c : N} {a r : ℝ} (hx : (a : WithTop ℝ
   rw [div_eq_mul_inv]
   have := add_le_addValuation_mul_withTop v hx (le_of_eq (addValuation_inv_eq_coe v hc).symm)
   rwa [← WithTop.coe_add, ← sub_eq_add_neg] at this
-
-theorem coe_sub_le_addValuation_of_mul {x c : N} {a r : ℝ} (hx : (a : WithTop ℝ) ≤ v (c * x))
-    (hc : v c = (r : WithTop ℝ)) : ((a - r : ℝ) : WithTop ℝ) ≤ v x := by
-  have hc0 := ne_zero_of_val v hc
-  have := coe_sub_le_addValuation_div v hx hc
-  rwa [mul_div_cancel_left₀ x hc0] at this
 
 theorem nonneg_of_pow {x : N} {n : ℕ} (hn : 0 < n) (h : 0 ≤ v (x ^ n)) : 0 ≤ v x := by
   by_cases hx : x = 0

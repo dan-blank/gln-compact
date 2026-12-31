@@ -42,11 +42,4 @@ theorem ex_holds : SubfieldMapExtension := by
     obtain ⟨γ, h1, h⟩ := ex_core g _ _ (e.trans (Equiv.swap (e ⟨w, hws⟩) ⟨w', hwt⟩)) hs ht
     exact ⟨γ, by simpa using h1 ⟨w, hws⟩, h⟩
 
-theorem ex_inst : ∃ γ : RingAut (AlgebraicClosure (RatFunc ℂ)),
-    γ (algebraMap (RatFunc ℂ) _ RatFunc.X) = algebraMap (RatFunc ℂ) _ RatFunc.X ^ 2 ∧
-      ∀ c : ℂ, γ (algebraMap ℂ _ c) = algebraMap ℂ _ (starRingAut c) := by
-  have h : Transcendental ℂ (algebraMap (RatFunc ℂ) (AlgebraicClosure (RatFunc ℂ)) RatFunc.X) :=
-    (transcendental_algebraMap_iff (algebraMap (RatFunc ℂ) _).injective).2 RatFunc.transcendental_X
-  exact (ex_holds ℂ _ starRingAut).2 _ _ h (h.pow two_pos)
-
 end ProPGrothendieck.AbsoluteGenusZero

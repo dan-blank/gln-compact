@@ -53,12 +53,6 @@ theorem hasBoundedRep_onZ [CompleteSpace CC] (hio : ∀ a, ‖io a‖ = ‖a‖)
     hB (fun d => by rw [hn]; exact hf d) (onZ io β f) (coeff_onS_eq_finsum io β _)
   exact ⟨G, h1, h2⟩
 
-theorem hasBoundedRep_onZ_one [CompleteSpace CC] (hio : ∀ a, ‖io a‖ = ‖a‖) (S : fn_Set io β r Ξ) (f : padicIntMvPowerSeries p h) :
-    hasBoundedRep β r Ξ (onZ io β f) 1 := by
-  obtain ⟨K, hK, hM⟩ := exists_hasBoundedRep_monomial_degree S
-  exact hasBoundedRep_onZ hio S hK hM f zero_le_one fun d =>
-    mul_le_one₀ (PadicInt.norm_le_one _) (by positivity) (pow_le_one₀ (by norm_num) (by norm_num))
-
 theorem fn_cont : ∀ (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (io : ℂ_[p] →+* CC) (h : ℕ) (β : (Fin h → ℤ_[p]) → CC),
     (∀ a, ‖io a‖ = ‖a‖) → (∀ a, β a = ∑ i, io (GaussFieldAbelConverse.zc p (a i)) * β (Pi.single i 1)) →

@@ -8,8 +8,6 @@ open AbsoluteGrothendieck.L0 (form chi)
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {h h' : ℕ}
 
-theorem zc_eq_rankOneBaseCp_iota : GaussFieldAbelConverse.zc p = (rankOneBaseCp p).ι := rfl
-
 theorem chi_inertia_eq (σ : padicInertiaSubgroup p) : chi p (σ : padicAbsGaloisGroup p) = (rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ) := rfl
 
 theorem g_ι (s : padicAbsGaloisGroup p) (x : ℤ_[p]) :
@@ -104,18 +102,6 @@ theorem senMatrix_intertwine {N : Matrix (Fin h) (Fin h) ℂ_[p]} {N' : Matrix (
       (latticeMapMatrix π * N') * (Matrix.of c).transpose := by
     ext i k
     exact congrFun (key k) i
-  have h4 := congrArg (· * ((Matrix.of c).transpose)⁻¹) h3
-  simpa only [Matrix.mul_nonsing_inv_cancel_right _ _ hd] using h4
-
-theorem sen_lattice_matrix_unique {N N' : Matrix (Fin h) (Fin h) ℂ_[p]} (hL : Lat p act N) (hL' : Lat p act N') : N = N' := by
-  obtain ⟨c, w, hc, hw⟩ := hL'.2.2.2.1
-  have hM : IsUnit (Matrix.of c).transpose := by
-    rw [Matrix.isUnit_transpose]
-    exact Matrix.linearIndependent_rows_iff_isUnit.1 hc
-  have hd := (Matrix.isUnit_iff_isUnit_det _).1 hM
-  have h3 : N * (Matrix.of c).transpose = N' * (Matrix.of c).transpose := by
-    ext i k
-    exact congrFun ((hL.2.2.2.2 _ _ (hw k)).trans (hL'.2.2.2.2 _ _ (hw k)).symm) i
   have h4 := congrArg (· * ((Matrix.of c).transpose)⁻¹) h3
   simpa only [Matrix.mul_nonsing_inv_cancel_right _ _ hd] using h4
 

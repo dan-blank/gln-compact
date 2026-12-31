@@ -26,7 +26,6 @@ def ForAllMapsToUnipotentCompletion (T : ℕ → (_ _ _ _ _ : Prop) → Prop) : 
         (∀ c d : PadicAlgCl p, s (algebraMap _ Ω c) = algebraMap _ Ω d → σ c = d) → ∀ u v : Ge M', (∀ y, v.1 (s y) = s (u.1 y)) →
           m (h' v) = algebraMap ℚ_[p] ℂ_[p] ((cyclotomicCharacter Ω p s.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) * σ (m (h' u)))
 def SurjectionGeometricOnForms : Prop := ForAllMapsToUnipotentCompletion fun _ i _ g _ _ => i → g
-def UHc : Prop := ForAllMapsToUnipotentCompletion fun _ i _ g _ w => w → i → g
 def IsomorphismGeometricOnHomology : Prop := ForAllMapsToUnipotentCompletion fun _ i o _ g _ => i → o → g
 def UnipotentCompletionExamples : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → (¬ ForAllMapsToUnipotentCompletion fun p i o _ _ _ => p = q → i → ¬ o) ∧ (¬ ForAllMapsToUnipotentCompletion fun p i o _ _ _ => p = q → i → o) ∧ ¬ ForAllMapsToUnipotentCompletion fun p _ o g _ _ => p = q → o → g
 end ProPGrothendieck.HyperbolicCurves

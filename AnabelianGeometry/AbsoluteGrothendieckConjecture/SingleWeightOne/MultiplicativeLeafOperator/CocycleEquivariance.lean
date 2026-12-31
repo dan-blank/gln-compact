@@ -14,11 +14,6 @@ def semilinearSeriesAction (ι : ℤ_[p] →+* ℂ_[p]) (a : padicInertiaSubgrou
   subst (fun k => MvPowerSeries.map ι (galoisSubstSeries p a σ k))
     (MvPowerSeries.map (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ) f)
 
-theorem semilinearSeriesAction_eq (ι : ℤ_[p] →+* ℂ_[p]) (a : padicInertiaSubgroup p → Matrix (Fin g) (Fin g) ℤ_[p])
-    (σ : padicInertiaSubgroup p) (f : MvPowerSeries (Fin g) ℂ_[p]) :
-    semilinearSeriesAction ι a σ f = subst (fun k => MvPowerSeries.map ι (galoisSubstSeries p a σ k))
-      ((fun I => σ • coeff I f : MvPowerSeries (Fin g) ℂ_[p])) := rfl
-
 theorem PzC_const (ι : ℤ_[p] →+* ℂ_[p]) (a : padicInertiaSubgroup p → Matrix (Fin g) (Fin g) ℤ_[p])
     (σ : padicInertiaSubgroup p) (k : Fin g) : constantCoeff (MvPowerSeries.map ι (galoisSubstSeries p a σ k)) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,

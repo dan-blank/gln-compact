@@ -24,5 +24,4 @@ theorem UG_holds : CurvesPositiveChar.UnramifiedCoveringsAreGood :=
   have u2 := u2_of rc_holds rf hs_holds rk_holds curvePullbackStatement_holds rd u1_holds
   unramifiedCoveringsAreGood_of_lemmas rc_holds rf hs_holds rk_holds curvePullbackStatement_holds rd u1_holds u2 (u3_of rc_holds rf hs_holds rk_holds curvePullbackStatement_holds rd u1_holds u2)
 theorem layersOverTameLayer_holds : LayersOverTameLayer := layersOverTameLayer_of_layerLevelsStatement Z.towerLayersStatement_holds (layerLevelsStatement_of Z.towerLayersStatement_holds) CurvesPositiveChar.u0_holds UG_holds
-theorem inertiaProPTameLayersGood_holds₂ : InertiaProPTameLayersGood := inertiaProPTameLayersGood_of_layerLevelsStatement Z.towerLayersStatement_holds (layerLevelsStatement_of Z.towerLayersStatement_holds) CurvesPositiveChar.u0_holds UG_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames

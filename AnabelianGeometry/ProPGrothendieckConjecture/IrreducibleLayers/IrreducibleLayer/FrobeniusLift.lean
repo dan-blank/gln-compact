@@ -1,5 +1,13 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.Statements
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.BoundedMonicPolynomials
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.TameInertia
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.ValuationRings
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusLifts.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Assembly.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.ZariskiDensity.HyperellipticTower
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusLifts.OpenSubgroupField
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SemilinearExtension
 
@@ -36,50 +44,6 @@ theorem isTranscendenceBasis_single_of_isAlgebraic {k Ω : Type} [Field k] [Fiel
   (show AlgebraicIndependent k ![t] from algebraicIndependent_unique_type_iff.2 ht).isTranscendenceBasis_iff_isAlgebraic.2 (isAlgebraic_adjoin_iff_top.1 (by rwa [Matrix.range_cons_empty]))
 theorem rc_eq {k Ω : Type} [Field k] [Field Ω] [Algebra k Ω] {S : Set Ω} (g : Ω →+* Ω) (a : ∀ c, g (algebraMap k Ω c) = algebraMap k Ω c) (b : ∀ y ∈ S, g y = y) : ∀ y ∈ adjoin k S, g y = y :=
   fun _ m => (adjoin_le_iff (T := (g.eqLocusField (.id Ω)).toIntermediateField a).2 b) m
-theorem rc_sd (sd : GeometricMapExtendsByFrobenius) (p : ℕ) [Fact p.Prime] (k Ω B D : Type) [Field k] [Finite k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω] [Group B] [TopologicalSpace B] [Pf B] [Group D] [TopologicalSpace D] [Pf D]
-    (t w : Ω) (E : Finset Ω) (r : D →* RingAut Ω) (ρ : D →ₜ* B) (φ : RingAut Ω) (a : B) (p0 : (p : k) ≠ 0) (ht : Transcendental k t) (al : Algebra.IsAlgebraic k⟮t⟯ Ω)
-    (rc : ∀ y, {d | r d y = y} ∈ nhds (1 : D)) (ri : ∀ g : RingAut Ω, (∃ d, r d = g) ↔ g t = t ∧ g w = w ∧ ∀ y, IsOfFinOrder y → g y = y)
-    (ie : ∀ d (A : ValuationSubring Ω), (E : Set Ω) ⊆ A → IsInertiaMap A (r d) → ρ d = 1) (f1 : φ t = t) (f2 : φ w = w) (f3 : ∀ y, IsOfFinOrder y → φ y = y ^ Nat.card k)
-    (co : ∀ d, ∃ d', (∀ y, r d' (φ y) = φ (r d y)) ∧ ρ d' * a = a * ρ d) : IsWeightedBase p ρ.toMonoidHom.range a := by
-  have : IsAlgClosure k⟮t⟯ Ω := ⟨inferInstance, al⟩
-  obtain ⟨F, _, _, _, _, _, hU, fin⟩ := MarkedExtensions₂.B.exists_field_of_open_subgroup₂ (MulAction.stabilizer (Ω ≃ₐ[k⟮t⟯] Ω) w) (stabilizer_isOpen_of_isIntegral w)
-  let _ : Algebra k F := ((algebraMap k⟮t⟯ F).comp (algebraMap k k⟮t⟯)).toAlgebra
-  have : IsScalarTower k k⟮t⟯ F := .of_algebraMap_eq fun _ => rfl
-  have : Algebra.EssFiniteType k k⟮t⟯ := essFiniteType_iff.2 (fg_adjoin_of_finite (Set.finite_singleton t))
-  have : Algebra.EssFiniteType k F := .comp k k⟮t⟯ F
-  have : IsAlgClosure F Ω := ⟨inferInstance, Algebra.IsAlgebraic.tower_top (K := k⟮t⟯) F⟩
-  have mk : ∀ g : RingAut Ω, g t = t → g w = w → (∀ c, g (algebraMap k Ω c) = algebraMap k Ω c) → ∀ x, g (algebraMap F Ω x) = algebraMap F Ω x := fun g u v c =>
-    (hU (AlgEquiv.ofRingEquiv (f := g) fun y => rc_eq (g : Ω →+* Ω) c (S := {t}) (fun _ (e : _ = t) => e ▸ u) y y.2)).1 v
-  have h := fun d => (ri _).1 ⟨d, rfl⟩
-  let r1 : D →* Ω ≃ₐ[F] Ω := .mk' (fun d => .ofRingEquiv (f := r d) (mk _ (h d).1 (h d).2.1 fun c => (rc_fin _ c).elim (fun e => by rw [e, map_zero]) ((h d).2.2 _)))
-    fun a b => AlgEquiv.ext fun y => by simp
-  let G := _root_.fixingSubgroup (Ω ≃ₐ[F] Ω) {y : Ω | IsOfFinOrder y}
-  let r2 : D →* G := r1.codRestrict G fun d => (_root_.mem_fixingSubgroup_iff _).2 (h d).2.2
-  have c2 : Continuous r2 := (MarkedExtensions₂.M.continuous_of_stabilizer_mem_nhds_one r1 rc).subtype_mk _
-  have s2 : Function.Surjective r2 := fun g => by
-    obtain ⟨d, e⟩ := (ri g.1.toRingEquiv).2 ⟨(g.1.restrictScalars k⟮t⟯).commutes (AdjoinSimple.gen k t), (hU (g.1.restrictScalars _)).2 g.1.commutes, (_root_.mem_fixingSubgroup_iff _).1 g.2⟩
-    exact ⟨d, Subtype.ext (AlgEquiv.ext fun y => DFunLike.congr_fun e y)⟩
-  obtain ⟨χ, e⟩ : ∃ χ : G →* B, ∀ d, χ (r2 d) = ρ d := ⟨_, r2.liftOfRightInverse_comp_apply _ (Function.rightInverse_surjInv s2) ⟨ρ.toMonoidHom, fun d m =>
-    ie d ⊤ (fun _ _ => trivial) fun y _ => by rw [show r d y = y from DFunLike.congr_fun (congrArg Subtype.val m) y]; simp⟩⟩
-  have top : k⟮AdjoinSimple.gen k t⟯ = ⊤ := lift_injective _ (by rw [lift_adjoin_simple, lift_top]; rfl)
-  have t1 : Transcendental k (AdjoinSimple.gen k t) := fun h => ht (isAlgebraic_iff.1 h)
-  have t0 : Transcendental k (AdjoinSimple.gen k t)⁻¹ := fun h => t1 (IsAlgebraic.inv_iff.1 h)
-  have fS : (⋃ y ∈ E, ⋃ a ∈ (minpoly k⟮t⟯ y).coeffs, {V : ValuationSubring k⟮t⟯ | a ∉ V}).Finite := E.finite_toSet.biUnion fun y _ => (Finset.finite_toSet _).biUnion fun a _ => ((finite_valuationSubring_mem_not_mem t1 top a).union (finite_valuationSubring_mem_not_mem t0 (top_le_iff.1 (top.ge.trans
-      (adjoin_simple_le_iff.2 (inv_mem_iff.1 (mem_adjoin_simple_self _ _))))) a)).subset fun V u => (V.mem_or_inv_mem _).imp (⟨·, u⟩) (⟨·, u⟩)
-  have := sd p k F Ω B {W | W.comap (algebraMap k⟮t⟯ F) ∈ ⋃ y ∈ E, ⋃ a ∈ (minpoly k⟮t⟯ y).coeffs, {V : ValuationSubring k⟮t⟯ | a ∉ V}} ⟨χ, (c2.isClosedMap.isQuotientMap c2 s2).continuous_iff.2 (ρ.continuous.congr fun s => (e s).symm)⟩
-    (.ofRingEquiv (f := φ) (mk φ f1 f2 fun c => (rc_fin _ c).elim (fun e => by rw [e, map_zero]) fun e => by
-      have := Fintype.ofFinite k
-      rw [f3 _ e, ← map_pow, Nat.card_eq_fintype_card, FiniteField.pow_card])) a p0 (fg_top _ _)
-    (((MarkedExtensions₂.trdeg_eq_of_isAlgebraic_tower k k⟮t⟯ F).1 inferInstance).symm.trans (((MarkedExtensions₂.trdeg_eq_of_isAlgebraic_tower k k⟮t⟯ Ω).1 al).trans (by simpa using (isTranscendenceBasis_single_of_isAlgebraic ht al).cardinalMk_eq_trdeg.symm)))
-    ((fS.biUnion fun A _ => fin A).subset fun W m => Set.mem_biUnion m rfl) f3 (s2.forall.2 fun d ⟨A, _, u, v⟩ => (e d).trans (ie d A (fun y m => ?_) fun y m => by have := v y m; rwa [pow_one] at this))
-    (s2.forall.2 fun d g u => ?_)
-  · convert this using 1
-    exact Subgroup.ext fun b => ⟨fun ⟨d, u⟩ => ⟨r2 d, (e d).trans u⟩, fun ⟨g, u⟩ => (s2 g).elim fun d v => ⟨d, (e d).symm.trans (v ▸ u)⟩⟩
-  · simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at u
-    exact rc_min (K := k⟮t⟯) A (al.1 y).isIntegral fun a n => IsScalarTower.algebraMap_apply k⟮t⟯ F Ω a ▸ u y m a n
-  · obtain ⟨d', v, b⟩ := co d
-    obtain rfl : g = r2 d' := Subtype.ext (AlgEquiv.ext (φ.surjective.forall.2 fun y => (DFunLike.congr_fun u y).trans (v y).symm))
-    exact (congrArg (· * a) (e d')).trans (b.trans (congrArg (a * ·) (e d).symm))
 theorem isIntegral_subring_of_monic_coeff_mem {Ω : Type} [Field Ω] (C : Subring Ω) {y : Ω} {g : Polynomial Ω} (m : g.Monic) (e : g.eval y = 0) (u : ∀ n, g.coeff n ∈ C) : IsIntegral C y := by
   obtain ⟨f, a, -, b⟩ := lifts_and_natDegree_eq_and_monic (f := algebraMap C Ω) ((lifts_iff_coeff_lifts _).2 fun n => ⟨⟨_, u n⟩, rfl⟩) m
   exact ⟨f, b, by rw [eval₂_eq_eval_map, a, e]⟩

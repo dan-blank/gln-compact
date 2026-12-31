@@ -46,5 +46,4 @@ def GenusOneCoreLemma : Prop := ForAllCyclicTowersWithFamily fun p _ Y T v D ζ 
   Monotone 𝓖 → E ∈ 𝓖 0 → (∀ k a, (cj T₀ ^ a) (w k) ∈ 𝓖 k) → (∀ γ ∉ H, τ γ = 1 → ∃ k, ∃ G ∈ 𝓖 k, ∃ a ∈ H.toSubgroup.normalCore, LocalSubgroupMapCondition (H.toSubgroup ⊓ CyclicTowerLevel₂ τ k) G ∧ τ a = 1 ∧ G (γ * a * γ⁻¹) ≠ G a) →
   (∀ O ≤ H, Y.nn O.toSubgroup * p ^ C = n * p ^ A * O.toSubgroup.index) → ∃ b, ∃ G ∈ 𝓖 b, ∃ l : ↥(H.toSubgroup ⊓ CyclicTowerLevel₂ τ b) →* Multiplicative ℤ_[p], (∀ d, (l d).toAdd = G d) ∧
     HasLocalZeroOrbit T v D ζ l N B fun x y => ∃ G ∈ 𝓖 b, LocalSubgroupMapCondition (H.toSubgroup ⊓ CyclicTowerLevel₂ τ b) G ∧ G x ≠ G y
-def OfC : Prop := AllLocalLayersSmooth → LocalKummerFormExists → LocalDiscPointsLemma → LocalSheetsOfOneRadius → LocalPoleRemovalLemma → LocalKummerRootsExist → LocalDiscEquivariance → C2 → D2 ∧ (C3 → GenusOneLevelParameterLemma ∧ D6 ∧ (D2 → D5 ∧ D8) ∧ (T.R.NonPowerAuxiliaryStatement → T.R.C2 → LocalDiscAuxiliaryStatement → GenusOneLevelParameterLemma → D5 → D6 → C7 → D8 → CharacterReadAtRoot₂ → LocalSheetsToOrbit → GenusOneCoreLemma))
 end ProPGrothendieck.CurveTowers.T.L

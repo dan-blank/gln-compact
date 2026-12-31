@@ -135,19 +135,4 @@ theorem limit_regular_of_inHeart {τ : Stability (𝔸.Mod R)} (E : Explicit τ)
     fun _ => τ.rk_of_above (h _ m.2).1 (by nlinarith [pi_pos])] at k
   simpa only [cohomologyLength_apply_shift, add_sub_cancel, mul_zero] using k
 
-theorem exists_onModules_eq {A C : Type*} [Category.{0} A] [Abelian A] [Linear ℚ A] [SemiLength A] [Category C] [Abelian C] [Length C] {P : Generators A}
-    {τ : Stability (𝔸.Mod P.R)} (E : Explicit τ) {J : Type} [Fintype J] (d : J → G) {β c L : ℝ} {size : ℝ → ℕ}
-    (W : Labels.Twists τ J β size) (e : ∀ a, W.T a = FinPart.map (𝔸.twist P.R (d a))) (hc : 0 ≤ c) (back : ∀ X, τ.mass X ≤ c * τ.mass ((W.T W.last).obj X))
-    (T : (Ultra (hyperfilter ℕ) fun _ => A) ⥤ C) [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] [Scales T 1] {b : ℕ}
-    {u : GrMod 𝒜 (Limit C (hyperfilter ℕ) E.w) → ℝ} (h : IsRowTest 𝔹 g b L u) (rows : ∀ a : ℤ, |a| ≤ b + r' + 5 → ∃ j, d j = deg 𝔹 g a) :
-    ∃ t L, Shear.IsTest τ t L ∧ IsWild (Test.onModules u d) L ∧ ∀ X, W.Regular X → Test.onModules u d ((E.Φ d T).obj ((E.K d).obj X)) = t X := by
-  obtain ⟨t, L, test, wild, eq⟩ := h.exists_test rows hc back ((E.limit ⋙ GrMod.mapCoefficientsFunctor 𝒜 E.back) ⋙ GrMod.mapCoefficientsFunctor 𝒜 (Limit.map T (hyperfilter ℕ) E.w))
-    (fun X a => (len_obj (Limit.map T (hyperfilter ℕ) E.w) (E.back.obj ((E.limit.obj X).obj (d a)))).trans (by rw [len_obj E.back, E.len_limit, e]; ring))
-    fun X reg a m => (koszulHomologyLength_map (Limit.map T (hyperfilter ℕ) E.w) ((E.limit.obj X).map E.back)).trans <| by
-      rw [koszulHomologyLength_map E.back, limit_regular_of_inHeart finer E fun n l => ?_, mul_zero, mul_zero]
-      rw [mem_Icc] at m l
-      obtain ⟨j, k⟩ := rows n (abs_le.2 (by omega))
-      rw [← k, ← e]; exact reg.twist j
-  exact ⟨t, L, test, wild, eq⟩
-
 end FormsAsCovers.GenericFibreTheory.Test

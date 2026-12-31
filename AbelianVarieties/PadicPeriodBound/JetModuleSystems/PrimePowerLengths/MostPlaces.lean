@@ -244,17 +244,4 @@ theorem primePowerLengths_at_most_places (hG : LayerGroundStatement) : ThirdFoun
      red_gr := fun _ _ _ _ _ hH f _ hx => w_gr hH (fun o => w o) f hx
      red_Gr := fun _ _ _ c hH hn _ hx _ hy => w_Gr hH (fun o => w o) c _ hn hx hy
      qi := fun _ _ _ _ θ C hH q s => (most_places_quasiInvertible m hH θ C q s).mono fun _ h o => h o _ }⟩
-theorem most_top {b : Base} {F : Fld} {H : ℕ → ℝ} (h : Tendsto (fun j => H j * Module.finrank ℚ (F.L j)) b.U (𝓝 0)) : Most b F H = ⊤ := by
-  refine top_unique (Filter.le_countableGenerate_iff_of_countableInterFilter.2 ?_)
-  rintro _ ⟨f, ⟨f0, C, l⟩, rfl⟩
-  refine Filter.mem_top.2 <| Set.eq_univ_of_forall fun v => squeeze_zero' (.of_forall fun _ => f0 _ _) (l.mono fun j l => ?_) (by simpa using h.const_mul (C / Real.log 2))
-  have a := l {v j}
-  have n : (0 : ℝ) < Module.finrank ℚ (F.L j) := Nat.cast_pos.2 Module.finrank_pos
-  have q : Real.log 2 ≤ Real.log (Nat.card (v j).k) := Real.log_le_log two_pos (by
-    have : (1 : ℝ) < Nat.card (v j).k := (Real.log_pos_iff (Nat.cast_nonneg _)).1 (lq _)
-    exact_mod_cast this)
-  rw [Finset.sum_singleton, Plc.wt, div_mul_eq_mul_div, div_le_iff₀ n] at a
-  rw [div_mul_eq_mul_div, le_div_iff₀ (Real.log_pos one_lt_two)]
-  nlinarith [f0 j (v j)]
-
 end JetModuleSystems

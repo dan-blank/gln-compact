@@ -66,10 +66,6 @@ def nm (ζ : ℂ_[p]) (q : ℕ) : Matrix (Fin q) (Fin q) ℂ_[p] := fun k j => (
 def gam (e : ℕ) (ζ : ℂ_[p]) (j : ℕ) (x : ℤ_[p]) : ℂ_[p] :=
   if h : j < p ^ e then ∑ k : Fin (p ^ e), (nm p ζ (p ^ e))⁻¹ ⟨j, h⟩ k * levelBinomialFunction p e k x else 0
 
-def WeightedMassBoundLevelMono : Prop :=
-  ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (e e' : ℕ) (ρ c : ℝ), 1 ≤ e → e ≤ e' →
-    0 ≤ ρ → ρ ≤ rho p e → BB p μ e' ρ c → BB p μ e ρ c
-
 def BinomialDualWeightedBoundIff : Prop :=
   ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (e : ℕ) (ζ : ℂ_[p]) (ρ c : ℝ), 1 ≤ e →
     IsPrimitiveRoot ζ (p ^ e) → 0 ≤ ρ → ρ ≤ rho p e →
@@ -80,25 +76,6 @@ def GridValueNormBound : Prop :=
     ‖(CyclotomicNewtonPolynomial p ζ j).eval (ζ ^ u - 1)‖ ≤ ‖(CyclotomicNewtonPolynomial p ζ j).eval (ζ ^ j - 1)‖
 
 def chr (e : ℕ) (ζ : ℂ_[p]) (u : ℕ) (x : ℤ_[p]) : ℂ_[p] := ζ ^ (u * ap p e x)
-
-def Wd_Cut : Prop :=
-  ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (e : ℕ) (ζ : ℂ_[p]), 2 ≤ e →
-    IsPrimitiveRoot ζ (p ^ e) → FT p μ 1 →
-    TensorWeightedMassBound p μ (gam p e ζ) (fun j => P p (j * rho p e + ((e : ℝ) - 1) * j / (p : ℝ) ^ e)) (p ^ e) 1
-
-def BinomialBoundDescent : Prop :=
-  ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (e : ℕ) (t : ℝ), FT p μ 1 → 2 ≤ e → 0 ≤ t →
-    BB p μ (e + 1) (rho p (e + 1)) ((p : ℝ) ^ t) →
-    BB p μ e (rho p e) ((p : ℝ) ^ (t * ((e : ℝ) - 1) / e))
-
-def BinomialBoundInitial : Prop :=
-  ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (m : ℕ) (x : ℝ), 0 ≤ x →
-    (∀ a f, IsInd p f (cell p m a) → ‖μ f‖ ≤ (p : ℝ) ^ x) → BB p μ m 0 ((p : ℝ) ^ x)
-
-def BinomialBoundLevelOne : Prop :=
-  ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (ρ y : ℝ), 0 ≤ ρ → BB p μ 1 ρ ((p : ℝ) ^ y) →
-    ∀ a f, IsInd p f (cell p 1 a) →
-      ‖μ f‖ ≤ (p : ℝ) ^ (y + Fintype.card ι * ((p : ℝ) - 1) * ρ)
 
 end
 end AbsoluteGrothendieck.ScaledProcyclicMoments.W

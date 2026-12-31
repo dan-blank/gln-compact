@@ -1,4 +1,3 @@
-import ForMathlib.Analysis.Integral.Semicontinuous
 import ForMathlib.Complex.Plurisubharmonic.Defs
 import ForMathlib.Complex.Levi.Holomorphic
 
@@ -41,8 +40,6 @@ theorem laplacianGE_const (a : EReal) : LaplacianGE (fun _ ↦ a) 0 := by
 namespace LaplacianGE
 
 variable {u v : ℂ → EReal} {c c' : ℝ}
-
-theorem of_eq_bot (bot : u 0 = ⊥) : LaplacianGE u c := by simp [LaplacianGE, bot]
 
 theorem mono (hu : LaplacianGE u c) (le : c' ≤ c) : LaplacianGE u c' :=
   fun h hh b lt ↦ hu h hh b (lt.trans_le le)
@@ -94,24 +91,6 @@ theorem PlurisubharmonicAt.congr (h : PlurisubharmonicAt w₁ z) (heq : w₁ =�
   filter_upwards [h.upperSemicontinuousAt c (heq.eq_of_nhds.trans_lt hc), heq] with y hlt hy
   exact hy.symm.trans_lt hlt
 
-theorem plurisubharmonicAt_const {c : EReal} (hc : c ≠ ⊤) : PlurisubharmonicAt (fun _ ↦ c) z :=
-  ⟨upperSemicontinuousAt_const, hc, fun _ _ _ ↦ laplacianGE_const c⟩
-
-theorem plurisubharmonicAt_coe [CompleteSpace E] (hφ : ContDiffAt ℝ 2 φ z)
-    (nonneg : ∀ v, 0 ≤ leviFormDiag φ z v) : PlurisubharmonicAt (φ ·) z := by
-  refine ⟨(continuous_coe_real_ereal.continuousAt.comp hφ.continuousAt).upperSemicontinuousAt,
-    EReal.coe_ne_top _, ?_⟩
-  rintro γ hγ rfl
-  exact (laplacianGE_coe (hφ.comp 0 (hγ.contDiffAt.restrict_scalars ℝ))).mono
-    ((nonneg _).trans_eq (leviFormDiag_comp_right hφ hγ 1).symm)
-
-theorem plurisubharmonicAt_mul_norm_sq_sub {u : ℂ → ℝ} {z : ℂ} {b : ℝ} (hu : ContDiffAt ℝ 2 u z)
-    (le : leviFormDiag u z 1 ≤ b) : PlurisubharmonicAt (fun t ↦ (b * ‖t‖ ^ 2 - u t : ℝ)) z := by
-  obtain ⟨square, levi⟩ := by simpa using (harmonicAt_const (x := z) 0).add_mul_norm_sq b
-  refine plurisubharmonicAt_coe (square.sub hu) fun v ↦ ?_
-  rw [← mul_one v, ← smul_eq_mul, leviFormDiag_smul_right, leviFormDiag_sub square hu, levi]
-  exact mul_nonneg (sq_nonneg _) (sub_nonneg.2 le)
-
 theorem PlurisubharmonicAt.const_mul (h : PlurisubharmonicAt w z) {c : ℝ} (hc : 0 ≤ c) :
     PlurisubharmonicAt (fun y ↦ c * w y) z := by
   have multiple : ContinuousAt (fun x : EReal ↦ c * x) (w z) :=
@@ -119,42 +98,6 @@ theorem PlurisubharmonicAt.const_mul (h : PlurisubharmonicAt w z) {c : ℝ} (hc 
   exact ⟨multiple.comp_upperSemicontinuousAt h.1 (monotone_mul_left_of_nonneg (mod_cast hc)),
     by simp [EReal.mul_ne_top, hc, h.ne_top],
     fun γ hγ centre ↦ mul_zero c ▸ (h.laplacianGE γ hγ centre).const_mul hc⟩
-
-theorem PlurisubharmonicAt.max (h₁ : PlurisubharmonicAt w₁ z) (h₂ : PlurisubharmonicAt w₂ z) :
-    PlurisubharmonicAt (fun y ↦ max (w₁ y) (w₂ y)) z := by
-  obtain hw₁ | hw₂ := max_choice (w₁ z) (w₂ z)
-  · exact h₁.of_eventuallyLE (h₁.1.sup h₂.1) (.of_forall fun _ ↦ le_max_left ..) hw₁.symm
-  · exact h₂.of_eventuallyLE (h₁.1.sup h₂.1) (.of_forall fun _ ↦ le_max_right ..) hw₂.symm
-
-theorem PlurisubharmonicAt.add_mul_log_norm (h : PlurisubharmonicAt w z) (a : ℝ) {f : E → ℂ}
-    (hf : AnalyticAt ℂ f z) (ne : f z ≠ 0) :
-    PlurisubharmonicAt (fun x ↦ w x + (a * log ‖f x‖ : ℝ)) z := by
-  have continuous : ContinuousAt (log ‖f ·‖) z := hf.continuousAt.norm.log (by simpa)
-  refine ⟨h.1.add_coe (continuous.const_mul a), EReal.add_ne_top h.2 (EReal.coe_ne_top _), ?_⟩
-  rintro γ hγ rfl
-  have harmonic : HarmonicAt (a * log ‖f <| γ ·‖) 0 :=
-    ((hf.comp hγ).harmonicAt_log_norm ne).const_smul
-  simpa using! (h.laplacianGE γ hγ rfl).add (q := 0) harmonic continuousAt_const
-
-theorem PlurisubharmonicAt.add_log_enorm (h : PlurisubharmonicAt w z) {f : E → F}
-    (hf : AnalyticAt ℂ f z) : PlurisubharmonicAt (fun y ↦ w y + ENNReal.log ‖f y‖ₑ) z := by
-  have usc := h.upperSemicontinuousAt.add_of_ne_top
-    (ENNReal.continuous_log.continuousAt.comp hf.continuousAt.enorm).upperSemicontinuousAt h.ne_top
-    (by simp)
-  by_cases hz : f z = 0
-  · exact ⟨usc, by simp [hz], fun γ _ centre ↦ .of_eq_bot (by simp [centre, hz])⟩
-  obtain ⟨l, norm_l, hl⟩ := exists_dual_vector ℂ (f z) (norm_ne_zero_iff.2 hz)
-  have hlf : AnalyticAt ℂ (fun y ↦ l (f y)) z := (l.analyticAt _).comp hf
-  have hlz : l (f z) ≠ 0 := by simpa [hl] using hz
-  refine (h.add_mul_log_norm 1 hlf hlz).of_eventuallyLE usc ?_ ?_
-  · filter_upwards [hlf.continuousAt.eventually_ne hlz] with y hy
-    have le : ‖l (f y)‖ₑ ≤ ‖f y‖ₑ := by simpa [enorm_le_iff_norm_le, norm_l] using l.le_opNorm (f y)
-    grw [one_mul, ← ENNReal.log_enorm_of_ne_zero hy, le]
-  · simp [ENNReal.log_enorm_of_ne_zero hz, hl]
-
-theorem plurisubharmonicAt_log_enorm {f : E → F} (hf : AnalyticAt ℂ f z) :
-    PlurisubharmonicAt (fun y ↦ ENNReal.log ‖f y‖ₑ) z := by
-  simpa using (plurisubharmonicAt_const EReal.zero_ne_top).add_log_enorm hf
 
 theorem PlurisubharmonicOn.mono (h : PlurisubharmonicOn w U) (hV : V ⊆ U) :
     PlurisubharmonicOn w V :=

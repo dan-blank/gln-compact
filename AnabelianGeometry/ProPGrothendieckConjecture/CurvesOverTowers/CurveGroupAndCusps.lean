@@ -20,7 +20,6 @@ abbrev IsPadicClass (r : ℕ) [Fact r.Prime] (l : X.Au → ℤ_[r]) : Prop := A.
 def NormalisesGroupAndCusps (g : X.Au) : Prop := (∀ s, g * s * g⁻¹ ∈ A.J ↔ s ∈ A.J) ∧ ∀ V, g • V ∈ A.C ↔ V ∈ A.C
 def HasEulerRank (r : ℕ) : Prop := ∀ q : ℕ, q.Prime → ∀ k A₁, A.IsCoveringWithSameCusps A₁ → {l : X.Au → ZMod (q ^ k) | A₁.IsHomExtendedByZero (pure 0) l}.ncard = q ^ (k * (r * A₁.J.relIndex A.J + 1))
 def IsHyperbolic₂ : Prop := ∀ q : ℕ, q.Prime → ∃ H, A.IsCoveringGroup H ∧ (H.subgroupOf A.J).Normal ∧ (∃ e, H.relIndex A.J = q ^ e) ∧ ∃ a ∈ A.J, ∃ b ∈ A.J, a * b * a⁻¹ * b⁻¹ ∉ H
-def KeepsUniversalPoint (V : X.ValuationRings) (g : X.Au) : Prop := ∃ k ∈ A.K, (k * g) • V = V
 def C4 : Prop := ∃ V : Fin 4 → X.ValuationRings, ∀ i, V i ∈ A.C ∧ ∀ j, ∀ s ∈ A.J, s • V i = V j → i = j
 structure IsHalfIsomorphismGraph (n : ℕ) (R : Subgroup (X.Au × X'.Au)) : Prop where
   hy : A.IsHyperbolic₂
@@ -40,12 +39,7 @@ def Lo (e : X.Au → ℤ_[p]) (c : ℤ_[p]) (φ : ℕ → ℂ_[p]) : Prop := Bd 
 def AllClassesExpandOnSheet : Prop := A.IsDiscSheet₂ t V ρ b ∧ ∀ e, A.IsPadicClass p e → ∃ c φ, A.Lo t V ρ b e c φ
 def Z0 {M : Type} [Zero M] (e : X.Au → M) : Prop := ∀ s ∈ A.J, s • V = V → e s = 0
 def HasValueAtPlace₅ (e : X.Au → ℤ_[p]) (a : ℂ_[p]) : Prop := ∃ ρ b φ, A.Lo t V ρ b e 0 φ ∧ φ 1 = a
-def FixesValueRatios (σ : padicAbsGaloisGroup p) : Prop := ∀ e e' a a', A.HasValueAtPlace₅ t V e a → A.HasValueAtPlace₅ t V e' a' → σ • a * a' = a * σ • a'
 end CurveWithCusps
 def ForallCurvesWithCusps (T : ∀ (p : ℕ) [Fact p.Prime] (X : ClosedCurveField p), CurveWithCusps X → Prop) : Prop := ForAllClosedCurveFields fun p _ X => ∀ A, T p X A
 def ForallCurvePairsWithGraphs (T : ∀ (p : ℕ) [Fact p.Prime] (X X' : ClosedCurveField p), CurveWithCusps X → CurveWithCusps X' → ℕ → Subgroup (X.Au × X'.Au) → Prop) : Prop := ForallCurvesWithCusps fun p _ X A => ∀ X' A' n R, A.IsClosedIsomorphismGraph₂ A' n R → T p X X' A A' n R
-def CuspsPreserved₂ : Prop := ForallCurvePairsWithGraphs fun _ _ _ _ A A' _ R => (∀ V ∈ A.C, ∃ V' ∈ A'.C, ∀ g ∈ R, A.KeepsUniversalPoint V g.1 ↔ A'.KeepsUniversalPoint V' g.2) ∧ (A.C4 → A'.C4)
-def PointValuesInfiniteOrbits : Prop := ForallCurvesWithCusps fun p _ _ A => A.IsHyperbolic₂ → ∀ V ∈ A.C, ∃ A₀, A.IsCoveringWithSameCusps A₀ ∧ ∀ A₁ t ρ b n (B : Subgroup (padicAbsGaloisGroup p)), A₀.IsCoveringWithSameCusps A₁ → A₁.IsDiscSheet₂ t V ρ b → Birational₂.IsSubnormalUpToFiniteIndex n B → B ≠ ⊥ →
-  ∃ A₂, A₁.IsCoveringWithSameCusps A₂ ∧ (∀ s ∈ A₁.J, s • V = V → s ∈ A₂.J) ∧ ∀ H : Subgroup (padicAbsGaloisGroup p), (∀ σ ∈ H, A₂.FixesValueRatios t V σ) → H.relIndex B = 0
-def TA : Prop := ForallCurvePairsWithGraphs fun p _ X X' A _ _ R => A.C.Nonempty → ∃ τ : padicAbsGaloisGroup p, HyperbolicCurves.HoldsNearIdentity₃ X fun s => ∀ s', (s, s') ∈ R → X'.res s' = τ * X.res s * τ⁻¹
 end ProPGrothendieck.CurvesOverTowers

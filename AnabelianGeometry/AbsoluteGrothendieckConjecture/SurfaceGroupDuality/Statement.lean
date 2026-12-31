@@ -97,11 +97,6 @@ def CompactSupportCohomologyCone : Prop := ∀ (R : Type) [CommRing R] (g n : �
       foxRelatorValue u⁻¹ b = 0 ∧ ∀ c : Fin n, bd u⁻¹ (gx c) ∣ b (gx c)) ∧
     ∀ (h : Gen g n → R) (lam : R), ChainToCochainMatrix u *ᵥ h = lam • bd u⁻¹ ↔ AtCusps u (h - lam • rho u)
 
-def ValuedFieldDistanceBound : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (g n : ℕ) (u : Gen g n → Kˣ) (c0 : ℝ),
-    surfaceRelator₄ u = 1 → (∀ s : Gen g n, ‖(u s : K)‖ = 1) → c0 ≤ 1 → (∀ c : Fin n, c0 ≤ ‖(u (gx c) : K) - 1‖) →
-    ∀ v : Gen g n → K, ∃ (h' : Gen g n → K) (lam : K), bd u⁻¹ ⬝ᵥ h' = 0 ∧ ‖h'‖ ≤ 1 ∧
-      c0 * ‖v - lam • rho u‖ ≤ ‖bf u v h'‖
-
 variable (p : ℕ) [Fact p.Prime]
 
 def IsCoef (R : Type) [CommRing R] [Algebra ℤ_[p] R] [UniformSpace R] : Prop :=

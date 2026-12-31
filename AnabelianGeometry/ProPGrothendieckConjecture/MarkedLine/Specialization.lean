@@ -144,9 +144,4 @@ theorem sz_c (cj : WeightOneConjugacyClasses) (ac : MarkedLineOuterActionExists)
   rw [map_mul, ← map_pow, r1, sz_f]
   exact congrArg _ (q.1.apply_symm_apply y)
 omit ru mk hP cv ep
-theorem sz_of (cj : WeightOneConjugacyClasses) (ac : MarkedLineOuterActionExists) (kq : KummerClassesOfCrossRatios) (ty : MarkedLineExists) (ti : KummerCharactersInertiaOnLine) (ru : CompatibleRootsOfUnityExist₃) : MarkedLineSpecialization := by
-  intro p _ Q _ _ _ _ _ _ n x mk hP K Ω _ _ _ _ _ _ F D O cv _ V ζ a b T v bi ab
-  obtain ⟨_, sp⟩ := charZero_and_subPadic_of_finiteDimensional p K
-  obtain ⟨ξ, ⟨S⟩⟩ := ty p Q n x mk hP K (algebraicClosure K Ω) sp b bi
-  exact sz_c S ru mk hP cv (fun m => ⟨(T.ep m).1.of_map_of_injective (f := algebraMap _ Ω) Subtype.val_injective, Subtype.ext (T.ep m).2⟩) cj ac kq ti v (exists_fixing_not_isOfFinOrder_cyclotomic p K _) T ab
 end ProPGrothendieck.MarkedLine

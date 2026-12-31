@@ -16,10 +16,6 @@ theorem sh_mem_ann (S : Submodule K (Fin R → K)) (x : Fin R → K) : x ∈ sh_
   refine forall₂_congr fun z _ => ?_
   simp [dotProductBilinForm, dotProductBilin, dotProduct_comm]
 
-theorem sh_refl : (dotProductBilinForm (K := K) (R := R)).IsRefl := by
-  intro x y h
-  simpa [LinearMap.IsRefl, dotProductBilinForm, dotProductBilin, dotProduct_comm] using h
-
 theorem dotProductBilinForm_nondegenerate : (dotProductBilinForm (K := K) (R := R)).Nondegenerate := by
   refine ⟨fun x hx => ?_, fun x hx => ?_⟩
   · funext i
@@ -35,10 +31,6 @@ theorem sh_finrank_ann (S : Submodule K (Fin R → K)) : finrank K (sh_ann S) + 
   simp only [finrank_fin_fun] at h hS
   unfold sh_ann
   omega
-
-theorem sh_ann_ann (S : Submodule K (Fin R → K)) : sh_ann (sh_ann S) = S := by
-  unfold sh_ann
-  exact LinearMap.BilinForm.orthogonal_orthogonal dotProductBilinForm_nondegenerate sh_refl S
 
 theorem sh_ann_anti {S T : Submodule K (Fin R → K)} (h : S ≤ T) : sh_ann T ≤ sh_ann S := by
   intro x hx

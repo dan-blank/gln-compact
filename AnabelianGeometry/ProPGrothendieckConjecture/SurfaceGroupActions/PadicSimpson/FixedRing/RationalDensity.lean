@@ -32,10 +32,5 @@ theorem exists_rational_approx_of_almost_fixed₂ (h1 : H1) (a : M.A) (δ : ℝ)
   rw [show a - M.j f = a - b - M.j f + b by ring]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le n (l.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ p1 (by omega)) d.le)))
 end
-theorem exists_div_rem_by_parameter_sub_const : W0 → ForAllCharts₂ fun p _ X c => ∀ M : CompletedChartRing c, c.g = Polynomial.X → ∀ a, ModelElementCondition c M a → ∀ z : ℂ_[p], ‖z‖ = 1 → ∃ w a', ModelElementCondition c M a' ∧ ‖a'‖ ≤ ‖a‖ ∧ a = M.k w + (M.j (c.τ 0) - M.k z) * a' :=
-  fun w _ _ _ hp _ M g a ha => (fixedRing_division_and_factorisation M w.ev hp (fixed_approx_by_rational_functions M w hp) g a ha).1
-theorem exists_weierstrass_factorization_circle : W0 → ForAllCharts₂ fun p _ X c => ∀ M : CompletedChartRing c, c.g = Polynomial.X → ∀ a, ModelElementCondition c M a → a ≠ 0 →
-    ∃ (l : List ℂ_[p]) (u : M.Aˣ), (∀ z ∈ l, ‖z‖ = 1) ∧ a = (l.map fun z => M.j (c.τ 0) - M.k z).prod * u ∧ ∀ W, ‖M.e W u‖ = ‖a‖ :=
-  fun w _ _ _ hp _ M g a ha => (fixedRing_division_and_factorisation M w.ev hp (fixed_approx_by_rational_functions M w hp) g a ha).2
 theorem fixed_ring_rational_density_of_base : W0 → H1 → FX := fun w h _ _ _ hp _ M => ⟨exists_rational_approx_of_almost_fixed₂ M w hp h, fixedRing_division_and_factorisation M w.ev hp (fixed_approx_by_rational_functions M w hp)⟩
 end ProPGrothendieck.PadicSimpsonCocycles

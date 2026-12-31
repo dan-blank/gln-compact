@@ -1,4 +1,11 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.MetabelianRigidity.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.Statement
+import AnabelianGeometry.TameKummerData.MarkedActionsRankTwo
+import AnabelianGeometry.TameKummerData.MetabelianModel.PowerSeriesExample
+import AnabelianGeometry.TameKummerData.PowerSeriesIntegrality.Basic
+import Mathlib.RingTheory.MvPowerSeries.Derivative
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import AnabelianGeometry.TameKummerData.MagnusAlgebra.FreeProPGroupLemmas
+import AnabelianGeometry.TameKummerData.MagnusAlgebra.SubstitutionCoefficients
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicGaloisTowers.CyclotomicTower.CyclotomicCharacterSurjective
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicGaloisTowers.GaloisAutomorphisms.FiniteExtensionAutomorphisms
 
@@ -40,30 +47,6 @@ theorem exists_cyclotomic_eq_one_add_p : ∃ σ : padicInertiaSubgroup p, ((iner
   rw [hcl.closure_eq] at hmem
   obtain ⟨σ, hσ⟩ := hmem
   exact ⟨σ, hσ⟩
-
-theorem one_add_p_pow_ne_one (k : ℕ) (hk : 0 < k) : (1 + (p : ℤ_[p])) ^ k ≠ 1 := by
-  intro h
-  have h' : (((1 + p) ^ k : ℕ) : ℤ_[p]) = ((1 : ℕ) : ℤ_[p]) := by push_cast; exact h
-  have h2 := Nat.cast_injective h'
-  have hp := (Fact.out : p.Prime).pos
-  have : 1 < (1 + p) ^ k := Nat.one_lt_pow hk.ne' (by omega)
-  omega
-
-theorem one_add_p_pow_injective {a b : ℕ} (h : (1 + (p : ℤ_[p])) ^ a = (1 + (p : ℤ_[p])) ^ b) : a = b := by
-  have h' : (((1 + p) ^ a : ℕ) : ℤ_[p]) = (((1 + p) ^ b : ℕ) : ℤ_[p]) := by push_cast; exact h
-  have hp := (Fact.out : p.Prime).two_le
-  exact Nat.pow_right_injective (by omega) (Nat.cast_injective h')
-
-theorem exists_cyclotomicCharRestrict_eq_one_add_p_pow (H0 : Subgroup (padicInertiaSubgroup p)) (hH0 : IsOpen (H0 : Set (padicInertiaSubgroup p))) :
-    ∃ (d : ℕ) (τ : H0), 0 < d ∧ (((cyclotomicCharRestrict p H0 τ : ℤ_[p]ˣ) : ℤ_[p])) = (1 + (p : ℤ_[p])) ^ d := by
-  obtain ⟨σ, hσ⟩ := exists_cyclotomic_eq_one_add_p (p := p)
-  have : Finite (padicInertiaSubgroup p ⧸ H0) := Subgroup.quotient_finite_of_isOpen H0 hH0
-  have hd : H0.index ≠ 0 := Subgroup.index_ne_zero_of_finite
-  have hmem : σ ^ (H0.index).factorial ∈ H0 :=
-    Subgroup.pow_mem_of_index_ne_zero_of_dvd hd σ (fun m hm hle => Nat.dvd_factorial hm hle)
-  refine ⟨(H0.index).factorial, ⟨_, hmem⟩, Nat.factorial_pos _, ?_⟩
-  simp only [cyclotomicCharRestrict, MonoidHom.coe_comp, Function.comp_apply, Subgroup.coe_subtype, map_pow,
-    Units.val_pow_eq_pow_val, hσ]
 
 end
 

@@ -41,7 +41,6 @@ theorem cm_1 : (1, 1) ∈ Γ := one_mem Γ
 theorem cm_2 : (2, 2) ∈ Γ := ofNat_mem Γ 2
 theorem cm_c (c : unitBallValuationSubring₂ p) : (algebraMap (Qb p) F c, algebraMap _ κ c) ∈ Γ := Γ.algebraMap_mem c
 theorem cm_mul (h : (a, b) ∈ Γ) (h' : (a', b') ∈ Γ) : (a * a', b * b') ∈ Γ := mul_mem h h'
-theorem cm_add (h : (a, b) ∈ Γ) (h' : (a', b') ∈ Γ) : (a + a', b + b') ∈ Γ := add_mem h h'
 theorem pow_mem_reductionGraph (h : (a, b) ∈ Γ) (n : ℕ) : (a ^ n, b ^ n) ∈ Γ := pow_mem h n
 theorem prime_mul_zero_mem_reductionGraph [CharP κ p] (h : (a, b) ∈ Γ) : (p * a, 0) ∈ Γ := by
   have : (p • a, p • b) ∈ Γ := nsmul_mem h p
@@ -55,16 +54,6 @@ theorem cm_inv (h : (a, b) ∈ Γ) (n : b ≠ 0) : (a⁻¹, b⁻¹) ∈ Γ := by
   have e := (cm_one S h).1 n
   obtain ⟨c, m⟩ := S.ex (a := a⁻¹) (by simp [e])
   rwa [inv_eq_of_mul_eq_one_right ((cm_eq S (cm_mul h m) cm_1).2 (by simp [mul_inv_cancel₀ (v.pos_iff.1 (e ▸ one_pos))]))]
-theorem cm_up (V : ValuationSubring κ) : ∃ W, cmL v Γ W V := by
-  refine ⟨⟨(Γ.toSubring ⊓ V.toSubring.comap (.snd _ _)).map (.fst _ _), fun a => ?_⟩, ?_, fun {a b} h => ⟨?_, fun m => ⟨_, ⟨h, m⟩, rfl⟩⟩⟩
-  · rcases lt_trichotomy (v a) 1 with l | l | l
-    · exact .inl ⟨_, ⟨cm_zero S l, V.zero_mem⟩, rfl⟩
-    · obtain ⟨b, m⟩ := S.ex l.le
-      exact (V.mem_or_inv_mem b).imp (fun o => ⟨_, ⟨m, o⟩, rfl⟩) fun o => ⟨_, ⟨cm_inv S m ((cm_one S m).2 l), o⟩, rfl⟩
-    · exact .inr ⟨_, ⟨cm_zero S (a := a⁻¹) (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ l), V.zero_mem⟩, rfl⟩
-  · rintro _ ⟨⟨a, b⟩, h, rfl⟩; exact S.le h.1
-  · rintro ⟨⟨a, c⟩, m, rfl⟩
-    exact (cm_eq S m.1 h).2 (by simp) ▸ m.2
 theorem cm_dn {W : ValuationSubring F} (h : IsSpecialFibrePoint₂ p v W) : ∃ V, cmL v Γ W V := by
   refine ⟨⟨(Γ.toSubring ⊓ W.toSubring.comap (.fst _ _)).map (.snd _ _), fun b => ?_⟩, h.1, fun {a b} m => ⟨fun o => ⟨_, ⟨m, o⟩, rfl⟩, ?_⟩⟩
   · by_cases o : b = 0
@@ -227,29 +216,4 @@ theorem cm_der {z : F} (h : z ∈ (Qb p)⟮y, w⟯) : δ z ∈ (Qb p)⟮y, w⟯ 
   rw [map_div₀, h1, div_one]
   refine (s0_sub S.hv _ _).trans (max_le ?_ ?_) <;> rw [map_mul]
   exacts [S.hc c ▸ h2 ▸ mul_le_of_le_one_right (v.nonneg _) k2, mul_le_of_le_one_right (v.nonneg _) k4]
-theorem cm_reg [CharP κ p] {ξ : F} {η : κ} (h : ReducesToRegularForm v δ (Qb p)⟮y, w⟯ ξ) (m : (ξ * w, η) ∈ Γ) : η ∈ cmB S.H'.e := by
-  have n := reduction_mem_adjoin_pair S (mul_mem h.1 (mem_adjoin_of_mem_hyperellipticRing (sqrt_mem_hyperellipticRing S.e))) m
-  refine cm_glob S.H' n fun V v1 v2 => ?_
-  obtain ⟨l1, l2, l3 | ⟨s', s1, s2, s3, s4⟩⟩ := cm_loc S.H' V v1 v2
-  · exact l3 _ n
-  obtain ⟨W, l⟩ := cm_up S.tocmS V
-  obtain ⟨s, t1, t2, t3⟩ : ∃ s ∈ cmB S.e, (s, s') ∈ Γ ∧ δ s ≠ 0 := by
-    obtain ⟨s, t1, t2⟩ := exists_lift_mem_hyperellipticRing S s1
-    by_cases o : δ s = 0
-    · have : CharZero F := charZero_of_injective_algebraMap (algebraMap (Qb p) F).injective
-      exact ⟨s + p • y, add_mem t1 (nsmul_mem (by simpa using aeval_mem_hyperellipticRing S.e X) _), by simpa using add_mem t2 (nsmul_mem S.hy p), by rw [map_add, map_nsmul]; simp [o, d1, hp.out.ne_zero]⟩
-    · exact ⟨s, t1, t2, o⟩
-  have i := cm_inv S.tocmS t2 s2
-  have := h.2 W s ⟨l.1, fun a o => (l.2 (cm_zero S.tocmS o)).2 V.zero_mem, (algebraMap_mem_iff_residue_algebraMap_mem S l).2 v1, _, S.le i, (l.2 i).not.2 (((valuation_lt_one_iff_eq_zero_or_inv_notMem _ _).1 s3).resolve_left s2)⟩
-    ⟨mem_adjoin_of_mem_hyperellipticRing t1, (cm_lt S.tocmS l t2).2 s3, fun a a1 a2 => by
-      have a3 := (W.valuation_le_one_iff a).1 a2.le
-      obtain ⟨a', o⟩ := S.ex (l.1 a a3)
-      obtain ⟨b, -, b2, b3⟩ := l1 a' (reduction_mem_adjoin_pair S a1 o) ((l.2 o).1 a3)
-      have := s4 _ b3
-      rw [map_mul, b2, mul_one] at this
-      exact (cm_le S.tocmS l o t2 s2).2 (this ((cm_lt S.tocmS l o).1 a2))⟩
-  obtain ⟨b, b1, b2⟩ := cm_Bd S (mul_deriv_mem_hyperellipticRing S d1 t1)
-  refine (l.2 m).1 ?_
-  convert mul_mem this ((l.2 b2).2 (l2 b b1)) using 1
-  field_simp
 end ProPGrothendieck.CurveTowers.M

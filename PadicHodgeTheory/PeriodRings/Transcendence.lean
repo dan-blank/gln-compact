@@ -341,14 +341,6 @@ theorem sharp_eq_of_isLog {u : B} (hu : IsLog p R (π * ι (teichmuller p ϖ)) u
   rw [map_mul, mem_fil_one.1 h, thetaP_iota, map_sub, mul_zero, eq_comm, sub_eq_zero] at this
   exact this.trans (map_natCast _ _)
 
-theorem IsLogTeichmullerDivP.not_mem_Bcris {u : B} (h : IsLogTeichmullerDivP p R u) : toB p R u ∉ Bcris p R := by
-  intro hB
-  obtain ⟨ϖ, hu⟩ := h
-  have hϖ := sharp_eq_of_isLog C hu
-  obtain ⟨a, ha, b, hb, hb0, e⟩ := exists_frac_of_mem_Bcris C hB
-  rw [← map_mul, (IsFractionRing.injective _ _).eq_iff, mul_comm] at e
-  exact hb0 (eq_zero_of_mul_log hϖ hu (mem_of_mem_Acris hϖ hb) (e ▸ mem_of_mem_Acris hϖ ha))
-
 theorem mem_Bcris_of_isIntegral {x : B} {n : ℕ} (h : toB p R x ∈ Bst p R) (hn : n ≠ 0)
     (ha : (iota p R).IsIntegralElem (n * x)) : toB p R x ∈ Bcris p R := by
   have := isDomain_deRhamPlus (p := p) (R := R) C

@@ -43,10 +43,6 @@ def kernelFieldTower (hp : p ≠ 2) (hF : ProP p F) (hA : CurveSurfaceGroup.Act 
 variable (hp : p ≠ 2) (hF : ProP p F) (hA : CurveSurfaceGroup.Act p ρ1 ρ) (hs : CurveSurfaceGroup.Sec p M s) (hc : CurveSurfaceGroup.IsConjugationAction₂ p s π ρ1)
   (hG : CurveSurfaceGroup.Grp p S π)
 
-theorem kernelFieldTower_KK : (kernelFieldTower hp hF hA hs hc hG).KK = kernelFixedField π := rfl
-
-theorem kernelFieldTower_E : (kernelFieldTower hp hF hA hs hc hG).E = ⊤ := rfl
-
 theorem kernelFieldTower_a (d : (actionContext hp hF hA).F) (z : kernelFixedField π) :
     (kernelFieldTower hp hF hA hs hc hG).a d z = semidirectFixedFieldAction hs.2.1 hc hG.2.1 (SemidirectProduct.inl d) z := by
   unfold R.Pre0.a

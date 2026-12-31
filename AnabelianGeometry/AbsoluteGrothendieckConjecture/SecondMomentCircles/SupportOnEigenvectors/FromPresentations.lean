@@ -266,11 +266,5 @@ theorem Free_thm : FreenessStatement p := by
   intro F _ _ _ _ _ _ hF V hV
   exact Pres_thm p F (fun W hW => Or.inr (hF W hW)) V hV
 
-theorem Top'_of (h : SecondMomentOnCircles p) (hs : SurfaceGroupSecondMoment p) : SecondMomentProPSurfaceGroup p := by
-  intro F _ _ _ _ _ _ φ Q hφ hP hV hRat hPow hInv hconj f hf
-  refine h F φ Q hφ hP (fun V hVo => ?_) hRat hPow hInv hconj f hf
-  have h1 := hs F (fun W hW => (hV W hW).1) V hVo
-  exact ⟨h1.1, h1.2, (hV V hVo).2.1, (hV V hVo).2.2.1, (hV V hVo).2.2.2⟩
-
 end
 end AbsoluteGrothendieck.SecondMomentDistributions.MM

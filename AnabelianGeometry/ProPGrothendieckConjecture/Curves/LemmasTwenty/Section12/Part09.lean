@@ -117,14 +117,4 @@ theorem ve_sub_one_pow_div {z y : Qb p} {m₀ e j h J N L : ℕ} (j0 : j ≠ 0) 
   obtain ⟨a, b⟩ := mul_ne_zero_iff.1 e0
   push_cast
   field_simp
-theorem ve_pow_div_div_sq {x y z : Qb p} {m₀ r₀ e j h b J N L A I : ℕ} (l : j < h) (l' : h < b) (e0 : e ≠ 0) (n : N + L * p ^ (h - j) = m₀ * J) (a : A + 2 * r₀ = m₀ * I) (hy : HasValuationEq y (L / e))
-    (hx : HasValuationEq (x ^ p ^ 0) ((p ^ 0 * m₀ : ℕ) / (e * p ^ (b - j) : ℕ))) (hz : HasValuationEq (z ^ p ^ 0) ((p ^ 0 * r₀ : ℕ) / (e * p ^ (b - j) : ℕ))) :
-    HasValuationEq (x ^ (J * p ^ (b - h) + I) / y / z ^ 2) ((N * p ^ (b - h) + A : ℕ) / (e * p ^ (b - j) : ℕ)) := by
-  rw [pow_zero, pow_one, one_mul] at hx hz
-  convert ve_div_of_ve (ve_div_of_ve (ve_pow_of_ve hx _) hy) (ve_pow_of_ve hz 2) using 1
-  have := hp.out.ne_zero
-  push_cast
-  rw [show b - j = h - j + (b - h) by omega, pow_add, show (N : ℝ) = m₀ * J - L * p ^ (h - j) by rw [eq_sub_iff_add_eq]; exact_mod_cast n, show (A : ℝ) = m₀ * I - 2 * r₀ by rw [eq_sub_iff_add_eq]; exact_mod_cast a]
-  field_simp
-  ring
 end ProPGrothendieck.CurveTowers.T.L

@@ -7,7 +7,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGrou
 namespace AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness
 
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.LeafBundles.LeafBundleExample AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.GaloisActionOnSeries AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionMapIdentities AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionSections
-  AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.TwoAsm AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneTaylorMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.TauI MvPowerSeries
+  AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneTaylorMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.TauI MvPowerSeries
 
 noncomputable section
 
@@ -49,23 +49,5 @@ def leafSectionDataOfOdd (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤ p) (
     (levelTaylorDataOfOdd P hp3 hT hJ)
 
 end
-
-theorem ne_two_of_three_le {p : ℕ} (hp3 : 3 ≤ p) : p ≠ 2 := by omega
-
-theorem witness_final {p : ℕ} [Fact p.Prime] (T2 : unramifiedDiscreteProps p) (hp3 : 3 ≤ p) (k : ℕ)
-    (hk : 1 ≤ k) (hT : scaledLogTaylorFormula p ℂ_[p]) (hJ : taylorSectionCompatible (galoisDataOfUnramifiedDiscrete T2) hp3) :
-    W4Norm (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) ∧ (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).taAreMonomialVariables ∧
-      (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).h = 1 ∧
-      ∃ N : leafBundle (rankOneBase (galoisDataOfUnramifiedDiscrete T2))
-          (rankOneLeafData (galoisDataOfUnramifiedDiscrete T2) (kummerDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT hJ))
-          (multiplicativeLeaf (galoisDataOfUnramifiedDiscrete T2) _ (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT hJ)),
-        N.B.m = 2 ∧
-        ∀ i j : Fin 2, i ≠ j →
-          (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _ (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT hJ) k hk).x i -
-            (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _ (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT hJ) k hk).x j ∉
-              leafClassLattice (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) := by
-  obtain ⟨h1, h2, h3, N, hN, hcl, _⟩ := rankTwoLeafBundle_twoClassAnalyticData_spec (galoisDataOfUnramifiedDiscrete T2) (ne_two_of_three_le hp3) k hk _
-    (leafSectionDataOfOdd (galoisDataOfUnramifiedDiscrete T2) hp3 hT hJ)
-  exact ⟨h1, h2, h3, N, hN, hcl⟩
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

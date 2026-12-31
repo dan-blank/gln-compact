@@ -47,10 +47,4 @@ theorem Rdg.isoOn (h : Rdg l K q) (a : A.Countable) (m : A ⊆ K) : ∀ᶠ v in 
   have := k.1.continuous
   exact k.isoOn fun x a y b => sub_eq_zero.1 (isClosed_singleton.closure_subset (map_mem_closure₂ (u := {0})
     (f := fun x y => dist (q v x) (q v y) - dist x y) (by unfold Function.uncurry; fun_prop) (d a) (d b) fun x a y b => sub_eq_zero.2 (i x a y b)))
-theorem Rdg.perp (h : Rdg l K q) (a : A.Countable) (b : B.Countable) (m : A ⊆ K) (m' : B ⊆ K) (p : Perp A B) :
-    ∀ᶠ v in l, Perp (q v '' A) (q v '' B) := (h.isoOn (a.union b) (union_subset m m')).mono fun _ i =>
-  p.isoOn i (cone_convexHull _) (co_mono (subset_union_left.trans (sub_co _))) (co_mono (subset_union_right.trans (sub_co _)))
-theorem Rdg.flat' (h : Rdg l K q) (a : A.Countable) (m : A ⊆ K) (p : Flat A) : ∀ᶠ v in l, Flat (q v '' A) :=
-  (h.isoOn a m).mono fun _ i => .of (i.flat (cone_convexHull A) le_rfl p) (image_mono (sub_co A))
-
 end HadamardCones

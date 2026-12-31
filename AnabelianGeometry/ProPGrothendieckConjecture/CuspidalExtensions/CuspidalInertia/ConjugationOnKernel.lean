@@ -105,15 +105,6 @@ def IntertwinesKernelConj (J : Subgroup B') (α : P → P') : Prop := ∀ e, A.N
 def IsNormalisedCuspidalIso (α : P ≃* P') : Prop := Continuous α ∧ Continuous α.symm ∧ (∀ q, A'.φ (α q) = A.φ q) ∧
   (∀ k t, IsConj (A'.N.S.c k (ofAdd t)) (α (A.N.S.c k (ofAdd t)))) ∧
   ∀ t, α (A.N.S.c (Fin.last n) (ofAdd t)) = A'.N.S.c (Fin.last n) (ofAdd t)
-theorem conjEquivariant_conj_of_phi_eq_one (J : Subgroup B') (α : P → P') (h : IntertwinesKernelConj A A' J α) (k : P') (hk : A'.φ k = 1) :
-    IntertwinesKernelConj A A' J fun q => k * α q * k⁻¹ := by
-  intro e he
-  obtain ⟨e', h1, h2, h3⟩ := h e he
-  refine ⟨A'.N.j k * e' * A'.N.j k⁻¹, by simp [Mx_proj_comp_j, h1], by simp [A'.fj, hk, h2], fun q => ?_⟩
-  rw [map_mul (KernelConj A'.N), map_mul (KernelConj A'.N), kernelConj_j_eq_conj, kernelConj_j_eq_conj]
-  beta_reduce
-  rw [← h3]
-  simp [mul_assoc]
 theorem conjEquivariant_iff_exists_lift (J : Subgroup B') (α : P → P') : IntertwinesKernelConj A A' J α ↔ ∀ e, A.N.π e ∈ J → ∃ e', A'.N.π e' = id (A.N.π e) ∧ A'.f e' = A.f e ∧
     ∀ q s, e * A.N.j q * e⁻¹ = A.N.j s → e' * A'.N.j (α q) * e'⁻¹ = A'.N.j (α s) := by
   refine forall_congr' fun e => imp_congr_right fun _ => exists_congr fun e' => and_congr_right fun _ => and_congr_right fun _ => ?_
@@ -125,40 +116,4 @@ theorem conjEquivariant_iff_exists_lift (J : Subgroup B') (α : P → P') : Inte
     apply A'.N.inj
     rw [j_kernelConj]
     exact h _ _ (j_kernelConj _ _ _).symm
-theorem exists_conj_normalised_of_ev [Pf P] [Pf P'] (J : Subgroup B') (α : P ≃ₜ* P') (h : IsAddedCuspEquivariantIso A A' id J α) :
-    ∃ (k : P') (β : P ≃* P'), A'.φ k = 1 ∧ (∀ q, α q = k * β q * k⁻¹) ∧ IsNormalisedCuspidalIso A A' β ∧ IntertwinesKernelConj A A' J β := by
-  obtain ⟨h1, h2, ⟨k, h3, h4⟩, h5⟩ := h
-  have hc : Continuous (α.toMulEquiv.trans (MulAut.conj k⁻¹)) := by
-    change Continuous fun x => k⁻¹ * α x * k⁻¹⁻¹
-    fun_prop
-  refine ⟨k, α.toMulEquiv.trans (MulAut.conj k⁻¹), h3, fun q => ?_, ⟨hc, ?_, fun q => ?_, fun i t => ?_, fun t => ?_⟩, ?_⟩
-  · change α q = k * (k⁻¹ * α q * k⁻¹⁻¹) * k⁻¹
-    group
-  · change Continuous fun x => α.symm (k⁻¹⁻¹ * x * k⁻¹)
-    fun_prop
-  · change A'.φ (k⁻¹ * α q * k⁻¹⁻¹) = _
-    simp [h3, h1]
-  · refine isConj_map_ofAdd_of_isConj_one (α.toMulEquiv.trans (MulAut.conj k⁻¹)).toMonoidHom hc _ _ ?_ t
-    exact (h2 i).trans (isConj_iff.2 ⟨k⁻¹, rfl⟩)
-  · have := map_ofAdd_eq_ofAdd_mul_of_map_one (α.toMulEquiv.trans (MulAut.conj k⁻¹)).toMonoidHom hc (A.N.S.c (Fin.last n)) (A'.N.S.c (Fin.last n)) 1 (by
-      change k⁻¹ * α _ * k⁻¹⁻¹ = _
-      rw [h4]; group) t
-    rwa [one_mul] at this
-  · exact conjEquivariant_conj_of_phi_eq_one A A' J α ((conjEquivariant_iff_exists_lift A A' J α).2 h5) k⁻¹ (by simp [h3])
-theorem key_exists_kernelConj_mul_inv_eq_conj (hCU : HyperbolicSurfaceCuspLemma) [Pf P'] (h : 2 < 2 * g + n) (J : Subgroup B') (β : P ≃* P') (hN : IsNormalisedCuspidalIso A A' β) (hE : IntertwinesKernelConj A A' J β)
-    (e : E') (e' : E'') (he : e ∈ LastCuspNormalisingLifts A) (he' : e' ∈ LastCuspNormalisingLifts A') (hp : A.N.π e = A'.N.π e') (hJ : A.N.π e ∈ J) :
-    ∃ t, KernelConj A'.N e' * (MulAut.congr β (KernelConj A.N e))⁻¹ = MulAut.conj (A'.N.S.c (Fin.last n) (ofAdd t)) := by
-  obtain ⟨d, h1, -, h3⟩ := hE e hJ
-  obtain ⟨q, hq⟩ := (A'.N.ex (e' * d⁻¹)).1 (by simp [h1, hp])
-  have hd : MulAut.congr β (KernelConj A.N e) = KernelConj A'.N d := by
-    ext x
-    obtain ⟨y, rfl⟩ := β.surjective x
-    rw [h3]; simp
-  have h4 : KernelConj A'.N e' * (KernelConj A'.N d)⁻¹ = MulAut.conj q := by rw [← kernelConj_j_eq_conj A'.N, hq]; simp
-  have h5 : ∀ x, KernelConj A'.N e' x = q * KernelConj A'.N d x * q⁻¹ := fun x => by
-    rw [mul_inv_eq_iff_eq_mul.1 h4]; rfl
-  have h6 := h5 (β (A.N.S.c (Fin.last n) (ofAdd (((χ (M.π (r (A.N.π e))))⁻¹ : ℤ_[p]ˣ) : ℤ_[p]))))
-  rw [h3, he.2, hN.2.2.2.2, hN.2.2.2.2, he'.2, ← hp, Units.mul_inv] at h6
-  obtain ⟨t, ht⟩ := ((hCU p g (n + 1) P' A'.N.S (by omega)).2.2 (Fin.last n)).2.1 q (mul_inv_eq_iff_eq_mul.1 h6.symm)
-  exact ⟨toAdd t, by rw [hd, h4, ht]; rfl⟩
 end ProPGrothendieck.CuspidalExtension

@@ -24,12 +24,6 @@ theorem exists_trace_functionals_fixed_field : ∀ H : Subgroup G, IsOpen (H : S
     fun j => ⟨(hl j).1, (hl j).2.1, (hl j).2.2.1, (hl j).2.2.2.1, (hl j).2.2.2.2.1,
       fun σ _ x hx => (hl j).2.2.2.2.2 σ x hx⟩
 
-theorem R_of_Ev (hT : openSubgroupLatticeActionStatement S) (hEv : specializationProps S) : gaussFieldCharacterEstimate S :=
-  gaussFieldCharacterEstimate_of_inputs S hT hEv (existsNormPreservingPoint_thm S) (fixedFieldClosedFinite_thm S) (exists_trace_functionals_fixed_field S)
-
-theorem gaussFieldCharacterEstimate_of_tateCondition (hT : openSubgroupLatticeActionStatement S) : gaussFieldCharacterEstimate S :=
-  R_of_Ev S hT (specializationProps_thm S)
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.R

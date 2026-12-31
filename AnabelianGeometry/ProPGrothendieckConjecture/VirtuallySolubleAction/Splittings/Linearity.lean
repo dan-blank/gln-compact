@@ -79,5 +79,4 @@ theorem splittingsLinearSymmetric_of_uniqueness (cx : SplittingsReadOnFiniteRegu
         rw [k.1, k.2.1, k'.1, k'.2.1]
         exact r _ _ rfl rfl _ _ _ _ _ (sA _ (c1 c)) (sC _ (c2 c)) (sD _ (c3 c)) (sC' _ (c2 c)) (sD' _ (c3 c)) (t _ _ rfl rfl) (t' _ _ rfl rfl))
   exact ⟨ev_mono₃ this fun N t => holdsOffThinSubset_mono t fun _ _ _ k ψ χ e e' => (k ψ χ e e').1, ev_mono₃ this fun N t => holdsOffThinSubset_mono t fun _ _ _ k ψ χ e e' => (k ψ χ e e').2⟩
-theorem splittingsLinearSymmetric_of_splittingSymmetries (_ : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (cx : SplittingsReadOnFiniteRegularForms) (ft : FT) : SplittingsLinearSymmetric := splittingsLinearSymmetric_of_uniqueness cx ft
 end ProPGrothendieck.VirtuallySolubleAction

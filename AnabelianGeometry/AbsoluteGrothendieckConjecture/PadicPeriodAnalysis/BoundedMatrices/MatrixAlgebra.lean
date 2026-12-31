@@ -106,8 +106,6 @@ instance instAddCommGroupNullColMatrix : AddCommGroup (nullColMatrix S I) :=
 @[simp] theorem nullColMatrix_val_neg (a : nullColMatrix S I) : (-a).1 = -a.1 := rfl
 @[simp] theorem nullColMatrix_val_sub (a b : nullColMatrix S I) : (a - b).1 = a.1 - b.1 := rfl
 
-theorem nullColMatrix_ext {a b : nullColMatrix S I} (h : a.1 = b.1) : a = b := Subtype.ext h
-
 end Basic
 
 section Ultra

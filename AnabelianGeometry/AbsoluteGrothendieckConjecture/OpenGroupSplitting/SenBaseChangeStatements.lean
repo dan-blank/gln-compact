@@ -20,8 +20,6 @@ def IntertwinesAlong₂ {h h' : ℕ} (act : OpenInertiaAction p h) (act' : OpenI
   IsOpen (H : Set (padicInertiaSubgroup p)) ∧ ∀ τ ∈ H, τ ∈ act.G ∧ κ τ ∈ act'.G ∧
     ∀ a : padicRationalSpace p h, act' (κ τ) (vM p M a) = vM p M (act τ a)
 
-def ConjugationExists : Prop := ∀ σ0 : padicAbsGaloisGroup p, ∃ κ : padicInertiaSubgroup p ≃* padicInertiaSubgroup p, IsConjugationBy p σ0 κ
-
 def DerivationBaseChangeCompat : Prop := 3 ≤ p → ∀ (d e d' e' : ℕ) (act : OpenInertiaAction p (d + 1 + e)) (act' : OpenInertiaAction p (d' + 1 + e'))
     (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])) (up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
     (c' : Fin (d' + 1) → (padicRationalSpace p (d' + 1 + e') →+ ℂ_[p]))
@@ -55,14 +53,5 @@ def SenCommutesTwistedEquivariantMap : Prop := 3 ≤ p → ∀ (d e d' e' : ℕ)
         isLogHodgeTateDecomposition p d' e' c' up' th' u' →
         Φ.map (senDerivation₂ p d' e' c' th') + T0' * Φ = Φ * T0.map (twistedSubstitutionCp p σ0 M)
 
-def DeterminantStatement : Prop := 3 ≤ p → ∀ (d e : ℕ) (act : OpenInertiaAction p (d + 1 + e))
-    (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])) (up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])),
-    openActionHodgeTateData p d e act c up → ∀ (R : ℕ) (H0 H1 H0' H1' : Subgroup (padicInertiaSubgroup p))
-      (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e)))
-      (T0 : Matrix (Fin R) (Fin R) (padicComplexPowerSeries p (d + 1 + e)))
-      (T1 : Matrix (Fin 1) (Fin 1) (padicComplexPowerSeries p (d + 1 + e))) (n1 n1' : ℕ) (c1 c1' : ℝ),
-    isSenOperatorOnSeries p d e act c up H0 H1 U T0 n1 c1 →
-    isSenOperatorOnSeries p d e act c up H0' H1' (fun σ => Matrix.of fun _ _ : Fin 1 => (U σ).det) T1 n1' c1' →
-    T1 0 0 = T0.trace
 end
 end AbsoluteGrothendieck.SenSplittingMarkedGroup

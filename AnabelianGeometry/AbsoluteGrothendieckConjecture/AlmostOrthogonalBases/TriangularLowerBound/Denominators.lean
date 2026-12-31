@@ -1,4 +1,7 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.TriangularLowerBound.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlmostOrthogonalBases.ConnectionBounds.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.ConnectionEigenvectors.Eigenvectors
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenModuleBundle.ConnectionBound.RestrictedConnection
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.MultiplicativeFormalGroup.Derivation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Invariants.KummerSpectralNormMultiplicative
 
 namespace AbsoluteGrothendieck.UniformSenBounds.Core
@@ -103,54 +106,6 @@ theorem weighted_downward_induction_bound (hN : W4Norm S) {n k : ℕ} (K c M s :
           _ = c * (a * a ^ (m - 1) * M') := by ring
       exact le_of_mul_le_mul_left (hcg.trans hBle) hc
   exact fun i => key _ i rfl
-
-def triangularCoeffDenom (dA : S.Ainf →+ S.Ainf) (e : S.Ainf) {k : ℕ} (g d : Fin k → S.Ainf)
-    (cc : Fin k → Fin k → S.Ainf) (i : Fin k) : S.Ainf :=
-  (∏ l, d l) * (dA (g i) + e * g i) +
-    ∑ j ∈ univ.filter (fun j => i < j), g j * ((∏ l ∈ univ.erase j, d l) * cc j i)
-
-theorem expand_triangularCoeffDenom {q k : ℕ} (Φ : (Fin q → S.Ainf) →+ (Fin q → S.Ainf)) (dA : S.Ainf →+ S.Ainf)
-    (b : Fin k → Fin q → S.Ainf) (cc : Fin k → Fin k → S.Ainf) (d : Fin k → S.Ainf) (e0 e : S.Ainf)
-    (g : Fin k → S.Ainf)
-    (hL : ∀ j, Φ (g j • b j) = dA (g j) • b j + g j • Φ (b j))
-    (hΦ : ∀ j, d j • (Φ (b j) - e0 • b j) = ∑ i ∈ univ.filter (fun i => i < j), cc j i • b i) :
-    (∏ l, d l) • (Φ (∑ j, g j • b j) - e • ∑ j, g j • b j) =
-      ∑ i, triangularCoeffDenom dA (e0 - e) g d cc i • b i := by
-  have hu : Φ (∑ j, g j • b j) = ∑ j, (dA (g j) • b j + g j • Φ (b j)) := by
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun j _ => hL j
-  rw [hu]
-  funext x
-  have hdx : ∀ j, d j * (Φ (b j) x - e0 * b j x) =
-      ∑ i ∈ univ.filter (fun i => i < j), cc j i * b i x := by
-    intro j
-    have := congrFun (hΦ j) x
-    simpa only [Pi.smul_apply, Pi.sub_apply, Finset.sum_apply, smul_eq_mul] using this
-  have hP : ∀ j, (∏ l, d l) = d j * ∏ l ∈ univ.erase j, d l := fun j =>
-    (Finset.mul_prod_erase univ d (Finset.mem_univ j)).symm
-  simp only [Pi.smul_apply, Pi.sub_apply, Finset.sum_apply, Pi.add_apply, smul_eq_mul]
-  have hm : e * ∑ j, g j * b j x = ∑ j, e * (g j * b j x) := by rw [Finset.mul_sum]
-  have h1 : (∏ l, d l) * (∑ j, (dA (g j) * b j x + g j * Φ (b j) x) - e * ∑ j, g j * b j x) =
-      ∑ j, ((∏ l, d l) * (dA (g j) + (e0 - e) * g j) * b j x +
-        g j * (∏ l ∈ univ.erase j, d l) * (d j * (Φ (b j) x - e0 * b j x))) := by
-    rw [hm, ← Finset.sum_sub_distrib, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hP j]
-    ring
-  rw [h1]
-  simp only [hdx]
-  have hswap : ∑ j, g j * (∏ l ∈ univ.erase j, d l) *
-        ∑ i ∈ univ.filter (fun i => i < j), cc j i * b i x =
-      ∑ i, (∑ j ∈ univ.filter (fun j => i < j), g j * ((∏ l ∈ univ.erase j, d l) * cc j i)) *
-        b i x := by
-    simp only [Finset.sum_filter, Finset.mul_sum, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    split_ifs <;> ring
-  rw [Finset.sum_add_distrib, hswap, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [triangularCoeffDenom]
-  ring
 
 end
 

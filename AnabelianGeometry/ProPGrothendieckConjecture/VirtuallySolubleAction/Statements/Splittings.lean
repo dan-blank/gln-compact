@@ -17,5 +17,4 @@ def IsSpecialisingIdealTower : Prop := ∀ U ≤ U₀, O ≤ U → IsIdealFamily
 end
 def I4 : Prop := ForAllLayersUnderHypothesis fun p _ _ _ _ G U₀ => ∀ O ≤ U₀, IsOpenCharacteristicSubgroup O → (∀ I : Fa p O, IsIdealFamily G I → (∀ k : O →* O, ⇑k ∈ rs (U₀.map MulAut.conj) O → ∀ ψ : Pt p O, Continuous ψ → ∀ c ∈ I ψ, c ∘ k ∈ I (ψ.comp k)) → ∃ M, M O = I ∧ IsSpecialisingIdealTower G U₀ O M) ∧
   ∀ M M', IsSpecialisingIdealTower (p := p) G U₀ O M → (IsSpecialisingIdealTower G U₀ O M' → M O = M' O → ∀ U ≤ U₀, O ≤ U → M U = M' U) ∧ ∃ m, ∀ U ≤ U₀, O ≤ U → HoldsOffThinSet fun ψ => Module.finrank ℂ_[p] (M U ψ) = m * U.relIndex U₀ + 1
-def OfI : Prop := BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ GenericSplittingDichotomy ∧ StableFamilyInclusion → SplittingFromCoveringToBlocks ∧ (SplittingsReadOnFiniteRegularForms → FT → SplittingsLinearSymmetric) ∧ (SplittingsLinearSymmetric → I1) ∧ (SplittingsReadOnFiniteRegularForms → FT → SplittingsLinearSymmetric → SplittingFromCoveringToBlocks → I2) ∧ (I2 → I4) ∧ (I1 → I4 → I3)
 end ProPGrothendieck.VirtuallySolubleAction

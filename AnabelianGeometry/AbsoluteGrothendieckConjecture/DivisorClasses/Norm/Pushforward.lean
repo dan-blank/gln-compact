@@ -120,12 +120,5 @@ theorem ps_rep_push (a : X.F →ₐ[k] Z.F) {x : J Z} {D : Dv k Z.F} (h : Rep x 
     Rep (push a.toRingHom x) (Finsupp.mapDomain (ps_b a) D) :=
   ps_isPush a x D _ h ((ps_push_iff a D _).2 rfl)
 
-omit [IsAlgClosed k] in
-theorem ps_rep_eq {x y : J X} {D E : Dv k X.F} (hx : Rep x D) (hy : Rep y E) (e : D = E) : x = y := by
-  subst e
-  obtain ⟨_, rfl⟩ := hx
-  obtain ⟨_, rfl⟩ := hy
-  rfl
-
 end
 end AbsoluteGrothendieck.CurvePicardCorrespondences

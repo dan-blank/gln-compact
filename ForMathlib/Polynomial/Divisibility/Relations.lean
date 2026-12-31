@@ -11,17 +11,6 @@ theorem MvPolynomial.totalDegree_pderiv_lt {R σ : Type*} [CommSemiring R] {i : 
   rw [totalDegree, degree_eq]
   simpa [Finsupp.sum_add_index'] using degree_le
 
-theorem MvPolynomial.exists_fin_forall_aeval_eq_zero {k τ ι : Type*} [Field k] [Finite τ]
-    (p : ι → MvPolynomial τ k) (L : Type*) [CommRing L] [Algebra k L] : ∃ (n : ℕ) (j : Fin n → ι),
-      ∀ x : τ → L, (∀ i, aeval x (p (j i)) = 0) → ∀ i, aeval x (p i) = 0 := by
-  obtain ⟨s, subset, span_eq⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (Set.range p)).1
-    (IsNoetherian.noetherian (Ideal.span (Set.range p)))
-  choose j hj using fun i => subset (s.equivFin.symm i).2
-  refine ⟨_, j, fun x zero i => ?_⟩
-  have le : Ideal.span (s : Set (MvPolynomial τ k)) ≤ RingHom.ker (aeval x) :=
-    Ideal.span_le.2 fun q hq => by simpa [hj] using zero (s.equivFin ⟨q, hq⟩)
-  exact le (span_eq.le (Ideal.subset_span ⟨i, rfl⟩))
-
 namespace MvPolynomial
 
 variable {σ R S : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
@@ -72,14 +61,6 @@ theorem aeval_eq_zero_iff_dvd {x : ι → A} {e : Option τ ≃ ι}
       aeval_rename, x_eq]
   rw [← value, (hQ.map φ).eval₂_eq_zero_iff_dvd hx ((value Q).trans root), map_dvd_iff]
 
-theorem exists_prime_forall_aeval_eq_zero_iff_dvd {x : ι → A}
-    (dependent : ¬ AlgebraicIndependent R x) (e : Option τ ≃ ι)
-    (hx : AlgebraicIndependent R (x ∘ e ∘ some)) :
-    ∃ Q : MvPolynomial ι R, Prime Q ∧ ∀ P, aeval x P = 0 ↔ Q ∣ P := by
-  obtain ⟨Q, root, prime⟩ := (RingHom.ker_isPrime (aeval (R := R) x)).exists_mem_prime_of_ne_bot
-    (mt algebraicIndependent_iff_ker_eq_bot.2 dependent)
-  exact ⟨Q, prime, hx.aeval_eq_zero_iff_dvd prime.irreducible root⟩
-
 omit [UniqueFactorizationMonoid R] [IsDomain A] in
 theorem aeval_pderiv_ne_zero [CharZero R] {y : τ → A} (hy : AlgebraicIndependent R y) {θ : A}
     {Q : MvPolynomial (Option τ) R} (ne : Q ≠ 0)
@@ -95,18 +76,3 @@ theorem aeval_pderiv_ne_zero [CharZero R] {y : τ → A} (hy : AlgebraicIndepend
   exact pos.ne' (Polynomial.derivative_eq_zero.1 (Polynomial.dvd_derivative_iff.1 dvd))
 
 end AlgebraicIndependent
-
-theorem Polynomial.irreducible_X_pow_sub_C_of_squarefree {R : Type*} [CommRing R] [IsDomain R]
-    [UniqueFactorizationMonoid R] {a : R} (squarefree : Squarefree a) (ha : ¬IsUnit a) {N : ℕ}
-    (hN : 0 < N) : Irreducible (X ^ N - C a) := by
-  obtain ⟨p, hp, p_dvd⟩ := WfDvdMonoid.exists_irreducible_factor ha squarefree.ne_zero
-  have monic : (X ^ N - C a).Monic := monic_X_pow_sub_C a hN.ne'
-  have degree_eq : (X ^ N - C a : Polynomial R).degree = N := degree_X_pow_sub_C hN a
-  refine irreducible_of_eisenstein_criterion
-    ((Ideal.span_singleton_prime hp.ne_zero).2 hp.prime) ?_ (fun n hn ↦ ?_) ?_ ?_ monic.isPrimitive
-  · simpa [monic.leadingCoeff, Ideal.mem_span_singleton] using hp.not_dvd_one
-  · have n_lt : n < N := mod_cast hn.trans_eq degree_eq
-    simp [n_lt.ne, coeff_C, Ideal.mem_span_singleton, apply_ite, p_dvd]
-  · rwa [degree_eq, Nat.cast_pos]
-  · have simple : ¬p ^ 2 ∣ a := fun dvd ↦ hp.not_isUnit (squarefree p (by rwa [← sq]))
-    simpa [hN.ne, Ideal.span_singleton_pow, Ideal.mem_span_singleton] using simple

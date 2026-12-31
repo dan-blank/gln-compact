@@ -34,10 +34,6 @@ def H : ℝ := hgt fr.lam + 1
 
 end Frame
 
-def yc {Om : Type*} [Field Om] {V : WeierstrassCurve.Affine Om} : V.Point → Om
-  | .zero => 0
-  | .some _ y _ => y
-
 def TwoTorsionField (W : WeierstrassCurve K) : IntermediateField K (AlgebraicClosure K) :=
   IntermediateField.adjoin K (W.twoTorsionPolynomial.toPoly.rootSet (AlgebraicClosure K))
 

@@ -80,10 +80,6 @@ theorem signedTranslation_smul (l : Fin (g + g) → ℤ) (c : ℂ) (F : (Fin (g 
     signedTranslation l (c • F) = c • signedTranslation l F := by
   unfold signedTranslation; rw [translate_smul₂, smul_comm]
 
-theorem signedTranslation_zero_function (l : Fin (g + g) → ℤ) :
-    signedTranslation l (0 : (Fin (g + g) → ℝ) → ℂ) = 0 := by
-  unfold signedTranslation; rw [translate_zero_function, smul_zero]
-
 theorem signedTranslation_add_even_smul {m : ℕ} (hm : Even m) {H : (Fin (g + g) → ℝ) → ℂ}
     (hper : ∀ k, tr (zr (m • k)) H = H) (l k : Fin (g + g) → ℤ) :
     signedTranslation (l + m • k) H = signedTranslation l H := by

@@ -42,10 +42,6 @@ theorem mem_ball_log (y : S) : y ∈ v.ball K (log (v y)) := le_exp_log _
 theorem log_le_of_mem_ball (ha : v a ≠ 0) (mem : a ∈ v.ball K c) : log (v a) ≤ c :=
   (log_le_iff_le_exp (by positivity)).2 mem
 
-theorem exp_le_of_forall_mem_ball {b : ℝ} (le : ∀ c, y ∈ v.ball K c → b ≤ c) : exp b ≤ v y := by
-  have ne : v y ≠ 0 := fun zero ↦ by linarith [le (b - 1) (mem_ball_of_map_eq_zero zero)]
-  exact (le_log_iff_exp_le (by positivity)).1 (le _ (mem_ball_log y))
-
 theorem mem_ball_sub_log_of_mul_mem (ha : v a ≠ 0) (mem : a * y ∈ v.ball K c) :
     y ∈ v.ball K (c - log (v a)) := by
   rwa [mem_ball, exp_sub, exp_log (by positivity), le_div_iff₀' (by positivity),

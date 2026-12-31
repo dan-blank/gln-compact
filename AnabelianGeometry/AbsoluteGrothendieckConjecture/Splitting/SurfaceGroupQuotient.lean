@@ -11,8 +11,6 @@ noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
 theorem invariantRankDivisibleByIndex_holds : UniformWeightSurfaceGroups.InvariantRankDivisibleByIndex p := SurfaceGroupFreeCover.ranksOfTower_holds p (towerProperty_holds₇ p)
-theorem w96_Elv : Elv_Cut p := w96_Elv_of p (invariantRankDivisibleByIndex_holds p) (SurfaceGroupFreeCover.w97_Act p)
-theorem splittingAnyWeights_holds : SplittingAssembly.SplittingAnyWeights p := splittingAnyWeights_of_rank_of_action p (invariantRankDivisibleByIndex_holds p) (SurfaceGroupFreeCover.w97_Act p)
 theorem splittingProperty_holds₂ : UniformWeightSurfaceGroups.SplittingProperty p := splittingProperty_of_rank_of_action p (invariantRankDivisibleByIndex_holds p) (SurfaceGroupFreeCover.w97_Act p)
 theorem demushkin_allQuotientsSurfaceGroups_of_freeQuotient (h : UniformWeights.FreeQuotientIsSurfaceGroup p) : UniformWeights.DemushkinAllQuotientsSurfaceGroups p :=
   SurfaceGroupFreeCover.demushkin_allQuotientsSurfaceGroups_of_splittingProperty p (open_subgroup_inherits_hypotheses p) (weight_set_symmetric p) (towerProperty_holds₇ p) (splittingProperty_holds₂ p) h

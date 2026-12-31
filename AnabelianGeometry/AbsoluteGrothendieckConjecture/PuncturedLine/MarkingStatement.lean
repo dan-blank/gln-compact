@@ -28,15 +28,6 @@ def MarkingProperty : Prop := ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) 
     Cardinal.mk K ≤ Cardinal.continuum → Function.Injective y → Grp K y π → Sys ζ →
     ∃ ν : Fin (m + 1) → Geo K Ω, AreCanonicalGenerators K y ζ ν ∧
       ProfiniteSurfaceGroupLocal.PreAll (g := 0) Fin.elim0 Fin.elim0 (fun c : Fin (m + 1) => π (ν c))
-def LineGroupMarkedForRootsOfUnity : Prop := ∀ (k : Type) [Field k] [CharZero k] (Ω : Type) [Field Ω] [Algebra k Ω] [Algebra (RatFunc k) Ω] [IsScalarTower k (RatFunc k) Ω]
-    [IsAlgClosure (RatFunc k) Ω] (ι : Kb k →+* Ω)
-    (m : ℕ) (y : Fin (m + 2) → k) (ε : ℕ+ → Kb k), Cardinal.mk k ≤ Cardinal.continuum → Function.Injective y →
-    IsEmbeddingOverBase k ι → Eps ε →
-    ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
-      (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (pr : E →* AbsGaloisGroup₂ k)
-      (x : Fin (m + 3) → E) (π : (Ω ≃ₐ[RatFunc k] Ω) →* E), IsMarkedUnramifiedLineGroup pr ε x y ι π ∧
-      Continuous pr ∧ Function.Surjective pr ∧ Pre0 pr.ker x ∧ IsCyclotomicMarking pr x
-
 def Root_Cut : Prop := ∀ (R : Type) [CommRing R] [Algebra ℂ R] (G : Type) [Group G] (ρ : G →* (R ≃ₐ[ℂ] R)) (x : R)
     (D : Finset ℂ) (d κ : ℂ) (g : G) (M : ℕ+) (r : R), CurveFundamentalGroupGenerators.Setup ρ x D → CurveFundamentalGroupGenerators.Loop ρ x d g → κ ≠ 0 →
     r ^ (M : ℕ) = κ • (x - algebraMap ℂ R d) → ρ g r = eC M • r

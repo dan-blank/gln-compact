@@ -67,10 +67,6 @@ theorem vectorGaussNorm_le_of_forall_le₄ {r b : ℝ} {w : Fin n → MvPowerSer
     (h : ∀ i, polyradiusGaussNorm (fun _ : Fin g => r) (w i) ≤ b) : vectorGaussNorm r w ≤ b :=
   Real.iSup_le h hb
 
-theorem vnorm_le_iff {r b : ℝ} {w : Fin n → MvPowerSeries (Fin g) C'} (hb : 0 ≤ b) :
-    vectorGaussNorm r w ≤ b ↔ ∀ i, polyradiusGaussNorm (fun _ : Fin g => r) (w i) ≤ b :=
-  ⟨fun h i => (gauss_le_vnorm r w i).trans h, vectorGaussNorm_le_of_forall_le₄ hb⟩
-
 theorem vnorm_zero (r : ℝ) : vectorGaussNorm r (0 : Fin n → MvPowerSeries (Fin g) C') = 0 :=
   le_antisymm (vectorGaussNorm_le_of_forall_le₄ le_rfl fun i => by
     rw [Pi.zero_apply, polyradiusGaussNorm, MvPowerSeries.gaussNorm_zero _ _ norm_zero])
@@ -258,10 +254,6 @@ def sectionSubmodule (e : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin g) C')) (r 
   zero_mem' := sec_zero_mem e r
   smul_mem' := fun a _ hw => sec_csmul_mem a hw
 
-theorem mem_secSub {e : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin g) C')} {r : ℝ}
-    {w : Fin n → MvPowerSeries (Fin g) C'} : w ∈ sectionSubmodule e r ↔ w ∈ idempotentBundleSections e r :=
-  Iff.rfl
-
 def normedSections (e : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin g) C')) {r : ℝ} (_hr : 0 < r) :
     Type _ :=
   sectionSubmodule e r
@@ -308,9 +300,6 @@ def normedSections.vecLinearMap : normedSections e hr →ₗ[C'] (Fin n → MvPo
   (sectionSubmodule e r).subtype
 
 @[simp] theorem normedSections.vecLinearMap_apply (w : normedSections e hr) : normedSections.vecLinearMap w = w.vec := rfl
-
-@[simp] theorem normedSections.vec_nsmul (k : ℕ) (w : normedSections e hr) : (k • w).vec = k • w.vec :=
-  map_nsmul (normedSections.vecLinearMap (e := e) (hr := hr)) k w
 
 @[simp] theorem normedSections.vec_sum {ι : Type*} (s : Finset ι) (f : ι → normedSections e hr) :
     (∑ i ∈ s, f i).vec = ∑ i ∈ s, (f i).vec :=
@@ -446,10 +435,6 @@ def sectionsOfGrowthLe (B : polydiscConnectionBundle p C' g act d) (x : C') (t r
     Set (Fin B.n → MvPowerSeries (Fin g) C') :=
   {w | w ∈ idempotentBundleSections (B.e r) r ∧ ∀ s : ℝ, t < s → ∃ K : ℝ, ∀ k : ℕ,
     vectorGaussNorm r ((shiftedConnection B x)^[k] w) ≤ K * s ^ k}
-
-theorem slowGrowthSections_eq_sectionsOfGrowthLe (B : polydiscConnectionBundle p C' g act d) (x : C') (r : ℝ) :
-    slowGrowthSections B x r = sectionsOfGrowthLe B x p r :=
-  rfl
 
 theorem sectionsOfGrowthLe_mono (B : polydiscConnectionBundle p C' g act d) (x : C') {t t' : ℝ} (h : t ≤ t') (r : ℝ) :
     sectionsOfGrowthLe B x t r ⊆ sectionsOfGrowthLe B x t' r :=

@@ -141,9 +141,6 @@ lemma two_pow_degree_le_weightedMonomialCount {P R : Type} [CommRing R] (Q : MvP
     (2 : ℝ) ^ β.degree ≤ weightedMonomialCount Q :=
   Finset.single_le_sum (f := fun β : P →₀ ℕ => (2 : ℝ) ^ β.degree) (fun _ _ => by positivity) hβ
 
-lemma weightedMonomialCount_X_le {P R : Type} [CommRing R] (u : P) : weightedMonomialCount (X u : MvPolynomial P R) ≤ 2 := by
-  rw [X]; refine (weightedMonomialCount_monomial_le _ _).trans ?_; simp
-
 lemma weightedMonomialCount_C_le {P R : Type} [CommRing R] (c : R) : weightedMonomialCount (C c : MvPolynomial P R) ≤ 1 := by
   rw [C_apply]; refine (weightedMonomialCount_monomial_le _ _).trans ?_; simp
 

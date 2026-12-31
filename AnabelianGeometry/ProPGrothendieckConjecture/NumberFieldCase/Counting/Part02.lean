@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.NumberFieldCase.Counting.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Assembly.Reciprocity
+import AnabelianGeometry.ProPGrothendieckConjecture.NumberFieldCase.WeightVectors
 
 noncomputable section
 namespace ProPGrothendieck.NumberFieldCase₂.H
@@ -46,52 +47,5 @@ theorem exists_eq_one_add_mul_of_cube_dvd_pow_sub_one [IsIntegrallyClosed R] {u 
   refine ⟨t, e, fun w m o => ?_⟩
   rw [e, ← sub_one_pow_mul_prod_geom_sum z] at h
   exact (Ideal.IsPrime.prod_mem_iff.1 (mul_left_cancel₀ (pow_ne_zero l p0) h ▸ w.mul_mem_right _ o)).imp fun _ a => ⟨mem_range.1 a.1, a.2⟩
-theorem pow_dvd_sub_one_mul_of_pow_succ_dvd {t : R} {M : ℕ} (h : (l : R) ^ (M + 1) ∣ (1 + (ζ - 1) * t) ^ l - 1) (o : ∀ w : Ideal R, w.IsMaximal → (l : R) ∈ w → t ∈ w) : (l : R) ^ M ∣ (ζ - 1) * t := by
-  have p0 := sub_ne_zero.2 (z.ne_one hl.out.one_lt)
-  obtain ⟨b, e, -⟩ := exists_mul_sub_one_eq_sub_one_pow_mul z
-  obtain ⟨c, h⟩ := h
-  rw [← sub_one_pow_mul_prod_geom_sum z, ← mul_prod_erase _ _ (mem_range.2 hl.out.pos), sum_range_zero, sub_zero] at h
-  refine IsCoprime.dvd_of_dvd_mul_right (IsCoprime.pow_left (IsCoprime.prod_right fun j a => by_contra fun n => ?_)) ⟨b * c, mul_left_cancel₀ (pow_ne_zero l p0) (by linear_combination (ζ - 1) * h + (l ^ M * c) * e)⟩
-  obtain ⟨w, m, s⟩ := Ideal.exists_le_maximal _ (mt (Ideal.sup_eq_top_iff_isCoprime _ _).1 n)
-  have a1 := s (Ideal.mem_sup_left (Ideal.mem_span_singleton_self _))
-  have := dvd_of_geom_sum_mem_prime z m.isPrime a1 (by simpa using w.sub_mem (o w m a1) (s (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))))
-  exact (mem_erase.1 a).1 (Nat.eq_zero_of_dvd_of_lt this (mem_range.1 (mem_erase.1 a).2))
 end
-theorem finite_maximal_ideals_containing_prime (l : ℕ) [Fact l.Prime] (K : Type) [Field K] [NumberField K] : {v : Ideal (𝓞 K) | v.IsMaximal ∧ (l : 𝓞 K) ∈ v}.Finite :=
-  (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {(l : 𝓞 K)})).finite_toSet.subset fun v o => (mem_normalizedFactors_iff_isMaximal_and_le (by simpa using (Fact.out : l.Prime).ne_zero)).2 ⟨o.1, (Ideal.span_singleton_le_iff_mem _).2 o.2⟩
-theorem rootsOfUnityInQuotientBound_holds : RootsOfUnityInQuotientBound := by
-  intro l hl K _ _ _ ⟨ζ, z⟩ M hM
-  obtain ⟨M, rfl⟩ : ∃ m, M = m + 3 := ⟨M - 3, by have := hl.out.pos; omega⟩
-  have z' := z.toInteger_isPrimitiveRoot
-  generalize z.toInteger = ξ at z'
-  obtain ⟨-, -, b, e⟩ := exists_mul_sub_one_eq_sub_one_pow_mul z'
-  have := (finite_maximal_ideals_containing_prime l K).to_subtype
-  have l0 : Ideal.span {(l : 𝓞 K)} ≠ ⊥ := by simpa using hl.out.ne_zero
-  have := Ideal.finiteQuotientOfFreeOfNeBot _ l0
-  have d : ∀ x : {x : 𝓞 K ⧸ Ideal.span {(l : 𝓞 K) ^ (M + 3)} | x ^ l = 1}, (l : 𝓞 K) ^ (M + 3) ∣ x.1.out ^ l - 1 := fun x =>
-    Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 (by rw [map_pow, Ideal.Quotient.mk_out, map_one]; exact x.2))
-  choose t t1 j j1 j2 using fun x => exists_eq_one_add_mul_of_cube_dvd_pow_sub_one z' ((pow_dvd_pow _ le_add_self).trans (d x))
-  let J := fun x (v : {v : Ideal (𝓞 K) | v.IsMaximal ∧ (l : 𝓞 K) ∈ v}) => (⟨_, j1 x v v.2.1.isPrime v.2.2⟩ : Fin l)
-  have k : ∀ x y, J x = J y → (l : 𝓞 K) ^ (M + 2) ∣ x.1.out - y.1.out := fun x y h => by
-    obtain ⟨c, hc⟩ := d y
-    have y1 : y.1.out ^ (l - 1) * y.1.out = y.1.out ^ l := pow_sub_one_mul hl.out.ne_zero _
-    have q : 1 + (ξ - 1) * ((t x - t y) * y.1.out ^ (l - 1) + l * (b * l ^ (M + 1) * c)) = x.1.out * y.1.out ^ (l - 1) := by
-      linear_combination -(y.1.out ^ (l - 1)) * t1 x + y.1.out ^ (l - 1) * t1 y - y1 - hc - (l ^ (M + 2) * c) * e
-    have := pow_dvd_sub_one_mul_of_pow_succ_dvd z' (M := M + 2) (by
-      rw [q, ← Ideal.mem_span_singleton, ← Ideal.Quotient.eq, map_pow, map_mul, map_pow, Ideal.Quotient.mk_out, Ideal.Quotient.mk_out, mul_pow, ← pow_mul, mul_comm (l - 1), pow_mul, x.2, y.2]; simp) fun w m o =>
-      w.add_mem (w.mul_mem_right _ (by
-        have := w.sub_mem (j2 x w m.isPrime o) (j2 y w m.isPrime o)
-        rwa [show j x w _ o = j y w _ o from congrArg Fin.val (congrFun h ⟨w, m, o⟩), sub_sub_sub_cancel_right] at this)) (w.mul_mem_right _ o)
-    rw [← add_sub_cancel_left 1 (_ * _), q] at this
-    obtain ⟨c', h'⟩ := this
-    exact ⟨c' * y.1.out - x.1.out * l * c, by linear_combination y.1.out * h' - x.1.out * y1 - x.1.out * hc⟩
-  have : Nonempty {x : 𝓞 K ⧸ Ideal.span {(l : 𝓞 K) ^ (M + 3)} | x ^ l = 1} := ⟨⟨1, one_pow l⟩⟩
-  choose c hc using fun x => k x _ (Function.invFun_eq ⟨x, rfl⟩).symm
-  refine (Nat.card_le_card_of_injective (fun x => (J x, Ideal.Quotient.mk (Ideal.span {(l : 𝓞 K)}) (c x))) fun x y h => Subtype.ext ?_).trans_eq ?_
-  · obtain ⟨a, h2⟩ := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 (congrArg Prod.snd h))
-    have h1 := hc x
-    rw [show J x = J y from congrArg Prod.fst h] at h1
-    rw [← Ideal.Quotient.mk_out x.1, ← Ideal.Quotient.mk_out y.1, Ideal.Quotient.eq, Ideal.mem_span_singleton]
-    exact ⟨a, by linear_combination h1 - hc y + l ^ (M + 2) * h2⟩
-  · rw [Nat.card_prod, Nat.card_fun, Nat.card_fin, ← Submodule.cardQuot_apply, ← Ideal.absNorm_apply, Ideal.absNorm_span_natCast, RingOfIntegers.rank, IsTotallyComplex.finrank, ← pow_add, sz, Nat.card_coe_set_eq, two_mul, add_assoc]
 end ProPGrothendieck.NumberFieldCase₂.H

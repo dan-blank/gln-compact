@@ -161,4 +161,3 @@ theorem cutOutDescentToPadics_holds : CutOutDescentToPadics := by
       refine funext fun i => Eq.trans ?_ (m2 (Pi.single j x) i).symm
       rw [Finset.sum_eq_single j (fun b _ n => by rw [Pi.single_eq_of_ne n, map_zero]) (by simp), Pi.single_eq_same]
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S
-theorem ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.curveAtEachPlace_quotientCurves_holds : ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S.CutOutDescentToPadics := ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S.cutOutDescentToPadics_holds

@@ -213,5 +213,4 @@ theorem flat_section_witt_holds : FlatSectionWittStatement := fun K₀ n g l _ �
   simp only [if_pos l', map_sub, map_sum, map_mul, map_intCast, map_natCast, p1, p3, mul_assoc, ← Finset.mul_sum] at this ⊢
   linear_combination c α * this - _ * o
 
-theorem approx_generators_and_flat_section_and_witt : RegularFunctionsFromApproxGenerators ∧ FlatSectionWittStatement ∧ WitnessStatement := ⟨regular_functions_from_approx_generators, flat_section_witt_holds, witt_nilpotent_points⟩
 end TranscendenceDegreeOne.E

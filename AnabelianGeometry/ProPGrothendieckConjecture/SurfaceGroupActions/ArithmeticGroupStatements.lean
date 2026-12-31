@@ -20,5 +20,4 @@ def A1 (R : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (X : Clo
 def T0 : Prop := A1 fun p _ Y X M h => ∃ (S : NodalCurveWithGroup p Y.Q Y.g) (i : X.Ω ≃ₐ[Qb p] S.X.Ω), S.k = 0 ∧ (∀ x, i x ∈ S.M 0 ↔ x ∈ M) ∧ ∀ (u : ProPGrothendieck.Ge M) (s : S.X.Au), (∀ x, s (i x) = i (u.1 x)) → S.π 0 s = h u
 def T1 : Prop := A1 fun _ _ Y X M h => ∃ (Z : Ac Y) (B : Set X.Ω) (π : X.PointwiseFixingSubgroup B →* Z.E), B.Finite ∧ Z.IsExactOpenImage ∧ Z.ExistsTowerActedOn ⊤ ∧ Function.Surjective π ∧ (∀ s, Z.pr (π s) = X.res s ∧ ∀ x, s.1 x ∈ M ↔ x ∈ M) ∧
   (∀ U : Subgroup Z.E, IsOpen (U : Set Z.E) ↔ ∃ C : Set X.Ω, C.Finite ∧ ∀ s : X.PointwiseFixingSubgroup B, s.1 ∈ X.PointwiseFixingSubgroup C → π s ∈ U) ∧ ∀ s (u v : ProPGrothendieck.Ge M), (∀ x, v.1 (s.1 x) = s.1 (u.1 x)) → h v = Z.κ (π s) (h u)
-def OfL : Prop := (I1 → I2 → T2) ∧ (T0 → T1 → T2 → GeometricIsomorphismCriterion)
 end ProPGrothendieck.SurfaceActionLimitTower.GeometricIsomorphismCriterion

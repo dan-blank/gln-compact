@@ -125,33 +125,4 @@ theorem commutator_mem_tangentCone {A B} (h : A ∈ tangentConeSubmodule p ρ) (
   rw [mul_smul_comm, smul_mul_assoc, ← smul_sub, smul_mul_assoc, ← map_pow]
   rw [show ∀ u v : M, ((u - 1) * B - B * (u - 1)) * v = u * B * v - B * (u * v) from fun u v => by noncomm_ring, ← map_mul, mul_inv_cancel, map_one, mul_one]
   exact (tangentConeSubmodule p ρ).smul_mem _ (sub_mem (conj_mem_tangentCone c (x ^ p ^ n) k) k)
-theorem eventually_sub_one_mem_of_tangentCone_le (S : NonUnitalSubalgebra ℚ_[p] M) (h : ∀ A ∈ tangentConeSubmodule p ρ, A ∈ S) : ∀ᶠ x in 𝓝 1, ρ x - 1 ∈ S := by
-  filter_upwards [((c.sub (continuous_const (y := 1))).norm.tendsto' 1 0 (by simp)).eventually (ge_mem_nhds (pow_pos (inv_prime_pos_and_le_half (p := p)).1 2))] with x e
-  obtain ⟨A, a⟩ := exists_isLog_of_norm_sub_one_le e
-  exact sub_one_mem_of_log_mem S e a (h A (log_mem_tangentCone c a))
-theorem mem_span_sub_one_of_mem_tangentConeSubmodule (S : NonUnitalSubalgebra ℚ_[p] M) {A} (h : A ∈ tangentConeSubmodule p ρ) (k : A ∈ S) : A ∈ Submodule.span ℚ_[p] {B | ∃ x, ρ x - 1 ∈ S ∧ B = ρ x - 1} := by
-  obtain ⟨s, x, s0, e, a⟩ := exists_log_eq_smul_of_mem_tangentConeSubmodule c h
-  refine (Submodule.smul_mem_iff _ s0).1 (log_mem_of_pow_sub_one_mem a _ fun n => Submodule.subset_span ⟨x ^ n, ?_, ?_⟩) <;> rw [map_pow]
-  exact pow_sub_one_mem_nonUnitalSubalgebra S (sub_one_mem_of_log_mem S e a (S.smul_mem s k)) n
-omit c in
-theorem tangentMaps_statement_holds : LA := by
-  intro p _ G _ _ _ d ρ _ c
-  let M := SenTheoryCharts.Mx (Fin d) ℚ_[p]
-  have : FiniteDimensional ℚ_[p] M := inferInstanceAs (FiniteDimensional ℚ_[p] (Matrix (Fin d) (Fin d) ℚ_[p]))
-  refine ⟨tangentConeSubmodule (M := M) p ρ, fun A a B b => commutator_mem_tangentCone (M := M) c a b, fun A ⟨_, x, a⟩ => ?_, fun x A a => log_mem_tangentCone (M := M) c (x := x) ?_, eventually_sub_one_mem_of_tangentCone_le (M := M) c, fun V _ A a k => ?_⟩
-  · obtain ⟨C, b⟩ := a.bound
-    refine ⟨C, b.mono fun s e => ⟨x s, fun i k => (SenTheoryCharts.Mx.ent _ i k).trans (e.trans_eq (by simp [sq]))⟩⟩
-  · simp only [map_pow] at a
-    exact a
-  · let S : NonUnitalSubalgebra ℚ_[p] (Matrix (Fin d) (Fin d) ℚ_[p]) :=
-      { carrier := {B | ∀ v ∈ V, B.mulVec v = 0}
-        add_mem' := fun a b v m => by rw [Matrix.add_mulVec, a v m, b v m, add_zero]
-        zero_mem' := fun v _ => Matrix.zero_mulVec v
-        mul_mem' := fun _ b v m => by rw [← Matrix.mulVec_mulVec, b v m, Matrix.mulVec_zero]
-        smul_mem' := fun t _ b v m => by rw [Matrix.smul_mulVec, b v m, smul_zero] }
-    refine Submodule.span_mono ?_ (mem_span_sub_one_of_mem_tangentConeSubmodule (M := M) c S a k)
-    rintro _ ⟨x, e, rfl⟩
-    refine ⟨x, fun v m => ?_, rfl⟩
-    have : (ρ x - 1).mulVec v = 0 := e v m
-    rwa [Matrix.sub_mulVec, Matrix.one_mulVec, sub_eq_zero] at this
 end ProPGrothendieck.MarkedExtensions₂.B

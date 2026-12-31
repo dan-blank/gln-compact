@@ -39,9 +39,6 @@ theorem cl_x0_inj : Function.Injective Φ.x0 := by
   simp only [Φ.rep0 x t, Φ.rep0 y t]
   exact hxy
 
-theorem image_rep_level_zero₂ (t : ℕ) : (Finset.univ.image fun x => Φ.rep 0 x t) = Finset.univ.image Φ.x0 := by
-  congr 1; funext x; exact Φ.rep0 x t
-
 theorem level_zero_representatives₂ : (Φ.z 0).Reps (Finset.univ.image Φ.x0) := by
   refine cl_ev_const ((Φ.reps 0).mono fun t h => ?_)
   have h2 : (Φ.zt t 0).Reps = (Φ.z 0).Reps := cl_sc_Reps _ _ (Φ.e0 t)

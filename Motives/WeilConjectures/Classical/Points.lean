@@ -146,15 +146,4 @@ theorem exists_finite_charts [QuasiCompact X.hom] : ∃ (N : ℕ) (U : Fin N →
   obtain ⟨a, rfl⟩ := List.get_of_mem (Finset.mem_toList.2 hp)
   exact ⟨a, Points.exists_map_eq _ (Scheme.preimage_eq_top_of_closedPoint_mem _ inside).ge⟩
 
-attribute [local instance] gradedAlgebra in
-theorem IsProjective.isProper (h : IsProjective X) : IsProper X.hom := by
-  obtain ⟨N, ι, _, hι⟩ := h
-  let 𝒜₀ := homogeneousSubmodule (Fin (N + 1)) F 0
-  have : Algebra.FiniteType 𝒜₀ (MvPolynomial (Fin (N + 1)) F) :=
-    RingHom.FiniteType.of_comp_finiteType (f := algebraMap F 𝒜₀)
-      (RingHom.finiteType_algebraMap.2 inferInstance)
-  have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (algebraMap F 𝒜₀))
-    fun p ↦ by simpa [𝒜₀, Subtype.ext_iff] using p.2
-  exact hι ▸ inferInstance
-
 end Weil

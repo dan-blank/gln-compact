@@ -68,8 +68,4 @@ theorem mem_of_isIntegral_comap {F : Type*} [Field F] [Algebra F K] {O : Valuati
     (hx : IsIntegral (O.comap (algebraMap F K)) x) : x ∈ O :=
   O.map_mem_of_isIntegral (.id K) (fun c : O.comap (algebraMap F K) ↦ c.2) hx
 
-theorem mem_of_isAlgebraic {E : Type*} [Field E] [Algebra E K] {O : ValuationSubring K}
-    (hE : ∀ c : E, algebraMap E K c ∈ O) {a : K} (ha : IsAlgebraic E a) : a ∈ O :=
-  O.map_mem_of_isIntegral (.id K) hE ha.isIntegral
-
 end ValuationSubring

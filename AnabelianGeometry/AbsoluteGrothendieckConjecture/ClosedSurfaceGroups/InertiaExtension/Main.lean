@@ -24,24 +24,6 @@ theorem noStableClassPassesToInertia_of_finite (hS35 : AbsoluteGrothendieck.ProP
     rintro ⟨i, -⟩
     exact i.elim0
 
-theorem u0k_of (hN : NoStableClassPassesToInertia p) (hU : AbsoluteGrothendieck.SenWeightsSurfaceGroups.WeightTheoremNoStableClass p) : WeightTheoremGaloisGroupExtension p := by
-  intro Γ E _ _ _ _ _ _ π ρ hΓ hπ hsurj hO g a b hG hSS hχ hNS
-  have : CompactSpace π.ker := compactSpace_ker_galois_extension p π hπ
-  exact hU _ _ ρ g a b hG hSS hχ ((hN Γ E π ρ hΓ hπ hsurj hO).2 g a b hG hSS hχ hNS)
-
-theorem u1k_of (hN : NoStableClassPassesToInertia p) : WeightOccurrenceGaloisGroupExtension p := by
-  intro Γ E _ _ _ _ _ _ π ρ hΓ hπ hsurj hO g n α β x hM hNS
-  have : CompactSpace π.ker := compactSpace_ker_galois_extension p π hπ
-  have hZ := AbsoluteGrothendieck.CuspedSurfaceGroupWeights.cuspSupportOfNoStableClass_holds p _ _ ρ g n α β x hM
-    ((hN Γ E π ρ hΓ hπ hsurj hO).1 g n α β x hM hNS)
-  obtain ⟨h1, h2, -⟩ := AbsoluteGrothendieck.CuspedSurfaceGroupWeights.uniformWeightsOfCuspSupport_holds p _ _ ρ g n α β x hM hZ
-  exact ⟨hZ, h1, h2, AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.Top.uniform_weights_capped_groups p _ _ ρ g n α β x hM hZ⟩
-
-theorem genus_zero_galois_extension : GenusZeroGaloisGroupExtension p := by
-  intro Γ E _ _ _ _ _ _ π ρ hΓ hπ hsurj hO g n α β x hM hg
-  have : CompactSpace π.ker := compactSpace_ker_galois_extension p π hπ
-  exact AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.Top.genus_zero_weights_zero_one p _ _ ρ g n α β x hM hg
-
 theorem conditionDAtCuspsGaloisExtension_of_twist (hSE : AbsoluteGrothendieck.TruncatedMagnusSeries.SectionAtConjugateCusp p) (hI : AbsoluteGrothendieck.TruncatedMagnusSeries.HypothesesPassToTwist p)
     (hD : AbsoluteGrothendieck.TruncatedMagnusSeries.ConditionDOfWAtCusps p) : ConditionDOfWAtCuspsGaloisGroupExtension p := by
   intro Γ E _ _ _ _ _ _ π ρ hΓ hπ hsurj hO g n α β x hM hW c

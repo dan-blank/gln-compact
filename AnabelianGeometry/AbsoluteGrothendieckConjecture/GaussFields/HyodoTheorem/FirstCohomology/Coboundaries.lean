@@ -275,10 +275,6 @@ theorem kummerKernelCoboundaryAt_of [CharZero CC] [CompleteSpace CC] (S : gaussF
     rw [sub_eq_zero] at this
     exact this
 
-theorem kummerKernelCoboundaryOfAlmostTrace_thm : KummerKernelCoboundaryOfAlmostTrace.{u} := by
-  intro p _ CC _ _ _ _ _ S hU
-  exact kummerKernelCoboundaryAt_of S hU
-
 end KummerKernelIteration
 
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem

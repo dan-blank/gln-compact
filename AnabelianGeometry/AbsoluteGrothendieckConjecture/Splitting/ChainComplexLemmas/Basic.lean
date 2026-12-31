@@ -24,7 +24,6 @@ theorem ap_inv_add (f g : padicIntMvPowerSeries p h) : inv p h (f + g) = inv p h
   simp only [← inversionAlgHom_apply, map_add]
 theorem ap_inv_mul (f g : padicIntMvPowerSeries p h) : inv p h (f * g) = inv p h f * inv p h g := by
   simp only [← inversionAlgHom_apply, map_mul]
-theorem ap_inv_neg (f : padicIntMvPowerSeries p h) : inv p h (-f) = -inv p h f := by simp only [← inversionAlgHom_apply, map_neg]
 theorem ap_inv_sub (f g : padicIntMvPowerSeries p h) : inv p h (f - g) = inv p h f - inv p h g := by
   simp only [← inversionAlgHom_apply, map_sub]
 theorem ap_inv_zero : inv p h 0 = 0 := by simp only [← inversionAlgHom_apply, map_zero]
@@ -45,9 +44,6 @@ theorem ap_inv_th (a : Fin h → ℤ_[p]) : inv p h (th p a) = th p (-a) := by
   rw [ap_inv_eq, ap_th_grp, ((DeterminantFactorization.groupRingSubstitutionRules_holds p).2 h h (negOneMatrix p h)).2.1, ap_th_grp]
   congr 1
   simp [negOneMatrix, Matrix.vecMul_neg]
-theorem ap_inv_const (f : padicIntMvPowerSeries p h) : MvPowerSeries.constantCoeff (inv p h f) = MvPowerSeries.constantCoeff f := by
-  rw [ap_inv_eq]; exact (((DeterminantFactorization.groupRingSubstitutionRules_holds p).2 h h (negOneMatrix p h)).2.2.2 f).1
-theorem ap_inv_natCast (n : ℕ) : inv p h (n : padicIntMvPowerSeries p h) = n := by simp only [← inversionAlgHom_apply, map_natCast]
 theorem ap_tor_inv {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ) : Tor p ζ⁻¹ := by
   obtain ⟨n, hn⟩ := hζ
   exact ⟨n, fun i => by rw [Pi.inv_apply, inv_pow, hn i, inv_one]⟩
@@ -82,7 +78,6 @@ theorem ap_b_add_right (v w w' : A.P) : A.b v (w + w') = A.b v w + A.b v w' := b
   simp [ChainFormData.b, dotProduct, ap_inv_add, add_mul, Finset.sum_add_distrib]
 theorem ap_b_smul_right (c : padicIntMvPowerSeries p A.h) (v w : A.P) : A.b v (c • w) = inv p A.h c * A.b v w := by
   simp [ChainFormData.b, dotProduct, ap_inv_mul, Finset.mul_sum, mul_assoc]
-theorem ap_b_zero_left (w : A.P) : A.b 0 w = 0 := by simp [ChainFormData.b]
 theorem ap_b_zero_right (v : A.P) : A.b v 0 = 0 := by simp [ChainFormData.b, dotProduct, ap_inv_zero]
 def formLeftLinearMap (w : A.P) : A.P →ₗ[padicIntMvPowerSeries p A.h] padicIntMvPowerSeries p A.h :=
   { toFun := fun v => A.b v w, map_add' := fun v v' => ap_b_add_left A v v' w,

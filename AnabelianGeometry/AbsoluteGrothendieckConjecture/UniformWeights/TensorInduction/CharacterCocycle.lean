@@ -55,11 +55,5 @@ theorem coe_sectionCocycle_of_mem (g : G) (hg : g ∈ U) (q : ZMod p) :
     (sectionCocycle F g q : G) = (characterPowerSection F q)⁻¹ * g * characterPowerSection F q := by
   simp [sectionCocycle, χ_U F g hg]
 
-theorem normal_of_normalisedCyclicCharacter (F : normalisedCyclicCharacter p G U) : U.Normal := by
-  constructor
-  intro n hn g
-  rw [F.hker] at hn ⊢
-  rw [F.hmul, F.hmul, cyclicCharacter_inv, hn]; ring
-
 end
 end AbsoluteGrothendieck.UniformWeights.TensorInduction₃

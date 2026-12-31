@@ -12,10 +12,6 @@ def baseFieldToCompletion : maxUnramified p →+* completedMaxUnramified p :=
   ((algebraMap (PadicAlgCl p) ℂ_[p]).comp (maxUnramified p).val.toRingHom).codRestrict (completedMaxUnramified p)
     (fun a => Subfield.le_topologicalClosure _ (Subfield.mem_map.2 ⟨(a : PadicAlgCl p), a.2, rfl⟩))
 
-theorem baseFieldToCompletion_coe (a : maxUnramified p) :
-    ((baseFieldToCompletion a : completedMaxUnramified p) : ℂ_[p]) = algebraMap (PadicAlgCl p) ℂ_[p] (a : PadicAlgCl p) :=
-  rfl
-
 theorem baseFieldToCompletion_alg (q : ℚ_[p]) :
     baseFieldToCompletion (algebraMap ℚ_[p] (maxUnramified p) q) = padicToCompletedUnramified q := by
   apply Subtype.ext

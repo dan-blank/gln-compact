@@ -19,18 +19,6 @@ theorem frm_etaAt (XX : Finset z.G.CC) (y : Fin (M.d + 1) → z.G.CC) (j k : Fin
   unfold Pt.etaAt Pt.E
   convert frm_sum_mul z (z.c j) (XX.filter fun x => z.HasBlockPointAt x y) (fun x => (z.m x : z.G.CC)) fun x i => z.eta x i k
 
-theorem at_smul_iff {x : z.G.CC} {y : Fin (M.d + 1) → z.G.CC} {c : z.G.CC} (hc : c ≠ 0) :
-    z.HasBlockPointAt x (c • y) ↔ z.HasBlockPointAt x y := by
-  constructor
-  · rintro ⟨h0, h1⟩
-    refine ⟨h0, fun k => ?_⟩
-    obtain ⟨la, hla⟩ := h1 k
-    exact ⟨la * c, fun j => by rw [hla j, Pi.smul_apply, smul_eq_mul]; ring⟩
-  · rintro ⟨h0, h1⟩
-    refine ⟨h0, fun k => ?_⟩
-    obtain ⟨la, hla⟩ := h1 k
-    exact ⟨la / c, fun j => by rw [hla j, Pi.smul_apply, smul_eq_mul]; field_simp⟩
-
 theorem class_matrix_eq_rankOne_on_hyperplane (h : In p) (hf : M.IsFull) (hl : z.Level) {x : z.G.CC} (hx : z.Cl x) :
     ∃ (r : z.G.CC) (q : Fin (M.d + 1) → z.G.CC), r ≠ 0 ∧ q ≠ 0 ∧ (∀ j k, z.E x j k = r * q j * q k) ∧
       ∑ j, z.G.θ j * q j = 0 := by

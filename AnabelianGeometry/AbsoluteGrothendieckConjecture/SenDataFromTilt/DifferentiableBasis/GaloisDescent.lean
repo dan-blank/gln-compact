@@ -28,9 +28,6 @@ def mulNormalSubgroup (S N : Subgroup (baseGaloisGroup p)) (hN : N.Normal) : Sub
     rw [e]
     exact hN.conj_mem _ (N.inv_mem hsx) _
 
-theorem mulNormalSubgroup_mem {S N : Subgroup (baseGaloisGroup p)} {hN : N.Normal} {x : baseGaloisGroup p} :
-    x ∈ mulNormalSubgroup S N hN ↔ ∃ s ∈ S, s⁻¹ * x ∈ N := Iff.rfl
-
 theorem le_mulN (S N : Subgroup (baseGaloisGroup p)) (hN : N.Normal) : N ≤ mulNormalSubgroup S N hN :=
   fun x hx => ⟨1, S.one_mem, by simpa using hx⟩
 

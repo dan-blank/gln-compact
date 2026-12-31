@@ -153,9 +153,6 @@ theorem exists_Fl_degreeFiltration (hB : FilledSurfaceGroupLemmaOne) (hC : Fille
 
 def DegreeMeasureFiltration (hB : FilledSurfaceGroupLemmaOne) (hC : FilledSurfaceGroupLemmaTwo) (hL : SL) (A : FilledCuspSurfaceGroup p g n P F) : KernelMeasureFiltration A := (exists_Fl_degreeFiltration hB hC hL A).choose
 
-theorem degreeFiltration_fl_H (hB : FilledSurfaceGroupLemmaOne) (hC : FilledSurfaceGroupLemmaTwo) (hL : SL) (A : FilledCuspSurfaceGroup p g n P F) : (DegreeMeasureFiltration hB hC hL A).H = KernelDegreeFiltration A := (exists_Fl_degreeFiltration hB hC hL A).choose_spec.1
-
-theorem degreeFiltration_fl_pr (hB : FilledSurfaceGroupLemmaOne) (hC : FilledSurfaceGroupLemmaTwo) (hL : SL) (A : FilledCuspSurfaceGroup p g n P F) : (DegreeMeasureFiltration hB hC hL A).pr = DegreeLeadingMeasure hC A := (exists_Fl_degreeFiltration hB hC hL A).choose_spec.2
 end
 
 theorem degreeFiltration_FI_of_SB_SC_SL : FilledSurfaceGroupLemmaOne → FilledSurfaceGroupLemmaTwo → SL → FilledCuspLemma2 := fun hB hC hL _ _ _ _ _ _ _ _ _ _ _ _ A => ⟨DegreeMeasureFiltration hB hC hL A⟩

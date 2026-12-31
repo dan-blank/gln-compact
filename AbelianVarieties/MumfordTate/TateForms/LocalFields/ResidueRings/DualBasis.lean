@@ -104,33 +104,4 @@ theorem card_eq_card_quotient_ker_pow : Nat.card O = Nat.card (R ⧸ RingHom.ker
       exact ⟨fun i => Ideal.Quotient.mk _ (a i), by simp [g, RingHom.kerLift_mk]⟩
   rw [← Nat.card_congr (Equiv.ofBijective g hg), Nat.card_fun, Nat.card_fin]
 
-theorem exists_dual_addMonoidHom_zmod {β : Type} (ω : Module.Basis β ℤ R) {q : ℕ} {a' : R} (d : ∀ x, ρ x = 0 → (q : R) ∣ a' * x) :
-    ∃ φ : Fin n → β → O →+ ZMod q, ∀ i i' c x, φ i c (ρ x * b i') = if i = i' then (ω.repr (a' * x) c : ZMod q) else 0 := by
-  classical
-  choose g hg using s
-  have key : ∀ a a2 : Fin n → R, ∑ i, ρ (a i) * b i = ∑ i, ρ (a2 i) * b i →
-      ∀ i c, (ω.repr (a' * a i) c : ZMod q) = ω.repr (a' * a2 i) c := by
-    intro a a2 h i c
-    have h0 := f (a - a2) (by simp [map_sub, sub_mul, Finset.sum_sub_distrib, h]) i
-    obtain ⟨w, hw⟩ := d _ h0
-    rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
-    refine ⟨-ω.repr w c, ?_⟩
-    have e : a' * a2 i - a' * a i = (-(q : ℤ)) • w := by
-      rw [zsmul_eq_mul]; push_cast; simp only [Pi.sub_apply] at hw; linear_combination -hw
-    have e2 := congrArg (fun z => ω.repr z c) e
-    simp only [map_sub, Finsupp.coe_sub, Pi.sub_apply, map_smul, Finsupp.smul_apply, smul_eq_mul] at e2
-    rw [e2]; ring
-  refine ⟨fun i c => AddMonoidHom.mk' (fun y => (ω.repr (a' * g y i) c : ZMod q)) fun y y' => ?_, ?_⟩
-  · rw [key (g (y + y')) (g y + g y')
-      (by simp only [Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib, ← hg]) i c]
-    simp [mul_add]
-  · intro i i' c x
-    simp only [AddMonoidHom.mk'_apply]
-    rw [key (g (ρ x * b i')) (Pi.single i' x) (by
-      rw [← hg, Finset.sum_eq_single i' (fun j _ hj => by simp [Pi.single_apply, hj]) (by simp)]
-      simp) i c]
-    by_cases hi : i = i'
-    · subst hi; simp
-    · simp [Pi.single_apply, hi]
-
 end MumfordTateTateForms.LU

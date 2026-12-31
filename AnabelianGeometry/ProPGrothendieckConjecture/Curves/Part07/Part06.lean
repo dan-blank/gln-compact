@@ -6,83 +6,8 @@ namespace ProPGrothendieck.CurveTowers.M
 open Polynomial IntermediateField ProPGrothendieck.CurveTowers.G ProPGrothendieck.CurveTowers.F
 open AbsoluteGrothendieck.L0 (Qb)
 abbrev cmf (A : Type) [CommRing A] (n : ℕ) : A[X] := (X ^ (n + 2) - X) ^ 2 - 4
-abbrev auxiliaryCurvePolynomial (A : Type) [CommRing A] (n : ℕ) : A[X] := (1 - X ^ (n + 1)) ^ 2 - 4 * X ^ (2 * n + 4)
 section
 variable {k : Type} [Field k]
-theorem iterate_derivative_comp_of_derivative_eq_one {B : k[X]} (b : derivative B = 1) (i : ℕ) (h : k[X]) : derivative^[i] (h.comp B) = (derivative^[i] h).comp B := by
-  induction i generalizing h with
-  | zero => rfl
-  | succ i ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, derivative_comp, b, one_mul, ih]
-theorem eq_zero_of_derivative_cmf_eq {p n : ℕ} [hp : Fact p.Prime] [CharP k p] (p2 : p ≠ 2) (hn : p = n + 2) {P Q γ : k[X]} (g : γ ≠ 0) (d : P.natDegree ≤ n)
-    (e : 2 * P * γ ^ p = 2 * derivative Q * cmf k n + Q * derivative (cmf k n)) : P = 0 := by
-  obtain ⟨m, hm⟩ := hp.out.odd_of_ne_two p2
-  have c0 : ((p : ℕ) : k[X]) = 0 := CharP.cast_eq_zero _ _
-  have two : (2 : k[X]) ≠ 0 := fun o => p2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).1 ((CharP.cast_eq_zero_iff k[X] p 2).1 o))
-  have e1 : derivative (Q * cmf k n ^ (m + 1)) = γ ^ p * (P * cmf k n ^ m) := mul_left_cancel₀ two (by
-    have c1 := c0
-    rw [hm] at c1
-    push_cast at c1
-    rw [derivative_mul, derivative_pow_succ, map_add, map_natCast, map_one]
-    linear_combination -cmf k n ^ m * e + Q * cmf k n ^ m * derivative (cmf k n) * c1)
-  have e2 : ∀ (i : ℕ) (R : k[X]), derivative^[i] (γ ^ p * R) = γ ^ p * derivative^[i] R := fun i => by
-    induction i with
-    | zero => exact fun _ => rfl
-    | succ i ih => intro R; rw [Function.iterate_succ_apply, Function.iterate_succ_apply, derivative_mul, derivative_pow, map_natCast, c0, ← ih]; simp
-  have e3 : derivative^[2 * m] (P * cmf k n ^ m) = 0 := (mul_eq_zero.1 (by
-    rw [← e2, ← e1, ← Function.iterate_succ_apply, Nat.succ_eq_add_one, ← hm, iterate_derivative_eq_factorial_smul_sum, nsmul_eq_mul,
-      (CharP.cast_eq_zero_iff k[X] p _).2 (Nat.dvd_factorial hp.out.pos le_rfl), zero_mul])).resolve_left (pow_ne_zero p g)
-  have i1 : (cmf k n).comp (X + 1) = cmf k n := by simp [← hn, add_pow_char]
-  clear e e1
-  induction hd : P.natDegree using Nat.strong_induction_on generalizing P with | _ _ ih
-  subst hd
-  by_contra P0
-  have t : P.comp (X + 1) = taylor 1 P := by rw [taylor_apply, C_1]
-  have e4 : P.comp (X + 1) - P = 0 := by
-    by_contra o
-    have := natDegree_lt_natDegree o (degree_sub_lt_left (by rw [t, degree_taylor]) (by simpa [t] using P0) (by rw [t, leadingCoeff_taylor]))
-    rw [show (P.comp (X + 1)).natDegree = P.natDegree by rw [t, natDegree_taylor]] at this
-    refine o (ih _ this (by omega) ?_ rfl)
-    have := congrArg (comp · (X + 1)) e3
-    simp only [← iterate_derivative_comp_of_derivative_eq_one (B := X + 1) (by simp), mul_comp, pow_comp, i1, zero_comp] at this
-    rw [sub_mul, iterate_derivative_sub, this, e3, sub_zero]
-  have e5 : ∀ i : ℕ, P.eval (i : k) = P.eval 0 := fun i => by
-    induction i with
-    | zero => simp
-    | succ i ih => rw [← ih, ← sub_eq_zero]; simpa [eval_comp] using congrArg (eval (i : k)) e4
-  have e6 : P - C (P.eval 0) = 0 := eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ (f := fun i : Fin p => (i : k))
-    (fun i j h => Fin.ext (CharP.natCast_injOn_Iio k p i.2 j.2 h)) (by simp [e5]) (by rw [natDegree_sub_C, Fintype.card_fin]; omega)
-  have mo : Monic ((X ^ 2 - C 4 : k[X]) ^ m) := (monic_X_pow_sub_C _ two_ne_zero).pow m
-  rw [sub_eq_zero.1 e6, iterate_derivative_C_mul, show cmf k n ^ m = ((X ^ 2 - C 4 : k[X]) ^ m).comp (X - X ^ p) by simp [cmf, ← hn, map_ofNat]; ring,
-    iterate_derivative_comp_of_derivative_eq_one (by simp [derivative_X_pow]), ← sub_eq_zero.1 e6] at e3
-  have := congrArg (eval 0) ((mul_eq_zero.1 e3).resolve_left P0)
-  rw [eval_comp, show eval 0 (X - X ^ p : k[X]) = 0 by simp [hp.out.ne_zero], ← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add, Nat.descFactorial_self,
-    show ((X ^ 2 - C 4 : k[X]) ^ m).coeff (2 * m) = 1 by rw [← mo.coeff_natDegree, natDegree_pow, natDegree_X_pow_sub_C, mul_comm], eval_zero, nsmul_one, CharP.cast_eq_zero_iff k p, hp.out.dvd_factorial] at this
-  omega
-theorem cm_sep [IsAlgClosed k] (n : ℕ) (two : (2 : k) ≠ 0) (h : ∀ a : k, (n + 2) * a ^ (n + 1) = 1 → (a ^ (n + 2) - a) ^ 2 ≠ 4) :
-    ((cmf k n).Separable ∧ ¬ IsUnit (cmf k n)) ∧ (auxiliaryCurvePolynomial k n).Separable ∧ ¬ IsUnit (auxiliaryCurvePolynomial k n) := by
-  have four : (4 : k) ≠ 0 := fun o => pow_ne_zero 2 two (by rw [← o]; norm_num)
-  have u : ∀ f : k[X], IsUnit f → ∀ a, f.eval a ≠ 0 := fun f u a => (u.map (evalRingHom a)).ne_zero
-  obtain ⟨z, hz⟩ := IsAlgClosed.exists_root (X ^ (n + 2) - X - 2 : k[X]) (fun o => by
-    simpa [coeff_X, coeff_C] using congrArg (coeff · (n + 2)) (eq_C_of_degree_eq_zero o))
-  have hz : z ^ (n + 2) - z = 2 := by simpa [sub_eq_zero] using hz
-  have z0 : z ≠ 0 := fun o => two (by simp [← hz, o])
-  refine ⟨⟨(isCoprime_iff_aeval_ne_zero_of_isAlgClosed k k _ _).2 fun a => by_contra fun o => ?_, fun o => u _ o z ?_⟩,
-    (isCoprime_iff_aeval_ne_zero_of_isAlgClosed k k _ _).2 fun a => by_contra fun o => ?_, fun o => u _ o z⁻¹ ?_⟩
-  · simp only [not_or, not_not, derivative_sq, derivative_X_pow_succ, derivative_ofNat, derivative_X, map_sub, map_pow, map_mul, aeval_X, aeval_C, map_ofNat, map_one, map_zero, Algebra.algebraMap_self, RingHom.id_apply] at o
-    have a0 : a ^ (n + 2) - a ≠ 0 := fun e => four (by rw [e] at o; linear_combination -o.1)
-    exact h a (mul_left_cancel₀ (mul_ne_zero two a0) (by push_cast at o; linear_combination o.2)) (by linear_combination o.1)
-  · simp only [eval_sub, eval_pow, eval_X, hz, eval_ofNat]; norm_num
-  · simp only [not_or, not_not, derivative_mul, derivative_sq, derivative_X_pow_succ, derivative_ofNat, derivative_one, map_sub, map_add, map_pow, map_mul, aeval_X, aeval_C, map_ofNat, map_one, map_zero, Algebra.algebraMap_self, RingHom.id_apply] at o
-    have a0 : a ≠ 0 := fun e => by simp [e] at o
-    have a1 : 1 - a ^ (n + 1) ≠ 0 := fun e => mul_ne_zero four (pow_ne_zero (2 * n + 4) a0) (by rw [e] at o; linear_combination -o.1)
-    have a2 : a ^ (n + 1) = n + 2 := mul_left_cancel₀ (mul_ne_zero two a1) (by push_cast at o; linear_combination a * o.2 - (2 * n + 4) * o.1)
-    have a3 : ∀ j, a⁻¹ ^ j * a ^ j = 1 := fun j => by rw [← mul_pow, inv_mul_cancel₀ a0, one_pow]
-    refine h a⁻¹ (by rw [← a2, mul_comm, a3]) ?_
-    rw [show a⁻¹ ^ (n + 2) - a⁻¹ = a⁻¹ ^ (n + 2) * (1 - a ^ (n + 1)) by rw [mul_sub, mul_one, pow_succ' _ (n + 1), mul_assoc, a3, mul_one], mul_pow, sub_eq_zero.1 o.1]
-    linear_combination 4 * a3 (2 * n + 4)
-  · simp only [eval_sub, eval_pow, eval_X, eval_mul, eval_one, eval_ofNat]
-    have : z⁻¹ ^ (n + 2) * z ^ (n + 2) = 1 := by rw [← mul_pow, inv_mul_cancel₀ z0, one_pow]
-    rw [show 1 - z⁻¹ ^ (n + 1) = z⁻¹ ^ (n + 2) * 2 by rw [← hz, mul_sub, this, pow_succ _ (n + 1), inv_mul_cancel_right₀ z0]]; ring
 theorem cm_exp {p : ℕ} [hp : Fact p.Prime] [CharP k p] (N : Subfield k) {y : k} (hy : y ∈ N) : ∃ M : Subfield k, y ∈ M ∧ (∀ b ∈ N, b ^ p ∈ M) ∧ ∀ a ∈ M, ∃ b : Fin p → N, a = ∑ i, y ^ i.1 * (b i).1 ^ p := by
   let P := N.map (frobenius k p)
   let q : P[X] := X ^ p - C ⟨y ^ p, y, hy, rfl⟩
@@ -100,18 +25,6 @@ theorem cm_exp {p : ℕ} [hp : Fact p.Prime] [CharP k p] (N : Subfield k) {y : k
 end
 variable {p : ℕ} [hp : Fact p.Prime]
 theorem norm_prime_lt_one_algClosure : ‖(p : Qb p)‖ < 1 := by rw [← map_natCast (algebraMap ℚ_[p] (Qb p)), norm_algebraMap']; exact Padic.norm_p_lt_one
-theorem pow_sub_sq_ne_four_of_mul_pow_eq_one {n : ℕ} (hn : p = n + 2) (a : Qb p) (h : (n + 2) * a ^ (n + 1) = 1) : (a ^ (n + 2) - a) ^ 2 ≠ 4 := fun o => by
-  have e : (n + 2 : Qb p) = p := by rw [show (p : Qb p) = (n + 2 : ℕ) from congrArg _ hn]; simp
-  have a1 : 1 < ‖a‖ := not_le.1 fun l => by
-    have := congrArg norm h
-    rw [e, norm_mul, norm_pow, norm_one] at this
-    exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) norm_prime_lt_one_algClosure (pow_le_one₀ (norm_nonneg _) l)).ne this
-  have l : ‖a‖ < ‖a ^ (n + 2)‖ := by rw [norm_pow]; exact lt_self_pow₀ a1 (by omega)
-  have := congrArg norm o
-  rw [norm_pow, sub_eq_add_neg, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [norm_neg]; exact l.ne'), norm_neg, max_eq_left l.le] at this
-  have : ‖((4 : ℕ) : Qb p)‖ ≤ 1 := IsUltrametricDist.norm_natCast_le_one _ _
-  push_cast at this
-  nlinarith
 theorem cm_fin (A : Finset (Qb p)) : ∃ (S : Subfield (Qb p)) (ϖ : Qb p), (A : Set (Qb p)) ⊆ S ∧ ϖ ∈ S ∧ ∀ c ∈ S, (c ≠ 0 → ∃ n : ℤ, ‖c‖ = ‖ϖ‖ ^ n) ∧ (‖c‖ ≤ 1 → ∃ i j, i < j ∧ ‖c ^ p ^ i - c ^ p ^ j‖ < 1) := by
   let S := adjoin ℚ_[p] (A : Set (Qb p))
   have : FiniteDimensional ℚ_[p] S := finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x

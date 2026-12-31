@@ -1,12 +1,9 @@
 import AbelianVarieties.MumfordTate.ThetaModels.PointTateTensors
 import AbelianVarieties.MumfordTate.ThetaModels.SpecialPointGaloisLaw
 import AbelianVarieties.MumfordTate.ThetaModels.SpecialPointInertia
-import AbelianVarieties.MumfordTate.ThetaModels.MumfordTateStatement
 import AbelianVarieties.MumfordTate.TateForms.Motives.TateHodgeTensors.TateIffHodge
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.ComplexMultiplication.TateIffHodge
 import AbelianVarieties.MumfordTate.ThetaModels.SpecialPointHodgeTensors
-import AbelianVarieties.MumfordTate.ThetaModels.PeriodLatticeSpan
-import AbelianVarieties.MumfordTate.ThetaModels.TorsionConjugationLaw
 
 open Complex Matrix
 

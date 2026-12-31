@@ -416,8 +416,6 @@ theorem U1scale_holds : IsogenyEstimate.TranscendenceArgument.U.U1scale := U1sca
 
 theorem existsReducedLatticeBasis_holds : IsogenyEstimate.TranscendenceArgument.U.ExistsReducedLatticeBasis := existsReducedLatticeBasis_aux
 
-theorem U1_holds : IsogenyEstimate.TranscendenceArgument.U.U1 := u1_aux
-
 theorem legendreUniformisation_holds : IsogenyEstimate.TranscendenceArgument.U.LegendreUniformisation₂ := legendreUniformisation_aux
 
 end IsogenyEstimate.TranscendenceArgument

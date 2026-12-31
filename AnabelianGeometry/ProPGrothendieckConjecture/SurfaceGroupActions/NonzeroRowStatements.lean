@@ -89,5 +89,4 @@ def CurvesDeterminedBySubspaces : Prop := AV fun p h E _ _ _ => ∀ (C D : Type)
   ∀ (f : MvPolynomial (Ix h) D) d, f.IsHomogeneous d → (∀ v (z : _ → D), (c' v).LiesOnAffineCurve z → MvPolynomial.eval ((c' v).jt z 0) f = 0) →
     ∀ v (z : _ → C), (c v).LiesOnAffineCurve z → MvPolynomial.eval₂ (e' : D →+* E) (e ∘ (c v).jt z 0) f = 0
 def NonzeroRowExamples : Prop := ∀ p : ℕ, ∀ [Fact p.Prime], ∃ (_ : Algebra Ab ℂ_[p]) (α y : Ix 2 → ℂ_[p]) (c : AffineCurveWithVectorField ℂ_[p] 2), ¬ AreParallel α y ∧ HasDoubleZeroRow p α y (fun _ => ⊥) 1 ∧ c.IsSmoothIrreducibleNotLine
-def OfT : Prop := (GrowthClosure → RowsFullRank → DoubleZeroExcludesGoodForm) ∧ (GrowthClosure → LimitsOfRows) ∧ (StandardPartFieldExists → UltrafilterLimitEmbedding) ∧ (DoubleZeroExcludesGoodForm → GenericTangentDeterminesPoint → CurvesDeterminedBySubspaces)
 end ProPGrothendieck.SeriesGrowthTranscendence

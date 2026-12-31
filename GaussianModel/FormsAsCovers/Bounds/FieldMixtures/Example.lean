@@ -39,24 +39,4 @@ theorem exact_field {x y : R} (d : x ⫫ y) : RightExact (act ρ x) (act ρ y) �
   replace h : x * g • x' * x = x := by simpa only [smul_mul', e] using congrArg (g • ·) h
   exact exact_of_split (x' := act ρ (g • x')) (by simp [h]) (commute_map ρ d.symm).eq (commute_map ρ d'.symm).eq
 
-theorem isPure_field (pos : 0 < len X) : IsPure ρ :=
-  have e (x) : rank (act ρ x) = len X * ‖x‖ := RamanujanBound.rank_action ρ x
-  ⟨⟨by simp [e], (exact_field ρ · |>.1), (exact_field ρ · |>.2)⟩, pos, fun d => by simp only [e, (OpField.tensor d).2]; ring⟩
-
-theorem isWild_field (c : Q.Countable) {ω : ι → R} (o : ∀ i, Lies Q (ω i)) : IsWild ρ Q fun i => ρ (ω i) := by
-  have e {g : GaussianFoundations.Laurent.Sym} (fix : ∀ t ∈ Q, g t = t) (f) : mixed ρ (fun i => ρ (ω i)) g f = ρ (g • FreeRing.lift (Sum.elim id ω) f) := by
-    refine RingHom.congr_fun (g := ρ.comp ((MulSemiringAction.toRingHom _ R g).comp (FreeRing.lift (Sum.elim id ω)))) ?_ f
-    exact FreeRing.hom_ext (by rintro (a | i) <;> simp [(o _).fixed fix])
-  refine ⟨c, fun i => wildOn_of_lies (o i), fun fix f => ?_, fun f => ?_⟩ <;> rw [e (g := 1) fun _ _ => rfl, one_smul]
-  · simp [e fix, RamanujanBound.rank_action]
-  · exact (exists_lies _).imp fun T h => ⟨h.1, fun x l => (exact_field ρ (l.apart h.2 disjoint_compl_left)).1⟩
-
-def Letter.ofSecMod {j : K →ₒ R} (M : SecMod Y j S deg) : Letter Y (.ofField j) S deg := { M with act_cst v a := by simp [M.act_cst] }
-
-theorem Letter.dominates_self {𝔄 : Type} [QuaternionForms.NRing 𝔄] {W : Words K 𝔄} (ρ : 𝔄 →+* End X) (M : Letter Y W S deg) (v) : M.Dominates ρ M v := by
-  have le : M.natural M ≤ (RingHom.fst 𝔄 𝔄).eqLocus (.snd ..) := Subring.closure_le.2 (by rintro b (h | ⟨_, _, _, _, -, -, rfl⟩); exacts [h.1, rfl])
-  intro _ _ _ _ a b
-  have e : (RingHom.snd 𝔄 𝔄).comp (M.natural M).subtype = (RingHom.fst 𝔄 𝔄).comp (M.natural M).subtype := RingHom.ext fun b => Eq.symm (le b.2)
-  exact (congrArg (fun f => rank (Hall.act ρ (M.one v) ≫ cokernel.π (solved (ρ.comp f) a b))) e).le
-
 end FormsAsCovers.Bound.Field

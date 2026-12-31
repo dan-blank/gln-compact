@@ -1,7 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.Genus
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.SurvivingEdge
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.ProcyclicSubgroups
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.CirclesWithSection
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalSurfaceGroups.GluingAndThickness
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPQuotientInvariants.EdgeGroupExponent
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Projectivity.InfiniteIndexProjective
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.ProPExtension.Main
@@ -17,7 +17,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.NoNo
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.NoNode.SurvivingVertex
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.NoNode.StabiliserImage
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Chains.Counting
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Chains.Genus
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Chains.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.GraphContraction.BivalentVertices
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.GraphContraction.TwoFixedVertices
@@ -54,8 +53,6 @@ theorem level_exponent_holds : FirstAuxiliaryStatement p :=
   Lv.level_exponent_of_levelTrees p (proP_quotient_invariants_holds p) (levelTrees_holds₂ p)
 theorem cyclotomicCharacterLaws_holds₃ : CyclotomicCharacterLaws p :=
   ProPQuotientInvariants.nu_chi p (level_exponent_holds p)
-theorem inertiaChiOnH2CofinalCircles_holds : InertiaActionStatement₂ p :=
-  ProPQuotientInvariants.inertiaChiOnH2CofinalCircles_of_num0 p (proP_quotient_invariants_holds p)
 theorem twistedConjugationAction_holds₃ : TwistedConjugationAction p :=
   Tw.tw_main p (level_proP_extension_holds p) (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p)
 theorem levelKernelGroups_holds : LevelKernelGroupsStatement p :=
@@ -80,8 +77,6 @@ theorem exists_alive_vertex_holds : Alv_Cut p :=
   NoNodeCase.exists_alive_vertex_of_dichotomy p (proP_quotient_invariants_holds p) (level_proP_extension_holds p) (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p) (twistedConjugationAction_holds₃ p) (closedGroupLevels_Fld1 p) (vertexStabilizerImageDichotomy_holds p) (completeCurve_no_node_holds p)
 theorem stabiliser_fields_holds : Fld_Cut p :=
   Fd.fd_top p (closedGroupLevels_Fld1 p) (exists_alive_vertex_holds p)
-theorem closedGroupLevels_G : G_Cut p :=
-  Ch.graphCount_of_hypotheses (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p) (levelNodeIffTree_holds p) (invertedEdgeVanishes_holds₂ p) (exists_alive_vertex_holds p)
 theorem closedGroupLevels_Eq : Eq_Cut p :=
   Ch.levelEquality_of_hypotheses (levelTrees_holds₂ p) (levelNodeIffTree_holds p) (oneCuspOpenSubgroup_holds₂ p) (twistedConjugationAction_holds₃ p) (invertedEdgeVanishes_holds₂ p) (closedGroupLevels_A p) (closedGroupLevels_B p) (exists_alive_vertex_holds p) (stabiliser_fields_holds p)
 theorem compatibleCharacterCountEq_holds : CompatibleCharacterCountEq p :=
@@ -100,8 +95,6 @@ theorem level_identification_construction_holds : Bld_Cut p :=
   Id.level_identification_construction_of p (proP_quotient_invariants_holds p) (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p) (level_exactness_holds p) (levelKernelGroups_holds p) (twistedConjugationAction_holds₃ p) (invertedEdgeVanishes_holds₂ p) (stabiliser_fields_holds p) (closedGroupLevels_Eq p)
 theorem level_identification_holds : Id_Cut p :=
   Id.id_main p (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p) (invertedEdgeVanishes_holds₂ p) (closedGroupLevels_Eq p) (level_identification_construction_holds p) (good_graph_holds p) (two_fixed_vertices_holds p) (level_edge_contraction_holds p) (vertexImageHasNoNode_holds p)
-theorem level_generation_holds : GenusFormulaStatement p :=
-  Ch.generationStatement_of_hypotheses (levelTrees_holds₂ p) (levelNodeIffTree_holds p) (oneCuspOpenSubgroup_holds₂ p) (twistedConjugationAction_holds₃ p) (invertedEdgeVanishes_holds₂ p) (closedGroupLevels_A p) (closedGroupLevels_B p) (exists_alive_vertex_holds p) (stabiliser_fields_holds p) (level_identification_holds p)
 theorem closedGroupLevels_Ch2 : LevelChains p :=
   Ch.levelChains_of_hypotheses (levelTrees_holds₂ p) (oneCuspOpenSubgroup_holds₂ p) (levelNodeIffTree_holds p) (invertedEdgeVanishes_holds₂ p) (exists_alive_vertex_holds p) (closedGroupLevels_Eq p) (level_identification_holds p)
 theorem riemannHurwitzFormula_holds₂ : RiemannHurwitzFormula p :=

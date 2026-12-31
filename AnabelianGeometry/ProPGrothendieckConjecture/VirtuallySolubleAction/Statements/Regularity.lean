@@ -33,5 +33,4 @@ def NilpotentLiftRankLowerBound : Prop := ∀ (C Ω Γ : Type) [Field C] [CharZe
   Nat.card {i | w i < -k} + Nat.card {i | k ≤ w i} ≤ (E' ^ k).rank
 def W2 : Prop := ∀ (C : Type) [Field C] [CharZero C] [IsAlgClosed C] (r j : ℕ) (H E : Matrix (Fin r) (Fin r) (PowerSeries C)) (A : Submodule (PowerSeries C) (Matrix (Fin r) (Fin r) (PowerSeries C))) (D : _ → Matrix (Fin r) (Fin r) (PowerSeries C)),
   (∀ a, D a = H * a - a * H - ((j : PowerSeries C) * PowerSeries.X) • a.map (PowerSeries.derivative (R := C)) - 2 • a) → (∀ a ∈ A, D a ∈ A) → D E ∈ A → ∃ ν, ν - E ∈ A ∧ ∀ c, ∃ m, ∀ i k, PowerSeries.X ^ c ∣ D^[m] ν i k
-def OfY : Prop := (BoundedRingNoetherianFactorial → CharacterFamilyRegularity ∧ LineForCountablyManyWalls ∧ (SectionsFoxVectorsFibres → TensorExtensionFoxMatrices) ∧ (LeafTranslationRingHom → ExpansionsAndFreeLinesDense)) ∧ (S2 → NilpotentLiftRankLowerBound)
 end ProPGrothendieck.VirtuallySolubleAction

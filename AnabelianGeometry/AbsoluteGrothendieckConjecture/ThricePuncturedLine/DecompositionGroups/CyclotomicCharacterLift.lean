@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThricePuncturedLine.IntermediateStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThricePuncturedLine.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.DecompositionGroups.EmbeddingImage
 
 namespace AbsoluteGrothendieck.ThricePuncturedLine
@@ -8,23 +8,6 @@ open AbsoluteGrothendieck.L0 (Qb)
 open AbsoluteGrothendieck.GenusZeroProLGluing (chi EmbeddingDecompositionGroup IsEmbeddingOverBase)
 noncomputable section
 variable (l : ℕ) [Fact l.Prime]
-
-theorem padicCyclotomicChar_eq_chi {ι : Kb ℚ →+* Qb l} {σ : AbsGaloisGroup₂ ℚ} {τ : padicAbsGaloisGroup l} (h : ∀ z : Kb ℚ, ι (σ z) = τ (ι z)) :
-    padicCyclotomicChar τ = chi l ℚ σ := by
-  have : NeZero (l : ℚ) := ⟨by exact_mod_cast (Fact.out : l.Prime).ne_zero⟩
-  have hr : ∀ i : ℕ, HasEnoughRootsOfUnity (Kb ℚ) (l ^ i) := fun i =>
-    AlgebraicClosure.hasEnoughRootsOfUnity_pow ℚ l i
-  apply Units.ext
-  apply PadicInt.ext_of_toZModPow.1
-  intro n
-  have : NeZero (l ^ n) := ⟨(pow_pos (Fact.out : l.Prime).pos n).ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (Kb ℚ) (l ^ n)
-  have hζ' : IsPrimitiveRoot (ι ζ) (l ^ n) := hζ.map_of_injective ι.injective
-  have h1 : σ ζ = ζ ^ (PadicInt.toZModPow n (chi l ℚ σ : ℤ_[l])).val :=
-    cyclotomicCharacter.spec l (MulSemiringAction.toRingAut (AbsGaloisGroup₂ ℚ) (Kb ℚ) σ) ζ hζ.pow_eq_one
-  have h2 := padicCyclotomicChar_bar n (ι ζ) hζ'.pow_eq_one τ
-  rw [← h, h1, map_pow] at h2
-  exact ZMod.val_injective _ (hζ'.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) h2.symm)
 
 theorem exists_padic_lift_of_mem_Dcp (ι : Kb ℚ →+* Qb l) {σ : AbsGaloisGroup₂ ℚ} (hσ : σ ∈ EmbeddingDecompositionGroup ℚ_[l] ι) :
     ∃ τ : padicAbsGaloisGroup l, ∀ z : Kb ℚ, ι (σ z) = τ (ι z) := by

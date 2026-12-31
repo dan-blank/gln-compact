@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CoverHomologyAutomorphisms.FoxCalculus.SemidirectProduct
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CoverHomologyAutomorphisms.CrossedHomomorphisms
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenSubgroups.PowerAutomorphism.FreeSystemExtension
 
 namespace AbsoluteGrothendieck.CrossedHomProP.FiniteQuotientFoxCalculus
@@ -32,13 +31,6 @@ theorem continuous_of_isLocallyConstant_toZModPow {Y : Type} [TopologicalSpace Y
   refine lt_of_le_of_lt ?_ hk
   rw [PadicInt.norm_le_pow_iff_mem_span_pow, ← PadicInt.ker_toZModPow, RingHom.mem_ker, map_sub, hv,
     sub_self]
-
-theorem locallyConstant_hom_ext_of_free_basis {G : Type} [Group G] [TopologicalSpace G] {h : ℕ} {a : Fin h → (⊤ : Subgroup G)}
-    (hF : FreeSys p ⊤ h a) (P : Type) [Group P] [Finite P] (hP : IsPGroup p P)
-    (t₁ t₂ : (⊤ : Subgroup G) →* P) (h₁ : IsLocallyConstant t₁) (h₂ : IsLocallyConstant t₂)
-    (he : ∀ j, t₁ (a j) = t₂ (a j)) : t₁ = t₂ := by
-  obtain ⟨t₀, -, hu⟩ := hF P hP (fun j => t₂ (a j))
-  rw [hu t₁ ⟨h₁, he⟩, hu t₂ ⟨h₂, fun _ => rfl⟩]
 
 end
 end AbsoluteGrothendieck.CrossedHomProP.FiniteQuotientFoxCalculus

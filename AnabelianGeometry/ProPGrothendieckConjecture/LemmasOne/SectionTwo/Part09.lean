@@ -51,8 +51,6 @@ theorem torsion_exists_pow_smul_level_zero_of_log_eq_zero (z : S.Z) (hz : ∀ p,
 def hSubOneCoordinate (ζ : S.K ≃+* S.K) (p : PolarIndex r) (x : S.K) : ℂ_[l] := po (S.C.co (S.C.h (ζ x - x))) p
 variable {S} {ζ : S.K ≃+* S.K} {s : Module.End ℚ_[l] S.Z}
 theorem single_eq_hSubOneCoordinate (p : PolarIndex r) (x : S.K) : PolarCombination S ζ (fun _ : Fin 1 => p) (fun _ => 1) x = hSubOneCoordinate S ζ p x := by simp [PolarCombination, hSubOneCoordinate]
-theorem hSubOneCoordinate_add (p : PolarIndex r) (x y : S.K) : hSubOneCoordinate S ζ p (x + y) = hSubOneCoordinate S ζ p x + hSubOneCoordinate S ζ p y := by
-  simp only [← single_eq_hSubOneCoordinate]; exact polarCombination_add S ζ _ _ x y
 theorem hSubOneCoordinate_const_mul (h : AutomorphismActsOnCover S ζ s) (p : PolarIndex r) (d : ℂ_[l]) (x : S.K) : hSubOneCoordinate S ζ p (S.C.c d * x) = d * hSubOneCoordinate S ζ p x := by
   simp only [← single_eq_hSubOneCoordinate]; exact psi_const_mul S ζ _ _ h.2.2.1 d x
 theorem hSubOneCoordinate_projection (h : AutomorphismActsOnCover S ζ s) (p : PolarIndex r) (x : S.K) : hSubOneCoordinate S ζ p x = hSubOneCoordinate S ζ p (S.C.h x) := by

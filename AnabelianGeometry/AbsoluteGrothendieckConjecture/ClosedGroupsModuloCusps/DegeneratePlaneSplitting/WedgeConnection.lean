@@ -51,7 +51,4 @@ theorem wedge_sub_right (c v w : Fin R → S) : wg c (v - w) = wg c v - wg c w :
   simp only [wg, Pi.sub_apply]
   ring
 
-theorem wedge_map_ringHom_apply {S' : Type} [CommRing S'] (φ : S →+* S') (c v : Fin R → S) (q : Fin (R * R)) :
-    wg (fun i => φ (c i)) (fun i => φ (v i)) q = φ (wg c v q) := by simp [wg]
-
 end AbsoluteGrothendieck.ClosedSurfaceClasses.DegeneratePlaneSplitting

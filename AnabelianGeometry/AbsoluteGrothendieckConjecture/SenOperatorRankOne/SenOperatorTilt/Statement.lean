@@ -80,17 +80,6 @@ variable {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb] [Comple
 
 def primeToPRootsOfUnity : Set Cb := {c | ∃ m : ℕ, 0 < m ∧ ¬ p ∣ m ∧ c ^ m = 1}
 
-def tiltFixedFieldEqClosure (TD : CyclotomicTiltData p Cb) : Prop :=
-  ∀ x : Cb, isFixedBySubgroup p (cyclotomicCharKer p) x → ∀ ε : ℝ, 0 < ε →
-    ∃ y ∈ Subfield.closure (Set.range TD.eps ∪ primeToPRootsOfUnity p), ‖x - y‖ < ε
-
-def tateSenTraceTilt (_TD : CyclotomicTiltData p Cb) : Prop :=
-  ∀ (c1 : ℝ), 0 < c1 → ∀ H1 H2 : Subgroup (baseGaloisGroup p), IsOpen (H1 : Set (baseGaloisGroup p)) → H1 ≤ H2 →
-    (∀ g ∈ H2, ∀ h ∈ H1, g * h * g⁻¹ ∈ H1) →
-    ∃ α : Cb, isFixedBySubgroup p (H1 ⊓ cyclotomicCharKer p) α ∧ ‖α‖ ≤ (p : ℝ) ^ c1 ∧
-      ∃ Q : Finset (baseGaloisGroup p), (∀ q ∈ Q, q ∈ H2 ⊓ cyclotomicCharKer p) ∧
-        (∀ g ∈ H2 ⊓ cyclotomicCharKer p, ∃! q, q ∈ Q ∧ q⁻¹ * g ∈ H1) ∧ ∑ q ∈ Q, q • α = 1
-
 def tateSenTraceCp : Prop :=
   ∀ (c1 : ℝ), 0 < c1 → ∀ H1 H2 : Subgroup (baseGaloisGroup p), IsOpen (H1 : Set (baseGaloisGroup p)) → H1 ≤ H2 →
     (∀ g ∈ H2, ∀ h ∈ H1, g * h * g⁻¹ ∈ H1) →
@@ -108,19 +97,6 @@ def unitDescentWeakBound : Prop :=
     ∃ X : M, ‖X‖ ≤ C₂ * C₃ * β ∧ IsUnit (1 + X) ∧
       ∃ Y ∈ Mm, (1 + X) * Y = U * γ (1 + X) ∧ ‖Y - 1‖ ≤ C₂ * β
 
-def charPFixedBasisExists (_TD : CyclotomicTiltData p Cb) : Prop :=
-  ∀ (I : Type) [Nonempty I] (H : Subgroup (baseGaloisGroup p)) (Ub : baseGaloisGroup p → I → I → Cb),
-    IsOpen (H : Set (baseGaloisGroup p)) → isIntegralContinuousCocycle p H Ub →
-    ∃ (H' : Subgroup (baseGaloisGroup p)) (γ : baseGaloisGroup p) (m c' : ℕ) (B B' : I → I → Cb),
-      IsOpen (H' : Set (baseGaloisGroup p)) ∧ H' ≤ H ∧ γ ∈ H' ∧
-      ‖((inertiaCyclotomicChar p γ : ℤ_[p]ˣ) : ℤ_[p]) - 1‖ = (p : ℝ) ^ (-(m : ℤ)) ∧
-      (∀ σ ∈ H', ‖((inertiaCyclotomicChar p σ : ℤ_[p]ˣ) : ℤ_[p]) - 1‖ ≤ (p : ℝ) ^ (-(m : ℤ))) ∧
-      isNullColMatrix B ∧ isNullColMatrix B' ∧ tsumMatrixMul B B' = infiniteIdentityMatrix ∧ tsumMatrixMul B' B = infiniteIdentityMatrix ∧
-      matrixSupNorm (B - infiniteIdentityMatrix) < 1 ∧ matrixSupNorm (B' - infiniteIdentityMatrix) < 1 ∧
-      (∀ σ ∈ H', inertiaCyclotomicChar p σ = 1 → tsumMatrixMul (Ub σ) (fun i j => σ • B i j) = B) ∧
-      ∀ k : ℕ, matrixSupNorm (tsumMatrixMul B' (tsumMatrixMul (Ub (γ ^ (p ^ (k + c'))))
-        (fun i j => γ ^ (p ^ (k + c')) • B i j)) - infiniteIdentityMatrix) ≤ (p : ℝ) ^ (-((p : ℝ) ^ k))
-
 def TiltCongruentCocyclesDerivatives (TD : CyclotomicTiltData p Cb) : Prop :=
   ∀ (I : Type) [Nonempty I] (H : Subgroup (baseGaloisGroup p)) (Ub : baseGaloisGroup p → I → I → Cb)
     (Un : ℕ → baseGaloisGroup p → I → I → ℂ_[p]),
@@ -131,57 +107,6 @@ def TiltCongruentCocyclesDerivatives (TD : CyclotomicTiltData p Cb) : Prop :=
       matrixSupNorm Th ≤ (p : ℝ) ^ ((n : ℝ) + c) ∧ isSenDerivMatrix p H (Un n) Th
 
 end Steps
-
-def tiltDataExists : Prop :=
-  ∃ (Cb : Type) (_ : NontriviallyNormedField Cb) (_ : IsUltrametricDist Cb) (_ : CompleteSpace Cb)
-    (_ : CharP Cb p) (_ : PerfectRing Cb p) (_ : MulSemiringAction (baseGaloisGroup p) Cb),
-    Nonempty (CyclotomicTiltData p Cb)
-
-section Target
-
-variable {p}
-variable (S : W4Base p ℂ_[p] (baseGaloisGroup p)) (L : LeafData S) (Y : leafFunctionData S L) {R : ℕ}
-
-def isLeafCocycleModule (H0 : Subgroup (baseGaloisGroup p)) (U : baseGaloisGroup p → Matrix (Fin R) (Fin R) S.PS) : Prop :=
-  IsOpen (H0 : Set (baseGaloisGroup p)) ∧ U 1 = 1 ∧
-  (∀ σ ∈ H0, ∀ i j, U σ i j ∈ S.integralPowerSeries) ∧
-  (∀ σ ∈ H0, ∀ τ ∈ H0, U (σ * τ) = U σ * (U τ).map (Y.act σ)) ∧
-  (∀ σ ∈ H0, ∀ i j I, coeff I (U σ i j) ∈ Set.range S.ι) ∧
-  (∀ σ ∈ H0, ∀ l I, coeff I (Y.act σ (X l)) ∈ Set.range S.ι) ∧
-  (∀ (k : ℕ) (ε : ℝ), 0 < ε → ∀ᶠ σ in 𝓝 (1 : baseGaloisGroup p), σ ∈ H0 → ∀ I, multiIndexTotalDegree I < k →
-    (∀ i j, ‖coeff I (U σ i j - (1 : Matrix (Fin R) (Fin R) S.PS) i j)‖ ≤ ε) ∧
-    ∀ l, ‖coeff I (Y.act σ (X l) - X l)‖ ≤ ε)
-
-def isLeafSenOperator (H0 H : Subgroup (baseGaloisGroup p)) (U : baseGaloisGroup p → Matrix (Fin R) (Fin R) S.PS)
-    (T : Matrix (Fin R) (Fin R) S.PS) (n1 : ℕ) (c : ℝ) : Prop :=
-  IsOpen (H : Set (baseGaloisGroup p)) ∧ H ≤ H0 ∧
-  (∀ r ∈ admissibleNormRadii ℂ_[p] p, ∀ i j, T i j ∈ tateAlgebraEqualRadius ℂ_[p] S.g r) ∧
-  (∀ σ ∈ H, U σ * T.map (Y.act σ) = (U σ).map (fun f => Y.sF * Y.ds f) + T * U σ) ∧
-  L.n0 ≤ n1 ∧
-  ∀ n, n1 ≤ n → ∀ i j, S.snorm (Y.jt n (T i j)) ≤ (p : ℝ) ^ ((n : ℝ) + c)
-
-def hasDiagonalNormalForm (T : Matrix (Fin R) (Fin R) S.PS) (n1 : ℕ) : Prop :=
-  ∀ n, n1 ≤ n → ∀ χ : AddChar (padicRationalSpace p S.h) ℂ_[p], (∀ t ∈ S.T, χ t = 1) →
-    ∃ g : Matrix (Fin R) (Fin R) S.PS, IsUnit g ∧ ∃ Q : Finset (Fin R),
-      g.map S.E + T.map (fun f => taylorExpansionAtChar S χ (Y.jt n f)) * g =
-        g * Matrix.diagonal (fun i => if i ∈ Q then 1 else 0)
-
-end Target
-
-def senOperatorFromTilt : Prop :=
-  ∀ (Cb : Type) [NontriviallyNormedField Cb] [IsUltrametricDist Cb] [CompleteSpace Cb]
-    [CharP Cb p] [PerfectRing Cb p] [MulSemiringAction (baseGaloisGroup p) Cb] (_TD : CyclotomicTiltData p Cb)
-    (S : W4Base p ℂ_[p] (baseGaloisGroup p)) (L : LeafData S) (Y : leafFunctionData S L) (R : ℕ)
-    (H0 : Subgroup (baseGaloisGroup p)) (U : baseGaloisGroup p → Matrix (Fin R) (Fin R) S.PS),
-    S.chi = inertiaCyclotomicChar p → isLeafCocycleModule S L Y H0 U →
-    ∃ (H : Subgroup (baseGaloisGroup p)) (T : Matrix (Fin R) (Fin R) S.PS) (n1 : ℕ) (c : ℝ),
-      isLeafSenOperator S L Y H0 H U T n1 c ∧
-      isSenDerivMatrix p H (fun σ i j => constantCoeff (U σ i j)) (fun i j => constantCoeff (T i j)) ∧
-      ∀ C0 : ℝ, (∀ n, n1 ≤ n → ∀ x ∈ S.A n ⊤, S.snorm (Y.dA n x) ≤ C0 * S.snorm x) →
-        hasDiagonalNormalForm S L Y T n1 →
-        ∃ D : senModuleData S L Y, ∃ hR : D.R = R, D.H = H ∧ D.n1 = n1 ∧
-          (∀ i j, D.T (Fin.cast hR.symm i) (Fin.cast hR.symm j) = T i j) ∧
-          ∀ σ ∈ D.H, ∀ i j, D.U σ (Fin.cast hR.symm i) (Fin.cast hR.symm j) = U σ i j
 
 end
 

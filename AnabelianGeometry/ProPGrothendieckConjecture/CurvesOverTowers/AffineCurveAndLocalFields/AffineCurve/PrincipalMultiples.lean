@@ -197,5 +197,4 @@ theorem a2_holds : A2 := by
   have b := (a.trans l).trans (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right p c))
   rw [Nat.succ_eq_add_one] at b
   nlinarith [Nat.zero_le (p * M * M), Nat.zero_le (M * M), Nat.zero_le (p * M)]
-theorem a2_of : A0 → A2 := fun _ => a2_holds
 end ProPGrothendieck.CurvesOverTowers

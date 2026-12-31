@@ -79,8 +79,6 @@ def cocycleExtensionProj [Fact (IsMulTwoCocycle c)] : w34h9_E c →* Γ where
 theorem cocycleExtension_pow_snd [Fact (IsMulTwoCocycle c)] (x : w34h9_E c) (k : ℕ) : (x ^ k).snd = x.snd ^ k := by
   rw [← cocycleExtensionProj_apply, map_pow]; rfl
 
-theorem inv_snd' [Fact (IsMulTwoCocycle c)] (x : w34h9_E c) : (x⁻¹).snd = x.snd⁻¹ := rfl
-
 theorem cocycleExtensionInl_mul [Fact (IsMulTwoCocycle c)] (a b : A) :
     cocycleExtensionInl c (a * b) = cocycleExtensionInl c a * cocycleExtensionInl c b := by
   ext

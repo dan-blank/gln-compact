@@ -12,8 +12,6 @@ def coordinateAction₄ (σ : (Φ.z 0).G.De) {l : ℕ} (y : Φ.J l → Φ.C 0) :
 theorem coordinateAction_mul₄ (σ τ : (Φ.z 0).G.De) {l : ℕ} (y : Φ.J l → Φ.C 0) :
     coordinateAction₄ Φ (σ * τ) y = coordinateAction₄ Φ σ (coordinateAction₄ Φ τ y) := rfl
 
-theorem chainCount_act_one {l : ℕ} (y : Φ.J l → Φ.C 0) : coordinateAction₄ Φ 1 y = y := rfl
-
 theorem coordinateAction_injective₄ (σ : (Φ.z 0).G.De) {l : ℕ} (y y' : Φ.J l → Φ.C 0) (h : coordinateAction₄ Φ σ y = coordinateAction₄ Φ σ y') :
     y = y' := funext fun j => σ.1.injective (congrFun h j)
 

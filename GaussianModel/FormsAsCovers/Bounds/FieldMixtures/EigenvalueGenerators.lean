@@ -101,46 +101,10 @@ variable {W} (M : Letter Y W S deg)
 
 variable {M}
 
-theorem generates (k : M.Generates ρ u v δ ε) : (h.secMod M).Generates u v δ ε := fun σ m l => by
-  simp only [SecMod.one, secMod_act, h.norm]
-  refine le_of_tendsto_of_tendsto (tendsto_mean ..) ((tendsto_mean ..).add_const _) ?_
-  filter_upwards [h.pos, h.le (k σ m l)] with p big le
-  rwa [mean, mean, div_add' _ _ _ big.ne', div_le_div_iff_of_pos_right big]
-
-theorem calmWith (k : M.SmallJointImageWith ρ v w δ ε) (pos : 0 ≤ ε) : (h.secMod M).SmallJointImageWith v w δ ε := fun _ _ f y a b c => h.exists_small_common_divisor W (k f y a b c) pos
-
 theorem acts {s A} (k : M.Acts ρ u v w s A δ ε) (pos : 0 ≤ ε) : (h.secMod M).Acts u v w s (T A) δ ε := fun _ _ α β y a b c d => by
   simpa using h.exists_small_common_divisor W (k α β y a b c d) pos
 
 end IsField
-
-namespace Letter
-
-variable {W} (M M' : Letter Y W S deg)
-
-theorem one_one (v) : M.one v * M.one v = M.one v := by rw [one, M.act_mul (one_mem_sections _) (one_mem_sections _), mul_one]
-
-theorem lies_one (v) : Lies S (M.one v) := by simpa [one] using M.lies (one_mem_sections (deg v)) (T := ∅) QuaternionForms.lies_one
-
-theorem mem_natural {g : GaussianFoundations.Laurent.Sym} {s} (m : s ∈ Y.𝒜 (deg w - deg v)) (fix : ∀ t ∈ S, g t = t) : (g • M.act v w s, g • M'.act v w s) ∈ M.natural M' :=
-  Subring.subset_closure (.inr ⟨g, v, w, s, m, fix, rfl⟩)
-
-variable (ρ) in
-theorem exists_surjection : ∃ (F : Hall.Extension.{max 1 u₁ v₁} ℤ C) (φ : End (F.J.obj X)),
-    (∀ b ∈ M.natural M', φ * mapAction ρ F.J.toFunctor b.1 = mapAction ρ F.J.toFunctor b.2 * φ) ∧
-    ∀ v, M.Dominates ρ M' v → size (mapAction ρ F.J.toFunctor (M'.one v)) ≤ size (mapAction ρ F.J.toFunctor (M'.one v) * φ) := by
-  obtain ⟨_, _, h⟩ := exists_genericMap_int (ρ.comp ((RingHom.fst 𝔄 𝔄).comp (M.natural M').subtype)) (ρ.comp ((RingHom.snd 𝔄 𝔄).comp (M.natural M').subtype))
-  obtain ⟨F, φ, h⟩ := h.exists_self
-  refine ⟨F, φ, fun b m => h.comm ⟨b, m⟩, fun v dom => (h.le_rank (Hall.act ρ (M.one v)) (Hall.act ρ (M'.one v)) fun a b => ?_).trans (RamanujanBound.rank_comp_le_right ..)⟩
-  have key {N : C} (t : N ⟶ X) (o : X ⟶ X) (i : o ≫ o = o) : rank o ≤ rank (o ≫ cokernel.π t) + rank (t ≫ o) := by
-    have p := RamanujanBound.rank_frobenius biprod.inl (biprod.desc t o) o
-    have q := RamanujanBound.rank_comp_le_right biprod.inr (biprod.desc t o ≫ o)
-    simp only [biprod.inl_desc, biprod.inl_desc_assoc, biprod.inr_desc_assoc, i, rank_desc] at p q
-    linarith
-  refine ((RamanujanBound.rank_map F.J.toFunctor (Hall.act ρ (M'.one v))).trans (one_mul _)).trans_le ((key _ _ ?_).trans (add_le_add (dom a b) le_rfl))
-  rw [act_comp, one_one]
-
-end Letter
 
 variable {D : Type*} [Category D] [Abelian D] [SemiLength D] [Linear ℤ D] (J : RamanujanBound.LenFunctor ℤ C D 1)
 

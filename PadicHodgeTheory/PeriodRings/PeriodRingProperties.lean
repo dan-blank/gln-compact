@@ -208,13 +208,4 @@ theorem plus_ext (H : Subgroup (GalK K)) (h : ℕ) (hH : IsOpen (H : Set (GalK K
 
 variable (p O K)
 
-theorem exists_plus : ∃ (A : Type) (_ : CommRing A) (_ : TopologicalSpace A)
-    (_ : IsTopologicalRing A) (_ : IsDomain A) (P : Plus p O K A),
-    (∀ d (M : Matrix (Fin d) (Fin d) (DeRhamPeriodRingPlus₂ p (AlgClosureIntegers O K))), M.det ≠ 0 →
-      ∃ h s E, P.IsEigen M h s E) ∧
-    ∀ (H : Subgroup (GalK K)) h, IsOpen (H : Set (GalK K)) →
-      (∀ g ∈ H, ∀ ζ : CompletedAlgebraicClosure O K, ζ ^ p ^ 2 = 1 → g • ζ = ζ) → 0 < h →
-      P.Ext (H ⊓ inertia O K) h :=
-  ⟨_, _, _, inferInstance, inferInstance, plus p O K, plus_split p O K, plus_ext⟩
-
 end PeriodRingTheory

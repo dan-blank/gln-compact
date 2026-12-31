@@ -1,7 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveAndResidues.VisiblePoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveAndResidues.DifferentialForm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveAndResidues.ResiduesTraceForm
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveAndResidues.Example
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussCompletionMoments.DerivationExtension
 
 open MvPolynomial
 
@@ -10,10 +10,6 @@ noncomputable section
 theorem pointFieldTranscendenceDegreeOne_holds : pointFieldTranscendenceDegreeOne := by
   intro K _ _ _ _ hK d HH _ _ _ _ D' Y _ u M Γ _ x h _ hKH y
   exact curveAndResidues_lemma6 hK hKH h y
-
-theorem varsAlgIndependentOverPointField_holds : varsAlgIndependentOverPointField := by
-  intro K _ _ _ _ hK d HH _ _ _ _ D' Y _ u M Γ _ x h _ hKH y
-  exact ⟨curveAndResidues_lemma1 hKH h y, curveAndResidues_lemma2 hKH h y⟩
 
 theorem hyperplaneSectionPoints_holds : hyperplaneSectionPoints₂ := by
   intro K _ _ _ _ hK d HH _ _ _ _ D' Y _ u M Γ _ x h Ω _ _ Q hQ hθ y hY
@@ -34,9 +30,5 @@ theorem weightFormPullback_holds : weightFormPullback := by
 theorem residueTraceFormula_holds : residueTraceFormula := by
   intro K _ _ _ _ hK d HH _ _ _ _ D' Y _ u M Γ _ x h a n μ hμ w
   exact trace_sum_eq_polynomial_eval_X hK h a n μ hμ w
-
-theorem visiblePointExample_thm : visiblePointExample := by
-  intro K _ _ _ _ hK HH _ _ _ _
-  exact exists_visible_point_example hK HH
 
 end

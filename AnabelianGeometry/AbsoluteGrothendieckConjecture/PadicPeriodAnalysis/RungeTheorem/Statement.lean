@@ -44,23 +44,7 @@ def rungeDiscUnion : Prop :=
 
 variable {K}
 
-def diagonalScalarOperator {ι : Type v} [Fintype ι] (γ : ι → K) (X : ι → Type w)
-    [∀ o, NormedAddCommGroup (X o)] [∀ o, NormedSpace K (X o)] :
-    (∀ o, X o) →L[K] (∀ o, X o) :=
-  ContinuousLinearMap.pi fun o => γ o • ContinuousLinearMap.proj o
-
 variable (K)
-
-def discBlockDiagonalization : Prop :=
-  ∀ [IsUltrametricDist K] (ι : Type v) [Fintype ι] [DecidableEq ι] (X : ι → Type w)
-    [∀ o, NormedAddCommGroup (X o)] [∀ o, NormedSpace K (X o)] [∀ o, IsUltrametricDist (X o)]
-    [∀ o, CompleteSpace (X o)] (γ : ι → K) (μ : ℝ) (Ps : (∀ o, X o) →L[K] (∀ o, X o)),
-    0 < μ → ‖Ps‖ ≤ μ →
-    discUnionAlgebraActs γ μ (diagonalScalarOperator γ X + Ps) ∧
-    ∃ q : ℝ, 0 ≤ q ∧ q < 1 ∧ ∃ Y Z : (∀ o, X o) →L[K] (∀ o, X o),
-      ‖Y‖ ≤ q ∧ ‖Z‖ ≤ μ ∧
-      (∀ (o o' : ι) (x : X o), μ < ‖γ o - γ o'‖ → Z (Pi.single o x) o' = 0) ∧
-      (diagonalScalarOperator γ X + Ps) * (1 + Y) = (1 + Y) * (diagonalScalarOperator γ X + Z)
 
 def taylorProjectorTheorem : Prop :=
   ∀ [IsUltrametricDist K] (p : ℕ), p.Prime → ‖(p : K)‖ = (p : ℝ)⁻¹ →

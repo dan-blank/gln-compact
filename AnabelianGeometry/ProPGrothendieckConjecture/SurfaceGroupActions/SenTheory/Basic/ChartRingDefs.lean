@@ -14,8 +14,4 @@ def GBa : Prop := ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (J N : Subgroup 
   ∃ x : Qb p, T1 J N x ∧ ‖x‖ ≤ M
 def GAa : Prop := ∀ (F N : Type) [Field F] [Field N] [CharZero N] [Algebra F N] [FiniteDimensional F N] [IsGalois F N] (w : Valuation N NNReal) (x : N),
   (∃ a : F, 1 < w (algebraMap F N a)) → (∀ s : N ≃ₐ[F] N, (∀ y, w (s y) = w y) → s x = x) → ∀ ε > 0, ∃ f : F, w (x - algebraMap F N f) < ε
-def TIa : Prop := ForAllCharts₂ fun p _ X c => ∀ (M : CompletedChartRing c) (T₀ T : Set X.Ω) (k : ℕ) (e : ℤ_[p]), T₀.Finite → T₀ ⊆ c.UnramifiedElements → (T = T₀ ∨ T = T₀ ∪ X.ConstantField₃) → (e = 0 ∨ 6 ≤ k ∧ e = p ^ k) →
-  (∀ a b : ℤ_[p], (∃ s ∈ c.G ⊓ X.PointwiseFixingSubgroup T, c.κ s = a ∧ X.χ s = b) ↔ (p : ℤ_[p]) ^ k ∣ a ∧ e ∣ b - 1) →
-  (∀ t ∈ c.G ⊓ X.PointwiseFixingSubgroup T, c.κ t = p ^ k → X.χ t = 1 → KernelImageSplittingBound c.Bd t (FixedElements₂ (c.H ⊓ X.PointwiseFixingSubgroup T) Set.univ) (p ^ 2)) →
-  (∀ g ∈ c.G ⊓ X.PointwiseFixingSubgroup T, c.κ g = 0 → (X.χ g : ℤ_[p]) = 1 + e → KernelImageSplittingBound c.Bd g (FixedElements₂ (c.G ⊓ X.PointwiseFixingSubgroup T ⊓ X.χ.ker) Set.univ) (p ^ 2)) → M.IsAdmissibleChartRing T k e
 end ProPGrothendieck.SenTheoryCharts

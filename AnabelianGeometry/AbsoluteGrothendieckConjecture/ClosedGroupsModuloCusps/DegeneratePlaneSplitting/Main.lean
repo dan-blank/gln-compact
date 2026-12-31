@@ -101,13 +101,6 @@ theorem degeneratePlaneFamiliesExist_of (hD : Dat_Cut p) (hL : GaussLineGradedMa
   have ed : ∀ a, restrictToPlane s (zA p (th p a)) = br (bt s) a := onL_th _ _ hl
   simpa only [eT, ed] using this
 
-theorem splittingWithClassBound_of_degenerate (hD : Dat_Cut p) (hL : GaussLineGradedMatrixExists p) (hB : Bd_Cut p) (X : Up.L0.Ctx p) (M : Up.L0.Mod X)
-    (z : Up.L0.Pt M) (s : Src z) (H : Subgroup s.Γ) (b : s.IsPlaneBase H) (hO : s.OnP) (g : ℕ) (α β : Fin g → M.V)
-    (y : Fin 1 → M.V) (cu : Fin M.R → ConstantClassPlane.IteratedPowerSeries s.G.CC) (hM : AbsoluteGrothendieck.CuspedSurfaceGroupWeights.MarkSys p α β y)
-    (hC : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.x M.V y) (hcu : cu = fun r : Fin M.R => s.iwasawaToPlane (M.D (y 0) r))
-    (hTh : ConstantClassPlane.ThP s.T cu = cu) (hγ : s.γ = 0) (x : s.G.CC) : splittingWithClassBound s H b cu x :=
-  splittingWithClassBound_of_families s hB b hcu hTh (degeneratePlaneFamiliesExist_of hD hL X M z s H b hO g α β y cu hM hC hcu hTh (Or.inl hγ) hγ) x
-
 theorem planeSplitting_of_data_line_bound_mid (hD : Dat_Cut p) (hL : GaussLineGradedMatrixExists p) (hB : Bd_Cut p) (h1 : NondegeneratePlaneFamiliesExist p) : Up.ConstantClassPlane.PlaneSplittingModCuspVector p :=
   plane_splitting_of_families_exist hB (degeneratePlaneFamiliesExist_of hD hL) h1
 

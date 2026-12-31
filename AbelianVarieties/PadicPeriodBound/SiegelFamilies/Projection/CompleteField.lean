@@ -13,7 +13,6 @@ def ClosedUnitBallSubring₁₆ (F : Type) [NormedField F] [IsUltrametricDist F]
   add_mem' a b := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le a b)
   zero_mem' := by simp
   neg_mem' a := by simpa using a
-theorem mem_unitBall_iff_norm_le_one {x : F} : x ∈ ClosedUnitBallSubring₁₆ F ↔ ‖x‖ ≤ 1 := Iff.rfl
 theorem norm_add_lt {x y : F} (h : ‖y‖ < ‖x‖) : ‖x + y‖ = ‖x‖ := by
   rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm h.ne', max_eq_left h.le]
 

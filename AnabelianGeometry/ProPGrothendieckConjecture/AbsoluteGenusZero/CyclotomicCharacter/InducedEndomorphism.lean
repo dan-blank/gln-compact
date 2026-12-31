@@ -16,7 +16,6 @@ theorem q3_tr {l : ℕ} [Fact l.Prime] {U Z E : Type} [AddCommGroup U] [Module �
     (L : AddSubgroup (Z →ₗ[ℚ_[l]] E)) (ι : U →ₗ[ℚ_[l]] Z) (hid : PadicSections.G.LocalCurveModels.PreservesLinearIndependence l L) (h : ∀ j ∈ Submodule.span ℚ_[l] (L : Set (Z →ₗ[ℚ_[l]] E)), j ∘ₗ ι = 0 → j = 0) :
     IndependenceExtendsToPadics (Submodule.span (RationalSubfieldOfPadics l) (AddSubgroup.closure {x | ∃ j ∈ L, x = j ∘ₗ ι} : Set (U →ₗ[ℚ_[l]] E))) :=
   idp_span_of_linearIndependent _ (linearIndependence_image_of_ker_eq_on_span L (LinearMap.lcomp ℚ_[l] E ι) LinearMap.id hid (fun _ hj => hj) fun j hj => ⟨h j hj, fun e => by rw [show j = 0 from e, map_zero]⟩)
-theorem exists_unit_of_mul_eq_one_both {R : Type} [Monoid R] {A A' : R} (h : A * A' = 1) (h' : A' * A = 1) : ∃ w : Rˣ, w.1 = A ∧ (w⁻¹).1 = A' := ⟨⟨A, A', h, h'⟩, rfl, rfl⟩
 theorem induced_endomorphism_comp_relations {l : ℕ} [Fact l.Prime] {U Z E : Type} [AddCommGroup U] [Module ℚ_[l] U] [AddCommGroup Z] [Module ℚ_[l] Z] [AddCommGroup E] [Module ℚ_[l] E]
     {ι : U →ₗ[ℚ_[l]] Z} {x : U →ₗ[ℚ_[l]] E} {j : Z →ₗ[ℚ_[l]] E} {N : ℤ} (e : N • x = j ∘ₗ ι) (A : End ℚ_[l] E) : N • (A ∘ₗ x) = (A ∘ₗ j) ∘ₗ ι ∧
     ∀ (g : End ℚ_[l] U) (s : End ℚ_[l] Z), ι ∘ₗ g = s ∘ₗ ι → (N ≠ 0 → j ∘ₗ s = A ∘ₗ j → x ∘ₗ g = A ∘ₗ x) ∧ ∀ N' : ℤ, (N' * N) • (A ∘ₗ x ∘ₗ g) = (N' • (A ∘ₗ j ∘ₗ s)) ∘ₗ ι := by

@@ -7,12 +7,6 @@ namespace ProPGrothendieck.CurvesOverTowers
 open Filter ProPGrothendieck.SenTheoryCharts ProPGrothendieck.SeriesGrowthTranscendence ProPGrothendieck.PadicSimpsonCocycles ProPGrothendieck.SurfaceActionWeightCriterion ProPGrothendieck.HyperbolicCurves Topology Metric
 open scoped Pointwise Classical
 variable {p : ℕ} [hp : Fact p.Prime] {X : ClosedCurveField p} {A : CurveWithCusps X}
-theorem exists_dv_ne_zero_of_not_Ze (p2 : p ≠ 2) (c0 : A.C = ∅) (hy : A.IsHyperbolic₂) {e d φ} (nz : ¬ IsClassWithoutForm A e) (pn : IsPointOnSheet A d) (lz : IsFormSeriesOnSheet A e d φ) : ∃ j, dv φ d.z j ≠ 0 := by
-  obtain ⟨r, c, r0, er⟩ := (ev_holds p X p2 A).1 hy
-  obtain ⟨k, b, -, sp⟩ := (smallTowerSecondLemma_holds p X p2 A).1
-  obtain ⟨x, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 ((sp _).1 lz.2.2.1)
-  obtain ⟨-, -, -, -, -, -, -, n, -⟩ := exists_zeros_root_of_polynomial p2 c0 hy er r0 sp x nz
-  exact exists_formCoeff_ne_zero lz.2.1.2.2.2.1.1 lz.1 pn.2.2.2.2.2.2.1 fun o => n _ _ _ _ pn.2.2.2.2.2.1 (o ▸ lz :)
 theorem zeroCountLowerBound_holds : ZeroCountLowerBound := by
   intro p _ X p2 A e r c hy c0 er hz nz
   obtain rfl | r0 := eq_or_ne r 0

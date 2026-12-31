@@ -373,18 +373,6 @@ theorem logDerivationNormBoundAt_holds [CompleteSpace CC] [CharZero CC] (S : gau
   rw [hDw, norm_mul, hwl, inv_pow, mul_comm ((‖S.de‖ ^ 3)⁻¹)]
   exact mul_le_mul_of_nonneg_left h3 (norm_nonneg _)
 
-theorem valueGroupEqConstants_holds : ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC]
-    [IsUltrametricDist CC] [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC]
-    (S : gaussFieldSetting p CC), valueGroupEqConstantsAt S := by
-  intro p _ CC _ _ _ _ _ S
-  exact valueGroupEqConstantsAt_holds S
-
-theorem logDerivationNormBound_holds : ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC]
-    [IsUltrametricDist CC] [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC]
-    (S : gaussFieldSetting p CC), logDerivationNormBoundAt S := by
-  intro p _ CC _ _ _ _ _ S
-  exact logDerivationNormBoundAt_holds S
-
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 
 end

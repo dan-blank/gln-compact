@@ -1,5 +1,4 @@
-import ForMathlib.CommutativeAlgebra.Localization.AdjoinInverse
-import ForMathlib.CommutativeAlgebra.Submodule.Powers
+import ForMathlib.CommutativeAlgebra.Generators
 import ForMathlib.Valuation.Ball
 
 open Filter Set

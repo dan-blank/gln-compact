@@ -12,9 +12,6 @@ variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] [IsUl
 theorem ultrametric_norm_add_le₂ {x y : CC} {μ : ℝ} (hx : ‖x‖ ≤ μ) (hy : ‖y‖ ≤ μ) : ‖x + y‖ ≤ μ :=
   (IsUltrametricDist.norm_add_le_max x y).trans (max_le hx hy)
 
-theorem ultrametric_norm_add_lt₅ {x y : CC} {μ : ℝ} (hx : ‖x‖ < μ) (hy : ‖y‖ < μ) : ‖x + y‖ < μ :=
-  (IsUltrametricDist.norm_add_le_max x y).trans_lt (max_lt hx hy)
-
 section
 variable {β β' : (Fin h → ℤ_[p]) → CC} {μ : ℝ}
 

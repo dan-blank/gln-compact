@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.ComponentDecomposition.BaseChange.PolynomialApproximation
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.ComponentDecomposition.BaseChange.Truncation
 
 namespace AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.Lift
 

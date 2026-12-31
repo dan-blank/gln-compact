@@ -69,8 +69,6 @@ variable {O π T σ σ'}
 theorem PreservesTreeAndInducesResidue.symm (s : PreservesTreeAndInducesResidue O π T σ σ') : PreservesTreeAndInducesResidue O π T σ.symm σ'.symm :=
   ⟨ringEquiv_symm_mem_valuationSubring_iff σ s.1, fun a ha => by rw [eq_comm, σ'.symm_apply_eq, ← s.2.1 _ ((ringEquiv_symm_mem_valuationSubring_iff σ s.1 a).2 ha), σ.apply_symm_apply],
     fun j => ⟨by rw [σ.symm_apply_eq, (s.2.2.1 j).1], by rw [σ.symm_apply_eq, (s.2.2.1 j).2]⟩, s.2.2.2⟩
-theorem wm_symm_wm (w : Option (T.I × k)) : wm T σ'.symm (wm T σ' w) = w := by
-  rcases w with _ | ⟨j, ξ⟩ <;> simp [wm]
 theorem PreservesTreeAndInducesResidue.cl (s : PreservesTreeAndInducesResidue O π T σ σ') (j : T.I) (x : Option K) : cl O π (T.c j) (T.ρ j) (x.map σ) = (cl O π (T.c j) (T.ρ j) x).map σ' := by
   rcases x with _ | x
   · rfl

@@ -55,17 +55,6 @@ theorem pow_le_two_pow_succ_mul_log (M n : ℕ) : M ^ n ≤ 2 ^ (2 * n * ((M + 1
       calc 2 * Nat.log 2 (M + 2) * n = 2 * n * Nat.log 2 (M + 2) := by ring
         _ ≤ _ := Nat.mul_le_mul_left _ h1)
 
-theorem map_centre_eq_centre_comp {Γ I A A' : Type} [CommRing A] [CommRing A'] {B : ℕ} (f : A →+* A') (κ : ℕ)
-    (g g' : Γ → A) (u : A) (ξ : I → A) (a : Ax Γ I B) :
-    f (cen κ g g' u ξ a) = cen κ (f ∘ g) (f ∘ g') (f u) (f ∘ ξ) a := by
-  rcases a with ((⟨γ, b⟩ | _) | ⟨o, e⟩)
-  · cases b <;> rfl
-  · rfl
-  · rcases o with _ | (γ | i)
-    · simp [cen, map_ofNat]
-    · simp [cen]
-    · simp [cen]
-
 theorem tsum_mem_of_isClosed_of_add_mem {α E : Type} [AddCommGroup E] [TopologicalSpace E] [T2Space E] {S : Set E}
     (hS : IsClosed S) (h0 : (0 : E) ∈ S) (hadd : ∀ x ∈ S, ∀ y ∈ S, x + y ∈ S) {f : α → E} (hf : ∀ a, f a ∈ S) :
     ∑' a, f a ∈ S := by

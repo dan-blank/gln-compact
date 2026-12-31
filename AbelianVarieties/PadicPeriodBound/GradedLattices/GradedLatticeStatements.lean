@@ -154,56 +154,6 @@ structure Upper (A : Arith) {R : Reg} (X : Ext R) (P : Src R) (n : ℕ → ℕ) 
   gr_mem : ∀ x ∈ W.K, gr x ∈ W.K
   look : ∀ S : X.reg.tower.Sight, Fine S n X.H₁ → Nonempty (Look P W io gr dW S)
 
-structure GradedDistanceAtPrimes {A : Arith} {R : Reg} {Z : Zero A R} (B : Bar Z) (x : ℕ → LeveledPartitionParty Name) (n : ℕ → ℕ) (dZ : Z.X → Z.X → ℝ)
-    (dB : B.Y → B.Y → ℝ) : Prop where
-  bar : ∀ y ∈ Z.K, ∀ z ∈ Z.K, dB (B.φ.fam fun _ => y) (B.φ.fam fun _ => z) = dZ y z
-  act : ∀ t, Reg.UnB t → ∀ y z, dB (B.act 1 t y) (B.act 1 t z) = dB y z
-  par : ∀ z z' c, Reg.Tight z → Reg.Tight z' → Tendsto (fun i : R.PrimePointIndex =>
-    dG (chn ((A.res i.2.1).F (x i.1)) (n i.1)) (2 * n i.1) (z i) (z' i)) R.most (𝓝 c) → dB (B.par z) (B.par z') = c
-def Few (R : Reg) (x : ℕ → LeveledPartitionParty Name) (n : ℕ → ℕ) : Prop :=
-  (∀ j, (x j).Plus ∧ 0 < n j) ∧ Tendsto (fun j => n j * R.H₀ j / (R.Pm j).card) R.U (𝓝 0)
-abbrev src {A : Arith} {R : Reg} (Z : Zero A R) (x : ℕ → LeveledPartitionParty Name) (d : Z.X → Z.X → ℝ) (y : Z.X) (k : ℕ → ∀ j, R.G j)
-    (t : ℕ → ∀ j, Matrix (R.σ j) (R.σ j) ℤ) (nb : ℕ → ℕ) : Src R :=
-  { X := Z.X, K := Z.K, mv := fun k t => Z.mv (fun j => R.π j (k j)⁻¹) fun j => intCastMatrix₂ ℚ (t j), d := d
-    St := fun j => {g | A.mv (R.π j g) (A.F (x j)) = A.F (x j)}, y := y, k := k, t := t, nb := nb }
-def Over {A : Arith} {R : Reg} (Z : Zero A R) (x : ℕ → LeveledPartitionParty Name) (n : ℕ → ℕ) (d : Z.X → Z.X → ℝ) : Prop :=
-  ∀ y ∈ Z.K, ∀ (k : ℕ → ∀ j, R.G j) (t : ℕ → ∀ j, Matrix (R.σ j) (R.σ j) ℤ), (∀ w j, IsUnit (t w j)) →
-    (∀ w, Z.mv (fun j => R.π j (k w j)⁻¹) (fun j => intCastMatrix₂ ℚ (t w j)) y = y) →
-    ∃ nb : ℕ → ℕ, Tendsto nb R.U atTop ∧ ∀ X : Ext R, Nonempty (Upper A X (src Z x d y k t nb) n)
-def GroundStatement : Prop := ∀ (A : Arith), Degree A → ∀ (R : Reg) x n, Few R x n →
-  ∃ (Z : Zero A R) (B : Bar Z) (dZ : _) (dB : _), GradedDistanceAtPrimes B x n dZ dB ∧ Over Z x n dZ
-
-def IsD {A : Arith} {dg : Degree A} {R : Reg} (Z : Lat0 dg R) (x : ℕ → LeveledPartitionParty Name) (n : ℕ → ℕ) (d : Fil Z.N → Fil Z.N → ℝ) : Prop :=
-  ∀ y z, Fil.UniformlySquareIntegrable R.U y → Fil.UniformlySquareIntegrable R.U z → Tendsto (fun j => dG (fun b => (Z.ds j).f fun _ => chn (A.F (x j)) (n j) b) (2 * n j)
-    (y j) (z j)) R.U (𝓝 (d (Z.U.lim y) (Z.U.lim z)))
-def BarGoal : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} (Z : Lat0 dg R) x n, Few R x n →
-  ∃ (B : Bar Z.zero) (dZ : _) (dB : _), IsD Z x n dZ ∧ GradedDistanceAtPrimes B x n dZ dB
-def OverGoal : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} (Z : Lat0 dg R) x n d, Few R x n → IsD Z x n d → Over Z.zero x n d
 def Mid (T : Tower) (H₁ : ℕ → ℝ) : Prop := (∀ j, 1 ≤ H₁ j ∧ H₁ j ^ 2 ≤ T.H j) ∧ ∃ C : ℝ, ∀ᶠ j in (T.U : Filter ℕ),
   Small (T.L j) (C * H₁ j) ∧ Real.log (2 * card (T.G j × B (T.L j)) + 2) ≤ C * H₁ j
-abbrev pf {A : Arith} {dg : Degree A} {T : Tower} {W : LatW dg T} {S : T.Sight} (V : LatV W S)
-    (z : ∀ j, S.P j → A.M.Sub (T.G j)) : V.Λ.W := V.Λ.cls fun j => Obj.plain (fam (z j))
-open Classical Tower.Sight in
-def GradeGoal : Prop := ∀ {A : Arith} {dg : Degree A} {T : Tower} (W : LatW dg T) (H₁ : ℕ → ℝ) (d : ∀ j, T.G j → ℕ), Mid T H₁ →
-  (∀ j a, d j a < card (T.G j)) → ∃ gr : LengthPreservingMonotoneMap W.N W.N, (∀ x ∈ W.K, gr.f x ∈ W.K) ∧ ∀ (S : T.Sight) (V : LatV W S) (θ θ₀ : S.Mat)
-    (z : ∀ j, S.P j → A.M.Sub (T.G j)), Deep S → Tame θ → Tame θ₀ → (∀ j p, Tri (d j) (θ j p) (θ₀ j p)) →
-    (∀ᶠ j in (T.U : Filter ℕ), ∀ p, A.Word (z j p) ∧ ∀ i, (z j p).map (diagonal fun a => if d j a = i then (1 : ℚ) else 0) ≤ z j p) →
-    ∀ x ∈ W.K, val (V.act θ₀ (V.red (gr.f x)) ⊔ pf V z) ≤ val (V.act θ (V.red x) ⊔ pf V z)
-open Classical Tower.Sight in
-def PlaceGoal : Prop := ∀ {A : Arith} {dg : Degree A} {T : Tower} {W : LatW dg T} {S : T.Sight} (V : LatV W S) (H₁ : ℕ → ℝ)
-  (n : ℕ → ℕ) (c : ∀ j, ℕ → A.M.Sub (T.G j)) (C₀ : ℝ), Mid T H₁ → Fine S n H₁ → (∀ j, Chn (c j) (2 * n j) ∧
-    ∀ b, A.Word (c j b) ∧ -dg.deg (c j b) ≤ C₀ * card (T.G j)) → ∃ (G : Type 1) (_ : RkLat G) (g : LengthPreservingMonotoneMap V.Λ.W G),
-  (Deep S → ∀ (c' : ∀ j, ℕ → W.Tj j) (x y : ∀ j, W.Tj j) (C : ℝ), (∀ j b, W.e j (c' j b) = ext (T.L j) (c j b)) →
-    (∀ᶠ j in (T.U : Filter ℕ), ∀ u ∈ ({x j, y j} : Set _), A.Word (W.e j u) ∧
-      HeightForForm dg (W.e j u) (EmbeddingNormSqForm (T.L j) (T.G j)) ≤ C * (T.H j * card (T.G j × B (T.L j)))) →
-    Tendsto (fun j => jt (c' j) (2 * n j) (x j) (y j)) T.U (𝓝 (val (g.f (V.red (W.U.cls x)) ⊔ g.f (V.red (W.U.cls y)))))) ∧
-  (∀ (x y : ∀ j, S.P j → A.M.Sub (T.G j)) (C : ℝ), (∀ᶠ j in (T.U : Filter ℕ), ∀ p, ∀ u ∈ ({x j p, y j p} : Set _),
-      A.Word u ∧ -dg.deg u ≤ C * (H₁ j * card (T.G j))) →
-    Tendsto (fun j => (∑ p, jt (c j) (2 * n j) (x j p) (y j p)) / (card (S.P j) * card (T.G j))) T.U
-      (𝓝 (val (g.f (pf V x) ⊔ g.f (pf V y))))) ∧
-  ∀ (t : S.Mat) (C : ℝ) (N : ℕ → Type) [∀ j, Fintype (N j)] (u : ∀ j, S.P j → N j → Matrix (T.G j) (T.G j) ℚ)
-    (a : ∀ j, S.P j → N j → ℂ), (∀ᶠ j in (T.U : Filter ℕ), ∀ p, CBdOn (C * H₁ j) (t j p) 0 ∧
-      (∃ t', t' * t j p = 1 ∧ CBdOn (C * H₁ j) t' 0) ∧ t j p = ∑ i, a j p i • (u j p i).map (fun q => (q : ℂ)) ∧
-      ∀ i b, (c j b).map (u j p i) ≤ c j b) → ∀ x y, val (g.f (V.act t x) ⊔ g.f (V.act t y)) = val (g.f x ⊔ g.f y)
-
 end PeriodBoundGradedLattices

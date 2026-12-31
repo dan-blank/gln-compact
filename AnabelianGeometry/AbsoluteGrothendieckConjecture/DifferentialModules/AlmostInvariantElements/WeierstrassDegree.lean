@@ -80,10 +80,6 @@ theorem tateGaussNorm_pow_le_one {Z : T1 K} (hZ : nT Z ≤ 1) (k : ℕ) : nT (Z 
     rw [pow_succ, tateGaussNorm_mul_eq_mul]
     exact mul_le_one₀ ih (tateNorm_nonneg Z) hZ
 
-theorem eq_zero_of_tateGaussNorm_eq_zero {t : T1 K} (h : nT t = 0) : t = 0 := by
-  have := (polyradiusGaussNorm_eq_zero_iff (fun _ : Fin 1 => one_pos) (inv_mem t)).1 h
-  exact Subtype.ext this
-
 theorem inv_wd_iff (t : T1 K) (s : ℕ) : inv_wd t s ↔
     0 < nT t ∧ ‖inv_c t s‖ = nT t ∧ ∀ n, s < n → ‖inv_c t n‖ < nT t := by
   constructor

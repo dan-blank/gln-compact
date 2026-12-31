@@ -120,24 +120,6 @@ theorem degree_three_equations_of_relator_fixed (Θ : nonemptyWordLe h 2 → non
 
 end Eqs
 
-theorem G6a_of (p : ℕ) [Fact p.Prime] (hX : derivLengthThreeFixesRelator p) (hB : derivLengthThreeBlockEq p)
-    (hL : derivLengthThreeLeibniz p) (hW : relatorMagnusDegreeTwoUnit p) : relatorDegreeTwoThreeEquations p := by
-  intro h4 h1 H0 V _ _ _ _ _ _ g gen ρ e μ A Θ hg
-  obtain ⟨hp, hyp, hμ, -, -⟩ := id hg
-  obtain ⟨A3, hA3⟩ := h4 H0 V g gen ρ e hp hyp μ hμ 3
-  obtain ⟨Θ3, hΘ3⟩ := h1 (nonemptyWordLe (g * 2) 3) H0 A3 hp hyp.1 hA3.2.2
-  have hm := hX H0 V g gen ρ e μ A Θ hg A3 hA3 Θ3 hΘ3
-  have hb := hB H0 V g gen ρ e μ A Θ hg A3 hA3 Θ3 hΘ3
-  have hl := hL H0 V g gen ρ e μ A Θ hg A3 hA3 Θ3 hΘ3
-  obtain ⟨hx1, hω⟩ := hW V g gen μ hμ
-  refine ⟨Matrix.of fun j k => padicIntToComplexPadic p (μ (w21_x gen) [j, k]),
-    fun i l n => padicIntToComplexPadic p (μ (w21_x gen) [i, l, n]), hω, ?_⟩
-  exact degree_three_equations_of_relator_fixed Θ Θ3 (fun w => padicIntToComplexPadic p (μ (w21_x gen) w.1)) hb hl
-    (fun j => by simp [letterWordLeThree, hx1])
-    (fun w => by
-      have := congrFun hm w
-      simpa [infiniteMatrixMulVec, tsum_fintype] using this)
-
 end
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo.Top

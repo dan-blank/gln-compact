@@ -95,18 +95,6 @@ def ProfiniteActionLemma3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (G X : Type) [G
   (∀ (x : G) (t : X), x • t = t → χ x = 1) → ∃ ω : X → ℤ_[p]ˣ, Continuous ω ∧ ∀ (x : G) t, ω (x • t) = χ x * ω t
 def FunctionCocycleLemma : Prop := ∀ (G Y R : Type) [Group G] [MulAction G Y] [AddCommGroup R] (m : G → Y → R),
   (∀ x x' y, m (x * x') y = m x y + m x' (x⁻¹ • y)) → (∀ x y, x • y = y → m x y = 0) → ∃ ν : Y → R, ∀ x y, m x y = ν (x⁻¹ • y) - ν y
-def W0 : Prop := ∀ (p : ℕ) [Fact p.Prime] (G X : Type) [Group G] [TopologicalSpace G] [Pf G] [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] [MulAction G X] [ContinuousSMul G X] (χ : G →* ℤ_[p]ˣ) (W : Type) (J : W → Subgroup G) (w₀ : W) (e : ℕ) (m : G → TestFunctionFunctional p X),
-  ArithmeticCharacterCondition χ J → (∀ (x : G) (t : X), x • t = t → χ x = 1) → IsTwistedMeasureCocycle (fun x => (χ x : ℤ_[p]) ^ e) (fun x => (x • ·)) m →
-  (∀ w, ∃ a, IsPadicMeasure₂ a ∧ ∀ x ∈ J w, Bd ((χ x : ℤ_[p]) ^ e) (x • ·) (m x) a) → (∀ x ∈ J w₀, ∀ k φ, m x k φ = 0) → ∀ x k φ, m x k φ = 0
-def ProfiniteActionLemma4 : Prop := ∀ (p : ℕ) [Fact p.Prime] (G X : Type) [Group G] [TopologicalSpace G] [Pf G] [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] [MulAction G X] [ContinuousSMul G X] (χ : G →* ℤ_[p]ˣ) (W : Type) (J : W → Subgroup G) (w₀ : W) (e : ℕ) (m : G → TestFunctionFunctional p X) (Z : Set X),
-  ArithmeticCharacterCondition χ J → IsClosed Z → (∀ (x : G), ∀ t ∈ Z, x • t ∈ Z) → (∀ (x : G) (t : X), t ∉ Z → x • t = t → IsOfFinOrder (χ x)) →
-  IsTwistedMeasureCocycle (fun x => (χ x : ℤ_[p]) ^ e) (fun x => (x • ·)) m → (∀ w, ∃ a, IsPadicMeasure₂ a ∧ ∀ x ∈ J w, Bd ((χ x : ℤ_[p]) ^ e) (x • ·) (m x) a) →
-  (∀ x ∈ J w₀, ∀ k φ, m x k φ = 0) → ∀ x k (φ : LocallyConstant X (ZMod (p ^ k))), (∀ t ∈ Z, φ t = 0) → m x k φ = 0
 def FilteredGroupLemma1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (B F : Type) [Group B] [Group F] [TopologicalSpace F] [Pf F] (la : B →* ℤ_[p]ˣ) (ac : B →* MulAut F) (Γ : MeasureFilteredGroup₂ la ac) (a σ : B) (j : ℕ),
   a ∈ Γ.H 1 → ¬ IsOfFinOrder (la σ) → a * σ * a⁻¹ * σ⁻¹ ∈ Γ.H (j + 1) → a ∈ Γ.H (j + 1)
-def FilteredGroupLemma2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (B F : Type) [Group B] [Group F] [TopologicalSpace F] [Pf F] (la : B →* ℤ_[p]ˣ) (ac : B →* MulAut F) (Γ : MeasureFilteredGroup₂ la ac) (G W : Type) [Group G] [TopologicalSpace G] [Pf G]
-  (J : W → Subgroup G) (ρ ρ' : G →* B) (w₀ : W), ArithmeticCharacterCondition (la.comp ρ) J → (∀ x, ρ' x * (ρ x)⁻¹ ∈ Γ.H 1) → (Continuous fun z : G × F => ac (ρ z.1) z.2) →
-  (∀ x q, q ≠ 1 → ac (ρ x) q = q → IsOfFinOrder (la (ρ x))) →
-  (∀ j, (∀ x, ρ' x * (ρ x)⁻¹ ∈ Γ.H j) → ∀ k φ, IsLocallyConstant fun x => Γ.pr j (ρ' x * (ρ x)⁻¹) k φ) →
-  (∀ w, ∃ a ∈ Γ.H 1, ∀ x ∈ J w, ∀ j, ρ' x * (a * ρ x * a⁻¹)⁻¹ ∈ Γ.H j) → (∀ x ∈ J w₀, ∀ j, ρ' x * (ρ x)⁻¹ ∈ Γ.H j) → ∀ x j, ρ' x * (ρ x)⁻¹ ∈ Γ.H j
 end ProPGrothendieck.CuspidalExtension

@@ -161,8 +161,6 @@ theorem Adm.tendsto_sequenceLength (M : MorLaws A) (Ln : LenLaws dg C) (h : Adm 
   have h2 := (abs_le.1 (len_top Ln (k.k j) (s.r_pos j).le)).2
   rw [abs_of_nonneg (div_nonneg (Ln.nonneg _ a) (s.rw_pos j).le), div_le_iff₀ (s.rw_pos j)]
   nlinarith [mul_le_mul_of_nonneg_left b (s.r_pos j).le]
-theorem sequenceLength_nonneg (M : MorLaws A) (Ln : LenLaws dg C) (h : Adm X) : 0 ≤ limitLength dg X :=
-  s.to_zero.le' (h.tendsto_sequenceLength M Ln) (h.1.mono fun _ => Ln.nonneg _)
 theorem sequenceLength_mono (M : MorLaws A) (Ln : LenLaws dg C) (h : Adm X) (h' : Adm Y) : Mor X Y → limitLength dg X ≤ limitLength dg Y
   | ⟨C', hC', m⟩ => (h.tendsto_sequenceLength M Ln).le (h'.tendsto_sequenceLength M Ln) ((h.sm.add h'.sm).er hC' C) (by
     filter_upwards [h.1, h'.1, m] with j a b c

@@ -152,9 +152,4 @@ theorem lm_main (jc : Continuous j) (ji : Function.Injective j) (πk : π.ker = 
     exact Submodule.mem_iSup_of_mem (T i ∘ₗ inc) (Submodule.mem_iSup_of_mem ⟨i, rfl⟩ ⟨l, by rw [← e]; rfl⟩)
   · rintro _ ⟨i, rfl⟩ _ ⟨l, rfl⟩
     exact ⟨_, s5 i (inc l) (fx1 l)⟩
-theorem lm_holds : FirstCurveClaim := by
-  intro p _ g n K Ω P E _ _ _ _ _ _ _ _ _ _ _ X _ _ lx
-  have : IsAlgClosed Ω := IsAlgClosure.isAlgClosed K
-  exact lm_main X.j.continuous X.inj (Subgroup.ext fun e => X.ex e) (fun e y m => lm_cusp X e y m) lx
-theorem lm_of : FirstCurveClaim := lm_holds
 end ProPGrothendieck.MotivicMarkedExtensions

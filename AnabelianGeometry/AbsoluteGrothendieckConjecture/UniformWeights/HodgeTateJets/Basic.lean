@@ -35,15 +35,6 @@ theorem dif_comp_monoidHom₂ {F E A : Type} [Group F] [Group E] [AddCommGroup A
     simp only [dif, List.map_cons, map_mul]
     exact ih fun y => h (φ v * y) - h y
 
-theorem dif_congr_of_mem_subgroup {F A : Type} [Group F] [AddCommGroup A] (N : Subgroup F) (l : List F) (hl : ∀ v ∈ l, v ∈ N)
-    (h h' : F → A) (e : ∀ z ∈ N, h z = h' z) : dif l h = dif l h' := by
-  induction l generalizing h h' with
-  | nil => exact e 1 N.one_mem
-  | cons v l ih =>
-    simp only [dif]
-    refine ih (fun w hw => hl w (List.mem_cons_of_mem _ hw)) _ _ fun z hz => ?_
-    rw [e z hz, e _ (N.mul_mem (hl v List.mem_cons_self) hz)]
-
 theorem dif_fun_zero₂ {F A : Type} [Group F] [AddCommGroup A] (l : List F) : dif l (fun _ : F => (0 : A)) = 0 := by
   simpa using dif_map_addMonoidHom (0 : A →+ A) l fun _ => 0
 
@@ -107,21 +98,6 @@ theorem mem_span_weightVectors_of_stable (ρ : H0 →* MulAut F) (H : Subgroup (
   exact hodgeTateJets_key (fun σ : {σ : H0 // (σ : padicInertiaSubgroup p) ∈ H} => semilinearPullback p ρ σ.1)
     (fun σ => inertiaRingHom p ((σ.1 : H0) : padicInertiaSubgroup p)⁻¹)
     (fun σ c v => by funext y; exact map_mul (inertiaRingHom p _) _ _) _ S (fun σ => hS σ.1 σ.2) f hf hE
-
-theorem semilinearPullback_mem_funsKilledByDiffs (ρ : H0 →* MulAut F) (σ : H0) (hc : Continuous (ρ σ)) (N : Subgroup F)
-    (hN : ∀ u ∈ N, ρ σ u ∈ N) (j : ℕ) : ∀ f ∈ funsKilledByDiffs p N j, semilinearPullback p ρ σ f ∈ funsKilledByDiffs p N j := by
-  rintro f ⟨hf, hf'⟩
-  refine ⟨(continuous_inertiaRingHom p _).comp (hf.comp hc), fun l h1 h2 y => ?_⟩
-  have e1 := dif_map_addMonoidHom (inertiaRingHom p (σ : padicInertiaSubgroup p)⁻¹).toAddMonoidHom l fun z => f (ρ σ (z * y))
-  have e2 := dif_comp_monoidHom₂ (ρ σ).toMonoidHom l fun z => f (z * ρ σ y)
-  rw [hf' _ (by
-    intro v hv
-    obtain ⟨w, hw, rfl⟩ := List.mem_map.1 hv
-    exact hN w (h1 w hw)) (by simpa using h2)] at e2
-  have e3 : (fun z => f (ρ σ (z * y))) = fun z => f ((ρ σ).toMonoidHom z * ρ σ y) := by
-    funext z; rw [map_mul]; rfl
-  rw [e3, e2, map_zero] at e1
-  exact e1
 
 end
 end AbsoluteGrothendieck.UniformWeights.Jet

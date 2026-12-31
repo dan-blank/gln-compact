@@ -432,17 +432,6 @@ theorem closure_Acris : (Subring.closure (Acris p R) : Set _) = Acris p R := by
 theorem iota_mem_Acris (a : Ainf p R) : iota p R a ∈ Acris p R :=
   pdEnv_le_Acris (iota_mem_pdEnv a)
 
-theorem inv_not_mem_Acris : qp p R (p : ℚ_[p])⁻¹ ∉ Acris p R := fun h => by
-  obtain ⟨a, ha⟩ := exists_of_mem_Acris C h 0
-  have hp : (p : C) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  rw [pow_zero, one_mul, zero_add, mem_fil_one (C := C), map_sub, thetaP_iota, sub_eq_zero] at ha
-  have : theta p R C a = (p : C)⁻¹ := by
-    rw [← map_natCast (qC p R C), ← map_inv₀, ← ha]
-    rfl
-  have h1 := norm_theta_le (C := C) a
-  rw [this, norm_inv, inv_le_one₀ (norm_pos_iff.2 hp)] at h1
-  exact h1.not_gt (IsC.norm_p R)
-
 omit C in
 theorem toB_mem_Bcris {x : DeRhamPeriodRingPlus₂ p R} (h : x ∈ Acris p R) : toB p R x ∈ Bcris p R :=
   Subring.subset_closure (.inl ⟨x, h, rfl⟩)
@@ -514,39 +503,6 @@ theorem deRhamPlusAction_teichmuller (g : G) (x : PreTilt R p) : deRhamPlusActio
 theorem IsLog.act {y l : DeRhamPeriodRingPlus₂ p R} (h : IsLog p R y l) (g : G) :
     IsLog p R (deRhamPlusAction p R g y) (deRhamPlusAction p R g l) := fun m => by
   simpa [deRhamPlusAction_padic, -map_div₀] using deRhamPlusAction_mem_fil g (h m)
-
-theorem deRhamPlusAction_mem_pdEnv (g : G) {x : DeRhamPeriodRingPlus₂ p R} (h : x ∈ pdEnv p R) : deRhamPlusAction p R g x ∈ pdEnv p R := by
-  refine (Subring.closure_le (t := (pdEnv p R).comap (deRhamPlusAction p R g : _ →+* _))).2 ?_ h
-  rintro y (⟨a, rfl⟩ | ⟨x, hx, n, hy⟩)
-  · exact Subring.subset_closure (.inl ⟨_, (deRhamPlusAction_iota g a).symm⟩)
-  refine Subring.subset_closure (.inr ⟨ainfMap p R (MulSemiringAction.toRingHom G R g) x, ?_, n,
-    by simpa [deRhamPlusAction_iota] using congrArg (deRhamPlusAction p R g) hy⟩)
-  rw [← pow_one (kerTheta p R), ← iota_mem_fil C] at hx ⊢
-  exact deRhamPlusAction_iota g x ▸ deRhamPlusAction_mem_fil g hx
-
-theorem deRhamPlusAction_mem_Acris (g : G) {x : DeRhamPeriodRingPlus₂ p R} (h : x ∈ Acris p R) : deRhamPlusAction p R g x ∈ Acris p R := by
-  obtain ⟨d, hd, hc, h⟩ := h
-  refine ⟨fun k => deRhamPlusAction p R g (d k), fun k => deRhamPlusAction_mem_pdEnv C g (hd k), fun k => ?_,
-    fun m N => (h m N).mono fun k ⟨a, ha⟩ => ⟨_, by simpa [deRhamPlusAction_iota] using deRhamPlusAction_mem_fil g ha⟩⟩
-  obtain ⟨e, he, h⟩ := hc k
-  exact ⟨_, deRhamPlusAction_mem_pdEnv C g he, by simpa using congrArg (deRhamPlusAction p R g) h⟩
-
-theorem act_mem_Bcris (g : G) {x : BdR p R} (h : x ∈ Bcris p R) : act p R g x ∈ Bcris p R := by
-  refine (Subring.closure_le (t := (Bcris p R).comap (act p R g : _ →+* _))).2 ?_ h
-  rintro y (⟨a, ha, rfl⟩ | ⟨t, ⟨ε, h1, ht⟩, hy⟩)
-  · exact Subring.subset_closure (.inl ⟨_, deRhamPlusAction_mem_Acris C g ha, (act_toB g a).symm⟩)
-  refine Subring.subset_closure (.inr ⟨_, ⟨_, fun h => h1 (teichmuller_eq_one C ?_),
-    deRhamPlusAction_teichmuller g ε ▸ ht.act C g⟩, by simpa [act_toB] using congrArg (act p R g) hy⟩)
-  apply (deRhamPlusAction p R g).injective
-  rw [deRhamPlusAction_teichmuller, h, map_one, map_one, map_one]
-
-theorem act_mem_Bst (g : G) {x : BdR p R} (h : x ∈ Bst p R) : act p R g x ∈ Bst p R := by
-  refine (Subring.closure_le (t := (Bst p R).comap (act p R g : _ →+* _))).2 ?_ h
-  rintro y (hy | ⟨u, ⟨ϖ, hu⟩, rfl⟩)
-  · exact Subring.subset_closure (.inl (act_mem_Bcris C g hy))
-  refine Subring.subset_closure (.inr ⟨_, ⟨tiltMap p R (MulSemiringAction.toRingHom G R g) ϖ, ?_⟩,
-    (act_toB g u).symm⟩)
-  simpa only [map_mul, deRhamPlusAction_padic, deRhamPlusAction_teichmuller] using hu.act C g
 
 theorem deRhamPlusAction_cyclotomicPeriod [MulSemiringAction G C] [IsAct G R C] {ε : ℕ → PreTilt R p} {t : DeRhamPeriodRingPlus₂ p R}
     (hε : ∀ n, ε (n + 1) ^ p = ε n) (ht : IsLog p R (iota p R (teichmuller p (ε 0))) t) (g : G)

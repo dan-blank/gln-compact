@@ -22,25 +22,6 @@ include w hp
 theorem exists_rational_approx_of_gf (a : M.A) (δ : ℝ) (d : 0 < δ) (h : ModelElementCondition c M a) : ∃ f ∈ (Qb p)⟮c.τ 0⟯, f ∈ c.Rb ∧ ‖a - M.j f‖ ≤ δ := by
   obtain ⟨f, hf, fx, b⟩ := (level_empty_zero M w hp).near (a := a) (by simpa [ModelElementCondition] using h) d
   exact ⟨f, (mem_adjoin_iff_fixed c.tr).2 fun s hs => fx s (mem_fx_insert_tau_iff.1 hs).1 (by simpa using (mem_fx_insert_tau_iff.1 hs).2), hf, b⟩
-theorem eq_zero_of_smul_sub_eq_kappa_smul {a β : M.A} (b : ModelElementCondition c M β) (q : ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → s • a - a = (c.κ s : ℚ_[p]) • β) : β = 0 :=
-  (level_empty_zero M w hp).uniq h1_holds hp (a := a) fun s hs => ⟨b s (by simpa using hs), q s (by simpa using hs)⟩
-theorem exists_small_coboundary_add_kappa_smul (u : c.G → M.A) (δ : ℝ) (co : ∀ s t : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → t.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → u (s * t) = u s + s • u t)
-    (cn : ∀ ε > 0, ∃ U ⊆ c.UnramifiedElements, U.Finite ∧ ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → s.1 ∈ X.PointwiseFixingSubgroup U → ‖u s‖ ≤ ε) (b : ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → ‖u s‖ ≤ δ) :
-    ∃ a β, ‖a‖ ≤ p ^ 6 * δ ∧ ‖β‖ ≤ p ^ 6 * δ ∧ ModelElementCondition c M β ∧ ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → u s = s • a - a + (c.κ s : ℚ_[p]) • β := by
-  have := (level_empty_zero M w hp).add h1_holds hp u δ
-  rw [Set.empty_union] at this
-  obtain ⟨a, β, n1, n2, q⟩ := this co cn b
-  exact ⟨a, β, n1, n2, fun s hs => (q s hs).1, fun s hs => (q s hs).2⟩
-theorem exists_rational_approx_of_almost_fixed (a : M.A) (δ : ℝ) (d : 0 < δ) (h : ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → ‖s • a - a‖ ≤ δ) : ∃ f ∈ (Qb p)⟮c.τ 0⟯, f ∈ c.Rb ∧ ‖a - M.j f‖ ≤ p ^ 8 * δ := by
-  have p1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  obtain ⟨b, β, n, -, g, q⟩ := exists_small_coboundary_add_kappa_smul M w hp (fun s => s • a - a) δ (fun s t _ _ => by rw [mul_smul, smul_sub]; abel)
-    (fun ε e => (exists_finite_norm_smul_sub_le M a e).imp fun U u => ⟨u.1, u.2.1, fun s _ => u.2.2 s⟩) h
-  have q' : ∀ s : c.G, s.1 ∈ X.PointwiseFixingSubgroup X.ConstantField₃ → s • (a - b) - (a - b) = (c.κ s : ℚ_[p]) • β := fun s hs => by rw [smul_sub, sub_sub_sub_comm, q s hs]; abel
-  obtain rfl := eq_zero_of_smul_sub_eq_kappa_smul M w hp g q'
-  obtain ⟨f, r, hf, e⟩ := exists_rational_approx_of_gf M w hp (a - b) (p ^ 8 * δ) (by positivity) fun s hs => by simpa [sub_eq_zero] using q' s hs
-  refine ⟨f, r, hf, ?_⟩
-  rw [show a - M.j f = a - b - M.j f + b by abel]
-  exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le e (n.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ p1.le (by omega)) d.le)))
 theorem exists_level_fixer_iff_mem_inf {J : Subgroup X.Au} (o : IsOpenUnramifiedOnChart J c) {S : Set X.Ω} (s : S ⊆ c.UnramifiedElements) (f : S.Finite) :
     ∃ k, ∃ T ⊇ S, T.Finite ∧ T ⊆ c.UnramifiedElements ∧ HasLevelActionData M T k ∧ ∀ g : c.G, g.1 ∈ X.PointwiseFixingSubgroup (T ∪ X.ConstantField₃) ↔ g.1 ∈ J ⊓ X.PointwiseFixingSubgroup T := by
   obtain ⟨le, U, u, fU, le'⟩ := o

@@ -25,9 +25,6 @@ instance completionNontriviallyNormedField : NontriviallyNormedField (Completion
     obtain ⟨x, hx⟩ := NormedField.exists_one_lt_norm K
     exact ⟨(x : Completion K), by rw [norm_coe]; exact hx⟩
 
-theorem compl_isometry : Isometry ((↑) : K → Completion K) :=
-  UniformSpace.Completion.coe_isometry
-
 theorem compl_dense : DenseRange ((↑) : K → Completion K) :=
   UniformSpace.Completion.denseRange_coe
 

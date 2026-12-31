@@ -89,8 +89,6 @@ theorem ultraproductRingHomClass_eq {K : Type} [Ring K] (φ : ℕ → (K →+* C
   rw [tendsto_iff_norm_sub_tendsto_zero]
   exact Ideal.Quotient.eq
 
-theorem constantSequenceHom_injective : Function.Injective (constantSequenceHom (CC := CC) 𝒰) := RingHom.injective (constantSequenceHom (CC := CC) 𝒰)
-
 theorem ultraproductRingHomClass_eq' {K : Type} [Ring K] (φ : ℕ → (K →+* CC))
     (hb : ∀ a, ∃ C : ℝ, ∀ᶠ N in (𝒰 : Filter ℕ), ‖φ N a‖ ≤ C) (a : K) (c : CC)
     (h : ∀ᶠ N in (𝒰 : Filter ℕ), φ N a = c) : ultraproductRingHomClass 𝒰 φ hb a = constantSequenceHom 𝒰 c :=

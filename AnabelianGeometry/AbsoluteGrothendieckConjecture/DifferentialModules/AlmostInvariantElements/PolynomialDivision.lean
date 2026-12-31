@@ -18,8 +18,6 @@ def inv_R (L : Subfield K) : Subring K where
   zero_mem' := ⟨L.zero_mem, by rw [norm_zero]; exact zero_le_one⟩
   neg_mem' {a} ha := ⟨L.neg_mem ha.1, by rw [norm_neg]; exact ha.2⟩
 
-theorem inv_R_mem {L : Subfield K} {x : K} : x ∈ inv_R L ↔ x ∈ L ∧ ‖x‖ ≤ 1 := Iff.rfl
-
 theorem inv_coeffs_sub {L : Subfield K} {f : K[X]} (hf : ∀ k, f.coeff k ∈ inv_R L) :
     (↑f.coeffs : Set K) ⊆ inv_R L := by
   intro x hx

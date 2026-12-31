@@ -72,9 +72,6 @@ theorem mem_WW_of_residueForm_mem_OmD (D : Dv k F) {f : F} (h : rrW f ∈ WeilFo
     show (if W = V then t ^ (-formOrder₂ V f - 1) else 0) = 0
     rw [if_neg hW]
 
-theorem residueForm_mem_weilFormsOfDivisor_iff (D : Dv k F) (f : F) : rrW f ∈ WeilFormsOfDivisor D ↔ f ∈ WW D :=
-  ⟨mem_WW_of_residueForm_mem_OmD D, residueForm_mem_weilFormsOfDivisor D⟩
-
 theorem residueFormLinearMap_inj : Function.Injective (residueFormLinearMap : F →ₗ[k] (AA k F →ₗ[k] k)) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro f hf

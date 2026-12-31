@@ -64,8 +64,6 @@ def pointClassStabilizer (x : z.G.CC) : Subgroup z.G.De where
     rw [point_beta_map_neg]
     linear_combination -h
 
-theorem mem_classStabilizer_iff_eqv (x : z.G.CC) (σ : z.G.De) : σ ∈ pointClassStabilizer z x ↔ Eqv z.β x (σ.1 x) := Iff.rfl
-
 theorem beta_P_eq_sub_of_mem_classStabilizer₂ (x : z.G.CC) (σ : z.G.De) (h : σ ∈ pointClassStabilizer z x) : z.β (z.P x σ) = σ.1 x - x := by
   obtain ⟨a, ha⟩ := h
   exact Classical.epsilon_spec (p := fun a => z.β a = σ.1 x - x) ⟨a, by rw [ha]; ring⟩

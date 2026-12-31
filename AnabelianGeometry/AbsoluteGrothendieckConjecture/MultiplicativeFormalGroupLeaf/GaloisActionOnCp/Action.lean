@@ -75,12 +75,6 @@ theorem padicAbsGalois_smul_algebraMap (σ : padicAbsGaloisGroup p) (q : ℚ_[p]
   rw [IsScalarTower.algebraMap_apply ℚ_[p] (PadicAlgCl p) ℂ_[p], ← PadicComplex.coe_eq,
     padicAbsGalois_smul_coe, AlgEquiv.commutes]
 
-theorem compactSpace_padicAbsGaloisGroup : CompactSpace (padicAbsGaloisGroup p) := inferInstance
-
-theorem padicAbsGaloisGroup_isTopologicalGroup : IsTopologicalGroup (padicAbsGaloisGroup p) := inferInstance
-
-theorem padicAbsGaloisGroup_t2Space : T2Space (padicAbsGaloisGroup p) := inferInstance
-
 theorem padicAbsGalois_eventually_apply_eq (a : PadicAlgCl p) (σ₀ : padicAbsGaloisGroup p) :
     ∀ᶠ σ in 𝓝 σ₀, σ a = σ₀ a := by
   have hU : (MulAction.stabilizer (padicAbsGaloisGroup p) a : Set (padicAbsGaloisGroup p)) ∈ 𝓝 (1 : padicAbsGaloisGroup p) :=

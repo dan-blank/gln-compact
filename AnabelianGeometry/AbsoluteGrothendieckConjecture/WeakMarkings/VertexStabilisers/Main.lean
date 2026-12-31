@@ -76,27 +76,5 @@ theorem nodeGivesChiOnH2_of_weakHypothesesSuffice (hW : WeakStatement p) : NodeG
   have k2 := hu e
   rwa [← hcu, k1] at k2
 
-theorem weightsNodeGiveCircle_of_nodeGivesChiOnH2 (h2 : NodeGivesChiOnH2 p) : WeightsNodeGiveCircle p := by
-  intro hp Γ E _ _ _ _ _ _ π g a b hH h1 hX
-  obtain ⟨U, hU, hχ⟩ := h2 hp Γ E π g a b hH h1 hX
-  have ho : IsOpen ((U ⊓ Γ : Subgroup (padicAbsGaloisGroup p)) : Set (padicAbsGaloisGroup p)) := hU.inter hH.1
-  obtain ⟨r1, r2⟩ := sh_res ((CharacterOnH2FromWeights.inertiaChiOnH2Iff_holds p hp Γ E π g a b hH).2.1 h1) hX (U ⊓ Γ) ho inf_le_right
-    fun e he => hχ e he.1
-  have : CompactSpace (Over π (U ⊓ Γ)) := isCompact_iff_compactSpace.1 (Subgroup.isClosed_of_isOpen _
-    (ho.preimage (continuous_subtype_val.comp hH.2.1))).isCompact
-  obtain ⟨c, G3, s, hc, k1, k2, k3⟩ := (ClosedProPSurfaceNodal.nodeGivesCircleWithSection_holds p hp _ _ (res π (U ⊓ Γ)) g _ _ r1 r2).2
-  have c1 : Continuous (kerRestrictEquiv π (U ⊓ Γ)) := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  have := ProfiniteSurfaceGroupLocal.TowerChain.as_cpt p hH.2.1
-  have := ProfiniteSurfaceGroupLocal.TowerChain.as_cpt p r1.2.1
-  refine ⟨kerRestrictEquiv π _ c, G3, (Over π (U ⊓ Γ)).subtype.comp s,
-    ⟨fun e => hc.1 ((kerRestrictEquiv π _).injective (e.trans (map_one _).symm)), fun c' hc' => ?_⟩, k1,
-    continuous_subtype_val.comp k2, fun σ => ⟨(k3 σ).1, padicPower_map (kerRestrictEquiv π (U ⊓ Γ)).toMonoidHom c1 (k3 σ).2⟩⟩
-  obtain ⟨d, rfl⟩ := (kerRestrictEquiv π (U ⊓ Γ)).surjective c'
-  exact (procyclic_mulEquiv_le_iff _ c1 _ _).2 (hc.2 d ((procyclic_mulEquiv_le_iff _ c1 _ _).1 hc'))
-
-theorem nodalTheoremFromNode_of_weightsNodeGiveCircle (hC : WeightsNodeGiveCircle p) : NodalTheoremFromNode p := by
-  intro hp Γ E _ _ _ _ _ _ π g a b ε hH h1 hX hε
-  exact CharacterOnH2FromWeights.nodalTheoremFromCircle_holds p hp Γ E π g a b ε hH (hC hp Γ E π g a b hH h1 hX) hε
-
 end
 end AbsoluteGrothendieck.WeakMarkings.VertexStabilisers

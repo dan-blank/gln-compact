@@ -1,5 +1,10 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LineCharacters
-import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.Assembly.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.OpenSubgroupTower
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.Towers
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.CofinalOpenSubgroups
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.UnramifiedQuotientTower
+import AnabelianGeometry.ProPGrothendieckConjecture.MetabelianQuotients.TowerRestriction
 
 noncomputable section
 namespace ProPGrothendieck.FreeGroupTowers
@@ -84,9 +89,6 @@ def allConstantExtension : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgC
 def allLocalTowerTheorem : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
   (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] (r : ℕ)
   (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], LocalFreeTowerTheorem p k G r K
-def aTS : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-  (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] (r : ℕ)
-  (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], SubPadicFreeTowerProperty p k G r K
 def allActionExtension : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
   (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] (r : ℕ)
   (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], FreeTowerOpenSubgroupExtension p k G r K

@@ -108,5 +108,4 @@ theorem unramifiedTowersVanish_of_lemmas (h4 : H4) (nz : ZeroFreeDiscConjugatesM
   rw [mul_inv_cancel_left] at this
   rw [this, add_sub_cancel_left]
   simpa only [inv_one, one_mul, mul_one] using ((mU _).1 cU).2 1
-theorem bs_of_h4_nx_sm_f1_g5_dp : H4 → ZeroFreeDiscConjugatesMissPoint → InertiaFieldSmooth → F1 → G5 → LastStepIsDerivationSeries → UnramifiedTowersVanish := unramifiedTowersVanish_of_lemmas
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

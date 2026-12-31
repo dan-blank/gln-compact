@@ -21,9 +21,6 @@ theorem congrModDisc_mono {μ μ' : ℝ} (h : μ ≤ μ') {x y : Cp} (hn : congr
   obtain ⟨a, ha, hle⟩ := hn
   exact ⟨a, ha, hle.trans h⟩
 
-theorem congrModDisc_refl₂ (h0 : (0 : Cp) ∈ leafClassLattice S) {μ : ℝ} (hμ : 0 ≤ μ) (x : Cp) :
-    congrModDisc S μ x x := ⟨0, h0, by simpa using hμ⟩
-
 theorem congrModDisc_symm₂ (h0 : (0 : Cp) ∈ leafClassLattice S)
     (hsub : ∀ a ∈ leafClassLattice S, ∀ b ∈ leafClassLattice S, a - b ∈ leafClassLattice S) {μ : ℝ} {x y : Cp}
     (hn : congrModDisc S μ x y) : congrModDisc S μ y x := by

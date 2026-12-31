@@ -13,7 +13,6 @@ open T.L in
 def F2b (q : ℕ) (γ : ℝ) : Prop := T.L.AW fun p _ Y T v D ζ _ => p = q → ∀ (τ : Y.Q →* Multiplicative ℤ_[p]) T₀ e ξ, CurveTowers.T.L.IsLocalLeadApproximation T v D ζ (τ.comp (⊤ : Subgroup _).subtype) ξ (γ * v ξ) → τ T₀ = ofAdd 1 → CurveTowers.T.L.IsNormCompatibleFamily τ T₀ e →
   (∃ k d, τ d = 1 ∧ ¬ (p : ℤ_[p]) ∣ e k d) → ∃ φ : ℕ → T.KK, ∀ᶠ k in atTop, φ k ∈ fx (Qb p) T.af (CyclicTowerLevel₂ τ k) ∧ CurveTowers.T.L.IsFormNearOnSubgroup₂ T v D ζ (CyclicTowerLevel₂ τ k) (e k) (φ k * ξ / p ^ k) (γ * v (φ k * ξ / p ^ k)) ∧ v (φ (k + 1) ^ p - φ k) ≤ γ * v (φ k)
 def F2p : Prop := ∀ q : ℕ, ∃ γ : ℝ, 0 < γ ∧ γ < 1 ∧ F2b q γ
-theorem t1h_f2p (h : F2p) : F2 := fun q => let ⟨γ, _, a, b⟩ := h q; ⟨γ, a, b⟩
 variable {p : ℕ} [Fact p.Prime]
 section
 variable {F : Type} [Field F] [Algebra (Qb p) F] {v : AbsoluteValue F ℝ} {D : Derivation (Qb p) F F} {L : IntermediateField (Qb p) F} {s c u : F}

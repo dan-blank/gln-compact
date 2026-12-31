@@ -87,7 +87,5 @@ def Grp_Cut : Prop := ∀ (A : Type) [AddCommGroup A] (l d j₀ : ℕ) (φ : Add
   (∀ j i : ℕ, 1 ≤ j → l ^ (d * i) ∣ {x : A | (φ ^ (j₀ * j * l ^ i)) x = x}.ncard) →
   {x : A | l • x = 0}.ncard = l ^ d ∧ ∀ (m : ℕ) (x : A), l ^ m • x = 0 → ∃ y : A, l • y = x
 
-def PicZeroDivisiblePrimeToP : Prop := ∀ (p : ℕ) [Fact p.Prime] (X : Cv (Fb p)) (n : ℕ), ¬ p ∣ n → ∀ x : J X, ∃ y : J X, n • y = x
-
 end
 end AbsoluteGrothendieck.PicTorsionPairing

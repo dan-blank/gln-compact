@@ -174,8 +174,6 @@ theorem honestAtom_integral_row_change (h' : c.Sm' e' f') (M : ℕ → Matrix σ
     simpa [a, Finset.sum_apply, dotProduct, mulVec] using this
   · simp only [SingleTurnVector, form, a, Pi.add_apply, mul_add, Finset.sum_add_distrib, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul, mul_assoc]
     rw [Finset.sum_comm]; ring
-theorem honestAtom_congr (h' : c.Sm' e f') (b : ∀ α, Sml (ι := WindowMonomialIndex v) c.lg fun j _ ω => f j α ω - f' j α ω) : hon v r e f' = hon v r e f :=
-  honestAtom_integral_row_change hv ha κ l h h' 1 (.of_forall fun _ _ => by simp [one_apply]) fun α => by simpa [one_apply] using b α
 theorem honS : PartsDef9 v r e f where
   ex := (honestAtom_spec hv ha κ l h).1
   has α := ⟨has_row (eventually_condition_singleTurnVector hv h l) α, has_row (eventually_most_primes_of_small_fst hv h) α⟩

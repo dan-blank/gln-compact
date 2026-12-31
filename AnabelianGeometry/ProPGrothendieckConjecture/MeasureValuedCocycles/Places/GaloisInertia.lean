@@ -37,8 +37,6 @@ theorem gal_cont : @ContinuousSMul (Ω ≃ₐ[K] Ω) (𝓞 Ω) _ _ ⊥ := by
   ext g
   exact ⟨fun h => congrArg (fun x : 𝓞 Ω => (x : Ω)) h, fun h => RingOfIntegers.ext h⟩
 
-theorem gal_int : Algebra.IsIntegral (𝓞 K) (𝓞 Ω) := inferInstance
-
 theorem gal_trans (w w' : Ideal (𝓞 Ω)) [w.IsPrime] [w'.IsPrime]
     (h : w.comap (algebraMap (𝓞 K) (𝓞 Ω)) = w'.comap (algebraMap (𝓞 K) (𝓞 Ω))) : ∃ g : Ω ≃ₐ[K] Ω, w' = g • w := by
   letI : TopologicalSpace (𝓞 Ω) := ⊥

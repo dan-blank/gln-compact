@@ -96,10 +96,6 @@ theorem target_unique {x₀ x₁ x₂ : Cp} (hx₀ : x₀ ∈ X j0) (hx₁ : x�
     rw [← e1, e2, hz, map_zero]
   exact hik (by simpa using congrFun hv0 i)
 
-theorem chiTwistedAction_sub (σ : G) (u w : Cp) :
-    chiTwistedAction S σ (u - w) = chiTwistedAction S σ u - chiTwistedAction S σ w := by
-  simp only [chiTwistedAction, smul_sub, mul_sub]
-
 theorem dot_norm (σ : G) (u : Cp) : ‖chiTwistedAction S σ u‖ ≤ ‖u‖ := by
   simp only [chiTwistedAction, norm_mul, S.isom]
   exact mul_le_of_le_one_left (norm_nonneg _) (AbsoluteGrothendieck.PadicPeriodAnalysis.PeriodInvariants.Snorm.tateToGaussCompletion_le S _)

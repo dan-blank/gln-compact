@@ -125,18 +125,4 @@ theorem IsMaximalTorus.exists_map_conj_le (hT : IsMaximalTorus T) (hS : IsTorus 
   rw [exp_map_conj, e, ← map_mul, ← map_mul] at e'
   exact Set.mem_of_eq_of_mem (inj e').symm ht
 
-open scoped Matrix.Norms.Operator in
-theorem IsMaximalTorus.lieAlgebra_le (hT : IsMaximalTorus T) (closed : IsClosed (H : Set G))
-    (le : H ≤ Subgroup.normalizer (T : Set G)) : lieAlgebra σ H ≤ lieAlgebra σ T := fun X hX => by
-  have := (hσ.isClosedEmbedding inj).t2Space
-  obtain ⟨hc, -, _⟩ := hT.1.isClosed_and
-  refine hT.mem_lieAlgebra hσ inj (lieAlgebra_mono le_top hX) fun Y hY => ?_
-  have mem : ⁅Y, X⁆ ∈ lieAlgebra σ T := lie_skew Y X ▸ neg_mem
-    (deriv_mem (S := (lieAlgebra σ T).toSubmodule) (hasDerivAt_conj X Y) fun t _ => by
-      obtain ⟨u, hu, e⟩ := (CompactGroups.mem_lieAlgebra hσ closed).1 hX t
-      have := conj_mem_lieAlgebra hσ hc hc (fun x hx => (le hu x).1 hx) hY
-      rwa [map_inv_eq_exp e, e, ← smul_neg] at this)
-  rw [commute_iff_lie_eq, ← traceInner_self_eq_zero, traceInner_lie (transpose_eq_neg_of_mem_lieAlgebra hσ orth hY),
-    (commute_of_isMulCommutative hσ hc hY mem).lie_eq, map_zero, neg_zero]
-
 end Science.CompactGroups

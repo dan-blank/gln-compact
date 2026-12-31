@@ -44,26 +44,4 @@ theorem exists_common_covering (p2 : p ≠ 2) {r : ℕ} (B : Fin r → CurveWith
     obtain ⟨A₂, l, e⟩ := exists_level_group_eq_of_op p2 (op_inf_group_of_le a1 (h (Fin.last r)).1)
     have a := K.k_tr a1 l
     exact ⟨A₂, a, e ▸ le_inf (k _) a2, Fin.lastCases (K.k_le (h _) a (e ▸ inf_le_left)) fun i => K.k_tr (a3 i) l⟩
-theorem zeroValuesNotAffine_of_singleZeroCase (gz : FirstTailReductionStatement) (nz : SingleZeroCase) (rv : SecondTailReductionStatement) : ZeroValuesNotAffineHolds := by
-  intro p hp X p2 A η e r d hη hy cc zf n0
-  choose B₁ B b1 b2 b3 b4 using fun i => gz p X p2 A e (d i) cc (zf i).1
-  obtain ⟨A₁, a1, a2, a3⟩ := exists_common_covering p2 B₁ b1 b2
-  refine ⟨A₁, a1, a2, fun A₂ l₂ => ?_⟩
-  have l : A.IsCoveringWithSameCusps A₂ := K.k_tr a1 l₂
-  obtain rfl | r0 := eq_or_ne r 0
-  · refine Eventually.of_forall fun m U e₁ lU _ hz i => ?_
-    obtain ⟨d₃, z₃, -⟩ := (localExpansionLemma_holds p X p2 A e 0 d U zf (K.k_tr l lU)).2 m e₁ hz i
-    exact rv p X p2 U η e₁ _ d₃ hη z₃ fun i => (Fin.cast (zero_mul _) i).elim0
-  have L := localExpansionLemma_holds p X p2 A e r d A₂ zf l
-  obtain ⟨j, e₂, h₂, s₂, i₂⟩ := L.1 r0
-  obtain ⟨d₂, z₂, y₂⟩ := L.2 j e₂ h₂ i₂
-  choose c hc using y₂
-  have he : A.IsPadicClass p e := hz_of_zo hη (zf ⟨0, r0.bot_lt⟩).1
-  have N := fun i => nz p X p2 A₂ e₂ (d₂ i) (B (c i)) (Hy_of_Le l hy) (z₂ i).1 s₂ (fun V v => residue_ne_zero_on_covering p2 l he i₂ (n0 V (l.2 ▸ v))) (b3 (c i))
-    (b4 (c i) A₂ e₂ (d₂ i) (K.k_tr (a3 (c i)) l₂) (z₂ i).1 (hc i))
-  filter_upwards [(tendsto_sub_atTop_nat j).eventually (eventually_all.2 N), eventually_ge_atTop j] with m hm jm U e₁ lU mU hz iU
-  obtain ⟨q1, q2⟩ := level_iff_dvd_primitive_part jm i₂ lU.1.1 mU iU
-  obtain ⟨d₃, z₃, y₃⟩ := (localExpansionLemma_holds p X p2 A₂ e₂ _ d₂ U z₂ lU).2 (m - j) e₁ hz q2
-  have R := rv p X p2 U η e₁ _ d₃ hη z₃ fun i N sN => (y₃ i).elim fun i' y => hm i' U e₁ (d₃ i) N lU q1 q2 (z₃ i).1 y sN
-  rwa [mul_assoc, mul_comm (A₂.J.relIndex A.J), Subgroup.relIndex_mul_relIndex _ _ _ lU.1.1 l.1.1] at R
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.V

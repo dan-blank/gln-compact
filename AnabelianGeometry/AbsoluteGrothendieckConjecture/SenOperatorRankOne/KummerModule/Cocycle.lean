@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.KummerModule.BinomialSeries
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.KummerModule.Derivative
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicGaloisTowers.CyclotomicTower.Norm
 
@@ -63,64 +62,6 @@ theorem binomial_tsum_rootOfUnity_eq_one (n : ℕ) (ζ : ℂ_[p]) (hζ : ζ ^ (p
     have hm : (p : ℤ_[p]) ^ n * (m : ℤ_[p]) = ((p ^ n * m : ℕ) : ℤ_[p]) := by push_cast; ring
     rw [hm, binomial_tsum_natCast, add_sub_cancel, pow_mul, hζ, one_pow]
   exact congrFun hG t
-
-theorem kummerCocycleHypotheses_holds : kummerCocycleHypotheses := by
-  intro p _ k hk
-  refine ⟨hk, ?_, ?_, ?_, ?_⟩
-  · ext i j
-    fin_cases i
-    fin_cases j
-    simp [kummerCocycle, oneSubDivPow_one, padicBinomialSeries_zero]
-  · intro a b ha hb
-    have ha' : (p : ℤ_[p]) ^ k ∣ 1 - a := dvd_sub_comm.1 ha
-    have hb' : (p : ℤ_[p]) ^ k ∣ 1 - b := dvd_sub_comm.1 hb
-    ext i j
-    fin_cases i
-    fin_cases j
-    simp only [kummerCocycle, Matrix.mul_apply, Matrix.map_apply, Fin.sum_univ_one]
-    rw [sub_bin, ← padicBinomialSeries_add, oneSubDivPow_mul k a b ha' hb', mul_comm a]
-  · intro K
-    refine ⟨K + k, fun a ha haN i j => ?_⟩
-    have h1 : (p : ℤ_[p]) ^ k ∣ 1 - a := dvd_sub_comm.1 ha
-    have h2 : (p : ℤ_[p]) ^ (k + K) ∣ (p : ℤ_[p]) ^ k * oneSubDivPow p k a := by
-      rw [pow_mul_oneSubDivPow k a h1, add_comm]
-      exact dvd_sub_comm.1 haN
-    rw [pow_add] at h2
-    have h3 := (mul_dvd_mul_iff_left (pow_ne_zero k padicInt_prime_ne_zero)).1 h2
-    fin_cases i
-    fin_cases j
-    simp only [kummerCocycle]
-    rw [Matrix.one_apply_eq]
-    exact binomialSeries_sub_one_mem_padicSeriesMaxIdeal_pow K _ h3
-  · intro n ζ hζ
-    refine ⟨n + k, by omega, by omega, fun a ha => ?_⟩
-    have h1 : (p : ℤ_[p]) ^ k ∣ 1 - a :=
-      dvd_sub_comm.1 (dvd_trans (pow_dvd_pow _ (by omega)) ha)
-    have h2 : (p : ℤ_[p]) ^ (k + n) ∣ (p : ℤ_[p]) ^ k * oneSubDivPow p k a := by
-      rw [pow_mul_oneSubDivPow k a h1, add_comm]
-      exact dvd_sub_comm.1 ha
-    rw [pow_add] at h2
-    have h3 := (mul_dvd_mul_iff_left (pow_ne_zero k padicInt_prime_ne_zero)).1 h2
-    have hV : cocycleFibre p (kummerCocycle p k) ζ a = 1 := by
-      ext i j
-      fin_cases i
-      fin_cases j
-      simp only [cocycleFibre, Matrix.map_apply, kummerCocycle, Matrix.one_apply_eq]
-      unfold padicSeriesEval
-      simp only [coeff_single_padicBinomialSeries, RingHom.id_apply]
-      exact binomial_tsum_rootOfUnity_eq_one n ζ hζ _ h3
-    refine ⟨by rw [hV, sub_self, zero_mul], ?_⟩
-    have hWd : cocycleFirstJetAction p (kummerCocycle p k) ζ a =
-        Matrix.fromBlocks 1 0 (cocycleDerivFibre p (kummerCocycle p k) ζ a) ((rankOneBaseCp p).ι a • 1) := by
-      unfold cocycleFirstJetAction
-      rw [hV]
-    have key : (cocycleFirstJetAction p (kummerCocycle p k) ζ a - 1) *
-        (cocycleFirstJetAction p (kummerCocycle p k) ζ a - (rankOneBaseCp p).ι a • 1) = 0 := by
-      ext i j
-      rcases i with i | i <;> rcases j with j | j <;>
-        simp [hWd, Matrix.mul_apply, Fintype.sum_sum_type, Matrix.one_apply,
-          Fin.fin_one_eq_zero] <;> ring
-    rw [key, zero_mul]
 
 end
 

@@ -47,8 +47,6 @@ theorem l0_parts : Parts p where
   finL := TowerFormsPoints.finiteSetInFiniteExtension_holds p
   top := TowerFormsPoints.picardReductionImplication_holds₃ p
 
-theorem l0_main : GenusZeroLocalTheoremSplit p := (l0_parts p).genusZeroLocalTheoremSplit_holds
-
 end AbsoluteGrothendieck.L0
 
 #print AbsoluteGrothendieck.L0.GenusZeroLocalTheoremSplit

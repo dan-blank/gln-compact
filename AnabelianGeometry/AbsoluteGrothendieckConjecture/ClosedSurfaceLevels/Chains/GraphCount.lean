@@ -3,9 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Chains.G
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceLevels.Chains.Connectedness
 
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch
-end AbsoluteGrothendieck.ClosedGroupLevels.Ch
-
-namespace AbsoluteGrothendieck.ClosedGroupLevels.Ch
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.ClassGroupPTorsion AbsoluteGrothendieck.ClosedGroupLevels.Ba
 open AbsoluteGrothendieck.L0 (Qb)
 noncomputable section
@@ -85,12 +82,5 @@ theorem card_collapsedFlags_eq (c : TwoLevelCombinatorics₂ π x N N') {a b : �
   simp only [k1, k2, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.card_filter] at s1
   rw [← s1, Finset.card_filter, Fintype.sum_sigma]
   simp only [Finset.card_filter]
-theorem graphCount_of_hypotheses (hL : LevelTrees p) (hO : OneCaseStatement p) (hE : LevelNodeIffTree p) (hD : InvertedEdgeVanishes p) (hAl : Alv_Cut p) :
-    G_Cut p := by
-  intro hp Γ E _ _ _ _ _ _ π g n α β x hH N N' _ _ h1 h2 h3 a b V C hV hC
-  have c := twoLevelCombinatorics_of_isOpen₂ hL hO hE hD hAl hp hH h1 h2 h3
-  exact ⟨card_not_alive_le_card_collapsedEdges c hV hC, alive_vertices_connected c hV hC, fun m O z X h =>
-    card_collapsedFlags_eq c hV hC (fun i j => ⟨((h i).1 j).1, ((h i).1 j).2.1⟩) fun i => (h i).2⟩
-
 end
 end AbsoluteGrothendieck.ClosedGroupLevels.Ch

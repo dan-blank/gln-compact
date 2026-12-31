@@ -1,5 +1,6 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.CyclicTowerValuations.LogDerivativeStatement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.TorsorsToCurve.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.CyclicTowerValuations.KummerClassStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.LogDerivativeLimits.KummerDataHypothesesStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.ResidueFormulas.LocalResidues.FullStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.GaloisActionOnCp.UnramifiedExtension
 
 open scoped BigOperators
@@ -8,7 +9,7 @@ noncomputable section
 
 namespace AbsoluteGrothendieck.GaussFieldAbelConverse
 
-open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.CyclicTowerValuations AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.GaussFields.TorsorsToCurve AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Filter Topology
+open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.CyclicTowerValuations AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Filter Topology
 
 def GaussFieldStable : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
@@ -114,34 +115,8 @@ def weightedEtaCoeff (A : GaussFieldArithmeticForm S) (ε : ℕ → CC) (D : Fin
     (P : isometricAutFixing A.H → Fin h → ℤ_[p]) (w : Fin h → ℂ_[p]) (k : Fin S.g) : CC :=
   ∑ i, A.io (w i) * eta S ε D (geometricComponent A P i) k
 
-def EulerHyp (A : GaussFieldArithmeticForm S) {h : ℕ} (P : isometricAutFixing A.H → Fin h → ℤ_[p])
-    (w : Fin S.g → Fin h → ℂ_[p]) : Prop :=
-  ∃ x' : CC, ∀ τ : isometricAutFixing S.FF,
-    ∑ i, (∑ a, S.y a * A.io (w a i)) * S.zp (geometricComponent A P i τ) = τ.1 x' - x'
-
-def WedgeHyp (A : GaussFieldArithmeticForm S) {h : ℕ} (ρ : Rep A.U h) (P : isometricAutFixing A.H → Fin h → ℤ_[p]) : Prop :=
-  ∃ m : ℕ, 1 ≤ m ∧
-    ((∀ ψ : Fin h → Fin h → ℤ_[p], cupIsCoboundaryModPow S (geometricComponent A P) m ψ) ∨
-      ∃ ω : Fin h → Fin h → ℤ_[p], ω ≠ 0 ∧ (∀ i l, ω i l = -ω l i) ∧
-        (∀ (u : A.U) (i l : Fin h), ∑ i', ∑ l',
-          ρ u (Pi.single i' 1) i * ρ u (Pi.single l' 1) l * ω i' l' =
-            ((inertiaCyclotomicChar p (u : padicInertiaSubgroup p) : ℤ_[p]ˣ) : ℤ_[p]) * ω i l) ∧
-        ∀ ψ : Fin h → Fin h → ℤ_[p], ∑ i, ∑ l, (if l < i then ψ i l * ω i l else 0) = 0 →
-          cupIsCoboundaryModPow S (geometricComponent A P) m ψ)
-
 def IsFixedFieldOf (U : Subgroup (padicInertiaSubgroup p)) {K : Type} [NormedField K] (iK : K →+* ℂ_[p]) : Prop :=
   (∀ c : K, ‖iK c‖ = ‖c‖) ∧ ∀ z : ℂ_[p], z ∈ fixSet U ↔ ∃ c : K, iK c = z
-
-def IsFrame {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] (iK : K →+* ℂ_[p])
-    (d : ℕ) {HH : Type} [Field HH] [Algebra (GaussCompletion K d) HH]
-    (D' : Fin (d + 1) → Derivation ℤ HH HH) (A : GaussFieldArithmeticForm S) (hg : S.g = d + 1)
-    (D : Fin S.g → CC → CC) (j : HH →+* CC) : Prop :=
-  isLogDerivations S D ∧ (∀ f : GaussCompletion K d, ‖j (algebraMap (GaussCompletion K d) HH f)‖ = ‖f‖) ∧
-  (∀ c : K, j (extensionConstHom K d HH c) = A.io (iK c)) ∧
-  (∀ a, j (extensionVar K d HH a) = S.y (Fin.cast hg.symm a)) ∧
-  (∀ z : CC, z ∈ A.H ↔ ∃ a : HH, j a = z) ∧
-  ∀ (k : Fin (d + 1)) (a : HH),
-    j (D' k a) = (S.y (Fin.cast hg.symm k))⁻¹ * D (Fin.cast hg.symm k) (j a)
 
 end Defs
 
@@ -237,19 +212,6 @@ def OpenFixedFieldExists : Prop :=
     ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K) (_ : CompleteSpace K)
       (_ : CharZero K) (iK : K →+* ℂ_[p]), IsFixedFieldOf U iK
 
-def ArithmeticFormExists : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (U : Subgroup (padicInertiaSubgroup p)), IsOpen (U : Set (padicInertiaSubgroup p)) →
-    ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K]
-      (iK : K →+* ℂ_[p]), IsFixedFieldOf U iK → ∀ (d : ℕ) (HH : Type) [Field HH]
-      [Algebra (GaussCompletion K d) HH] [FiniteDimensional (GaussCompletion K d) HH]
-      (D' : Fin (d + 1) → Derivation ℤ HH HH),
-      (∀ k f, D' k (algebraMap (GaussCompletion K d) HH f) =
-        algebraMap (GaussCompletion K d) HH (gaussCompletionPderiv K d k f)) →
-      ∃ (CC : Type) (_ : NontriviallyNormedField CC) (_ : IsUltrametricDist CC)
-        (_ : CompleteSpace CC) (_ : CharZero CC) (_ : IsAlgClosed CC) (S : gaussFieldSetting p CC)
-        (A : GaussFieldArithmeticForm S) (hg : S.g = d + 1) (D : Fin S.g → CC → CC) (j : HH →+* CC),
-        A.U = U ∧ IsFrame iK d D' A hg D j
-
 def DescentTheorem : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (A : GaussFieldArithmeticForm S)
@@ -275,34 +237,6 @@ def EigenvectorSumsEqKernel : Prop :=
       (∀ v : Fin h → ℂ_[p], (∀ a, ∑ i, w a i * v i = 0) → (∀ l, ∑ i, up l i * v i = 0) →
         v = 0) →
       (∀ a k, weightedEtaCoeff A ε D P (w a) k = 0) → ∀ τ : isometricAutFixing S.FF, P (inc A τ) = 0
-
-def AbelRelationGivesCurve : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (A : GaussFieldArithmeticForm S)
-    (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K]
-    (iK : K →+* ℂ_[p]) (d : ℕ) (HH : Type) [Field HH] [Algebra (GaussCompletion K d) HH]
-    [FiniteDimensional (GaussCompletion K d) HH] [IsGalois (GaussCompletion K d) HH]
-    (D' : Fin (d + 1) → Derivation ℤ HH HH) (hg : S.g = d + 1) (D : Fin S.g → CC → CC)
-    (j : HH →+* CC) (res : isometricAutFixing A.H →* A.U) (ε : ℕ → CC)
-    (I : Type) [Fintype I] (h : I → ℕ) (ρ : ∀ i : I, Rep A.U (h i))
-    (w : ∀ i : I, Fin S.g → Fin (h i) → ℂ_[p]) (P : ∀ i : I, isometricAutFixing A.H → Fin (h i) → ℤ_[p]),
-    3 ≤ p → IsFixedFieldOf A.U iK →
-    (∀ k f, D' k (algebraMap (GaussCompletion K d) HH f) =
-      algebraMap (GaussCompletion K d) HH (gaussCompletionPderiv K d k f)) →
-    IsFrame iK d D' A hg D j → IsRes A res → isCompatibleRootsOfUnity p ε →
-    (∀ i, (∀ a, LinearFormHasWeight (ρ i) 1 (w i a)) ∧ Coc A res (ρ i) (P i) ∧ EulerHyp A (P i) (w i) ∧
-      WedgeHyp A (ρ i) (P i)) →
-    ∃ E : I → Fin (d + 1) → Fin (d + 1) → HH,
-      (∀ i a k, j (E i a k) = weightedEtaCoeff A ε D (P i) (w i (Fin.cast hg.symm a)) (Fin.cast hg.symm k) /
-        S.y (Fin.cast hg.symm k)) ∧
-      ∀ (m : I → K) (Γ : Type) [Fintype Γ] (x : Γ → Fin (d + 1) → K),
-        (∀ σ : HH ≃ₐ[GaussCompletion K d] HH, ∃ π : Equiv.Perm I,
-          ∀ i, m (π i) = m i ∧ ∀ a k, σ (E i a k) = E (π i) a k) →
-        (∀ c, x c ≠ 0) →
-        (∀ a k, ∑ i, extensionConstHom K d HH (m i) * E i a k = algebraMap (GaussCompletion K d) HH
-          (∑ c, gaussCompletionConst K d (x c a * x c k) / ∑ l, gaussCompletionConst K d (x c l) * gaussCompletionVar K d l)) →
-        ∃ (yv : I → Fin (d + 1) → HH) (ρ' : I → HH),
-          rawFormCoeffData K d HH D' m E yv ρ' x ∧ curveExistenceConclusion K d HH D' m E yv x
 
 end AbsoluteGrothendieck.GaussFieldAbelConverse
 

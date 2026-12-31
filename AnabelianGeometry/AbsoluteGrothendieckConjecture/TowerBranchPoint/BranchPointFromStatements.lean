@@ -19,7 +19,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.LimitCl
 namespace AbsoluteGrothendieck.W82
 variable (p : ℕ) [Fact p.Prime]
 
-theorem classesOverCappedCusp_holds_of_hypotheses (h : In p) : ClassesOverCappedCusp p := BranchPointDeduction.classesOverCappedCusp_of_hypotheses h
 theorem pointClassEigensectionValues_holds_of_hypotheses (h : In p) : PointClassEigensectionValues p := BranchPointDeduction.pointClassEigensectionValues_of_hypotheses h
 theorem pointFormValueAtZero_holds_of_hypotheses (h : In p) : PointFormValueAtZero p := Ff.pointFormValueAtZero_of_hypotheses h
 theorem zeros_limit_of_hypotheses (h : In p) : ThirdPartStatement p := Ff.zeros_limit_of_placeCase h fun _ _ T _ _ _ _ s _ _ _ _ => BranchPointDeduction.tendsto_coordinates_zero_and_valuation_lt h T s

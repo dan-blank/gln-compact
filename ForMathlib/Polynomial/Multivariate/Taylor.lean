@@ -22,10 +22,6 @@ theorem taylor_monomial (m r) :
 theorem constantCoeff_taylor : constantCoeff (taylor x P) = eval x P := by
   induction P using induction_on <;> simp_all
 
-theorem taylor_pderiv (i) (P) : taylor x (pderiv i P) = pderiv i (taylor x P) := by
-  classical
-  induction P using induction_on <;> simp_all [pderiv_X, Pi.single_apply, apply_ite]
-
 theorem mem_ker_eval_pow_iff : P ∈ RingHom.ker (eval x) ^ t ↔ taylor x P ∈ idealOfVars σ R ^ t := by
   have eq : (idealOfVars σ R).comap (taylor x) = RingHom.ker (eval x) := by
     ext P
@@ -40,23 +36,4 @@ theorem map_mem_ker_eval_pow_iff (f : R →+* S) : map f P ∈ RingHom.ker (eval
     induction P using induction_on <;> simp_all
   simp only [mem_ker_eval_pow_iff, mem_pow_idealOfVars_iff', commutes, coeff_map]
 
-theorem mem_ker_eval_pow_succ [IsDomain R] [CharZero R] (zero : eval x P = 0)
-    (order : ∀ i, pderiv i P ∈ RingHom.ker (eval x) ^ t) : P ∈ RingHom.ker (eval x) ^ (t + 1) := by
-  classical
-  simp only [mem_ker_eval_pow_iff, mem_pow_idealOfVars_iff'] at order ⊢
-  intro α lt
-  obtain rfl | ⟨i, ne⟩ := (eq_or_ne α 0).imp_right Finsupp.ne_iff.1
-  · exact constantCoeff_taylor.trans zero
-  have le : .single i 1 ≤ α := Finsupp.single_le_iff.2 (Nat.pos_of_ne_zero ne)
-  obtain ⟨β, rfl⟩ := le_iff_exists_add'.1 le
-  simpa [taylor_pderiv, coeff_pderiv, Nat.cast_add_one_ne_zero] using order i β (by simpa using lt)
-
 end MvPolynomial
-
-theorem MvPowerSeries.algebraicIndependent_C_add_X {σ A : Type*} [CommRing A] (y : σ → A) :
-    AlgebraicIndependent A fun i ↦ (C (y i) + X i : MvPowerSeries σ A) := by
-  have factor : MvPolynomial.aeval (fun i ↦ (C (y i) + X i : MvPowerSeries σ A)) =
-      (MvPolynomial.coeToMvPowerSeries.algHom A).comp (MvPolynomial.taylor y).toAlgHom :=
-    MvPolynomial.algHom_ext (by simp [add_comm])
-  rw [AlgebraicIndependent, factor]
-  exact fun P Q eq ↦ (MvPolynomial.taylor y).injective (by simpa using eq)

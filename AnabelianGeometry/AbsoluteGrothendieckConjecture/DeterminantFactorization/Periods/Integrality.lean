@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.Factorization.Units
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization.Factorization.CocyclePushforward
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedSurfaceWeights.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroAndOpenSubgroups.Main
 namespace AbsoluteGrothendieck.DeterminantFactorization.PeriodAssociativity
@@ -68,13 +68,5 @@ theorem integralWeightSums_of_eval (hE : GroupRingEvaluationRules p) : IntegralW
   obtain ⟨s, hs⟩ := two ζ k (hk 0) e' c h3
   exact ⟨r - s, by push_cast; linear_combination hr - hs⟩
 
-theorem abel_of (hD : DeterminantStatement p) (hF : FactorisationProperty p) : AbelRelationForCocycles p := by
-  intro hLT H0 F _ _ _ _ _ _ ρ g n α β x hM hNS V g' n' α' β' y hV hMS hC hn d b hb
-  have : CompactSpace V := isCompact_iff_compactSpace.mp (V.isClosed_of_isOpen hV).isCompact
-  obtain ⟨H1, h1, ρ1, hρ, hM1, hZ, -⟩ := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.Top.restriction_to_open_subgroup p H0 F ρ g n α β x hM V g' n' α' β' y hV hMS hC
-  obtain ⟨⟨a, U, yv, hFox, hCo⟩, hall⟩ := hD H1 V ρ1 g' n' α' β' y hM1 (hZ (cuspSupportOfNoStableClass_holds p H0 F ρ g n α β x hM hNS)) d b hb
-  obtain ⟨H, w, c, φ, hH, hdet, hDD, -⟩ := hall a U yv hFox hCo
-  exact ⟨H1, h1, ρ1, a, U, yv, H, w, c, hρ, hFox, hCo, hDD.1.1, hH, hdet, hDD.2.2.1,
-    hF hM.1.1 hLT d n' H a yv c φ hn hDD⟩
 end
 end AbsoluteGrothendieck.DeterminantFactorization.PeriodAssociativity

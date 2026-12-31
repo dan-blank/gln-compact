@@ -17,13 +17,6 @@ variable {X : Ctx p} {M : Mod X}
 theorem pt_beta_add (z : Pt M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
   simp only [Pt.β, form_add_padicInt, map_add, mul_add, Finset.sum_add_distrib]
 
-theorem pt_beta_neg (z : Pt M) (a : M.B) : z.β (-a) = - z.β a := by
-  simp only [Pt.β, form_neg_padicInt, map_neg, mul_neg, Finset.sum_neg_distrib]
-
-theorem pt_eqv_symm (z : Pt M) {x x' : z.G.CC} (h : Eqv z.β x x') : Eqv z.β x' x := by
-  obtain ⟨a, rfl⟩ := h
-  exact ⟨-a, by rw [pt_beta_neg]; ring⟩
-
 theorem pt_eqv_trans (z : Pt M) {x x' x'' : z.G.CC} (h : Eqv z.β x x') (h' : Eqv z.β x' x'') :
     Eqv z.β x x'' := by
   obtain ⟨a, rfl⟩ := h

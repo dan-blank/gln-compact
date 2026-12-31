@@ -50,13 +50,6 @@ theorem exists_ringHom_lift_of_isIntegral {A B F : Type} [CommRing A] [CommRing 
   rw [L.commutes]
   exact RingHom.kerLift_mk χ x
 
-theorem norm_eval_le_one_of_coeff_le_one₂ {p : ℕ} [Fact p.Prime] (P : Polynomial ℂ_[p]) (hc : ∀ i, ‖P.coeff i‖ ≤ 1) {x : ℂ_[p]}
-    (hx : ‖x‖ ≤ 1) : ‖P.eval x‖ ≤ 1 := by
-  rw [Polynomial.eval_eq_sum_range]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun j _ => ?_
-  rw [norm_mul, norm_pow]
-  exact mul_le_one₀ (hc j) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
-
 theorem isIntegralElem_of_le_range {A B : Type} [CommRing A] [CommRing B] (l : A →+* B) (R : Subring B) (hR : R ≤ l.range)
     {x : B} (Q : Polynomial R) (hm : Q.Monic) (hQ : Q.eval₂ R.subtype x = 0) : l.IsIntegralElem x := by
   have hl : Q.map R.subtype ∈ Polynomial.lifts l := (Polynomial.lifts_iff_coeff_lifts _).2 fun j => by

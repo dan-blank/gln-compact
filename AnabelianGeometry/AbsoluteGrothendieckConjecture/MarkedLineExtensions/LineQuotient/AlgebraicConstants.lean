@@ -57,22 +57,5 @@ theorem constantsRestriction_eq_one_iff (γ : Ω ≃ₐ[RatFunc K] Ω) : rs γ =
   · ext z; apply (rsι (K := K) (Ω := Ω)).injective
     rw [constantsRestriction_spec]; exact h _ (isAlgebraic_constantsEmbedding z)
 
-theorem continuous_constantsRestriction : Continuous (rs (K := K) (Ω := Ω)) := by
-  apply continuous_of_continuousAt_one
-  intro U hU
-  rw [map_one] at hU
-  obtain ⟨E, hE, hEU⟩ := (krullTopology_mem_nhds_one_iff _ _ U).1 hU
-  let b := Module.finBasis K E
-  have hb : ∀ i, (MulAction.stabilizer (Ω ≃ₐ[RatFunc K] Ω) (rsι (K := K) (Ω := Ω) (b i : E)) :
-      Set (Ω ≃ₐ[RatFunc K] Ω)) ∈ nhds (1 : Ω ≃ₐ[RatFunc K] Ω) := fun i =>
-    (stabilizer_isOpen_of_isIntegral _).mem_nhds (one_mem _)
-  refine Filter.mem_map.2 (Filter.mem_of_superset (Filter.iInter_mem.2 hb) fun σ hσ => hEU ?_)
-  rw [SetLike.mem_coe, IntermediateField.mem_fixingSubgroup_iff]
-  intro x hx
-  have hσ' : ∀ i, rs σ ((b i : E) : Kb K) = ((b i : E) : Kb K) := fun i =>
-    (rsι (K := K) (Ω := Ω)).injective (by rw [constantsRestriction_spec]; exact Set.mem_iInter.1 hσ i)
-  have h := b.ext (f₁ := (rs σ).toLinearMap.comp E.val.toLinearMap) (f₂ := E.val.toLinearMap) fun i => hσ' i
-  exact LinearMap.congr_fun h ⟨x, hx⟩
-
 end
 end AbsoluteGrothendieck.LocalLinesDensityOne.In

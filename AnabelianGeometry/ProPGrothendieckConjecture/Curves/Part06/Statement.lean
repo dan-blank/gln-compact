@@ -30,5 +30,4 @@ def WeightSecondStatement : Prop := AbsoluteGenusZero.N.ForAllCurveActions fun l
     (∀ ψ ∈ Ψ, ψ ∘ₗ g d ∈ Ψ ∧ ∀ γ, IsIsometryFixingField k₁ (π γ) → s γ = τ (π γ) → ∀ v i, ψ (g γ v) i = ms T' (τ' (π γ)) (ψ v i)) →
     (∀ γ ∈ I, ∃ (s' : ConstantPreservingAut₃ Ω F') (A : Fin r → Fin r → End ℚ_[l] (Fin T'.w → ℚ_[l])), AutLiesOver b s' (π γ) ∧ s'.σ t' = t' ∧ (∀ i j, IsRationalCorrespondence₂ T' (A i j)) ∧ (∀ ψ ∈ Ψ, ∀ v i, ψ (g γ v) i = ∑ j, ms T' s' (A i j (ψ v j))) ∧
       ∀ y j, (fun i => ms T' s' (A i j y)) ∈ ⨆ ψ ∈ Ψ, ψ.range) → ∃ ψ ∈ Ψ, ψ ≠ 0 ∧ ∀ i, ∃ φ, ∃ n ≠ (0 : ℤ), IsCorrespondence₂ φ ∧ ∀ v : V, φ (T.b v) = T'.b (n • ψ v i)
-def OfL : Prop := (WeightActionLemma → Q7 → WeightFirstStatement) ∧ (N.T1 → N.T2 → WeightFirstStatement → WeightSecondStatement) ∧ (N.V0 → WeightSecondStatement → N.RepresentationAuxiliaryStatement)
 end ProPGrothendieck.CurveTowers.L

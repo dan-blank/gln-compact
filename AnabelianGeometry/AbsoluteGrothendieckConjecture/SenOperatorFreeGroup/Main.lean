@@ -8,8 +8,6 @@ open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendi
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-theorem familyHypotheses_holds : FamilyHypotheses p := AbsoluteGrothendieck.SenOperatorFreeProP.ProPAutomorphisms.fam_main p (AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.nonEigenvectorNeighborhoodBound_holds p)
-
 theorem galoisTheoryStatement_of_cyclotomicEquivariance (hE : E_Cut p) : GaloisTheoryStatement p :=
   AbsoluteGrothendieck.SenOperatorFreeProP.Final.galoisTheoryStatement_of_equivariance_without_rank p (AbsoluteGrothendieck.ScaledProcyclicMoments.familyVanishingWithoutRank_holds p) (AbsoluteGrothendieck.ScaledProcyclicMoments.proPresentationAbelianHeisenberg_holds p) hE (AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.nonEigenvectorNeighborhoodBound_holds p)
 

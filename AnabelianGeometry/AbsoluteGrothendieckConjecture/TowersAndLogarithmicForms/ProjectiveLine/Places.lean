@@ -94,18 +94,6 @@ theorem kummer_apply_root_un_eq_of_inM {D : Set (Option (Qb p))} (h0 : some 0 �
         rw [this]
         exact hO.2
 
-theorem ratFunc_mem_iff_of_same_point {O O' : ValuationSubring (RatFuncAlgClosure p)} {a : Option (Qb p)} (h : IsPlaceOverPoint₃ p O a) (h' : IsPlaceOverPoint₃ p O' a)
-    (f : RatFunc (Qb p)) :
-    algebraMap (RatFunc (Qb p)) (RatFuncAlgClosure p) f ∈ O ↔ algebraMap (RatFunc (Qb p)) (RatFuncAlgClosure p) f ∈ O' := by
-  by_cases hf : f = 0
-  · simp [hf]
-  have key : ∀ O : ValuationSubring (RatFuncAlgClosure p), IsPlaceOverPoint₃ p O a →
-      (algebraMap (RatFunc (Qb p)) (RatFuncAlgClosure p) f ∈ O ↔ 0 ≤ lineOrd p a f) := fun O h => by
-    rw [← O.valuation_le_one_iff, valuation_algebraMap_eq_uniformizer_pow p h hf]
-    have h0 : 0 < O.valuation (un p a) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (un_ne_zero₂ p a))
-    exact zpow_le_one_iff_right_of_lt_one₀ h0 h.2
-  rw [key O h, key O' h']
-
 theorem eq_of_ov_of_ov {O : ValuationSubring (RatFuncAlgClosure p)} {a b : Option (Qb p)} (h : IsPlaceOverPoint₃ p O a) (h' : IsPlaceOverPoint₃ p O b) : a = b := by
   have hc : ∀ c : Qb p, algebraMap (Qb p) (RatFuncAlgClosure p) c ∈ O := fun c => algebraMap_eq_const p c ▸ h.1 c
   have key : ∀ c, IsPlaceOverPoint₃ p O (some c) → IsPlaceOverPoint₃ p O none → False := fun c h1 h2 => by

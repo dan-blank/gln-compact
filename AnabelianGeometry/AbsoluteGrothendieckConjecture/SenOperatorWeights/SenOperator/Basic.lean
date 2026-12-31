@@ -44,14 +44,6 @@ theorem sen_trivial_module (hL : Lat p act N) :
     simpa [SenOperatorOnVectors, eulerDerivation_one, Matrix.mulVec, dotProduct] using h1
   rwa [h0] at hT
 
-theorem senDerivation_eigenfunction_of_group (hL : Lat p act N) (k : ℕ) {K : Subgroup (padicInertiaSubgroup p)} (hK : IsOpen (K : Set (padicInertiaSubgroup p)))
-    {f : padicComplexPowerSeries p h} (hf : f ∈ tateAlgebraEqualRadius ℂ_[p] h (torsionPointRadius p k)) (w : ℤ)
-    (hσ : ∀ σ ∈ K, semilinearSeriesAction₂ p act σ f = C (chi p (σ : padicAbsGaloisGroup p) ^ w) * f) : LogarithmicVectorField p N f = C (w : ℂ_[p]) * f := by
-  have h1 := congrFun (senOperator_eigenvector_of_group (sen_trivial_module hL) k hK (v := fun _ => f) (fun _ => hf) w fun σ hs => by
-    simp only [semilinearVectorAction₂, cocycleOverPadicComplex, hσ σ hs]
-    rw [Matrix.map_one _ (map_zero _) (map_one _), Matrix.one_mulVec]) 0
-  simpa [SenOperatorOnVectors] using h1
-
 theorem diff_germ {act' : OpenInertiaAction p h} {U' : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p h)}
     {H H' K : Subgroup (padicInertiaSubgroup p)} (hK : IsOpen (K : Set (padicInertiaSubgroup p))) (hKH : K ≤ H')
     (he : ∀ σ ∈ K, semilinearVectorAction₂ p act' U' σ = semilinearVectorAction₂ p act U σ) {r : ℝ} {v w : Fin R → padicComplexPowerSeries p h}

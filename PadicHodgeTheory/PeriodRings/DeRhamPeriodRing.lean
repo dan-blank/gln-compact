@@ -463,26 +463,4 @@ theorem admissible_iff {d : ℕ} (B : Subring (BdR p R)) (H : Subgroup G)
   simp only [Admissible, isLift_iff C, forall_eq]
   rfl
 
-theorem cAdmissible_iff [MulSemiringAction G C] [IsAct G R C] {d : ℕ}
-    (ρ : G →* GL (Fin d) ℚ_[p]) : CAdmissible p R ρ ↔
-      ∃ M : Matrix (Fin d) (Fin d) C, M.det ≠ 0 ∧ ∀ g,
-        (ρ g : Matrix (Fin d) (Fin d) ℚ_[p]).map (qC p R C) * M.map (g • ·) = M := by
-  have key : ∀ (M : Matrix (Fin d) (Fin d) (DeRhamPeriodRingPlus₂ p R)) g i j, (∃ y ∈ fil p R 1,
-      (deRhamRepMatrix p R ρ g * (M.map (toB p R)).map (act p R g : BdR p R →+* BdR p R) -
-        M.map (toB p R) :) i j = toB p R y) ↔ ((ρ g : Matrix (Fin d) (Fin d) ℚ_[p]).map (qC p R C) *
-          (M.map (thetaP p R C)).map (g • ·)) i j = M.map (thetaP p R C) i j := fun M g i j => by
-    have h : (deRhamRepMatrix p R ρ g * (M.map (toB p R)).map (act p R g : BdR p R →+* BdR p R) -
-        M.map (toB p R) :) i j = toB p R (∑ k, qp p R (ρ g i k) * deRhamPlusAction p R g (M k j) - M i j) := by
-      simp [deRhamRepMatrix, Matrix.mul_apply, act_toB]
-    simp only [h, (IsFractionRing.injective (DeRhamPeriodRingPlus₂ p R) (BdR p R)).eq_iff, exists_eq_right']
-    simp [mem_fil_one (C := C), theta_deRhamPlusAction, Matrix.mul_apply, qC, sub_eq_zero]
-  simp only [CAdmissible, isLift_iff C, forall_eq, key, Matrix.ext_iff]
-  simp only [mem_fil_one (C := C), RingHom.map_det]
-  refine ⟨fun ⟨M, h⟩ => ⟨_, h⟩, fun ⟨M, h⟩ => ?_⟩
-  choose s hs using thetaP_surjective (p := p) (R := R) (C := C)
-  have : (M.map s).map (thetaP p R C) = M := by
-    ext
-    simp [hs]
-  exact ⟨M.map s, by simpa only [RingHom.mapMatrix_apply, this] using h⟩
-
 end PeriodRingTheory

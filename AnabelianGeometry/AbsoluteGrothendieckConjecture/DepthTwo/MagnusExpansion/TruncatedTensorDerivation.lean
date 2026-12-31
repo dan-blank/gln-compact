@@ -198,29 +198,6 @@ end Magnus
 
 variable (p)
 
-theorem deriv_lengthThree_leibniz : derivLengthThreeLeibniz p := by
-  intro H0 V _ _ _ _ _ _ g gen ρ e μ A Θ hG A3 hA3 Θ3 hD3
-  obtain ⟨-, -, hμ, -, -⟩ := hG
-  have hL := senDeriv_leibniz_concatStructureConst p H0 (repMatrixComplexPadic p A3) Θ3 hD3 (magnus_action_multiplicative_length_three hμ hA3)
-  intro w u v z hz
-  have h := congrFun (hL (Pi.single u 1) (Pi.single v 1)) w
-  rw [cat_single u v z hz] at h
-  simp only [infiniteMatrixMulVec_eq_sum, Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true] at h
-  rw [h, Pi.add_apply]
-  congr 1
-  · unfold intStructureBilinear
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.sum_eq_single v (fun b _ hb => by simp [Pi.single_apply, hb]) (by simp)]
-    simp only [concatStructureConst, Pi.single_eq_same, mul_one]
-    split_ifs <;> simp
-  · unfold intStructureBilinear
-    rw [Finset.sum_eq_single u (fun a _ ha => Finset.sum_eq_zero fun b _ => by
-      simp [Pi.single_apply, ha]) (by simp)]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    simp only [concatStructureConst, Pi.single_eq_same, one_mul]
-    split_ifs <;> simp
-
 end
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo.Top

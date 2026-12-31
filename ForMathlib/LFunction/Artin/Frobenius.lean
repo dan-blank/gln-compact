@@ -19,10 +19,6 @@ variable {L} {φ σ τ : G} {n : ℕ} {Q : HeightOneSpectrum (𝓞 L)}
 def ActsAsPow (σ : G) (n : ℕ) (Q : HeightOneSpectrum (𝓞 L)) : Prop :=
   ∀ x : 𝓞 L, σ • x - x ^ n ∈ Q.asIdeal
 
-omit [NumberField L] in
-@[simp] theorem actsAsPow_one_iff : ActsAsPow σ 1 Q ↔ σ ∈ Q.asIdeal.inertia G := by
-  simp [ActsAsPow]
-
 variable (K G Q) in
 theorem exists_actsAsPow [Finite G] [IsGaloisGroup G K L] :
     ∃ φ : G, ActsAsPow φ (Ideal.absNorm (Q.under (𝓞 K)).asIdeal) Q := by
@@ -164,42 +160,5 @@ theorem sum_frobeniusVonMangoldt [Fintype G] (n : ℕ) :
       have ⟨φ, hφ⟩ := exists_actsAsPow K G P
       ⟨P, φ, rfl, hφ, by simp⟩
   exact Complex.ofReal_injective (by simp [← weightedVonMangoldt_one, ← mean])
-
-section Restriction
-
-variable (E : Type*) [Field E] [NumberField E] [Algebra K E] [Algebra E L] [IsScalarTower K E L]
-  (Γ : Type*) [Group Γ] [Finite Γ] [MulSemiringAction Γ E] [IsGaloisGroup Γ K E]
-
-variable (G) in
-theorem RingOfIntegers.algebraMap_restrictHom_smul (σ : G) (x : 𝓞 E) :
-    algebraMap (𝓞 E) (𝓞 L) (IsGaloisGroup.restrictHom G Γ K E L σ • x) =
-      σ • algebraMap (𝓞 E) (𝓞 L) x :=
-  RingOfIntegers.ext (IsGaloisGroup.algebraMap_restrictHom_smul G Γ K E L σ x)
-
-variable (G) in
-theorem fixingSubgroup_le_ker_restrictHom :
-    fixingSubgroup G (Set.range (algebraMap E L)) ≤ (IsGaloisGroup.restrictHom G Γ K E L).ker :=
-  fun σ hσ => (IsGaloisGroup.faithful (G := Γ) (B := E) K).eq_of_smul_eq_smul fun x =>
-    (algebraMap E L).injective (by simpa using hσ ⟨_, x, rfl⟩)
-
-variable (G) in
-theorem map_restrictHom_inertia (Q : HeightOneSpectrum (𝓞 L)) :
-    (Q.asIdeal.inertia G).map (IsGaloisGroup.restrictHom G Γ K E L) =
-      (Q.under (𝓞 E)).asIdeal.inertia Γ := by
-  set H := fixingSubgroup G (Set.range (algebraMap E L))
-  have : IsGaloisGroup H E L := IsGaloisGroup.of_isScalarTower G K L E
-  have : Algebra.IsInvariant (𝓞 E) (𝓞 L) H :=
-    (IsGaloisGroup.of_isFractionRing H (𝓞 E) (𝓞 L) E L).isInvariant
-  exact GeneralLemmas.map_inertia_of_surjective _ H (Q.asIdeal.under (𝓞 E)) Q.asIdeal
-    (IsGaloisGroup.restrictHom_surjective G Γ K E L) (fixingSubgroup_le_ker_restrictHom K L G E Γ)
-    (RingOfIntegers.algebraMap_restrictHom_smul K L G E Γ)
-
-variable {L} in
-theorem ActsAsPow.restrictHom {σ : G} {n : ℕ} {Q : HeightOneSpectrum (𝓞 L)} (hσ : ActsAsPow σ n Q) :
-    ActsAsPow (IsGaloisGroup.restrictHom G Γ K E L σ) n (Q.under (𝓞 E)) := by
-  intro x
-  simpa [RingOfIntegers.algebraMap_restrictHom_smul] using hσ (algebraMap (𝓞 E) (𝓞 L) x)
-
-end Restriction
 
 end NumberField

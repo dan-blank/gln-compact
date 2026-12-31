@@ -18,14 +18,6 @@ def PowerNearlyFixesHoms (φ : MulAut F) (V : Subgroup F) : Prop :=
     ‖lam ((φ ^ p ^ c : MulAut F) x) - lam x‖ ≤ (p : ℝ) ^ (-2 : ℤ)
 end Group
 
-def MomentVanishingWithoutRank : Prop :=
-  ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (φ : MulAut F) (χ : ℤ_[p]) (Q : Dist p F) (j : ℕ),
-    Continuous φ → ProP p F → χ ∈ U2 p →
-    (∀ V : Subgroup F, IsOpen (V : Set F) → HasAbelianisationCoordinates p V ∧ Heis p V ∧ HasCosetGrowthOrder p Q j V ∧
-      HasIntegralCharacterTransform p Q V ∧ IsCharacterEquivariant p φ χ Q V ∧ PowerNearlyFixesHoms p φ V) → (∀ g : F, Inv p Q fun x => g * x * g⁻¹) →
-    ∀ f : LocallyConstant F ℂ_[p], (∀ d ∈ EigenclassElements p φ, f d = 0) → Q f = 0
-
 def PresentationAbelianisationHeisenberg : Prop :=
   ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F],

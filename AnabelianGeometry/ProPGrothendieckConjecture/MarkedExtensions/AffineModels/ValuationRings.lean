@@ -264,9 +264,4 @@ theorem decompositionGroupResidueField_holds : DecompositionGroupResidueField :=
     rw [map_sub, hr d y (d • y) rfl]
     exact hd _ hy
 
-theorem exists_surjective_trivial_place_complex : ∃ (Ω₀ : Type) (_ : Field Ω₀) (π : (⊤ : ValuationSubring ℂ) →+* Ω₀), Function.Surjective π :=
-  haveI : IsAlgClosure ℝ ℂ := ⟨inferInstance, inferInstance⟩
-  have ⟨_, Ω₀, _, _, _, _, _, _, _, _, π, _, _, h, _⟩ := decompositionGroupResidueField_holds ℝ ℂ ⊤
-  ⟨Ω₀, _, π, h⟩
-
 end ProPGrothendieck.MarkedExtensions₂.M

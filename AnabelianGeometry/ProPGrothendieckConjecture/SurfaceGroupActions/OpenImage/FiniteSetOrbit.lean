@@ -64,22 +64,4 @@ theorem exists_finite_invariants_detecting_orbit (B : Finset K) : ∃ A : Finset
     obtain ⟨n, rfl⟩ := a z m
     simpa using congrArg (fun g : K[X] => g.coeff n) r
 end
-theorem openImage_M2 : OpenSubgroupCriterionThirdCase.CurveModelExists → M2 := by
-  intro md p _ Y k _ _ _ T fl em B
-  obtain ⟨A, a, b⟩ := exists_finite_invariants_detecting_orbit T.af (finiteOrbitsTranscendenceOne_holds k _ T.KK T.af T.lin).1 B
-  obtain ⟨C, h⟩ := md p Y k T fl em A fun z m => (tower_mem_fixedField_top_iff T z).2 (a z m)
-  refine ⟨C, fun s c => ?_⟩
-  obtain ⟨τ, κ, o1, o2, o3⟩ := h s c
-  obtain ⟨d, e⟩ := b τ o3
-  have mu : ∀ x y z, T.af x (T.af y z) = T.af (x * y) z := fun x y z => by
-    rw [map_mul]
-    rfl
-  refine ⟨T.af d⁻¹ * τ, MulAut.conj d⁻¹ * κ, fun x => ?_, fun q z => ?_, fun z m => ?_⟩
-  · show T.af d⁻¹ (τ _) = _
-    rw [o1, T.lin.1]
-  · show T.af d⁻¹ (τ _) = T.af (d⁻¹ * κ q * d⁻¹⁻¹) (T.af d⁻¹ (τ z))
-    rw [o2, mu, mu, inv_mul_cancel_right]
-  · show T.af d⁻¹ (τ _) = _
-    rw [e z m, mu, inv_mul_cancel, map_one]
-    rfl
 end ProPGrothendieck.OpenSubgroupCriterionFirstCase

@@ -44,9 +44,6 @@ theorem growthVectorBound_add (H : growthVectorHypotheses L r μ) {γ : CC} {v v
     have := classNormLe_add L H.hr (hv.2 k) (hv'.2 k)
     rwa [max_self] at this⟩
 
-theorem growthVectorBound_neg {γ : CC} {v : Fin R → LeafSeriesFractionField m CC} {K : ℝ} (hv : GrK L r μ γ v K) : GrK L r μ γ (-v) K :=
-  ⟨L.W1.neg_mem hv.1, fun k => by rw [pol_neg_right]; exact classNormLe_neg L (hv.2 k)⟩
-
 theorem growthVectorBound_of_mem_W0 (H : growthVectorHypotheses L r μ) (γ : CC) {v : Fin R → LeafSeriesFractionField m CC} (hv : v ∈ L.W0) (K : ℝ) : GrK L r μ γ v K :=
   ⟨H.le01 hv, fun _ => Bd_of_mem_W0 L (H.n0 _ v hv) _⟩
 

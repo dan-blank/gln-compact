@@ -10,17 +10,6 @@ variable {p : ℕ} [Fact p.Prime]
 open MvPowerSeries
 attribute [local irreducible] evZ
 
-theorem exists_open_subgroup_fixing_torsionPoint {d e R : ℕ} {act c up U T δ S lam} (hB : ClosedSurfaceClasses.IsFreeSenModuleWithJetCondition p d e R act c up U T δ S lam)
-    {ζ : Fin (d + 1 + e) → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) : ∃ H : Subgroup (padicInertiaSubgroup p), IsOpen (H : Set (padicInertiaSubgroup p)) ∧
-      H ≤ act.G ∧ ∀ σ ∈ H, ∀ f ∈ polydiscFunctionSubring p _, evZ p ζ (inertiaActionPowerSeriesHom act σ f) = σ • evZ p ζ f := by
-  obtain ⟨-, H0, H1, n1, c', hG, hA⟩ := hB
-  obtain ⟨t, u, hL⟩ := hA.2.2.2.2.1
-  obtain ⟨n, hn⟩ := id hζ
-  have hn1 : ∀ i, ζ i ^ p ^ (n + 1) = 1 := fun i => by rw [pow_succ, pow_mul, hn, one_pow]
-  obtain ⟨y, hy⟩ := hG.2.2.2.2.2 t u hL (n + 1) ζ hn1
-  obtain ⟨H, h1, h2, h3, -⟩ := hy 0
-  exact ⟨H, h1, h2, fun σ hσ f hf => by rw [← actA_eq_inertiaActionPowerSeriesHom]; exact evZ_act_eq_smul_of_matrix_congr_one (torsionTranslationRingHom_main p) hn1 (h3 σ hσ) f hf⟩
-
 variable (p) in
 theorem torsion_fibre_mod_values : FibreCoordinatesModuloSpanExist p := by
   intro hp d e R act c up U T δ S lam hB H0 hH0 hδ hd hst ζ hζ

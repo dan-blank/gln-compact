@@ -29,20 +29,6 @@ theorem exists_pow_conj_of_marking {n : ℕ} {x : Fin n → π.ker} (h : MkAll p
   have h3 := N.mul_mem h1 h2
   rwa [mul_assoc, inv_mul_cancel_left] at h3
 
-theorem marking_of_exists_pow_conj {n : ℕ} {x : Fin n → π.ker} (h : ∀ (e : E) (c : Fin n),
-    ∃ f : π.ker, PwA (x c) (chF π e) (f * MulAut.conjNormal e (x c) * f⁻¹)) : MkAll p π x := by
-  intro e c
-  obtain ⟨f, hf⟩ := h e c
-  refine ⟨f, fun N hN ho a ha => ?_⟩
-  have := N.quotient_finite_of_isOpen ho
-  let l : ℕ+ := ⟨N.index, Nat.pos_of_ne_zero Subgroup.index_ne_zero_of_finite⟩
-  obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot_padicAlgClosure p l
-  have h0 : x c ^ (l : ℕ) ∈ N := N.pow_index_mem _
-  unfold chF at hf
-  have h3 := N.mul_mem (profinitePow_iff_isLevelwisePow.1 hf N l hN ho h0)
-    (pow_mul_inv_pow_mem_of_modEq hN h0 (modEq_of_isPrimitiveRoot_pow_eq hζ ((profiniteCyclotomicChar_spec _ l ζ hζ.pow_eq_one).symm.trans (ha ζ hζ.pow_eq_one))))
-  rwa [mul_assoc, inv_mul_cancel_left] at h3
-
 omit [T2Space E] [TotallyDisconnectedSpace E] [CompactSpace π.ker] in
 theorem am_loc {B : Type} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [T2Space B]
     [TotallyDisconnectedSpace B] {pr : B →* Γ} [CompactSpace pr.ker] {i : pr.ker →* π.ker} {J : B →* E}
@@ -59,18 +45,6 @@ theorem am_loc {B : Type} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] 
   unfold chF at h3 ⊢
   rwa [hγ] at h3
 end
-
-theorem am_cnt {k n g : ℕ} {S : NodalGraphShape k n} (hS : S.IsStableConnectedWithLeg) (h : (∑ v : Fin (S.r + 1), S.gv v) + k = g + S.r) :
-    3 ≤ 2 * g + n := by
-  classical
-  have h1 : ∑ v : Fin (S.r + 1), S.nv v = 2 * k + n := by
-    have := Fintype.card_congr (Equiv.sigmaFiberEquiv S.vx)
-    rw [Fintype.card_sigma, Finset.sum_congr rfl fun v _ => (Fintype.card_congr (S.ev v)).symm] at this
-    simpa [mul_comm] using this
-  have h2 := Finset.sum_le_sum fun v (_ : v ∈ Finset.univ) => hS.2.1 v
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, h1] at h2
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2
-  omega
 
 end
 end AbsoluteGrothendieck.NodalCurveGraphOfGroups

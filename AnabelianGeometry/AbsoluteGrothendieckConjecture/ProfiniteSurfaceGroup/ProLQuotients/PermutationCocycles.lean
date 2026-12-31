@@ -46,8 +46,6 @@ variable {F X P : Type} [Group F] [MulAction F X] [Group P]
 
 def gr_rho : F →* Equiv.Perm X := MulAction.toPermHom F X
 
-theorem gr_rho_apply (f : F) (a : X) : gr_rho f a = f • a := rfl
-
 theorem gr_rho_inv (f : F) (a : X) : (gr_rho f)⁻¹ a = f⁻¹ • a := by
   rw [← map_inv]; rfl
 
@@ -63,9 +61,6 @@ def gr_hom (c : F → X → P) (hc : ∀ (f g : F) (a : X), c (f * g) a = c f a 
     refine SemidirectProduct.ext (funext fun a => ?_) (map_mul _ _ _)
     show c (f * g) a = c f a * c g ((gr_rho f)⁻¹ a)
     rw [hc, gr_rho_inv]
-
-theorem gr_hom_left (c : F → X → P) (hc : ∀ (f g : F) (a : X), c (f * g) a = c f a * c g (f⁻¹ • a)) (f : F) :
-    (gr_hom c hc f).left = c f := rfl
 
 theorem gr_hom_right (c : F → X → P) (hc : ∀ (f g : F) (a : X), c (f * g) a = c f a * c g (f⁻¹ • a)) (f : F) :
     (gr_hom c hc f).right = gr_rho f := rfl

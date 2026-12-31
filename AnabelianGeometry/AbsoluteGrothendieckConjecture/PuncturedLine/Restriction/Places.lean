@@ -35,9 +35,6 @@ theorem exists_geometric_conj_places_at_point {O O' : ValuationSubring Ω} {a : 
   obtain rfl : a1 = a2 := (algebraMap (AA K Ω) Ω).injective (ha1.trans ha2.symm)
   exact exists_geometric_conj_of_comap_eq (congrArg Subtype.val (place_eq_of_ord_xm_pos hpos hpos'))
 
-theorem exists_geometric_conj_places_at_infinity {O O' : ValuationSubring Ω} (h : AtI K O) (h' : AtI K O') :
-    ∃ g ∈ Geo K Ω, ∀ z : Ω, z ∈ O ↔ g z ∈ O' := exists_geometric_conj_of_comap_eq (congrArg Subtype.val (placeAtInfty_eq h h'))
-
 omit [CharZero K] [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] in
 theorem inertia_conj_geometric {O O' : ValuationSubring Ω} {g γ : Ω ≃ₐ[RatFunc K] Ω} (hg : g ∈ Geo K Ω)
     (h : ∀ z : Ω, z ∈ O ↔ g z ∈ O') (hγ : Ine K O γ) : Ine K O' (g * γ * g⁻¹) := by
@@ -45,26 +42,6 @@ theorem inertia_conj_geometric {O O' : ValuationSubring Ω} {g γ : Ω ≃ₐ[Ra
   have e1 := h (g⁻¹ z)
   rw [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply] at e1
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, ← e1, hγ.2, h]
-
-theorem place_at_infinity_or_at_point {O : ValuationSubring Ω} (hK : ∀ c : K, algebraMap K Ω c ∈ O) (hO : O ≠ ⊤) :
-    AtI K O ∨ ∃ a : Ω, IsPlaceOverPoint K O a := by
-  by_cases hX : algebraMap (RatFunc K) Ω RatFunc.X ∈ O
-  swap
-  · exact Or.inl ⟨hK, hX⟩
-  have hne : O.comap (algebraMap (RatFunc (AA K Ω)) Ω) ≠ ⊤ := fun htop => hO (by
-    have := IsAlgClosure.isAlgebraic (R := RatFunc (AA K Ω)) (K := Ω)
-    refine top_unique fun z _ => ?_
-    exact ge_int_mem (K := RatFunc (AA K Ω)) (fun f => by rw [← ValuationSubring.mem_comap, htop]; trivial)
-      (Algebra.IsIntegral.isIntegral z))
-  have h0 : 0 ≤ FunctionFieldAdelesRiemannRoch.ord (pl O hK hne) (RatFunc.X : RatFunc (AA K Ω)) := by
-    rw [← FunctionFieldAdelesRiemannRoch.mem_iff_ord]
-    show algebraMap (RatFunc (AA K Ω)) Ω RatFunc.X ∈ O
-    rw [ge_phi_X]; exact hX
-  obtain ⟨c, hc⟩ := FunctionFieldAdelesRiemannRoch.in_value _ h0
-  have hinv := ((FunctionFieldAdelesRiemannRoch.in_one_le_iff _ (xm_ne_zero c)).1 hc).2
-  refine Or.inr ⟨algebraMap (AA K Ω) Ω c, mem_algebraicClosure_iff.1 c.2, hK, ?_⟩
-  rw [← algebraMap_xm_eq_X_sub, ValuationSubring.mem_nonunits_iff, FunctionFieldAdelesRiemannRoch.valuation_lt_one_iff_inv_not_mem₃ O ((_root_.map_ne_zero _).2 (xm_ne_zero _)), ← map_inv₀]
-  exact hinv
 
 theorem exists_ratFunc_of_geometric_fixed {z : Ω} (h : ∀ γ ∈ Geo K Ω, γ z = z) : ∃ f : RatFunc (AA K Ω), algebraMap (RatFunc (AA K Ω)) Ω f = z := by
   have := ge_gal (K := K) (Ω := Ω)

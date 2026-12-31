@@ -17,11 +17,6 @@ open scoped Classical in
 def corestrictionHom (U W : Subgroup F) [Fintype (U ⧸ W.subgroupOf U)] (m : F → ℂ_[p]) (x : U) : ℂ_[p] :=
   ∑ q : U ⧸ W.subgroupOf U, m ((q.out⁻¹ * x * (x⁻¹ • q).out : U) : F)
 
-theorem isContinuousComplexPadicHomOn_map_one (hm : IsContinuousComplexPadicHomOn p W m) : m 1 = 0 := by
-  have := hm.2 1 W.one_mem 1 W.one_mem
-  rw [mul_one] at this
-  linear_combination -this
-
 theorem corestrictionHom_mul [Fintype (U ⧸ W.subgroupOf U)] (hm : IsContinuousComplexPadicHomOn p W m) (x y : U) :
     corestrictionHom p U W m (x * y) = corestrictionHom p U W m x + corestrictionHom p U W m y := by
   classical

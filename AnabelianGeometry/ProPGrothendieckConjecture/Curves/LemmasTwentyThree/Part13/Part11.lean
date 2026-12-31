@@ -8,15 +8,6 @@ open ProPGrothendieck.CurveTowers.T.L (ResidueDisc₂ IsDiscParameter₂ PlaceLi
 open AbsoluteGrothendieck.L0 (Qb)
 variable {p : ℕ} [hp : Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] {w : AbsoluteValue F ℝ} {D D' : Derivation (Qb p) F F} {L : IntermediateField (Qb p) F}
   (na : IsNonarchimedean w) (vc : ∀ c : Qb p, w (algebraMap _ F c) = ‖c‖)
-include na in
-theorem c1_e1 {y z : F} (h : w (y - z) < 1) (hy : w y = 1) : w z = 1 := by
-  refine le_antisymm ?_ (not_lt.1 fun l => ?_)
-  · have := s0_sub na y (y - z)
-    rw [sub_sub_cancel] at this
-    exact this.trans (max_le hy.le h.le)
-  · have := na (y - z) z
-    rw [sub_add_cancel, hy] at this
-    exact this.not_gt (max_lt h l)
 include vc in
 theorem c1_wp : w (p : F) < 1 := by
   rw [← map_natCast (algebraMap (Qb p) F), vc]

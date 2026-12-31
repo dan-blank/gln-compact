@@ -193,12 +193,5 @@ theorem cj : PlaceExtensionsConjugate := fun F Ω _ _ _ _ _ V W =>
   have : IsGalois F Ω := {}
   ⟨exists_algEquiv_conj_valuationSubring_of_comap_eq₂ V W, valuation_map_eq_of_stabilizes₂ V⟩
 
-theorem trivialPlace_algebraicClosure_rat_example : ∃ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ x,
-    g x ∈ (⊤ : ValuationSubring (AlgebraicClosure ℚ)) ↔
-      x ∈ (⊤ : ValuationSubring (AlgebraicClosure ℚ)) :=
-  haveI : IsAlgClosure ℚ (AlgebraicClosure ℚ) := by
-    convert AlgebraicClosure.instIsAlgClosure ℚ <;> rfl
-  (cj ℚ (AlgebraicClosure ℚ) ⊤ ⊤).1 rfl
-
 end FinitelyGeneratedFields
 end ProPGrothendieck

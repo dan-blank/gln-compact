@@ -198,20 +198,6 @@ theorem IsUniformization.surjective (h : IsUniformization A Ω j) : Function.Sur
   exact ⟨P.symm (N⁻¹ *ᵥ x), by rw [hj, ← hP, P.apply_symm_apply, mulVec_mulVec,
     mul_nonsing_inv _ (Ne.isUnit N0), one_mulVec]⟩
 
-theorem exists_isUniformization (A : Variety K) (e : AlgNumbers →+* ℂ)
-    (h : varietyDimension A = g) :
-    ∃ (Ω : _) (j : RealVector (Fin g) →+ ComplexPoints A e), IsUniformization A Ω j := by
-  subst h
-  obtain ⟨c⟩ := nonempty_expChart K A
-  obtain ⟨u, hu⟩ := c.exp (e.comp (algebraMap K AlgNumbers))
-  have k := exp_ker_isLattice _ _ _ _ _ _ hu
-  obtain ⟨H, h1, h2⟩ := exists_riemannForm hu k
-  obtain ⟨Ω, N, m, -, s, n0, m0, k1, k2, -⟩ := Conjugate.exists_periodMatrix_of_riemann_form k h1 h2
-  obtain ⟨P, hP⟩ := s.exists_continuousLinearEquiv_periodMap
-  rw [← hP] at k1 k2
-  exact ⟨Ω, (u.comp N.mulVecLin.toAddMonoidHom).comp P.toLinearEquiv.toAddMonoidHom, rfl, s,
-    ⟨k1, m, m0, k2⟩, _, c.t, u, N, hu, n0, fun a => by rw [← hP]; rfl⟩
-
 end Abc.AbelianVariety.Torus
 
 end

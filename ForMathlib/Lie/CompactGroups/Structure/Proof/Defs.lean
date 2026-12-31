@@ -26,11 +26,4 @@ structure IsCenterlessProjection (br : L →L[ℝ] L →L[ℝ] L) (P : L →L[�
   closed : ∀ x y, P (br (P x) (P y)) = br (P x) (P y)
   center : ∀ z, P z = z → (∀ y, br z (P y) = 0) → z = 0
 
-structure IsAdjointAction {Γ : Type*} [Group Γ] [TopologicalSpace Γ] (br : L →L[ℝ] L →L[ℝ] L) (a : Γ →* (L →L[ℝ] L)) :
-    Prop where
-  continuous : Continuous a
-  adjoint : ∀ g x y, ⟪a g x, y⟫ = ⟪x, a g⁻¹ y⟫
-  map : ∀ g x y, a g (br x y) = br (a g x) (a g y)
-  curve : ∀ n, ∃ u : ℝ → Γ, u 0 = 1 ∧ HasDerivAt (fun t => a (u t)) (br n) 0 ∧ HasDerivAt (fun t => a (u t)⁻¹) (-br n) 0
-
 end Science.CompactGroups

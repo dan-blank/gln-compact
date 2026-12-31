@@ -370,15 +370,6 @@ namespace AbsoluteGrothendieck.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : AbsoluteGrothendieck.SmoothCurveNoNode.FinitelyRamifiedTower A) (f : ArithSemidirectProduct₂ A)
-theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.eq_inl_conjSubgroupEquiv_symm_left (e : omE T.toPre0 f) (he : (e : ArithSemidirectProduct₂ A).right = 1) :
-    (e : ArithSemidirectProduct₂ A) = SemidirectProduct.inl (omK A f (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct₂ A).left) := by
-  have k1 : (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct₂ A).right = 1 := by rw [conjSubgroupEquiv_symm]; simp [he]
-  have k2 : (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct₂ A) =
-      SemidirectProduct.inl (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct₂ A).left :=
-    SemidirectProduct.ext rfl (by rw [k1]; rfl)
-  rw [← conj_inl_eq_inl_kernelConj, ← k2, conjSubgroupEquiv_symm]
-  group
-
 def _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.conjPretower : AbsoluteGrothendieck.SmoothCurveNoNode.FinitelyRamifiedTower A where
   toPre0 := conjBarePretower T.toPre0 f
   ram := AbsoluteGrothendieck.SmoothCurveNoNode.R.conjSubgroupAction_ramification T f
@@ -497,10 +488,6 @@ namespace AbsoluteGrothendieck.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-section
-variable {k R K : Type} [Field k] [Field R] [Field K] [Algebra k R] [Algebra R K] [Algebra k K] [IsScalarTower k R K]
-  (M : IntermediateField R K) {m : ℕ}
-end
 variable {X : Ctx p} {A : Arith X}
 theorem _root_.AbsoluteGrothendieck.SmoothCurveNoNode.R.exists_form_with_residues (hH : EtaExistsUnique p) (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) (hP : Pnt_Cut p) (hDe : AbsoluteGrothendieck.SmoothCurveNoNode.R.DeltaOfPadicIntHom p) (T : AbsoluteGrothendieck.SmoothCurveNoNode.FinitelyRamifiedTower A)
     {V : Subgroup X.F} [FiniteDimensional (RatFunc (Qb p)) (T.M V)] (hV : IsOpen (V : Set X.F)) {R : ℕ}

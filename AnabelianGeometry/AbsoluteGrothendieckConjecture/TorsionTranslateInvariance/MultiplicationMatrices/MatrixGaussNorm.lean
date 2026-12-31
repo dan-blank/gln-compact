@@ -72,8 +72,6 @@ theorem matrixBound_list_prod_sub {h : ℕ} (hr : 0 ≤ r) (hδ : 0 ≤ δ) (A A
       (ih (fun i => A i.succ) (fun i => A' i.succ) (fun i => hA i.succ) (fun i => hA' i.succ) (fun i => hd i.succ))
     simpa using matrixBound_list_prod hr (fun _ => (1 : ℝ)) (fun _ => zero_le_one) (fun i => A i.succ) (fun i => hA i.succ)
 
-theorem mc_add (hr : 0 ≤ r) (h : MatrixConvergesOn r m) (h' : MatrixConvergesOn r m') : MatrixConvergesOn r (m + m') :=
-  fun a b => conv_add hr (h a b) (h' a b)
 theorem mc_sub (hr : 0 ≤ r) (h : MatrixConvergesOn r m) (h' : MatrixConvergesOn r m') : MatrixConvergesOn r (m - m') :=
   fun a b => conv_sub hr (h a b) (h' a b)
 theorem mc_mul (hr : 0 ≤ r) (h : MatrixConvergesOn r m) (h' : MatrixConvergesOn r m') : MatrixConvergesOn r (m * m') := fun a b => by

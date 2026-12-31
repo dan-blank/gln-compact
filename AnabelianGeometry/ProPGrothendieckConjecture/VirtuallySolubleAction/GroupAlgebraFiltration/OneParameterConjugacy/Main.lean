@@ -128,5 +128,4 @@ theorem tangentIntegration_holds : TangentIntegration₂ := by
   refine ⟨b, t.valuation, p ^ t.valuation + (PadicInt.unitCoeff t0)⁻¹.1 • j, by rw [add_sub_cancel_left]; exact J.smul_mem _ jm, φi ?_⟩
   rw [map_mul, map_mul, this, smul_mul_assoc, mul_smul_comm, ← hκ, ← κφ]
   exact congrArg _ w2
-theorem tangentIntegration : TangentIntegration₂ := tangentIntegration_holds
 end ProPGrothendieck.VirtuallySolubleAction

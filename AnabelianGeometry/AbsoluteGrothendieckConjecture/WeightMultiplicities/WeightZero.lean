@@ -13,6 +13,4 @@ theorem analyticVanishingPositiveMeasure_holds : ZerosStatement p :=
 
 theorem weightTheoremNoStableClass_holds : WeightTheoremNoStableClass p := Top.u0w_of p (analyticVanishingPositiveMeasure_holds p)
 
-theorem oneRelatorIsSurfaceGroup_holds : NondegenerateOneRelatorIsSurfaceGroup p := Top.oneRelator_is_surfaceGroup p
-
 end AbsoluteGrothendieck.SenWeightsSurfaceGroups

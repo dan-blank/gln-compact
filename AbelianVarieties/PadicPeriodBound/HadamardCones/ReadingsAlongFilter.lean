@@ -19,13 +19,6 @@ theorem comp {Z' : V → Type*} [∀ v, MetricSpace (Z' v)] [∀ v, Hadamard (Z'
 theorem mono (h : Rdg l K q) {l' : Filter V} (e : l' ≤ l) : Rdg l' K q := ⟨h.closed, h.cn, e h.sh, fun x a y b => e (h.iso x a y b)⟩
 theorem box (h : Rdg l K q) (a : x ∈ K) (b : y ∈ K) : ∀ᶠ v in l, q v (x ⊞₂ y) = q v x ⊞₂ q v y ∧ ip (q v x) (q v y) = ip x y := (h.sh.and (h.iso x a y b)).mono fun _ k =>
   ⟨map_box k.1.1 k.1.smul k.2, by rw [ip, ip, k.2, k.1.2, k.1.2]⟩
-theorem sum (h : Rdg l K q) {s : ℕ → X} {n : ℕ} (m : ∀ i < n, s i ∈ K) : ∀ᶠ v in l, q v (boxSum s n) = boxSum (fun i => q v (s i)) n := by
-  induction n with
-  | zero => exact h.sh.mono fun _ k => k.zero
-  | succ n ih =>
-    have m' := fun i (l : i < n) => m i (l.trans n.lt_succ_self)
-    filter_upwards [ih m', h.box (h.cn.boxSum m') (m n n.lt_succ_self)] with v a b
-    simp only [boxSum]; rw [b.1, a]
 theorem eq (h : Rdg l K q) (a : x ∈ K) (b : y ∈ K) (e : ∃ᶠ v in l, q v x = q v y) : x = y := by
   obtain ⟨v, c, d⟩ := (e.and_eventually (h.iso x a y b)).exists
   rw [c, dist_self] at d; exact dist_eq_zero.1 d.symm
@@ -36,15 +29,6 @@ theorem track (h : Rdg l K q) {T : ∀ v, Set (Z v)} (t : ∀ᶠ v in l, IsClose
     exact a.1.mem_of_tendsto ((b.1.continuous.tendsto x).comp k) (.of_forall c)⟩, fun x a y b s hs => ⟨h.cn.geodesically_convex x a.1 y b.1 s hs, by
     filter_upwards [t, h.sh, h.iso x a.1 y b.1, a.2, b.2] with v c d e f g
     rw [map_geo d.1 e hs]; exact c.2 _ f _ g s hs⟩⟩
-theorem track₂ {Z' : V → Type*} [∀ v, MetricSpace (Z' v)] [∀ v, Hadamard (Z' v)] [∀ v, HCone (Z' v)] {q' : ∀ v, Y → Z' v}
-    (h : Rdg l K q) (h' : Rdg l C q') {T : ∀ v, Set (Z v × Z' v)} (t : ∀ᶠ v in l, CC₂ (T v)) :
-    CC₂ {p : X × Y | p.1 ∈ K ∧ p.2 ∈ C ∧ ∀ᶠ v in l, (q v p.1, q' v p.2) ∈ T v} := ⟨isSeqClosed_iff_isClosed.1 fun s x m k =>
-  ⟨h.closed.mem_of_tendsto k.fst_nhds (.of_forall fun n => (m n).1), h'.closed.mem_of_tendsto k.snd_nhds (.of_forall fun n => (m n).2.1), by
-    filter_upwards [t, h.sh, h'.sh, eventually_countable_forall.2 fun n => (m n).2.2] with v a b b' c
-    exact a.1.mem_of_tendsto (((b.1.continuous.tendsto _).comp k.fst_nhds).prodMk_nhds ((b'.1.continuous.tendsto _).comp k.snd_nhds))
-      (.of_forall c)⟩, fun x a y b s hs => ⟨h.cn.geodesically_convex _ a.1 _ b.1 s hs, h'.cn.geodesically_convex _ a.2.1 _ b.2.1 s hs, by
-    filter_upwards [t, h.sh, h'.sh, h.iso _ a.1 _ b.1, h'.iso _ a.2.1 _ b.2.1, a.2.2, b.2.2] with v c d d' e e' f g
-    rw [map_geo d.1 e hs, map_geo d'.1 e' hs]; exact c.2 _ f _ g s hs⟩⟩
 theorem av (h : Rdg l K q) {E' : ∀ v, IsometryFamily (Z v)} (o : E.orb x ⊆ K)
     (e : ∀ σ ∈ E.S, ∀ᶠ v in l, ∃ σ' ∈ (E' v).S, ∀ z, q v (σ z) = σ' (q v z)) :
     ∀ᶠ v in l, q v (E.av x) ∈ (E' v).Fix → (E' v).av (q v x) = q v (E.av x) := by
@@ -69,15 +53,6 @@ theorem lim (h : Rdg l K q) {s : ℕ → X} (m : ∀ J, s J ∈ K) {k : ∀ v, Z
   refine ⟨x, h.closed.mem_of_tendsto hx (.of_forall m), hx, ?_⟩
   filter_upwards [h.sh, eventually_countable_forall.2 d] with v a b
   exact dist_le_zero.1 (le_of_tendsto_of_tendsto' (((a.1.continuous.tendsto x).comp hx).dist tendsto_const_nhds) t b)
-theorem pass (h : Rdg l K q) (h' : Rdg l C q') {C' : Set Y} (c : IsClosedConvex C') (s : C' ⊆ C) :
-    IsClosedConvex {x | x ∈ K ∧ ∃ y ∈ C', ∀ᶠ v in l, q' v y = q v x} := ⟨isSeqClosed_iff_isClosed.1 fun u x m k => by
-  choose m y a b using m
-  obtain ⟨z, -, t, e⟩ := h'.lim (k := fun v => q v x) (fun n => s (a n)) (tendsto_iff_dist_tendsto_zero.1 k) fun n =>
-    ((b n).and h.sh).mono fun v d => by simpa [d.1] using d.2.1.dist_le_mul (u n) x
-  exact ⟨h.closed.mem_of_tendsto k (.of_forall m), z, c.1.mem_of_tendsto t (.of_forall a), e⟩,
-  fun x ⟨a, y, m, e⟩ x' ⟨a', y', m', e'⟩ t ht => ⟨h.cn.geodesically_convex x a x' a' t ht, _, c.2 y m y' m' t ht, by
-    filter_upwards [h.sh, h'.sh, h.iso x a x' a', h'.iso y (s m) y' (s m'), e, e'] with v d d' i i' f f'
-    rw [map_geo d.1 i ht, map_geo d'.1 i' ht, f, f']⟩⟩
 end Rdg
 
 end HadamardCones

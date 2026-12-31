@@ -20,10 +20,6 @@ theorem isFixedAtHomLevel_sub {H : Subgroup (padicInertiaSubgroup p)} {g : padic
 theorem isFixedAtHomLevel_one {H : Subgroup (padicInertiaSubgroup p)} {g : padicInertiaSubgroup p → ℤ_[p]} {m : ℕ} :
     isFixedAtHomLevel H g m 1 := fun τ _ _ => inertia_smul_one_padicComplex τ
 
-theorem isFixedAtHomLevel_mono {H : Subgroup (padicInertiaSubgroup p)} {g : padicInertiaSubgroup p → ℤ_[p]} {m : ℕ} {a : ℂ_[p]}
-    (ha : isFixedAtHomLevel H g m a) : isFixedAtHomLevel H g (m + 1) a :=
-  fun τ hτ hd => ha τ hτ (dvd_trans (pow_dvd_pow _ (Nat.le_succ m)) hd)
-
 section Lev
 
 variable {H : Subgroup (padicInertiaSubgroup p)} {g : padicInertiaSubgroup p → ℤ_[p]}

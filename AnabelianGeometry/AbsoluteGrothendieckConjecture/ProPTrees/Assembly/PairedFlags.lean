@@ -31,16 +31,6 @@ theorem exists_cyc_eq_cyc_conj_of_paired (h : Paired z D o t a a' nv y) (v : Fin
   congr 1
   group
 
-theorem sum_eq_two_mul_of_paired (h : Paired z D o t a a' nv y) : ∑ v, nv v = 2 * k := by
-  classical
-  have h1 : ∀ v, nv v = Fintype.card {f : Fin k × Bool // cond f.2 (t f.1) (o f.1) = v} := by
-    intro v
-    obtain ⟨φ, -⟩ := h v
-    rw [← Fintype.card_congr φ, Fintype.card_fin]
-  rw [Finset.sum_congr rfl fun v _ => h1 v, ← Fintype.card_sigma,
-    Fintype.card_congr (Equiv.sigmaFiberEquiv fun f : Fin k × Bool => cond f.2 (t f.1) (o f.1))]
-  simp [mul_comm]
-
 theorem graphOf_of_paired {n : ℕ} {x : Fin n → F} {gv : Fin r → ℕ} {α β : ∀ v, Fin (gv v) → D v}
     (h : Paired z D o t a a' nv y) (h1 : ∀ v, IsClosed (D v : Set F) ∧ MarkSys p (α v) (β v) (y v))
     (h2 : ∀ b, ∃ s, z s = x b)
@@ -62,24 +52,5 @@ theorem actsOnReducedProPTree_of_existsTreeNoPartCoboundary (hTD : ExistsTreeNoP
   exact ⟨V, _, inferInstance, inferInstance, inferInstance, _, inferInstance, o, t, hT, hRd, R, r, ωs, xs,
     hRe, hV hp F g a b k c V o t H hk hT hRd hN R r ωs xs hRe⟩
 
-theorem treeStabilisersFree_of_actsOnReducedProPTree (hK : ActsOnReducedProPTree p) (hC : ConnectednessViaSurjection p) : TreeStabilisersFree p := by
-  intro hp F _ _ _ _ _ _ g a b k c H hk
-  obtain ⟨V, _, _, _, _, _, _, o, t, hT, -, R, r, ωs, xs, hRe, gv, nv, α, β, y, hM, hc⟩ :=
-    hK hp F g a b k c H hk
-  have hP : Paired c (fun ω => stabilizer F (r ω)) (fun s => ωs (s, false)) (fun s => ωs (s, true))
-      (fun s => xs (s, false)) (fun s => xs (s, true)) nv y := by
-    intro v
-    obtain ⟨φ, hφ⟩ := (hM v).2
-    refine ⟨φ.trans (Equiv.subtypeEquivRight fun f => by rw [cond_flag_snd_eq]), fun e => ?_⟩
-    obtain ⟨u, hu, he⟩ := hφ e
-    refine ⟨u, hu, ?_⟩
-    rw [he, cond_flag_snd_eq xs]
-    rfl
-  refine ⟨R, _, _, _, _, _, gv, nv, α, β, y, graphOf_of_paired p hP (fun v => ⟨?_, (hM v).1⟩) (fun b => b.elim0) ?_,
-    sum_eq_two_mul_of_paired hP, hc⟩
-  · exact isClosed_eq (continuous_id.smul continuous_const) continuous_const
-  · intro bb h1 h2 h3
-    exact hC F k c V o t hT R r ωs xs hRe F (MonoidHom.id F) continuous_id Function.surjective_id bb h1
-      h2 h3
 end
 end AbsoluteGrothendieck.ProPTreeDecomposition.Top

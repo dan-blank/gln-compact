@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.SupportOnEigenvectors.FromPresentations
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.Statements.GroupEigenforms
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.Statements.PrincipalUnits
 
 namespace AbsoluteGrothendieck.SecondMomentDistributions.MM
@@ -12,26 +11,11 @@ variable (p : ℕ) [Fact p.Prime]
 section Group
 variable {F : Type} [Group F] [TopologicalSpace F]
 
-def hasTwoEigenformsAt (φ : MulAut F) (V : Subgroup F) (z : F) : Prop :=
-  ∃ (j : ℕ) (lam lam' : F → ℤ_[p]) (u u' : ℤ_[p]), Keeps (φ ^ p ^ j : MulAut F) V ∧
-    IsHom p V lam ∧ IsHom p V lam' ∧ (∀ x ∈ V, lam ((φ ^ p ^ j : MulAut F) x) = u * lam x) ∧
-    (∀ x ∈ V, lam' ((φ ^ p ^ j : MulAut F) x) = u' * lam' x) ∧ u ∈ U2 p ∧ u' ∈ U2 p ∧
-    u ≠ u' ∧ lam z ≠ 0 ∧ lam' z ≠ 0
-
 theorem keeps_pow_of_keeps {V : Subgroup F} {T : MulAut F} (h : Keeps T V) (m : ℕ) :
     Keeps (T ^ m) V := by
   induction m with
   | zero => intro x; simp
   | succ m ih => intro x; rw [pow_succ, MulAut.mul_apply, ih, h]
-
-theorem eigenform_pow_of_keeps {V : Subgroup F} {T : MulAut F} (hK : Keeps T V) {lam : F → ℤ_[p]}
-    {u : ℤ_[p]} (h : ∀ x ∈ V, lam (T x) = u * lam x) (m : ℕ) :
-    ∀ x ∈ V, lam ((T ^ m) x) = u ^ m * lam x := by
-  induction m with
-  | zero => intro x _; simp
-  | succ m ih =>
-    intro x hx
-    rw [pow_succ, MulAut.mul_apply, ih _ ((hK x).mpr hx), h x hx]; ring
 
 theorem isHom_mono₂ {V V' : Subgroup F} {lam : F → ℤ_[p]} (h : IsHom p V lam)
     (hVV : V' ≤ V) : IsHom p V' lam :=
@@ -39,86 +23,8 @@ theorem isHom_mono₂ {V V' : Subgroup F} {lam : F → ℤ_[p]} (h : IsHom p V l
 
 end Group
 
-theorem U2_mul {a b : ℤ_[p]} (ha : a ∈ U2 p) (hb : b ∈ U2 p) : a * b ∈ U2 p := by
-  show ‖a * b - 1‖ ≤ _
-  have : a * b - 1 = a * (b - 1) + (a - 1) := by ring
-  rw [this]
-  refine (PadicInt.nonarchimedean _ _).trans (max_le ?_ ha)
-  rw [norm_mul]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans hb
-
-theorem principalUnits_pow_mem {a : ℤ_[p]} (ha : a ∈ U2 p) (m : ℕ) : a ^ m ∈ U2 p := by
-  induction m with
-  | zero =>
-    show ‖a ^ 0 - 1‖ ≤ (p : ℝ) ^ (-2 : ℤ)
-    rw [pow_zero, sub_self, norm_zero]; positivity
-  | succ m ih => rw [pow_succ]; exact U2_mul p ih ha
-
-theorem U2_pow_inj (hU1 : U1_Cut p) {a b : ℤ_[p]} (ha : a ∈ U2 p) (hb : b ∈ U2 p) (m : ℕ)
-    (h : a ^ m = b ^ m) (hm : m ≠ 0) : a = b := by
-  have hb1 : ‖b‖ = 1 := by
-    refine le_antisymm (PadicInt.norm_le_one _) ?_
-    have h1 := PadicInt.nonarchimedean b (-(b - 1))
-    rw [show b + -(b - 1) = 1 by ring, norm_one, norm_neg] at h1
-    have h2 : ‖b - 1‖ < 1 := lt_of_le_of_lt hb (zpow_lt_one_of_neg₀
-      (by exact_mod_cast (Fact.out : p.Prime).one_lt) (by norm_num))
-    rcases le_max_iff.mp h1 with h3 | h3
-    · exact h3
-    · linarith
-  obtain ⟨v, hv⟩ := (PadicInt.isUnit_iff.mpr hb1).exists_left_inv
-  set w := a * v with hw
-  have hw1 : w ∈ U2 p := by
-    show ‖w - 1‖ ≤ _
-    have : w - 1 = ((a - 1) + -(b - 1)) * v := by
-      rw [hw]; linear_combination hv
-    rw [this, norm_mul]
-    refine (mul_le_of_le_one_right (norm_nonneg _) (PadicInt.norm_le_one _)).trans ?_
-    refine (PadicInt.nonarchimedean _ _).trans (max_le ha ?_)
-    rw [norm_neg]; exact hb
-  have hwm : w ^ m = 1 := by
-    rw [hw, mul_pow, h, ← mul_pow, mul_comm, hv, one_pow]
-  have := hU1 w hw1 m
-  rw [hwm, sub_self, norm_zero] at this
-  have hm' : ‖(m : ℤ_[p])‖ ≠ 0 := by
-    rw [norm_ne_zero_iff]; exact_mod_cast hm
-  have hw0 : ‖w - 1‖ = 0 := by
-    rcases mul_eq_zero.mp this.symm with h4 | h4
-    · exact absurd h4 hm'
-    · exact h4
-  rw [norm_eq_zero, sub_eq_zero] at hw0
-  calc a = a * (v * b) := by rw [hv, mul_one]
-    _ = w * b := by rw [hw]; ring
-    _ = b := by rw [hw0, one_mul]
-
 section Group
 variable {F : Type} [Group F] [TopologicalSpace F]
-
-theorem hasTwoEigenformsAt_of_le (hU1 : U1_Cut p) {φ : MulAut F} {V V' : Subgroup F} {z : F}
-    (h : hasTwoEigenformsAt p φ V z) (hVV : V' ≤ V) (c : ℕ) (hc : Keeps (φ ^ p ^ c : MulAut F) V') :
-    hasTwoEigenformsAt p φ V' z := by
-  obtain ⟨j, lam, lam', u, u', hK, hl, hl', he, he', hu, hu', hne, hz, hz'⟩ := h
-  have hpow : (φ ^ p ^ (j + c) : MulAut F) = (φ ^ p ^ j) ^ (p ^ c) := by
-    rw [← pow_mul, pow_add]
-  have hpow' : (φ ^ p ^ (j + c) : MulAut F) = (φ ^ p ^ c) ^ (p ^ j) := by
-    rw [← pow_mul, pow_add, mul_comm]
-  refine ⟨j + c, lam, lam', u ^ p ^ c, u' ^ p ^ c, ?_, isHom_mono₂ p hl hVV,
-    isHom_mono₂ p hl' hVV, ?_, ?_, principalUnits_pow_mem p hu _, principalUnits_pow_mem p hu' _, ?_, hz, hz'⟩
-  · rw [hpow']; exact keeps_pow_of_keeps hc _
-  · intro x hx; rw [hpow]; exact eigenform_pow_of_keeps p hK he _ x (hVV hx)
-  · intro x hx; rw [hpow]; exact eigenform_pow_of_keeps p hK he' _ x (hVV hx)
-  · intro h
-    exact hne (U2_pow_inj p hU1 hu hu' _ h (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
-
-theorem two_open {φ : MulAut F} {V : Subgroup F} {d : F} (h : hasTwoEigenformsAt p φ V d)
-    (hV : IsOpen (V : Set F)) (hd : d ∈ V) :
-    ∃ O : Set F, IsOpen O ∧ d ∈ O ∧ O ⊆ V ∧ ∀ z ∈ O, hasTwoEigenformsAt p φ V z := by
-  obtain ⟨j, lam, lam', u, u', hK, hl, hl', he, he', hu, hu', hne, hz, hz'⟩ := h
-  refine ⟨((V : Set F) ∩ lam ⁻¹' {0}ᶜ) ∩ lam' ⁻¹' {0}ᶜ, ?_, ⟨⟨hd, hz⟩, hz'⟩,
-    fun x hx => hx.1.1, fun x hx => ⟨j, lam, lam', u, u', hK, hl, hl', he, he', hu, hu', hne,
-      hx.1.2, hx.2⟩⟩
-  have h1 : IsOpen ((V : Set F) ∩ lam ⁻¹' {0}ᶜ) :=
-    hl.1.isOpen_inter_preimage hV isOpen_compl_singleton
-  exact (hl'.1.mono Set.inter_subset_left).isOpen_inter_preimage h1 isOpen_compl_singleton
 
 theorem levelSubgroup_anti {V : Subgroup F} {a n : ℕ} (han : a ≤ n) : NN p n V ⊆ NN p a V := by
   intro y hy

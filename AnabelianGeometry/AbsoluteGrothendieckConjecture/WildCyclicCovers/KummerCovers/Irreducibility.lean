@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WildCyclicCovers.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WildCyclicCovers.Defs
 
 namespace AbsoluteGrothendieck.WildCyclicCovers.Cy
 open Polynomial

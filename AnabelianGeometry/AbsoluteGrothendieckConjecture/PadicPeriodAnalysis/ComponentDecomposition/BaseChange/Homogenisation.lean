@@ -76,17 +76,6 @@ theorem exists_C_mul_X_pow_mem_lieCoordPolySubring (S : W4Base p Cp G) (C1 : Sub
         (C x * X 0 ^ Dx) * (C y * X 0 ^ (Dy + k)) by rw [map_mul]; ring]
     exact mul_mem (hDx Dx le_rfl) (hDy (Dy + k) (Nat.le_add_right _ _))
 
-theorem eq_sum_monomial (S : W4Base p Cp G) (g : S.PS) (N : Finset (Fin S.g →₀ ℕ))
-    (hg : ∀ I ∉ N, coeff I g = 0) : g = ∑ I ∈ N, monomial I (coeff I g) := by
-  classical
-  ext J
-  rw [map_sum]
-  simp only [coeff_monomial]
-  rw [Finset.sum_ite_eq]
-  split_ifs with h
-  · rfl
-  · exact hg J h
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.Lift

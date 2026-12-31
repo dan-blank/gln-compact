@@ -24,9 +24,6 @@ theorem onL_add (f g : padicComplexPowerSeries p h) : onL io β (f + g) = onL io
 theorem onL_sub (f g : padicComplexPowerSeries p h) : onL io β (f - g) = onL io β f - onL io β g := by
   simp only [← leafRestrictionRingHom_apply, map_sub]
 
-theorem onL_neg (f : padicComplexPowerSeries p h) : onL io β (-f) = -onL io β f := by
-  simp only [← leafRestrictionRingHom_apply, map_neg]
-
 theorem onL_mul (f g : padicComplexPowerSeries p h) : onL io β (f * g) = onL io β f * onL io β g := by
   simp only [← leafRestrictionRingHom_apply, map_mul]
 
@@ -43,10 +40,6 @@ theorem onL_sum {ι : Type} (s : Finset ι) (f : ι → padicComplexPowerSeries 
     onL io β (∑ j ∈ s, f j) = ∑ j ∈ s, onL io β (f j) := by
   simp only [← leafRestrictionRingHom_apply, map_sum]
 
-theorem onL_prod {ι : Type} (s : Finset ι) (f : ι → padicComplexPowerSeries p h) :
-    onL io β (∏ j ∈ s, f j) = ∏ j ∈ s, onL io β (f j) := by
-  simp only [← leafRestrictionRingHom_apply, map_prod]
-
 theorem onL_C (a : ℂ_[p]) : onL io β (C a : padicComplexPowerSeries p h) = C (io a) := by
   unfold onL
   rw [MvPowerSeries.map_C, subst_C]
@@ -57,18 +50,6 @@ theorem onL_X (l : Fin h) : onL io β (X l : padicComplexPowerSeries p h) = (ex 
 
 theorem zA_th_single_eq_one_add_X (l : Fin h) : zA p (th p (Pi.single l 1 : Fin h → ℤ_[p])) = 1 + X l := by
   rw [(AbsoluteGrothendieck.IwasawaAlgebraModules.BinomialCharacter.binomialCharacterProperties_holds p h).2.2.1 l, map_add, map_one, zA, MvPowerSeries.map_X]
-
-theorem onL_th_single (l : Fin h) :
-    onL io β (zA p (th p (Pi.single l 1 : Fin h → ℤ_[p]))) = ex fun i => β i (Pi.single l 1) := by
-  rw [zA_th_single_eq_one_add_X, onL_add, onL_one, onL_X]
-  ring
-
-theorem onL_th_add (a b : Fin h → ℤ_[p]) :
-    onL io β (zA p (th p (a + b))) = onL io β (zA p (th p a)) * onL io β (zA p (th p b)) := by
-  rw [(AbsoluteGrothendieck.IwasawaAlgebraModules.BinomialCharacter.binomialCharacterProperties_holds p h).1, map_mul, onL_mul]
-
-theorem onL_th_zero : onL io β (zA p (th p (0 : Fin h → ℤ_[p]))) = 1 := by
-  rw [(AbsoluteGrothendieck.IwasawaAlgebraModules.BinomialCharacter.binomialCharacterProperties_holds p h).2.1, map_one, onL_one]
 
 theorem onL_constantCoeff (f : padicComplexPowerSeries p h) :
     constantCoeff (onL io β f) = io (constantCoeff f) := by

@@ -53,9 +53,6 @@ lemma symplecticForm_self₅ (x : Fin (g + g) → ℝ) : RealAlternatingForm x x
 lemma symplecticForm_add_right₃ (x y z : Fin (g + g) → ℝ) : RealAlternatingForm x (y + z) = RealAlternatingForm x y + RealAlternatingForm x z := by
   simp [RealAlternatingForm, mulVec_add, dotProduct_add]
 
-lemma symplecticForm_add_left₃ (x y z : Fin (g + g) → ℝ) : RealAlternatingForm (x + y) z = RealAlternatingForm x z + RealAlternatingForm y z := by
-  simp [RealAlternatingForm, add_dotProduct]
-
 lemma symplecticForm_smul_right₃ (x y : Fin (g + g) → ℝ) (c : ℝ) : RealAlternatingForm x (c • y) = c * RealAlternatingForm x y := by
   simp [RealAlternatingForm, mulVec_smul, dotProduct_smul]
 

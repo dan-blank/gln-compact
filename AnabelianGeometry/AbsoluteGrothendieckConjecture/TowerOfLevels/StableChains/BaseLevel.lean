@@ -28,10 +28,6 @@ theorem sc_alg_scale {X : Ctx p} {A : Arith X} {M : Mod X} (z : Pt M) (J : Set (
   · exact smul_one σ
   · exact sc_fix_pow σ N
 
-theorem sc_alg_sc {X : Ctx p} {A : Arith X} {M : Mod X} (z : Pt M) (e : Fin (M.d + 1) → ℕ)
-    (h : z.Alg A) : (sc z e).Alg A :=
-  sc_alg_smul z _ (fun l => (p : ℂ_[p]) ^ e l) (fun _ σ => sc_fix_pow σ _) (fun l => rfl) h
-
 theorem sc_deep_step (hI : In p) {X : Ctx p} (A : Arith X) (hn : 2 ≤ X.n) {M M' : Mod X} {z : Pt M} {z' : Pt M'}
     (s : Step z z') (hk : 1 ≤ s.k) (hM : M.IsFull) (hM' : M'.IsFull) : Deep p M' :=
   ⟨hM', hI.perf X A M' hn hM', M, s.k, hM, hk, s.hV⟩

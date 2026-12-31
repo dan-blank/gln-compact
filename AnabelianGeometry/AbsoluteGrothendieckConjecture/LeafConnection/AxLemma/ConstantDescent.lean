@@ -96,20 +96,5 @@ theorem ax (H : Subgroup Y.Γ) (z : X.E) (δ : ℝ) {η : ℝ} (hη : 0 < η)
 
 end axE
 
-theorem ax_of (hN : IsNormProperties p) (hP : FractionFieldNormCompletion) : AxDescentStatement p := by
-  intro g m G B Y H _ r ν hr hν x hx y hy hy0 δ η hη h
-  obtain ⟨X⟩ := nonempty_completedFractionField B Y hN hP hr hν
-  have hxR := mem_exponentialSumSubring_of_mem_groupRing B hr hx
-  have hyR := mem_exponentialSumSubring_of_mem_groupRing B hr hy
-  have hy1 : 0 < ν y := X.J_norm hyR ▸ norm_pos_iff.2 (X.J_ne hyR hy0)
-  obtain ⟨u, hu, v, hv, hv0, h1⟩ := X.ax H (X.J x / X.J y) δ hη fun σ h1 h2 => by
-    have := h σ h1 h2
-    rw [ax_act, ax_act, X.move σ hxR hyR hy0] at this
-    exact le_of_mul_le_mul_right this (by positivity)
-  refine ⟨u, hu, v, hv, hv0, ?_⟩
-  have hv1 : 0 ≤ ν v := X.J_norm (mem_exponentialSumSubring_of_mem_groupRing B hr hv) ▸ norm_nonneg _
-  rw [X.frac hxR hyR (mem_exponentialSumSubring_of_mem_groupRing B hr hu) (mem_exponentialSumSubring_of_mem_groupRing B hr hv) hy0 hv0]
-  gcongr
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.AxLemma₃

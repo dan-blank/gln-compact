@@ -32,9 +32,6 @@ theorem lb_mv_mul (h : T.MapsPlaceTo₃ d O O') (h' : T.MapsPlaceTo₃ d' O' O''
 
 theorem lb_mv_one (O : Place (Qb p) T.KK) : T.MapsPlaceTo₃ 1 O O := ⟨one_mem _, fun z => by rw [towerAction_one₃]⟩
 
-theorem lb_mv_uniq (h : T.MapsPlaceTo₃ d O O') (h' : T.MapsPlaceTo₃ d O O'') : O' = O'' :=
-  Subtype.ext (SetLike.ext fun z => by rw [(lb_mv_inv h).2, (lb_mv_inv h').2])
-
 theorem lb_comap (h : T.MapsPlaceTo₃ d O O') : O'.1.comap (towerRingEquiv T h.1).toRingHom = O.1 :=
   SetLike.ext fun z => by rw [h.2, ← towerRingEquiv_apply T h.1]; rfl
 

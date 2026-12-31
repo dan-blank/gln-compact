@@ -30,13 +30,6 @@ theorem semilinearActPowerSeries_one₃ (f : S.PS) : S.semilinearActPowerSeries 
   ext I
   rw [coeff_semilinearActPowerSeries₃, map_one, Units.val_one, map_one, one_pow, one_mul, one_smul]
 
-theorem semilinearActPowerSeries_C₃ (σ : G) (c : Cp) : S.semilinearActPowerSeries σ (C c) = C (σ • c) := by
-  ext I
-  rw [coeff_semilinearActPowerSeries₃, coeff_C, coeff_C]
-  split_ifs with h
-  · subst h; simp
-  · simp
-
 theorem semilinearActPowerSeries_rescale (σ : G) (c : Cp) (hc : σ • c = c) (f : S.PS) :
     S.semilinearActPowerSeries σ (rescale (fun _ : Fin S.g => c) f) =
       rescale (fun _ : Fin S.g => c) (S.semilinearActPowerSeries σ f) := by

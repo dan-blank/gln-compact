@@ -26,9 +26,6 @@ def homIntersectionForm {g : ℕ} (a b : Fin g → (⊤ : Subgroup F)) :
       simp only [intersectionFormModP, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun j _ => by ring)
 
-theorem om_apply_eq_intersectionFormModP {g : ℕ} (a b : Fin g → (⊤ : Subgroup F)) (l l' : locallyConstantHomsZMod p F) :
-    homIntersectionForm p a b l l' = intersectionFormModP p a b (l : F → ZMod p) l' := rfl
-
 open Classical in
 def subgroupZeroExtension (G : Subgroup F) (χ : ↥G → ZMod p) (x : F) : ZMod p :=
   if hx : x ∈ G then χ ⟨x, hx⟩ else 0

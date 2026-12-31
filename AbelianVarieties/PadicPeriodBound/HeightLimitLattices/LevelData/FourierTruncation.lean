@@ -1,4 +1,5 @@
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.LevelDataStatements
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.LimitInequalityStatements
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.TorsionCongruence.Torsion
 
 open Finset
 noncomputable section

@@ -64,23 +64,6 @@ theorem isGalois_of_mem_range_iff_fixed {M L : CoordinatisedFunctionField k} {D 
     obtain ⟨a, rfl⟩ := (hi f).2 hf
     exact σ.commutes a
 
-theorem ord_fixedField_eq_card_stabilizer_mul_ord {M L : CoordinatisedFunctionField k} {D : Subgroup (M.F ≃ₐ[RatFunc k] M.F)} {i : L.F →ₐ[RatFunc k] M.F}
-    (hi : ∀ f, f ∈ i.range ↔ ∀ γ ∈ D, γ f = f) {P : M.FunctionFieldPlace} {R : L.FunctionFieldPlace} (h : ∀ f, f ∈ R.1 ↔ i f ∈ P.1) (f : L.F) :
-    ord P (i f) = Nat.card {γ : D // ∀ f, γ.1 f ∈ P.1 ↔ f ∈ P.1} * ord R f := by
-  letI := i.toRingHom.toAlgebra
-  obtain ⟨h1, h2, h3, h4, φ, hφ⟩ := isGalois_of_mem_range_iff_fixed hi
-  have hc : P.1.comap (algebraMap L.F M.F) = R.1 := ValuationSubring.ext _ _ fun z => (h z).symm
-  obtain ⟨t, ht⟩ := exists_isUnif_thm R
-  have e1 := ord_algebraMap_eq_ramification_mul hc ht f
-  have e2 := (card_placeDecompositionGroup hc ht).1
-  have e3 := one_le_ord_algebraMap_uniformizer hc ht
-  have e4 : Nat.card {γ : D // ∀ f, γ.1 f ∈ P.1 ↔ f ∈ P.1} = Nat.card (placeDecompositionGroup₂ (F := L.F) P) :=
-    Nat.card_congr (φ.toEquiv.subtypeEquiv fun γ => forall_congr' fun z => by
-      show _ ↔ (z ∈ P.1 ↔ φ γ z ∈ P.1)
-      rw [hφ]; exact Iff.comm)
-  rw [e4, e2, Int.toNat_of_nonneg (by omega)]
-  exact e1
-
 section
 variable {F : Type} [Field F] [Algebra (RatFunc k) F] [FiniteDimensional (RatFunc k) F] [Algebra k F] [IsScalarTower k (RatFunc k) F]
   {E : Type} [Field E] [Algebra F E] [FiniteDimensional F E] [IsGalois F E] [Algebra (RatFunc k) E]

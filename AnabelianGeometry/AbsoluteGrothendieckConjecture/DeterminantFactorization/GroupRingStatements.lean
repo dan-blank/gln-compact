@@ -67,8 +67,5 @@ def IntegralLogarithmRules : Prop := p ≠ 2 → ∀ h : ℕ,
     ((∀ I, ContinuousOn (fun t => coeff I (c t)) S) → ∀ I, ContinuousOn (fun t => coeff I (ν t)) S) ∧
     ((∀ t ∈ S, lin p (c t) = 0) → (∀ I, ContinuousOn (fun t => coeff I (ν t)) S) →
       ∀ I, ContinuousOn (fun t => coeff I (c t)) S)
-def TraceFunctionalCongruence : Prop := ∀ (n : ℕ) (m : padicIntMvPowerSeries p 1), 0 < n → constantCoeff m = 0 → ∃ z : ℤ_[p],
-  (p : ℤ_[p]) ^ n ∣ z + lin p m 0 ∧ padicIntToComplexPadic p z = ∑ ζ ∈ primitiveRoots (p ^ n) ℂ_[p],
-    ζ * (ζ - 1)⁻¹ * ∑ i ∈ Finset.range n, ((p : ℂ_[p]) ^ i)⁻¹ * ev p ![ζ ^ p ^ i] m
 end
 end AbsoluteGrothendieck.DeterminantFactorization

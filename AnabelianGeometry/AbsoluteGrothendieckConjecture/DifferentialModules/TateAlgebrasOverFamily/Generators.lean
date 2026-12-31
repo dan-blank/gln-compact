@@ -54,15 +54,6 @@ theorem exists_polynomial_tateGaussNorm_sub_le (t : T1 K) {ε : ℝ} (hε : 0 < 
     rw [Set.Finite.mem_toFinset] at hI
     exact (not_not.1 hI).le
 
-theorem nT_neg (a : T1 K) : nT (-a) = nT a := by
-  change polyradiusGaussNorm _ (-(a : MvPowerSeries (Fin 1) K)) = polyradiusGaussNorm _ _
-  unfold polyradiusGaussNorm MvPowerSeries.gaussNorm
-  simp only [map_neg, norm_neg]
-
-theorem nT_add_le (a b : T1 K) : nT (a + b) ≤ nT a + nT b :=
-  (polyradiusGaussNorm_add_le_max (fun _ => one_pos) a.2 b.2).trans
-    (max_le (le_add_of_nonneg_right (polyradiusGaussNorm_nonneg _ _)) (le_add_of_nonneg_left (polyradiusGaussNorm_nonneg _ _)))
-
 theorem nT_cT (a : K) : nT (cT K a) = ‖a‖ := polyradiusGaussNorm_C _ a
 
 theorem norm_evalZero_le_tateGaussNorm (t : T1 K) : ‖z0 K t‖ ≤ nT t := by

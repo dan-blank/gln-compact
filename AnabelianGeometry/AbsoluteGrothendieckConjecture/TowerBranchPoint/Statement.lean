@@ -37,12 +37,6 @@ def UltrafilterTowerDatumConstant : Prop := ∀ (X : Ctx p) (A : Arith X) (M : M
       IsPt (T N).toPre0 M.V G τ q' → ∃ (io : (T N0).KK →+* G.CC) (q : G.De → X.F), IsPt (T N0).toPre0 M.V G io q ∧
         ∀ c : Fin M.h → ℂ_[p], (fun v => form c (M.ab v)) ∈ WeightOneHomomorphisms A M.V → ∀ k,
           G.frm c (fun i => G.hy (fun δ => M.ab (q δ)) i k) = G.frm c (fun i => G.hy (fun δ => M.ab (q' δ)) i k)
-def ZerosTendToPlace : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (V : Subgroup X.F) (n : ℕ) (G : GaussField₂ p n)
-    (g : Fin n → T.KK) (J : Set (Fin n)) (e : ℕ → Fin n → ℕ) (𝒰 : Ultrafilter ℕ) (O : Place (Qb p) T.KK),
-    IsOpen (V : Set X.F) → (∀ j, g j ∈ T.M V) → Shr 𝒰 J e → (∃ j ∈ J, g j ≠ 0) →
-    (∃ l, ∀ j ∈ J, O.1.valuation (g j) < O.1.valuation (g l)) →
-    ∃ io : ℕ → (T.KK →+* G.CC), (∀ N, IsEmbeddingOverAlgClosure₃ T.toPre0 G (io N)) ∧ TendsToPlace 𝒰 (fun N => io N) O ∧
-      ∀ᶠ N in (𝒰 : Filter ℕ), ∑ j, G.θ j * io N ((p : T.KK) ^ e N j * g j) = 0
 def LimitClassHasPlaceCocycle : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M : Mod X) (z : Pt M) (zn : ℕ → Pt M)
     (e : ℕ → Fin (M.d + 1) → ℕ) (J : Finset (Fin (M.d + 1))) (𝒰 : Ultrafilter ℕ) (g : Fin (M.d + 1) → T.KK)
     (B : Finset T.KK) (U : Subgroup (padicInertiaSubgroup p)) (io : ℕ → (T.KK →+* z.G.CC)) (x : ℕ → z.G.CC)

@@ -45,8 +45,6 @@ theorem Th_smulC (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) :
 theorem nabla_row_add (ψ φ : Fin R → LeafSeriesFractionField m CC) : L.na (ψ + φ) = L.na ψ + L.na φ := by
   simp only [LeafModule₂.na, rowTheta_add, smul_add]
 
-theorem nabla_row_zero : L.na 0 = 0 := by simp [LeafModule₂.na, rowTheta_zero]
-
 theorem nabla_const_smul (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) :
     L.na ((ik (C c) : LeafSeriesFractionField m CC) • ψ) = (ik (C c) : LeafSeriesFractionField m CC) • L.na ψ := by
   simp only [LeafModule₂.na, Th_smulC, smul_comm (sK m CC)⁻¹]

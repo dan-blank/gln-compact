@@ -55,20 +55,6 @@ def cupSymmetryBoundOfInputs.{u} : Prop :=
     (∀ ε r κ, isKummerData S ε r κ → axLemmaTowerLimit S r κ ∧ hasAlmostSurjectiveTrace S κ) →
     cupSymmetryBoundAt S
 
-def cupSymmetryBoundAtLevelOfInputs.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (m0 : ℕ),
-    hasComponentMapAtLevel S m0 →
-    (∀ ε r κ, isKummerData S ε r κ → axLemmaTowerLimit S r κ ∧ hasAlmostSurjectiveTrace S κ) →
-    ∀ (ε : ℕ → CC) (r : Fin S.g → ℕ → CC) (κ : Fin S.g → isometricAutFixing S.FF → ℤ_[p]),
-    isKummerData S ε r κ →
-    ∀ (k : ℕ) (γ : Fin S.g → Fin S.g → CC) (z : isometricAutFixing S.FF → CC),
-      (∀ j l, γ j l ∈ S.FF ∧ ‖γ j l‖ ≤ 1) → (∀ σ, ‖z σ‖ ≤ 1) → factorsModPower S.FF p k z →
-      (∀ σ τ : isometricAutFixing S.FF,
-        ‖σ.1 (z τ) - z (σ * τ) + z σ -
-          ∑ j, ∑ l, γ j l * S.zp (κ j σ) * S.zp (κ l τ)‖ ≤ (p : ℝ) ^ (-(k : ℝ))) →
-      ∀ j l, ‖S.de * (p : CC) ^ (3 + 2 * m0) * (γ j l - γ l j)‖ ≤ (p : ℝ) ^ (-(k : ℝ))
-
 def HyodoKummerIndependenceOfInputs.{u} : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (m0 : ℕ),

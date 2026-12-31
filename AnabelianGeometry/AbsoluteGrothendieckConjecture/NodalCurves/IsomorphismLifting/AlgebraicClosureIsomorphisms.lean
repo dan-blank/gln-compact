@@ -1,5 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.InducedIsomorphisms.KummerTransport
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.KummerCocycle.CanonicalGeneratorImage
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.KummerCocycle.FractionalValuation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.KummerTheory.Basic
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPIsomorphisms.PlaceStabilisers.DecompositionImage
 
 namespace AbsoluteGrothendieck.MarkedGraphOfGroups
@@ -33,25 +34,6 @@ theorem exists_algEquiv_conj_inv (h : ∀ z : M, Ψ (algebraMap M Ω z) = algebr
   rw [RingEquiv.symm_apply_apply] at this
   rw [this, RingEquiv.apply_symm_apply]
 
-theorem canonical_generator_transport {k : Type} [Field k] [Algebra k M] [Algebra k M'] {ε : ℕ → k} {V : Place k M} {V' : Place k M'}
-    (h : ∀ z : M, Ψ (algebraMap M Ω z) = algebraMap M' Ω' (ψ z))
-    (hk : ∀ s : k, ψ (algebraMap k M s) = algebraMap k M' s) (hV : ∀ z : M, z ∈ V.1 ↔ ψ z ∈ V'.1)
-    {γ : Ω ≃ₐ[M] Ω} {γ' : Ω' ≃ₐ[M'] Ω'} (hγ : ∀ z : Ω, γ' (Ψ z) = Ψ (γ z)) (hν : CurveSurfaceGroup.IsCanonicalGeneratorAt₂ p ε V γ) :
-    CurveSurfaceGroup.IsCanonicalGeneratorAt₂ p ε V' γ' := by
-  obtain ⟨O, hO⟩ := hν
-  obtain ⟨O', hT⟩ : ∃ O' : ValuationSubring Ω', ∀ z : Ω, z ∈ O ↔ Ψ z ∈ O' :=
-    ⟨O.comap (Ψ.symm : Ω' →+* Ω), fun z => by simp⟩
-  have hV' : ∀ z : M', z ∈ V'.1 ↔ ψ.symm z ∈ V.1 := fun z => by rw [hV, RingEquiv.apply_symm_apply]
-  refine ⟨O', ⟨?_, fun z => ?_⟩, fun t e r ht hr => ?_⟩
-  · ext m
-    obtain ⟨m, rfl⟩ := ψ.surjective m
-    rw [ValuationSubring.mem_comap, ← h, ← hT, ← hV, ← hO.1.1, ValuationSubring.mem_comap]
-  · obtain ⟨z, rfl⟩ := Ψ.surjective z
-    rw [hγ, ← hT, ← hT, ← hO.1.2]
-  · obtain ⟨r, rfl⟩ := Ψ.surjective r
-    have h1 : r ^ p ^ e = algebraMap M Ω (ψ.symm t) := by
-      rw [← symm_algebraMap_of_algebraMap h, ← hr, ← map_pow, RingEquiv.symm_apply_apply]
-    rw [hγ, hO.2 _ e r (as_unif ψ.symm hV' ht) h1, map_mul, h, hk]
 end
 
 section

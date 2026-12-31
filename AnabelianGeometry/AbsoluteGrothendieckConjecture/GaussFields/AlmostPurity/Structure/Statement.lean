@@ -25,12 +25,6 @@ def isRadicalTower {N : Type*} [Field N] (p : ℕ) (L : Subfield N) (r : ℕ)
       ((IntermediateField.adjoin (F j) {y j} : IntermediateField (F j) N) : Set N) =
         (F (j + 1) : Set N)
 
-def pGroupKummerTowerExists : Prop :=
-  ∀ (N : Type) [Field N] (p : ℕ) [Fact p.Prime] (L : Subfield N)
-    [FiniteDimensional L N] [IsGalois L N],
-    IsPGroup p (N ≃ₐ[L] N) → (∃ ζ ∈ L, IsPrimitiveRoot ζ p) →
-    ∃ (r : ℕ) (F : ℕ → Subfield N) (y : ℕ → N), isRadicalTower p L r F y
-
 def inertiaRadicalTowerExists : Prop :=
   ∀ (N : Type) [Field N] (p : ℕ) [Fact p.Prime] (v : AddValuation N (WithTop ℝ))
     (C K : Subfield N) [FiniteDimensional K N] [IsGalois K N],

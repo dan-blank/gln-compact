@@ -29,10 +29,6 @@ theorem act_mem_tateAlgebra_and_gaussNorm_eq {r : ℝ} (hr : r ∈ admissibleNor
       polyradiusGaussNorm (fun _ : Fin S.g => r) (Y.act σ f) = polyradiusGaussNorm (fun _ : Fin S.g => r) f :=
   (star_thm (S := S) (L := L) (Y := Y) (seriesActionHom Y) (fun _ _ => rfl)).2.2.2.2.2.1 r hr σ f hf
 
-theorem leafFunctionData_act_sub₂ (σ : G) (f h : MvPowerSeries (Fin S.g) Cp) :
-    Y.act σ (f - h) = Y.act σ f - Y.act σ h :=
-  map_sub (seriesActionHom Y σ) f h
-
 theorem exists_section_vectorGaussNorm_pos (N : leafBundle S L Y) {r : ℝ} (hr : r ∈ admissibleNormRadii Cp p)
     (hN : N.B.e r ≠ 0) : ∃ u ∈ idempotentBundleSections (N.B.e r) r, 0 < vectorGaussNorm r u := by
   obtain ⟨i, k, hik⟩ : ∃ i k, N.B.e r i k ≠ 0 := by

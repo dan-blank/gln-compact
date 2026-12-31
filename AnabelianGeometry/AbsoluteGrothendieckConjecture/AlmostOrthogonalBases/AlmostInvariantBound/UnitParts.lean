@@ -244,20 +244,6 @@ theorem twistedSeries_one (lam : L) (m : L →+* L) :
   · rw [h, m.map_one, mul_one]; simp
   · rw [m.map_zero, mul_zero]
 
-theorem twF_C (lam : L) (m : L →+* L) (c : L) :
-    twistedSeries lam m (MvPowerSeries.C c) = MvPowerSeries.C (m c) := by
-  classical
-  refine MvPowerSeries.ext fun t => ?_
-  rw [coeff_twF, coeff_C, coeff_C]
-  split_ifs with h
-  · rw [h]; simp
-  · rw [m.map_zero, mul_zero]
-
-theorem twF_add (lam : L) (m : L →+* L) (f g : MvPowerSeries (Fin 1) L) :
-    twistedSeries lam m (f + g) = twistedSeries lam m f + twistedSeries lam m g := by
-  refine MvPowerSeries.ext fun t => ?_
-  rw [map_add, coeff_twF, coeff_twF, coeff_twF, map_add, map_add, mul_add]
-
 end
 
 end AbsoluteGrothendieck.UniformSenBounds.Core

@@ -1,5 +1,4 @@
 import ForMathlib.CommutativeAlgebra.Generators
-import ForMathlib.CommutativeAlgebra.Submodule.Powers
 import ForMathlib.Elimination.Variety.Noether
 import ForMathlib.WittJet.Weight
 import ForMathlib.Elimination.Variety.Perron

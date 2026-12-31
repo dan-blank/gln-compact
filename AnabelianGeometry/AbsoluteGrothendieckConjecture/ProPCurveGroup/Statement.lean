@@ -81,23 +81,5 @@ def CurveGroupLocalTheoremConverse : Prop := p ≠ 2 → ∀ (G1 : Subgroup (pad
     (c0 : Fin n), 3 ≤ 2 * g + n → Act p ρ1 ρ → IsCurve1 p ρ1 x g →
     ∃ (α β : Fin g → F) (x' : Fin n → F), (∀ c : Fin n, IsConj (x c) (x' c)) ∧ x' c0 = x c0 ∧
       MarkedGaloisHypotheses p H0 F ρ α β x' ∧ Ext p ρ1 ρ x' ∧ HasHodgeTateHomology ρ1 ∧ OnlyWeightsZeroOne p ρ ∧ IsCurve1 p ρ1 x' g
-def LocalTheoremIff : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (g n : ℕ)
-    (α β : Fin g → F) (x : Fin n → F) (c0 : Fin n), ProP p F → MarkSys p α β x → Ext p ρ1 ρ x →
-    AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (x c0) → 2 ≤ n → NoStableNoncuspidalProcyclic p ρ1 x → ((openSubgroupHomologyHodgeTate p H0 F ρ ∧ OnlyWeightsZeroOne p ρ) ↔ IsCurve1 p ρ1 x g)
-def CurveGroupWithCuspSection : Prop := ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-    [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M]
-    (n : ℕ) (b : Fin n → Place (Qb p) M) (c0 : Fin n) (G2 : Subgroup (padicAbsGaloisGroup p)), Function.Injective b →
-    IsOpen (G2 : Set (padicAbsGaloisGroup p)) →
-    ∃ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F) (_ : CompactSpace F)
-      (_ : T2Space F) (_ : TotallyDisconnectedSpace F) (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (x : Fin n → F)
-      (π : ClassGroupPTorsion.GaM M →* F) (S : Finset (Place (Qb p) M)) (ε : ℕ → Qb p), G1 ≤ G2 ∧ Grp p S π ∧ Eps p ε ∧
-      IsCuspGeneratorFamily p ε S π b x ∧ Act p ρ1 ρ ∧ IsCurve1 p ρ1 x (gen (Qb p) M) ∧ AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (x c0)
-def ExistsMarkedExtensionInstance : Prop := p ≠ 2 → ∀ (g n : ℕ) (c0 : Fin n), 3 ≤ 2 * g + n →
-    ∃ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F) (_ : CompactSpace F)
-      (_ : T2Space F) (_ : TotallyDisconnectedSpace F) (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F)
-      (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x ∧ OnlyWeightsZeroOne p ρ ∧ Ext p ρ1 ρ x ∧ HasHodgeTateHomology ρ1 ∧
-      AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (x c0) ∧ IsCurve1 p ρ1 x g
-
 end
 end AbsoluteGrothendieck.CurveSurfaceGroup

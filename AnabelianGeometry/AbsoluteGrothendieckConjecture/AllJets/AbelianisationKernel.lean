@@ -19,8 +19,6 @@ theorem padicHom_map_inv₂ {V : Subgroup F} {φ : V → ℂ_[p]} (h : φ ∈ Ho
   rw [mul_inv_cancel, padicHom_map_one₂ p h] at this
   linear_combination -this
 
-theorem mem_of_mem_abelianisationKernel {V : Subgroup F} {z : F} (h : z ∈ AbelianisationKernel p V) : z ∈ V := h.1
-
 theorem conj_mem_abelianisationKernel {V : Subgroup F} {z w : F} (h : z ∈ AbelianisationKernel p V) (hw : w ∈ V) : w * z * w⁻¹ ∈ AbelianisationKernel p V := by
   obtain ⟨hz, h⟩ := h
   refine ⟨V.mul_mem (V.mul_mem hw hz) (V.inv_mem hw), fun φ hφ => ?_⟩

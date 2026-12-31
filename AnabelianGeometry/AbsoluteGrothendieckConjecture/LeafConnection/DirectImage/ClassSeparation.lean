@@ -56,10 +56,6 @@ theorem specialisation_zero_eq_self (g : PS m CC) : sp (0 : Fin m → ℕ∞) g 
   rw [if_pos fun i hi => absurd hi (by simp)]
   rfl
 
-theorem zb_zero_eq_self : zb (0 : Fin m → ℕ∞) β = β := by
-  funext i
-  refine Fin.cases ?_ (fun i => ?_) i <;> simp [zb]
-
 variable [IsUltrametricDist CC] [CharZero CC] {io : ℂ_[p] →+* CC} {Ξ : Fin (m + 1) → Finset (Fin h → ℤ_[p])}
 
 theorem m1_sep (S : thickLeafComponentSetting io β r Ξ) (hG : Gen β r) {ι κ : Type} [DecidableEq κ] (s : Finset ι)
@@ -111,10 +107,6 @@ theorem beta_prime_pow_smul_level (i : Fin (m + 1)) (k : ℕ) (a : Fin Z.M.h →
     Z.β i ((p : ℤ_[p]) ^ k • a) = (p : Z.G.CC) ^ k * Z.β i a := by
   refine (tan_smul Z.M Z.tan i ((p : ℤ_[p]) ^ k) a).trans ?_
   simp
-theorem sub_mem_powerDivisibleExponents {a b : Fin Z.M.h → ℤ_[p]} (ha : a ∈ PowerDivisibleExponents Z.j Z.β) (hb : b ∈ PowerDivisibleExponents Z.j Z.β) : a - b ∈ PowerDivisibleExponents Z.j Z.β := by
-  obtain ⟨a', ha⟩ := ha
-  obtain ⟨b', hb⟩ := hb
-  exact ⟨a' - b', by rw [m1_sub, m1_sub, ha, hb, mul_sub]⟩
 theorem prime_pow_smul_mem_powerDivisibleExponents (a : Fin Z.M.h → ℤ_[p]) : (p : ℤ_[p]) ^ Z.j • a ∈ PowerDivisibleExponents Z.j Z.β := ⟨a, beta_prime_pow_smul_level Z 0 _ a⟩
 theorem class_index_eq_of_sub_mem_Aj {k k' : Fin Z.Nx} {a b : Fin Z.M.h → ℤ_[p]} (ha : a - Z.ξ k ∈ PowerDivisibleExponents Z.j Z.β)
     (hb : b - Z.ξ k' ∈ PowerDivisibleExponents Z.j Z.β) (hab : a - b ∈ PowerDivisibleExponents Z.j Z.β) : k = k' := by

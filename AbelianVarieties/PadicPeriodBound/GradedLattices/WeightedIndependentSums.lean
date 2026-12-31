@@ -1,6 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.GradedLattices.LongChainStatements
 import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.UniformVariables.Laws
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.UniformVariables.DistancesToSteps
 
 open Fintype Finset MeasureTheory ProbabilityTheory
 open scoped NNReal Pointwise
@@ -149,68 +148,5 @@ theorem dist_clip_le_norm_sq_div : ∃ m : ℝ, 0 ≤ m ∧ ∀ (F : Type) [Fiel
     rw [le_div_iff₀ ha, ← sq_abs]
     nlinarith [sq_nonneg (|nrm y * z| - a), abs_nonneg (nrm y * z)]
   exact (pow_le_pow_left₀ (le_max_right _ _) h1 2).trans (le_of_eq (by ring))
-
-theorem step_cont (W : LeveledPartitionPartyModel F) {x : LeveledPartitionParty Name} (hx : x.Plus) (h : 0 < nrm (W.F x)) :
-    Continuous fun a => val ((W.F x).step a) := by
-  have e : ∀ a, val ((W.F x).step a) = (gaussianReal 0 1).real {z | a ≤ nrm (W.F x) * z} := fun a => by
-    rw [FiniteLengthSystem.val_eq_length, W.length_step_of_plus hx, (W.mean_F hx).2, normalTail]
-  simp only [e]
-  refine (LipschitzWith.of_le_add_mul (nrm (W.F x)).toNNReal⁻¹ fun a b => ?_).continuous
-  refine (gauss_gap h (dist_nonneg (x := a) (y := b))).trans (add_le_add (measureReal_mono fun z l => ?_) ?_)
-  · simp only [Set.mem_setOf_eq] at l ⊢
-    have := (abs_le.1 (Real.dist_eq a b).ge).1
-    linarith
-  · rw [NNReal.coe_inv, Real.coe_toNNReal _ h.le, div_eq_inv_mul]
-
-theorem couple₂ {Γ Z : Type} [Fintype Γ] [Fintype Z] {w : ℕ} (ν : UniformizingLabelling Ω w) {f : Ω → Γ} {ζ : Ω → Z} {ε : ℝ}
-    (hw : card (Γ × Z) ≤ w) (h : IsNearUniform ε fun ω => (f ω, ζ ω)) (u : Unif ζ) :
-    ∃ f' : Ω × Fin w.factorial → Γ, Unif (fun ω => (f' ω, ζ ω.1)) ∧ FiniteEntropy₂.pr (fun ω => f ω.1 ≠ f' ω) ≤ ε := by
-  have : Nonempty (Γ × Z) := ⟨f (ν.e 0).1, ζ (ν.e 0).1⟩
-  obtain ⟨g, hg, hp⟩ := couple' ν hw h
-  have u₁ : Unif fun ω : Ω × Fin w.factorial => ζ ω.1 := (unif_fst _).compP u
-  have u₂ : Unif fun ω => (g ω).2 := hg.compP (f := Prod.snd) fun a b =>
-    Finset.card_bijective (Prod.map id (Equiv.swap a b)) (Function.bijective_id.prodMap (Equiv.swap a b).bijective)
-      fun w => by simp [Equiv.swap_apply_eq_iff]
-  let c : (Ω × Fin w.factorial → Z) → Ω × Fin w.factorial → (Ω × Fin w.factorial) ⊕ Z :=
-    fun v ω => if ζ ω.1 = (g ω).2 then .inl ω else .inr (v ω)
-  have fb : ∀ a, card {ω // c (fun ω => ζ ω.1) ω = a} = card {ω // c (fun ω => (g ω).2) ω = a} := by
-    rintro (a | a) <;> rw [Fintype.card_subtype, Fintype.card_subtype]
-    · congr 1
-      ext ω
-      simp only [c, mem_filter]
-      split_ifs <;> simp
-    · have k : ∀ v, (univ.filter fun ω => c v ω = .inr a) = (univ.filter fun ω => v ω = a).filter fun ω => ¬ζ ω.1 = (g ω).2 :=
-        fun v => by
-          ext ω
-          simp only [c, mem_filter]
-          split_ifs with x <;> simp [x]
-      have k₁ := card_filter_add_card_filter_not (s := univ.filter fun ω : Ω × Fin w.factorial => ζ ω.1 = a) fun ω => ζ ω.1 = (g ω).2
-      have k₂ := card_filter_add_card_filter_not (s := univ.filter fun ω => (g ω).2 = a) fun ω => ζ ω.1 = (g ω).2
-      have k₃ : ((univ.filter fun ω : Ω × Fin w.factorial => ζ ω.1 = a).filter fun ω => ζ ω.1 = (g ω).2) =
-          (univ.filter fun ω => (g ω).2 = a).filter fun ω => ζ ω.1 = (g ω).2 := by
-        ext ω
-        simp only [mem_filter]
-        exact and_congr_left fun x => by rw [x]
-      have k₄ := u₁.fib_eq u₂ a
-      rw [k₃] at k₁
-      convert (show ((univ.filter fun ω : Ω × Fin w.factorial => ζ ω.1 = a).filter fun ω => ¬ζ ω.1 = (g ω).2).card =
-        ((univ.filter fun ω => (g ω).2 = a).filter fun ω => ¬ζ ω.1 = (g ω).2).card by omega) using 2
-      · convert k _
-      · convert k _
-  let σ := Equiv.ofFiberEquiv fun a => Fintype.equivOfCardEq (fb a)
-  have hσ : ∀ ω, c (fun ω => (g ω).2) (σ ω) = c (fun ω => ζ ω.1) ω := Equiv.ofFiberEquiv_map _
-  have s : ∀ ω, (g (σ ω)).2 = ζ ω.1 ∧ (ζ ω.1 = (g ω).2 → σ ω = ω) := fun ω => by
-    have := hσ ω
-    simp only [c] at this
-    split_ifs at this with x y y
-    · have := Sum.inl.inj this
-      exact ⟨by rw [this, y], fun _ => this⟩
-    · exact ⟨Sum.inr.inj this, fun z => absurd z y⟩
-  refine ⟨fun ω => (g (σ ω)).1, ?_, (probability_mono_of_imp fun ω x y => x ?_).trans hp⟩
-  · simp only [← fun ω => (s ω).1]
-    exact (unif_equiv σ).compP hg
-  · beta_reduce
-    rw [(s ω).2 (congrArg Prod.snd y)]
-    exact congrArg Prod.fst y
 
 end PeriodBoundGradedLattices.Ar

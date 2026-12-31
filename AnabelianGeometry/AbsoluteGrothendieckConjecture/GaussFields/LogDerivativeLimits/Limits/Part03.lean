@@ -118,10 +118,6 @@ theorem logDerivLimitWedgeRelation_thm_at (S : gaussFieldSetting p CC) (ε : ℕ
       exact tendsto_const_nhds
   exact tendsto_nhds_unique t1 t0
 
-theorem logDerivLimitWedgeRelation_thm : logDerivLimitWedgeRelation := by
-  intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w
-  exact logDerivLimitWedgeRelation_thm_at S ε r κ D P f rf ka w
-
 end AbsoluteGrothendieck.GaussFields.LogDerivativeLimits
 
 end

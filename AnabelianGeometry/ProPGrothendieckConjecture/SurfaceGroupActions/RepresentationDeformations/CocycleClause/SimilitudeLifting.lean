@@ -77,11 +77,6 @@ def ProjectorActionOnWords : Prop := ForAllFrattiniTrivialActions fun p _ X => �
   (∀ f, IsKilledByAugmentationPower ⊤ c f → ev w f = ∑ m, ev (v m) f ∧ ∀ m, ev (v m) (eu e f) - eu e (ev (v m) f) = (m : ℂ_[p]) • ev (v m) f) ∧ ∀ m : Fin c, m + 2 ≤ c → ∃ δ, HasLeadingTerm₃ (v m) m δ ∧ IsHomogeneousLeadingTerm m δ
 def SurfaceLeadingTermLieRepresentative : Prop := ForAllFrattiniTrivialActions fun p _ X => ∀ m δ, IsHomogeneousLeadingTerm m δ → ∃ δ' : X.I → GeneratorFreeAlgebra X, IsHomogeneousLeadingTerm m δ' ∧ HasLeadingTerm₃ 0 m (δ - δ') ∧ ∀ i, δ' i ∈ LieSubalgebra.lieSpan ℚ_[p] (GeneratorFreeAlgebra X) (Set.range (FreeAlgebra.ι ℚ_[p]))
 def GradedRingOneRelation : Prop := ForAllFrattiniTrivialActions fun _ _ X => ∀ m (δ : X.I → GeneratorFreeAlgebra X), (∀ i, δ i ∈ HomogeneousFreeAlgebraPart X (m + 1)) → (HasLeadingTerm₃ 0 m δ ↔ ∀ i, δ i ∈ SurfaceRelationIdeal X)
-def LeadingTermCalculus₃ : Prop := ForAllFrattiniTrivialActions fun p _ X => (∀ m (δ δ' : X.I → GeneratorFreeAlgebra X) (c : ℚ_[p]), IsHomogeneousLeadingTerm m δ → IsHomogeneousLeadingTerm m δ' → IsHomogeneousLeadingTerm m (δ + c • δ')) ∧
-  (∀ m m' (δ δ' : X.I → GeneratorFreeAlgebra X), IsHomogeneousLeadingTerm m δ → IsHomogeneousLeadingTerm m' δ' → IsHomogeneousLeadingTerm (m + m') fun i => dv δ (δ' i) - dv δ' (δ i)) ∧
-  (∀ m (δ : X.I → GeneratorFreeAlgebra X), IsHomogeneousLeadingTerm m δ → mu δ (FreeAlgebra.ι ℚ_[p]) + mu (FreeAlgebra.ι ℚ_[p]) δ ∈ SurfaceRelationIdeal X) ∧
-  ∃ η > 0, ∀ S ∈ symplecticGroup (Fin X.g) ℚ_[p], (∀ i k, ‖(S - 1) i k‖ ≤ η) → ∀ m (δ δ' : X.I → GeneratorFreeAlgebra X), IsHomogeneousLeadingTerm m δ →
-    (∀ i, ∑ k, S i k • δ' k = FreeAlgebra.lift ℚ_[p] (fun j => (∑ k, S j k • FreeAlgebra.ι ℚ_[p] k : GeneratorFreeAlgebra X)) (δ i)) → IsHomogeneousLeadingTerm m δ'
 def NoProjectiveDeformation : Prop := ∀ (p : ℕ) [Fact p.Prime] (g : ℕ) (o : Fin g) (W : Type) (σ : W → Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℚ_[p])
   (A : W → Matrix {i : Fin g ⊕ Fin g // i.elim id id ≠ o} {i : Fin g ⊕ Fin g // i.elim id id ≠ o} (PowerSeries ℂ_[p])) (A₀ : W → Matrix _ _ ℂ_[p]) 
   (B : Matrix {i : Fin g ⊕ Fin g // i.elim id id ≠ o} {i : Fin g ⊕ Fin g // i.elim id id ≠ o} (PowerSeries ℂ_[p])) (L : PowerSeries ℂ_[p]) (t : ℂ_[p]), 2 ≤ g →

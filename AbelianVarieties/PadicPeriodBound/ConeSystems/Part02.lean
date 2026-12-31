@@ -67,11 +67,6 @@ theorem coneSystems_lemma6 [DecidableEq R] (hN : N = q ^ I) {Z : Ω → R → ZM
     Dg (FlZ q Z) I fun ω n r => dig q n ((u *ᵥ Z ω) r) := by
   have := dg_one hN (h.compP (unif_equiv (.ofBijective u.mulVec (Finite.injective_iff_bijective.1 (mulVec_injective_of_isUnit hu)))))
   exact ⟨this.1, fun m hm a b => (FlZ_lin hN hm Z hu a b).symm.trans (this.2 m hm a b)⟩
-theorem Dg.comp {Fl : ℕ → Setoid Ω} {K K' : Type} [Fintype K] {Γ : K → Type} [∀ k, Fintype (Γ k)] {Γ' : K' → Type} {z : Ω → Fin I → ∀ k, Γ k}
-    (h : Dg Fl I z) (β : Fin I → (∀ k, Γ k) → ∀ k, Γ' k) (hβ : ∀ n, Function.Bijective (β n)) : Dg Fl I fun ω n => β n (z ω n) :=
-  ⟨h.1.compP (unif_equiv (Equiv.piCongrRight fun n => .ofBijective _ (hβ n))),
-    fun m hm a b => (h.2 m hm a b).trans (forall₂_congr fun n _ => (hβ n).1.eq_iff.symm)⟩
-
 variable {G Y ι : Type} [AddCommGroup G] [AddCommGroup Y] (φ : Y →+ G)
 def GK (φ : Y →+ G) : Option (Option ι) ⊕ ι → Type
   | .inl none => G ⧸ φ.range
@@ -81,62 +76,4 @@ instance [Fintype G] [Fintype Y] : ∀ k : Option (Option ι) ⊕ ι, Fintype (G
   | .inl none => show Fintype (G ⧸ φ.range) from .ofFinite _
   | .inl (some _) => show Fintype φ.range from .ofFinite _
   | .inr _ => show Fintype φ.ker from .ofFinite _
-def sec (g : G) : φ.range := ⟨-(QuotientAddGroup.mk g : G ⧸ φ.range).out + g, QuotientAddGroup.eq.1 (Quotient.out_eq' _)⟩
-def kp (y : Y) : φ.ker := ⟨y - Function.invFun φ (φ y), by
-  rw [AddMonoidHom.mem_ker, map_sub, Function.invFun_eq (f := φ) ⟨y, rfl⟩, sub_self]⟩
-theorem sec_iff {g g' : G} (h : (QuotientAddGroup.mk g : G ⧸ φ.range) = QuotientAddGroup.mk g') : sec φ g = sec φ g' ↔ g = g' := by
-  simp [sec, h]
-theorem mk_add (g y) : (QuotientAddGroup.mk (g + φ y) : G ⧸ φ.range) = QuotientAddGroup.mk g :=
-  Eq.symm (QuotientAddGroup.eq.2 (AddMonoidHom.mem_range.2 ⟨y, by simp⟩))
-theorem kp_iff {y y' : Y} (h : φ y = φ y') : kp φ y = kp φ y' ↔ y = y' := by simp [kp, h]
-def bet (ε : ℕ) (x : G × (ι → Y)) : ∀ k : Option (Option ι) ⊕ ι, GK φ k
-  | .inl none => (QuotientAddGroup.mk x.1 : G ⧸ φ.range)
-  | .inl (some none) => sec φ x.1
-  | .inl (some (some i)) => sec φ (ε • x.1 + φ (x.2 i))
-  | .inr i => kp φ (x.2 i)
-theorem coneSystems_lemma5 {ε} {x x' : G × (ι → Y)} (h : ε • x.1 = ε • x'.1) (i) : x.2 i = x'.2 i ↔
-    bet φ ε x (.inl (some (some i))) = bet φ ε x' (.inl (some (some i))) ∧ bet φ ε x (.inr i) = bet φ ε x' (.inr i) := by
-  refine ⟨fun e => ⟨congrArg (sec φ) (by rw [h, e]), congrArg (kp φ) e⟩, fun ⟨a, b⟩ => (kp_iff φ ?_).1 b⟩
-  have := (sec_iff φ (by rw [mk_add, mk_add, h])).1 a
-  rwa [h, add_right_inj] at this
-theorem coneSystems_lemma4 {x x' : G × (ι → Y)} (i) : x.1 + φ (x.2 i) = x'.1 + φ (x'.2 i) ↔
-    bet φ 1 x (.inl none) = bet φ 1 x' (.inl none) ∧ bet φ 1 x (.inl (some (some i))) = bet φ 1 x' (.inl (some (some i))) := by
-  simp only [bet, one_smul]
-  refine ⟨fun e => ⟨(mk_add φ _ _).symm.trans ((congrArg _ e).trans (mk_add φ _ _)), by rw [e]⟩, fun ⟨a, b⟩ => (sec_iff φ ?_).1 b⟩
-  rw [mk_add, mk_add]; exact a
-theorem coneSystems_lemma3 (ε) : Function.Bijective (bet (ι := ι) φ ε) := by
-  refine ⟨fun x x' e => ?_, fun c => ?_⟩
-  · have a : x.1 = x'.1 := (sec_iff φ (congrFun e (.inl none))).1 (congrFun e (.inl (some none)))
-    exact Prod.ext a (funext fun i => (coneSystems_lemma5 φ (by rw [a]) i).2 ⟨congrFun e _, congrFun e _⟩)
-  · let c₀ : G ⧸ φ.range := c (.inl none)
-    let s : Option ι → φ.range := fun i => c (.inl (some i))
-    let k : ι → φ.ker := fun i => c (.inr i)
-    let θ : G := c₀.out + s none
-    have m : (QuotientAddGroup.mk θ : G ⧸ φ.range) = c₀ := by
-      obtain ⟨y, hy⟩ := (s none).2
-      simp only [θ, ← hy, mk_add]; exact Quotient.out_eq' _
-    let v : ι → φ.range := fun i => s (some i) - sec φ (ε • θ)
-    have hv : ∀ i, φ (k i + Function.invFun φ (v i)) = v i := fun i => by
-      rw [map_add, (k i).2, zero_add, Function.invFun_eq (f := φ) (v i).2]
-    refine ⟨(θ, fun i => k i + Function.invFun φ (v i)), funext fun x => ?_⟩
-    rcases x with (_ | _ | i) | i
-    · exact m
-    · exact Subtype.ext (show -_ + θ = (s none).1 by rw [m]; simp [θ])
-    · refine Subtype.ext (show -_ + _ = (s (some i)).1 from ?_)
-      rw [mk_add, hv]; simp [v, sec]; abel
-    · exact Subtype.ext (show _ - _ = (k i).1 by rw [hv]; simp)
-omit [NeZero N] in
-theorem card_quot {l b : ℕ} (hl : 0 < l) (H : AddSubgroup (R → ZMod q)) (h : ∀ y, l ^ b • y ∈ H) :
-    Nat.card ((R → ZMod q) ⧸ H) ≤ (l ^ b) ^ card R := by
-  have := Nat.card_le_card_of_surjective (fun x : R → Fin (l ^ b) => (QuotientAddGroup.mk fun r => ((x r).1 : ZMod q) : _ ⧸ H)) fun c => by
-    obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective c
-    refine ⟨fun r => ⟨(y r).val % l ^ b, Nat.mod_lt _ (pow_pos hl _)⟩, QuotientAddGroup.eq.2 ?_⟩
-    convert h fun r => ((y r).val / l ^ b : ℕ) using 1
-    funext r
-    have := congrArg (Nat.cast : ℕ → ZMod q) (Nat.mod_add_div (y r).val (l ^ b))
-    rw [ZMod.natCast_zmod_val, Nat.cast_add, Nat.cast_mul] at this
-    simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, nsmul_eq_mul]
-    linear_combination -this
-  simpa using this
-
 end PeriodBoundConeSystems.EG

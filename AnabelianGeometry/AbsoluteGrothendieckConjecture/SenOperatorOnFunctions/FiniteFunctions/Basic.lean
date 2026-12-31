@@ -22,11 +22,6 @@ theorem alg_rep_mono {I : Type} [Fintype I] [DecidableEq I] {H H' : Subgroup (pa
     {B : padicInertiaSubgroup p → Matrix I I ℤ_[p]} (hB : isContinuousPadicRep p H B) (h : H' ≤ H) : isContinuousPadicRep p H' B :=
   ⟨fun σ hσ τ hτ => hB.1 σ (h hσ) τ (h hτ), fun k => (hB.2 k).mono fun _ hσ hσ' => hσ (h hσ')⟩
 
-theorem alg_dat_mono {X I : Type} [Fintype I] [DecidableEq I] {a : padicInertiaSubgroup p → X → X}
-    {H H' : Subgroup (padicInertiaSubgroup p)} {ν : X → I → ℤ_[p]} {B : padicInertiaSubgroup p → Matrix I I ℤ_[p]}
-    (hD : Dat p a H ν B) (hH' : IsOpen (H' : Set (padicInertiaSubgroup p))) (h : H' ≤ H) : Dat p a H' ν B :=
-  ⟨hH', alg_rep_mono p hD.2.1 h, fun σ hσ => hD.2.2 σ (h hσ)⟩
-
 theorem alg_deriv_eq {I : Type} [Fintype I] [DecidableEq I] {H H1 H2 : Subgroup (padicInertiaSubgroup p)}
     {V : padicInertiaSubgroup p → I → I → ℂ_[p]} {Θ Θ' : I → I → ℂ_[p]} (hH : IsOpen (H : Set (padicInertiaSubgroup p)))
     (h1 : H ≤ H1) (h2 : H ≤ H2) (hD1 : isSenDerivMatrix p H1 V Θ) (hD2 : isSenDerivMatrix p H2 V Θ') :

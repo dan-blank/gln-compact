@@ -151,7 +151,6 @@ theorem G_le {s} {V : Subring Y.A} (c : IsClosed (V : Set Y.A)) (hL : Y.X.L ≤ 
   (h.gen s).2 ▸ Subring.topologicalClosure_minimal _ (Subring.closure_le.2 (by
     rintro _ (a | ⟨i, hi, j, rfl⟩); exacts [B_le h c hL hu a, hp i hi j])) c
 theorem satG (i) : Y.Sat (Y.X.G {i}) := (h.sat.2 {i} ⟨i, rfl⟩).2.1
-theorem B_univ (i) : Y.X.B {i} ≤ Y.X.B Set.univ := B_le h (h.sat.2 .univ ⟨i, trivial⟩).1.1 (completed_base_le_chartRing h _) fun _ _ => uB h (Set.mem_univ _)
 theorem nu (i j) : ‖Y.X.u i j‖ ≤ 1 := (satG h i).2.1 _ (completed_chartRing_le_largeRing h _ (uB h (Set.mem_singleton i) j))
 
 theorem jac_gen (h' : Y'.Ok) {F : Amb.Hm Y Y'} (hF : Amb.Mp F) {M : Mx g Y'.A}

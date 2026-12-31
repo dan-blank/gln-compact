@@ -91,8 +91,4 @@ theorem indep_up (u : Unif Z) {ρ : τ × Bool → L} (i : Injective ρ) {m M : 
       rw [show m * M * (N / M * (N / m)) = M * (N / M) * (m * (N / m)) by ring, Nat.mul_div_cancel' h₁, Nat.mul_div_cancel' h₂]
     simp only [card_pi, Finset.prod_const, ZMod.card, card_prod, Fintype.card_fin, Finset.card_univ]
     rw [card_out i, card_prod, card_bool, mul_left_comm, ← mul_pow, this]; ring
-theorem indep_dig (u : Unif Z) {ρ : τ → L} (i : Injective ρ) {M : ℕ} (h : M ∣ N) : Indep (fun ω t => (Z ω (ρ t)).val % M) fun ω t => (Z ω (ρ t)).val / M :=
-  (JetTheory.unif_pair_iff.1 (unif_cell (unif_inst' (unif_sub u i)) fun _ => h)).2.2.symm.mono
-    (fun _ _ e => funext fun t => congrArg Fin.val (congrFun e t)) fun _ _ e => funext fun t => congrArg Fin.val (congrFun e t)
-
 end TranscendenceDegreeOne.E.Ca

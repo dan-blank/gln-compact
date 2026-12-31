@@ -17,14 +17,6 @@ theorem map_resultant_ne_zero_iff_isCoprime {φ : R →+* F} (leading : φ P.lea
   rw [value, mul_ne_zero_iff_left (pow_ne_zero k leading), Ne, resultant_eq_zero_iff]
   simp [ne_zero]
 
-theorem map_resultant_derivative_ne_zero_iff (pos : 0 < P.natDegree) {φ : R →+* F} :
-    φ (P.resultant P.derivative P.natDegree (P.natDegree - 1)) ≠ 0 ↔
-      φ P.leadingCoeff ≠ 0 ∧ (P.map φ).Separable := by
-  by_cases leading : φ P.leadingCoeff = 0
-  · simp [resultant_deriv (natDegree_pos_iff_degree_pos.1 pos), leading]
-  · simp [map_resultant_ne_zero_iff_isCoprime leading P.natDegree_derivative_le, leading,
-      separable_def]
-
 theorem exists_mul_add_mul_eq_C_of_isCoprime_map (φ : R →+* F) (leading : φ P.leadingCoeff ≠ 0)
     (coprime : IsCoprime (P.map φ) (Q.map φ)) : ∃ δ ≠ 0, ∃ u v : R[X], u * P + v * Q = C δ := by
   obtain ⟨u, v, -, -, bezout⟩ :=

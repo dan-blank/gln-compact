@@ -235,9 +235,6 @@ theorem untiltFrobRoot_succ_pow (n : ℕ) (x : PreTilt (unitBallSubring K) p) : 
   rw [untiltFrobRoot, untiltFrobRoot, Function.iterate_succ_apply']
   exact this
 
-theorem untiltFrobRoot_mul (n : ℕ) (x y : PreTilt (unitBallSubring K) p) : untiltFrobRoot n (x * y) = untiltFrobRoot n x * untiltFrobRoot n y := by
-  rw [untiltFrobRoot, untiltFrobRoot, untiltFrobRoot, iterate_map_mul, map_mul]
-
 theorem preTilt_eq_zero_of_untilt_eq_zero {x : PreTilt (unitBallSubring K) p} (hx : x.untilt = 0) : x = 0 := by
   apply Perfection.ext
   intro n
@@ -286,23 +283,6 @@ theorem preTilt_dvd_of_norm_untilt_le₂ {x y : PreTilt (unitBallSubring K) p} (
     rw [mul_div_cancel₀ _ (hry n)]
   exact this
 
-theorem preTilt_coeff_zero_eq_zero_iff (hp0 : (p : K) ≠ 0) (x : PreTilt (unitBallSubring K) p) :
-    PreTilt.coeff 0 x = 0 ↔ ‖(x.untilt : K)‖ ≤ ‖(p : K)‖ := by
-  rw [← PreTilt.mk_untilt_eq_coeff_zero, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton']
-  constructor
-  · rintro ⟨c, hc⟩
-    rw [← hc, Subring.coe_mul, norm_mul]
-    have : ((p : unitBallSubring K) : K) = (p : K) := by simp
-    rw [this]
-    exact mul_le_of_le_one_left (norm_nonneg _) (unitBallSubring_norm_le c)
-  · intro h
-    refine ⟨⟨(x.untilt : K) / p, ?_⟩, ?_⟩
-    · rw [unitBallSubring_mem, norm_div]
-      exact div_le_one_of_le₀ h (norm_nonneg _)
-    · apply Subtype.ext
-      simp only [Subring.coe_mul, Subring.coe_natCast]
-      field_simp
-
 theorem isDomain_preTilt_unitBallSubring : IsDomain (PreTilt (unitBallSubring K) p) := by
   have : Nontrivial (PreTilt (unitBallSubring K) p) := ⟨⟨0, 1, fun h => by
     have := congrArg (PreTilt.coeff 0) h
@@ -325,9 +305,6 @@ def preTiltOfRootSystem (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1) (hr : ∀ n, r (n
       simp only [SubmonoidClass.coe_pow]
       exact hr n⟩ : Perfection (ModP (unitBallSubring K) p) p)
 
-theorem preTiltOfRootSystem_coeff (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1) (hr : ∀ n, r (n + 1) ^ p = r n) (n : ℕ) :
-    PreTilt.coeff n (preTiltOfRootSystem r h0 hr) = Ideal.Quotient.mk _ ⟨r n, roots_norm h0 hr n⟩ := rfl
-
 theorem preTiltOfRootSystem_untilt (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1) (hr : ∀ n, r (n + 1) ^ p = r n) :
     (preTiltOfRootSystem r h0 hr).untilt = ⟨r 0, h0⟩ := by
   show Perfection.teichmuller p (span {(p : unitBallSubring K)}) (preTiltOfRootSystem r h0 hr) = _
@@ -340,35 +317,6 @@ theorem preTiltOfRootSystem_untilt (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1) (hr : 
     exact pow_prime_pow_eq_of_compatible_roots hr n
   rw [this]
   exact SModEq.refl _
-
-theorem preTiltOfRootSystem_congr {r s : ℕ → K} (h0 : ‖r 0‖ ≤ 1) (hr : ∀ n, r (n + 1) ^ p = r n)
-    (h0' : ‖s 0‖ ≤ 1) (hs : ∀ n, s (n + 1) ^ p = s n) (h : ∀ n, r n = s n) :
-    preTiltOfRootSystem r h0 hr = preTiltOfRootSystem s h0' hs := by
-  apply Perfection.ext
-  intro n
-  show PreTilt.coeff n (preTiltOfRootSystem r h0 hr) = PreTilt.coeff n (preTiltOfRootSystem s h0' hs)
-  rw [preTiltOfRootSystem_coeff, preTiltOfRootSystem_coeff]
-  congr 2
-  exact h n
-
-theorem preTiltOfRootSystem_mul {r s : ℕ → K} (h0 : ‖r 0‖ ≤ 1) (hr : ∀ n, r (n + 1) ^ p = r n)
-    (h0' : ‖s 0‖ ≤ 1) (hs : ∀ n, s (n + 1) ^ p = s n) (h0'' : ‖r 0 * s 0‖ ≤ 1)
-    (hrs : ∀ n, (r (n + 1) * s (n + 1)) ^ p = r n * s n) :
-    preTiltOfRootSystem (fun n => r n * s n) h0'' hrs = preTiltOfRootSystem r h0 hr * preTiltOfRootSystem s h0' hs := by
-  apply Perfection.ext
-  intro n
-  show PreTilt.coeff n (preTiltOfRootSystem (fun n => r n * s n) h0'' hrs) =
-    PreTilt.coeff n (preTiltOfRootSystem r h0 hr * preTiltOfRootSystem s h0' hs)
-  rw [map_mul, preTiltOfRootSystem_coeff, preTiltOfRootSystem_coeff, preTiltOfRootSystem_coeff, ← map_mul]
-  rfl
-
-theorem preTiltMap_flat (σ : K ≃+* K) (hσ : ∀ x, ‖σ x‖ = ‖x‖) (r : ℕ → K) (h0 : ‖r 0‖ ≤ 1)
-    (hr : ∀ n, r (n + 1) ^ p = r n) :
-    preTiltMap p (unitBallEndOfIsometry σ hσ) (preTiltOfRootSystem r h0 hr) =
-      preTiltOfRootSystem (fun n => σ (r n)) (by rw [hσ]; exact h0) (fun n => by rw [← map_pow, hr]) := by
-  apply Perfection.ext
-  intro n
-  rfl
 
 end Basic
 

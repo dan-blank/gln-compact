@@ -46,10 +46,6 @@ theorem logDerivLimitClosed_thm_at (S : gaussFieldSetting p CC) (ε : ℕ → CC
   rw [hsym] at t1
   exact tendsto_nhds_unique t1 t2
 
-theorem logDerivLimitClosed_thm : logDerivLimitClosed := by
-  intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w
-  exact logDerivLimitClosed_thm_at S ε r κ D P f rf ka w
-
 end AbsoluteGrothendieck.GaussFields.LogDerivativeLimits
 
 end

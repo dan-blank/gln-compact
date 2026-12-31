@@ -48,11 +48,5 @@ theorem constantClassDimensionBound_of_hyps (H : constantClassHypotheses p) (hX 
   rw [hf1] at h4
   exact PadicInt.irreducible_p.not_isUnit (isUnit_of_dvd_one ((dvd_pow_self _ (by omega)).trans h4))
 
-theorem Drop_of (H : constantClassHypotheses p) (hX : ClosedGroupDataExist p) (hC : ClassesOfPoint p) (hCu : CuspStatement p) (hDu : ClassDuality p)
-    (hO : OneCaseStatement p) (hPr : TransportsAndPairsExist p) (hT : TransportPreservesMultiplicity p) (hK : TransportMatrixModCusps p) (hS : StepProperties p)
-    (hDual : oneCuspPlaneForm p) (hPd : kernelHalfDimension p) : MultiplicityDrops p ∧ FamilyContainsLevel p :=
-  have h := multiplicityDrops_of_dimensionBound₂ hX hPr hK hC hS (constantClassDimensionBound_of_hyps H hX hC hCu hDu hO hPr hT hK hDual hPd)
-  ⟨h, familyContainsLevel_of_multiplicityDrops₂ hC h⟩
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Ce

@@ -23,7 +23,6 @@ theorem evA_zA_eq_ev {h : ℕ} (ζ : Fin h → ℂ_[p]) (f : padicIntMvPowerSeri
   exact AbsoluteGrothendieck.TransportRankOne.Res.constantCoeff_shift₂ ζ _
 def openDiscEvalHom {h : ℕ} {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ) : openDiscConvergentSubring p h →+* ℂ_[p] :=
   MvPowerSeries.constantCoeff.comp (openDiscShiftRingHom hζ)
-theorem openDiscEvalHom_apply {h : ℕ} {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ) (f : openDiscConvergentSubring p h) : openDiscEvalHom hζ f = evA p ζ f := rfl
 theorem matrix_mul_mem_and_map_eval_mul {h : ℕ} {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ) {a b c : ℕ} (M : Matrix (Fin a) (Fin b) (padicComplexPowerSeries p h))
     (M' : Matrix (Fin b) (Fin c) (padicComplexPowerSeries p h)) (hM : ∀ i j, M i j ∈ openDiscConvergentSubring p h) (hM' : ∀ i j, M' i j ∈ openDiscConvergentSubring p h) :
     (∀ i j, (M * M') i j ∈ openDiscConvergentSubring p h) ∧ (M * M').map (evA p ζ) = M.map (evA p ζ) * M'.map (evA p ζ) := by

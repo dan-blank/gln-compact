@@ -27,11 +27,6 @@ theorem toV_single (i : Fin h) : toV p (Pi.single i (1 : ℤ_[p])) = Pi.single i
   · subst hm; simp [toV]
   · simp [toV, hm]
 
-theorem linearForm_single (l : Fin h → ℂ_[p]) (i : Fin h) : ht_C l (Pi.single i 1) = l i := by
-  rw [← toV_single, linearForm_toV_eq_form, form, Finset.sum_eq_single i
-    (fun k _ hk => by rw [Pi.single_eq_of_ne hk, map_zero, zero_mul]) (by simp)]
-  simp
-
 theorem linearForm_sum_smul {n : ℕ} (μ : Fin n → ℂ_[p]) (l : Fin n → Fin h → ℂ_[p]) (a : padicRationalSpace p h) :
     ht_C (∑ k, μ k • l k) a = ∑ k, μ k * ht_C (l k) a := by
   simp only [ht_C_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul,

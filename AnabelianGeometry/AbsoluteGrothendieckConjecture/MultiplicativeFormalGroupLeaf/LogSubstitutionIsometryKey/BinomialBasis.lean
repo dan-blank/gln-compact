@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LogSubstitutionIsometryKey.SubstitutionTateAlgebra
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LogSubstitutionIsometryKey.Isometry
 
 namespace AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key
 

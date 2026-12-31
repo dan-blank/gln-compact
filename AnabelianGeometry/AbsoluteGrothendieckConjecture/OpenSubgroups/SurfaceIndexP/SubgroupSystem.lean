@@ -64,8 +64,4 @@ def restrictFirstCoord {P : Type} [Group P] (ch : U →* Multiplicative (ZMod p)
     rw [map_mul, map_mul, SemidirectProduct.mul_left, Pi.mul_apply, zmodShiftAut_apply, hTr, hx]
     simp
 
-theorem restrictFirstCoord_apply {P : Type} [Group P] (ch : U →* Multiplicative (ZMod p)) (hle : U' ≤ U)
-    (hU' : ∀ x : U, (x : F) ∈ U' ↔ ch x = 1) (T : U →* zmodWreathProduct₂ p P) (hTr : ∀ y, (T y).right = ch y)
-    (x : U') : restrictFirstCoord ch hle hU' T hTr x = (T (Subgroup.inclusion hle x)).left 0 := rfl
-
 end AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.SurfaceIndexP

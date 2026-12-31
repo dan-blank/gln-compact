@@ -85,58 +85,9 @@ theorem maxIdeal_pow_le_maxIdealPowBoundIdeal (h k : ℕ) : padicSeriesMaximalId
 
 variable {p}
 
-theorem norm_iota_le_inv_pow (S : W4Base p ℂ_[p] (padicInertiaSubgroup p)) {x : ℤ_[p]} {n : ℕ}
-    (hx : ‖x‖ ≤ (p : ℝ) ^ (-(n : ℤ))) : ‖S.ι x‖ ≤ (p : ℝ)⁻¹ ^ n := by
-  obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.mp ((PadicInt.norm_le_pow_iff_mem_span_pow x n).mp hx)
-  rw [map_mul, map_pow, map_natCast, norm_mul, norm_pow, S.norm_p]
-  calc ‖S.ι y‖ * (p : ℝ)⁻¹ ^ n ≤ 1 * (p : ℝ)⁻¹ ^ n :=
-        mul_le_mul_of_nonneg_right (norm_iota_padicInt_le_one₂ S y) (by positivity)
-    _ = _ := one_mul _
-
-theorem coeff_padicSeriesEmbedding (S : W4Base p ℂ_[p] (padicInertiaSubgroup p)) {h : ℕ} (hg : S.g = h)
-    (f : padicIntMvPowerSeries p h) (I : Fin S.g →₀ ℕ) :
-    coeff I (padicSeriesToLeafSeries hg f) = S.ι (coeff (Finsupp.equivMapDomain (finCongr hg) I) f) := rfl
-
-theorem degree_equivMapDomain_finCongr {m n : ℕ} (hg : m = n) (I : Fin m →₀ ℕ) :
-    (Finsupp.equivMapDomain (finCongr hg) I).degree = I.degree := by
-  rw [Finsupp.equivMapDomain_eq_mapDomain, Finsupp.degree_mapDomain]
-
-theorem norm_coeff_iwasawaEmbedding_le_one (S : W4Base p ℂ_[p] (padicInertiaSubgroup p)) {h : ℕ} (hg : S.g = h)
-    (f : padicIntMvPowerSeries p h) (I : Fin S.g →₀ ℕ) : ‖coeff I (padicSeriesToLeafSeries hg f)‖ ≤ 1 := by
-  rw [coeff_padicSeriesEmbedding]
-  exact norm_iota_padicInt_le_one₂ S _
-
-theorem emb_mem_int (S : W4Base p ℂ_[p] (padicInertiaSubgroup p)) {h : ℕ} (hg : S.g = h)
-    (f : padicIntMvPowerSeries p h) : padicSeriesToLeafSeries hg f ∈ S.integralPowerSeries :=
-  fun I => norm_coeff_iwasawaEmbedding_le_one S hg f I
-
 theorem finsupp_prod_const_pow_eq_pow_degree {g : ℕ} (r : ℝ) (I : Fin g →₀ ℕ) :
     I.prod (fun (_ : Fin g) (e : ℕ) => r ^ e) = r ^ I.degree := by
   rw [Finsupp.prod_pow, Finset.prod_pow_eq_pow_sum, Finsupp.degree_eq_sum]
-
-theorem gaussNorm_le_max_pow_of_mem_maxIdeal_pow₂ {S : W4Base p ℂ_[p] (padicInertiaSubgroup p)} {h : ℕ} (hg : S.g = h) {k : ℕ}
-    {f : padicIntMvPowerSeries p h} (hf : f ∈ padicSeriesMaximalIdeal p h ^ k) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
-    polyradiusGaussNorm (fun _ : Fin S.g => r) (padicSeriesToLeafSeries hg f) ≤ (max r (p : ℝ)⁻¹) ^ k := by
-  have hf' := maxIdeal_pow_le_maxIdealPowBoundIdeal p h k hf
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
-  set ρ := max r (p : ℝ)⁻¹ with hρ
-  have hρ0 : 0 ≤ ρ := le_max_of_le_left hr0
-  have hρ1 : ρ ≤ 1 := max_le hr1 (inv_le_one_of_one_le₀ hp1)
-  unfold polyradiusGaussNorm MvPowerSeries.gaussNorm
-  refine ciSup_le fun I => ?_
-  rw [finsupp_prod_const_pow_eq_pow_degree r I, coeff_padicSeriesEmbedding]
-  set J := Finsupp.equivMapDomain (finCongr hg) I with hJ
-  have hdJ : J.degree = I.degree := degree_equivMapDomain_finCongr hg I
-  have h1 : ‖S.ι (coeff J f)‖ ≤ ρ ^ (k - I.degree) := by
-    have hJb : ‖coeff J f‖ ≤ (p : ℝ) ^ (-((k - I.degree : ℕ) : ℤ)) := by
-      have := hf' J
-      rwa [hdJ] at this
-    exact (norm_iota_le_inv_pow S hJb).trans (pow_le_pow_left₀ (by positivity) (le_max_right _ _) _)
-  have h2 : r ^ I.degree ≤ ρ ^ I.degree := pow_le_pow_left₀ hr0 (le_max_left _ _) _
-  calc ‖S.ι (coeff J f)‖ * r ^ I.degree ≤ ρ ^ (k - I.degree) * ρ ^ I.degree :=
-        mul_le_mul h1 h2 (by positivity) (by positivity)
-    _ = ρ ^ (k - I.degree + I.degree) := (pow_add _ _ _).symm
-    _ ≤ ρ ^ k := pow_le_pow_of_le_one hρ0 hρ1 (by omega)
 
 end
 

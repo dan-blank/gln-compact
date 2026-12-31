@@ -54,17 +54,5 @@ theorem nilpotentPart_eq_weightOne_part (hB : Bas p ρ T ⊤) {f : F → ℂ_[p]
     NN p T f v = n1 v :=
   ad_Thom hB (f := T f - f) (mem_polynomialFunctions_three_of_eq_add_weights hB h0 h1 e) h0 h1 e v
 
-theorem nilpotentPart_eq_of_hasBilinearPart (hB : Bas p ρ T ⊤) (hall : ∀ φ : (⊤ : Subgroup F) → ℂ_[p], isContinuousHomToCp p ⊤ φ → φ ∈ HomsKillingCusps p ⊤)
-    {n : ℕ} {φ ψ : Fin n → (⊤ : Subgroup F) → ℂ_[p]} {f f' : F → ℂ_[p]} (h : HasBilinearPart p ⊤ φ ψ f) (h' : HasBilinearPart p ⊤ φ ψ f')
-    (v : (⊤ : Subgroup F)) : NN p T f v = NN p T f' v := by
-  obtain ⟨h0, m0, h1, m1, e⟩ := exists_weight_decomp_of_additive hB hall ((polynomialFunctionSubmodule p ⊤ 3).sub_mem h.1 h'.1) (fun u v => by
-    simp only [Pi.sub_apply]
-    linear_combination h.2.2 u v - h'.2.2 u v)
-  have a := ad_Thom hB (mem_polynomialFunctions_three_of_eq_add_weights hB m0 m1 e) m0 m1 e
-  have b := nilpotentPart_eq_weightOne_part hB (f := f - f') (Submodule.neg_mem _ m0) (Submodule.zero_mem _) (fun u => by
-    rw [a u, e u]; simp) v
-  simp only [NN, map_sub, Pi.sub_apply, Pi.zero_apply] at b ⊢
-  linear_combination b
-
 end
 end AbsoluteGrothendieck.InnerNilpotentPart.KoszulAlgebra

@@ -75,15 +75,6 @@ theorem shiftedGaussAbs_tau (dz1 dz2 : lieVarIndex S → closedGaussVariableFiel
     shiftedGaussAbs S dz1 (translationField S dz2 x) = shiftedGaussAbs S (dz1 + dz2) x := by
   rw [shiftedGaussAbs_apply, shiftedGaussAbs_apply, polydiscEvalField_tauF]
 
-theorem translationField_zero (x : lieFunctionField S) : translationField S 0 x = x := by
-  have h : translationField S 0 = RingHom.id _ := by
-    apply IsLocalization.ringHom_ext (nonZeroDivisors (liePolyRing S))
-    refine RingHom.ext fun a => ?_
-    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply]
-    rw [translationField_alg, lieTranslation_zero]
-    rfl
-  rw [h]; rfl
-
 def polydiscFracConst : Cp →+* polydiscFracField S := (algebraMap (polydiscPolyRing S) (polydiscFracField S)).comp MvPolynomial.C
 
 theorem polydiscFracGauss_cst (c : Cp) : polydiscFracGauss S (polydiscFracConst S c) = ‖c‖ := by

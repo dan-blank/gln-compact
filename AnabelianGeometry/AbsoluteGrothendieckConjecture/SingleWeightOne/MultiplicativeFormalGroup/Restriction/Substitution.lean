@@ -49,9 +49,6 @@ theorem isRestricted_prod_pow_and_gaussNorm_le (ρ : Fin g1 → ℝ) (r : Fin g2
   exact (isRestricted_pow_and_gaussNorm_pow_le₂ r hr (haR s) (d s)).2.trans
     (pow_le_pow_left₀ (polyradiusGaussNorm_nonneg _ _) (hab s) _)
 
-theorem radPow_nonneg {g : ℕ} {ρ : Fin g → ℝ} (hρ : ∀ j, 0 < ρ j) (d : Fin g →₀ ℕ) :
-    0 ≤ d.prod (ρ · ^ ·) := (polyradius_prod_pow_pos₂ hρ d).le
-
 theorem subst_gauss (ρ : Fin g1 → ℝ) (hρ : ∀ j, 0 < ρ j) (r : Fin g2 → ℝ)
     (hr : ∀ i, 0 < r i) {a : Fin g1 → MvPowerSeries (Fin g2) Cp}
     (ha0 : ∀ j, constantCoeff (a j) = 0) (haR : ∀ j, IsRestricted r (a j))

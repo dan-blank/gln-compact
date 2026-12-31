@@ -42,11 +42,6 @@ theorem dA_mul_leibniz (n : ℕ) (x y : S.Ainf) :
     | add Z₁ Z₂ h₁ h₂ => simp only [map_add, mul_add, h₁, h₂]; ring
     | single b g => exact dA_mono_mul_mono n a b f g
 
-theorem dA_one_eq_zero (n : ℕ) : Y.dA n 1 = 0 := by
-  have h := dA_mul_leibniz (Y := Y) n 1 1
-  simp only [mul_one, one_mul] at h
-  linear_combination -h
-
 theorem pderiv_OP {f : S.PS} (hf : f ∈ S.PolydiscTateAlgebra ⊤) :
     MvPowerSeries.pderiv (R := Cp) (0 : Fin S.g) f ∈ S.PolydiscTateAlgebra ⊤ := by
   refine Subring.mem_inf.2 ⟨?_, fun _ => Subfield.mem_top _⟩

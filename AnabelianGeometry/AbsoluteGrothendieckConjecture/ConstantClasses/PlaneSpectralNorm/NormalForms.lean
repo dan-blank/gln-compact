@@ -63,10 +63,6 @@ theorem scaledLatticeVector_sub₃ (a b : M.B) : scaledLatticeVector₄ s n (a -
   ext i
   simp [scaledLatticeVector₄, toV, mul_sub]
 
-theorem scaledLatticeVector_zero : scaledLatticeVector₄ s n 0 = 0 := by
-  ext i
-  simp [scaledLatticeVector₄, toV]
-
 theorem scaledLatticeVector_mem_lattice₃ (b : M.B) : scaledLatticeVector₄ s n b ∈ s.S.lat n := by
   intro i
   show ‖((p ^ n : ℕ) : ℚ_[p])⁻¹ * ((b (Fin.cast s.O.hh i) : ℤ_[p]) : ℚ_[p])‖ ≤ _

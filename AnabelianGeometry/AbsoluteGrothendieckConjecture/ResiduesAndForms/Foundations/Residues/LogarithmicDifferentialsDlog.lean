@@ -54,20 +54,6 @@ theorem resF_mul_dlog_eq_mul_resF_dlog (V : Place k F)
     rw [Algebra.smul_def]; ring
   rw [e, resF_add_eq, resF_smul_eq, hreg _ (dlog_isRegularAt V ht hc), add_zero]
 
-theorem dlog_isRegularAt_unit (V : Place k F) {t u : F} (ht : IsUnif V t)
-    (hu1 : V.1.valuation u = 1) (hD : dx k F u / dx k F t ∈ V.1) :
-    IsRegularAt V (dx k F u / u) := by
-  have hdx := dx_ne_zero_of_uniformiser V ht
-  have hu0 : u ≠ 0 := by
-    intro h0; rw [h0, map_zero] at hu1; exact zero_ne_one hu1
-  refine ⟨t, ht, hdx, ?_⟩
-  have hinv : u⁻¹ ∈ V.1 := by
-    rw [← V.1.valuation_le_one_iff, map_inv₀, hu1, inv_one]
-  have e : dx k F u / u / dx k F t = dx k F u / dx k F t * u⁻¹ := by
-    field_simp
-  rw [e]
-  exact mul_mem hD hinv
-
 theorem resF_dlog_zpow_mul_eq_of_resF_dlog (V : Place k F) {t u : F} (ht : IsUnif V t) (hu0 : u ≠ 0)
     (hA : placeResidue V (dx k F t / t) = 1) (hB : placeResidue V (dx k F u / u) = 0) (n : ℤ) :
     placeResidue V (dx k F (t ^ n * u) / (t ^ n * u)) = n := by

@@ -122,65 +122,6 @@ theorem Ideal_thm : vanishingOrderIdealDecomp p := by
         _ = _ := (Fintype.sum_prod_type (fun x : {α // α ∈ A} × Fin h =>
             torsionIdealGenPow p k (x.1.1 + (Pi.single x.2 1 : Fin h → ℕ)) * q x.1.1 x.1.2 x.2)).symm
 
-theorem higherOrderTorsionDivision_holds : higherOrderTorsionDivision p := by
-  intro h k j f hf hvan w hw
-  classical
-  have hρ := rho_radius_pos p k
-  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_lt.le
-  have hG0 : 0 ≤ polyradiusGaussNorm (fun _ => torsionPointRadius p k) f :=
-    MvPowerSeries.gaussNorm_nonneg _ _ _ fun _ => norm_nonneg _
-  obtain ⟨ι, _, β, g, hβ, hg, hfeq⟩ := Ideal_thm p h k j f hf hvan
-  set c0 : ℂ_[p] := (wordFallingFactorial (letterMultiplicity w) w : ℂ_[p]) * ((p ^ k : ℕ) : ℂ_[p]) ^ w.length
-    with hc0
-  set Φ : MvPowerSeries (Fin h) ℂ_[p] :=
-    ∑ t ∈ Finset.univ.filter (fun t => β t = letterMultiplicity w), C c0 * g t with hΦdef
-  have hΦ : Φ ∈ tateAlgebraEqualRadius ℂ_[p] h (torsionPointRadius p k) ∧
-      polyradiusGaussNorm (fun _ => torsionPointRadius p k) Φ ≤ ‖c0‖ * ((p : ℝ) ^ j *
-        polyradiusGaussNorm (fun _ => torsionPointRadius p k) f) :=
-    sum_mem_and_polyradiusGaussNorm_sum_le p hρ _ _ (by positivity) fun t _ =>
-      ⟨mul_mem (C_mem_tateAlgebraEqualRadius₆ p _ c0) (hg t).1, by
-        rw [AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.gaussNorm_equalRadius_mul hρ (C_mem_tateAlgebraEqualRadius₆ p _ c0) (hg t).1,
-          AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.gaussNorm_equalRadius_C]
-        exact mul_le_mul_of_nonneg_left (hg t).2 (norm_nonneg _)⟩
-  have hval : ∀ z : Fin h → ℂ_[p], isLevelTorsionPoint p k z →
-      evalCpPowerSeries p z (invariantDerivationWord p w f) = evalCpPowerSeries p z Φ := by
-    intro z hz
-    have hzn : ∀ m, ‖z m‖ ≤ torsionPointRadius p k := fun m => norm_torsion_point_le_rho p (hz m)
-    rw [hfeq, eval_derivWord_sum_eq_fibre_sum p β g (fun t => (hg t).1) w (fun t => by rw [hβ t, hw]) hz,
-      hΦdef, evalCpPowerSeries_finset_sum p hzn _ _ fun t _ => mul_mem (C_mem_tateAlgebraEqualRadius₆ p _ c0) (hg t).1,
-      Finset.mul_sum]
-    refine Finset.sum_congr rfl fun t _ => ?_
-    rw [evalCpPowerSeries_mul p hzn (C_mem_tateAlgebraEqualRadius₆ p _ c0) (hg t).1, evalCpPowerSeries_C₃]
-  refine ⟨torsionFourierCoeff p k (fun z => evalCpPowerSeries p z Φ), fun a => ?_, fun z hz => by
-    rw [hval z hz]; exact (torsionFourierCoeff_inversion p (fun z => evalCpPowerSeries p z Φ) hz).symm⟩
-  have hc0n : ‖c0‖ ≤ ((p : ℝ) ^ (j * k))⁻¹ := by
-    rw [hc0, norm_mul, norm_pow, Nat.cast_pow, norm_pow, norm_prime_padicComplex₆, hw]
-    have h1 : ‖(wordFallingFactorial (letterMultiplicity w) w : ℂ_[p])‖ ≤ 1 :=
-      IsUltrametricDist.norm_natCast_le_one ℂ_[p] _
-    have h2 : ((p : ℝ)⁻¹ ^ k) ^ j = ((p : ℝ) ^ (j * k))⁻¹ := by
-      rw [← pow_mul, inv_pow, mul_comm k j]
-    rw [h2]
-    calc ‖(wordFallingFactorial (letterMultiplicity w) w : ℂ_[p])‖ * ((p : ℝ) ^ (j * k))⁻¹
-        ≤ 1 * ((p : ℝ) ^ (j * k))⁻¹ := mul_le_mul_of_nonneg_right h1 (by positivity)
-      _ = _ := one_mul _
-  have hpow : (p : ℝ) ^ (2 * (h : ℝ) + 2 * j - j * k) =
-      (p : ℝ) ^ (2 * h + 2 * j) * ((p : ℝ) ^ (j * k))⁻¹ := by
-    rw [show (2 * (h : ℝ) + 2 * j - j * k) = ((2 * h + 2 * j : ℕ) : ℝ) - ((j * k : ℕ) : ℝ) by
-      push_cast; ring, Real.rpow_sub (by linarith), Real.rpow_natCast, Real.rpow_natCast,
-      div_eq_mul_inv]
-  refine le_trans (Four_thm p h k Φ _ hΦ.1 hΦ.2 (fun m => (a m).val)) ?_
-  rw [hpow]
-  calc (p : ℝ) ^ h * (‖c0‖ * ((p : ℝ) ^ j * polyradiusGaussNorm (fun _ => torsionPointRadius p k) f))
-      ≤ (p : ℝ) ^ h * (((p : ℝ) ^ (j * k))⁻¹ * ((p : ℝ) ^ j *
-          polyradiusGaussNorm (fun _ => torsionPointRadius p k) f)) := by gcongr
-    _ = ((p : ℝ) ^ h * (p : ℝ) ^ j) * ((p : ℝ) ^ (j * k))⁻¹ *
-          polyradiusGaussNorm (fun _ => torsionPointRadius p k) f := by ring
-    _ ≤ (p : ℝ) ^ (2 * h + 2 * j) * ((p : ℝ) ^ (j * k))⁻¹ *
-          polyradiusGaussNorm (fun _ => torsionPointRadius p k) f := by
-        gcongr
-        rw [← pow_add]
-        exact pow_le_pow_right₀ hp1 (by omega)
-
 end
 
 end AbsoluteGrothendieck.DepthThreeHigherOrderDivision.HigherOrderDivision

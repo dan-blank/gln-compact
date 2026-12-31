@@ -28,8 +28,6 @@ theorem norm_nabla_le (y : Point CC μ0 r) (w : Fin r → y.Ψ) :
 def nablaContinuous (y : Point CC μ0 r) : (Fin r → y.Ψ) →L[CC] (Fin r → y.Ψ) :=
   LinearMap.mkContinuous y.na _ (norm_nabla_le y)
 
-theorem nablaContinuous_apply (y : Point CC μ0 r) (v : Fin r → y.Ψ) : nablaContinuous y v = y.na v := rfl
-
 theorem nablaContinuous_pow_apply (y : Point CC μ0 r) (k : ℕ) (v : Fin r → y.Ψ) :
     ((nablaContinuous y) ^ k) v = (y.na ^ k) v := by
   induction k generalizing v with

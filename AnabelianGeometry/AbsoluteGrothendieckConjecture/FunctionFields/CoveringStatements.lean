@@ -19,8 +19,6 @@ def AutomorphismActionOnRegularForms : Prop := ∀ σ : F ≃ₐ[k] F,
   (∀ f v : F, f * dx k F v ∈ WW (0 : Dv k F) → σ f * dx k F (σ v) ∈ WW (0 : Dv k F)) ∧
   (2 ≤ gen k F → σ ≠ 1 → (∀ z ∈ rat k F, σ z = z) →
     ∀ f v : F, f * dx k F v ∈ WW (0 : Dv k F) → σ f * dx k F (σ v) = -(f * dx k F v))
-def ExistsCompleteCurveInstance : Prop := ∀ (g : ℕ) (q : Polynomial k) (y : F), q.Separable → q.natDegree = 2 * g + 1 →
-  y ^ 2 = algebraMap (RatFunc k) F (algebraMap (Polynomial k) (RatFunc k) q) → (RatFunc k)⟮y⟯ = ⊤ → gen k F = g
 variable {F} in
 def EveryGenusOccurs : Prop := ∀ g : ℕ, ∃ (F : Type) (_ : Field F) (_ : Algebra (RatFunc k) F)
   (_ : FiniteDimensional (RatFunc k) F) (_ : Algebra k F) (_ : IsScalarTower k (RatFunc k) F), gen k F = g

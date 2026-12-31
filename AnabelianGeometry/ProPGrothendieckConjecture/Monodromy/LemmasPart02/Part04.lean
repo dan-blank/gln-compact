@@ -82,7 +82,6 @@ theorem tensor_sum_mem_weight_sum {S : Type} [Fintype S] (m : ℕ) : ∀ (A : Fi
   refine (sum_congr rfl fun s _ => (sum_congr rfl fun z _ => ?_).trans sum_comm).trans sum_comm
   simp only [Fin.consEquiv_apply, Fin.cons_zero, Fin.cons_succ]
   exact (congrArg _ (r z s)).trans ((mul_sum ..).trans (sum_congr rfl fun t _ => by ring))
-theorem weightSpace_holds : GermWeightsAdditive := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ => tensor_sum_mem_weight_sum
 variable (a : IsWeightOneDiscAction W g σ)
 include a
 theorem IsWeightOneDiscAction.lv {n} (l : IsPointOfLevel ev n) (e) : IsPointOfLevel (h := h) (ev.comp (σ e)) n := ⟨l.1.comp ((a 0).2.2 e).1, fun b => (congrArg (ev · ^ _) ((a b).2.2 e).2).trans (l.2 _)⟩

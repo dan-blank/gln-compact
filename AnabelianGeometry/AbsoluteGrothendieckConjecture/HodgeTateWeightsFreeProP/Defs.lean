@@ -64,26 +64,8 @@ def HasCohomologyWeights {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Gr
       (∀ f ∈ crossedHomSubmodule p V ψ, ∃ c : Fin d → ℂ_[p], f - ∑ i, c i • φ i ∈ coboundarySubmodule p V ψ) ∧
       ∀ σ : H0, (σ : padicInertiaSubgroup p) ∈ H → ∀ i, twistedEquivarianceDefect p ρ V σ (ks i) (φ i) ∈ coboundarySubmodule p V ψ
 
-def weightQuadraticSum {d : ℕ} (ks : Fin d → ℤ) : ℤ :=
-  ∑ i, ks i * (ks i - 1)
-
-open Classical in
-def cohomologyWeightQuadratic {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-    (ρ : H0 →* MulAut F) (V : Subgroup F) (ψ : V →* ℂ_[p]ˣ) : ℤ :=
-  if h : ∃ d : ℕ, ∃ ks : Fin d → ℤ, HasCohomologyWeights p ρ V ψ d ks then
-    weightQuadraticSum h.choose_spec.choose
-  else 0
-
-def weightQuadraticFourier {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
-    (ρ : H0 →* MulAut F) (V : Subgroup F) (n : ℕ) (v : V) : ℂ_[p] :=
-  (Nat.card (PPowerTorsionChars p V n) : ℂ_[p])⁻¹ *
-    ∑ᶠ ψ : PPowerTorsionChars p V n, (cohomologyWeightQuadratic p ρ V ψ.1 : ℂ_[p]) * (((ψ.1 v)⁻¹ : ℂ_[p]ˣ) : ℂ_[p])
-
 def IsContinuousPadicAddHom {F : Type} [Group F] [TopologicalSpace F] (f : F → ℤ_[p]) : Prop :=
   Continuous f ∧ ∀ g h, f (g * h) = f g + f h
-
-def kerModPPow {F : Type} [Group F] (δ : F →* Multiplicative ℤ_[p]) (m : ℕ) : Subgroup F :=
-  ((AddMonoidHom.toMultiplicative (PadicInt.toZModPow (p := p) m).toAddMonoidHom).comp δ).ker
 
 end
 

@@ -16,7 +16,6 @@ def semidirectLeft (q : ActionSemidirect ρ) : F := SemidirectProduct.left q
 def semidirectRight : ActionSemidirect ρ →* H := SemidirectProduct.rightHom
 def semidirectMk₂ (f : F) (σ : H) : ActionSemidirect ρ := (⟨f, σ⟩ : F ⋊[ρ] H)
 theorem semidirectLeft_mul (q q' : ActionSemidirect ρ) : semidirectLeft ρ (q * q') = semidirectLeft ρ q * ρ (semidirectRight ρ q) (semidirectLeft ρ q') := rfl
-theorem semidirectLeft_inv (q : ActionSemidirect ρ) : semidirectLeft ρ q⁻¹ = ρ (semidirectRight ρ q)⁻¹ (semidirectLeft ρ q)⁻¹ := rfl
 def actionSemidirectEquivProd : ActionSemidirect ρ ≃ F × H where
   toFun q := (semidirectLeft ρ q, semidirectRight ρ q)
   invFun x := semidirectMk₂ ρ x.1 x.2

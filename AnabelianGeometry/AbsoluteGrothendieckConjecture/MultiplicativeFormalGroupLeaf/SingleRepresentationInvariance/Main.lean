@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Invariants.OpenSubgroups
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LeafBundles.MainTheorems.Invariance
 
 namespace AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance
@@ -245,20 +244,5 @@ theorem almostInvariantApproximation_of_lattice_case {S : W4Base p Cp G} (N : W4
   almostInvariantApproximation_of_finite_extension N hmono D hT (AbsoluteGrothendieck.LeafBundles.Top.componentBoundFiniteExtension_holds p Cp G S)
 
 end
-
-def invarianceOfLatticeTate : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.taAreMonomialVariables) (D : LeafData S),
-    latticeTateCondition S → ∀ H : Subgroup G, IsOpen (H : Set G) → almostInvariantApproximation D H
-
-theorem invarianceOfLatticeTate_thm : invarianceOfLatticeTate := by
-  intro p _ Cp _ _ _ _ _ G _ _ _ _ S N hmono D hT
-  exact almostInvariantApproximation_of_lattice_case N hmono D hT
-
-theorem almostInvariantTheorem_of_invarianceOfLatticeTate : almostInvariantTheoremMonomial := by
-  intro p _ Cp _ _ _ _ _ G _ _ _ _ S N hmono D hT
-  exact almostInvariantApproximation_of_lattice_case N hmono D (latticeTateCondition_of_tateCondition S hT)
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance

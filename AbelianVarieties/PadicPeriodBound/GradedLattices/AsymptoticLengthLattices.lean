@@ -12,7 +12,6 @@ variable {U : Ultrafilter ℕ} {f g a b c d a' b' c' d' : ℕ → ℝ}
 
 def LeUpToNullSequence (U : Ultrafilter ℕ) (f g : ℕ → ℝ) : Prop := ∀ ε > 0, ∀ᶠ j in (U : Filter ℕ), f j ≤ g j + ε
 theorem LeUpToNullSequence.of_ev (h : ∀ᶠ j in (U : Filter ℕ), f j ≤ g j) : LeUpToNullSequence U f g := fun _ e => h.mono fun _ k => by linarith
-theorem LeUpToNullSequence.rfl : LeUpToNullSequence U f f := .of_ev (.of_forall fun _ => le_rfl)
 theorem LeUpToNullSequence.add (h : LeUpToNullSequence U a b) (h' : LeUpToNullSequence U c d) : LeUpToNullSequence U (fun j => a j + c j) fun j => b j + d j := fun ε e => by
   filter_upwards [h (ε / 2) (by positivity), h' (ε / 2) (by positivity)] with j x y
   linarith

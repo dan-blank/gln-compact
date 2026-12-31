@@ -27,14 +27,6 @@ def foxJetOfDeriv {h : ℕ} (c : ℂ_[p]) (Th : Fin h × (Fin h →₀ ℕ) → 
     | [k, l], [m, j] => Th (l, Finsupp.single k 1) (j, Finsupp.single m 1)
     | _, _ => 0
 
-def magnusActionEqJetMatrix : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A,
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → isMagnusSeries p gen μ → isMagnusCoordAction p ρ μ 2 A →
-    ∀ H a U, basisFoxMatrixData p H0 gen ρ H a U → ∀ σ : H0, (σ : padicInertiaSubgroup p) ∈ H →
-      A σ = foxJetMatrix p a U σ
-
 def jetOfDerivIsDeriv : Prop :=
   ∀ (hp2 : p ≠ 2) {h : ℕ} (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) ℤ_[p])
     (U : padicInertiaSubgroup p → Matrix (Fin h) (Fin h) (AbsoluteGrothendieck.MultivariableSenOperator.Stmt.padicIntMvPowerSeries p h)) (n : ℕ)

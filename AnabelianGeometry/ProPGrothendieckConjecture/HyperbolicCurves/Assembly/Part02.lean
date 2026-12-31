@@ -10,7 +10,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurve
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Weights.Characters
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Genericity.ValuesOfFamily
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Automorphisms.ActionOnPlaces
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Genericity.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Genericity.Representatives
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Forms.BasePointsAssembly
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Pairing.CornerOfHomomorphisms
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.CharacterFamilies.SemilinearAction
@@ -20,7 +20,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurve
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Forms.ZerosAssembly
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Kummer.InertiaOnRoots
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Automorphisms.CountingCusps
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Kummer.LineExamples
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Kummer.AlgebraicClosure
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Weights.Strictness
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.ScalarCommutators.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Pairing.Adjoint
@@ -72,7 +72,5 @@ theorem j_dp : PointwiseDichotomy := dp_of j_P rowsStatement_holds (k1_of j_P ro
 theorem deepLayersGood_holds : DeepLayersGood := deepLayersGood_of j_P j_mk kernelDimension_holds topDigitManyTranslates_holds (e1_of j_P weightsZeroAndOne_holds compactMatrixGroupHoms_holds)
 theorem independentForms_statement_holds : PP := independentForms_statement_of_curveDuality j_P rowsStatement_holds weightsZeroAndOne_holds j_i4 (curveDuality_of j_P rowsStatement_holds j_mk kernelDimension_holds (is_of j_P weightsZeroAndOne_holds) (pairingInverse_of j_P rowsStatement_holds)) (freeLinesZeroAndDoubleZero_of j_P countableConstantsSpecialise_holds placesOfLargeDegree_holds)
 theorem j_n0k : N0k := n0k_of j_Q j_mk kernelDimension_holds j_dp (pairing_commutator_cocycle_of_lemmas j_P rowsStatement_holds em_holds gr_holds) (n5_of j_P weightsZeroAndOne_holds) (badLayerStatement_of j_P rowsStatement_holds weightsZeroAndOne_holds j_mk kernelDimension_holds j_dp deepLayersGood_holds) (mapOfEqualKernels_of j_P j_mk kernelDimension_holds independentForms_statement_holds th_head.1) (commuting_modulo_normal_of_lemmas j_P decompositionGroups_statement_holds)
-theorem j_n0 : N0 := n0_of j_n0k (formZerosStatement_of_genericForm j_P rowsStatement_holds unramifiedParameter_statement_holds weightsZeroAndOne_holds (genericForm_of j_P j_i4) (affine_kummer_cocycle_of_lemmas j_P))
 theorem conjugation_graph_holds : NZg := conjugation_graph_of_lemmas j_Q fixed_tower_holds
-theorem nz_head : CentralizerGeometricOfUnit ∧ NonconstantUnitExamples ∧ MC' := ⟨fun p _ Ω Q _ _ _ _ _ _ _ _ _ M C h N y S a b c d e f g i o => conjugation_graph_holds p Ω Q M C h N y S a b c d e f g i (.inl ⟨j_n0, o⟩), nonconstantUnitExamples_holds, inertia_on_roots_holds⟩
 end ProPGrothendieck.HyperbolicCurves

@@ -19,13 +19,6 @@ theorem character_interpolation_holds : AbsoluteGrothendieck.SenOperatorFreeProP
 
 theorem moment_coset_growth_order : B_Cut p := AbsoluteGrothendieck.SenOperatorFreeProP.BB.b_main p (character_interpolation_holds p)
 
-theorem galoisTheoryStatement_of_equivariance (hTop : AutomorphismFamilyMoments p) (hPolynomialPresentation : AbsoluteGrothendieck.ScaledProcyclicMoments.PresentationImpHypotheses p)
-    (hE : E_Cut p) (hMatchingFunctoriality : AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.NonEigenvectorNeighborhoodBound p) :
-    GaloisTheoryStatement p :=
-  AbsoluteGrothendieck.SenOperatorFreeProP.GaloisTheorem.gal_of p hTop hPolynomialPresentation (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p) (AbsoluteGrothendieck.SenOperatorFreeProP.SenMoments.momentDistributionExists_of_senOperator p (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p))
-    (AbsoluteGrothendieck.SenOperatorFreeProP.SenMoments.inv_main p (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p)) (AbsoluteGrothendieck.SenOperatorFreeProP.GaloisTransport.link_main p (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p))
-    (moment_coset_growth_order p) hE (AbsoluteGrothendieck.SenOperatorFreeProP.ProPAutomorphisms.pro_main p) (AbsoluteGrothendieck.SenOperatorFreeProP.ProPAutomorphisms.fam_main p hMatchingFunctoriality)
-
 theorem galoisTheoryStatement_of_equivariance_without_rank (hTop : AbsoluteGrothendieck.ScaledProcyclicMoments.FamilyVanishingWithoutRank p) (hPolynomialPresentation : AbsoluteGrothendieck.ScaledProcyclicMoments.ProPresentationAbelianisationHeisenberg p)
     (hE : E_Cut p) (hMatchingFunctoriality : AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.NonEigenvectorNeighborhoodBound p) :
     GaloisTheoryStatement p :=
@@ -34,11 +27,6 @@ theorem galoisTheoryStatement_of_equivariance_without_rank (hTop : AbsoluteGroth
     (moment_coset_growth_order p) hE (AbsoluteGrothendieck.SenOperatorFreeProP.ProPAutomorphisms.pro_main p) (AbsoluteGrothendieck.SenOperatorFreeProP.ProPAutomorphisms.fam_main p hMatchingFunctoriality)
 
 theorem galois_senConjOperatorsExist_holds : GaloisSenConjOperatorsExist p := AbsoluteGrothendieck.SenOperatorFreeProP.WeightSpaceTraces.galExists_of p (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p)
-
-theorem galois_weightSpaceTraceVanishing_of_equivariance (hTop : AutomorphismFamilyMoments p) (hPolynomialPresentation : AbsoluteGrothendieck.ScaledProcyclicMoments.PresentationImpHypotheses p)
-    (hE : E_Cut p) (hMatchingFunctoriality : AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.NonEigenvectorNeighborhoodBound p) :
-    GaloisWeightSpaceTraceVanishing p :=
-  AbsoluteGrothendieck.SenOperatorFreeProP.WeightSpaceTraces.weightSpaceTraceVanishing_of_galoisTheoryStatement p (galoisTheoryStatement_of_equivariance p hTop hPolynomialPresentation hE hMatchingFunctoriality) (AbsoluteGrothendieck.SenOperatorFreeProP.FreeSenOperatorExistence.th_main p)
 
 theorem galois_weightSpaceTraceVanishing_of_equivariance_without_rank (hTop : AbsoluteGrothendieck.ScaledProcyclicMoments.FamilyVanishingWithoutRank p) (hPolynomialPresentation : AbsoluteGrothendieck.ScaledProcyclicMoments.ProPresentationAbelianisationHeisenberg p)
     (hE : E_Cut p) (hMatchingFunctoriality : AbsoluteGrothendieck.ScaledProcyclicMoments.ChartLinearAlgebra.NonEigenvectorNeighborhoodBound p) :

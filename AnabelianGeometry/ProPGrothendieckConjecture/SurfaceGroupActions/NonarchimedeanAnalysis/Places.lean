@@ -103,8 +103,6 @@ theorem placeValue_mul₅ (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) (b :
   rw [placeValue_eq_of_valuation_sub_lt_one₃ ι h a, placeValue_eq_of_valuation_sub_lt_one₃ ι h b, placeValue_eq_of_valuation_sub_lt_one₃ ι h (place_valuation_mul_sub_lt_one h a b), map_mul]
 theorem placeValue_neg (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) : vl ι (-x) V = - vl ι x V := by
   rw [eq_neg_iff_add_eq_zero, ← placeValue_add₃ ι t h (neg_mem a) a, neg_add_cancel, placeValue_zero₂ ι h]
-theorem placeValue_sub₃ (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) (b : y ∈ V) : vl ι (x - y) V = vl ι x V - vl ι y V := by
-  rw [sub_eq_add_neg, placeValue_add₃ ι t h a (neg_mem b), placeValue_neg ι t h b, sub_eq_add_neg]
 theorem placeValue_eq_zero_iff (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) : vl ι x V = 0 ↔ V.valuation x < 1 := by
   obtain ⟨c, a⟩ := place_exists_residue t h a
   rw [placeValue_eq_of_valuation_sub_lt_one₃ ι h a, map_eq_zero]
@@ -118,12 +116,6 @@ theorem placeValue_pow₃ (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) (n :
   induction n with
   | zero => simpa using placeValue_one₄ ι h
   | succ n ih => rw [pow_succ, placeValue_mul₅ ι t h (pow_mem a n) a, ih, pow_succ]
-theorem placeValue_sum₂ (h : IsPlaceTrivialOnConstants k V) {J : Type} (s : Finset J) {f : J → Ω} (a : ∀ j ∈ s, f j ∈ V) : vl ι (∑ j ∈ s, f j) V = ∑ j ∈ s, vl ι (f j) V := by
-  induction s using Finset.induction_on with
-  | empty => simpa using placeValue_zero₂ ι h
-  | insert j s n ih =>
-    have b : ∀ i ∈ s, f i ∈ V := fun i m => a i (by simp [m])
-    rw [Finset.sum_insert n, Finset.sum_insert n, placeValue_add₃ ι t h (a j (by simp)) (sum_mem b), ih b]
 theorem placeValue_aeval₂ (h : IsPlaceTrivialOnConstants k V) (a : x ∈ V) (p : k[X]) : vl ι (aeval x p) V = (p.map ι).eval (vl ι x V) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add, placeValue_add₃ ι t h (place_aeval_mem h a p) (place_aeval_mem h a q), hp, hq, Polynomial.map_add, eval_add]

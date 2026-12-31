@@ -180,5 +180,4 @@ theorem secondAuxiliaryStatement_holds : GG := by
   rcases le_total i n with l | l
   · rw [min_eq_left l]
   · rw [min_eq_right l, z]; exact pow_eq_zero_of_le l z
-theorem traceFormKernel_statement : GG := secondAuxiliaryStatement_holds
 end ProPGrothendieck.VirtuallySolubleAction

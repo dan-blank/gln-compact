@@ -22,8 +22,6 @@ def absValueIntegerSubring (v : AbsoluteValue F ℝ) (na : IsNonarchimedean v) (
   zero_mem' := ⟨zero_mem _, by rw [map_zero]; exact zero_le_one⟩
   neg_mem' := fun ha => ⟨neg_mem ha.1, by rw [v.map_neg]; exact ha.2⟩
 
-theorem mem_absValueIntegerSubring_iff (na : IsNonarchimedean v) {a : F} : a ∈ absValueIntegerSubring v na L ↔ a ∈ L ∧ v a ≤ 1 := Iff.rfl
-
 def absValueResidueHom (na : IsNonarchimedean v) (h : IsResidueFieldOf v D L ρ d r) : absValueIntegerSubring v na L →+* E where
   toFun a := r a.1
   map_one' := by
@@ -45,9 +43,6 @@ theorem absValueResidueHom_surjective (na : IsNonarchimedean v) (h : IsResidueFi
 theorem absValueResidueHom_eq_zero_iff (na : IsNonarchimedean v) (h : IsResidueFieldOf v D L ρ d r) (a : absValueIntegerSubring v na L) : absValueResidueHom na h a = 0 ↔ v a.1 < 1 :=
   (h.1 a.1 a.2.1 a.1 a.2.1 a.2.2 a.2.2).2.2.1
 
-theorem exists_const_residue_eq_algebraMap (hρ : IsConstantResidueMap ρ) (h : IsResidueFieldOf v D L ρ d r) (c : k) : ∃ c₀ : Qb p, ‖c₀‖ ≤ 1 ∧ r (algebraMap _ F c₀) = algebraMap k E c := by
-  obtain ⟨c₀, h1, rfl⟩ := hρ.2 c
-  exact ⟨c₀, h1, h.2.1 c₀ h1⟩
 end
 
 section

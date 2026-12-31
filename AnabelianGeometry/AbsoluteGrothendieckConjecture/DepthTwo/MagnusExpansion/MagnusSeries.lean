@@ -325,15 +325,6 @@ end Lim
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem existsMagnusSeries_holds : existsMagnusSeries p := by
-  intro H0 V _ _ _ _ _ _ g gen ρ e _ hH
-  have hb := hH.2.2.2.1
-  refine ⟨fun v => magnusCoeffLimit hb ⟨v, Subgroup.mem_top v⟩, fun w => ?_, fun v => magnusCoeffLimit_nil hb _,
-    fun u v => magnusCoeffLimit_mul hb ⟨u, Subgroup.mem_top u⟩ ⟨v, Subgroup.mem_top v⟩,
-    fun i => magnusCoeffLimit_gen hb i⟩
-  exact AbsoluteGrothendieck.FreeProPHodgeTateWeights.cont_of_mod _ fun r =>
-    (magnusCoeffLimit_lc hb r w).comp_continuous (continuous_id.subtype_mk fun v => Subgroup.mem_top v)
-
 end
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo.Top

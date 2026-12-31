@@ -3,10 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.HolomorphicSplitting.Int
 namespace AbsoluteGrothendieck.BanachHolomorphicSplitting.EntireApproximation
 open MeasureTheory Complex
 
-theorem isOpen_vertical_strip (s t : ℝ) : IsOpen (OpenVerticalStrip s t) :=
-  (isOpen_lt continuous_const Complex.continuous_re).inter
-    (isOpen_lt Complex.continuous_re continuous_const)
-
 theorem norm_gaussian_kernel_le (n : ℝ) (hn : 0 ≤ n) (u z : ℂ) (A B : ℝ) (hA : (u.re - z.re) ^ 2 ≤ A)
     (hB : z.im ^ 2 ≤ B) :
     ‖Complex.exp (n * (u - z) ^ 2)‖ ≤ Real.exp (n * (A + B)) * Real.exp (-(n / 2) * u.im ^ 2) := by

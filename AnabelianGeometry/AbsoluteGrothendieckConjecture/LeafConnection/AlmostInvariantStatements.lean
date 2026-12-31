@@ -114,13 +114,6 @@ def AlmostInvariantLowLevelBound : Prop := 3 ≤ p → ∀ (g m : ℕ) (G : Gaus
       (∀ σ ∈ H, ∀ t, B.ac Y σ a - a = (p : ℤ_[p]) ^ k • t →
         ν (Y.act B.wt σ u * br B.β t * v - u * Y.act B.wt σ v) ≤ ε * ν v ^ 2) → ν u ≤ cR * ε * ν v
 
-def AxDescentStatement : Prop := ∀ (g m : ℕ) (G : GaussField₂ p g) (B : LatticeWithFormBasis G m) (Y : Gal G B.H0) (H : Subgroup Y.Γ),
-    IsOpen (H : Set Y.Γ) → ∀ (r : Fin (m + 1) → ℝ) (ν : PS m G.CC → ℝ), Gen B.β r → IsMultiplicativeSpectralNorm B.β r ν →
-    ∀ x ∈ GroupRingImage₂ B.β Set.univ Set.univ, ∀ y ∈ GroupRingImage₂ B.β Set.univ Set.univ, y ≠ 0 → ∀ δ η : ℝ, 0 < η →
-      (∀ σ ∈ H, Y.res σ = 1 → ν (Y.act B.wt σ x * y - x * Y.act B.wt σ y) ≤ δ * ν y ^ 2) →
-      ∃ u ∈ GroupRingImage₂ B.β (Y.RestrictionKernelFixedSet H) Set.univ, ∃ v ∈ GroupRingImage₂ B.β (Y.RestrictionKernelFixedSet H) Set.univ, v ≠ 0 ∧
-        ν (x * v - y * u) ≤ max ((p : ℝ) ^ 2 * δ) η * ν y * ν v
-
 def AlmostInvariantFromLowLevel : Prop := 3 ≤ p → ∀ (g m : ℕ) (G : GaussField₂ p g) (B : LatticeWithFormBasis G m) (Y : Gal G B.H0) (H : Subgroup Y.Γ),
     IsOpen (H : Set Y.Γ) → ∀ ε : ℝ, 0 < ε → ε < 1 → ∃ e : ℕ, ∀ r, GenericAtAllScales B.β r → ∃ n1 : ℕ,
     ∀ (t t' : ℕ) (ν : PS m G.CC → ℝ) (κ : G.CC), t ≤ t' → IsMultiplicativeSpectralNorm B.β (pr p (n1 + t' : ℕ) r) ν → κ ≠ 0 →

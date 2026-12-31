@@ -49,29 +49,4 @@ theorem kf_z {W : Subgroup Y.Q} (o : IsOpen (W : Set Y.Q)) {α β c c' t t' y y'
     simpa [mul_assoc] using this)
   rwa [conj_pow, inv_inv] at this
 end
-theorem kf_of (pa : C.IntersectionNumbers) : OrthogonalFamiliesFinite := by
-  intro p _ Y S og
-  obtain ⟨I, hI⟩ := exists_isIntersectionPairingFamily pa Y
-  by_contra! H
-  obtain ⟨m1, -⟩ := AbsoluteGrothendieck.NodalSurfaceGroup.malnormal_main p Y.Q Y.g _ _ (C.proP_surfaceGroup Y) (isProPSurfaceGroup_surfaceSystem_top Y.sf)
-  obtain ⟨c, c1, c2⟩ := exists_seq_of_forall_finset_exists (fun c => MaxCyc c ∧ ∃ a ∈ S, a ≠ 1 ∧ a ∈ Cyc c) (fun c c' => ¬ ConjCyc c c' ∧ ¬ ConjCyc c' c) fun T _ => by
-    obtain ⟨a, m, h⟩ := H (insert 1 T)
-    have o : a ≠ 1 := fun e => h 1 (by simp) 1 (by simp [e])
-    obtain ⟨c, u, v⟩ := m1 a o
-    exact ⟨c, ⟨u, a, m, o, v⟩, fun t w => ⟨fun ⟨q, e⟩ => h t (by simp [w]) q⁻¹ (by simpa [mul_assoc, Cyc] using conj_mem_cyclicClosure_conj (e.le v) q⁻¹), fun ⟨q, e⟩ => h t (by simp [w]) q (e.ge (conj_mem_cyclicClosure_conj v q))⟩⟩
-  refine absurd (Top.orthogonalProcyclicFiniteness_holds p Y.Q Y.g _ _ (4 * Y.g) (c ·) (C.proP_surfaceGroup Y) (isProPSurfaceGroup_surfaceSystem_top Y.sf) (fun i => (c1 i).1) (fun i j n => (lt_or_gt_of_ne n).elim (fun h => (c2 _ _ h).1) fun h => (c2 _ _ h).2)
-    fun W _ o g a b s i j y y' ⟨t, u⟩ ⟨t', u'⟩ l hl du => ?_) (by omega)
-  replace u := u.le (Subgroup.le_topologicalClosure _ (Subgroup.mem_zpowers _))
-  replace u' := u'.le (Subgroup.le_topologicalClosure _ (Subgroup.mem_zpowers _))
-  obtain ⟨h1, -, -, -, h5⟩ := hI W o
-  obtain ⟨e, he⟩ := h5 g a b ⟨s.1, s.2.1, fun P _ _ h α β r => by simp only [funext_iff]; exact s.2.2 P h α β r⟩
-  obtain ⟨w, -, hw⟩ := (h1 ((W : Set Y.Q).indicator l)).1 ⟨(continuousOn_univ.1 (Set.union_compl_self (W : Set Y.Q) ▸ (continuousOn_union_iff_of_isOpen o (W.isClosed_of_isOpen o).isOpen_compl).2
-    ⟨hl.1.congr fun _ m => Set.indicator_of_mem m l, continuousOn_const.congr fun _ m => Set.indicator_of_notMem m l⟩)), fun y e => Set.indicator_of_notMem e l, fun y e z e' => by simp [e, e', mul_mem e e', hl.2 y e z e']⟩
-  have k := u_ho hI o u'.2
-  suffices I W y' y = 0 by
-    rw [← Set.indicator_of_mem (s := W) u'.2 l, ← hw, he, hw, ← mul_zero e.1, ← this, ← du _ ⟨k.1.continuousOn, k.2.2⟩]
-    simp [AbsoluteGrothendieck.SecondMomentModules.om]
-  obtain ⟨-, α, a1, a2, a3⟩ := c1 i
-  obtain ⟨-, β, b1, b2, b3⟩ := c1 j
-  exact kf_z hI o (og β b1 α a1) a2 a3 b2 b3 u u'
 end ProPGrothendieck.SO.U

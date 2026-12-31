@@ -15,11 +15,6 @@ theorem alg_co_one (c : ℂ_[p]) : co p (fun _ : Unit => c) (fun (_ : X) _ => (1
   funext y
   simp [co, padicIntToComplexPadic_one]
 
-theorem alg_co_smul {I : Type} [Fintype I] (c : ℂ_[p]) (d : I → ℂ_[p]) (ν : X → I → ℤ_[p]) :
-    c • co p d ν = co p (c • d) ν := by
-  funext y
-  simp [co, Finset.mul_sum, mul_assoc]
-
 theorem alg_co_add {I : Type} [Fintype I] (d d' : I → ℂ_[p]) (ν : X → I → ℤ_[p]) :
     co p (d + d') ν = co p d ν + co p d' ν := by
   funext y

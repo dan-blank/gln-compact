@@ -95,9 +95,6 @@ def galoisAutCyclotomicFixed (g0 : baseGaloisGroup p) : cyclotomicFixedSubfield 
     show g0 • ((x : ℂ_[p]) + y) = g0 • (x : ℂ_[p]) + g0 • (y : ℂ_[p])
     exact baseGaloisGroup_smul_add g0 _ _)
 
-theorem galoisAutCyclotomicFixed_val (g0 : baseGaloisGroup p) (x : cyclotomicFixedSubfield (p := p)) :
-    ((galoisAutCyclotomicFixed g0 x : cyclotomicFixedSubfield (p := p)) : ℂ_[p]) = g0 • (x : ℂ_[p]) := rfl
-
 def cyclotomicLevelSubring (l : ℕ) : Subring (cyclotomicFixedSubfield (p := p)) where
   carrier := {x | (x : ℂ_[p]) ∈ cyclotomicLevelClosure p l}
   mul_mem' := fun {x y} hx hy σ hσ => by

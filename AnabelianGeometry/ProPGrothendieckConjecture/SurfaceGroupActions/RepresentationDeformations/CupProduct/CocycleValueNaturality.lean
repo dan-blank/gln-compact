@@ -97,8 +97,5 @@ theorem cv_comp_monoidHom {G' : Type} [Group G'] (t : G →* G') (c : G' → G' 
     rw [pf, pf, e3, ← List.map_take, map_list_prod]
   simp only [cv, e1, e2, Function.comp_apply, map_mul]
 
-theorem map_cv_addMonoidHom {A' : Type} [AddCommGroup A'] (φ : A →+ A') (c : G → G → A) (a b : Fin g → G) :
-    φ (cv c a b) = cv (fun x y => φ (c x y)) a b := by
-  simp [cv, map_sum]
 end
 end ProPGrothendieck.SurfaceGroupOuterActions.B

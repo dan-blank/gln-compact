@@ -136,34 +136,6 @@ theorem s5_lev (hq : q.Prime) (nd : ¬ q ∣ N) {o : X.Au} (om : o ∈ A.J) (o1 
     · by_cases m : s ∈ U.J
       · exact (Set.indicator_of_mem m l).trans (l3 s (ub m) m)
       · exact (Set.indicator_of_notMem m l).trans (x1 s m).symm
-theorem s5_cnt (lv : ∀ H, A.IsCoveringGroup H → ∃ A₁, A.IsCoveringWithSameCusps A₁ ∧ A₁.J = H) {k : ℕ} (ek : A.HasEulerRank k) (hq : q.Prime) (nd : ¬ q ∣ N) {o : A.J} (o1 : χ o = 1) {ρ : A.J →* Module.End ℤ (s5D U q)} (hρ : ∀ g x, (ρ g x).1 = cj RatModInt₂ g.1 x.1)
-    (d : ℕ) (hd : d ∣ N) : {x : s5D U q | q • x = 0 ∧ (ρ o ^ d) x = x}.ncard = q ^ (k * d + 1) := by
-  have om := o.2
-  have hc := s5_cm (ZMod.castHom hd (ZMod d)).toAddMonoidHom hχ
-  obtain ⟨-, -, c1, c2⟩ := additiveMap_pure_zero_iff.1 hc
-  obtain ⟨B, lB, eB⟩ := lv ((monoidHomOfAdditiveMap hc.1).ker.map A.J.subtype) ⟨Subgroup.map_subtype_le _, s5_gm (s5_gi (curveGroup_mem_near_one A) c1) fun s k => ⟨⟨s, k.1⟩, k.2, rfl⟩, fun V v n s m e => ⟨⟨s, m⟩, c2 V v n s m e, rfl⟩⟩
-  have ix : B.J.relIndex A.J = d := by
-    have su : Function.Surjective (monoidHomOfAdditiveMap hc.1) := fun z => by
-      obtain ⟨c, e⟩ := ZMod.intCast_surjective z.toAdd
-      exact ⟨o ^ c, (additiveMap_zpow hc om c).trans (.trans (by simp [o1, ZMod.cast_one hd]) e)⟩
-    rw [eB, Subgroup.relIndex, Subgroup.subgroupOf, Subgroup.comap_map_eq_self_of_injective A.J.subtype_injective, Subgroup.index_ker, MonoidHom.range_eq_top.2 su, Subgroup.card_top,
-      Nat.card_congr Multiplicative.toAdd, Nat.card_zmod]
-  have hB : ∀ s, s ∈ B.J ↔ s ∈ A.J ∧ ZMod.castHom hd (ZMod d) (χ s) = 0 := fun s => by
-    rw [eB]
-    refine ⟨?_, fun a => ⟨⟨s, a.1⟩, a.2, rfl⟩⟩
-    rintro ⟨t, a, rfl⟩
-    exact ⟨t.2, a⟩
-  have e := (ncard_torsion_ratModInt_hom_eq_ncard_zmod_hom B (pow_pos hq.pos 1)).trans (ek q hq 1 B lB)
-  rw [pow_one q, one_mul, ix] at e
-  rw [← map_pow ρ o d]
-  refine (s5_im _).trans (.trans (congrArg Set.ncard (Set.ext fun h => ⟨?_, fun a => ?_⟩)) ((s5_lev hχ le hU hq nd om o1 hd lB hB).trans e))
-  · rintro ⟨a, b, c⟩
-    exact ⟨a.1, congrArg Subtype.val b, (hρ (o ^ d) ⟨h, a⟩).symm.trans (congrArg Subtype.val c)⟩
-  · exact ⟨⟨a.1, 1, by rw [pow_one, a.2.1]⟩, Subtype.ext a.2.1, Subtype.ext ((hρ (o ^ d) _).trans a.2.2)⟩
-omit hχ hU in
-theorem ncard_primePow_torsion_eq_of_eulerRank {R : ℕ} (hR : A.HasEulerRank R) (hq : q.Prime) (j : ℕ) : {x : s5D U q | q ^ j • x = 0}.ncard = q ^ (j * (R * U.J.relIndex A.J + 1)) := by
-  rw [s5_im, ← hR q hq j U le, ← ncard_torsion_ratModInt_hom_eq_ncard_zmod_hom U (pow_pos hq.pos j)]
-  exact congrArg _ (Set.ext fun h => ⟨fun ⟨a, b⟩ => ⟨a.1, congrArg Subtype.val b⟩, fun a => ⟨⟨a.1, j, a.2⟩, Subtype.ext a.2⟩⟩)
 omit hχ le hU
 theorem s5_sh {T : Type} [AddCommGroup T] {u : Module.End ℤ T} {n : ℤ} {h : ℤ → T} (e : ∀ a, h (a + n) = u (h a)) (f : ℤ[X]) (a : ℤ) :
     aeval (R := ℤ) (A := Module.End ℤ (ℤ → T)) (LinearMap.funLeft ℤ T (· + (1 : ℤ))) f h (a + n) = u (aeval (R := ℤ) (A := Module.End ℤ (ℤ → T)) (LinearMap.funLeft ℤ T (· + (1 : ℤ))) f h a) := by
@@ -171,58 +143,4 @@ theorem s5_sh {T : Type} [AddCommGroup T] {u : Module.End ℤ T} {n : ℤ} {h : 
   have b2 := s5_int (O := LinearMap.funLeft ℤ T (· + (1 : ℤ))) (σ := LinearMap.funLeft ℤ T (· + (1 : ℤ))) (u.toAddMonoidHom.compLeft ℤ) (fun _ => rfl) f h
   rw [show (LinearMap.funLeft ℤ T (· + n)).toAddMonoidHom h = u.toAddMonoidHom.compLeft ℤ h from funext e, ← b2] at b1
   exact congrFun b1 a
-theorem s5_of (lv : LevelsRanksParameters) (eu : EulerRankExistsUnique) (_ : SheetFunctionsSeriesZerosUnits) (_ : SheetWeierstrassFactorization) (_ : WildInertiaAndTameGroup) (a0 : A0) (s3 : S3) (s4 : S4) (f3 : F3) (f2 : F2) (f4 : F4) (a3 : A3) : S5 := by
-  intro p hp X p2 A U q n χ o k v ne hq nd hχ le hU om o1 vx r ξ rd xi
-  replace s3 := s3 p X p2 A U q n χ o k v ne hq nd hχ le hU om o1 vx r ξ
-  replace s4 := fun i (x : s5D U q) => s4 p X p2 A U q n χ o k v ne hq nd hχ le hU om o1 vx r ξ i x.1 rd xi x.2
-  have pp := hp.out
-  have n0 : n ≠ 0 := fun e => nd (by simp [e])
-  have N1 : 1 < n * p := pp.one_lt.trans_le (Nat.le_mul_of_pos_left p n0.bot_lt)
-  have := Fact.mk N1
-  obtain ⟨ρ, hρ⟩ := s5_rho (q := q) hχ le hU
-  obtain ⟨o, rfl⟩ : ∃ o' : A.J, o'.1 = o := ⟨⟨o, om⟩, rfl⟩
-  have on : ρ o ^ (n * p) = 1 := LinearMap.ext fun x => Subtype.ext (by
-    rw [← map_pow, hρ]
-    exact s5_in x.2.1 ((hU _).2 ⟨pow_mem om _, by rw [Subgroup.coe_pow, additiveMap_pow hχ om, nsmul_eq_mul, ZMod.natCast_self, zero_mul]⟩))
-  have pr : ∀ x : s5D U q, ∃ k, q ^ k • x = 0 := fun x => x.2.2.imp fun _ => Subtype.ext
-  have ae : ∀ x : s5D U q, aeval (ρ o) (cyclotomic (n * p) ℤ) x = 0 ↔ aeval (cj RatModInt₂ o.1) (cyclotomic (n * p) ℤ) x.1 = 0 := fun x =>
-    Subtype.ext_iff.trans (iff_of_eq (congrArg (· = 0) (s5_int (s5D U q).subtype.toAddMonoidHom (hρ o) _ x)))
-  obtain ⟨R, hR, -⟩ := (eu p X p2 A ne).1 fun e => one_ne_zero (o1.symm.trans ((hU _).1 (Subgroup.mem_sInf.1 (e.ge om) _ le.1)).2)
-  have dv := s5_div hq.pos (ncard_primePow_torsion_eq_of_eulerRank le hR hq) pr
-  refine ⟨fun h a => ?_, fun ek => ?_⟩
-  · obtain ⟨y, b, c⟩ := exists_nsmul_eq_of_aeval_cyclotomic_eq_zero hq nd on pr dv ⟨h, a.1⟩ ((ae _).2 a.2)
-    exact ⟨y.1, ⟨y.2, (ae y).1 b⟩, congrArg Subtype.val c⟩
-  have cnt := (f3 q (n * p) _ (ρ o) hq nd on).2 k N1 (s5_cnt hχ le hU (lv p X p2 A).1 ek hq nd o1 hρ)
-  choose sp h1 h2 using fun i x => (s4 i x).1
-  have ad : ∀ i x y, sp i (x + y) = sp i x + sp i y := fun i x y => (h2 i _ _ (((s4 i x).2 _ (h1 i x)).1 _ _ y.2 (h1 i y))).symm
-  obtain ⟨s, hs⟩ : ∃ s : s5D U q →+ Fin k → ℤ → DivisorClassGroup₂ p, ∀ x i a, s x i a = sp i (ρ (o ^ a) x) :=
-    ⟨.mk' (fun x i a => sp i (ρ (o ^ a) x)) fun x y => funext fun i => funext fun a => (congrArg (sp i) (map_add _ x y)).trans (ad i _ _), fun _ _ _ => rfl⟩
-  obtain ⟨τ, mv, -⟩ := (a0 p p2).1 1 1 0 (by simp)
-  replace mv : InducesDivisorClassMap (fun x => (x.1, x.2 + 1)) τ := by simpa using mv
-  obtain ⟨tp, c, an⟩ := a3 p p2 q hq (fun e => nd (e ▸ dvd_mul_left _ _)) τ mv
-  have ac := fun i => s5_ac hχ (vx i).1 (pow_mem om n) (by rw [additiveMap_pow hχ om, smul_smul, mul_comm p, nsmul_eq_mul, ZMod.natCast_self, zero_mul]) (by
-    rw [additiveMap_pow hχ om, o1, nsmul_one, ne_eq, ZMod.natCast_eq_zero_iff]
-    exact Nat.not_dvd_of_pos_of_lt n0.bot_lt (lt_mul_of_one_lt_right n0.bot_lt pp.one_lt))
-  choose ig j j1 j2 using ac
-  choose h p1 p3 using fun i => (f4 p q n (j i) _ τ c pp hq nd (j1 i) tp an).1
-  have ti : ∀ i, Function.Injective (τ ^ j i :) := fun i => ((Module.End.isUnit_iff _).1 ((IsUnit.of_pow_eq_one tp pp.ne_zero).pow _)).1
-  have pe : ∀ x i a, s x i (a + n) = (τ ^ j i) (s x i a) := fun x i a => by
-    rw [hs, hs, add_comm, zpow_add, zpow_natCast, map_mul, Module.End.mul_apply]
-    refine (h2 i _ _ ?_).symm
-    rw [hρ]
-    exact ((s4 i _).2 _ (h1 i _)).2 _ _ τ (ig i) (j2 i) mv
-  have sq : ∀ (x : s5D U q) i (a : ℕ) c, IsReducedClassOfCharacter U (v i) r ξ (cj RatModInt₂ (o.1 ^ a) x.1) c → s x i a = c := fun x i a c e => by
-    rw [hs, zpow_natCast]
-    refine (h2 i _ _ ?_).symm
-    rw [hρ]
-    exact e
-  have si : ∀ i x, s (ρ o x) i = LinearMap.funLeft ℤ (DivisorClassGroup₂ p) (· + (1 : ℤ)) (s x i) := fun i x => funext fun a => by
-    rw [LinearMap.funLeft_apply, hs, hs, zpow_add_one, map_mul, Module.End.mul_apply]
-  refine ((s5_ker hq nd on pr dv f2 s si h p3 (fun t t1 t2 => ?_) cnt).image Subtype.val).subset
-    fun x m => ⟨⟨x, m.1.1⟩, ⟨(ae _).2 m.1.2, funext fun i => s5_per n0 (ti i) (pe _ i) (fun _ => (map_zero _).symm) fun a => sq _ i a _ (m.2 i a)⟩, rfl⟩
-  obtain ⟨y, y1, y2⟩ := s3 (fun i a => t i a.1) 1 rd xi (funext fun i => funext fun a => by rw [pow_one]; exact congrFun (congrFun t1 i) a.1)
-  refine ⟨⟨y, y1⟩, funext fun i => s5_per n0 (ti i) (pe _ i) (fun a => ?_) fun a => sq _ i a _ (y2 i a)⟩
-  obtain ⟨f, e⟩ := t2 i
-  rw [e]
-  exact s5_sh (p1 i) f a
 end ProPGrothendieck.CurvesOverTowers

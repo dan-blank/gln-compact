@@ -19,6 +19,4 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part24.Firs
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames
 theorem g1_holds : G1 := g1_of q5_holds (q6_of classesAndPairing_holds) (q8_of (q4_of (q2_of q1_holds) q3_holds q5_holds) q5_holds (q7_of q1_holds classesAndPairing_holds)) q9_holds
 theorem secondAuxiliaryStatement_holds : GG := aux_statement_of_classesAndPairing classesAndPairing_holds auxiliaryVanishing_holds proPQuotientCocyclesPass_holds g1_holds
-theorem layerLevelsStatement_holds : LayerLevelsStatement := layerLevelsStatement_of Z.towerLayersStatement_holds
-theorem padicModelStatement_holds : PadicModelStatement := padicModelStatement_of Z.towerLayersStatement_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames

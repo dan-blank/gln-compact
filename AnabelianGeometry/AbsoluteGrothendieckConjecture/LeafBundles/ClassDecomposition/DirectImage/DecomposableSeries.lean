@@ -85,17 +85,6 @@ theorem ua_mem_decomposableSubring (j : ℕ) (ν : Fin S.h → Fin (p ^ j)) :
       map_zero, mul_zero]
   · intro h; exact absurd (Finset.mem_univ _) h
 
-theorem subst_iterate_mem_decomposableSubring (j : ℕ) {c : MvPowerSeries (Fin S.g) Cp} (hc : c ∈ tateAlgebraEqualRadius Cp S.g (Y.rho L.n0)) :
-    subst (S.powerSeriesFamilyIterate L.pp j) c ∈ decomposableSubring Y j := by
-  refine ⟨fun κ => if κ = 0 then c else 0, fun κ => by dsimp only; split_ifs; exacts [hc, zero_mem _], ?_⟩
-  simp only [isogenyRecombine]
-  rw [Finset.sum_eq_single 0]
-  · rw [if_pos rfl, latticeModPowRep_zero, Y.unit_zero₂, one_mul]
-  · intro κ _ hκ
-    rw [if_neg hκ, show (0 : MvPowerSeries (Fin S.g) Cp) = MvPowerSeries.C 0 from (map_zero (MvPowerSeries.C (σ := Fin S.g) (R := Cp))).symm, subst_isogenyIterate_C,
-      map_zero, mul_zero]
-  · intro h; exact absurd (Finset.mem_univ _) h
-
 theorem tate_mem (hW : W4Norm S) (j n : ℕ) (hjn : L.n0 + j ≤ n) (hr : Y.rho L.n0 ≤ Y.rk (n - j))
     {g : MvPowerSeries (Fin S.g) Cp} (hg : g ∈ tateAlgebraEqualRadius Cp S.g (Y.rho n)) : g ∈ decomposableSubring Y j := by
   obtain ⟨C, hC⟩ := isogenyComponents_exists hW j n hjn hr

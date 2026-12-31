@@ -75,12 +75,5 @@ theorem exists_pPowerOrderChar_of_torsion_point (hab : ∀ i, IsHom p V fun y =>
   exact (isLocallyConstant_toZModPow_of_isHom hab n).comp fun a => ∏ i, ζ i ^ (a i).val
 end
 
-theorem eq_zero_of_smul_eq_chi_mul_rootOfUnity₂ (hp : 3 ≤ p) {H : Subgroup (padicInertiaSubgroup p)} (hH : IsOpen (H : Set (padicInertiaSubgroup p))) {N : ℕ} (hN : N ≠ 0)
-    {x : ℂ_[p]} (hx : ∀ σ ∈ H, ∃ u : ℂ_[p], u ^ N = 1 ∧ σ • x = L0.chi p (σ : padicAbsGaloisGroup p) * u * x) : x = 0 := by
-  refine pow_eq_zero_iff hN |>.1 (TransportRankOne.TorsionPointFibre₂.tate_eq_zero_of_weight_ne_zero p hp hH (k := -(N : ℤ)) (by omega) fun σ hσ => ?_)
-  obtain ⟨u, h1, h2⟩ := hx σ hσ
-  rw [show σ • x ^ N = (σ • x) ^ N from map_pow (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ) x N, h2, mul_pow,
-    mul_pow, h1, mul_one, TransportRankOne.TorsionPointFibre₂.chi_pow_eq_cyclotomicCharPow, ← mul_assoc, chiPow_add, neg_add_cancel, chiPow_zero, one_mul]
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AbelRelation₃

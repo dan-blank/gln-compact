@@ -86,6 +86,4 @@ theorem exists_matrix_near_one_coords_ne_zero (K : Type) [NontriviallyNormedFiel
       · intro h; exact absurd (Finset.mem_univ j) h
     · exact Finset.sum_congr rfl (fun l _ => mul_comm _ _)
 
-theorem nonzeroCoordinateBasisChange_check : nonzeroCoordinateBasisChange = type_of% @exists_matrix_near_one_coords_ne_zero := rfl
-
 end AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂

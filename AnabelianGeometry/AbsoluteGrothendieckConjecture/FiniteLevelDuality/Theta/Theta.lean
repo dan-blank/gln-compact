@@ -41,55 +41,6 @@ instance instNormalZModPowCharacterKernel (j : ℕ) : (zmodPowCharacterKernel p 
   ⟨fun n hn g => (mem_zmodPowCharacterKernel p j _).2 fun t ht => by
     rw [map_mul, map_mul, (mem_zmodPowCharacterKernel p j n).1 hn t ht, mul_one, map_inv, mul_inv_cancel]⟩
 
-theorem th_kill [CompactSpace H] {M : Type} [CommMonoid M] (j : ℕ) (φ : H →* M)
-    (hφ : IsLocallyConstant φ) (hexp : ∀ h, φ h ^ p ^ j = 1) {h : H} (hh : h ∈ zmodPowCharacterKernel p j) :
-    φ h = 1 := by
-  have : NeZero (p ^ j) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
-  have hev := (IsLocallyConstant.iff_eventually_eq _).1 hφ
-  let ψ : H →* Mˣ := φ.toHomUnits
-  have hψ : IsLocallyConstant ψ := (IsLocallyConstant.iff_eventually_eq _).2 fun x =>
-    (hev x).mono fun y hy => Units.ext (by simpa [ψ] using hy)
-  have hρ : IsLocallyConstant ψ.rangeRestrict := (IsLocallyConstant.iff_eventually_eq _).2
-    fun x => (hev x).mono fun y hy => Subtype.ext (Units.ext (by simpa [ψ] using hy))
-  have : Finite ψ.range := by
-    have hf := hψ.range_finite
-    rw [← MonoidHom.coe_range] at hf
-    exact hf.to_subtype
-  by_contra hne
-  have hne' : ψ.rangeRestrict h ≠ 1 := fun e => hne (by
-    have := congrArg (fun u : ψ.range => ((u : Mˣ) : M)) e
-    simpa [ψ] using this)
-  obtain ⟨t, ht⟩ := th_sep (G := ψ.range) (p ^ j) (fun x => by
-    obtain ⟨v, hv⟩ := x
-    obtain ⟨y, rfl⟩ := MonoidHom.mem_range.1 hv
-    apply Subtype.ext
-    apply Units.ext
-    simpa [ψ] using hexp y) hne'
-  exact ht (hh (t.comp ψ.rangeRestrict) (by rw [MonoidHom.coe_comp]; exact hρ.comp t))
-
-theorem th_kill_poly [CompactSpace H] (j n : ℕ) (f : H → (ZMod p)[X])
-    (hf : IsLocallyConstant f) (h1 : f 1 = 1) (hmul : ∀ a b, X ^ n ∣ f (a * b) - f a * f b)
-    (hexp : ∀ h, X ^ n ∣ f h ^ p ^ j - 1) {h : H} (hh : h ∈ zmodPowCharacterKernel p j) : X ^ n ∣ f h - 1 := by
-  let I : Ideal (ZMod p)[X] := Ideal.span {X ^ n}
-  let φ : H →* (ZMod p)[X] ⧸ I :=
-    { toFun := fun y => Ideal.Quotient.mk _ (f y)
-      map_one' := by simp only [h1, map_one]
-      map_mul' := fun a b => by
-        show Ideal.Quotient.mk I (f (a * b)) = Ideal.Quotient.mk I (f a) * Ideal.Quotient.mk I (f b)
-        rw [← map_mul, Ideal.Quotient.eq, Ideal.mem_span_singleton]
-        exact hmul a b }
-  have hlc : IsLocallyConstant φ := by
-    show IsLocallyConstant (fun y => Ideal.Quotient.mk I (f y))
-    exact hf.comp _
-  have key := th_kill p j φ hlc (fun y => by
-    show Ideal.Quotient.mk I (f y) ^ p ^ j = 1
-    rw [← map_pow, ← map_one (Ideal.Quotient.mk I), Ideal.Quotient.eq,
-      Ideal.mem_span_singleton]
-    exact hexp y) hh
-  change Ideal.Quotient.mk I (f h) = 1 at key
-  rwa [← map_one (Ideal.Quotient.mk I), Ideal.Quotient.eq,
-    Ideal.mem_span_singleton] at key
-
 theorem th_pow_congr (n : ℕ) (f : H → (ZMod p)[X]) (h1 : f 1 = 1)
     (hmul : ∀ a b, X ^ n ∣ f (a * b) - f a * f b) : ∀ (m : ℕ) (g : H),
     X ^ n ∣ f (g ^ m) - f g ^ m
@@ -228,28 +179,6 @@ theorem th_seq_near (h : H) (a : ℕ) (ha : 1 ≤ a) :
     rw [e]
     exact dvd_add ((pow_dvd_pow X (by omega)).trans (th_seq_Q p U c a h)) ih
 
-theorem th_mult [CompactSpace H] (hcl : IsLocallyConstant c)
-    (hc : ∀ g h, c (g * h) = c g + bar p U g * c h) (j : ℕ) (hU : ∀ u ∈ U, u ∈ zmodPowCharacterKernel p j) :
-    ∀ a, a + 1 ≤ p ^ j → ∀ g h,
-      X ^ (a + 1) ∣ th_seq p U c a (g * h) - th_seq p U c a g * th_seq p U c a h := by
-  intro a
-  induction a with
-  | zero => intro _ g h; simp [th_seq_zero]
-  | succ a ih =>
-    intro ha g h
-    have hP := ih (by omega)
-    have hK : ∀ u ∈ U, X ^ (a + 1) ∣ th_seq p U c a u - 1 := fun u hu =>
-      th_kill_poly p j (a + 1) _ (th_seq_lc p U c hcl a) (th_seq_one p U c hc a) hP
-        (fun y => th_pow_char p (a + 1) j (by omega) _ (th_seq_X p U c a y)) (hU u hu)
-    have hW := th_L_bar p U (a + 1) _ hP hK g (c h)
-    have hQ := th_seq_Q p U c a g
-    rw [th_seq_succ] at hQ
-    rw [th_seq_succ, th_seq_succ, th_seq_succ, hc, th_L_add]
-    have e : ∀ Lg Lb Lh t : (ZMod p)[X], (1 + X * (Lg + Lb)) - (1 + X * Lg) * (1 + X * Lh) =
-        X * (Lb - t * Lh) - X * ((1 + X * Lg - t) * Lh) := by intros; ring
-    rw [e _ _ _ (th_seq p U c a g), pow_succ']
-    exact dvd_sub (mul_dvd_mul_left X hW) (mul_dvd_mul_left X (dvd_mul_of_dvd_left hQ _))
-
 end
 
 theorem th_end (k : ℕ) (x : ZMod p) (y : (ZMod p)[X]) (hy : X ^ 2 ∣ y - (1 + X * C x))
@@ -264,30 +193,6 @@ theorem th_end (k : ℕ) (x : ZMod p) (y : (ZMod p)[X]) (hy : X ^ 2 ∣ y - (1 +
   have h4 := (dvd_add_left h3).1 h2
   rw [← C_pow, X_dvd_iff, coeff_C_zero] at h4
   exact (pow_eq_zero_iff hpk).1 h4
-
-theorem th_Theta : CrossedLiftCharacterVanishing p := by
-  intro H _ _ _ _ _ _ χ hopen hcross g k hg
-  have hp : p.Prime := Fact.out
-  have hN : p ^ k + 1 ≤ p ^ (k + 1) := by
-    have h2 := hp.two_le
-    have h1 := Nat.one_le_pow k p hp.pos
-    rw [pow_succ]
-    nlinarith
-  obtain ⟨c, ⟨hcl, hc⟩, hχ⟩ := hcross (zmodPowCharacterKernel p (k + 1)) (hopen (k + 1))
-  have hP := th_mult p _ c hcl hc (k + 1) (fun u hu => hu) (p ^ k) hN
-  have hone := th_seq_one p _ c hc (p ^ k)
-  have hK := th_kill_poly p (k + 1) (p ^ k + 1) _ (th_seq_lc p _ c hcl (p ^ k)) hone hP
-    (fun y => th_pow_char p _ _ hN _ (th_seq_X p _ c _ y)) (h := g ^ p ^ k)
-    (fun t ht => hg (k + 1) t ht)
-  have hpow := th_pow_congr p (p ^ k + 1) _ hone hP (p ^ k) g
-  have hmod : X ^ (p ^ k + 1) ∣ th_seq p _ c (p ^ k) g ^ p ^ k - 1 := by
-    have := dvd_sub hK hpow
-    rwa [sub_sub_sub_cancel_left] at this
-  refine th_end p k (χ g) _ ?_ hmod
-  have h1 : th_seq p _ c 1 g = 1 + X * C (χ g) := by
-    rw [th_seq_succ, th_seq_zero, th_L_one, hχ]
-  rw [← h1]
-  exact th_seq_near p _ c g (p ^ k) (Nat.one_le_pow k p hp.pos)
 
 end
 end AbsoluteGrothendieck.DualityKoszulLatticeNorm

@@ -10,14 +10,6 @@ open Polynomial WeierstrassCurve.Affine
 
 noncomputable section
 
-section Ring
-
-variable {R : Type*} [CommRing R]
-
-def fR (l : R) : R[X] := X * (X - 1) * (X - Polynomial.C l)
-
-end Ring
-
 section Objects
 
 variable {L : Type} [Field L] (O : ValuationSubring L) (x1 y1 : L) (hx : x1 ∈ O) (hy : y1 ∈ O)
@@ -44,20 +36,7 @@ instance AA.isLocalization : IsLocalization (pT O x1 y1 hx hy).primeCompl (AA O 
   inferInstanceAs (IsLocalization (pT O x1 y1 hx hy).primeCompl
     (Localization.AtPrime (pT O x1 y1 hx hy)))
 
-def xA : AA O x1 y1 hx hy := algebraMap (MvPolynomial (Fin 2) O) (AA O x1 y1 hx hy) (MvPolynomial.X 0)
-
-def yA : AA O x1 y1 hx hy := algebraMap (MvPolynomial (Fin 2) O) (AA O x1 y1 hx hy) (MvPolynomial.X 1)
-
-def lA : AA O x1 y1 hx hy :=
-  xA O x1 y1 hx hy - yA O x1 y1 hx hy ^ 2 * Ring.inverse (xA O x1 y1 hx hy * (xA O x1 y1 hx hy - 1))
-
-def legendreDerivEval (u : AA O x1 y1 hx hy) : AA O x1 y1 hx hy := (derivative (fR (lA O x1 y1 hx hy))).eval u
-
 end Objects
-
-def VanishesOnValuationSubring {L : Type} [Field L] {O : ValuationSubring L} {B : Type} [CommRing B] [Algebra O B]
-    (d : Derivation ℤ B B) : Prop :=
-  ∀ c : O, d (algebraMap O B c) = 0
 
 end
 

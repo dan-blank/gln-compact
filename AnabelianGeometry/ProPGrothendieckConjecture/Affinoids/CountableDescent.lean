@@ -1,4 +1,7 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Affinoids.ReductionSteps
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.Part09
+import AnabelianGeometry.ProPGrothendieckConjecture.Affinoids.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.ApproximateMapsAndLayers.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.ApproximateMapsAndLayers.AutomorphismNorms
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.MaximalProPQuotient
 import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.Embedding
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.Main
@@ -105,17 +108,4 @@ theorem r0_b : ∃ f : Fin (gen k M + gen k M) → M, Ind l f ∧ ∀ j, Divisor
   have := div_ne_zero (pow_ne_zero l y0) u0
   exact ⟨y / algebraMap _ _ b, by rw [div_pow, ← map_pow, ← hc]; field_simp⟩
 end
-theorem r0_holds : R0 := by
-  intro k _ _ X g l m c hg hl _
-  have := Fact.mk hl
-  have : CharP k 0 := ringChar.of_eq c
-  have := CharP.charP_to_charZero k
-  obtain rfl := C.isGenus_unique hg isRiemannGenus_genus
-  refine ⟨fun ⟨f, a, b⟩ => by exact_mod_cast pc l k X.F sp (pf fr (pRankBoundOfDivisorCount_of_newtonEulerProduct zn zc)) (nb k X.F) (lo k l X.F) m f a b, fun o => ?_⟩
-  obtain ⟨f, ⟨f0, f1⟩, f2⟩ := r0_b l (k := k) X.F
-  have le : m ≤ gen k X.F + gen k X.F := by omega
-  refine ⟨f ∘ Fin.castLE le, ⟨fun i => f0 _, fun a ⟨y, e⟩ j => ?_⟩, fun j => f2 _⟩
-  have := f1 (extend (Fin.castLE le) a 0) ⟨y, e ▸ (Fintype.prod_of_injective _ (Fin.castLE_injective le) _ _ (fun i n => by rw [extend_apply' _ _ _ n]; simp) fun i => by
-    rw [(Fin.castLE_injective le).extend_apply]; rfl).symm⟩ (Fin.castLE le j)
-  rwa [(Fin.castLE_injective le).extend_apply] at this
 end ProPGrothendieck.AffinoidCountableDescent

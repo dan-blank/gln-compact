@@ -62,9 +62,6 @@ theorem w_add_r (u v x : Fin g ⊕ Fin g → F) : spw x (u + v) = spw x u + spw 
 theorem w_sub_r (u v x : Fin g ⊕ Fin g → F) : spw x (u - v) = spw x u - spw x v := by
   simp [spw, dotProduct_sub]
 
-theorem w_sub_l (u v x : Fin g ⊕ Fin g → F) : spw (u - v) x = spw u x - spw v x := by
-  simp [spw, mulVec_sub, sub_dotProduct]
-
 theorem w_smul_l (c : F) (u x : Fin g ⊕ Fin g → F) : spw (c • u) x = c * spw u x := by
   simp [spw, mulVec_smul, smul_dotProduct]
 

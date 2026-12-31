@@ -10,30 +10,6 @@ open AbsoluteGrothendieck.L0 (form chi dZ)
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem ab_reps {G : Type} [Group G] (W : Subgroup G) [Finite (G ⧸ W)] :
-    ∃ (f : ℕ) (q : Fin f → G), ∀ y, ∃! k, y * (q k)⁻¹ ∈ W := by
-  obtain ⟨f, ⟨E⟩⟩ := Finite.exists_equiv_fin (G ⧸ W)
-  refine ⟨f, fun k => (E.symm k).out⁻¹, fun y => ?_⟩
-  have key : ∀ k, y * ((E.symm k).out⁻¹)⁻¹ ∈ W ↔ k = E (QuotientGroup.mk y⁻¹) := fun k => by
-    rw [inv_inv, ← E.symm_apply_eq, eq_comm, ← QuotientGroup.out_eq' (E.symm k), QuotientGroup.eq, inv_inv,
-      QuotientGroup.out_eq']
-  exact ⟨_, (key _).2 rfl, fun k hk => (key k).1 hk⟩
-
-theorem ab_pairt (X : Ctx p) {V : Subgroup X.F} {h : ℕ} {act : OpenInertiaAction p h} {ab : X.F → Fin h → ℤ_[p]}
-    (hP : Pair p X.ρ V act ab) : Pair p X.ρt (V.comap X.pr) act fun y => ab (X.pr y) := by
-  have he := X.lift.2.2.2.2.2.2.2.1
-  refine ⟨hP.1, fun σ hσ u => ?_, fun i => ⟨((hP.2.2.1 i).1).comp X.lift.2.2.1.continuousOn fun y hy => hy,
-    fun x hx y hy => ?_⟩, fun a => ?_, fun σ hσ v hv i => ?_⟩
-  · rw [Subgroup.mem_comap, Subgroup.mem_comap, he]
-    exact hP.2.1 σ hσ _
-  · simp only [map_mul]
-    exact (hP.2.2.1 i).2 _ hx _ hy
-  · obtain ⟨v, hv, e⟩ := hP.2.2.2.1 a
-    obtain ⟨y, rfl⟩ := X.lift.2.2.2.1 v
-    exact ⟨y, hv, e⟩
-  · simp only [he]
-    exact hP.2.2.2.2 σ hσ _ hv i
-
 section
 variable {h R : ℕ} {act : OpenInertiaAction p h} {U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p h)}
   {δ : Fin R → Fin h → ℤ_[p]}
@@ -71,30 +47,6 @@ theorem sum_senMatrix_mul_groupElement_sub_one (hF : Fun_Cut p) {N : Matrix (Fin
     rw [← hc τ hτ j, map_sum]
     exact Finset.sum_congr rfl fun _ _ => by rw [map_mul, mul_comm]
 end
-
-theorem abelianisation_coboundary_isCocycle {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-    {ρ : H0 →* MulAut F} {V : Subgroup F} {h : ℕ} {act : OpenInertiaAction p h} {ab : F → Fin h → ℤ_[p]}
-    (hA : isJointlyContinuousAction p H0 F ρ) (hP : Pair p ρ V act ab)
-    (hK : ∀ σ : H0, (σ : padicInertiaSubgroup p) ∈ act.G → ∀ y, ρ σ y * y⁻¹ ∈ V) (z : F) :
-    Coc p act act.G fun σ => ab (SenOperatorOnFunctions.ac p ρ σ z * z⁻¹) := by
-  have hac : ∀ σ (hσ : σ ∈ H0) y, SenOperatorOnFunctions.ac p ρ σ y = ρ ⟨σ, hσ⟩ y := fun σ hσ y => dif_pos hσ
-  refine ⟨act.G_open, le_rfl, ?_, fun σ hσ τ hτ => ?_⟩
-  · rw [continuousOn_iff_continuous_restrict]
-    have h1 : Continuous fun σ : act.G => ρ ⟨σ, hP.1 σ.2⟩ z * z⁻¹ :=
-      (hA.comp ((continuous_subtype_val.subtype_mk _).prodMk continuous_const)).mul continuous_const
-    have h2 : ContinuousOn ab V := continuousOn_pi.2 fun i => (hP.2.2.1 i).1
-    refine (h2.comp_continuous h1 fun σ => hK ⟨σ, hP.1 σ.2⟩ σ.2 z).congr fun σ => ?_
-    exact congrArg (fun t => ab (t * z⁻¹)) (hac σ (hP.1 σ.2) z).symm
-  · have hv := hK ⟨τ, hP.1 hτ⟩ hτ z
-    have e : ρ ⟨σ * τ, H0.mul_mem (hP.1 hσ) (hP.1 hτ)⟩ z * z⁻¹ =
-        ρ ⟨σ, hP.1 hσ⟩ (ρ ⟨τ, hP.1 hτ⟩ z * z⁻¹) * (ρ ⟨σ, hP.1 hσ⟩ z * z⁻¹) := by
-      rw [map_mul, map_inv, ← MulAut.mul_apply, ← map_mul]
-      simp only [mul_assoc, inv_mul_cancel_left]
-      rfl
-    simp only
-    rw [hac _ (H0.mul_mem (hP.1 hσ) (hP.1 hτ)), hac _ (hP.1 hσ), hac _ (hP.1 hτ), e,
-      OpenGroupFoxCalculus.abelianCoords_mul hP.2.2.1 ((hP.2.1 ⟨σ, hP.1 hσ⟩ hσ _).2 hv) (hK ⟨σ, hP.1 hσ⟩ hσ z),
-      abelianisation_equivariant hP ⟨σ, hP.1 hσ⟩ hσ hv, add_comm]
 
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.OpenSubgroupAbelianisation

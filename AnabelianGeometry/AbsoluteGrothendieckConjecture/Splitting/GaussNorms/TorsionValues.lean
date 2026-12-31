@@ -18,13 +18,8 @@ theorem holomorphicEvalHom_apply {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ) (f : 
 
 variable {ζ : Fin h → ℂ_[p]} (hζ : Tor p ζ)
 include hζ
-theorem evA_add {f g : padicComplexPowerSeries p h} (hf : f ∈ openDiscConvergentSubring p h) (hg : g ∈ openDiscConvergentSubring p h) :
-    evA p ζ (f + g) = evA p ζ f + evA p ζ g := (holomorphicEvalHom hζ).map_add ⟨f, hf⟩ ⟨g, hg⟩
 theorem evA_mul {f g : padicComplexPowerSeries p h} (hf : f ∈ openDiscConvergentSubring p h) (hg : g ∈ openDiscConvergentSubring p h) :
     evA p ζ (f * g) = evA p ζ f * evA p ζ g := (holomorphicEvalHom hζ).map_mul ⟨f, hf⟩ ⟨g, hg⟩
-theorem evA_sub {f g : padicComplexPowerSeries p h} (hf : f ∈ openDiscConvergentSubring p h) (hg : g ∈ openDiscConvergentSubring p h) :
-    evA p ζ (f - g) = evA p ζ f - evA p ζ g := by
-  rw [eq_sub_iff_add_eq, ← evA_add hζ (sub_mem hf hg) hg, sub_add_cancel]
 theorem evA_sum {ι : Type*} (s : Finset ι) (f : ι → padicComplexPowerSeries p h) (hf : ∀ i, f i ∈ openDiscConvergentSubring p h) :
     evA p ζ (∑ i ∈ s, f i) = ∑ i ∈ s, evA p ζ (f i) := by
   have := map_sum (holomorphicEvalHom hζ) (fun i => (⟨f i, hf i⟩ : openDiscConvergentSubring p h)) s
@@ -37,9 +32,6 @@ theorem evA_EA_eq_zero (N : Matrix (Fin h) (Fin h) ℂ_[p]) {f : padicComplexPow
   rw [evA, shift_discEuler_comm N hζ hf, discEuler_eq_sum_pderiv]
   simp [h0]
 omit hζ
-theorem evA_C₂ (ζ : Fin h → ℂ_[p]) (c : ℂ_[p]) : evA p ζ (MvPowerSeries.C c) = c := by
-  rw [evA, torsionShift_C₃, MvPowerSeries.constantCoeff_C]
-
 theorem bd_Rel (p : ℕ) [Fact p.Prime] : R.SenOperatorPreservesCycles p := by
   intro A act U N T s hG hP ζ hζ
   funext r

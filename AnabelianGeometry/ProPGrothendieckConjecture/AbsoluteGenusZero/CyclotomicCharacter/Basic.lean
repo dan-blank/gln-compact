@@ -51,36 +51,10 @@ theorem germ_map_cyclotomic_twist_equivariant (ge : GermsNatural) (ka : CurveKum
 omit hC
 variable {k : IntermediateField ℚ_[p] (Qb p)} {u y : F} {π : GaloisGroupOverLine k u →* padicAbsGaloisGroup p} {d : GaloisGroupOverLine k u} {m : ℕ} (h : IsCyclicCoveringOfLine y π d m) {i : padicAbsGaloisGroup p →* Au p} (i1 : ∀ σ c, i σ c = σ • c) (i2 : ∀ σ, Iso σ ↔ σ ∈ i.range)
 def fl (L : IntermediateField ℚ_[p] (Qb p)) [FiniteDimensional ℚ_[p] L] : FinitePadicSubfield p := ⟨L.map (IsScalarTower.toAlgHom _ _ _), (L.equivMap _).toLinearEquiv.finiteDimensional⟩
-def IsCyclicCoveringOfLine.sa (γ : GaloisGroupOverLine k u) : ConstantPreservingAutomorphisms (Qb p) F := ⟨(γ.toRingEquiv, (π γ).toRingEquiv), h.2.2.2.1 γ⟩
 include i1
 theorem galois_apply_algebraMap_const (σ : padicAbsGaloisGroup p) (c : Qb p) : i σ (algebraMap _ _ c) = algebraMap _ _ (σ c) := (i1 σ _).trans (padicAbsGalois_smul_coe σ c)
 include i2
 theorem gk_iff_fixes_intermediateField (L : IntermediateField ℚ_[p] (Qb p)) [FiniteDimensional ℚ_[p] L] (σ : padicAbsGaloisGroup p) : IsIsometryFixingField (fl L) (i σ) ↔ ∀ c ∈ L, σ c = c :=
   ⟨fun o c n => (algebraMap _ ℂ_[p]).injective ((galois_apply_algebraMap_const i1 σ c).symm.trans (o.2 _ ⟨c, n, rfl⟩)), fun o => ⟨(i2 _).2 ⟨σ, rfl⟩, by rintro _ ⟨c, n, rfl⟩; exact (galois_apply_algebraMap_const i1 σ c).trans (congrArg _ (o c n))⟩⟩
 include h
-omit [IsAlgClosed F] in
-theorem inertial_iff_mem_inertiaSetOfConstants [FiniteDimensional ℚ_[p] k] (γ : GaloisGroupOverLine k u) : PadicSections.G.LocalCurveModels.IsInertiaElement₄ (fl k) (i (π γ)) ↔ γ ∈ InertiaSetOfConstants π := by
-  have n : ∀ c : Qb p, ‖algebraMap _ ℂ_[p] c‖ = ‖c‖ := fun c => PadicComplex.norm_extends p c
-  have sb : ∀ a b : ℂ_[p], ‖a - b‖ ≤ max ‖a‖ ‖b‖ := fun a b => by simpa only [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
-  have g := (gk_iff_fixes_intermediateField i1 i2 k (π γ)).2 fun c => h.fix γ
-  refine ⟨fun o c l => by rw [← n, map_sub, ← galois_apply_algebraMap_const i1]; exact o.2 _ ((n c).trans_le l), fun o => ⟨g, fun c l => ?_⟩⟩
-  obtain ⟨c', e⟩ := (UniformSpace.Completion.denseRange_coe (α := Qb p)).exists_dist_lt c one_pos
-  replace e : ‖c - algebraMap _ ℂ_[p] c'‖ < 1 := (dist_eq_norm _ _).symm.trans_lt e
-  have l' : ‖c'‖ ≤ 1 := by
-    rw [← n, ← sub_sub_cancel c (algebraMap _ _ c')]
-    exact (sb _ _).trans (max_le l e.le)
-  rw [show i (π γ) c - c = i (π γ) (c - algebraMap _ _ c') + algebraMap _ _ (π γ c' - c') - (c - algebraMap _ _ c') by rw [map_sub, map_sub, galois_apply_algebraMap_const i1]; ring]
-  exact (sb _ _).trans_lt (max_lt ((IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ((g.1 _).trans_lt e) ((n _).trans_lt (o c' l')))) e)
-theorem eventually_exists_lift_mem_fixing (v0 : V0) {N : Set (GaloisGroupOverLine k u)} (n : N ∈ nhds 1) : HoldsOnOpenSubgroup₂ fun σ => ∃ γ ∈ N, i (π γ) = σ ∧ γ y = y := by
-  have := h.alg
-  obtain ⟨U, o, t⟩ := h.opn (fun σ e => (((v0 p F k u y).2 π d m h).1 σ e).imp fun _ => And.left) (Filter.inter_mem n (eventually_algEquiv_apply_eq₂ (1 : GaloisGroupOverLine k u) y))
-  obtain ⟨L, _, l⟩ := (krullTopology_mem_nhds_one_iff _ _ _).1 (o.mem_nhds U.one_mem)
-  refine ⟨fl L, fun σ g => ?_⟩
-  obtain ⟨σ, rfl⟩ := (i2 σ).1 g.1
-  obtain ⟨γ, a, rfl⟩ := t σ (l fun c => (gk_iff_fixes_intermediateField i1 i2 L σ).1 g c c.2)
-  exact ⟨γ, a.1, rfl, a.2⟩
-omit [IsAlgClosed F] i1 i2 in
-theorem apply_eq_of_proj_eq_of_mem_adjoin {γ γ' : GaloisGroupOverLine k u} (e : π γ = π γ') (o : γ y = γ' y) {z : F} (n : z ∈ (Qb p)⟮u, y⟯) : γ z = γ' z :=
-  (adjoin_le_iff (T := (γ.toRingEquiv.toRingHom.eqLocusField γ'.toRingEquiv.toRingHom).toIntermediateField fun c => (h.2.2.2.1 γ c).trans (e ▸ (h.2.2.2.1 γ' c).symm))).2
-    (Set.pair_subset ((coveringGroup_apply_coordinate γ).trans (coveringGroup_apply_coordinate γ').symm) o) n
 end ProPGrothendieck.AbsoluteGenusZero.N

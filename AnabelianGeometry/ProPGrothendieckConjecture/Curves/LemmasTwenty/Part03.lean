@@ -13,7 +13,6 @@ def HasIsometricExpansion {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra
     IsGreatest (Set.range fun n => ‖PowerSeries.coeff n (φ a)‖) (v a) ∧ FiniteDimensional ℚ_[p] (adjoin ℚ_[p] (Set.range fun n => PowerSeries.coeff n (φ a)))
 def ForAllExpansionData (R : ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Algebra (Qb p) F], AbsoluteValue F ℝ → Derivation (Qb p) F F → IntermediateField (Qb p) F → F → Prop) : Prop :=
   CurveTowers.F.ForAllDerivationFields fun p _ F _ _ v D L => ∀ s : F, Algebra.IsAlgebraic (Qb p)⟮s⟯ F → D s ≠ 0 → R p F v D L s
-def H0 : Prop := ForAllExpansionData fun _ _ _ _ _ v D L s => (∀ W, IsDiscParameter₂ v D L W s → HasIsometricExpansion v L W.A s) ∧ ∀ A, HasIsometricExpansion v L A s → ∃ W, IsDiscParameter₂ v D L W s ∧ A ≤ W.A
 def H1 : Prop := ForAllExpansionData fun p _ _ _ _ v D L s => ∀ W (ζ : Qb p) G y, IsSmoothWithCoordinate v D L s → IsDiscParameter₂ v D L W s → IsPrimitiveRoot ζ p → G ∈ L → v G ≤ 1 → y ^ p = 1 + (ζ - 1) ^ p • G → (∀ V, CurveTowers.T.L.PlaceLiesInLocalDisc p W V → ∃ g ∈ L, V.valuation (y * g) = 1) →
   ∃ A ≥ W.A, HasIsometricExpansion v (L⟮y⟯.restrictScalars (Qb p)) A s
 def OtherParametersLemma : Prop := ForAllExpansionData fun _ _ _ _ _ v D L s => ∀ W : ResidueDisc₂ _, ∀ s' ∈ W.A, IsDiscParameter₂ v D L W s → IsParameterAt L W.W s' → IsDiscParameter₂ v D L W s'
@@ -33,7 +32,4 @@ def InertialCentralizerLemma : Prop := ForAllTowersWithSubfield fun p _ _ T N =>
   ∀ R : Set T.KK, (∀ σ ∈ InertialCentralizer T N B, ∃ d, σ '' R = T.af d '' R) → ∀ σ ∈ InertialCentralizerPResidual T N B, σ '' R = R
 def C4 : Prop := ForAllTowersWithSubfield fun p _ _ T N => ∀ (B : Finset T.KK) (K₀ : IntermediateField ℚ_[p] (Qb p)), FiniteDimensional ℚ_[p] K₀ → ∃ K₁ ≥ K₀, ∃ e, ∀ n, ∃ (K : IntermediateField ℚ_[p] (Qb p)) (ϖ : _) (Z : Subgroup (RingAut T.KK))
   (r : Z →* (Qb p ≃ₐ[K] Qb p)), LocalFieldPairCondition K₁ K e n ϖ ∧ GaloisSubgroupCondition K r.range ∧ Z ≤ InertialCentralizerPResidual T N B ∧ ∀ (σ : Z) c, σ.1 (algebraMap _ _ c) = algebraMap _ _ (r σ c)
-def TameMapLemma : Prop := ForAllTowersWithSubfield fun p _ _ T N => ∃ e ≠ 0, ∀ (n g : ℕ) (x : ℤ) (c : Qb p), n.Coprime (p * e * g) → g ≠ 0 → IsCoprime x n → ‖c‖ ^ (n * g) = (p : ℝ) ^ x →
-  ∃ Φ ∈ InertialCentralizerPResidual T N ∅, ∃ c' ω, Φ (algebraMap _ _ c) = algebraMap _ _ c' ∧ IsPrimitiveRoot ω n ∧ ‖c' / c - ω‖ < 1
-def OfH : Prop := (H0 → OtherParametersLemma) ∧ (K.SmoothLayersFormModPower → H0 → (H1 → DiscOverInertiaField) ∧ UniqueUpToLayer) ∧ (C4 → TameMapLemma)
 end ProPGrothendieck.CurveTowers.T.B

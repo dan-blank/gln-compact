@@ -87,28 +87,6 @@ theorem substActionRingHom_apply (hY : isSubstAction Y a) (σ : padicInertiaSubg
   rw [RingHom.comp_apply]
   exact (congrFun (coe_substAlgHom (hasSubst_map_galoisSubstSeries₂ (a := a) σ)) _).symm
 
-theorem galoisSubstSeries_mul₂ (ha : ∀ σ τ : padicInertiaSubgroup p, a (σ * τ) = a τ * a σ) (σ τ : padicInertiaSubgroup p)
-    (k : Fin g) : galoisSubstSeries p a (σ * τ) k = galoisSubst p a σ (galoisSubstSeries p a τ k) := by
-  apply mvPowerSeries_map_injective padicIntToPadic_inj
-  rw [map_galoisSubstSeries, map_galoisSubst_eq_subst, map_galoisSubstSeries, matrixSubstSeriesOver_comp, ha]
-
-theorem substAction_mul (hY : isSubstAction Y a) (ha : ∀ σ τ : padicInertiaSubgroup p, a (σ * τ) = a τ * a σ)
-    (σ τ : padicInertiaSubgroup p) (f : (MvPowerSeries (Fin g) ℂ_[p])) : Y (σ * τ) f = Y σ (Y τ f) := by
-  rw [hY, hY, hY]
-  unfold semilinearSeriesAction
-  rw [MvPowerSeries.map_subst (hasSubst_map_galoisSubstSeries₂ τ)]
-  simp only [map_inertia_map_padicInt_series]
-  rw [subst_comp_subst_apply (hasSubst_map_galoisSubstSeries₂ τ) (hasSubst_map_galoisSubstSeries₂ σ)]
-  have e1 : MvPowerSeries.map (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ)
-      (MvPowerSeries.map (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] τ) f) =
-      MvPowerSeries.map (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] (σ * τ)) f := by
-    ext I
-    simp only [coeff_map, MulSemiringAction.toRingHom_apply, mul_smul]
-  rw [e1]
-  congr 1
-  funext k
-  rw [galoisSubstSeries_mul₂ ha, galoisSubst, MvPowerSeries.map_subst (galoisSubstSeries_hasSubst a σ)]
-
 theorem galoisSubstSeries_one₂ (ha1 : a 1 = 1) (k : Fin g) : galoisSubstSeries p a 1 k = X k := by
   classical
   unfold galoisSubstSeries
@@ -150,17 +128,6 @@ theorem cocyclePadicComplexCoeff_mul (hY : isSubstAction Y a) {H : Subgroup (pad
   rw [map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [map_mul, substAction_map_eq_map_galoisSubst hY]
-
-theorem cocycleTwistedAction_mul (hY : isSubstAction Y a) (ha : ∀ σ τ : padicInertiaSubgroup p, a (σ * τ) = a τ * a σ)
-    {H : Subgroup (padicInertiaSubgroup p)} {U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p g)}
-    (hcoc : ∀ σ ∈ H, ∀ τ ∈ H, U (σ * τ) = U σ * (U τ).map (galoisSubst p a σ))
-    {σ τ : padicInertiaSubgroup p} (hσ : σ ∈ H) (hτ : τ ∈ H) (v : Fin R → (MvPowerSeries (Fin g) ℂ_[p])) :
-    cocycleTwistedAction Y (cocyclePadicComplexCoeff U) (σ * τ) v = cocycleTwistedAction Y (cocyclePadicComplexCoeff U) σ (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ v) := by
-  unfold cocycleTwistedAction
-  rw [substAction_mulVec hY, Matrix.mulVec_mulVec, ← cocyclePadicComplexCoeff_mul hY hcoc hσ hτ]
-  congr 1
-  funext i
-  exact substAction_mul hY ha σ τ (v i)
 
 theorem cocycleTwistedAction_sub (hY : isSubstAction Y a) (U' : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (MvPowerSeries (Fin g) ℂ_[p]))
     (σ : padicInertiaSubgroup p) (v w : Fin R → (MvPowerSeries (Fin g) ℂ_[p])) :
@@ -235,78 +202,6 @@ theorem chi_inertia_conj₂ (τ σ : padicInertiaSubgroup p) : inertiaCyclotomic
   unfold inertiaCyclotomicCharVal
   congr 1
   rw [map_mul, map_mul, map_inv, mul_comm, ← mul_assoc, mul_inv_cancel, one_mul]
-
-theorem derivative_cocycleTwistedAction_conj (D : radiusDerivativeData Y a H U c Th E)
-    (ha : ∀ σ τ : padicInertiaSubgroup p, a (σ * τ) = a τ * a σ)
-    (hcoc : ∀ σ ∈ H, ∀ τ ∈ H, U (σ * τ) = U σ * (U τ).map (galoisSubst p a σ))
-    {τ : padicInertiaSubgroup p} (hτ : τ ∈ H) {v w : Fin R → (MvPowerSeries (Fin g) ℂ_[p])}
-    (hd : hasSenDerivative Y ‖c‖ H (cocyclePadicComplexCoeff U) v w) :
-    hasSenDerivative Y ‖c‖ H (cocyclePadicComplexCoeff U) (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ v) (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ w) := by
-  obtain ⟨hv, hw, Hv, hHv, hHvH, hfix, hlim⟩ := hd
-  set cj : padicInertiaSubgroup p → padicInertiaSubgroup p := fun σ => τ⁻¹ * σ * τ with hcj
-  have hcc : Continuous cj := (continuous_const.mul continuous_id).mul continuous_const
-  set Hv' : Subgroup (padicInertiaSubgroup p) := Hv.comap (MulAut.conj τ⁻¹).toMonoidHom with hHv'
-  have hmem : ∀ σ, σ ∈ Hv' ↔ cj σ ∈ Hv := by
-    intro σ
-    rw [hHv', Subgroup.mem_comap]
-    simp [hcj]
-  have hHv'H : ∀ σ ∈ Hv', σ ∈ H := by
-    intro σ hσ
-    have h1 : cj σ ∈ H := hHvH ((hmem σ).1 hσ)
-    have : σ = τ * cj σ * τ⁻¹ := by simp [hcj, mul_assoc]
-    rw [this]
-    exact H.mul_mem (H.mul_mem hτ h1) (H.inv_mem hτ)
-  have hconj : ∀ σ ∈ Hv', cocycleTwistedAction Y (cocyclePadicComplexCoeff U) σ (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ v) =
-      cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) (cj σ) v) := by
-    intro σ hσ
-    have hσ0 : σ ∈ H := hHv'H σ hσ
-    have hc0 : cj σ ∈ H := hHvH ((hmem σ).1 hσ)
-    rw [← cocycleTwistedAction_mul D.hY ha hcoc hσ0 hτ, ← cocycleTwistedAction_mul D.hY ha hcoc hτ hc0]
-    congr 1
-    simp [hcj, mul_assoc]
-  have hvb := fun σ => vectorGaussNorm_cocycleTwistedAction_le D.hR D.hY D.hc0 D.hc1 U σ v hv
-  refine ⟨(hvb τ).1, (vectorGaussNorm_cocycleTwistedAction_le D.hR D.hY D.hc0 D.hc1 U τ w hw).1, Hv', ?_, hHv'H, ?_, ?_⟩
-  · have : (Hv' : Set (padicInertiaSubgroup p)) = cj ⁻¹' (Hv : Set (padicInertiaSubgroup p)) := by
-      ext σ
-      exact hmem σ
-    rw [this]
-    exact hHv.preimage hcc
-  · intro σ hσ hχ
-    rw [hconj σ hσ, hfix (cj σ) ((hmem σ).1 hσ) (by rw [chi_inertia_conj₂]; exact hχ)]
-  · set F : padicInertiaSubgroup p → Fin R → (MvPowerSeries (Fin g) ℂ_[p]) := fun σ => fun i =>
-      C ((rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ - 1))⁻¹ * (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) σ v i - v i) - w i with hF
-    have hFm : ∀ σ i, F σ i ∈ tateAlgebraEqualRadius ℂ_[p] g ‖c‖ := fun σ i =>
-      Subring.sub_mem _ (Subring.mul_mem _ (C_mem_tateAlgebraEqualRadius₄ _)
-        (Subring.sub_mem _ ((hvb σ).1 i) (hv i))) (hw i)
-    have htc : Tendsto cj (𝓝[{σ | σ ∈ Hv' ∧ inertiaCyclotomicCharVal p σ ≠ 1}] 1)
-        (𝓝[{σ | σ ∈ Hv ∧ inertiaCyclotomicCharVal p σ ≠ 1}] 1) := by
-      rw [tendsto_nhdsWithin_iff]
-      refine ⟨?_, ?_⟩
-      · have h1 : cj 1 = 1 := by simp [hcj]
-        have := hcc.tendsto 1
-        rw [h1] at this
-        exact this.mono_left nhdsWithin_le_nhds
-      · filter_upwards [self_mem_nhdsWithin] with σ hσ
-        exact ⟨(hmem σ).1 hσ.1, by rw [chi_inertia_conj₂]; exact hσ.2⟩
-    have hlim' := hlim.comp htc
-    refine squeeze_zero' (Eventually.of_forall fun σ => vectorGaussNorm_nonneg₂ _) ?_ hlim'
-    filter_upwards [self_mem_nhdsWithin] with σ hσ
-    have heq : (fun i => C ((rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ - 1))⁻¹ *
-        (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) σ (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ v) i - cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ v i) -
-          cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ w i) = cocycleTwistedAction Y (cocyclePadicComplexCoeff U) τ (F (cj σ)) := by
-      rw [hconj σ hσ.1, hF]
-      simp only
-      rw [chi_inertia_conj₂]
-      have e1 : (fun i => C ((rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ - 1))⁻¹ *
-          (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) (cj σ) v i - v i) - w i) =
-          (fun i => C ((rankOneBaseCp p).ι (inertiaCyclotomicCharVal p σ - 1))⁻¹ *
-            (cocycleTwistedAction Y (cocyclePadicComplexCoeff U) (cj σ) v - v) i) - w := rfl
-      rw [e1, cocycleTwistedAction_sub D.hY, cocycleTwistedAction_C_mul D.hY, cocycleTwistedAction_sub D.hY,
-        inertia_smul_inv_padicInt]
-      rfl
-    rw [heq]
-    exact (vectorGaussNorm_cocycleTwistedAction_le D.hR D.hY D.hc0 D.hc1 U τ _ (hFm (cj σ))).2
-
 
 end ComB
 

@@ -83,10 +83,4 @@ theorem eval_galoisSubst_torsionPoint {h n : ℕ} (a : padicInertiaSubgroup p �
     rw [eval_galoisSubst_X_eq_matrixTorsionPoint a σ hz]
     exact norm_lt_one_of_isTorsionPointOfLevel (tors_st (a σ) hz) i) f, hw]
 
-theorem ev_sub_tors {h n : ℕ} (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h))
-    (σ : padicInertiaSubgroup p) {z : Fin h → ℂ_[p]} (hz : isTorsionPointOfLevel p n z) (f : padicIntMvPowerSeries p h) :
-    padicSeriesTaylorCoeff p z (latticeActionSubst p act σ f) 0 =
-      padicSeriesTaylorCoeff p (matrixTorsionPoint n (Matrix.of (latticeActionMatrixEntry p act σ)) z) f 0 :=
-  eval_galoisSubst_torsionPoint (fun τ => Matrix.of (latticeActionMatrixEntry p act τ)) σ hz f
-
 end AbsoluteGrothendieck.AbelRelationTateTwists.AbelRelation₅

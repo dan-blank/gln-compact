@@ -30,14 +30,6 @@ theorem exponentDecompositionExists_of_tower (N : leafBundle S L Y) (hW : W4Norm
     (hTow : hasLevelTower N) (hH : horizontalGeneration N) : exponentDecompositionExists N :=
   exponentDecompositionExists_of_tower_of_horizontal N imageClosedAddSubgroup_holds hW hTow hH
 
-def towerOfSplitting (N : leafBundle S L Y) : Prop :=
-  AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt.Split.classSplittingTheorem → almostInvariantTheoremMonomial → directImagesExist N → W4Norm S → S.taAreMonomialVariables → openSubgroupLatticeActionStatement S → hasLevelTower N
-
-theorem decomposition_of_directImages_tower (N : leafBundle S L Y) (hS : AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt.Split.classSplittingTheorem) (hI : almostInvariantTheoremMonomial)
-    (hP : directImagesExist N) (hW : W4Norm S) (hT : S.taAreMonomialVariables) (hTT : openSubgroupLatticeActionStatement S)
-    (hTow : towerOfSplitting N) (hH : horizontalGeneration N) : exponentDecompositionExists N :=
-  exponentDecompositionExists_of_tower N hW (hTow hS hI hP hW hT hTT) hH
-
 end
 
 end AbsoluteGrothendieck.LeafBundles.ClassDecomposition

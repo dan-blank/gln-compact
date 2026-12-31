@@ -1,4 +1,4 @@
-import ForMathlib.CommutativeAlgebra.Submodule.Powers
+import ForMathlib.CommutativeAlgebra.Generators
 import ForMathlib.Valuation.Basic
 import ForMathlib.Valuation.Extension.Basic
 
@@ -67,11 +67,5 @@ theorem eventually_span_mul_pow_le (h : IsValuativelyDominated k a b) :
   calc _ = (k ∙ a) * (k ∙ a) ^ n * Z ^ n := by rw [scale, mul_pow, mul_assoc]
     _ ≤ (k ∙ a) * (k ∙ a) ^ n * (T * Z ^ n) := mul_le_mul_right (expand n le_rfl) _
     _ = _ := by rw [mul_mul_mul_comm, cancel, scale, mul_pow]
-
-theorem isIntegral {R : Type*} [CommRing R] [Algebra k R] [Algebra R K] [IsScalarTower k R K]
-    {b : ι → R} (h : IsValuativelyDominated k a fun j ↦ algebraMap R K (b j)) : IsIntegral R a := by
-  refine isIntegral_iff_forall_mem_valuationSubring.2 fun O hO ↦ ?_
-  obtain ⟨j, le⟩ := h O fun c ↦ IsScalarTower.algebraMap_apply k R K c ▸ hO _
-  exact O.mem_of_valuation_le_one a (le.trans (O.valuation_le_one ⟨_, hO (b j)⟩))
 
 end IsValuativelyDominated

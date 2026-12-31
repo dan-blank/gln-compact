@@ -159,11 +159,4 @@ theorem dn_of (hGN : GenusBasicProperties k) (_hGN' : GenusBasicProperties k') (
     (hX : TowerExtensionIsConstantExtension k k' Q) (hA : FiniteOrbitsTranscendenceOne k Q) (hS : RationalResidueOfAlgebraic k) (hP : ConstantExtensionUniquePlace k k') : SolutionDescendsConstantExtension k k' Q :=
   dn_core k k' Q hGN hGA' hT hG hX hA hS hP
 
-variable (k) in
-theorem dn_member (n : ℕ) (hn : 2 ≤ n) :
-    ∃ T : BranchedGaloisCover k PUnit, T.Ext (RingHom.id k) T (RingHom.id _) ∧ ∃! K1, T.Sol n K1 := by
-  obtain ⟨T, hF, hS⟩ := exists_full_tower_trivial_group k n
-  exact ⟨T, ⟨fun _ => rfl, fun _ _ => rfl, eq_top_iff.2 fun z _ => subset_adjoin k _ ⟨z, rfl⟩⟩, ⊤, hS,
-    fun K h => fullTowerSolutionEqTop_of_genus_galois k PUnit (genusBasicProperties_holds k) (towerGaloisCorrespondence_holds k PUnit) T n K hn hF h⟩
-
 end ProPGrothendieck

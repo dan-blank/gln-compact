@@ -42,8 +42,6 @@ theorem cocycle_homOfRationalCoordinates (h : wdCo O x n) (w : ι → ℂ_[p]) :
   refine cocycle_one_iff_continuousOn_and_additive.2 ⟨continuousOn_finsetSum _ fun k _ => ?_, fun a ha b hb => ?_⟩
   · exact ((continuous_algebraMap _ _).comp_continuousOn ((continuous_apply k).comp_continuousOn h.con)).mul continuousOn_const
   · simp [homOfRationalCoordinates, h.add a ha b hb, add_mul, Finset.sum_add_distrib]
-theorem homOfRationalCoordinates_apply_generator (h : wdCo O x n) (w : ι → ℂ_[p]) (i : ι) : homOfRationalCoordinates n w (x i) = w i := by
-  simp [homOfRationalCoordinates, h.one, Pi.single_apply]
 omit [Group D] [TopologicalSpace D] in
 theorem homOfRationalCoordinates_single (n : D → ι → ℚ_[p]) (k : ι) (u : D) : homOfRationalCoordinates n (Pi.single k 1) u = algebraMap ℚ_[p] ℂ_[p] (n u k) := by
   simp [homOfRationalCoordinates, Pi.single_apply]

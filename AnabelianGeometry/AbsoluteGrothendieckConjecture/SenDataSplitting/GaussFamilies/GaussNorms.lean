@@ -62,16 +62,6 @@ theorem mvPolynomialGaussNorm_C (a : CC) : mvPolynomialGaussNorm₂ (MvPolynomia
   · have := norm_coeff_le_mvPolynomialGaussNorm₃ (MvPolynomial.C a : MvPolynomial σ CC) 0
     rwa [CompatibilityTheory.MvPolynomial.coeff_C, if_pos rfl] at this
 
-theorem gh_eval_le (P : MvPolynomial σ CC) (t : σ → CC) (ht : ∀ i, ‖t i‖ ≤ 1) :
-    ‖MvPolynomial.eval t P‖ ≤ mvPolynomialGaussNorm₂ P := by
-  classical
-  rw [CompatibilityTheory.MvPolynomial.eval_eq]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mvPolynomialGaussNorm_nonneg₂ P) fun m _ => ?_
-  rw [norm_mul, norm_prod]
-  refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans (norm_coeff_le_mvPolynomialGaussNorm₃ P m)
-  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
-    rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ht i)
-
 theorem eval_mem_of_hasCoeffsInSubfield (L : Subfield CC) (P : MvPolynomial σ CC) (hP : hasCoeffsInSubfield L P) (t : σ → CC)
     (ht : ∀ i, t i ∈ L) : MvPolynomial.eval t P ∈ L := by
   classical
@@ -80,23 +70,6 @@ theorem eval_mem_of_hasCoeffsInSubfield (L : Subfield CC) (P : MvPolynomial σ C
 
 theorem hasCoeffsInSubfield_mono {K L : Subfield CC} (h : K ≤ L) {P : MvPolynomial σ CC} (hP : hasCoeffsInSubfield K P) :
     hasCoeffsInSubfield L P := fun m => h (hP m)
-
-theorem isGaussFamilyOver_of_le {K L : Subfield CC} (h : K ≤ L) {t : σ → CC} (hL : isGaussFamilyOver L t) : isGaussFamilyOver K t :=
-  fun P hP => hL P (hasCoeffsInSubfield_mono h hP)
-
-theorem norm_eq_one_of_isGaussFamilyOver {K : Subfield CC} {t : σ → CC} (h : isGaussFamilyOver K t) (i : σ) : ‖t i‖ = 1 := by
-  classical
-  have hX : hasCoeffsInSubfield K (MvPolynomial.X i : MvPolynomial σ CC) := fun m => by
-    rw [CompatibilityTheory.MvPolynomial.coeff_X']; split_ifs
-    · exact one_mem K
-    · exact zero_mem K
-  have := h _ hX
-  rw [MvPolynomial.eval_X] at this
-  rw [this]
-  refine le_antisymm (mvPolynomialGaussNorm_le_of_coeff_le _ fun m => ?_) ?_
-  · rw [CompatibilityTheory.MvPolynomial.coeff_X']; split_ifs <;> simp
-  · have := norm_coeff_le_mvPolynomialGaussNorm₃ (MvPolynomial.X i : MvPolynomial σ CC) (Finsupp.single i 1)
-    rwa [CompatibilityTheory.MvPolynomial.coeff_X', if_pos rfl, norm_one] at this
 
 theorem isGaussFamilyOver_comp_of_injective {τ : Type} {K : Subfield CC} {t : σ → CC} (h : isGaussFamilyOver K t) (e : τ → σ)
     (he : Function.Injective e) : isGaussFamilyOver K (t ∘ e) := by

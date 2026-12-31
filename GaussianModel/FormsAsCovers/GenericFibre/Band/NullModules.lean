@@ -111,18 +111,4 @@ instance : (lifted T).PreservesMonomorphisms := ⟨fun f _ => (ModuleCat.mono_if
 
 variable [SemiLength V] [Scales T 1]
 
-omit [PreservesFiniteLimits T] [PreservesFiniteColimits T] in
-theorem elength_lifted_obj (A : V) : elen ((lifted T).obj A) = .ofReal (len A) := by
-  rw [← one_mul (len A), ← len_obj T]
-  exact (serreQuotientLength_congr ((liftedIso T).app A)).symm.trans (ENNReal.ofReal_toReal (T.obj A).2).symm
-
-theorem erank_lifted {A B : V} (f : A ⟶ B) : erank ((lifted T).map f) = .ofReal (rank f) := by
-  have := Functor.PreservesEpimorphisms.of_iso (liftedIso T)
-  let p := (lifted T).map (factorThruImage f)
-  have z : erank (ModuleCat.ofHom p.hom.range.mkQ) = 0 := toQuot_eq_zero.1 <| zero_of_epi_comp ((lifted T ⋙ toQuot R).map (factorThruImage f)) <|
-    ((toQuot R).map_comp ..).symm.trans (((toQuot R).congr_map (ModuleCat.hom_ext p.hom.range_mkQ_comp)).trans ((toQuot R).map_zero ..))
-  rw [imageLength_of_epi] at z
-  conv_lhs => rw [← image.fac f, Functor.map_comp, imageLength_comp_mono]
-  exact ((elength_lifted_obj T (image f)).symm.trans ((moduleLength_eq_add_quotient p.hom.range).trans ((congrArg _ z).trans (add_zero _)))).symm
-
 end FormsAsCovers.GenericFibreTheory.Bands

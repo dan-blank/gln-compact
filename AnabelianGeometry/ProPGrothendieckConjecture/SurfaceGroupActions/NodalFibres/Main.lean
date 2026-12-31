@@ -1,9 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.Assembly
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.VertexCurve
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.PlacesBaseChange
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NodalFibres.ConstantFamily
-
-namespace ProPGrothendieck.NodalFibres
-theorem nodalFibre_ofN : OfN := ⟨nodalFibre_N1, ng_of_n1, fun _ => nodalFibres_ks_holds, nodalFibre_VC, ko_of_f0_la_bi_fn, vg_of_b1_ac_vc_cb_ko, kn_of_ng_ks_ac_vg, nodalFibre_FN⟩
-theorem nodal_fibre_statements_hold : SurfaceActionLimitTower.CurveOrGraphOfCurves ∧ SurfaceActionLimitTower.MarkedGraphExamples := ⟨nodalFibre_join nodalFibre_VC0 nodalFibres_cb_holds, nodalFibres_mn_holds⟩
-end ProPGrothendieck.NodalFibres

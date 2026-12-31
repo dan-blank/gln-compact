@@ -222,34 +222,6 @@ theorem cutex_val_lt_one_iff (A : ValuationSubring F) {a : F} (ha : a ≠ 0) :
   · intro h; exact ⟨h.le, one_lt_inv₀ (zero_lt_iff.2 h0) |>.2 h⟩
   · rintro ⟨-, h⟩; exact (one_lt_inv₀ (zero_lt_iff.2 h0)).1 h
 
-theorem cutex_liesOver_of_comap {V W : Place k F} {p : k[X]} (hp : p ≠ 0) (hV : LiesOver V p)
-    (h : W.1.comap (algebraMap (RatFunc k) F) = V.1.comap (algebraMap (RatFunc k) F)) :
-    LiesOver W p := by
-  have hy : algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) p) ≠ 0 :=
-    (_root_.map_ne_zero _).2 (by simpa using hp)
-  unfold LiesOver at hV ⊢
-  rw [cutex_val_lt_one_iff _ hy] at hV ⊢
-  rw [← map_inv₀] at hV ⊢
-  have e : ∀ (U : Place k F) (y : RatFunc k),
-      algebraMap (RatFunc k) F y ∈ U.1 ↔ y ∈ U.1.comap (algebraMap (RatFunc k) F) :=
-    fun U y => Iff.rfl
-  rw [e, e] at hV ⊢
-  rw [h]
-  exact hV
-
-theorem cutex_liesOverInfty_of_comap {V W : Place k F} (hV : LiesOverInfty V)
-    (h : W.1.comap (algebraMap (RatFunc k) F) = V.1.comap (algebraMap (RatFunc k) F)) :
-    LiesOverInfty W := by
-  unfold LiesOverInfty at hV ⊢
-  rw [← not_le, W.1.valuation_le_one_iff] at ⊢
-  rw [← not_le, V.1.valuation_le_one_iff] at hV
-  have e : ∀ (U : Place k F) (y : RatFunc k),
-      algebraMap (RatFunc k) F y ∈ U.1 ↔ y ∈ U.1.comap (algebraMap (RatFunc k) F) :=
-    fun U y => Iff.rfl
-  rw [e] at hV ⊢
-  rw [h]
-  exact hV
-
 theorem cutex_lt_one_of_mul_mem (W : ValuationSubring F) {a c : F} (hc : 1 < W.valuation c)
     (h : a * c ∈ W) : W.valuation a < 1 := by
   by_contra h'

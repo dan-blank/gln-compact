@@ -228,10 +228,6 @@ def seriesActionHom : G →* RingAut S.PS where
   map_one' := RingEquiv.ext fun f => powerSeries_act_one Y f
   map_mul' σ τ := RingEquiv.ext fun f => (powerSeries_act_act Y σ τ f).symm
 
-theorem seriesActionHom_apply (σ : G) (f : S.PS) : seriesActionHom Y σ f = Y.act σ f := rfl
-
-theorem seriesActionHom_thm : actionIsRingAutHom S L Y := ⟨seriesActionHom Y, fun _ _ => rfl⟩
-
 theorem constantCoeff_act (σ : G) (f : S.PS) :
     constantCoeff (Y.act σ f) = σ • constantCoeff f := by
   have hf : f = C (constantCoeff f) + (f - C (constantCoeff f)) := by ring
@@ -302,58 +298,6 @@ theorem star_thm : leafActionSetting S L Y := by
     have h2 := h.2 (1 / r) (by positivity) (fun _ => le_rfl)
     calc polyradiusGaussNorm (fun _ => r) (vectorFieldDerivation Y.gc f) ≤ 1 / r * polyradiusGaussNorm (fun _ => r) f := h2
       _ = polyradiusGaussNorm (fun _ => r) f / r := by ring
-
-theorem invAll_thm : invarianceAllOpenSubgroups S L Y := by
-  intro hN hta hT hINV act' hact H hH H' hH' ε hε
-  have hopen : IsOpen ((H'.map H.subtype : Subgroup G) : Set G) := by
-    rw [Subgroup.coe_map]
-    exact hH.isOpenMap_subtype_val _ hH'
-  obtain ⟨ε', hε'1, hε'⟩ := hINV p Cp G S hN hta L hT (H'.map H.subtype) hopen ε hε
-  refine ⟨ε', hε'1, fun κ hκ f hf hfσ I hI => ?_⟩
-  obtain ⟨π, hπK, hπ0, hπ1, -⟩ := S.K'_discrete
-  have hκ0 : 0 < ‖κ‖ := norm_pos_iff.mpr hκ
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, ‖π‖ ^ n < ‖κ‖⁻¹ :=
-    ((tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) hπ1).eventually
-      (gt_mem_nhds (inv_pos.mpr hκ0))).exists
-  set la : Cp := π ^ n with hla
-  have hlaK : la ∈ S.K' := pow_mem hπK n
-  have hla_norm : ‖la‖ = ‖π‖ ^ n := norm_pow π n
-  have hla0 : 0 < ‖la‖ := by rw [hla_norm]; exact pow_pos hπ0 n
-  have hla_ne : la ≠ 0 := norm_pos_iff.mp hla0
-  have hlaκ : ‖la‖ * ‖κ‖ ≤ 1 := by
-    rw [hla_norm]
-    have := mul_lt_mul_of_pos_right hn hκ0
-    rw [inv_mul_cancel₀ hκ0.ne'] at this
-    exact this.le
-  have hf1 : C la * f ∈ S.integralPowerSeries := by
-    intro J
-    rw [coeff_C_mul, norm_mul]
-    exact (mul_le_mul_of_nonneg_left (hf J) hla0.le).trans hlaκ
-  have hg : C κ⁻¹ * f ∈ S.integralPowerSeries := by
-    intro J
-    rw [coeff_C_mul, norm_mul, norm_inv]
-    calc ‖κ‖⁻¹ * ‖coeff J f‖ ≤ ‖κ‖⁻¹ * ‖κ‖ := mul_le_mul_of_nonneg_left (hf J) (by positivity)
-      _ = 1 := inv_mul_cancel₀ hκ0.ne'
-  have key := hε' (la * κ) (mul_ne_zero hla_ne hκ)
-    (by rw [norm_mul]; exact hlaκ) ⟨C la * f, hf1⟩
-    ⟨⟨C κ⁻¹ * f, hg⟩, by
-      show C la * f = C (la * κ) * (C κ⁻¹ * f)
-      rw [← mul_assoc, ← map_mul, mul_inv_cancel_right₀ hκ]⟩
-    (by
-      intro σ hσ J
-      obtain ⟨τ, hτ, rfl⟩ := Subgroup.mem_map.mp hσ
-      rw [← Y.act_int, powerSeries_act_mul, powerSeries_act_C, S.K'_fix _ la hlaK, ← mul_sub, coeff_C_mul,
-        norm_mul, norm_mul]
-      have h1 := hfσ τ hτ J
-      rw [MonoidHom.comp_apply, hact] at h1
-      calc ‖la‖ * ‖coeff J (Y.act (H.subtype τ) f - f)‖ ≤ ‖la‖ * (ε * ‖κ‖) :=
-            mul_le_mul_of_nonneg_left h1 hla0.le
-        _ = ε * (‖la‖ * ‖κ‖) := by ring)
-    I hI
-  change ‖coeff I (C la * f)‖ ≤ ε' * ‖la * κ‖ at key
-  rw [coeff_C_mul, norm_mul, norm_mul] at key
-  have : ‖la‖ * ‖coeff I f‖ ≤ ‖la‖ * (ε' * ‖κ‖) := by linarith
-  exact le_of_mul_le_mul_left this hla0
 
 end Act
 

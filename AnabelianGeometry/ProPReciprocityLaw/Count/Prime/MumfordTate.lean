@@ -1,6 +1,9 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Prime.Closure
 import AnabelianGeometry.ProPReciprocityLaw.Count.Prime.ThetaPoint
-import AbelianVarieties.MumfordTate.ThetaModels.MumfordTateFromCore
+import AbelianVarieties.MumfordTate.ThetaModels.MumfordTateTensorFromCore
+import AbelianVarieties.MumfordTate.ThetaModels.HodgeTateValue
+import AbelianVarieties.MumfordTate.ThetaModels.TateTensorRationality
+import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.MumfordTateGroup.ZariskiClosure
 
 set_option autoImplicit false
 

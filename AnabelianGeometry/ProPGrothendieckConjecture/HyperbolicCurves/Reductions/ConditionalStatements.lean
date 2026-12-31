@@ -18,7 +18,6 @@ def NBg : Prop := AB' fun p _ K Ω Q _ _ _ _ _ M C h => ∀ (k P : Type) [Field 
     ∀ n ∈ N, ∃ q ∈ U, (κ * n.1 * κ⁻¹, MulAut.conj q * (κ' * n.2 * κ'⁻¹)) ∈ N) → ∃ θ : Ω ≃ₐ[K] Ω, CarriesHomTo θ (φ ∘ g) h
 def NUg : Prop := ForAllEquivariantMaps fun u c i g => OneOfThreeCases u c → i → g
 def NZg : Prop := ForAllCentralizersOfCurves fun u c i g => OneOfThreeCases u c → i → g
-def OfC : Prop := (CharactersCocyclesFromValues ∧ FreeLineConnected ∧ RestrictionCompositionFormRules ∧ ExistsUnramifiedContinuousMap ∧ GaloisActionAndLayers) → (MarkingStatement → KernelDimension → PointwiseDichotomy → NZ' → N5 → BadLayerStatement → MapOfEqualKernels → AU' → N0k) ∧ (N0k → (FormZerosStatement → N0) ∧ (DeepLayersSatisfyLayerCondition → N0a)) ∧ (UB' → NZg) ∧ (GroupInvariantUnderConstantChange → UB' → NBg) ∧ (UB' → NBg → NUg)
 theorem geometric_statements_implications (u : NUg) (z : NZg) : (N0 → UnitInfiniteImageGeometric ∧ CentralizerGeometricOfUnit) ∧ (N0a → OpenTargetMapsGeometric ∧ OpenCurveCentralizerGeometric) ∧ (N0p → NN ∧ CentralizerGeometric) := by
   refine ⟨fun n => ⟨?_, ?_⟩, fun n => ⟨?_, ?_⟩, fun n => ⟨?_, ?_⟩⟩
   · intro p _ k K Ω E _ _ _ _ _ _ _ _ L L' C C' _ _ _ _ φ j a b c d e f g h i l m o

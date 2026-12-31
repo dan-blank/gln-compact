@@ -27,7 +27,6 @@ theorem forms_monotonicity_holds : Mono_Cut p := TowerFormStabilizer.form_stabil
 theorem form_stabilizer_level_holds : Lvl_Cut p := TowerFormStabilizer.form_stabilizer_level p
 theorem lattice_of_forms_holds : Lat_Cut p := CommonKernelFormLattice.lattice_of_forms_killing_kernel p
 theorem form_separation_holds : Sep_Cut p := ZeroDeterminedByForm.zero_determined_by_form p
-theorem number_of_zeros_holds : Cnt_Cut p := FormZeroCount.number_of_zeros p
 theorem zeros_of_point_holds : Zer_Cut p := FormZeroCount.zeros_of_point p
 theorem all_classes_of_zeros_holds : All_Cut p := FormZeroCount.all_classes_are_zeros p (form_separation_holds p)
 theorem unramified_tower_limit_holds : Lim_Cut p := SimpleZeroDifferenceQuotients.limitsOfZeros_holds p
@@ -37,7 +36,6 @@ theorem unramifiedTowerOpen_One : One_Cut p :=
   TowerNonFreeness.uniqueClass_of_steps (forms_monotonicity_holds p) (form_separation_holds p) (zeros_of_point_holds p) (all_classes_of_zeros_holds p) (unramified_tower_limit_holds p) uniqueZeroNearSimpleZero_holds
 theorem not_all_free_core_holds : Core_Cut p :=
   TowerNonFreeness.nonFreeness_contradiction_of_steps (forms_monotonicity_holds p) (form_stabilizer_level_holds p) (lattice_of_forms_holds p) (zeros_of_point_holds p) (unramifiedTowerOpen_One p) (unramified_tower_vanishing_holds p)
-theorem unramifiedTowerNotFree_holds : UnramifiedTowerNotFree p := TowerNonFreeness.unramifiedTowerNotFree_of_puncturedCurve (openCurveQuotient_holds p) (not_all_free_core_holds p)
 theorem unramifiedTowerGroupOpen_holds : OpenGroupStatement p := TowerNonFreeness.unramifiedTowerGroupOpen_of_puncturedCurve (openCurveQuotient_holds p) (not_all_free_core_holds p)
 
 end AbsoluteGrothendieck.UnramifiedTowerOpen

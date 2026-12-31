@@ -22,10 +22,6 @@ theorem exists_woA_eq_of_mem_Hc {G : Type} [Group G] [TopologicalSpace G] {D S :
   refine ⟨∑ a, .single ⟨_, l a⟩ (b a), funext fun x => Eq.trans ?_ (congrArg W.subtype (b.sum_repr ⟨_, m x⟩))⟩
   simp only [rationalFormCombination, map_sum, Finsupp.linearCombination_single, Finset.sum_apply, map_smul]
   exact Finset.sum_congr rfl fun a _ => (mul_comm _ _).trans (Algebra.smul_def _ _).symm
-theorem mul_smul_sum_smul_eq {I : Type} (s : Finset I) (σ : padicAbsGaloisGroup p) (q : I → ℚ_[p]) (d : I → ℂ_[p]) (x : ℂ_[p]) : x * σ • ∑ l ∈ s, q l • d l = ∑ l ∈ s, q l • (x * σ • d l) := by
-  rw [show σ • ∑ l ∈ s, q l • d l = ∑ l ∈ s, σ • (q l • d l) from map_sum (MulSemiringAction.toRingHom _ ℂ_[p] σ) _ _]
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun l _ => by rw [Algebra.smul_def, Algebra.smul_def, mul_left_comm]; exact congrArg _ ((map_mul (MulSemiringAction.toRingHom _ ℂ_[p] σ) _ _).trans (congrArg (· * _) (padicAbsGalois_smul_algebraMap _ _)))
 theorem exists_Cv_commutator_not_le_Nu {k F : Type} [Field k] [CharZero k] [Field F] [Algebra k F] [IsAlgClosed F] {M : IntermediateField k F} {C₀} (cv : Cv M C₀) (s : ProPGrothendieck.IsSubPadic p k) :
     ∃ C ⊇ C₀, Cv M C ∧ ¬ commutator (Ge M) ≤ MaxProPUnramifiedKernel M C p ∧ ∃ V, IsPlaceTrivialOnConstants k V ∧ V.comap (algebraMap M F) ∈ C := by
   have := cv.2.2.2.1

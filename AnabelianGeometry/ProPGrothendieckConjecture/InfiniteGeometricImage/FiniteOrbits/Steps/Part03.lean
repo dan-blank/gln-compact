@@ -4,50 +4,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.Unram
 noncomputable section
 namespace ProPGrothendieck.SO.FiniteOrbits₃
 open Filter Topology MulAut Multiplicative AbsoluteGrothendieck AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂ AbsoluteGrothendieck.MarkedGraphOfGroups AbsoluteGrothendieck.NodalSurfaceGroup ProPGrothendieck.SO.M ProPGrothendieck.SO.C ProPGrothendieck.SO.U
-open ProPGrothendieck.IR ProPGrothendieck.VirtuallySolubleAction in
-theorem cc_of (fx : NodeGivesOrthogonalClass) (fn : VirtuallySolubleAction.FiniteOrbitOfAllLayers) : CentralClassStatement := by
-  intro p _ Y E _ _ _ α cα iG hm nc x x1 fo
-  have cP : ∀ e, Continuous (α e) := fun e => cα.comp (continuous_const.prodMk continuous_id)
-  have nd : ∀ x ≠ 1, FiniteOrbits₃.HasFiniteCyclicOrbit α x → HoldsForPowersOnAllLayers p ((⊤ : Subgroup E).map α) x := fun x x1 fo => ⟨x1, fun O i cr m => by
-    have := normal_of_Cr cr
-    obtain ⟨W, w⟩ := mk_op cα _ cr.1 (fun e => cr.2 _ (cP e)) fo
-    have := Subgroup.finiteIndex_of_finite_quotient (H := W.toSubgroup)
-    refine ⟨(W.toSubgroup ⊓ ⊤).map α, Subgroup.map_mono inf_le_right, fun z => ?_, ?_⟩
-    · rw [← Subgroup.relIndex_comap] at z
-      exact Subgroup.FiniteIndex.index_ne_zero ((Subgroup.inf_relIndex_right _ _).symm.trans (Subgroup.relIndex_eq_zero_of_le_left (Subgroup.le_comap_map α _) z))
-    rintro _ ⟨e, m', rfl⟩
-    obtain ⟨q, a, b⟩ := w e m'.1
-    refine ⟨(Ke_of_Cr cr (cP e)).2, fun l l' u v => ?_⟩
-    replace b := pow_mem_cyc_pow (mem_cyc_conj_iff₅.1 b) i
-    rw [← inv_inv q, inv_inv q⁻¹, conj_pow, ← map_pow] at b
-    rw [← congrFun (form_comp_conj u (inv_mem a)) (α e _), ← congrFun (form_comp_conj v (inv_mem a)) (α e _)]
-    obtain ⟨f, hf⟩ := exists_monoidHom_eq_form u
-    obtain ⟨f', hf'⟩ := exists_monoidHom_eq_form v
-    exact closure_minimal (t := {z | l (x ^ i) * l' z = l z * l' (x ^ i)}) (by
-      rintro _ ⟨k, rfl⟩
-      show l (x ^ i) * l' ((x ^ i) ^ k) = l ((x ^ i) ^ k) * l' (x ^ i)
-      rw [show l' ((x ^ i) ^ k) = _ from hf' (⟨_, m⟩ ^ k), show l ((x ^ i) ^ k) = _ from hf (⟨_, m⟩ ^ k), map_zpow f, map_zpow f', toAdd_zpow, toAdd_zpow, ← hf, ← hf', mul_smul_comm, smul_mul_assoc]) (isClosed_eq (continuous_const.mul v.1) (u.1.mul continuous_const)) b⟩
-  rw [← MonoidHom.range_eq_map] at nd
-  obtain ⟨I, h⟩ := exists_isIntersectionPairingFamily intersection_numbers_exist Y
-  obtain ⟨H, a, b⟩ := k_C cα ⊤
-  obtain ⟨l, l', cl, cl', o⟩ := ProPGrothendieck.FinitelyGeneratedFields.et_ex_one (p := p) Y.sf
-  obtain ⟨y, ny, oy⟩ := fx p Y α.range ⟨iG, E, _, _, inferInstance, inferInstance, α, cα, rfl⟩ (by
-    rw [← Subgroup.index_comap, ← show H = (In Y).comap α from SetLike.ext fun e => (b e).trans (exists_congr fun f => ⟨fun t => MulEquiv.ext fun d => (t d trivial).symm, fun t d _ => t ▸ rfl⟩)]
-    exact by_contra fun t => nc (a.2 t)) (by
-    rintro _ ⟨e, rfl⟩ u w
-    obtain ⟨n, t, n0⟩ := (((mapClusterPt_one_atTop_pow e).frequently hm).and_eventually (eventually_gt_atTop 0)).exists
-    have := ((hasMultiplier_pow w n).2 l l' cl cl').symm.trans ((map_pow α e n ▸ t).2 l l' cl cl')
-    exact isOfFinOrder_iff_pow_eq_one.2 ⟨n, n0, Units.ext (by simpa [o] using this)⟩) ⟨x, nd x x1 fo⟩
-  obtain ⟨N, hN⟩ := fn p Y.Q Y.g Y.a Y.b _ Y.odd (proP_surfaceGroup Y) Y.sf le_rfl (by rintro _ ⟨q, rfl⟩; exact ⟨continuous_mulAut_conj₃ q, fun l m _ _ => by simp [om]⟩) _ iG (by rintro _ ⟨e, rfl⟩; exact cP e) y ny
-  refine ⟨y, ny.1, (isCompact_univ.eventually_forall_of_forall_eventually (x₀ := (1 : E)) (P := fun e q => (α e q)⁻¹ * q ∈ N) fun q _ =>
-    ((cα.inv.mul continuous_snd).tendsto' _ 1 (by simp)).eventually_mem N.mem_nhds_one).mono fun e t => hN _ ⟨e, rfl⟩ fun q => t q trivial, fun z t => ?_⟩
-  obtain rfl | d := eq_or_ne z 1
-  · intro O cr g n
-    have := (h O cr.1).2.1 (y ^ n) 1
-    by_cases m : y ^ n ∈ O
-    · simpa [pairing_zero_iff h cr.1] using (u_ho h cr.1 m).2.2 1 O.one_mem 1 O.one_mem
-    exact (pairing_zero_iff h cr.1).2 (u_off h cr.1 m _)
-  exact oy z (nd z d t)
 theorem graphOfOrthogonalFamily_holds : FiniteOrbits₃.GraphOfOrthogonalFamily := by
   rintro p _ Y S ⟨a₀, h₀⟩ n1 og
   have hP := proP_surfaceGroup Y

@@ -11,31 +11,6 @@ variable {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [Topologic
   [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] {π : E →* Γ} {g n k : ℕ} {α β : Fin g → π.ker}
   {x : Fin n → π.ker} {G : CuspidalGraphOfGroups π.ker k n} {ε : ℕ → Qb p} {C : Cvs G} {h : Fin (G.r + 1) → ℤ_[p]ˣ}
 
-theorem mem_cyc_iff_conjNormal_of_padic_pow (hH : Hyp p π α β x) {e : E} {y y' d : π.ker}
-    (H : IsPadicPower₄ p y' (chE π e) (d⁻¹ * MulAut.conjNormal e y * d)) (z : π.ker) :
-    z ∈ Cyc y ↔ MulAut.conjNormal (((d⁻¹ : π.ker) : E) * e) z ∈ Cyc y' := by
-  have : CompactSpace π.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π hH.2.1
-  have h1 : Cyc (d⁻¹ * MulAut.conjNormal e y * d) = Cyc y' := cyc_eq_of_padicPower_unit (u := padicCyclotomicChar (π e : padicAbsGaloisGroup p)) H
-  rw [← h1]
-  refine as_cyc_iff _ (ClosedSurfaceGroups.InertiaExtension.continuous_conjNormal_ker p π _) ?_ z
-  rw [map_mul, MulAut.mul_apply, conjNormal_coe_ker_apply₂, inv_inv]
-
-theorem mem_cyc_iff_conj_of_mul_eq_one (hH : Hyp p π α β x) {t y1 y2 : π.ker} (H : t * y2 * t⁻¹ * y1 = 1) (z : π.ker) :
-    z ∈ Cyc y2 ↔ t * z * t⁻¹ ∈ Cyc y1 := by
-  have : CompactSpace π.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π hH.2.1
-  rw [eq_inv_of_mul_eq_one_right H, as_cyc_inv]
-  refine ⟨conj_mem_cyc_conj_of_mem₂ t, fun hz => ?_⟩
-  have := inv_conj_mem_cyc_of_mem_cyc_conj₂ hz
-  rwa [show t⁻¹ * (t * z * t⁻¹) * t = z by group] at this
-
-theorem mem_cyc_iff_conjNormal_opposite_flag₂ (hH : Hyp p π α β x) {a : E} {t t' y1 y2 y1' y2' : π.ker} (H : t * y2 * t⁻¹ * y1 = 1)
-    (H' : t' * y2' * t'⁻¹ * y1' = 1) (hc : ∀ d : π.ker, d ∈ Cyc y1 ↔ MulAut.conjNormal a d ∈ Cyc y1')
-    (z : π.ker) : z ∈ Cyc y2 ↔ MulAut.conjNormal ((t' : E)⁻¹ * a * t) z ∈ Cyc y2' := by
-  rw [mem_cyc_iff_conj_of_mul_eq_one hH H, mem_cyc_iff_conj_of_mul_eq_one hH H', hc]
-  refine iff_of_eq (congrArg (fun u : π.ker => u ∈ Cyc y1') (Subtype.ext ?_))
-  simp only [MulAut.conjNormal_apply, Subgroup.coe_mul, Subgroup.coe_inv]
-  group
-
 theorem ac_same (hH : Hyp p π α β x) {a a' : E} (hae : π a' = π a) {y y' : π.ker} (hy : MaxCyc y')
     (h1 : ∀ d : π.ker, d ∈ Cyc y ↔ MulAut.conjNormal a d ∈ Cyc y')
     (h2 : ∀ d : π.ker, d ∈ Cyc y ↔ MulAut.conjNormal a' d ∈ Cyc y') : ∃ c ∈ Cyc y', a' = (c : E) * a := by

@@ -36,10 +36,6 @@ def radiiMonomial (I : Fin S.g →₀ ℕ) : Cp := I.prod fun i k => polydiscRad
 theorem norm_radiiMonomial (I : Fin S.g →₀ ℕ) : ‖radiiMonomial S I‖ = I.prod (S.rad · ^ ·) := by
   simp [radiiMonomial, Finsupp.prod, norm_prod, norm_pow, norm_polydiscRadii]
 
-theorem radiiMonomial_ne (I : Fin S.g →₀ ℕ) : radiiMonomial S I ≠ 0 := by
-  simp only [radiiMonomial, Finsupp.prod]
-  exact Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (polydiscRadii_ne S i)
-
 def radiiRescale : MvPolynomial (Fin S.g) Cp →ₐ[Cp] MvPolynomial (Fin S.g) Cp :=
   MvPolynomial.aeval fun i => MvPolynomial.C (polydiscRadii S i) * MvPolynomial.X i
 

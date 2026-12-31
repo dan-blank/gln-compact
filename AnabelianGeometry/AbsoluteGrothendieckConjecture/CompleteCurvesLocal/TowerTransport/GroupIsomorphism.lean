@@ -496,18 +496,6 @@ theorem form_transportPretower_of_form (hE : EmbeddingStatement p) (hN : EtaEmbe
       (fun d hd => ⟨(mem_transport_geometricGroup h T d).1 hd.1, (hV' d).1 hd.2⟩) (fun d z => transport_act_symm h T d z) c _
       (fun i => rfl) P _ (fun d => rfl) g g rfl hD
 
-theorem form_of_form_transportPretower (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) (hr : transportCharacterRel σ φ V V' w w') (g : T.KK)
-    (hg : (transportPretower h T).IsDifferentialFormOf V' w' g) : T.IsDifferentialFormOf V w g := by
-  obtain ⟨m, c, P, hP, hw, hD⟩ := hg
-  refine ⟨m, fun i => chi p σ⁻¹ * σ⁻¹ • c i, fun v => P (φ v),
-    fun i => isHom_comp_transport h.c1 (fun v hv => (hr v).1.2 hv) _ (hP i), fun v hv => ?_, ?_⟩
-  · rw [form_chi_mul_smul, ← hw _ ((hr v).1.2 hv), (hr v).2, chi_inv_mul_inv_smul_chi_mul_smul]
-  · exact logFormPullbackAt_single_transport (KK := (transportPretower h T).KK) (KK' := T.KK) (iF := (transportPretower h T).iF)
-      (iK := (transportPretower h T).iK) hE hN σ⁻¹ (RingEquiv.refl T.KK) (fun s => rfl) (transportPretower h T).x T.x
-      (transport_coordinate h T) (transportPretower h T).a T.a ((transportPretower h T).D ⊓ V') (T.D ⊓ V) φ
-      (fun d hd => ⟨(mem_transport_geometricGroup h T _).2 (by rw [MulEquiv.symm_apply_apply]; exact hd.1), (hr d).1.2 hd.2⟩)
-      (fun d z => (transport_act_apply h T d z).symm) c _ (fun i => rfl) P _ (fun d => rfl) g g rfl hD
-
 theorem tower_transportPretower (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) (hT : T.Tower) : (transportPretower h T).Tower := by
   intro z
   obtain ⟨V, hV, hz⟩ := hT z

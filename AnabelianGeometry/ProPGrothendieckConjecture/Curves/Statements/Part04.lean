@@ -21,8 +21,6 @@ def ST : Prop := ForAllDerivationFields fun p _ F _ _ v D L => ∀ ζ η G y z �
   ∀ a ∈ L', (∃ b : Fin p → L, a = ∑ i, (b i).1 * z ^ i.1 ∧ ∀ i, v (b i) ≤ v a) ∧ v (σ a - a) * ‖η‖ ≤ ‖ζ - 1‖ * v a ∧ v (∑ i ∈ Finset.range p, (σ ^ i) a) ≤ δ * v a
 def UnramifiedStepLemma : Prop := ForAllDerivationFields fun p _ F _ _ v D L => ∀ s (ζ : Qb p) G (y : F) (σ : F ≃ₐ[L] F), IsSmoothWithCoordinate v D L s → IsPrimitiveRoot ζ p → G ∈ L → v G ≤ 1 → y ^ p = 1 + (ζ - 1) ^ p • G → σ y = ζ • y → (∀ a, v (σ a) = v a) →
   IsSmoothWithCoordinate v D (L⟮y⟯.restrictScalars (Qb p)) s
-def MeanOfTwoLeadingTerms : Prop := ForAllDerivationFields fun p _ F _ _ v D L => ∀ ζ η G y z σ, IsRadicialStep v D L ζ η G y z σ → ‖ζ - 1‖ < ‖η‖ ^ 2 → ∀ f ∈ L⟮y⟯, ∀ n : F, n = ∏ i ∈ Finset.range p, (σ ^ i) f → v (D n / n) = v (p * D y / y) →
-  v ((D f / f / (D y / y)) ^ p - D n / n / (p * D y / y)) < 1
 section
 variable {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] (T : BranchedGaloisCover (Qb p) Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK) (ζ : ℕ → Qb p) (t : Q →* Q)
 def Km {O : Subgroup Q} (e : O →* Multiplicative ℤ_[p]) (m : ℕ) (y : T.KK) : Prop := y ≠ 0 ∧ ∀ d : O, T.af d y = ζ m ^ (e d).toAdd.appr m • y
@@ -35,16 +33,7 @@ def ForAllSmoothInertialTowers (R : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProP
 def AllLayersSmoothWithCoordinate : Prop := ForAllSmoothInertialTowers fun _ _ Y T v D _ t => (∀ d a, D (T.af d a) = T.af d (D a)) ∧ ∀ O : OpenSubgroup Y.Q, (∃ s, IsSmoothWithCoordinate v D (fx _ T.af O) s) ∧ ∀ O' ≤ O, O.toSubgroup ⊓ t.ker ≤ O' → ∀ s, IsSmoothWithCoordinate v D (fx _ T.af O) s → IsSmoothWithCoordinate v D (fx _ T.af O') s
 def KummerFormExists : Prop := ForAllSmoothInertialTowers fun p _ Y T v D ζ t => ∀ (O : OpenSubgroup Y.Q) (e : O.toSubgroup →* Multiplicative ℤ_[p]) s m, Continuous e → IsSmoothWithCoordinate v D (fx _ T.af O) s → (∃ y, Km T ζ e m y) ∧ ∀ r, (∀ y, Km T ζ e m y → v (p ^ m * D s) < r → IsLeadApproximation T v D ζ e (p ^ m * D y / y) r) ∧
   ((∀ d : O.toSubgroup, t d = 1 → e d = 1) → 0 < r → IsLeadApproximation T v D ζ e 0 r)
-def LeadNormsLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) t (O : Subgroup Y.Q) (e e' : O →* Multiplicative ℤ_[p]), IsRetractionOfRank Y.g t → IsOpen (O : Set Y.Q) → O ≠ ⊤ → t.range ≤ O → Continuous e → Continuous e' →
-  (∀ a b : ZMod p, ∃ d, PadicInt.toZMod (e d).toAdd = a ∧ PadicInt.toZMod (e' d).toAdd = b) → ∃ U : Subgroup O, IsOpen (U : Set O) ∧ (∀ d, d.1 ∈ t.range → d ∈ U) ∧ ∀ (j : ℕ) (V W : Subgroup O),
-    (∀ d, d ∈ V ↔ d ∈ U ∧ (p : ℤ_[p]) ^ j ∣ (e d).toAdd ∧ (p : ℤ_[p]) ^ j ∣ (e' d).toAdd) → (∀ d, d ∈ W ↔ d ∈ V ∧ (p : ℤ_[p]) ^ (j + 1) ∣ (e d).toAdd) → ∀ [(W.subgroupOf V).FiniteIndex],
-      ∃ l : W.subgroupOf V →* Multiplicative ℤ_[p], Continuous l ∧ ∀ d : V, p ^ j * (MonoidHom.transfer l d).toAdd = (e' d).toAdd
-def LeadDivisionLemma : Prop := ForAllSmoothInertialTowers fun p _ Y T v D ζ _ => ∀ (O : OpenSubgroup Y.Q) (e e' : O.toSubgroup →* Multiplicative ℤ_[p]) ξ ξ', IsLeadApproximation T v D ζ e ξ 1 → IsLeadApproximation T v D ζ e' ξ' 1 → (∀ a b : ℤ, v (a * ξ + b * ξ') = max (v (a : T.KK)) (v (b : T.KK))) →
-  ∀ᶠ j in atTop, ∀ (V : Subgroup Y.Q) s, (∀ d, d ∈ V ↔ ∃ o : O.toSubgroup, o = d ∧ (p : ℤ_[p]) ^ j ∣ (e o).toAdd ∧ (p : ℤ_[p]) ^ j ∣ (e' o).toAdd) → IsSmoothWithCoordinate v D (fx _ T.af V) s → ‖ζ 1 - 1‖ ^ p * v (p ^ j * D s) ^ 2 < 1
 def LeadingTermsFormGroup₂ : Prop := ForAllSmoothInertialTowers fun _ _ _ T v D ζ t => 0 ∈ LeadSet T v D ζ t ∧ ∀ ξ ∈ LeadSet T v D ζ t, (∀ μ, v (μ - ξ) < 1 → μ ∈ LeadSet T v D ζ t) ∧ ∀ ξ' ∈ LeadSet T v D ζ t, ξ - ξ' ∈ LeadSet T v D ζ t
 def G2 : Prop := ForAllSmoothInertialTowers fun p _ _ T v D ζ t => ∀ ξ ∈ LeadSet T v D ζ t, ∀ ξ' ∈ LeadSet T v D ζ t, ∃ μ ∈ LeadSet T v D ζ t, v (μ ^ p - ξ ^ (p - 1) * ξ') < 1
 def GeometricMeansOfLeads : Prop := ForAllSmoothInertialTowers fun p _ _ T v D ζ t => ∀ (a : ℕ) (ξ : Fin (p ^ a) → T.KK), (∀ i, ξ i ∈ LeadSet T v D ζ t) → ∃ μ ∈ LeadSet T v D ζ t, v (μ ^ p ^ a - ∏ i, ξ i) < 1
-def LeadingTermTraces : Prop := ForAllSmoothInertialTowers fun p _ Y T v D ζ t => ∀ (H : Subgroup t.range) (O : OpenSubgroup Y.Q) (e : O.toSubgroup →* Multiplicative ℤ_[p]) ξ, H.Normal → IsOpen (H : Set t.range) → (∀ d ∈ H, d.1 ∈ O) → v ξ ≤ 1 → IsLeadApproximation T v D ζ e ξ 1 →
-  ∑ᶠ q : t.range ⧸ H, T.af q.out ξ ∈ LeadSet T v D ζ t
-def OfF : Prop := (S0 → KummerNormalForm ∧ ST ∧ UnramifiedStepLemma) ∧ (S0 → KummerNormalForm → ST → MeanOfTwoLeadingTerms) ∧ (S0 → KummerNormalForm → ST → UnramifiedStepLemma → AllLayersSmoothWithCoordinate) ∧ (AllLayersSmoothWithCoordinate → KummerFormExists) ∧ (S0 → KummerNormalForm → ST → UnramifiedStepLemma → AllLayersSmoothWithCoordinate → KummerFormExists → LeadDivisionLemma ∧ (MeanOfTwoLeadingTerms → LeadNormsLemma → LeadDivisionLemma → LeadingTermsFormGroup₂ → G2)) ∧ (AllLayersSmoothWithCoordinate → KummerFormExists → LeadingTermsFormGroup₂ ∧ LeadingTermTraces) ∧ (LeadingTermsFormGroup₂ → G2 → GeometricMeansOfLeads)
 end ProPGrothendieck.CurveTowers.F

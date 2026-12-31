@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IwasawaAlgebraRigidity.SplitPrime.NormaliserStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.IwasawaAlgebraRigidity.SplitPrime.Statement
+import AnabelianGeometry.ProPGrothendieckConjecture.IwasawaAlgebraRigidity.PlacesStatements
 
 noncomputable section
 namespace ProPGrothendieck.FreeQuotientUniqueCurveFinGen.A
@@ -40,7 +41,4 @@ theorem map_iterate_prime_pow_eq_of_pGroup {p : ℕ} [hp : Fact p.Prime] {Q : Ty
       | zero => simp
       | succ j i => rw [mul_add_one, add_comm, Function.iterate_add_apply, pow_succ, Subgroup.coe_mul, ← mul_assoc, ← i, ← t (p ^ n * j) u]; exact (mul_inv_cancel_left _ _).symm
     rw [pow_succ, w, ← a, pow_card_eq_one', Subgroup.coe_one, mul_one]
-theorem mapsTrivialOnCharacters_holds : MapsTrivialOnCharacters := fun _ _ _ _ _ _ _ i _ z h V =>
-  let ⟨k, e⟩ := i V
-  ⟨k, fun u => QuotientGroup.eq.1 (map_iterate_prime_pow_eq_of_pGroup z h k _ e (QuotientGroup.mk' V.toSubgroup) (by rw [QuotientGroup.ker_mk']; exact V.isOpen) u).symm⟩
 end ProPGrothendieck.FreeQuotientUniqueCurveFinGen.A

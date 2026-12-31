@@ -9,8 +9,6 @@ variable {p : ℕ} [Fact p.Prime] {g m : ℕ} {G : GaussField₂ p g} (B : Latti
 
 def exponentialSumSubring (hr : Gen B.β r) : Subring (PS m G.CC) := characterSumSubring₂ (fun i => (hr i).1.le) (ax_add B) ⊤
 
-theorem ax_R_iff (hr : Gen B.β r) (f : PS m G.CC) : f ∈ exponentialSumSubring B hr ↔ f ∈ CharacterSumFunctions B.β Set.univ r := Iff.rfl
-
 theorem mem_exponentialSumSubring_of_mem_groupRing (hr : Gen B.β r) {F : Set G.CC} {A : Set (Fin B.h → ℤ_[p])} {f : PS m G.CC}
     (hf : f ∈ GroupRingImage₂ B.β F A) : f ∈ exponentialSumSubring B hr :=
   groupRing_le_characterSumSubring (fun i => (hr i).1.le) (ax_add B) ⊤ F (groupRing_mono B subset_rfl (Set.subset_univ A) hf)

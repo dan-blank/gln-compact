@@ -1,4 +1,3 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.Assembly.Reductions
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.Assembly.LinkingStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.SenOperator.Assembly
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.GaussPointBase.Main
@@ -20,18 +19,10 @@ namespace AbsoluteGrothendieck.SenSplittingMarkedGroup
 variable (p : ℕ) [Fact p.Prime]
 
 theorem galoisDataGivesSenOperator_holds : galoisDataGivesSenOperator := O.galoisDataGivesSenOperator_powerSeries
-theorem existsBaseOverOpenImage_holds₂ : existsBaseOverOpenImage := Base.existsBaseOverOpenImage_holds
 theorem unramifiedTowerGroupOpen_holds₂ : OpenGroupStatement := O.openGroupSplitting_of_smallTranslation_of_base AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.TranslationInvariance₂.small_translation_preserves_norm Base.existsBaseOverOpenImage_holds
-theorem graphGivesLevelTrees_holds₂ : SpecialCaseStatement p := Top.graphGivesLevelTrees_reduction p
 theorem senCommutesEquivariantMap_holds : SenCommutesEquivariantMap p := SenEquivariance.eq_main p
 theorem senOperator_unique : Uniqueness₂ p := SenEquivariance.eq_uniq p
 theorem hodgeTate_jets_at_torsion_points : LinkStatement p :=
   Top.cuspGroupConditionsImply_of_weightVectors p (OpenGroupFoxCalculus.coordinatesExist_holds₃ p) (OpenGroupFoxCalculus.foxDerivationExists_holds p) (WeightLinearAlgebra.magnusImagesSpan_holds p) (WeightLinearAlgebra.conjugationStableSpace_holds₂ p) (WeightLinearAlgebra.weightVectorsOfFunctionals_holds p)
     (JetFunctionals.derivativeNaturality_holds₃ p) (JetFunctionals.jetFunctionalsSpannedByWeights_holds p)
-theorem weightOneOccurs_holds : WeightOneOccursOfTateVanishing p := WeightOneOccurrence.weightOneOccurs_of_one_cusp p CupProductCocycle.cup_main
-theorem cleanPairExists_holds : CleanPairExists p :=
-  Top.pairEx_of p (WeightLinearAlgebra.stableSubspaceWeightBasis_holds p) WeightOneOccurrence.tateTwistNoInvariants_holds (weightOneOccurs_holds p) WeightOneOccurrence.markedGroup_basicProperties_holds (CleanQuotientHodgeTate.cl_main p)
-theorem splittingForCleanPairs_holds : SplittingForCleanPairs p := Top.topP_of p unramifiedTowerGroupOpen_holds₂ (hodgeTate_jets_at_torsion_points p)
-theorem splitting_for_all_open_subgroups : OpenPairDataExist p := Top.picardReductionImplication_of_cleanPairs p (cleanPairExists_holds p) (splittingForCleanPairs_holds p)
-
 end AbsoluteGrothendieck.SenSplittingMarkedGroup

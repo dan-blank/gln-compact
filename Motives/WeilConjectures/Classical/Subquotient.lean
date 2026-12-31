@@ -12,30 +12,7 @@ variable {N : Submodule K X} {Z : Submodule K Y} {f : X →ₗ[K] Y} {x : Y}
 theorem mem_sup_map_iff : x ∈ Z ⊔ N.map f ↔ ∃ c ∈ N, x - f c ∈ Z := by
   simp [sup_comm Z, mem_sup, ← eq_sub_iff_add_eq']
 
-theorem lift_iff {c c' : X} (hc : c ∈ N ∧ x - f c ∈ Z) :
-    c' ∈ N ∧ x - f c' ∈ Z ↔ c - c' ∈ N ⊓ Z.comap f := by
-  simp [sub_mem_iff_right _ hc.1, ← add_mem_cancel_left (y := f c - f c') hc.2]
-
 end
-
-theorem exists_amalgam {V : Type} [AddCommGroup V] [Module K V] {e : V →ₗ[K] X} {g : V →ₗ[K] Y}
-    {N Z} (same : comap e N = comap g Z) :
-    ∃ (i : X →ₗ[K] X × Y) (j : Y →ₗ[K] X × Y), i ∘ₗ e = j ∘ₗ g ∧ N = i.ker ∧ Z = j.ker := by
-  obtain ⟨_, compl⟩ := (N.prod Z ⊔ map (e.prod g) ⊤).exists_isCompl
-  let q := projection _ _ compl.symm
-  have kills (x y) : q (x, y) = 0 ↔ ∃ v, x - e v ∈ N ∧ y - g v ∈ Z := by
-    simp [q, mem_sup_map_iff, -Submodule.map_top]
-  refine ⟨q ∘ₗ .inl .., -q ∘ₗ .inr .., LinearMap.ext fun v ↦ ?_, ?_, ?_⟩
-  ·
-    simpa [eq_neg_iff_add_eq_zero, ← map_add, kills] using ⟨v, by simp⟩
-  ·
-    trans N ⊔ map e (comap g Z)
-    · simp [← same, map_comap_le]
-    simp [Submodule.ext_iff, kills, mem_sup_map_iff, and_comm]
-  ·
-    trans Z ⊔ map g (comap e N)
-    · simp [same, map_comap_le]
-    simp [Submodule.ext_iff, kills, mem_sup_map_iff]
 
 noncomputable abbrev quotientRank (N B : Submodule K X) : Cardinal :=
   Module.rank K (_ ⧸ B.comap N.subtype)
@@ -52,9 +29,6 @@ theorem quotientRank_eq {N' B' : Submodule K Y} (φ : X →ₗ[K] Y) (map : N.ma
   ·
     simpa [Function.Surjective, Submodule.Quotient.forall, eq_comm, Submodule.Quotient.eq,
       SetLike.le_def, mem_sup_map_iff] using onto
-
-theorem quotientRank_le_zero_iff : quotientRank N B ≤ 0 ↔ N ≤ B := by
-  simp [rank_zero_iff]
 
 variable {d : End K X} {N : ℤ → Submodule K X} {d' : End K Y} {N' : ℤ → Submodule K Y}
   (h : ∀ i j, i + 1 = j → ∀ x ∈ N i, d x ∈ N j ∧ d (d x) = 0)

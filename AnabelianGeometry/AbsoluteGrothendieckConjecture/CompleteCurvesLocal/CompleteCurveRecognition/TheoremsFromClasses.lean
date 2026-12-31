@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.GaloisElements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.GenusZeroConverse
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SectionChangeStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TraceDistribution.CrossedHomomorphisms.SurfaceSystem
 
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CompleteCurveRecognition
@@ -114,39 +113,6 @@ def as_arith (h1 : GalHypS p H0 F ρ) (h2 : SurfSys p ⊤ g a b) (h3 : CurveSurf
   marked := h4
   ht := AbsoluteGrothendieck.PuncturedLineInertia.langFixedVectorBasis_holds p G1 H0 F ρ1 ρ h3 (as_fg h1.2.2.1 h2) h1.2.2.2.2.2
 end
-
-theorem as_lc (hN : NoNodeRestrictsToInertia p) (hE : CurveOfOpenAndPoints p) (hT : TowerProperty p) (hO : TowerGroupOpen p) (hP : ClassPointsExist p) :
-    LocalTheoremCompleteCurves p := by
-  intro G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b h1 h2 h3 h4 h5 h6 h7
-  have hns := hN _ (as_arith h1 h2 h3 h4 h5) h7
-  obtain ⟨T, hT⟩ := hT _ (as_arith h1 h2 h3 h4 h5) h6 hns
-  exact hE _ (as_arith h1 h2 h3 h4 h5) ⟨T, hT, hO _ _ T hT⟩ (hP _ _ h6 hns)
-
-theorem as_lcs (hN : NoNodeRestrictsToInertia p) (hE : CurveOfOpenAndPoints p) (hW : Tw_Cut p) (hF : ChangeOfSection p) (hT : TowerProperty p)
-    (hO : TowerGroupOpen p) (hP : ClassPointsExist p) : LocalTheoremAnySection p := by
-  intro G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b h1 h2 h3 h4 h5 ⟨G3, H3, ρ3, ρ', k1, k2, k3, k4⟩ h7
-  obtain ⟨l1, l2, l3, l4⟩ := hW G1 H0 F ρ1 ρ g a b G3 H3 ρ3 ρ' h1 h3 h4 h5 k1 k2 k3
-  have hns := hN _ (as_arith l1 h2 k2 l2 l3) (l4 h7)
-  obtain ⟨T, hT⟩ := hT _ (as_arith l1 h2 k2 l2 l3) k4 hns
-  obtain ⟨m1, m2⟩ := hF _ _ (as_arith l1 h2 k2 l2 l3) (as_arith h1 h2 h3 h4 h5) (MulEquiv.refl F) continuous_id
-    ⟨⊤, isOpen_univ, fun τ τ' _ e => k3 τ τ' (by simpa using e.symm)⟩
-  exact hE _ (as_arith h1 h2 h3 h4 h5) (m1 ⟨T, hT, hO _ _ T hT⟩) (m2 (hP _ _ k4 hns))
-
-theorem as_iff (hL : LocalTheoremAnySection p) (hC : LocalTheoremConverse p) : LocalTheoremEquivalence p := by
-  intro hp G1 H0 F _ _ _ _ _ _ ρ1 ρ g a b hP hS hA hN
-  refine ⟨fun ⟨h1, h2, h3, h4⟩ => hL G1 H0 F ρ1 ρ g a b ⟨hp, ?_, hP, ⟨g, a, b, hS⟩, ?_, h1⟩ hS hA h3 h2 h4 hN,
-    fun h => ?_⟩
-  · have e : (H0 : Set (padicInertiaSubgroup p)) = Subtype.val ⁻¹' (G1 : Set (padicAbsGaloisGroup p)) := Set.ext hA.2.2.1
-    rw [e]
-    exact hA.1.preimage continuous_subtype_val
-  · have e : (fun q : H0 × F => ρ q.1 q.2) = fun q : H0 × F => ρ1 ⟨_, (hA.2.2.1 q.1).1 q.1.2⟩ q.2 :=
-      funext fun q => by rw [hA.2.2.2 q.1 _ rfl]
-    show Continuous fun q : H0 × F => ρ q.1 q.2
-    rw [e]
-    exact hA.2.1.comp ((((continuous_subtype_val.comp continuous_subtype_val).comp continuous_fst).subtype_mk _).prodMk
-      continuous_snd)
-  · obtain ⟨h1, h2, -, h4, -, h5⟩ := hC hp G1 H0 F ρ1 ρ g hS.1 hA h
-    exact ⟨h1.2.2.2.2.2, h2, h5 a b hS, h4⟩
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CompleteCurveRecognition

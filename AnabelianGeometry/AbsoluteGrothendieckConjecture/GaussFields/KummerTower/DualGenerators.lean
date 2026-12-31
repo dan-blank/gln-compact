@@ -95,10 +95,6 @@ theorem kummerDualGeneratorsOfIndexBoundAt_thm [CharZero CC] [IsUltrametricDist 
   choose s hs using key
   exact ⟨s, fun i j => hs j i⟩
 
-theorem kummerDualGeneratorsOfIndexBound_thm : KummerDualGeneratorsOfIndexBound.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact kummerDualGeneratorsOfIndexBoundAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

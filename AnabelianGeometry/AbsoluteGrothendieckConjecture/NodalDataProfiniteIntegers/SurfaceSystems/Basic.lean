@@ -56,16 +56,6 @@ theorem isSurfaceSystem_perm {H : Subgroup G} {g : ℕ} {w : G} {v v' : List G} 
   obtain ⟨Y', k1, k2, k3⟩ := exists_list_prod_eq_forall2_same_closure H hp Y h3 ((h4 H).1 le_rfl).2
   exact ⟨ab, Y', h1, k1 ▸ h2, k2, fun K => by rw [h4, k3]⟩
 
-theorem isSurfaceSystem_map {G' : Type} [Group G'] (f : G →* G') {H : Subgroup G} {g : ℕ} {w : G} {v : List G}
-    (h : isSurfaceSystem H g w v) : isSurfaceSystem (H.map f) g (f w) (v.map f) := by
-  obtain ⟨ab, Y, h1, h2, h3, h4⟩ := h
-  refine ⟨ab.map (Prod.map f f), Y.map f, by simpa using h1, by rw [commutatorListProd_map, ← map_list_prod, ← map_mul, h2], ?_,
-    fun K => ?_⟩
-  · rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff]
-    exact h3.imp fun _ _ ⟨c, hc, e⟩ => ⟨f c, ⟨c, hc, rfl⟩, by simp [e]⟩
-  · rw [Subgroup.map_le_iff_le_comap, h4]
-    simp only [List.forall_mem_map, Subgroup.mem_comap, Prod.map_fst, Prod.map_snd]
-
 theorem isSurfaceSystem_boundary_mem {H : Subgroup G} {g : ℕ} {w : G} {v : List G} (h : isSurfaceSystem H g w v) : ∀ u ∈ v, u ∈ H := by
   obtain ⟨ab, Y, -, -, h3, h4⟩ := h
   have h5 := ((h4 H).1 le_rfl).2

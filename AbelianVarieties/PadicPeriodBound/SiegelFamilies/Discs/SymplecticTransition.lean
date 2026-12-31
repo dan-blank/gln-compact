@@ -12,7 +12,6 @@ def G0 (z : Fin n → ℂ) : Prop := z ∈ Φ.T ∧ ¬p ∣ Φ.b ∧ (∀ i, ‖
 theorem g0 (hz : z ∈ Φ.T) (h : Φ.Good io z) : G0 Φ io z := ⟨hz, h.1, h.2.1, h.2.2.1⟩
 variable (Φ K io) in
 def MemDiscOf (z w : Fin n → ℂ) : Prop := z ∈ Φ.T ∧ ∀ G : Fn n, (fun τ : Φ.T => G τ) ∈ RegK Φ K → ‖io (G z) - io (G w)‖ < 1
-theorem MemDiscOf.rfl (hw : w ∈ Φ.T) : MemDiscOf Φ K io w w := ⟨hw, fun _ _ => by simp⟩
 theorem MemDiscOf.symm (hw : w ∈ Φ.T) (c : MemDiscOf Φ K io z w) : MemDiscOf Φ K io w z := ⟨hw, fun G k => (norm_sub_rev _ _).trans_lt (c.2 G k)⟩
 theorem MemDiscOf.trans (c : MemDiscOf Φ K io z s) (d : MemDiscOf Φ K io s w) : MemDiscOf Φ K io z w := ⟨c.1, fun G k => near_trans (c.2 G k) (d.2 G k)⟩
 theorem MemDiscOf.near (c : MemDiscOf Φ K io z w) (hx : Φ.Near io w x) : Φ.Near io z x := fun i =>

@@ -74,10 +74,6 @@ structure senModuleData (S : W4Base p Cp G) (L : LeafData S) (Y : leafFunctionDa
 
 variable {S : W4Base p Cp G} {L : LeafData S} {Y : leafFunctionData S L}
 
-abbrev senDataIdempotent (D : senModuleData S L Y) (C : Matrix (Fin D.R) (Fin D.R) S.PS) :
-    Matrix (Fin (D.R + D.R)) (Fin (D.R + D.R)) S.PS :=
-  senBlockIdempotent Y.sF D.T C
-
 def leafBundleRealizesSenData (D : senModuleData S L Y) (C C' : Matrix (Fin D.R) (Fin D.R) S.PS)
     (N : leafBundle S L Y) : Prop :=
   N.H = D.H ∧ N.B.m = D.R ∧ ∃ eqv : Fin N.B.n ≃ Fin (D.R + D.R),

@@ -49,13 +49,5 @@ theorem v1_sup {B' : Subgroup G} (hc : ∀ b ∈ B, ∀ b' ∈ B', b' * b = b * 
     rw [← Module.End.mul_apply, ← mul_assoc, v1_cm fun b hb => hc b hb b' hb', mul_assoc, v1_l hb']
   have := subgroupAverage_eq_self_of_fixed hu (B := B ⊔ B') (x := (subgroupAverage₂ ρ u B * subgroupAverage₂ ρ u B') x) fun g hg => s hg
   rw [← this, ← Module.End.mul_apply, ← mul_assoc, (v1_le hu le_sup_left).1, (v1_le hu le_sup_right).1]
-omit hu in
-theorem v1_ad (ω : LinearMap.BilinForm R M) (h : ∀ g x y, ω (ρ g x) (ρ g y) = ω x y) (x y : M) : ω (subgroupAverage₂ ρ u B x) y = ω x (subgroupAverage₂ ρ u B y) := by
-  unfold subgroupAverage₂
-  simp only [LinearMap.smul_apply, LinearMap.sum_apply, map_smul, map_sum]
-  congr 1
-  refine Fintype.sum_equiv (Equiv.inv B) _ _ fun b => ?_
-  rw [← h (b : G)⁻¹ (ρ b x) y, ← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
-  rfl
 end
 end ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames

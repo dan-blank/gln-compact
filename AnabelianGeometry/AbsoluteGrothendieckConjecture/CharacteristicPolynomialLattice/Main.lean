@@ -120,28 +120,4 @@ theorem charpoly_mod_independent_of_smith_form
     (by rw [unitBallMatrixCoe_lift, r3]; abel)
   rw [e1, e2, e3]
 
-theorem charpoly_mod_independent_of_stable_lattice : AbsoluteGrothendieck.charpolyStableLatticeIndependent := by
-  intro F _ _ _ ε δ C m U hL hδ _ _ hU b₁ b₂ A₁ A₂ h₁ h₂
-  exact charpoly_mod_independent_of_smith_form (fun m g g' hg => smith_normal_form_unitBall m g g' hg) ε δ m U hL hδ hU b₁ b₂ A₁ A₂ h₁ h₂
-
-theorem twoLatticesSatisfiable_holds : AbsoluteGrothendieck.twoLatticesSatisfiable := by
-  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  have h2 : (2 : ℚ_[2]) ≠ 0 := two_ne_zero
-  refine ⟨ℚ_[2], inferInstance, inferInstance, inferInstance, 1 / 2, 0, ⊤, 0,
-    Pi.basisFun ℚ_[2] (Fin 1), (Pi.basisFun ℚ_[2] (Fin 1)).unitsSMul (fun _ => Units.mk0 2⁻¹ (inv_ne_zero h2)),
-    0, 0, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · norm_num
-  · intro f g; simp
-  · intro f; simp
-  · intro c _; simp
-  · intro f _; exact ⟨f, Subfield.mem_top f, rfl⟩
-  · intro f v; simp
-  · intro j; simp
-  · intro j; simp
-  · refine ⟨0, 0, ?_⟩
-    have hn : ‖((2 : ℕ) : ℚ_[2])‖ = ((2 : ℕ) : ℝ)⁻¹ := Padic.norm_p
-    simp only [Module.Basis.unitsSMul_apply, Pi.basisFun_repr, Pi.smul_apply, Pi.basisFun_apply]
-    simp only [Nat.cast_ofNat] at hn
-    simp [norm_inv, hn]
-
 end AbsoluteGrothendieck

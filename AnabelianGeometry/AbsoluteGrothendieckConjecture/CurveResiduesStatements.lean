@@ -44,21 +44,6 @@ def pointFieldTranscendenceDegreeOne : Prop :=
       ∀ [Algebra K HH], (∀ c : K, algebraMap K HH c = extensionConstHom K d HH c) →
       ∀ y, Algebra.trdeg K (IntermediateField.adjoin K (Set.range (u y))) = 1
 
-def varsAlgIndependentOverPointField : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (d : ℕ) (HH : Type) [Field HH] [Algebra (GaussCompletion K d) HH]
-      [FiniteDimensional (GaussCompletion K d) HH] [IsGalois (GaussCompletion K d) HH]
-      (D' : Fin (d + 1) → Derivation ℤ HH HH)
-      (Y : Type) [Fintype Y] (u : Y → Fin (d + 1) → HH) (M : Y → HH)
-      (Γ : Type) [Fintype Γ] (x : Γ → Fin (d + 1) → K),
-      isHyperplaneMomentData K d HH D' u M x →
-      ∀ [Algebra K HH], (∀ c : K, algebraMap K HH c = extensionConstHom K d HH c) →
-      ∀ y, IntermediateField.adjoin K (Set.range (extensionVar K d HH) ∪ Set.range (u y)) =
-          IntermediateField.adjoin K
-            (Set.range (fun l : Fin d => extensionVar K d HH l.succ) ∪ Set.range (u y)) ∧
-        AlgebraicIndependent (IntermediateField.adjoin K (Set.range (u y)))
-          (fun l : Fin d => extensionVar K d HH l.succ)
-
 def hyperplaneSectionPoints₂ : Prop :=
   ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
     isDiscretelyValuedNorm K → ∀ (d : ℕ) (HH : Type) [Field HH] [Algebra (GaussCompletion K d) HH]
@@ -105,13 +90,5 @@ def residueTraceFormula : Prop :=
               x c a ^ n) / ∑ l, gaussCompletionConst K d (x c l) * gaussCompletionVar K d l) =
           algebraMap _ HH (toGaussCompletion K d
             (P.eval (algebraMap _ (MvRationalFunctionField K d) (X a : MvPolynomial (Fin (d + 1)) K))))
-
-def visiblePointExample : Prop :=
-  ∀ (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K],
-    isDiscretelyValuedNorm K → ∀ (HH : Type) [Field HH] [Algebra (GaussCompletion K 1) HH]
-      [FiniteDimensional (GaussCompletion K 1) HH] [IsGalois (GaussCompletion K 1) HH],
-    ∃ (D' : Fin (1 + 1) → Derivation ℤ HH HH)
-      (u : Unit → Fin (1 + 1) → HH) (M : Unit → HH) (x : Fin 3 → Fin (1 + 1) → K),
-      isHyperplaneMomentData K 1 HH D' u M x
 
 end

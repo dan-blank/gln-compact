@@ -59,14 +59,6 @@ theorem isWeightHomogeneous_zero (k : ℤ) : isWeightHomogeneous w (0 : PS m CC)
 
 theorem isWeightHomogeneous_one : isWeightHomogeneous w (1 : PS m CC) 0 := by simp [isWeightHomogeneous, seriesEuler_one]
 
-theorem isWeightHomogeneous_neg {f : PS m CC} {k : ℤ} (h : isWeightHomogeneous w f k) : isWeightHomogeneous w (-f) k := by
-  unfold isWeightHomogeneous at *
-  rw [seriesEuler_neg, h]; ring
-
-theorem isWeightHomogeneous_mul {f g : PS m CC} {k l : ℤ} (h : isWeightHomogeneous w f k) (h2 : isWeightHomogeneous w g l) : isWeightHomogeneous w (f * g) (k + l) := by
-  unfold isWeightHomogeneous at *
-  rw [seriesEuler_mul, h, h2]; push_cast; ring
-
 theorem isWeightHomogeneous_weightComponent (k : ℤ) (f : PS m CC) : isWeightHomogeneous w (k2_pi w k f) k := by
   ext I
   rw [coeff_euler_eq_weight_mul, k2_coeff_int, k2_coeff_pi]

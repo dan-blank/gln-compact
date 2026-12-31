@@ -1,7 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Main.InnerGroupReducible
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Main.InnerGroupReduction
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Cohomology.FoxCalculus
-
-namespace ProPGrothendieck.IR
-theorem i2_of (fi : IrreducibleLayersFiniteIndex) : I2 := i2_red (inner_group_not_irreducible_on_layer foxVectorStatement_holds) fi
-end ProPGrothendieck.IR

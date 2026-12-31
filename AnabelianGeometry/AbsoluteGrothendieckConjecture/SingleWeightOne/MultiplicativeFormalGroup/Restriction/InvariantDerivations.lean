@@ -74,58 +74,6 @@ theorem eq_of_constantCoeff_eq_of_invariant_deriv_eq {g : ℕ} {c : Fin g → Cp
   rw [hDdef, map_sub, sub_eq_zero] at this
   exact this
 
-theorem restriction_pderiv_log (i k : Fin S.g) :
-    pderiv (R := Cp) i (logOnePlusVar S k) =
-      subst (fun _ : Fin 1 => (X k : S.PS)) (pderiv (R := Cp) 0 (mulFormalLog (Cp := Cp))) *
-        pderiv (R := Cp) i (X k : S.PS) := by
-  rw [logOnePlusVar, restriction_chain (hasSubst_Xi S k) (fun _ => constantCoeff_X k),
-    Fin.sum_univ_one]
-
-theorem th_log (i k : Fin S.g) :
-    (1 + X i) * pderiv (R := Cp) i (logOnePlusVar S k) = if i = k then 1 else 0 := by
-  rw [restriction_pderiv_log]
-  split_ifs with hik
-  · subst hik
-    rw [pderiv_X_self, mul_one]
-    have h := mulInvariantDerivation_log (Cp := Cp)
-    rw [mulInvariantDerivation_apply] at h
-    have h2 := congrArg (subst (fun _ : Fin 1 => (X i : S.PS))) h
-    rw [subst_mul (hasSubst_Xi S i), subst_add (hasSubst_Xi S i),
-      subst_X (hasSubst_Xi S i)] at h2
-    have h1 : subst (fun _ : Fin 1 => (X i : S.PS)) (1 : MvPowerSeries (Fin 1) Cp) = 1 := by
-      rw [← coe_substAlgHom (hasSubst_Xi S i), map_one]
-    rw [h1] at h2
-    exact h2
-  · rw [pderiv_X_of_ne (Ne.symm hik), mul_zero, mul_zero]
-
-theorem th_Y (i j : Fin S.g) :
-    (1 + X i) * pderiv (R := Cp) i (multLeafLogCoord S hgh j) = C (multLeafLinMatrixInv S hgh j i) := by
-  rw [multLeafLogCoord, map_sum, Finset.mul_sum]
-  simp_rw [Derivation.leibniz, smul_eq_mul, pderiv_C, mul_zero, add_zero]
-  rw [Finset.sum_eq_single i]
-  · rw [mul_left_comm, th_log, if_pos rfl, mul_one]
-  · intro k _ hki
-    rw [mul_left_comm, th_log, if_neg (Ne.symm hki), mul_zero]
-  · simp
-
-theorem th_expLin (n : ℕ) (lam : Fin S.g → Cp) (i : Fin S.g) :
-    (1 + X i) * pderiv (R := Cp) i (subst (scaledLogFamily S hgh n) (S.expLin lam)) =
-      C ((p : Cp) ^ n * ∑ j, lam j * multLeafLinMatrixInv S hgh j i) *
-        subst (scaledLogFamily S hgh n) (S.expLin lam) := by
-  rw [restriction_chain (hasSubst_scaledLogFamily S hgh n) (scaledLogFamily_const S hgh n), Finset.mul_sum]
-  simp_rw [AbsoluteGrothendieck.PadicPeriodAnalysis.KummerTheory.w_pderiv_exp, subst_mul (hasSubst_scaledLogFamily S hgh n), subst_C,
-    scaledLogFamily, Derivation.leibniz, smul_eq_mul, pderiv_C, mul_zero, add_zero]
-  have : ∀ j, (1 + X i) * (C (lam j) * subst (scaledLogFamily S hgh n) (S.expLin lam) *
-      (C ((p : Cp) ^ n) * pderiv (R := Cp) i (multLeafLogCoord S hgh j))) =
-      C ((p : Cp) ^ n * (lam j * multLeafLinMatrixInv S hgh j i)) * subst (scaledLogFamily S hgh n) (S.expLin lam) := by
-    intro j
-    rw [show (1 + X i) * (C (lam j) * subst (scaledLogFamily S hgh n) (S.expLin lam) *
-      (C ((p : Cp) ^ n) * pderiv (R := Cp) i (multLeafLogCoord S hgh j))) =
-      C (lam j) * C ((p : Cp) ^ n) * ((1 + X i) * pderiv (R := Cp) i (multLeafLogCoord S hgh j)) *
-        subst (scaledLogFamily S hgh n) (S.expLin lam) by ring, th_Y, ← map_mul, ← map_mul]
-    ring_nf
-  simp_rw [this, ← Finset.sum_mul, ← map_sum, Finset.mul_sum]
-
 end
 
 end AbsoluteGrothendieck.MultivariableSenOperator.Leaf

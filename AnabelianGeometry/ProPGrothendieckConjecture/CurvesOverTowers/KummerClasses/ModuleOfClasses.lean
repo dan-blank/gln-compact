@@ -81,14 +81,6 @@ def baR : classModuleNormalizer A →* Module.End ℤ_[p] (baM A) where
   map_mul' a b := LinearMap.ext fun e => Subtype.ext (funext fun s => congrArg e.1 (by simp [mul_assoc]))
 theorem classModule_action_eq_one_iff (g : classModuleNormalizer A) : baR A g = 1 ↔ ∀ e, A.IsPadicClass p e → cj ℤ_[p] g e = e :=
   ⟨fun h e a => congrArg Subtype.val (LinearMap.congr_fun h ⟨e, a⟩), fun h => LinearMap.ext fun e => Subtype.ext (h e e.2)⟩
-theorem exists_class_with_residue_one (eu : EulerRankExistsUnique) (hp : p ≠ 2) {V} (c : V ∈ A.C) (c4 : A.C4) : ∃ l, A.IsPadicClass p l ∧ ∃ s ∈ A.J, s • V = V ∧ l s = 1 := by
-  let A₀ : CurveWithCusps X := ⟨A.J, {W ∈ A.C | ¬ ∃ s ∈ A.J, s • V = W}, A.lv, fun W w => ⟨(A.st W w.1).1, fun s j => ⟨(A.st W w.1).2 s j, fun ⟨u, k, q⟩ => w.2 ⟨_, mul_mem (inv_mem j) k, by rw [mul_smul, q, inv_smul_smul]⟩⟩⟩,
-    A.fin.imp fun _ a => ⟨a.1, fun W w => a.2 W w.1⟩⟩
-  obtain ⟨W, w⟩ := c4
-  refine ((eu p X hp A₀ ?_).2 A V rfl (fun a => a.2 ⟨1, one_mem _, one_smul _ _⟩) fun U => ⟨fun a => (em _).symm.imp_left fun b => ⟨a, b⟩, fun a => a.elim (·.1) fun ⟨s, j, q⟩ => q ▸ (A.st V c).2 s j⟩).2 p
-  by_contra n
-  choose s j q using fun i => not_not.1 fun a => n ⟨W i, (w i).1, a⟩
-  exact absurd ((w 0).2 1 _ (mul_mem (j 1) (inv_mem (j 0))) (by rw [mul_smul, ← q 0, inv_smul_smul, q])) (by decide)
 theorem Nr_baR_sub_eq_pow_smul (l1 : L1) (hp : p ≠ 2) {t V ρ b} (sh : A.IsDiscSheet₂ t V ρ b) (e : baM A) (m : ℕ) : HyperbolicCurves.HoldsNearIdentity₃ X fun g => ∀ h, ∃ y, baR A ⟨g, h⟩ e - e = (p : ℤ_[p]) ^ m • y := by
   obtain ⟨c, -, -, h⟩ := ((l1 p X hp A t V ρ b sh).2 p X.ζ e X.ep e.2).1
   obtain ⟨y, f, q, o, k, -⟩ := h m
@@ -106,24 +98,6 @@ theorem Nr_baR_sub_eq_pow_smul (l1 : L1) (hp : p ≠ 2) {t V ρ b} (sh : A.IsDis
       exact ((compatibleRoot_pow_eq_pow_iff_natCast_eq X.ep m).1 (X.c.injective this)).symm
     · simp [e.2.2.1 s j, e.2.2.1 _ (mt (classModule_conj_mem_J_iff h).1 j)]
   exact ⟨⟨z, u⟩, Subtype.ext w⟩
-theorem exists_Sp0_linearIndependent [Module.Finite ℤ_[p] (baM A)] (V) : ∃ (k : ℕ) (e : Fin k → _), SpansClassesAtPlace A V e ∧ LinearIndependent ℤ_[p] e := by
-  obtain ⟨M, m⟩ : ∃ M : Submodule ℤ_[p] (X.Au → ℤ_[p]), ∀ x, A.IsPadicClass p x ∧ A.Z0 V x ↔ x ∈ M :=
-    ⟨baM A ⊓ ⟨⟨⟨{x | A.Z0 V x}, fun a b s j q => by simp [a s j q, b s j q]⟩, fun _ _ _ => rfl⟩, fun _ _ a s j q => by simp [a s j q]⟩, fun _ => Iff.rfl⟩
-  have : Module.Finite ℤ_[p] M := .of_injective (Submodule.inclusion (p' := baM A) fun x a => ((m x).2 a).1) (Submodule.inclusion_injective _)
-  let β := Module.finBasis ℤ_[p] M
-  refine ⟨_, M.subtype ∘ β, fun x => ?_, β.linearIndependent.map' _ M.ker_subtype⟩
-  rw [Set.range_comp, ← Submodule.map_span, β.span_eq, Submodule.map_subtype_top, m]
-theorem chi_eq_one_of_conjAction_eq (l1 : L1) (l2 : L2) (hp : p ≠ 2) {t V ρ b} (sh : A.IsDiscSheet₂ t V ρ b) (hl : A.IsPadicClass p e) (n : ¬ A.Z0 V e) (a1 : A.NormalisesGroupAndCusps g) (a2 : g • V = V) (a3 : g t = t) (z : cj ℤ_[p] g e = e) : X.χ g = 1 := by
-  obtain ⟨al, lo⟩ := (l1 p X hp A t V ρ b sh).1
-  obtain ⟨c, ψ, lo⟩ := lo e hl
-  have L := l2 p X hp A _ _ _ _ _ _ _ lo
-  have e1 := L.2.2.2.1 g a1
-  have e2 := L.2.1 (X.χ g - 1) _ _ _ lo
-  rw [z, a2, a3] at e1
-  rw [sub_smul, one_smul, add_sub_cancel] at e2
-  have := ((l2 p X hp A _ _ _ _ _ _ _ e2).1 _ _ _ _ e1).1
-  rw [add_eq_left, mul_eq_zero, sub_eq_zero, Units.val_eq_one] at this
-  exact this.resolve_right fun c0 => n ((((l1 p X hp A t V _ b al).2 p X.ζ e X.ep hl).2 c _ lo.2).1.1 c0)
 theorem exists_monoidHom_map_factor_of_ker_le {G Q M : Type} [Group G] [Group Q] [Group M] (r : G →* Q) (N : Subgroup G) (φ : N →* M) (h : ∀ g : N, r g = 1 → φ g = 1) : ∃ π : N.map r →* M, ∀ g (m : g ∈ N) σ, r g = σ.1 → π σ = φ ⟨g, m⟩ :=
   ⟨_, fun g m ⟨_, _⟩ a => by
     subst a
@@ -134,46 +108,4 @@ theorem exists_matrix_rep_classModuleNormalizer [Module.Finite ℤ_[p] (baM A)] 
   refine ⟨_, ((LinearMap.toMatrixAlgEquiv β).toMulEquiv.toMonoidHom.comp (baR A)).toHomUnits, β, fun g => ⟨Units.ext_iff.trans ((map_eq_one_iff _ (LinearMap.toMatrixAlgEquiv β).injective).trans (classModule_action_eq_one_iff g)), fun i j a y z => ⟨β.repr y i, ?_⟩⟩⟩
   rw [← map_one (LinearMap.toMatrixAlgEquiv β), ← smul_eq_mul, ← Finsupp.smul_apply, ← map_smul, ← z, map_sub, Finsupp.sub_apply, LinearMap.toMatrixAlgEquiv_apply]
   exact congrArg (· - _) (LinearMap.toMatrixAlgEquiv_apply β _ i j)
-theorem classBasesAndAction_of (h : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildInertiaAndTameGroup ∧ HenselSimpleZeros) (l1 : L1) (l2 : L2) : ClassBasesAndAction := by
-  intro p _ X hp A t ρ b V c c4 sh
-  obtain ⟨l, hl, s, j, q, o⟩ := exists_class_with_residue_one h.2.1 hp c c4
-  have KJ : A.K ≤ A.J := sInf_le (op_group_self A)
-  obtain ⟨r, eu, -⟩ := (h.2.1 p X hp A ⟨V, c⟩).1 fun a => by
-    obtain ⟨H, u, k⟩ := l1_op hl 1
-    have := toZModPow_eq_zero_iff_dvd.1 (k s (sInf_le (s := {H | A.IsCoveringGroup H}) u (a.ge j)))
-    rw [o, pow_one, ← isUnit_iff_dvd_one] at this
-    exact p_nonunit this
-  have := finite_classModule_of_eulerRank eu
-  have w := sh.2.2.2.1.2.1
-  refine ⟨exists_Sp0_linearIndependent V, ?_⟩
-  obtain ⟨n, φ, β, f1⟩ := exists_matrix_rep_classModuleNormalizer (A := A)
-  obtain ⟨G, mG⟩ : ∃ G : Subgroup X.Au, ∀ g, g ∈ G ↔ A.NormalisesGroupAndCusps g ∧ g • V = V ∧ g t = t := ⟨classModuleNormalizer A ⊓ (MulAction.stabilizer _ V ⊓ X.PointwiseFixingSubgroup {t}), fun g => and_congr_right fun _ => and_congr_right fun _ => mem_Fx_singleton_iff⟩
-  have nr {R} (n : HyperbolicCurves.HoldsNearIdentity₃ X R) : ∀ᶠ σ in 𝓝 1, ∃ g ∈ G, X.res g = σ ∧ R g := by
-    obtain ⟨S, f, a⟩ := n
-    obtain ⟨S', f', a'⟩ := (h.1 p X hp A).2.2.1
-    obtain ⟨U, u⟩ := exists_openSubgroup_res_lift_stabilizer w.1.1 ((f.union f').insert t)
-    filter_upwards [U.mem_nhds_one] with σ m
-    obtain ⟨g, x, y, z⟩ := u σ m
-    exact ⟨g, (mG g).2 ⟨a' g (Fx_le_Fx_of_subset (fun _ m => .inr (.inr m)) x), y, mem_Fx_iff_forall_apply_eq.1 x t (.inl rfl)⟩, z, a g (Fx_le_Fx_of_subset (fun _ m => .inr (.inl m)) x)⟩
-  have le : G ≤ classModuleNormalizer A := fun g m => ((mG g).1 m).1
-  obtain ⟨π, hπ⟩ := exists_monoidHom_map_factor_of_ker_le X.res G (φ.comp (Subgroup.inclusion le)) fun g k => (f1 _).1.2 fun e => conjAction_eq_self_of_mem_classModule
-      (sh.2.2.2.1.2.2.2.2 g (mem_Fx_insert_iff.2 ⟨((mG g).1 g.2).2.2, res_eq_one_iff_fixes_Cs.1 k⟩) V w (((mG g).1 g.2).2.1.symm ▸ w))
-  replace hπ : ∀ g (m : g ∈ G) σ, X.res g = σ.1 → π σ = φ ⟨g, le m⟩ := hπ
-  have ct : Continuous fun σ => (π σ).1 := continuous_of_continuousAt_one ((Units.coeHom _).comp π) (continuousAt_pi.2 fun i => continuousAt_pi.2 fun k => tendsto_of_eventually_pow_dvd_sub fun m => by
-    filter_upwards [continuous_subtype_val.continuousAt.eventually (nr (Nr_baR_sub_eq_pow_smul l1 hp sh (β k) m))] with σ ⟨g, a, x, y⟩
-    obtain ⟨y, z⟩ := y (le a)
-    rw [map_one, MonoidHom.comp_apply, hπ g a σ x]
-    exact (f1 _).2 i k _ y z)
-  refine ⟨_, ⟨G.map X.res, Subgroup.isOpen_of_mem_nhds _ ((nr (R := fun _ => True) ⟨∅, by simp⟩).mono fun _ ⟨g, a, b, _⟩ => ⟨g, a, b⟩)⟩, π,
-    Units.continuous_iff.2 ⟨ct, (ct.comp continuous_inv).congr fun σ => congrArg Units.val (map_inv π σ)⟩, fun σ => ?_⟩
-  obtain ⟨g, a, x⟩ := σ.2
-  obtain ⟨a1, a2, a3⟩ := (mG g).1 a
-  refine ⟨⟨g, x, a1, a2, a3⟩, fun z m => X.c.injective ?_, fun g x n ⟨k, y, d⟩ u => ?_⟩
-  · rw [← x, c_res_eq_apply_c]
-    exact chi_eq_one_iff_fixes_zeta.1 (chi_eq_one_of_conjAction_eq l1 l2 hp sh hl (fun a => one_ne_zero (o.symm.trans (a s j q))) a1 a2 a3 ((f1 _).1.1 ((hπ g a σ x).symm.trans z) l hl)) m
-  · have y' := KJ y
-    refine (Eq.congr_left (hπ (k * g) ((mG _).2 ⟨(classModuleNormalizer A).mul_mem (Nm_of_mem_J y') n, d, by rw [AlgEquiv.mul_apply, u, mem_Fx_singleton_iff.1 (sh.2.1 y')]⟩) σ (by rw [map_mul, res_eq_one_iff_fixes_Cs.2 ((l1_cs A).1 y'), one_mul, x]))).trans
-      ((f1 _).1.trans (Iff.trans (forall₂_congr fun e a => ?_) ⟨fun a => ⟨n, ⟨k, y, d⟩, u, a⟩, fun a => a.2.2.2⟩))
-    rw [← conjAction_eq_self_of_mem_classModule y' (cj_mem_baM n a)]
-    exact Eq.congr_left (funext fun s => congrArg e (by simp [mul_assoc]))
 end ProPGrothendieck.CurvesOverTowers

@@ -35,10 +35,6 @@ def matrixSectionOperator (hM : ∀ a b, M a b ∈ tateAlgebraEqualRadius C' g r
     (fun w => vnorm_mulVec_le hr hM (Classical.choose_spec (exists_bound_polyradiusGaussNorm_entry r M)).1
       (Classical.choose_spec (exists_bound_polyradiusGaussNorm_entry r M)).2 w.vec_tate)
 
-theorem matrixSectionOperator_vec (hM : ∀ a b, M a b ∈ tateAlgebraEqualRadius C' g r) (heM : B.e r * M = M)
-    (w : bundleSectionSpace B hr) :
-    (matrixSectionOperator B hr M hM heM w).vec = M.mulVec w.vec := rfl
-
 end piece
 
 theorem piece_unif [CompleteSpace C'] (B : polydiscConnectionBundle p C' g act d) (hp : 0 < p) {r : ℝ}

@@ -55,10 +55,6 @@ def bcE {ι : Kb k →+* Ω} (hι : IsEmbeddingOverBase k ι) : Kb k ≃+* AA k 
 omit [Algebra (RatFunc k) Ω] [IsScalarTower k (RatFunc k) Ω] [IsAlgClosure (RatFunc k) Ω] in
 theorem algebraMap_bcE {ι : Kb k →+* Ω} (hι : IsEmbeddingOverBase k ι) (x : Kb k) : algebraMap (AA k Ω) Ω (bcE hι x) = ι x := rfl
 
-omit [Algebra (RatFunc k) Ω] [IsScalarTower k (RatFunc k) Ω] [IsAlgClosure (RatFunc k) Ω] in
-theorem embedding_symm_eq_algebraMap {ι : Kb k →+* Ω} (hι : IsEmbeddingOverBase k ι) (c : AA k Ω) : ι ((bcE hι).symm c) = algebraMap (AA k Ω) Ω c := by
-  rw [← algebraMap_bcE hι, RingEquiv.apply_symm_apply]
-
 end
 end
 end AbsoluteGrothendieck.GenusZeroProLGluing

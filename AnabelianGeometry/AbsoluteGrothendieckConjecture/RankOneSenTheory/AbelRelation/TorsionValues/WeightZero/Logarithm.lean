@@ -139,12 +139,6 @@ theorem padicLogLimit_mul (hp : p ≠ 2) (x y : ℂ_[p]) (hx : ‖x - 1‖ ≤ (
   rw [hfun, mul_zero, add_zero] at hsum
   exact hsum.limUnder_eq
 
-variable (p) in
-theorem padicLogDiscProperties_holds : padicLogDiscProperties p := by
-  intro hp
-  exact ⟨fun x hx => tendsto_padicLogSeq hp x hx, fun x hx => norm_padicLogLimit_eq hp x hx,
-    fun x y hx hy => padicLogLimit_mul hp x y hx hy⟩
-
 end
 
 end AbsoluteGrothendieck.AbelRelationTateTwists.AbelRelation₅

@@ -16,10 +16,4 @@ theorem top_LB : leafTheoremOfLatticeTate :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ hW hD hT L _ hTB N =>
     leafBundleDecomposes_of_almostInvariantApproximation N hW hD (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance.almostInvariantApproximation_of_lattice_case hW hT L hTB)
 
-theorem leafTheoremOfLatticeTate_imp (h : leafTheoremOfLatticeTate) : leafBundleSplittingTheorem :=
-  fun p _ Cp _ _ _ _ _ G _ _ _ _ S hW hD hT L Y hTT N =>
-    h p Cp G S hW hD hT L Y (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.SingleRepresentationInvariance.latticeTateCondition_of_tateCondition S hTT) N
-
-theorem leaf_theorem_via_latticeTate : leafBundleSplittingTheorem := leafTheoremOfLatticeTate_imp top_LB
-
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.LeafTheorem

@@ -37,11 +37,6 @@ theorem blockColumn_mul_blockDiagonal (A B : Fin r → Mx g S) : cl ix o A * dg 
   funext a c
   rw [Finset.sum_eq_single o (fun b _ h => by simp [h]) (by simp)]
   simp [eq_comm]
-theorem diagonalBlocks_transpose (A : Fin r → Mx g S) : (dg ix A)ᵀ = dg ix fun a => (A a)ᵀ := blockMatrix_ext ix fun ⟨a, i⟩ ⟨b, j⟩ => by
-  rw [transpose_apply, blockDiagonal_apply_index, blockDiagonal_apply_index]
-  by_cases h : a = b
-  · subst h; simp
-  · simp [h, Ne.symm h]
 theorem diagonalBlocks_one : dg ix (fun _ => (1 : Mx g S)) = 1 := blockMatrix_ext ix fun ⟨a, i⟩ ⟨b, j⟩ => by
   rw [blockDiagonal_apply_index]; simp [one_apply, ite_and]
 theorem diagonalBlocks_inv {A : Fin r → Mx g S} (h : ∀ a, IsUnit (A a).det) : (dg ix A)⁻¹ = dg ix fun a => (A a)⁻¹ :=
@@ -60,25 +55,7 @@ def projectionDatum (k : ℕ) : Fin k × Bool ≃ Fin (2 * k) where
   left_inv := fun ⟨t, b⟩ => by cases b <;> simp [Fin.ext_iff] <;> omega
   right_inv x := by
     rcases Nat.mod_two_eq_zero_or_one x with h | h <;> simp [Fin.ext_iff, h] <;> omega
-theorem tensorPower_two (M B : Mx g S) : slotwiseTensorAction (fun _ => M) (fun s : Fin (2 * 1) → _ => B (s 1) (s 0)) = fun s => (M * B * Mᵀ) (s 1) (s 0) := by
-  have := Z.tensorPower_prod_pairs M (fun _ => Bᵀ) (projectionDatum 1)
-  simp only [Fin.prod_univ_one] at this
-  refine this.trans (funext fun s => ?_)
-  rw [← transpose_apply (M * B * Mᵀ), transpose_mul, transpose_mul, transpose_transpose, Matrix.mul_assoc]
-  rfl
-theorem tensorPower_blockColumn (A B : Fin r → Mx g S) : slotwiseTensorAction (fun _ => dg ix A) (fun s : Fin (2 * 1) → _ => cl ix o B (s 1) (s 0)) =
-    fun s => cl ix o (fun a => A a * B a * (A o)ᵀ) (s 1) (s 0) := by rw [tensorPower_two, diagonalBlocks_transpose, diagonalBlocks_mul_columnBlocks, blockColumn_mul_blockDiagonal]
-theorem two_cl (hE : StandardAlternatingMatrix₂ ℤ N = dg ix fun _ => StandardAlternatingMatrix₂ ℤ g) (φ : Fin r → Mx g ℤ) :
-    (fun s => (two (cl ix o φ) s : S)) = fun s => cl ix o (fun a => (φ a).map (↑) * StandardAlternatingMatrix₂ S g) (s 1) (s 0) := funext fun s => by
-  rw [two, bil, transpose_apply, hE, blockColumn_mul_blockDiagonal, ← map_apply (f := ((↑) : ℤ → S)), cl_map _ _ _ Int.cast_zero]
-  congr 1
-  funext a
-  rw [← Z.map_standardSymplectic (Int.castRingHom S)]
-  exact Matrix.map_mul (f := Int.castRingHom S)
-
 variable {K₀ : IntermediateField ℚ ℂ} {n l : ℕ} {Φ : Raw K₀ n g}
-theorem lefschetz_pow {z} {φ : Mx g ℤ} (h : Hom Φ z z φ) (k) : Lef Φ z (pow (two φ) k) :=
-  Submodule.subset_span ⟨projectionDatum k, fun _ => φ, fun _ => h, funext fun s => by rw [pow, Int.cast_prod]; rfl⟩
 theorem per_top (z i j) : (2 * Real.pi * I : ℂ) * Φ.per z (Fin.castAdd g i) j = Φ.P z i j := congr_fun₂ (Z.top_per (Φ := Φ) z) i j
 theorem hom_iff {z z'} (u : IsUnit (Φ.per z).det) (φ : Mx g ℤ) :
     Hom Φ z z' φ ↔ ∀ i j, (Φ.per z' * φ.map ((↑) : ℤ → ℂ) * (Φ.per z)⁻¹) (Fin.castAdd g i) (Fin.natAdd g j) = 0 := by

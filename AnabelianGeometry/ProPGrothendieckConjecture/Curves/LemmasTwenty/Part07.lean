@@ -26,5 +26,4 @@ def DerivativeHasNegativePowerLead {p : ℕ} [Fact p.Prime] (K : IntermediateFie
 def C2 : Prop := ForAllPolynomialConfigurations fun p _ K E ϖ Z b d μ β S Ψ R m => ∀ A i M κ γ ω ω₁ t a Ψ₁ R₁ a₁, S = X → m X Ψ₁ R₁ → HasInverseSquareLead K ϖ β ω Ψ A i (μ / p ^ b) γ → HasInverseSquareLead K ϖ β ω₁ Ψ₁ A i (μ / p ^ b) γ → ModelParameterBounds p E b d i (8 * p ^ i) M μ γ → ¬ p ^ i ∣ 2 * M + κ * A →
   PadicElementCondition t → t ≠ 0 → DerivativeHasNegativePowerLead K ϖ ω t a M (κ + 1) (μ / p ^ b) γ → DerivativeHasNegativePowerLead K ϖ ω₁ t a₁ M (κ + 1) (μ / p ^ b) γ → ∀ w ∈ R, ∀ w' ∈ R, ∀ z ∈ R₁, ∀ z' ∈ R₁, K⟮z⟯ = K⟮w⟯ → w' ≠ w → z' ≠ z →
   HasValuationEq ((w' - w) / ω ^ (κ + 1) - (z' - z) / ω₁ ^ (κ + 1)) (μ / (p ^ b - 1)) → ∀ Y, Y ^ p - Y = a.eval w' - a.eval w - a₁.eval z' + a₁.eval z → ∃ σ ∈ Z, (∀ x ∈ R ∪ R₁, σ x = x) ∧ ‖σ Y - Y‖ = 1
-def InverseSquareModelRootsLemma : Prop := (R1 → R2 → NonPowerTermRamifies → NP → NonPowerAuxiliaryStatement) ∧ (R1 → R2 → ProPGrothendieck.CurveTowers.R.LoneTermRamifies → C2)
 end ProPGrothendieck.CurveTowers.T.R

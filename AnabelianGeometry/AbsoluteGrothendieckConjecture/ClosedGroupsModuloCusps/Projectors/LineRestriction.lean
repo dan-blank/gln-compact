@@ -56,9 +56,6 @@ theorem exists_preimage_rootOfUnity {x : CC} {m : ℕ} (hm : m ≠ 0) (hx : x ^ 
 
 variable [IsUltrametricDist CC] [CompleteSpace CC] [IsAlgClosed CC] (hio : ∀ a, ‖io a‖ = ‖a‖) (hL : W72.Lin io β)
 include hio hL
-theorem holomorphic_lineRestriction (g : openDiscConvergentSubring p h) : Hol β (pjR io β hζ g) := by
-  rw [lineRestriction_apply]
-  exact ((W71.Fn.fn_fun CC io h β hio hL).2.2.2.2.2.2.2.2.2 _ (shift_H hζ g.2)).1
 theorem exists_value_lineRestriction_eq_torsionEval {ψ : AddChar (Fin h → ℤ_[p]) CC} (hψ : Tors β ψ) :
     ∃ (η : Fin h → ℂ_[p]) (hη : IsPrimePowerTorsionPoint p η), ∀ g, L0.val β ψ (pjR io β hζ g) = io (pjE hη g) := by
   obtain ⟨⟨m, hm⟩, -⟩ := id hψ

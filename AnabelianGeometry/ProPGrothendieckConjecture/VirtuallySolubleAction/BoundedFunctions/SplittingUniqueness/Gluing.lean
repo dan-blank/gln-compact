@@ -43,8 +43,6 @@ omit [TopologicalSpace V] in
 theorem hbI_apply (y) : hbI ψ y = (ψ y)⁻¹ := map_inv ψ y
 omit [TopologicalSpace V] in
 theorem mul_hbI_eq_one (ψ : Pt p V) : ψ * hbI ψ = 1 := MonoidHom.ext fun y => by simp [hbI_apply, hb_ne]
-omit [TopologicalSpace V] in
-theorem inverse_point_ne_one (n : ψ ≠ 1) : hbI ψ ≠ 1 := fun e => n (by simpa [e] using mul_hbI_eq_one ψ)
 theorem exists_finiteOrderCharacter_and {R R' : Pt p V → Prop} (h : HoldsAtGeneralFiniteOrderPoints R) (h' : HoldsAtGeneralFiniteOrderPoints R') : ∃ ψ ∈ FiniteOrderCharacters₂ p V, R ψ ∧ R' ψ := by
   obtain ⟨S, a, b⟩ := h
   obtain ⟨S', a', b'⟩ := h'

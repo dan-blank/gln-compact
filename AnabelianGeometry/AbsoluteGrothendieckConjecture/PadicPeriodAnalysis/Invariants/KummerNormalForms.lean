@@ -61,14 +61,6 @@ theorem kummerCoordinates_congr {y y' : AddMonoidAlgebra K ↥(S.lat n)}
   have := kummerCoordinates_I S Tg e h
   rwa [map_sub, sub_eq_zero] at this
 
-theorem kummerCoordinates_out (c : ↥(S.lat n) ⧸ Tg) (k : K) :
-    kummerCoordinates S Tg e (single c.out k) = Finsupp.single c k := by
-  have hρ : cosetRepresentative S Tg c.out = c.out := by
-    show (QuotientAddGroup.mk c.out : ↥(S.lat n) ⧸ Tg).out = c.out
-    rw [QuotientAddGroup.out_eq']
-  rw [kummerCoordinates_single, subCosetRepresentative_of_ρ S Tg hρ, ofAdd_zero, map_one, Units.val_one, mul_one,
-    QuotientAddGroup.out_eq']
-
 theorem span_mk_single_out_eq_top [Fintype (↥(S.lat n) ⧸ Tg)] {K : Type*} [Field K] (e : Multiplicative Tg →* Kˣ) :
     Submodule.span K (Set.range fun c : ↥(S.lat n) ⧸ Tg =>
       Ideal.Quotient.mk (kummerRelationIdeal S Tg e) (single c.out (1 : K))) = ⊤ := by

@@ -95,9 +95,5 @@ def UniformWeightsOfNoStableClass : Prop := ∀ (H0 : Subgroup (padicInertiaSubg
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
     NoStableNoncuspidalClass p ρ x → OneDistributionPerCusp p H0 F ρ x ∧ UniformWeightsOpenGroups p H0 F ρ x ∧ (g = 0 → OnlyWeightsZeroOne p ρ)
-def TripodWeightsZeroOne : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (x y : F) (ρ : H0 →* MulAut F),
-    p ≠ 2 → isMarkedHodgeTateFreeProPAction p H0 F x y ρ → OnlyWeightsZeroOne p ρ
 end
 end AbsoluteGrothendieck.CuspedSurfaceGroupWeights

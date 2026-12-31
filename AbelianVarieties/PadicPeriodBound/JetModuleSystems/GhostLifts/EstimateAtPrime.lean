@@ -17,8 +17,6 @@ theorem lipschitz_dist_boxSum_le_sum (u v : ℕ → X) (n : ℕ) {e : ℕ → �
   induction n with
   | zero => simp [JetTheory.boxSum]
   | succ n ih => rw [sum_range_succ]; exact (dist_box _ _ _ _).trans (add_le_add (ih fun i l => h i (by omega)) (h n n.lt_succ_self))
-theorem boxSum_congr_of_lt {u v : ℕ → X} {n : ℕ} (h : ∀ i < n, u i = v i) : JetTheory.boxSum u n = JetTheory.boxSum v n :=
-  dist_le_zero.1 ((lipschitz_dist_boxSum_le_sum u v n (e := 0) fun i l => by simp [h i l]).trans (by simp))
 theorem boxSum_mem_flatCone_and_inner_eq_sum {𝒦 : Set X} (f : FlatCone 𝒦) {u : ℕ → X} (h : ∀ i, u i ∈ 𝒦) (n) :
     JetTheory.boxSum u n ∈ 𝒦 ∧ ∀ z ∈ 𝒦, ip z (JetTheory.boxSum u n) = ∑ i ∈ range n, ip z (u i) := by
   induction n with

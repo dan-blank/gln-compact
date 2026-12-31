@@ -35,18 +35,6 @@ def characterLevelOpenSubgroup {τ : Y.Q →* Multiplicative ℤ_[p]} (c : Conti
   exact Set.ext fun d => Ideal.mem_span_singleton⟩
 theorem exists_character_of_localSubgroupMap {H : Subgroup Y.Q} {G : Y.Q → ℤ_[p]} (h : LocalSubgroupMapCondition H G) : ∃ g : H →* Multiplicative ℤ_[p], Continuous g ∧ ∀ d, (g d).toAdd = G d :=
   ⟨MonoidHom.mk' (fun d => ofAdd (G d)) fun a b => congrArg ofAdd (h.2 _ a.2 _ b.2), continuous_ofAdd.comp h.1.domRestrict, fun _ => rfl⟩
-theorem exists_eq_conj_sub_add_prime_smul {H : Subgroup Y.Q} [n : H.Normal] {w e : Y.Q → ℤ_[p]} {t : Y.Q} (h : LocalSubgroupMapCondition H w) (k : LocalSubgroupMapCondition H e) (o : ∀ d ∈ H, (p : ℤ_[p]) ∣ w d - (cj t - 1) e d) :
-    ∃ g, LocalSubgroupMapCondition H g ∧ ∀ d ∈ H, w d = (cj t e + (-1 : ℤ) • e + (p : ℤ) • g) d := by
-  choose! g hg using o
-  replace hg : ∀ d ∈ H, w d - (e (t⁻¹ * d * t) - e d) = p * g d := hg
-  refine ⟨g, ⟨Topology.IsInducing.subtypeVal.continuousOn_iff.2 (((continuous_subtype_val.comp_continuousOn (h.1.sub ((k.1.comp (f := fun d => t⁻¹ * d * t) (by fun_prop) fun d m => n.conj_mem' d m t).sub k.1))).div_const
-    (p : ℚ_[p])).congr fun d m => eq_div_of_mul_eq (NeZero.ne _) ?_), fun a i b j => mul_left_cancel₀ (NeZero.ne (p : ℤ_[p])) ?_⟩, fun d m => ?_⟩
-  · exact (mul_comm _ _).trans (Eq.trans (by rw [PadicInt.coe_mul, PadicInt.coe_natCast]; rfl) (congrArg Subtype.val (hg d m).symm))
-  · rw [mul_add, ← hg a i, ← hg b j, ← hg _ (mul_mem i j), h.2 a i b j, k.2 a i b j, show t⁻¹ * (a * b) * t = t⁻¹ * a * t * (t⁻¹ * b * t) by group, k.2 _ (n.conj_mem' a i t) _ (n.conj_mem' b j t)]
-    ring
-  · change _ = e (t⁻¹ * d * t) + (-1 : ℤ) • e d + (p : ℤ) • g d
-    rw [neg_one_zsmul, natCast_zsmul, nsmul_eq_mul, ← hg d m]
-    ring
 variable {T v D ζ} {O O' : Subgroup Y.Q} {G G' : Y.Q → ℤ_[p]} {ξ η μ : T.KK} {r r' : ℝ} {e : O →* Multiplicative ℤ_[p]} {t : Y.Q}
 theorem isFormNearOnSubgroup.of (ky : ∀ m, ∃ y, Km T ζ e m y) (h : IsLocalLeadApproximation T v D ζ e ξ r) (k : ∀ d, (e d).toAdd = G d) : isFormNearOnSubgroup T v D ζ O G ξ r :=
   h.2.mono fun m o => (ky m).imp fun y i => ⟨i.1, fun d j => k ⟨d, j⟩ ▸ i.2 ⟨d, j⟩, (o y i).le⟩

@@ -90,19 +90,6 @@ theorem tr_unit (h : (q : R) = 0) (x : WittVector q R) (hx : IsUnit (x.coeff 0))
   have h2 : IsNilpotent (WittVector.truncate w (x - teichmuller q (x.coeff 0))) := ⟨w, by rw [← map_pow]; exact pow_mem_verschiebungIdeal h h1 w⟩
   have h3 := h2.isUnit_add_right_of_commute ((hx.map (teichmuller q)).map (WittVector.truncate w)) (Commute.all _ _)
   rwa [← map_add, sub_add_cancel] at h3
-theorem inv_aux {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (hf : Function.Surjective f) (c : Matrix σ σ A) (h : IsUnit (f c.det)) :
-    ∃ c₁ : Matrix σ σ A, ∀ x y, (c * c₁ - 1) x y ∈ RingHom.ker f ∧ (c₁ * c - 1) x y ∈ RingHom.ker f := by
-  obtain ⟨v, hv⟩ := h.exists_left_inv
-  obtain ⟨u, rfl⟩ := hf v
-  refine ⟨u • c.adjugate, fun x y => ?_⟩
-  rw [Matrix.mul_smul, Matrix.smul_mul, mul_adjugate, adjugate_mul, and_self, RingHom.mem_ker]
-  simp [← mul_assoc, hv]
-theorem tau_inv (c : Matrix σ σ (WittVector q R)) (h : (q : R) = 0) (hc : IsUnit (c.map (·.coeff 0))) :
-    ∃ c₁ : Matrix σ σ (WittVector q R), ∀ x y, (c * c₁ - 1) x y ∈ VI q R w ∧ (c₁ * c - 1) x y ∈ VI q R w := by
-  refine inv_aux _ (WittVector.truncate_surjective q w R) c (tr_unit h _ ?_)
-  rw [← WittVector.constantCoeff_apply, RingHom.map_det]
-  exact (isUnit_iff_isUnit_det _).1 hc
-
 theorem Fil.mono {τ : Type} {D : ℕ → AddSubgroup S} (hD : Fil D) (z : τ → S) (v : τ → ℕ) (δ : ℕ) (hz : ∀ x, z x ∈ D (δ * v x)) (m : τ →₀ ℕ) :
     (m.prod fun i k => z i ^ k) ∈ D (δ * Finsupp.weight v m) := by
   rw [Finsupp.weight_apply, Finsupp.sum, Finset.mul_sum]
@@ -216,6 +203,4 @@ theorem tau_norm (c : Matrix σ σ (WittVector q R)) (b : σ → WittVector q R)
   rw [coeffL1Seminorm_C, mul_pow, mul_pow]
   nlinarith [mul_le_mul_of_nonneg_right e3 (by positivity : (0 : ℝ) ≤ q ^ q ^ l * H ^ q ^ l), mul_le_mul_of_nonneg_left e1 (by linarith : 0 ≤ H ^ q ^ l)]
 
-theorem tauStatement_holds : TauStmt q w := fun _ _ _ _ _ c c' b b' =>
-  ⟨tau_one, tau_comp c c' b b', tau_congr, tau_wt c b, tau_gam c b, fun _ _ => tau_map c b, tau_inv c, tau_fil c b, tau_norm c b⟩
 end MumfordTateTateForms.AW

@@ -1,4 +1,9 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.MainResults.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part24.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Preliminaries
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part12
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Main.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Sublemmas.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Part11

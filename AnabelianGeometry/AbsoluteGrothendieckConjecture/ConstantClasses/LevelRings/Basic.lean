@@ -76,9 +76,6 @@ theorem lp_β0 : D.β 0 = 0 ∧ D.γ 0 = 0 := by
 theorem lp_βs (a b : Fin h → ℤ_[p]) : D.β (a - b) = D.β a - D.β b := by
   rw [sub_eq_add_neg, D.lp_βa, (D.β_neg b).1, ← sub_eq_add_neg]
 
-theorem lp_γs (a b : Fin h → ℤ_[p]) : D.γ (a - b) = D.γ a - D.γ b := by
-  rw [sub_eq_add_neg, D.lp_γa, (D.β_neg b).2, ← sub_eq_add_neg]
-
 theorem β_inj : Function.Injective D.β := by
   intro a b hab
   obtain ⟨c, hc, hl⟩ := D.β_low

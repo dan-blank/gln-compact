@@ -14,10 +14,6 @@ theorem lift_range {E K : Type} [CommRing E] [CommRing K] (j : E →+* K) {h : �
   ext n
   rw [Matrix.map_apply, map_coeff]; exact hx a b n
 
-theorem map_mem_range {E K : Type} [CommRing E] [CommRing K] (j : E →+* K) {h : ℕ}
-    (e : Matrix (Fin h) (Fin h) (WittVector p E)) : MatrixEntriesInSubring (WittSubringOfCoeffs p j.range) (e.map (WittVector.map j)) :=
-  fun a b => mem_wittSubringOfCoeffs.2 fun n => ⟨(e a b).coeff n, rfl⟩
-
 theorem lift_trunc {K : Type} [CommRing K] {S : Subring K} {ν h : ℕ}
     {M : Matrix (Fin h) (Fin h) (WittVector p K)} (hM : MatrixEntriesInSubring (WittSubringOfLowCoeffs p S ν) M) :
     ∃ e : Matrix (Fin h) (Fin h) (WittVector p K), MatrixEntriesInSubring (WittSubringOfCoeffs p S) e ∧ e.map (truncate ν) = M.map (truncate ν) := by

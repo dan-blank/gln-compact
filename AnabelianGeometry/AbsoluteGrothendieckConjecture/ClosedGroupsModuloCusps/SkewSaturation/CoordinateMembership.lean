@@ -14,7 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] {m h 
 def sa_O (S : thickLeafComponentSetting io β r Ξ) : Subring (PS m CC) :=
   characterSumSubring (β := β) (A' := Set.univ) r (Set_nn S) (Set_add S) trivial (fun _ _ _ _ => trivial)
 
-theorem sa_mem (S : thickLeafComponentSetting io β r Ξ) {f : PS m CC} : f ∈ sa_O S ↔ f ∈ CharacterSumFunctions β Set.univ r := Iff.rfl
 theorem sa_C (S : thickLeafComponentSetting io β r Ξ) (c : CC) : (C c : PS m CC) ∈ sa_O S := C_mem_characterSumFunctions (Set_add S) (Set.mem_univ _) c
 theorem sa_X (S : thickLeafComponentSetting io β r Ξ) (i : Fin (m + 1)) : (X i : PS m CC) ∈ sa_O S :=
   X_mem_characterSumFunctions (Set_nn S) (Set_add S) (Set.mem_univ _) i

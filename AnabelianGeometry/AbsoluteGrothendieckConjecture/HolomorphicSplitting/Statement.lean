@@ -41,8 +41,5 @@ def AdditiveSplittingAnnulus : Prop := ∀ (E : Type) [NormedRing E] [NormedAlge
 def GroupProperty : Prop := ∀ (E : Type) [NormedRing E] [NormedAlgebra ℂ E] [CompleteSpace E] (U : Set ℂ) (T T' : ℂ → E),
     GG U T → (IsBoundedHolomorphicOn U T ∧ (∀ u ∈ U, IsUnit (T u)) ∧ GG U (fun u : ℂ => Ring.inverse (T u)) ∧
       (∀ V : Set ℂ, V ⊆ U → GG V T) ∧ (GG U T' → GG U fun u : ℂ => T u * T' u))
-def FiniteOrderHasLog : Prop := ∀ (E : Type) [NormedRing E] [NormedAlgebra ℂ E] [CompleteSpace E] (γ : E) (e : ℕ),
-    0 < e → γ ^ e = 1 → ∃ Λ : E, NormedSpace.exp Λ = γ
-
 end
 end AbsoluteGrothendieck.BanachHolomorphicSplitting

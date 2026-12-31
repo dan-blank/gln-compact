@@ -86,7 +86,5 @@ theorem m1_cmp' : ComparisonStatement p := fun m Z n a _ => by
   exact ⟨u, hu, fun i => ⟨⟨_, (hu' i).1⟩, (hu' i).2,
     m1_gauss_le (Z.Q1.up _ (m1_gen_lev Z n a) _ _ (mul_nonneg (le_max_right C 0) h0) (hu' i).1)⟩⟩
 
-theorem m1_cmp (_ : CoordinateNormProperties p) (_ : IndependenceStatement p) : ComparisonStatement p := m1_cmp'
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.M1

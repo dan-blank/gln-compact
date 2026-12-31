@@ -70,14 +70,4 @@ theorem t0_of : T0 := fun p _ Y X O T o => ⟨fun i => ⟨t0_op o i, t0_s O i �
   fun y m n n0 h => Subgroup.mem_iInf.2 fun i => i.rec m fun i q => t0_s O i ▸ t0_x1 (fun b hb => (((T.1 _ (t0_op o i)).1 b).1 hb).1) (((T.1 _ (t0_op o i)).1 y).2 ⟨q, fun l a k => by
     have := (u_n a q n).symm.trans (k _ (le_tower_of_le_open T o (t0_op o i) (iInf_le _ i) h))
     exact (smul_eq_zero.1 this).resolve_left n0⟩)⟩
-def t0_X (U : Subgroup Y.Q) : Subgroup Y.Q where
-  carrier := {y ∈ U | ∀ l : Y.Q → ℂ_[p], IsZeroExtendedHom U l → l y = 0}
-  mul_mem' := fun {a b} u v => ⟨mul_mem u.1 v.1, fun l h => by rw [h.2.2 _ u.1 _ v.1, u.2 l h, v.2 l h, add_zero]⟩
-  one_mem' := ⟨one_mem _, fun l h => t0_one h⟩
-  inv_mem' := fun {a} u => ⟨inv_mem u.1, fun l h => by simpa [t0_one h, u.2 l h] using (h.2.2 a u.1 a⁻¹ (inv_mem u.1)).symm⟩
-theorem isSubgroupTower_leastTower : IsSubgroupTower (t0_X (Y := Y)) := ⟨fun U _ => ⟨fun y => ⟨fun m => ⟨m.1, fun l a _ => m.2 l a⟩, fun m => ⟨m.1, fun l a => m.2 l a fun b hb => hb.2 l a⟩⟩,
-    fun U' le o' y m => ⟨le m.1, fun l a => (Set.indicator_of_mem (show y ∈ (U' : Set Y.Q) from m.1) l).symm.trans (m.2 _ (form_indicator_of_le₂ a o' le))⟩⟩, by
-  rintro _ ⟨q, rfl⟩ U _ y m
-  exact ⟨Subgroup.mem_map_of_mem _ m.1, fun l a => m.2 (l ∘ MulAut.conj q) ⟨a.1.comp (show Continuous fun z => q * z * q⁻¹ by fun_prop), fun w n => a.2.1 _ fun ⟨w', hw, e⟩ => n ((MulAut.conj q).injective e ▸ hw),
-    fun u hu v hv => (congrArg l (map_mul (MulAut.conj q) u v)).trans (a.2.2 _ (Subgroup.mem_map_of_mem _ hu) _ (Subgroup.mem_map_of_mem _ hv))⟩⟩⟩
 end ProPGrothendieck.SO.U

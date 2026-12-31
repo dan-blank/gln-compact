@@ -41,11 +41,6 @@ theorem isInBicommutant_mul {S S' : B →L[K] B} (h : isInBicommutant U e0 S) (h
   ⟨h.1.mul_left h'.1, h.2.1.mul_left h'.2.1,
     fun T h1 h2 => (h.2.2 T h1 h2).mul_left (h'.2.2 T h1 h2)⟩
 
-theorem isInBicommutant_add {S S' : B →L[K] B} (h : isInBicommutant U e0 S) (h' : isInBicommutant U e0 S') :
-    isInBicommutant U e0 (S + S') :=
-  ⟨h.1.add_left h'.1, h.2.1.add_left h'.2.1,
-    fun T h1 h2 => (h.2.2 T h1 h2).add_left (h'.2.2 T h1 h2)⟩
-
 theorem isInBicommutant_sub {S S' : B →L[K] B} (h : isInBicommutant U e0 S) (h' : isInBicommutant U e0 S') :
     isInBicommutant U e0 (S - S') :=
   ⟨h.1.sub_left h'.1, h.2.1.sub_left h'.2.1,
@@ -146,11 +141,6 @@ theorem weightedCoeffBound_C_mul {p : L[X]} {A μ : ℝ} (c : L) (h : weightedCo
   intro i
   rw [coeff_C_mul, norm_mul, mul_assoc]
   exact mul_le_mul_of_nonneg_left (h i) (norm_nonneg _)
-
-theorem weightedCoeffBound_neg {p : L[X]} {A μ : ℝ} (h : weightedCoeffBound p A μ) : weightedCoeffBound (-p) A μ := by
-  intro i
-  rw [coeff_neg, norm_neg]
-  exact h i
 
 variable [IsUltrametricDist L]
 

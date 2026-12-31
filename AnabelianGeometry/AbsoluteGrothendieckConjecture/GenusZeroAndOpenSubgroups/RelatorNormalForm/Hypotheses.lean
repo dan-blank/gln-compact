@@ -12,14 +12,6 @@ def alternatingMatrixNormalForm : Prop := ∀ (h : ℕ) (c : Fin h → Fin h →
     ∃ (g : ℕ) (A B : Fin g → Fin h → ZMod p), g + g = h ∧
       ∀ i j, c i j = ∑ k, (A k i * B k j - B k i * A k j)
 
-def a3_DetP : Prop := ∀ (G : Type) [Group G] [Finite G] (ι : Type) [Fintype ι] [LinearOrder ι]
-    (x : ι → G), Subgroup.closure (Set.range x) = ⊤ →
-    ∀ (l : ι → G → ZMod p), (∀ i a b, l i (a * b) = l i a + l i b) →
-    (∀ i j, l i (x j) = if i = j then 1 else 0) →
-    ∀ (T : ι → ι → G → ZMod p), (∀ i j a b, T i j (a * b) = T i j a + T i j b + l i a * l j b) →
-    ∀ (z : G), z ∈ commutator G → (∀ i j, T i j z = 0) →
-    z ∈ ⁅lam p G 1, (⊤ : Subgroup G)⁆
-
 def a3_AbP : Prop := ∀ (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
     [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ι : Type) [Fintype ι] (x : ι → V),
     a3_Free p x → ∀ (w : V), (∀ l, IsHom p (⊤ : Subgroup V) l → l w = 0) →

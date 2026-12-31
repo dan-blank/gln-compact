@@ -79,17 +79,6 @@ def JetFunctionalsSpannedByWeights : Prop := SenDerivativeProperty p → ∀ (H0
         (fun y : W => ∑ i, l i * complexPadicCoordinates p π (D (y : F)) i) ∈ WeightFunctionSpan p (acW p ρ W) H (JetWeightSet j)
 def TateTwistNoInvariants : Prop := p ≠ 2 → ∀ (H : Subgroup (padicInertiaSubgroup p)) (k : ℤ) (z : ℂ_[p]), IsOpen (H : Set (padicInertiaSubgroup p)) →
     k ≠ 0 → (∀ σ ∈ H, cyclotomicCharPow p σ k * (σ • z) = z) → z = 0
-def WeightOneOccursOfTateVanishing : Prop := TateTwistNoInvariants p → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-    [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ →
-    ∀ c0 : Fin n, AtCusp p ρ (x c0) →
-    ∀ V : Subgroup F, IsOpen (V : Set F) → ∃ φ ∈ HomsOfWeight₂ p ρ V 1, φ ≠ 0
-def BasicProperties₂ : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
-    [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ →
-    ∀ c0 : Fin n, AtCusp p ρ (x c0) →
-    ∀ V W : Subgroup F, IsOpen (V : Set F) → V ≤ W →
-    ∃ (R m : ℕ) (b : Fin R → V) (q : Fin m → F), Bas p V W b q
 def CleanQuotientHodgeTateData : Prop := StableSubspaceWeightBasis p → TateTwistNoInvariants p → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F]
     [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F),
     GalHyp p H0 F ρ → OnlyWeightsZeroOne p ρ → ∀ V W : Subgroup F, IsOpen (V : Set F) → V ≤ W →

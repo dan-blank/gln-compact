@@ -19,13 +19,6 @@ theorem NLe_mul_of [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i)
   have := HLe_mul_of hr hex hβ hg hg'
   rwa [show K * r 0 ^ a * (L * r 0 ^ b) = K * L * r 0 ^ (a + b) by rw [pow_add]; ring] at this
 
-theorem NLe_C_mul [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i) (c : CC) {x : LeafSeriesFractionField m CC} {K : ℝ}
-    (hx : NLe β r x K) : NLe β r (ik (MvPowerSeries.C c) * x) (‖c‖ * K) := by
-  obtain ⟨a, g, e, hg⟩ := hx
-  refine ⟨a, MvPowerSeries.C c * g, by rw [map_mul, ← e]; ring, ?_⟩
-  have := HLe_C_mul hr c hg
-  rwa [← mul_assoc] at this
-
 theorem NLe_sK_inv_mul (hr0 : 0 < r 0) {x : LeafSeriesFractionField m CC} {K : ℝ} (hx : NLe β r x K) :
     NLe β r ((sK m CC)⁻¹ * x) (K / r 0) := by
   obtain ⟨a, g, e, hg⟩ := hx
@@ -36,14 +29,6 @@ theorem NLe_sK_inv_mul (hr0 : 0 < r 0) {x : LeafSeriesFractionField m CC} {K : �
   · have := hr0.ne'
     rw [pow_succ]; field_simp
 
-theorem NLe_sK_mul [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i) {x : LeafSeriesFractionField m CC} {K : ℝ}
-    (hx : NLe β r x K) : NLe β r (sK m CC * x) (r 0 * K) := by
-  obtain ⟨a, g, e, hg⟩ := hx
-  refine ⟨a, MvPowerSeries.X 0 * g, by rw [map_mul, ← e, ← fractionCoord_eq_algebraMap_X]; ring, ?_⟩
-  have := HLe_X_mul hr 0 hg
-  rwa [← mul_assoc] at this
-
-
 variable {R f : ℕ} (L : LeafModule₂ p CC m h R f)
 
 theorem classNormLe_mono (hr0 : 0 ≤ r 0) {ψ : Fin R → LeafSeriesFractionField m CC} {K K' : ℝ} (hψ : L.Bd r ψ K) (hK : K ≤ K') :
@@ -51,8 +36,6 @@ theorem classNormLe_mono (hr0 : 0 ≤ r 0) {ψ : Fin R → LeafSeriesFractionFie
 
 theorem Bd_zero_of (ψ : Fin R → LeafSeriesFractionField m CC) (hψ : ∀ i j, ψ i * L.dK j - ψ j * L.dK i = 0) (K : ℝ) :
     L.Bd r ψ K := fun i j => by rw [hψ i j]; exact NLe_zero
-
-theorem bd_dK_coboundary (K : ℝ) : L.Bd r L.dK K := Bd_zero_of L _ (fun i j => by ring) K
 
 theorem Bd_of_mem_W0 {ψ : Fin R → LeafSeriesFractionField m CC} (hψ : ψ ∈ L.W0) (K : ℝ) : L.Bd r ψ K := by
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hψ

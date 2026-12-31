@@ -53,23 +53,6 @@ theorem sim_of_per_eq (h : InU T) (h' : InU T') (e : per T = per T') : Sim T T' 
   refine ⟨A * A'⁻¹, hA.mul (isUnit_nonsing_inv_iff.mpr hA'), ?_⟩
   rw [eA, eA', e, Matrix.mul_assoc, ← Matrix.mul_assoc A'⁻¹,
     nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).mp hA'), Matrix.one_mul]
-theorem InU.differentiableAt_per (h : InU T) (i j) : DifferentiableAt ℂ
-    (fun M : Fin (g + g) → Fin (g + g) → ℂ => per (of M) i j) (of.symm T) := by
-  obtain ⟨A, hA, e⟩ := h.factor
-  have hlin : ∀ (f : Fin g → Fin (g + g)) a b, DifferentiableAt ℂ
-      (fun M : Fin (g + g) → Fin (g + g) → ℂ =>
-        ((NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * of M).submatrix id f) a b) (of.symm T) := by
-    intro f a b
-    simp only [submatrix_apply, id, mul_apply, of_apply]
-    fun_prop
-  have hdet : ((NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * of (of.symm T)).submatrix id (Fin.natAdd g)).det ≠ 0 := by
-    rw [Equiv.apply_symm_apply, e, submatrix_mul_periodMatrix_natAdd]
-    exact ((isUnit_iff_isUnit_det A).mp hA).ne_zero
-  have hinv := differentiableAt_matrix_inv_apply
-    (fun M : Fin (g + g) → Fin (g + g) → ℂ => (NormalizedPeriodMatrix (I • (1 : Mat ℂ g)) * of M).submatrix id
-      (Fin.natAdd g)) (of.symm T) (hlin _) hdet
-  simp only [per, mul_apply]
-  exact DifferentiableAt.fun_sum fun k _ => (hinv i k).mul (hlin _ k j)
 theorem Hol.mul_right {Φ} (h : Hol Φ) (hs : IsSymplecticMatrix s) : Hol fun T => Φ (T * cx s) := by
   refine ⟨fun T hT => ?_, fun T T' hT' hsim => h.2 _ _ (hT'.mul hs) (hsim.mul_right _)⟩
   have hin : DifferentiableAt ℂ

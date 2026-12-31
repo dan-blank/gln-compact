@@ -21,10 +21,8 @@ theorem entriesMemIdealPow_mul_right {j : ℕ} {M : Matrix n n A} (N : Matrix n 
 theorem entriesMemIdealPow_add {j : ℕ} {M N : Matrix n n A} (h : entriesMemIdealPow J j M) (h' : entriesMemIdealPow J j N) : entriesMemIdealPow J j (M + N) := fun k l => Ideal.add_mem _ (h k l) (h' k l)
 theorem entriesMemIdealPow_sub {j : ℕ} {M N : Matrix n n A} (h : entriesMemIdealPow J j M) (h' : entriesMemIdealPow J j N) : entriesMemIdealPow J j (M - N) := fun k l => Ideal.sub_mem _ (h k l) (h' k l)
 theorem entriesMemIdealPow_neg {j : ℕ} {M : Matrix n n A} (h : entriesMemIdealPow J j M) : entriesMemIdealPow J j (-M) := fun k l => Submodule.neg_mem _ (h k l)
-theorem entriesMemIdealPow_zero {j : ℕ} : entriesMemIdealPow J j (0 : Matrix n n A) := fun _ _ => Submodule.zero_mem _
 theorem entriesMemIdealPow_sum {j : ℕ} {ι : Type} (s : Finset ι) {f : ι → Matrix n n A} (h : ∀ i, entriesMemIdealPow J j (f i)) : entriesMemIdealPow J j (∑ i ∈ s, f i) := fun k l => by
   rw [Matrix.sum_apply]; exact Ideal.sum_mem _ fun i _ => h i k l
-theorem entriesMemIdealPow_of_le {i j : ℕ} (hm : i ≤ j) {M : Matrix n n A} (h : entriesMemIdealPow J j M) : entriesMemIdealPow J i M := fun k l => Ideal.pow_le_pow_right hm (h k l)
 theorem mul_eq_zero_of_entriesMemIdealPow {m i j : ℕ} (hJ : J ^ m = ⊥) (hm : m ≤ i + j) {M N : Matrix n n A} (h : entriesMemIdealPow J i M) (h' : entriesMemIdealPow J j N) : M * N = 0 := by
   ext k l; have := Ideal.pow_le_pow_right hm (entriesMemIdealPow_mul h h' k l); rw [hJ, Ideal.mem_bot] at this; simpa using this
 theorem eq_zero_of_entriesMemIdealPow {m : ℕ} (hJ : J ^ m = ⊥) {M : Matrix n n A} (h : entriesMemIdealPow J m M) : M = 0 := by
@@ -34,7 +32,6 @@ theorem adjoint_mul_apply (u v : GL n A) (x : Matrix n n A) : ad (u * v) x = ad 
   simp only [ad, Units.val_mul, _root_.mul_inv_rev, mul_assoc]
 theorem adjoint_one_apply (x : Matrix n n A) : ad 1 x = x := by simp [ad]
 theorem adjoint_apply_add (u : GL n A) (x y : Matrix n n A) : ad u (x + y) = ad u x + ad u y := by simp only [ad, mul_add, add_mul]
-theorem adjoint_apply_sub (u : GL n A) (x y : Matrix n n A) : ad u (x - y) = ad u x - ad u y := by simp only [ad, mul_sub, sub_mul]
 theorem adjoint_apply_neg (u : GL n A) (x : Matrix n n A) : ad u (-x) = -ad u x := by simp only [ad, mul_neg, neg_mul]
 theorem adjoint_apply_smul (u : GL n A) (c : A) (x : Matrix n n A) : ad u (c • x) = c • ad u x := by simp only [ad, Matrix.mul_smul, Matrix.smul_mul]
 theorem adjoint_apply_sum {ι : Type} (s : Finset ι) (u : GL n A) (f : ι → Matrix n n A) : ad u (∑ i ∈ s, f i) = ∑ i ∈ s, ad u (f i) := by

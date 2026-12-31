@@ -25,11 +25,6 @@ def approxByBoundedComponents (S : W4Base p Cp G) (E : Subfield Cp) (K : ℝ) : 
 theorem OP_mono (S : W4Base p Cp G) {E F : Subfield Cp} (h : E ≤ F) : S.PolydiscTateAlgebra E ≤ S.PolydiscTateAlgebra F :=
   fun _ hf => ⟨(Subring.mem_inf.1 hf).1, fun I => h ((Subring.mem_inf.1 hf).2 I)⟩
 
-theorem componentBoundOver_mono (S : W4Base p Cp G) {E F : Subfield Cp} (h : E ≤ F) {K : ℝ}
-    (hK : componentBoundOver S F K) : componentBoundOver S E K :=
-  fun n hT s f hf hdist => hK n hT s f (fun a ha => ⟨(hf a ha).1, OP_mono S h (hf a ha).2⟩)
-    hdist
-
 theorem componentBoundOver_of_goodApprox (S : W4Base p Cp G) (hW : W4Norm S)
     (apply_eq_root_pow_mul : KummerSupNormMultiplicative S) {E : Subfield Cp} (hE : E ≤ S.F') {K : ℝ} (hK0 : 0 ≤ K)
     (hA : approxByBoundedComponents S E K) : componentBoundOver S E K := by

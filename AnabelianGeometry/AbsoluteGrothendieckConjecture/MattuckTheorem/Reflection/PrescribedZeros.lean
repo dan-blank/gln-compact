@@ -29,11 +29,6 @@ theorem placeSumDivisor_apply_of_forall_ne {I : Type} [Fintype I] {P : I → Pla
 theorem placeSumDivisor_nonneg {I : Type} [Fintype I] (P : I → Place k X.F) (V : Place k X.F) : 0 ≤ placeSumDivisor P V := by
   rw [Finsupp.finset_sum_apply]
   exact Finset.sum_nonneg fun j _ => Finsupp.single_nonneg.2 zero_le_one V
-theorem one_le_placeSumDivisor_apply {I : Type} [Fintype I] (P : I → Place k X.F) (i : I) : 1 ≤ placeSumDivisor P (P i) := by
-  rw [Finsupp.finset_sum_apply]
-  have h := Finset.single_le_sum (f := fun j : I => (Finsupp.single (P j) (1 : ℤ) : Dv k X.F) (P i))
-    (fun j _ => Finsupp.single_nonneg.2 zero_le_one (P i)) (Finset.mem_univ i)
-  simpa using h
 theorem mem_place_of_mem_linearSystem {H : Dv k X.F} {f : X.F} (hf : f ∈ RiemannRochSubspace₄ H) {V : Place k X.F} (hV : H V = 0) : f ∈ V.1 := by
   rcases (FunctionFieldAdelesRiemannRoch.mem_riemannRochSpace_iff₆ H f).1 hf with h | h
   · rw [h]; exact V.1.zero_mem

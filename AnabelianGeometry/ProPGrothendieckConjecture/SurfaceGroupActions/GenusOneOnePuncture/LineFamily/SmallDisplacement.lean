@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.GenusOneOnePuncture.LineFamily.Statement
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OnePuncture.GoodReduction.PuncturedCurveTower
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OnePuncture.GoodReduction.InertiaAtGoodPlace
 
 noncomputable section
@@ -7,37 +6,6 @@ namespace ProPGrothendieck.SurfaceActionWeightCriterion
 open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions IntermediateField ProPGrothendieck.SenTheoryCharts ProPGrothendieck.SeriesGrowthTranscendence Polynomial
 open scoped Pointwise Classical
 variable {p : ℕ} [Fact p.Prime] {X : ClosedCurveField p} {t : X.Ω}
-theorem exists_tower_punctured_double_cover (yc : GaussPointInertiaCentralises) (B : Finset X.Ω) (cB : B.card = 2 * 1 + 1) (h0 : 0 ∉ B) : ∃ (Q : Type) (_ : Group Q) (_ : TopologicalSpace Q) (_ : IsTopologicalGroup Q) (_ : CompactSpace Q) (_ : T2Space Q)
-    (_ : TotallyDisconnectedSpace Q) (a b : Fin 1 → Q) (u : Multiplicative ℤ_[p] →* Q) (T : BranchedGaloisCover X.Ω Q) (P : _) (x : fx X.Ω T.af ⊤) (y : T.KK), (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) ∧ SurfaceActionLimitTower.F2 p a b ∧
-    Continuous u ∧ u (.ofAdd 1) = rel a b ∧ IsRamifiedOnlyAtPuncture T 1 (rel a b) P ∧ x.1 ∉ P.1 ∧ IsUnramifiedOutside₄ x B ∧ (∀ (O : Place X.Ω T.KK) d (l : ContinuousPadicCharacter p Q), ProfiniteSurfaceGroupLocal.MapsPlaceTo T.af d O O → l.1 d = 1) ∧ y ≠ 0 ∧ y ^ 2 = ∏ b ∈ B, (x.1 - algebraMap _ _ b) ∧
-    X.Ω⟮x.1, y⟯ = fx X.Ω T.af ⊤ ∧ relfinrank X.Ω⟮x.1⟯ (fx X.Ω T.af ⊤) = 2 ∧ IsUnramifiedOutside₄ x.1 B ∧ IsUnramifiedOutside₄ x.1⁻¹ (insert 0 (B.image (·⁻¹))) ∧
-    ∀ (σ : X.Ω ≃+* X.Ω) (u : ℤˣ), (∀ b ∈ B, σ b = b) → ∃ τ κ, T.LiesOverWithActionFixing σ τ κ ∅ ∧ τ x = x ∧ τ y = (u : ℤ) • y := by
-  obtain ⟨M, _, _, x, y, ⟨_, _, _, gn⟩, y0, ey, tp, rk, e1, e2, th⟩ := openImage_hq_holds X.Ω 1 B cB h0
-  obtain ⟨V, xV, kV⟩ := exists_place_pole_stable (f := ∏ b ∈ B, (Polynomial.X - C b)) (by simp [ey]) (by rw [natDegree_finsetProd_X_sub_C_eq_card]; exact ⟨1, cB⟩) tp e1.1
-  obtain ⟨-, ⟨Q, _, _, _, _, _, _, π, hπ⟩, h3⟩ := CurveSurfaceGroup.curveGroupExists_holds p X.Ω M (AlgebraicClosure M) {V}
-  have g := inertia_image_iff_mem_cyclic_relator (openImage_tx_holds p X).1.some hπ
-  rw [gn] at g
-  obtain ⟨a, b, O, hF, hO, hx⟩ := g
-  obtain ⟨T, P, μ, pu, pV, lf⟩ := exists_tower_automorphism_over hπ hO hx
-  rw [gn] at pu
-  obtain ⟨-, u, hu, h1, -⟩ := MarkedGraphOfGroups.exists_padicPower (h3 Q π hπ).1 (rel a b) 0
-  obtain ⟨ι, hι, ht⟩ := exists_algHom_map_top_eq_fixedField T μ
-  have hT (O : Place X.Ω T.KK) (d) (m : (μ x).1 ∈ O.1) (hd : ProfiniteSurfaceGroupLocal.MapsPlaceTo T.af d O O) : d = 1 :=
-    by_contra fun n => (pu.2.2 O d n hd).elim fun f hf => xV ((pV x).1 ((hf _).2 (by rwa [(tower_mem_fixedField_top_iff T _).1 (μ x).2])))
-  refine ⟨Q, _, _, ‹_›, ‹_›, ‹_›, ‹_›, a, b, u, T, P, μ x, μ y, SurfaceGroupOuterActions.A.index_eq_prime_pow_of_proP (h3 Q π hπ).1, hF, hu, h1, pu, mt (pV x).1 xV, eo_map_algEquiv μ e1, fun O d l hd => by_contra fun n => ?_, by simpa using y0,
-    by simpa [hι] using congrArg ι ey, by rw [hι, hι, ← ht, ← tp, adjoin_map, Set.image_pair], by rw [hι, ← ht, ← Set.image_singleton, ← adjoin_map, relfinrank_map_map, relfinrank_top_right, rk],
-    (yc _ Q T _).1 _ (eo_map_algEquiv μ e1) fun O d c _ h => hT O d (by simpa using add_mem ((O.1.valuation_le_one_iff _).1 h.le) (O.2.1 c)), ?_, fun σ w h => ?_⟩
-  · obtain ⟨f, hf⟩ := pu.2.2 O d (fun h => n (by simp [h])) hd
-    have : f⁻¹ * d * f ∈ l.1.ker := Subgroup.topologicalClosure_minimal _ (Subgroup.zpowers_le.2 (by simp [rel])) (isClosed_singleton.preimage l.2) ((pu.2.1 _).1 fun z => by
-      rw [hf, hd, hf, ← RingAut.mul_apply (T.af f), ← map_mul, ← RingAut.mul_apply, ← map_mul]; group)
-    exact n (by simpa using this)
-  · simpa using (yc _ Q T _).1 _ (eo_map_algEquiv μ e2) fun O d c hc h => hT O d (by_contra fun n => by
-      have := O.1.valuation.map_sub_lt (valuation_lt_one_iff_eq_zero_or_inv_notMem₂.2 (.inr (by simpa using n)) : O.1.valuation (μ x⁻¹).1 < 1) h
-      rw [sub_sub_cancel, valuation_lt_one_iff_eq_zero_or_inv_notMem₂, ← map_inv₀, map_eq_zero] at this
-      exact this.elim (fun h => hc (by simp [h])) fun h => h (O.2.1 _))
-  · obtain ⟨θ, t1, t2, t3⟩ := th σ w h
-    obtain ⟨τ, κ, ov, h⟩ := lf _ θ t1 (kV _ θ t1 t2)
-    exact ⟨τ, κ, ov, by rw [h, t2], by simp [h, t3, -zsmul_eq_mul]⟩
 variable {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q]
 theorem exists_conj_eq_on_stabilizer_gauss_point [T2Space Q] [TotallyDisconnectedSpace Q] (yc : GaussPointInertiaCentralises) (ht : Transcendental (Qb p) t) (T : BranchedGaloisCover X.Ω Q) {V : X.ValuationRings} (v : IsPlaceTrivialOnConstants ℚ_[p] V) {x y : T.KK} (f : V[X])
     (e : y ^ 2 = aeval x (f.map V.subtype)) (hf : ¬ IsSquare (f.map (placeValueRingHom v))) (h : X.Ω⟮x, y⟯ = fx X.Ω T.af ⊤) {R} (gs : LiesOverGaussPoint V x R) {s : X.Au} (hs : s ∈ X.PointwiseFixingSubgroup (insert t X.ConstantField₃)) (sV : s • V = V)

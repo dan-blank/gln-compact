@@ -147,9 +147,6 @@ theorem exists_isKummer (U : Subgroup (GalK K)) (hU : IsOpen (U : Set (GalK K)))
     simp [eval_finsetSum, hϖ, he, -WittVector.constantCoeff_apply,
       show WittVector.constantCoeff (teichmuller p ϖ) = ϖ from rfl]
 
-theorem root_eq_iterate_frobeniusEquiv_symm (n : ℕ) (x : PreTilt 𝒪 p) :
-    rt n x = (_root_.frobeniusEquiv _ p).symm^[n] x := by simp [rt]
-
 theorem exists_smul_eq_mul_tilt (ϖ : PreTilt 𝒪 p) (g : GalK K) : ∃ η, g • ϖ = η * ϖ :=
   (dvd_of_norm_sharp_le (C := CompletedAlgebraicClosure O K) (by rw [sharp_smul, norm_gal])).imp fun _ h =>
     h.trans (mul_comm _ _)

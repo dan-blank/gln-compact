@@ -19,5 +19,4 @@ def ClosedMatrixGroupDescendingChain : Prop := ∀ (p h : ℕ) [Fact p.Prime] (G
   ∃ S ∈ 𝒮, ∀ S' ∈ 𝒮, S' ≤ S → ∀ g ∈ S, ∃ m ≠ 0, ∃ g' ∈ S', π (g ^ m) = π g'
 def S2 : Prop := ForAllCocycleRankDiscs fun p _ V _ _ _ τ => ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (κ : G →* MulAut V), ∀ J ≠ 0, (Continuous fun z : G × V => κ z.1 z.2) → (∀ g y, τ y = 1 → τ (κ g y) = 1) →
   (∀ T : Finset (V →* ℂ_[p]), ↑T ⊆ DiscFiniteOrderPoints τ → ∃ (g : G) (c : ℤ_[p]ˣ), ¬ IsOfFinOrder c ∧ IsScalarOnSimpleParts 1 κ g (algebraMap ℚ_[p] ℂ_[p] c.1) ∧ ∀ ψ ∈ T, ∃ a, IsScalarOnSimpleParts ψ κ g a) → ∃ ψ ∈ DiscFiniteOrderPoints τ, ψ ≠ 1 ∧ ∃ g, τ ∘ κ g = τ ∧ ∀ a : ℂ_[p], ∃ c ∈ ContinuousTwistedCocycles ψ, c ∘ κ (g ^ J) - a • c ∉ TwistedCoboundaries ψ
-def OfS : Prop := LF → ClosedMatrixGroupDescendingChain → S2
 end ProPGrothendieck.MonodromyTensorLemmas.S

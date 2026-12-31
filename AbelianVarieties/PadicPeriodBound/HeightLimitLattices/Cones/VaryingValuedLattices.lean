@@ -83,25 +83,11 @@ theorem box_toFil (y z : ∀ p, Fil (L p)) :
   simp only [iInf_app, iSup_app]
   exact Fil.box_step (y p) (z p) a
 
-theorem smul_toFil (t : NNReal) (y : ∀ p, Fil (L p)) : toFil c (fun p => t • y p) = t • toFil c y := by
-  refine Fil.ext (funext fun b => funext fun p => ?_)
-  change (t • y p).step b = _
-  rcases eq_or_ne t 0 with rfl | hc
-  · rw [HCone.zero_smul, HCone.zero_smul, Fil.zero_step, Fil.zero_step]
-    split_ifs <;> rfl
-  · rw [Fil.smul_step hc, Fil.smul_step hc]; rfl
 theorem clip_toFiltration (a : NNReal) (y : ∀ p, Fil (L p)) : (toFil c y).clip a = toFil c fun p => (y p).clip a := by
   refine Fil.ext (funext fun b => funext fun p => ?_)
   change _ = ((y p).clip a).step b
   rw [Fil.step_clip_eq_ite, Fil.step_clip_eq_ite]
   split_ifs <;> rfl
-theorem zero_toFil : toFil c (fun p => (0 : Fil (L p))) = 0 := by
-  simpa using smul_toFil (c := c) 0 fun p => (0 : Fil (L p))
-theorem inner_toFiltration_eq_mul_sum (y z : ∀ p, Fil (L p)) : HCone.ip (toFil c y) (toFil c z) = c.1 * ∑ p, HCone.ip (y p) (z p) := by
-  simp only [HCone.ip, HCone.nrm]
-  rw [← zero_toFil, dist_toFil, dist_toFil, dist_toFil, ← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  ring
-theorem d1_eq (x y : FamD c P L) : ValLat.d1 x y = c.1 * ∑ p, ValLat.d1 (x p) (y p) := val_sub _ _
 end FamD
 
 end HeightLimitLattices

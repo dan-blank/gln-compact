@@ -13,8 +13,6 @@ section Exp
 
 variable [CharZero K]
 
-theorem ex1_eq (y : PowerSeries K) : ex1 y = AbsoluteGrothendieck.SenFunctionGaussPoints.U.S1.formalExp y := rfl
-
 theorem ex1_add {y z : PowerSeries K} (hy : constantCoeff y = 0) (hz : constantCoeff z = 0) :
     ex1 (y + z) = ex1 y * ex1 z :=
   AbsoluteGrothendieck.SenFunctionGaussPoints.U.Ty.cleanQuotient_lemma3 hy hz

@@ -111,10 +111,6 @@ theorem rootMonomialDecompositionAt_holds [CompleteSpace CC] (S : gaussFieldSett
   obtain ⟨w, hw⟩ := (hVeq c).mp hcV
   exact ⟨fun b => (w b : CC), fun b => (w b).2, hw⟩
 
-theorem rootMonomialDecomposition_holds : rootMonomialDecomposition.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact rootMonomialDecompositionAt_holds S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

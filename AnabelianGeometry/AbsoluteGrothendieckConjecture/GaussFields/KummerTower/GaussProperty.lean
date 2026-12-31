@@ -198,10 +198,6 @@ theorem gaussPropertyAllLevelsAt_thm (S : gaussFieldSetting p CC) : gaussPropert
     · rw [← hzero] at hAN ⊢
       exact le_antisymm hAN (norm_nonneg _)
 
-theorem gaussPropertyAllLevels_thm : gaussPropertyAllLevels.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact gaussPropertyAllLevelsAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

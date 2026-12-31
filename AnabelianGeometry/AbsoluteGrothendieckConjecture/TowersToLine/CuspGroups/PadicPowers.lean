@@ -89,7 +89,5 @@ theorem padicPowers_proof : PadicPowers p := by
     rw [h1, hh, w_npow hw hν] at this
     exact this
 
-theorem padicPowers_of_in (p : ℕ) [Fact p.Prime] (_h : In p) : PadicPowers p := padicPowers_proof
-
 end
 end AbsoluteGrothendieck.TowerFormsPoints.CU

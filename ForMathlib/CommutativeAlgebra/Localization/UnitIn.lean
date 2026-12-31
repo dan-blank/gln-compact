@@ -21,11 +21,6 @@ theorem inv_mem (hx : IsUnitIn A x) : x⁻¹ ∈ A := hx.2.2
 theorem inv (hx : IsUnitIn A x) : IsUnitIn A x⁻¹ :=
   ⟨inv_ne_zero hx.ne_zero, hx.inv_mem, by simpa using hx.mem⟩
 
-theorem valuation_eq_one (hx : IsUnitIn A x) {U : ValuationSubring F} (hU : (A : Set F) ⊆ U) :
-    U.valuation x = 1 := by
-  refine le_antisymm ((U.valuation_le_one_iff x).2 (hU hx.mem)) ?_
-  exact (U.valuation.one_le_val_iff hx.ne_zero).2 ((U.valuation_le_one_iff _).2 (hU hx.inv_mem))
-
 variable [SubmonoidClass S F]
 
 theorem one : IsUnitIn A (1 : F) := ⟨one_ne_zero, one_mem A, by simp⟩

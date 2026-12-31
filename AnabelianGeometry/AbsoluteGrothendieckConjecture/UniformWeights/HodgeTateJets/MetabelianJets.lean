@@ -176,35 +176,5 @@ theorem metabelianJets_openSubgroup : PassesToOpenSubgroups₂ p (cM p) := by
       fun v => congrArg f (h1 v)⟩) H2 hH2 h21
     fun σ hσ => M_stable p ρ1 σ (continuous_action_apply₃ p hA1 σ) N (fun u hu => (hK σ hσ u).2 hu) j
 
-theorem dif_snoc {F A : Type} [Group F] [AddCommGroup A] (l : List F) (v : F) (h : F → A) :
-    dif (l ++ [v]) h = dif l fun z => h (z * v) - h z := by
-  induction l generalizing h with
-  | nil => simp [dif]
-  | cons a l ih =>
-    simp only [List.cons_append, dif, ih]
-    congr 1
-    funext z
-    simp only [mul_assoc]
-    abel
-
-theorem ImpP_cJ_cM : ConditionImplies p (cJ p) (cM p) := by
-  intro H0 F _ _ _ _ _ _ ρ hH0 hA hJ N hNn hN j
-  obtain ⟨H2, hH2, h21, hK⟩ := ClosedSurfaceGroups.VertexGaloisAction.keeps_open p ρ hH0 hA _ hN
-  refine Spd_restrict_of_stable p ρ le_rfl ρ id (fun _ _ => rfl) _ (hJ N hN hNn (j + 1)) (metabelianJetFunctionals p N j)
-    (fun f hf => ⟨f, ⟨hf.1, fun l h1 h2 y => ?_⟩, fun _ => rfl⟩) H2 hH2 h21
-    fun σ hσ => M_stable p ρ σ (continuous_action_apply₃ p hA σ) N (fun u hu => (hK σ hσ u).2 hu) j
-  obtain ⟨l0, v, rfl⟩ : ∃ l0 v, l = l0 ++ [v] := by
-    rcases List.eq_nil_or_concat l with rfl | ⟨l0, v, rfl⟩
-    · simp at h2
-    · exact ⟨l0, v, by simp⟩
-  have hl : ∀ w ∈ l0, w ∈ N := fun w hw => h1 w (by simp [hw])
-  have hj : l0.length = j := by simpa using h2
-  have e := dif_fun_add₂ l0 (fun z => f (z * v * y) - f (z * y)) fun z => f (z * y) - f z
-  simp only [sub_add_sub_cancel, mul_assoc] at e
-  rw [hf.2.2.2 l0 hl hj, hf.2.2.2 l0 hl hj, add_zero] at e
-  rw [dif_snoc]
-  simp only [mul_assoc]
-  exact e.symm
-
 end
 end AbsoluteGrothendieck.UniformWeights.Jet

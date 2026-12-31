@@ -186,6 +186,4 @@ theorem zeroFreeDiscConjugatesMissPoint_of_discPointValues (h1 : H1) (h2 : H2) (
     exact (hK' e _ i' _ z' _ Ae kz' w (iS' w m)).trans_lt hk₁
 theorem of_nx (h : ZeroFreeDiscConjugatesMissPoint) : ZeroFreeDiscWithParameter := fun p _ X ζ O τ hζ cτ w₁ w₂ y₁ y₂ ξ O₁ le G₁ G₂ hξ =>
   let ⟨u, a, b, c, _, d⟩ := h p X ζ O τ hζ cτ w₁ w₂ y₁ y₂ ξ O₁ le G₁ G₂ hξ; ⟨u, a, b, c, d⟩
-theorem zeroFreeDiscWithParameter_of_discPointValues (h1 : H1) (h2 : H2) (h3 : H3) (h4 : H4) (g6 : G6) (g7 : G7) (rt : RadiiStatement) (rg : RemovingPoles) (sm : InertiaFieldSmooth) (pv : DiscPointValues) (wl : ZeroCountStableAndBoundedBelow) : ZeroFreeDiscWithParameter :=
-  of_nx (zeroFreeDiscConjugatesMissPoint_of_discPointValues h1 h2 h3 h4 g6 g7 rt rg sm pv wl)
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

@@ -29,7 +29,6 @@ theorem lower_property (e : Pm σ q w ν) (s) (h : s ≤ e.mo) : s ∈ Set.range
 theorem on_iff {p : Pu w σ R} : SupportedOnMonomials (Pm.mo : Pm σ q w ν → _) p ↔ p ∈ weightedDegreeSubgroup R (wt q w) ν := forall_congr' fun s => by rw [mem_range_monomialIndex_iff_weight_le, ← not_le, not_imp_comm]
 theorem on_mo {f : Pu w σ R → Pu w σ R} (h : ∀ p, weightedTotalDegree (wt q w) (f p) ≤ weightedTotalDegree (wt q w) p) (e : Pm σ q w ν) :
     SupportedOnMonomials (Pm.mo : Pm σ q w ν → _) (f (monomial e.mo 1)) := on_iff.2 (mem_weightedDegreeSubgroup.2 ((h _).trans ((mem_weightedDegreeSubgroup.1 (monomial_mem_weightedDegreeSubgroup _ _ _)).trans (weight_monomialIndex_le e))))
-theorem matP_eq (τ : Pu w σ R →ₐ[R] Pu w σ R) : matP q ν τ = cy Pm.mo (monomialCoefficientMap₂ R Pm.mo ∘ₗ τ.toLinearMap) := rfl
 theorem sum_pow_mul_digit_add_residue (d r : σ × Fin w → ℕ) : ∑ y, q ^ (y.2 : ℕ) * (q ^ (w - 1 - y.2) * d y + r y) = q ^ (w - 1) * ∑ y, d y + ∑ y, q ^ (y.2 : ℕ) * r y := by
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun y _ => by rw [← wt_mul (q := q) y, wt]; ring
@@ -90,7 +89,6 @@ variable (v j R) in
 abbrev digitShift₂ (d : c.LevelEntryIndex j × Fin (2 * k) → ℕ) := MumfordTateTateForms.AW.sh (v j).p.1 (2 * k) R (MumfordTateTateForms.AW.node (v j).p.1 (2 * k) (fun _ d => d) d)
 variable (v j R) in
 def jetL : Pu (2 * k) (c.LevelEntryIndex j) R →ₗ[R] (WindowMonomialIndex v).ι j → R := .pi fun s => lcoeff R (res s) ∘ₗ (digitShift₂ v j R (indexDigit s)).toLinearMap
-theorem jet_eq : jet v j R = cy Pm.mo (jetL v j R) := rfl
 theorem eq_of_digit_eq_of_res_eq {s s' : (WindowMonomialIndex v).ι j} (a : indexDigit s = indexDigit s') (b : res s = res s') : s = s' := Subtype.ext (funext fun y => Fin.ext
   ((Nat.div_add_mod _ _).symm.trans ((congrArg₂ (fun a b => pw v (2 * k - 1 - y.2) j * a + b) (congrFun a y) (DFunLike.congr_fun b y)).trans (Nat.div_add_mod _ _))))
 theorem res_lt (s : (WindowMonomialIndex v).ι j) (y) : res s y < pw v (2 * k - 1 - y.2) j := Nat.mod_lt _ (pow_pos (v j).p.2.pos _)

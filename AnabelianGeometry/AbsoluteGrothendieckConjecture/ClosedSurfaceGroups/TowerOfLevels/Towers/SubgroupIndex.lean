@@ -8,42 +8,6 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem tw_act_one {X : Ctx p} {A : Arith X.toBase} (T : Pre0 A) (v : X.F) (hv : v ∈ T.D)
-    (h : ∀ u, T.a v u = u) : v = 1 := by
-  have hE : SemidirectProduct.inl v ∈ T.E := hv
-  have h1 : T.act ⟨_, hE⟩ = T.act 1 := by
-    ext u
-    have := h u
-    simp only [Pre0.a, dif_pos hE] at this
-    simpa using this
-  have h2 := congrArg Subtype.val (T.faith h1)
-  simp only [OneMemClass.coe_one] at h2
-  exact SemidirectProduct.inl_injective (by simpa using h2)
-
-theorem tw_free {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A)
-    (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) (hT : Φ.IsGeneratedWithMatrixAction T f) (hP : Φ.MapsGeneratorsToChain a T f τ) :
-    Free Φ (fun l j => τ (f l j)) := by
-  intro v hv hfix
-  obtain ⟨hD, hu⟩ := hT.2.2.2.2.2 v hv τ τ hP.1 hP.1 hfix
-  exact tw_act_one T v hD fun u => τ.injective (hu u).symm
-
-open Classical in
-theorem exists_isQ {X : Ctx p} {A : Arith X.toBase} (Φ : Fam A) (T : Pre0 A) (τ : T.KK →+* Φ.C 0) :
-    ∃ q, Φ.IsLiftSelection T τ q :=
-  ⟨fun σ => if h : ∃ d, Φ.Cov T τ σ d then h.choose else 1, fun σ h => by
-    simp only [dif_pos h]; exact h.choose_spec⟩
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-end
-
-section
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower Filter Topology Matrix
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-
 variable {X : Ctx p} {A : Arith X.toBase}
 
 theorem tw_a_mem {T : Pre0 A} {d : X.F} (hd : d ∈ T.D) (u : T.KK) :
@@ -128,73 +92,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X.toBase}
 
-theorem tw_fix_fin (T : Pre0 A) (S : Set T.KK) (hS : S.Finite) :
-    ∃ (N : Subgroup X.F) (U : Subgroup (padicAbsGaloisGroup p)), IsOpen (N : Set X.F) ∧ IsOpen (U : Set (padicAbsGaloisGroup p)) ∧
-      ∀ e : T.E, (e : ArithSemidirectProduct A).left ∈ N → gl (e : ArithSemidirectProduct A) ∈ U → ∀ z ∈ S, T.act e z = z := by
-  induction S, hS using Set.Finite.induction_on with
-  | empty => exact ⟨⊤, ⊤, by simp, by simp, fun _ _ _ z hz => hz.elim⟩
-  | @insert z S _ _ ih =>
-    obtain ⟨N, U, hN, hU, h⟩ := ih
-    obtain ⟨N', U', hN', hU', h'⟩ := T.cont z
-    refine ⟨N ⊓ N', U ⊓ U', hN.inter hN', hU.inter hU', fun e h1 h2 w hw => ?_⟩
-    rcases hw with rfl | hw
-    · exact h' e h1.2 h2.2
-    · exact h e h1.1 h2.1 w hw
-
-theorem tw_fix_place (hI : In p) (T : Pre0 A) (O : Place (Qb p) T.KK) :
-    ∃ (N : Subgroup X.F) (U : Subgroup (padicAbsGaloisGroup p)), IsOpen (N : Set X.F) ∧ IsOpen (U : Set (padicAbsGaloisGroup p)) ∧
-      ∀ e : T.E, (e : ArithSemidirectProduct A).left ∈ N → gl (e : ArithSemidirectProduct A) ∈ U → ∀ z ∈ T.M ⊤, z ∈ O.1 ↔ T.act e z ∈ O.1 := by
-  classical
-  have hg := hI.gal X A T ⊤ (by simp)
-  have := hg.1
-  obtain ⟨t, htM, ht0, htv, -⟩ := (hg.2.2.2.2.2.1 O).1
-  have hs : t⁻¹ ∉ O.1 := fun h => by
-    have h1 := (O.1.valuation_le_one_iff _).2 h
-    rw [map_inv₀, inv_le_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0))] at h1
-    exact absurd htv (not_lt.2 h1)
-  let t' : T.M ⊤ := ⟨t, htM⟩
-  have ht' : t' ≠ 0 := fun h => ht0 (congrArg Subtype.val h)
-  have hfin := AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂.geo_fin_small (k := Qb p) (G := T.M ⊤)
-    (fun _ hp hirr => finite_liesOver_thm (F := T.M ⊤) hp hirr) (finite_liesOverInfty_thm (F := T.M ⊤)) t' ht'
-  let sep : Place (Qb p) (T.M ⊤) → T.KK := fun b =>
-    if h : ∃ z : T.M ⊤, ¬ ((z : T.KK) ∈ O.1 ↔ z ∈ b.1) then (h.choose : T.M ⊤) else 0
-  obtain ⟨N, U, hN, hU, h⟩ := tw_fix_fin T (insert t (sep '' _)) ((hfin.image sep).insert t)
-  refine ⟨N, U, hN, hU, fun e h1 h2 => ?_⟩
-  have het : T.act e t = t := h e h1 h2 t (Or.inl rfl)
-  let V : ValuationSubring (T.M ⊤) := O.1.comap ((T.act e).toRingHom.comp (algebraMap (T.M ⊤) T.KK))
-  have hV : ∀ z : T.M ⊤, z ∈ V ↔ T.act e z ∈ O.1 := fun z => Iff.rfl
-  have hVt : t'⁻¹ ∉ V := by
-    rw [hV]
-    change T.act e t⁻¹ ∉ O.1
-    rw [map_inv₀, het]; exact hs
-  let b : Place (Qb p) (T.M ⊤) := ⟨V, fun c => by
-    rw [hV]
-    change T.act e (algebraMap (Qb p) T.KK c) ∈ O.1
-    rw [T.semi]; exact O.2.1 _, fun h => hVt (h ▸ trivial)⟩
-  have hb : b.1.valuation t' < 1 := by
-    refine not_le.1 fun h1 => hVt ((V.valuation_le_one_iff _).1 ?_)
-    rw [map_inv₀]; exact inv_le_one_of_one_le₀ h1
-  by_contra hn
-  have hex : ∃ z : T.M ⊤, ¬ ((z : T.KK) ∈ O.1 ↔ z ∈ b.1) := by
-    by_contra hx
-    exact hn fun z hz => not_not.1 fun h' => hx ⟨⟨z, hz⟩, h'⟩
-  have h3 := h e h1 h2 (sep b) (Or.inr ⟨b, hb, rfl⟩)
-  simp only [sep, dif_pos hex] at h3
-  exact hex.choose_spec (by rw [show (hex.choose ∈ b.1) = (T.act e hex.choose ∈ O.1) from rfl, h3])
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-end
-
-section
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower Filter Topology Matrix
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-
-variable {X : Ctx p} {A : Arith X.toBase}
-
 def congruenceKernelSubgroup (V : Subgroup X.F) {h : ℕ} (P : X.F → Fin h → ℤ_[p]) (hP : ∀ i, IsHom p V fun v => P v i) (k : ℕ) :
     Subgroup X.F where
   carrier := {v | v ∈ V ∧ ∀ i, (p : ℤ_[p]) ^ k ∣ P v i}
@@ -241,30 +138,6 @@ variable {X : Ctx p} {A : Arith X.toBase}
 
 def semidirectConjHom (e : ArithSemidirectProduct A) : X.F →* X.F := (MulAut.conj e.left).toMonoidHom.comp (A.ρ1 e.right).toMonoidHom
 
-theorem inl_semidirectConjHom (e : ArithSemidirectProduct A) (v : X.F) :
-    (SemidirectProduct.inl (semidirectConjHom e v) : ArithSemidirectProduct A) = e * SemidirectProduct.inl v * e⁻¹ := by
-  ext1 <;> simp [semidirectConjHom, mul_assoc]
-
-theorem continuous_semidirectConjHom (e : ArithSemidirectProduct A) : Continuous (semidirectConjHom e) := by
-  have h : Continuous fun v : X.F => A.ρ1 e.right v := A.cont.comp (continuous_const.prodMk continuous_id)
-  exact (continuous_const.mul h).mul continuous_const
-
-theorem semidirectConjHom_semidirectConjHom_inv (e : ArithSemidirectProduct A) (v : X.F) : semidirectConjHom e (semidirectConjHom e⁻¹ v) = v :=
-  SemidirectProduct.inl_injective (φ := A.ρ1) (by rw [inl_semidirectConjHom, inl_semidirectConjHom]; group)
-
-theorem mv_semidirectConjHom_of_stabilises_place (T : Pre0 A) (O : Place (Qb p) T.KK) (e : T.E) (he : ∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1)
-    {d : X.F} (hd : T.MapsTowerPlaceTo d O O) : T.MapsTowerPlaceTo (semidirectConjHom (e : ArithSemidirectProduct A) d) O O := by
-  have hE : SemidirectProduct.inl d ∈ T.E := hd.1
-  have hD : semidirectConjHom (e : ArithSemidirectProduct A) d ∈ T.D := by
-    change SemidirectProduct.inl _ ∈ T.E
-    rw [inl_semidirectConjHom]; exact T.E.mul_mem (T.E.mul_mem e.2 hE) (T.E.inv_mem e.2)
-  refine ⟨hD, fun z => ?_⟩
-  have h1 : (⟨_, (hD : SemidirectProduct.inl _ ∈ T.E)⟩ : T.E) = e * ⟨_, hE⟩ * e⁻¹ := Subtype.ext (inl_semidirectConjHom _ _)
-  rw [tw_a_mem hD, h1, map_mul, map_mul]
-  change _ ↔ T.act e (T.act ⟨_, hE⟩ (T.act e⁻¹ z)) ∈ O.1
-  rw [← he, ← tw_a_mem hd.1, ← hd.2, he (T.act e⁻¹ z), map_inv]
-  simp
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
 end
@@ -277,25 +150,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X.toBase}
-
-theorem tw_alg (hYY : LimitPointProperties p) (hG : G0 X) {Φ : Fam A} {a : Φ.J 0} {T : Pre0 A}
-    {f : ∀ l, Φ.J l → T.KK} {τ : T.KK →+* Φ.C 0} (hT : Φ.IsGeneratedWithMatrixAction T f) (hP : Φ.MapsGeneratorsToChain a T f τ) :
-    isAlgebraicOverSubfield (Φ.z 0).G.FF (τ T.x) := by
-  obtain ⟨j, hj⟩ := hT.2.2.2.1
-  have h1 := ((hYY X A hG Φ a 0).2 _ (hP.2.2 0).1).2.2.2.2.2.1 j
-  rw [hj]; exact h1
-
-theorem tw_gal_ev (hI : In p) (hYY : LimitPointProperties p) (hG : G0 X) {Φ : Fam A} {a : Φ.J 0} {T : Pre0 A}
-    {f : ∀ l, Φ.J l → T.KK} {τ : T.KK →+* Φ.C 0} (hT : Φ.IsGeneratedWithMatrixAction T f) (hP : Φ.MapsGeneratorsToChain a T f τ)
-    {q : (Φ.z 0).G.De → X.F} (hq : Φ.IsLiftSelection T τ q) (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) :
-    (Φ.z 0).G.HoldsOnOpenGaussSubgroup fun σ => Φ.Cov T τ σ (q σ) ∧ q σ ∈ V := by
-  obtain ⟨q', S, hS, hq'⟩ :=
-    (hI.gal X A T V hV).2.2.2.2.2.2.2 _ (Φ.z 0).G τ hP.1 (tw_alg hYY hG hT hP)
-  refine ⟨S, hS, fun σ hσ => ?_⟩
-  obtain ⟨h1, h2⟩ := hq' σ hσ
-  have hc : Φ.Cov T τ σ (q' σ) := ⟨(Subgroup.mem_inf.1 h1).1, h2⟩
-  have hc' := hq σ ⟨_, hc⟩
-  exact ⟨hc', (tw_cov_uniq Φ T τ hc' hc) ▸ (Subgroup.mem_inf.1 h1).2⟩
 
 theorem nv_one₂ (hNL : LevelMatricesCocycle p) (Φ : Fam A) (l : ℕ) (y : Φ.J l → Φ.C 0) : Φ.nv l 1 y = y := by
   have h1 : Φ.N l (SemidirectProduct.inl 1) = 1 := (hNL X A Φ.toSc l).2.1 1 (Φ.V l).one_mem
@@ -328,75 +182,6 @@ theorem tw_chain_sig (hYY : LimitPointProperties p) (hNL : LevelMatricesCocycle 
   have h := hc.1 1 Φ.E0.one_mem T.KK (f m) τ (σ.1.toRingHom.comp τ) hP.1 (fun j => rfl) hS hsum
   rw [nv_one₂ hNL] at h
   exact h
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-end
-
-section
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower Filter Topology Matrix
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-
-theorem tw_Cusp (hI : In p) : CuspCondition p := by
-  intro X A hns T O
-  have hg := hI.gal X A T ⊤ (by simp)
-  obtain ⟨ν, ⟨hν, -⟩, -⟩ := (hg.2.2.2.2.2.1 O).2
-  have hst : ∀ e : T.E, (e : ArithSemidirectProduct A).right = 1 → (∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1) → (e : ArithSemidirectProduct A).left ∈ Cyc ν := by
-    intro e h1 h2
-    have he : SemidirectProduct.inl (e : ArithSemidirectProduct A).left = (e : ArithSemidirectProduct A) := by ext1 <;> simp [h1]
-    have hD : (e : ArithSemidirectProduct A).left ∈ T.D := by
-      change SemidirectProduct.inl _ ∈ T.E
-      rw [he]; exact e.2
-    refine (hν _).2 ⟨trivial, hD, fun z => ?_⟩
-    rw [tw_a_mem hD, show (⟨_, (hD : SemidirectProduct.inl _ ∈ T.E)⟩ : T.E) = e from Subtype.ext he]
-    exact h2 z
-  by_cases h1 : ν = 1
-  · intro e a b
-    have h2 := hst e a b
-    rw [h1] at h2
-    exact Subtype.ext (SemidirectProduct.ext (tw_cyc_one h2) a)
-  obtain ⟨-, c, hc, -, hmax⟩ := hI.gi X.F ⟨X.hyp.1.2.2.1, Or.inl X.hyp.1.2.2.2.1⟩ ν h1
-  have hνc : ν ∈ Cyc c := hc ▸ Subgroup.mem_centralizer_singleton_iff.2 rfl
-  have hm : MaxCyc c := ⟨fun h => h1 (tw_cyc_one (h ▸ hνc)), fun c' h => hmax c' (h hνc)⟩
-  have hle : ∀ e : T.E, (∀ z, z ∈ O.1 ↔ T.act e⁻¹ z ∈ O.1) → semidirectConjHom (e : ArithSemidirectProduct A) c ∈ Cyc c := fun e he => by
-    have h2 := (hν _).2 ⟨trivial, mv_semidirectConjHom_of_stabilises_place T O e⁻¹ he ((hν ν).1 (tw_cyc_self ν)).2⟩
-    have h3 := tw_cyc_map _ (continuous_semidirectConjHom (e : ArithSemidirectProduct A)) (tw_cyc_le hνc h2)
-    rw [Subgroup.coe_inv, semidirectConjHom_semidirectConjHom_inv] at h3
-    exact hmax _ h3 (tw_cyc_self _)
-  have hcu : c ∈ Cusp X.x := by
-    by_contra hn
-    obtain ⟨N, U, hN, hU, hfix⟩ := tw_fix_place hI T O
-    obtain ⟨U', hU', him⟩ := T.img N hN
-    refine hns c hm hn ⟨(U ⊓ U').comap (padicInertiaSubgroup p).subtype ⊓ X.H0,
-      ((hU.inter hU').preimage continuous_subtype_val).inter X.hyp.1.2.1, inf_le_right, fun σ hσ => ?_⟩
-    obtain ⟨e, he1, he2⟩ := him _ hσ.1.2
-    have h2 := hfix e he1 (by rw [gl, he2]; exact hσ.1.1)
-    let O' : Place (Qb p) T.KK := ⟨O.1.comap (T.act e).toRingHom, fun s => by
-      change T.act e _ ∈ O.1
-      rw [T.semi]; exact O.2.1 _, fun h => O.2.2 (top_unique fun z _ => by
-        have : (T.act e).symm z ∈ O.1.comap (T.act e).toRingHom := by rw [h]; exact ValuationSubring.mem_top _
-        simpa using this)⟩
-    obtain ⟨d, -, hd, hd'⟩ := (hg.2.2.2.2.2.2.1 O O').1 h2
-    let e' : T.E := e * ⟨_, (hd : SemidirectProduct.inl d ∈ T.E)⟩
-    have h3 : ∀ z, z ∈ O.1 ↔ T.act e' z ∈ O.1 := fun z => by
-      rw [hd', tw_a_mem hd, map_mul]; rfl
-    have h4 : ∀ z, z ∈ O.1 ↔ T.act e'⁻¹ z ∈ O.1 := fun z => by
-      rw [h3 (T.act e'⁻¹ z), map_inv]; simp
-    have h5 := hle e' h4
-    have h6 := tw_cyc_map _ (continuous_semidirectConjHom (e' : ArithSemidirectProduct A)) (hle e'⁻¹ (by rw [inv_inv]; exact h3))
-    rw [Subgroup.coe_inv, semidirectConjHom_semidirectConjHom_inv] at h6
-    have hρ : A.ρ1 (e' : ArithSemidirectProduct A).right = X.ρ σ := A.res σ _ (Eq.trans (by simp [e']) he2)
-    let θ : X.F →* X.F := (MulAut.conj (e' : ArithSemidirectProduct A).left⁻¹).toMonoidHom
-    have hθ : Continuous θ := (continuous_const.mul continuous_id).mul continuous_const
-    have h7 : θ (semidirectConjHom (e' : ArithSemidirectProduct A) c) = X.ρ σ c := by simp [θ, semidirectConjHom, hρ, mul_assoc]
-    have h8 := tw_cyc_map θ hθ h5
-    have h9 := tw_cyc_map θ hθ h6
-    rw [h7] at h8 h9
-    exact ⟨(e' : ArithSemidirectProduct A).left⁻¹, le_antisymm (tw_cyc_le h8) (tw_cyc_le h9)⟩
-  exact hcu.choose.elim0
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Tw

@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.CoverTower.TranscendentalCoordinate
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.AbelianCover.FieldActions
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.AbelianCover.LocalRestriction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPIsomorphisms.CurveTower.CuspPlaces
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPIsomorphisms.Assembly.Isomorphism
 
@@ -24,8 +24,6 @@ instance : IsScalarTower (Qb p) (RatFunc (Qb p)) (CoverFieldWithCoordinate π1 t
   rw [IsScalarTower.algebraMap_apply (RatFunc (Qb p)) (FieldWithCoordinate t) (CoverFieldWithCoordinate π1 t),
     ← IsScalarTower.algebraMap_apply (Qb p) (RatFunc (Qb p)) (FieldWithCoordinate t), ← IsScalarTower.algebraMap_apply]
 
-theorem algebraMap_X_coverFieldWithCoordinate : algebraMap (RatFunc (Qb p)) (CoverFieldWithCoordinate π1 t) RatFunc.X = algebraMap Mf (KernelFixedField₃ π1) t :=
-  congrArg (algebraMap (FieldWithCoordinate t) (CoverFieldWithCoordinate π1 t)) (algebraMap_X_fieldWithCoordinate t)
 end
 
 end

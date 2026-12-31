@@ -19,9 +19,6 @@ variable {ι : M →+* M'} {act : (k' ≃ₐ[k] k') →* RingAut M'}
 theorem constantAction_symm_apply (σ : k' ≃ₐ[k] k') (z : M') : (act σ).symm z = act σ⁻¹ z := by
   rw [map_inv]; rfl
 
-theorem constantAction_inv_apply_apply (σ : k' ≃ₐ[k] k') (z : M') : act σ⁻¹ (act σ z) = z := by
-  rw [← constantAction_symm_apply]; exact (act σ).symm_apply_apply z
-
 theorem constantAction_apply_inv_apply (σ : k' ≃ₐ[k] k') (z : M') : act σ (act σ⁻¹ z) = z := by
   rw [← constantAction_symm_apply]; exact (act σ).apply_symm_apply z
 

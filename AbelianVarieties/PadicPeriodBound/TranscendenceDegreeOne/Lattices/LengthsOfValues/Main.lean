@@ -125,6 +125,4 @@ theorem freePointLengthStatement_holds : FreePointLengthStatement := by
     exact Eq.trans_le (by rw [hJ]; ring) D₁
   · rintro _ ⟨v, rfl⟩
     exact ⟨G *ᵥ (o.π j z • v), by rw [mulVec_mulVec, hG, smul_mulVec, one_mulVec, smul_smul, ← map_mul, ← hz, map_pow]⟩
-theorem lengths_of_values_main : FreePointLengthStatement ∧ GeneralPointLengthStatement := ⟨freePointLengthStatement_holds, lengths_of_values_general_point⟩
-
 end TranscendenceDegreeOne.E

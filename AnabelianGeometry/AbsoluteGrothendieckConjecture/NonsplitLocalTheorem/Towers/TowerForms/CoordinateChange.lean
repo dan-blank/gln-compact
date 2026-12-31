@@ -153,8 +153,6 @@ theorem continuous_kernelConjEquiv_symm₃ (f : GroupCrossedProduct A) : Continu
   exact (continuous_arith_action_apply A _).comp
     ((continuous_const.mul ((continuous_const.mul continuous_id).mul continuous_const)).mul continuous_const)
 
-theorem crossedProduct_conj_right₃ (f e : GroupCrossedProduct A) : (f * e * f⁻¹).right = f.right * e.right * f.right⁻¹ := by simp
-
 theorem crossedProduct_conj_left₃ (f e : GroupCrossedProduct A) :
     (f * e * f⁻¹).left = omK A f e.left * (f * CrossedProductTowers.GroupCrossedProduct.inr e.right * f⁻¹).left := by
   have h : f * e * f⁻¹ = (f * CrossedProductTowers.GroupCrossedProduct.inl e.left * f⁻¹) * (f * CrossedProductTowers.GroupCrossedProduct.inr e.right * f⁻¹) := by
@@ -172,15 +170,6 @@ theorem om_openSubgroupNhds (S : Set A.G1) (hS : IsOpen S) (h1 : (1 : A.G1) ∈ 
   refine ⟨E.fixingSubgroup, E.fixingSubgroup_isOpen, fun u hu => ?_⟩
   obtain ⟨u0, hu0, he⟩ := hsub hu
   rwa [Subtype.ext he] at hu0
-
-theorem exists_open_subgroup_mul_action_inv_mem₂ (y : X.F) (N : Subgroup X.F) (hN : IsOpen (N : Set X.F)) :
-    ∃ W : Subgroup (padicAbsGaloisGroup p), IsOpen (W : Set (padicAbsGaloisGroup p)) ∧
-      ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ W → y * A.ρ1 u y⁻¹ ∈ N := by
-  refine om_openSubgroupNhds A {u | y * A.ρ1 u y⁻¹ ∈ N} ?_ ?_
-  · exact hN.preimage (continuous_const.mul (A.cont.comp (continuous_id.prodMk continuous_const)))
-  · show y * A.ρ1 1 y⁻¹ ∈ N
-    rw [A.ρ_one, MulAut.one_apply, mul_inv_cancel]
-    exact N.one_mem
 
 theorem om_openSubgroupConj (f : GroupCrossedProduct A) (N : Subgroup X.F) (hN : IsOpen (N : Set X.F)) :
     ∃ W : Subgroup (padicAbsGaloisGroup p), IsOpen (W : Set (padicAbsGaloisGroup p)) ∧

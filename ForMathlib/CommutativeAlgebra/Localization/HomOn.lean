@@ -51,20 +51,11 @@ theorem map_sum {I : Finset ι} {u : ι → K} (hu : ∀ i ∈ I, u i ∈ A) :
   simpa only [toRingHom_apply, AddSubmonoidClass.coe_finsetSum] using
     _root_.map_sum h.toRingHom (fun i : I ↦ ⟨u i, hu i i.2⟩) Finset.univ
 
-theorem map_sum_mul [Fintype ι] {u v : ι → K} (hu : ∀ i, u i ∈ A) (hv : ∀ i, v i ∈ A) :
-    z (∑ i, u i * v i) = ∑ i, z (u i) * z (v i) := by
-  simp only [h.map_sum fun i _ ↦ mul_mem (hu i) (hv i), h.map_mul (hu _) (hv _)]
-
 theorem map_det [Fintype ι] [DecidableEq ι] {M : Matrix ι ι K} (hM : ∀ i j, M i j ∈ A) :
     z M.det = (M.map z).det := by
   let N : Matrix ι ι A := .of fun i j ↦ ⟨M i j, hM i j⟩
   calc z M.det = z (N.det : A) := congrArg z ((SubringClass.subtype A).map_det N).symm
     _ = (M.map z).det := h.toRingHom.map_det N
-
-theorem map_eval₂ {φ : R →+* K} {ψ : R →+* F} (mem : ∀ c, φ c ∈ A) (eq : ∀ c, z (φ c) = ψ c)
-    (hf : f ∈ A) (P : Polynomial R) : z (P.eval₂ φ f) = P.eval₂ ψ (z f) := by
-  simp [Polynomial.eval₂_eq_sum_range, h.map_sum fun i _ ↦ mul_mem (mem (P.coeff i)) (pow_mem hf i),
-    h.map_mul (mem _) (pow_mem hf _), h.map_pow hf, eq]
 
 theorem isAlgHomOn_int [Algebra ℤ K] [Algebra ℤ F] : IsAlgHomOn ℤ z A where
   __ := h
@@ -157,9 +148,6 @@ theorem map_sum_smul {I : Finset ι} (c : ι → R) {u : ι → K} (hu : ∀ i �
   exact Finset.sum_congr rfl fun i hi ↦ h.map_smul (c i) (hu i hi)
 
 open MvPolynomial
-
-theorem aeval_mem {u : ι → K} (hu : ∀ i, u i ∈ A) (P : MvPolynomial ι R) : aeval u P ∈ A :=
-  eval₂_mem (fun _ _ ↦ h.algebraMap_mem _) hu
 
 theorem map_aeval {u : ι → K} (hu : ∀ i, u i ∈ A) (P : MvPolynomial ι R) :
     z (aeval u P) = aeval (fun i ↦ z (u i)) P := by

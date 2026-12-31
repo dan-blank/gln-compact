@@ -26,16 +26,6 @@ theorem inv_mem {u : (Op L)ˣ} (h : F u.1.graph) : F u⁻¹.1.graph := by rw [Op
 variable [Complete L] (rich : k.Rich) (le : k ≤ F) (s : k.Swaps F)
 include rich le
 
-theorem hasSpectators : Hall.HasSpectators (localRing F E) := fun μ _ _ _ ι _ b => by
-  have := rich_lin_of_rich rich
-  obtain ⟨e, mul, sum⟩ := Rich.exists_matrix_units k.lin μ
-  obtain ⟨S, c, o⟩ := exists_on_family fun i => (b i).1.graph
-  obtain ⟨g, l⟩ := Hall.exists_smul_off (fun i j => Op.mapHom k.incl.toHom (e i j)) c
-  let ρ : Op k.lin →+* localRing F E := ((MulSemiringAction.toRingHom _ _ g).comp (Op.mapHom k.incl.toHom)).codRestrict _ fun x =>
-    const_mem le (by simpa using k.perm_mem g (by simp : k (k.incl x.graph)))
-  have u := Hall.IsUnits.map ⟨mul, sum⟩ ρ
-  exact ⟨_, u.mul, u.sum, fun i j a => Subtype.ext (Op.tensor ⟨S, Op.lies_iff.2 (o a), (l.apply i).apply j⟩).1⟩
-
 include s
 
 theorem exists_const (m : F x.graph) : ∃ q : Op L, k q.graph ∧ ∃ z ∈ localRing F E, (q - x) * z = 1 := by
@@ -44,13 +34,6 @@ theorem exists_const (m : F x.graph) : ∃ q : Op L, k q.graph ∧ ∃ z ∈ loc
     congrFun ((t (.generic k)).le (x := Sum.elim (fun _ => v ()) fun _ => x (v ()))
       ⟨mem_graph.2 rfl, mem_graph.2 (sub_eq_zero.1 (Op.mem_ker.1 m))⟩) (.inl ())
   exact ⟨q, c, ↑u.unit⁻¹, mem_localRing.2 ⟨inv_mem ((opsOf F.toClass).sub_mem (le c) m), fun p _ => inverse_mem (p.has c) u.mul_val_inv (t p)⟩, u.mul_val_inv⟩
-
-theorem localises (all : ∀ x : Op L, F x.graph) : Localises ((IsUnit.submonoid (Op L)).comap (localRing F E).subtype) (localRing F E).subtype := by
-  refine ⟨fun _ m => m, fun x => ?_, fun e => ⟨1, one_mem _, by rw [Subtype.ext e]⟩⟩
-  obtain ⟨q, c, z, m, e⟩ := exists_const (E := E) rich le s (all x)
-  have u := isUnit_of_mul (e ▸ isUnit_one)
-  exact ⟨⟨z, m⟩, (u.unit.isUnit_units_mul z).1 (e ▸ isUnit_one), ⟨q * z - 1, sub_mem (mul_mem (const_mem le c) m) (one_mem _)⟩,
-    show x * z = q * z - 1 by rw [← e]; noncomm_ring⟩
 
 theorem isLocal {y : localRing F E} (central : ∀ a, Commute y a) (unit : IsUnit y.1) : IsLocal y := by
   have u {d e : localRing F E} {n} (h : d * e = y ^ n) : IsUnit d.1 := isUnit_of_mul (y := e.1) (by rw [← Subring.coe_mul, h]; exact unit.pow n)
@@ -61,16 +44,6 @@ theorem isLocal {y : localRing F E} (central : ∀ a, Commute y a) (unit : IsUni
   refine ⟨⟨q, const_mem le c⟩, ⟨z, m⟩, Subtype.ext ?_⟩
   simpa [← mul_assoc, mul_add, add_comm] using congrArg (f.1 * ·) e.symm
 
-theorem isFirm {Λ : Type} [Ring Λ] {𝔹 : Flat.Band Λ} {j : Λ →+* localRing F E} (l : Localises 𝔹.G j) (unit : IsUnit (j 𝔹.y).1) : 𝔹.IsFirm :=
-  l.isFirm (isLocal rich le s (l.central 𝔹.central) unit)
-
 end
-
-def Point.ofPlace {L : Lin} [World L] [Sheaves L] [Places L] {k : SubField L} (h : k.toClass ≤ Neutral) (v : L.Place) : Point k :=
-  ⟨Places.Fib v, Places.val v, Places.val_perm v, fun f _ m => Places.val_map v f (h m)⟩
-
-theorem isFirm_places {L : Lin} [World L] [Sheaves L] [Places L] {k F : SubField L} (h : k.toClass ≤ Neutral) (pack : k.HasPackings) (le : k ≤ F) (s : k.Swaps F)
-    (E : Set L.Place) {y : localRing F (Point.ofPlace h '' E)} (central : ∀ a, Commute y a) (unit : IsUnit y.1) (Z) :
-    Flat.Band.IsFirm ⟨y, central, IsUnit.submonoid _, Z⟩ := isFirm ⟨pack, s.mono le_rfl le⟩ le s .self unit
 
 end FormsAsCovers.Bound.Base

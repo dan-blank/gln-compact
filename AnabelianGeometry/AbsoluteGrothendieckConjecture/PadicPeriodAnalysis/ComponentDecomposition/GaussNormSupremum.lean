@@ -1,6 +1,5 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.ComponentDecomposition.Statement
 
 namespace AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition
 
@@ -202,14 +201,6 @@ theorem norm_mvPolynomial_coeff_mul_prod_le_of_eval_le
         = ‖MvPolynomial.coeff (Finsupp.tail I) (Q.coeff (I 0))‖ *
           (∏ i : Fin g, ‖c i.succ‖ ^ I i.succ) * ‖c 0‖ ^ I 0 := by ring
       _ ≤ M := hIH
-
-theorem polydiscSupEqGaussNorm_thm : polydiscSupEqGaussNorm := by
-  intro C _ _ Φ _ _ _ hres g P r hr M hM I
-  choose c hc0 hcr using hr
-  have h := norm_mvPolynomial_coeff_mul_prod_le_of_eval_le hres g P c hc0 M (by
-    intro y hy; exact hM y fun i => (hy i).trans (hcr i).le) I
-  rw [Finsupp.prod_fintype I _ (by simp)]
-  simpa [hcr] using h
 
 end Multi
 

@@ -73,10 +73,4 @@ theorem eq_sup_inf_fixed_of_stable {N : Type} [Field N] (L c E : Subfield N) (Γ
 
 theorem subfieldGaloisDescent_holds : SubfieldGaloisDescent := fun _ _ _ L c E Γ s hs ht hc _ hL hE => eq_sup_inf_fixed_of_stable L c E Γ s hs ht hc hL hE
 
-theorem subfieldGaloisDescent_example_rat : ∃ (L c E : Subfield ℚ) (Γ : Set (RingAut ℚ)) (s : Finset ℚ), (s : Set ℚ) ⊆ L ∧
-    c ⊔ Subfield.closure s = ⊤ ∧ c ≤ E ∧ FiniteDimensional E ℚ ∧ (∀ z, z ∈ L ↔ ∀ γ ∈ Γ, γ z = z) ∧
-    ∀ γ ∈ Γ, ∀ z ∈ E, γ z ∈ E :=
-  ⟨⊤, ⊤, ⊤, {1}, {1}, fun _ _ => trivial, top_sup_eq _, le_rfl,
-    Module.Finite.of_surjective (Algebra.linearMap (⊤ : Subfield ℚ) ℚ) fun x => ⟨⟨x, trivial⟩, rfl⟩,
-    fun z => ⟨fun _ γ h => by rw [h]; rfl, fun _ => trivial⟩, fun _ _ _ _ => trivial⟩
 end ProPGrothendieck

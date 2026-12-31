@@ -105,11 +105,6 @@ theorem isOneVarSeriesOfOrder_binomialPower_sub_one {h : ℕ} (i0 : Fin h) (a : 
   · rw [hc, Finsupp.single_eq_same, if_pos rfl, Ring.choose_one_right,
       if_neg (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
 
-theorem multiIndexTotalDegree_single₂ {h : ℕ} (i0 : Fin h) (m : ℕ) : multiIndexTotalDegree (Finsupp.single i0 m) = m := by
-  classical
-  rw [multiIndexTotalDegree_eq_sum]
-  simp [Finsupp.single_apply]
-
 theorem torsionIdentityTheorem_holds : torsionIdentityTheorem p := by
   classical
   intro h g hg

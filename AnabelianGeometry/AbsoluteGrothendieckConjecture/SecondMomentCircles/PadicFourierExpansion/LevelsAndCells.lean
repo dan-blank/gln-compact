@@ -95,9 +95,6 @@ theorem d_mem_cell_lift {ι : Type} {n : ℕ} (a : ι → ZMod (p ^ n)) (x : Lat
   rw [← InvPrimePow₂, d_norm_sub_le_iff, d_toZModPow_lift]
   rfl
 
-theorem d_mem_cell_iff {ι : Type} (n : ℕ) (a x : Lat p ι) :
-    x ∈ cell p n a ↔ ∀ i, ‖x i - a i‖ ≤ InvPrimePow₂ p n := Iff.rfl
-
 theorem d_cell_clopen {ι : Type} [Finite ι] (n : ℕ) (a : Lat p ι) : IsClopen (cell p n a) := by
   have : cell p n a = ⋂ i, (fun x : Lat p ι => x i) ⁻¹' Metric.closedBall (a i) (InvPrimePow₂ p n) := by
     ext x

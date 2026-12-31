@@ -12,8 +12,6 @@ def IsHomTrivialGaloisPair (s : X.Au) (κ : MulAut Q) : Prop := A.IsCompatibleAu
 variable (u : (Q → ℂ_[p]) → P → ℂ_[p])
 def IsInjectiveLinearOnHoms : Prop := (∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 (u l) ∧ (u l = 0 → l = 0) ∧ ∀ (a : ℂ_[p]) m, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 m → u (a • l + m) = a • u l + u m) ∧
   HoldsNearIdentity₃ X fun s => ∀ μ κ, A₀.IsCompatibleAutomorphismPair s μ → A.IsCompatibleAutomorphismPair s κ → ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → u (l ∘ κ) = u l ∘ μ ∧ u (X.res s • l) = X.res s • u l
-def LiftsToFormalCocycles : Prop := ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → ∃ β : (Q → ℂ_[p]⟦X⟧) →ₗ[ℂ_[p]⟦X⟧] P → ℂ_[p]⟦X⟧, (∀ c, IsFormalCocycle l c → IsFormalCocycle (u l) (β c) ∧ (fun a => coeff 0 (β c a)) = u fun a => coeff 0 (c a)) ∧ β (ex ∘ l - 1) = ex ∘ u l - 1 ∧
-  HoldsNearIdentity₃ X fun s => ∀ μ κ, A₀.IsCompatibleAutomorphismPair s μ → A.IsCompatibleAutomorphismPair s κ → IsTrivialOnHoms p ⊤ μ → ∃ e : ℂ_[p], ∀ c, IsFormalCocycle l c → ∃ b : ℂ_[p]⟦X⟧, β (c ∘ κ) = ex e • β c ∘ μ + b • (ex ∘ u l - 1)
 def Cu.KillsWeightOneKernel (ψ : CharacterSpace₂ p (⊤ : Subgroup Q)) : Prop := ∀ a ∈ CommonHomKernel ⊤ {l | A.HasWeight₂ ⊤ 1 l}, ψ.1 a = 1
 def Cu.HasCommonWeightOneKernel (l : Q → ℂ_[p]) : Prop := IsBoundedHom ⊤ l ∧ ∀ a, l a = 0 ↔ a ∈ CommonHomKernel ⊤ {l | A.HasWeight₂ ⊤ 1 l}
 def Cu.ActsByScalarsOnSubdisc (n : MulAut Q) : Prop := ∀ ψ, A.KillsWeightOneKernel ψ → ∃ a : ℂ_[p], ∀ c, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ.1 c → CharacterCochainCondition ⊤ ψ.1 (c ∘ n - a • c)
@@ -26,8 +24,6 @@ def Cu.HasEigenrowBasis {h r : ℕ} (x : Ix h → Q) (i : Ix h) (e : Fin r → I
 def Q2' (l : Q → ℂ_[p]) (z : Fin 2 → A₀.P) (z' : Fin 2 → A.P) : Prop := ∃ a b, HoldsNearIdentity₃ X fun s => ∀ g g' : Fin 2 → X.Au, (∀ j, g j ∈ A₀.J ∧ s • (z j).1 = g j • (z j).1 ∧ g' j ∈ A.J ∧ s • (z' j).1 = g' j • (z' j).1) →
   u l (A₀.π (g 0)) - l (A.π (g' 0)) - u l (A₀.π (g 1)) + l (A.π (g' 1)) = zC p (X.χ s) * X.res s • (l a + u l b) - (l a + u l b)
 def IsParallelPair (z : A₀.P) (z' : A.P) : Prop := ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → (A₀.bz 1 (u l) z = 0 ↔ A.bz 1 l z' = 0)
-def L2 (R : (Fin 2 → A₀.P) → (Fin 2 → A.P) → Prop) : Prop := ∃ (l : Q → ℂ_[p]) (m : ℕ) (V : Fin m → A.P) (G : X.Ω), A.StableLineWithZeros ⊤ l V ∧ A.HasCommonWeightOneKernel l ∧ IsBoundedHom ⊤ (u l) ∧ A₀.Lw ⊤ G ∧ (∀ W, A₀.IsRegularAtPlace ⊤ G W) ∧ (∀ W, A₀.bz 1 (u l) W = X.ev W G) ∧
-  ∀ (z : Fin 2 → A₀.P) (j : Fin 2 → Fin m), j 0 ≠ j 1 → (∀ k, X.ev (z k) G = 0) → Q2' A₀ A u l z (V ∘ j) → R z (V ∘ j)
 def NoBasePointOverMarkedValues : Prop := ∀ W, ∃ l G, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l ∧ A₀.Lw ⊤ G ∧ A₀.IsRegularAtPlace ⊤ G W ∧ ∀ V, A₀.bz 1 (u l) V = X.ev V G
 def ScalarOnFormsNearOne : Prop := HoldsNearIdentity₃ X fun s => ∀ κ, A.IsCompatibleAutomorphismPair s κ → ∃ μ : ℂ_[p], ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → A.bz 1 (l ∘ κ) = μ • A.bz 1 l
 end
@@ -41,15 +37,10 @@ def GenericZerosParallelPair : Prop := ForAllClosedCurveFields fun p _ X => ∀ 
   ∃ F : Set (MvPolynomial (Fin n) (Qb p)), F.Countable ∧ 0 ∉ F ∧ ∀ a : Fin n → Qb p, (∀ f ∈ F, MvPolynomial.eval a f ≠ 0) → ∀ (V : Fin 4 → X.ValuationRings) (y : Fin 4 → Fin n → X.Ω),
     (∀ k, IsPlaceTrivialOnConstants ℚ_[p] (V k) ∧ (y k = g ∨ y k = G) ∧ (∀ i, y k i ∈ V k) ∧ ∑ i, a i * X.ev (V k) (y k i) = 0) → (fun i => X.ev (V 0) (y 0 i)) ∈ Submodule.span (Qb p) (Set.range fun (k : Fin 3) i => X.ev (V k.succ) (y k.succ i)) →
       ∃ (k : Fin 3) (c : Qb p), ∀ i, X.ev (V 0) (y 0 i) = c * X.ev (V k.succ) (y k.succ i)
-def LA : Prop := A2' fun _ _ _ _ _ A₀ A u _ _ => NoBasePointOverMarkedValues A₀ u → ∀ S ∈ A₀.𝓩, L2 A₀ A u fun z z' => ∃ k, z k ∈ S ∧ IsParallelPair A₀ A u (z k) (z' 0)
-def LB' : Prop := A2' fun _ _ X Y₀ Y A₀ A u _ _ => NoBasePointOverMarkedValues A₀ u → ∀ (ψ : Y₀.Q →* Y.Q) (A₁ : Cu X Y.Q) θ (ρ : A₀.P → _), A₁.IsComposedWith A₀ ψ → A₁.Im A θ → (∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → ∀ᶠ V in A₀.𝓩, A₀.bz 1 (u l) V = ρ V * A₀.bz 1 (l ∘ ψ) V) →
-  (∃ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l ∧ A₀.bz 1 (u l - l ∘ ψ) ≠ 0) → L2 A₀ A u fun z z' => IsParallelPair A₀ A u (z 1) (z' 0)
 def NonhyperellipticGenusSixCondition : Prop := A1' fun _ _ _ _ A h _ => A.NonhyperellipticSeparation → 6 ≤ h → CurveLayerCondition A ⊤
 def R9 : Prop := A1' fun _ _ _ _ A h x => ∀ r i (e : Fin r → Ix h) l m (V : Fin m → A.P), EnumeratesComplementOfPair₂ i e → A.StableLineWithZeros ⊤ l V → l (x i) ≠ 0 → ∃ k : Fin r → Fin m, k.Injective ∧ A.HasEigenrowBasis x i e l (V ∘ k)
 def B9 : Prop := A1' fun p _ X _ A _ _ => ∀ G ψ c (z : ℂ_[p]), A.Lw ⊤ G → (∀ W, A.IsRegularAtPlace ⊤ G W) → z ≠ 0 → NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ψ c → (∀ V, A.bz ψ (ψ - 1) V = z * X.ev V G) →
   (∀ V : A.P, ∃ ρ b, ∃ M : ℝ, A.LayerPlaceCondition ⊤ V ρ b ∧ ∀ W, A.IsNearbyPlace V ρ b W → ‖A.bz ψ c W‖ ≤ M * ‖X.ev W G‖) → CharacterCochainCondition ⊤ ψ c
-def JetStatement : Prop := A1' fun _ _ X _ A h x => ∀ r i (e : Fin r → Ix h) l G, EnumeratesComplementOfPair₂ i e → IsBoundedHom ⊤ l → A.HasWeight₂ ⊤ 1 l → l (x i) ≠ 0 → A.Lw ⊤ G → (∀ W, A.IsRegularAtPlace ⊤ G W) → (∀ W, A.bz 1 l W = X.ev W G) →
-  ∃ V : Fin r → A.P, (∀ j, X.ev (V j) G = 0) ∧ A.HasEigenrowBasis x i e l V
 def SubdiscAnalyticVanishing : Prop := A1' fun p _ _ _ A _ _ => ∀ φ ∈ AnalyticFunctionAlgebra₂ p ⊤, (∀ l ζ, A.HasCommonWeightOneKernel l → Tr ζ → A.KillsWeightOneKernel ζ → IsGermAt l ζ φ 0 → ∀ ψ, A.KillsWeightOneKernel ψ → φ ψ = 0) ∧ ((∀ ζ, Tr ζ → A.KillsWeightOneKernel ζ → φ ζ = 0) → ∀ ψ, A.KillsWeightOneKernel ψ → φ ψ = 0) ∧ ∃ l, A.HasCommonWeightOneKernel l
 def SubdiscAutomorphismSubgroup : Prop := A1' fun p _ _ Y A h x => CurveLayerCondition A ⊤ → ∀ r i (e : Fin r → Ix h) (N : Subgroup (MulAut Y.Q)), EnumeratesComplementOfPair₂ i e → (∃ ψ, A.KillsWeightOneKernel ψ ∧ ψ.1 (x i) ≠ 1) → (∀ n ∈ N, IsTrivialOnHoms p ⊤ n) → A.AutomorphismSubgroupCondition₂ ⊤ N → (∀ n ∈ N, A.ActsByScalarsOnSubdisc n) ∨ A.HoldsGenericallyOnSubdisc (MatricesSpanTop ⊤ x i e N)
 def NonscalarActionConsequence : Prop := A2' fun _ _ X _ _ A₀ A _ h x => ¬ ScalarActionNearOne A₀ A → ∀ r i (e : Fin r → Ix h) (S : Set X.Ω), EnumeratesComplementOfPair₂ i e → S.Finite → (∃ ψ, A.KillsWeightOneKernel ψ ∧ ψ.1 (x i) ≠ 1) → A.HoldsGenericallyOnSubdisc (HasBigImageAt ⊤ x i e {κ | ∃ s ∈ X.PointwiseFixingSubgroup S, IsHomTrivialGaloisPair A₀ A s κ})
@@ -63,15 +54,6 @@ def F9 : Prop := A1' fun p _ X Y A h _ => A.NonhyperellipticSeparation → 6 ≤
 def TwistedCanonicalSystemsSameRatios : Prop := A1' fun p _ _ _ A h _ => A.NonhyperellipticSeparation → 6 ≤ h → ∀ (ζ ξ : CharacterSpace₂ p ⊤) (R : _ → _ → Prop), IsNontrivialFiniteOrder ζ → IsNontrivialFiniteOrder ξ → (∀ a b, R a b ↔ ∃ f : A.P → ℂ_[p], ∀ c, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ a c → ∃ c', NodalCurveWithGroup.IsCharacterCocyclePair ⊤ b c' ∧ ∀ᶠ V in A.𝓩, A.bz a c V = f V * A.bz b c' V) →
   R ζ.1 ξ.1 → R ζ.1⁻¹ ξ.1⁻¹ → ζ = ξ
 def NS' : Prop := A2' fun _ _ _ _ _ A₀ A _ _ _ => ScalarOnFormsNearOne A → ¬ ScalarActionNearOne A₀ A
-def Y5 : Prop := ∀ (K L G E : Type) [Field K] [Field L] [CharZero K] [Algebra K L] [Group G] (a r : ℕ) (ρ : G →* Matrix (Fin a) (Fin a) K) (τ : G →* Matrix (Fin r) (Fin r) K) (B : Matrix (Fin a) (Fin r) L) (𝓔 : Filter E)
-  (σ : E → K ≃+* K) (v : E → Fin a → Kˣ) (w : E → Fin r → Kˣ), 2 ≤ r → B ≠ 0 → HasMaximalConjugationSpan (Set.range τ) → (∀ g, ∃ c : L, (ρ g).map (algebraMap K L) * B = c • B * (τ g).map (algebraMap K L)) →
-  (∀ᶠ e in 𝓔, ∃ k : MulAut G, ∀ g, (∀ i j, ρ (k g) i j * v e j = v e i * σ e (ρ g i j)) ∧ ∀ i j, τ (k g) i j * w e j = w e i * σ e (τ g i j)) →
-  ∃ (z : Fin r → Fin a) (f : Fin r → Kˣ), ∀ᶠ e in 𝓔, ∀ j l, v e (z j) * w e l * σ e (f j) * f l = v e (z l) * w e j * σ e (f l) * (f j : K)
-def M9 : Prop := A2' fun _ _ _ _ _ A₀ A u _ _ => LiftsToFormalCocycles A₀ A u → ¬ ScalarActionNearOne A₀ A → ∀ R, L2 A₀ A u R → ∃ (z : Fin 3 → A₀.P) (z' : Fin 3 → A.P), ∀ j l, j ≠ l → ¬ A.AreConjugatePlaces₂ ⊤ (z' j) (z' l) ∧ R ![z j, z l] ![z' j, z' l]
 def MapFromParallelPairs : Prop := A2' fun _ _ X Y₀ Y A₀ A u _ _ => (∃ᶠ z in A₀.𝓩, ∃ z', IsParallelPair A₀ A u z z') → ∃ (ψ : Y₀.Q →* Y.Q) (A₁ : Cu X Y.Q) (θ : _) (ρ : A₀.P → _), A₁.IsComposedWith A₀ ψ ∧ A₁.Im A θ ∧
   ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → ∀ᶠ V in A₀.𝓩, A₀.bz 1 (u l) V = ρ V * A₀.bz 1 (l ∘ ψ) V
-def U0c : Prop := A2' fun _ _ X Y₀ Y A₀ A u _ _ => LiftsToFormalCocycles A₀ A u → NoBasePointOverMarkedValues A₀ u → ¬ ScalarActionNearOne A₀ A → ∃ (ψ : Y₀.Q →* Y.Q) (A₁ : Cu X Y.Q) (θ : _), A₁.IsComposedWith A₀ ψ ∧ A₁.Im A θ ∧ ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → A₀.bz 1 (u l - l ∘ ψ) = 0
-def SurjectionOnFormsOfScalar : Prop := ForAllMapsToUnipotentCompletion fun _ i _ g _ w => ScalarOnFormsGeneral ∨ ScalarOnFormsFullDisc ∧ w → i → g
-def FormalCocycleImplications : Prop := (DiscClassesNotFinitelyGenerated → GenericZerosParallelPair → LA ∧ LB') ∧ (GenericZerosParallelPair → NonhyperellipticGenusSixCondition) ∧ (B9 → JetStatement) ∧ (SubdiscAnalyticVanishing → SubdiscAutomorphismSubgroup) ∧ (PowersReducibleOfScalarOpenSubgroup → B2 → NonhyperellipticGenusSixCondition → SubdiscAnalyticVanishing → SubdiscAutomorphismSubgroup → NonscalarActionConsequence) ∧ (NonhyperellipticGenusSixCondition → D2' → D4) ∧ (D4 → ScalarOnFormsFullDisc) ∧ (DiscClassesNotFinitelyGenerated → GenericZerosParallelPair → NonhyperellipticGenusSixCondition → D2' → D4 → ScalarOnFormsGeneral) ∧ (SubdiscAnalyticVanishing → B9 → F9) ∧
-  (SubdiscAnalyticVanishing → D4 → F9 → TwistedCanonicalSystemsSameRatios → NS') ∧ (SubdiscAnalyticVanishing → NonscalarActionConsequence → R9 → JetStatement → Y5 → M9) ∧ (LA → LB' → M9 → MapFromParallelPairs → U0c) ∧ (NS' → U0c → SurjectionOnFormsOfScalar) ∧ (SurjectionOnFormsOfScalar → (ScalarOnFormsGeneral → SurjectionGeometricOnForms) ∧ (ScalarOnFormsFullDisc → UHc))
 end ProPGrothendieck.HyperbolicCurves

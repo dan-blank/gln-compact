@@ -67,20 +67,6 @@ theorem exists_finite_eq_Fx_union {A T : Set X.Ω} (hA : t ∈ A) (hT : T.Finite
   rw [Fx_union_eq_inf, ← Fx_adjoin_eq A]
   exact le_antisymm (fun s hs => ⟨h2 hs, mem_pointwiseFixer_iff.2 ((e' s (h2 hs)).1 hs)⟩) fun s hs => (e' s hs.1).2 (mem_pointwiseFixer_iff.1 hs.2)
 
-theorem exists_mem_Fx_extending_algHom {F : IntermediateField ℚ_[p] X.Ω} (h : t ∈ F) {L : Type} [Field L] [Algebra F L] (i φ : L →ₐ[F] X.Ω) :
-    ∃ s ∈ X.PointwiseFixingSubgroup F, ∀ x, s (i x) = φ x := by
-  have := isGalois_intermediateField_of_mem ev hp ht h
-  obtain ⟨s, hs⟩ := exists_algEquiv_extending_algHom i φ
-  exact ⟨_, (galEquivFixingSubgroup F s).2, hs⟩
-
-theorem exists_mem_Fx_extending_algEquiv {F : IntermediateField ℚ_[p] X.Ω} (h : t ∈ F) (L : IntermediateField F X.Ω) (φ : L ≃ₐ[F] L) :
-    ∃ s ∈ X.PointwiseFixingSubgroup F, ∀ x : L, s x = φ x := exists_mem_Fx_extending_algHom ev hp ht h L.val (L.val.comp φ)
-
-theorem exists_mem_Fx_extending_ringHom {F L : IntermediateField ℚ_[p] X.Ω} (h : t ∈ F) (hL : F ≤ L) (φ : L →+* X.Ω) (hφ : ∀ x : L, x.1 ∈ F → φ x = x) :
-    ∃ s ∈ X.PointwiseFixingSubgroup F, ∀ x : L, s x = φ x := by
-  let : Algebra F L := (inclusion hL).toAlgebra
-  exact exists_mem_Fx_extending_algHom ev hp ht h (L := L) ⟨L.val.toRingHom, fun _ => rfl⟩ ⟨φ, fun x => hφ ⟨x, hL x.2⟩ x.2⟩
-
 theorem exists_mem_Fx_apply_eq_of_aeval_minpoly {F : IntermediateField ℚ_[p] X.Ω} (h : t ∈ F) {x y : X.Ω} (hy : aeval y (minpoly F x) = 0) : ∃ s ∈ X.PointwiseFixingSubgroup F, s x = y := by
   have := isGalois_intermediateField_of_mem ev hp ht h
   obtain ⟨s, hs⟩ := minpoly.exists_algEquiv_of_root' (Algebra.IsAlgebraic.isAlgebraic x) hy
@@ -95,11 +81,6 @@ theorem eventually_exists_mem_Fx_iUnion_agree (A : ℕ → Set X.Ω) (hA : Monot
     rw [Fx_adjoin_eq, mem_Fx_singleton_iff]; exact mem_pointwiseFixer_iff.1 hs t (hA (Nat.zero_le k) h)
   obtain ⟨u, h1, h2⟩ := hj ((galEquivFixingSubgroup _).symm ⟨s, h0⟩) fun x hx => mem_pointwiseFixer_iff.1 hs x (hA hk hx)
   exact ⟨(galEquivFixingSubgroup _ u).1, mem_pointwiseFixer_iff.2 fun x hx => (Set.mem_iUnion.1 hx).elim fun i hi => h1 i x hi, h2⟩
-
-theorem eventually_exists_mem_Fx_iUnion_inv_mul_mem (A : ℕ → Set X.Ω) (hA : Monotone A) (h : t ∈ A 0) {S : Set X.Ω} (hS : S.Finite) :
-    ∀ᶠ j in atTop, ∀ s ∈ X.PointwiseFixingSubgroup (A j), ∃ u ∈ X.PointwiseFixingSubgroup (⋃ i, A i), u⁻¹ * s ∈ X.PointwiseFixingSubgroup S :=
-  (eventually_exists_mem_Fx_iUnion_agree ev hp ht A hA h hS).mono fun _ hj s hs => (hj s hs).imp fun u hu => ⟨hu.1, mem_pointwiseFixer_iff.2 fun x hx =>
-    u.symm_apply_eq.2 (hu.2 x hx)⟩
 
 theorem finiteDimensional_adjoin_of_finite {F : IntermediateField ℚ_[p] X.Ω} (h : t ∈ F) {S : Set X.Ω} (hS : S.Finite) : FiniteDimensional F (adjoin F S) := by
   have := isAlgebraic_intermediateField_of_mem ev hp ht h

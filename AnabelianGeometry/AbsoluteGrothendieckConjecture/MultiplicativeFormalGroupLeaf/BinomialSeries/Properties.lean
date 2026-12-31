@@ -108,9 +108,6 @@ theorem padicBinomialSeries_natCast (ι : ℤ_[p] →+* Cp) (n : ℕ) : padicBin
   | zero => rw [Nat.cast_zero, padicBinomialSeries_zero, pow_zero]
   | succ n ih => rw [Nat.cast_succ, padicBinomialSeries_add, ih, binomialSeries_one_eq_one_add_X, pow_succ]
 
-theorem padicBinomialSeries_mul_neg (ι : ℤ_[p] →+* Cp) (a : ℤ_[p]) : padicBinomialSeries₂ ι a * padicBinomialSeries₂ ι (-a) = 1 := by
-  rw [← padicBinomialSeries_add, add_neg_cancel, padicBinomialSeries_zero]
-
 theorem succ_mul_ringChoose_succ (a : ℤ_[p]) (n : ℕ) :
     ((n + 1 : ℕ) : ℤ_[p]) * Ring.choose a (n + 1) = (a - n) * Ring.choose a n := by
   have h := Ring.choose_smul_choose a (Nat.le_add_right n 1)

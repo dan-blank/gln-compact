@@ -93,7 +93,4 @@ structure Ops (X : LevelFreeData Δ) {M e N b η : ℕ} [NeZero N] {r : (ℂ ≃
           SolQ f (p * E) (P (c.1, xor c.2 (p % 4 = 3)) (p * m) (p * u)) (T (p * u)) (Q (p * m) (p * u)) s θ' ∧
           ((θ' * Ψ' - Ψ' * (θ ⊗ₖ (1 : Matrix (Fin p) (Fin p) k))).rank : ℝ) ≤ p * E
 
-def OperatorProperty : Prop := ∀ (n : ℕ) (Δ : Seeded n) (M : ℕ), M ≠ 0 → ∃ X : LevelFreeData Δ, ∀ (e N b η : ℕ) [NeZero N]
-  (r : (ℂ ≃+* ℂ) →* GL (Fin n) (ZMod N)) (σ : Short Δ M e N b η r), 0 < η → Nonempty (Ops X σ)
-
 end MumfordTateTateForms.N

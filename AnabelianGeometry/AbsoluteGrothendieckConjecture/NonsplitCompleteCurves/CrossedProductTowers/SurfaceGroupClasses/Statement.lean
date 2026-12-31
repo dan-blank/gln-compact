@@ -48,36 +48,6 @@ def ClassesOfPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
       ∃ (L : Subfield z.G.CC) (x0 : z.G.CC) (F : Polynomial z.G.CC), GaussFieldAbelConverse.GenOver z.G.FF L x0 F ∧
         F.natDegree < M.R ∧ (∀ σ : z.G.De, (∀ a ∈ L, σ.1 a = a) ↔ Eqv z.β x (σ.1 x)) ∧ ∀ i k, z.eta x i k ∈ L
 
-open Classical in
-def CuspStatement : Prop := ∀ (X : Ctx p) (M : Mod X),
-    (∃ (g n : ℕ) (α β : Fin g → M.up.V) (y : Fin n → M.up.V), MarkSys p α β y ∧ AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.P.x M.up.V y) ∧
-    ∀ (g n : ℕ) (α β : Fin g → M.up.V) (y : Fin n → M.up.V), MarkSys p α β y → AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.P.x M.up.V y →
-      2 * g = M.R + 1 ∧ M.FreeModuleRank = M.R + n ∧ n = M.V.index * X.P.n ∧
-      SurfSys p M.V g (fun i => ⟨X.pr (α i), (M.hV _).1 (α i).2⟩) (fun i => ⟨X.pr (β i), (M.hV _).1 (β i).2⟩) ∧
-      (∀ f, (y f : X.P.F) ∈ Up.L0.Rad X.P.x) ∧
-      M.C = Submodule.span (padicIntMvPowerSeries p M.h) (Set.range fun f => M.D (y f)) ∧
-      LinearIndependent (padicIntMvPowerSeries p M.h) (fun f => M.D (y f)) ∧
-      ∀ z : Pt M, ∃ (a : Fin n → Fin (M.d + 1) → ℂ_[p]) (t : Fin n → padicInertiaSubgroup p → X.P.F) (H : Subgroup (padicInertiaSubgroup p))
-        (xc : Fin n → z.G.CC) (w : Fin n → Fin M.FreeModuleRank → PowerSeries z.G.CC), IsOpen (H : Set (padicInertiaSubgroup p)) ∧
-        (∀ f, xc f = ∑ j, z.G.θ j * z.G.io (a f j)) ∧ (∀ f r, w f r = onZ z.G.io z.β (M.D (y f) r)) ∧
-        (∀ f, ∀ σ : X.P.H0, (σ : padicInertiaSubgroup p) ∈ H → t f σ ∈ M.up.V ∧
-          X.P.ρ σ (y f) ∈ Cyc (t f σ * y f * (t f σ)⁻¹) ∧
-          M.D (X.P.ρ σ (y f)) = (MvPowerSeries.C (inertiaCyclotomicCharVal p σ) * th p (M.up.ab (t f σ))) • M.D (y f) ∧ ∀ j, form (z.c j) (M.up.ab (t f σ)) =
-            chi p ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) * ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • a f j - a f j) ∧
-        (∀ f, w f ∈ z.K (xc f) ∧ z.eta (xc f) = 0) ∧ LinearIndependent (PowerSeries z.G.CC) w ∧
-        z.C = Submodule.span (PowerSeries z.G.CC) (Set.range w) ∧
-        (∀ ψ : AddChar M.B z.G.CC, Tors z.β ψ →
-          z.Cv ψ = Submodule.span z.G.CC (Set.range fun f r => val z.β ψ (w f r)) ∧
-          (ψ ≠ 1 → LinearIndependent z.G.CC fun f r => val z.β ψ (w f r))) ∧
-        ∀ x, z.CuspSectionSpace x = Submodule.span z.G.CC {v | ∃ f, Eqv z.β (xc f) x ∧ v = es (x - xc f) • w f} ∧
-          Module.finrank z.G.CC (z.CuspSectionSpace x) = (Finset.univ.filter fun f => Eqv z.β (xc f) x).card ∧
-          (∀ v ∈ z.K x, ∀ c : PowerSeries z.G.CC, c ≠ 0 → c • v ∈ z.C → v ∈ z.CuspSectionSpace x) ∧
-          (∀ k, z.CuspSectionSpace x ≤ z.TorsionCuspidalSections k x ∧ z.TorsionCuspidalSections k x ≤ z.ConstantCoeffKernelModCusps x) ∧
-          ∀ v : Fin M.FreeModuleRank → PowerSeries z.G.CC, (∀ r, Hol z.β (v r)) → dd z.β M.δ v = 0 →
-            (∃ c : PowerSeries z.G.CC, c ≠ 0 ∧
-              c • (ThetaConnection z.T v - (1 + PowerSeries.C x * PowerSeries.X) • v) ∈ z.C) →
-            ∃ v0 ∈ z.K x, ∃ c : PowerSeries z.G.CC, c ≠ 0 ∧ c • (v - v0) ∈ z.C
-
 def KernelClassesInvariant : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B),
     M.IsModPowerKernel k M'.V → (∀ v ∈ M'.V, M.ab v = π (M'.ab v)) → ∀ (y : z.G.CC)
       (K C : Submodule z.G.CC (Fin M'.FreeModuleRank → PowerSeries z.G.CC)),

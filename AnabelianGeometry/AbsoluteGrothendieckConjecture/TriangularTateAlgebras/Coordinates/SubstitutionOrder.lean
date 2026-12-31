@@ -12,11 +12,6 @@ theorem le_order_add_of_le {f h : MvPowerSeries σ R} {n : ℕ∞} (hf : n ≤ f
     n ≤ (f + h).order :=
   le_trans (le_min hf hh) min_order_le_add
 
-theorem le_order_sub_of_le {f h : MvPowerSeries σ R} {n : ℕ∞} (hf : n ≤ f.order) (hh : n ≤ h.order) :
-    n ≤ (f - h).order := by
-  rw [sub_eq_add_neg]
-  exact le_order_add_of_le hf (by rwa [order_neg])
-
 theorem add_le_order_mul_of_le {f h : MvPowerSeries σ R} {m n : ℕ∞} (hf : m ≤ f.order) (hh : n ≤ h.order) :
     m + n ≤ (f * h).order :=
   le_trans (add_le_add hf hh) le_order_mul

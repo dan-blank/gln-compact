@@ -45,18 +45,5 @@ theorem norm_fractionFieldExtension (hn : ∀ f, D.A n D.F f → D.sp n (φ f) =
   rw [map_div₀, norm_div, norm_div, fractionFieldExtension_toLevelFractionField hG ha, fractionFieldExtension_toLevelFractionField hG hb, norm_toLevelFractionField hG (hφ a ha), norm_toLevelFractionField hG (hφ b hb),
     norm_toLevelFractionField hG ha, norm_toLevelFractionField hG hb, hn a ha, hn b hb]
 
-theorem fractionFieldExtension_comp {ψ χ : IteratedPowerSeries D.K →+* IteratedPowerSeries D.K} {hψ : ∀ f, D.A n D.F f → D.A n D.F (ψ f)}
-    {hiψ : ∀ f, D.A n D.F f → ψ f = 0 → f = 0} {hχ : ∀ f, D.A n D.F f → D.A n D.F (χ f)}
-    {hiχ : ∀ f, D.A n D.F f → χ f = 0 → f = 0} (he : ∀ f, D.A n D.F f → φ (ψ f) = χ f) (x : bkΦ hG) :
-    fractionFieldExtension₂ hG φ hφ hi (fractionFieldExtension₂ hG ψ hψ hiψ x) = fractionFieldExtension₂ hG χ hχ hiχ x := by
-  have := levelFractionField_ringHom_ext hG ((fractionFieldExtension₂ hG φ hφ hi).comp (fractionFieldExtension₂ hG ψ hψ hiψ)) (fractionFieldExtension₂ hG χ hχ hiχ) (fun f hf => by
-    rw [RingHom.comp_apply, fractionFieldExtension_toLevelFractionField hG hf, fractionFieldExtension_toLevelFractionField hG (hψ f hf), fractionFieldExtension_toLevelFractionField hG hf, he f hf])
-  exact congrArg (fun F => F x) this
-
-theorem fractionFieldExtension_eq_self (he : ∀ f, D.A n D.F f → φ f = f) (x : bkΦ hG) : fractionFieldExtension₂ hG φ hφ hi x = x := by
-  have := levelFractionField_ringHom_ext hG (fractionFieldExtension₂ hG φ hφ hi) (RingHom.id _) (fun f hf => by
-    rw [fractionFieldExtension_toLevelFractionField hG hf, he f hf, RingHom.id_apply])
-  exact congrArg (fun F => F x) this
-
 end
 end AbsoluteGrothendieck.ConstantClassPlane.BoundedBasis

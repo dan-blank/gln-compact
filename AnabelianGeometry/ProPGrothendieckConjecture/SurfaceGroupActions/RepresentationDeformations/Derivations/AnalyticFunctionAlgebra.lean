@@ -77,8 +77,6 @@ theorem norm_iteratedDifference_mul_le {δ : ℝ} : ∀ n (l : List X.Q), l.leng
 theorem hasGeometricDifferenceBound_mul {M M' δ : ℝ} {f h : X.F} (a : HasGeometricDifferenceBound M δ f) (b : HasGeometricDifferenceBound M' δ h) : HasGeometricDifferenceBound (M * M') δ (f * h) :=
   ⟨a.1.mul b.1, fun l y => norm_iteratedDifference_mul_le _ l rfl M M' f h a b y⟩
 
-theorem k0_ac_iff {f : X.F} : IsAnalyticFunction₂ f ↔ f ∈ evS X := Iff.rfl
-
 theorem k0_ac_mul {f h : X.F} (a : IsAnalyticFunction₂ f) (b : IsAnalyticFunction₂ h) : IsAnalyticFunction₂ (f * h) := by
   obtain ⟨M, δ, d, a⟩ := a
   obtain ⟨M', ε, e, b⟩ := b

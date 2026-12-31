@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.WeightedBounds.DualBasis
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.RootsOfUnityNorms.ProductLowerBound
 
 namespace AbsoluteGrothendieck.ScaledProcyclicMoments.W
 open Polynomial AbsoluteGrothendieck.SecondMomentDistributions
@@ -30,34 +29,6 @@ theorem root_norm {e : ℕ} {ζ : ℂ_[p]} (hζ : IsPrimitiveRoot ζ (p ^ e)) (a
   have hq : p ^ e ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
   have h1 : ‖ζ‖ ^ (p ^ e) = 1 := by rw [← norm_pow, hζ.pow_eq_one, norm_one]
   rw [norm_pow, (pow_eq_one_iff_of_nonneg (norm_nonneg _) hq).1 h1, one_pow]
-
-theorem w_norm {e : ℕ} {ζ : ℂ_[p]} (hζ : IsPrimitiveRoot ζ (p ^ e)) (he : 2 ≤ e) {j : ℕ}
-    (hj : j < p ^ e) :
-    P p (j * rho p e + ((e : ℝ) - 1) * j / (p : ℝ) ^ e) ≤ ‖(CyclotomicNewtonPolynomial p ζ j).eval (ζ ^ j - 1)‖ := by
-  have h2 := (AbsoluteGrothendieck.ScaledProcyclicMoments.RootsOfUnityNorms.rootOfUnityProductNormBound_holds (p := p)) e ζ hζ he j hj
-  have e1 : ‖(CyclotomicNewtonPolynomial p ζ j).eval (ζ ^ j - 1)‖ = ‖∏ a ∈ Finset.Icc 1 j, (ζ ^ a - 1)‖ := by
-    rw [Nn_eval, norm_prod, norm_prod]
-    have hfac : ∀ a ∈ Finset.range j, ‖ζ ^ j - ζ ^ a‖ = ‖ζ ^ (j - a) - 1‖ := by
-      intro a ha
-      rw [Finset.mem_range] at ha
-      have : ζ ^ j - ζ ^ a = ζ ^ a * (ζ ^ (j - a) - 1) := by
-        rw [mul_sub, mul_one, ← pow_add, Nat.add_sub_cancel' ha.le]
-      rw [this, norm_mul, root_norm p hζ, one_mul]
-    rw [Finset.prod_congr rfl hfac]
-    have himg : Finset.Icc 1 j = (Finset.range j).image (fun a => j - a) := by
-      ext d
-      simp only [Finset.mem_Icc, Finset.mem_image, Finset.mem_range]
-      constructor
-      · intro hd; exact ⟨j - d, by omega, by omega⟩
-      · rintro ⟨a, ha, rfl⟩; omega
-    rw [himg, Finset.prod_image]
-    intro a ha b hb hab
-    simp only [Finset.coe_range, Set.mem_Iio] at ha hb
-    simp only at hab
-    omega
-  rw [e1]
-  refine le_trans (le_of_eq ?_) h2
-  unfold P rho; congr 1; ring
 
 theorem ap_zero (e : ℕ) : ap p e 0 = 0 := by unfold ap; rw [map_zero, ZMod.val_zero]
 
@@ -203,23 +174,6 @@ theorem gam_chr_bound {e : ℕ} {ζ : ℂ_[p]} (hζ : IsPrimitiveRoot ζ (p ^ e)
     calc ‖w ⟨j, hj⟩‖⁻¹ * ‖Mm⁻¹ ⟨j, hj⟩ ⟨u, hu⟩‖ * ‖w ⟨j, hj⟩‖
         = ‖Mm⁻¹ ⟨j, hj⟩ ⟨u, hu⟩‖ * (‖w ⟨j, hj⟩‖⁻¹ * ‖w ⟨j, hj⟩‖) := by ring
       _ ≤ 1 := by rw [inv_mul_cancel₀ hwpos.ne', mul_one]; exact h1
-
-theorem wd_of (hval : GridValueNormBound p) : Wd_Cut p := by
-  intro ι _ μ e ζ he hζ hFT
-  obtain ⟨L, hL, hLb⟩ := gam_chr_bound p hζ hval
-  have hchr : ∀ K : ι → ℕ, (∀ l, K l < p ^ e) →
-      ∃ f : LocallyConstant (Lat p ι) ℂ_[p], ∀ x, f x = tens p (chr p e ζ) K x :=
-    tens_real p (chr p e ζ) (del p e) (fun u b => ζ ^ (u * b)) (p ^ e) (p ^ e)
-      (fun u _ x => chr_del p e ζ u x) (fun K hK => del_real p e K hK)
-  refine tensorPower_changeOfBasis_bound p ι μ (gam p e ζ) (chr p e ζ) L
-    (fun j => P p (j * rho p e + ((e : ℝ) - 1) * j / (p : ℝ) ^ e)) (fun _ => 1) (p ^ e) (p ^ e) 1
-    (fun j hj x => hL j hj x) ?_ (fun _ => zero_le_one) hchr (fun _ => (P_pos p _).le)
-    zero_le_one (SB_chr_of_FT p μ hζ hFT)
-  intro j hj u hu
-  calc ‖L j u‖ * P p (j * rho p e + ((e : ℝ) - 1) * j / (p : ℝ) ^ e)
-      ≤ ‖L j u‖ * ‖(CyclotomicNewtonPolynomial p ζ j).eval (ζ ^ j - 1)‖ :=
-        mul_le_mul_of_nonneg_left (w_norm p hζ he hj) (norm_nonneg _)
-    _ ≤ 1 := hLb j hj u hu
 
 end
 end AbsoluteGrothendieck.ScaledProcyclicMoments.W

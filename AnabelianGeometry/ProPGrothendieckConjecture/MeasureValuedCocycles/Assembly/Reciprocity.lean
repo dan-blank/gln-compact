@@ -1,4 +1,3 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Reciprocity.NontrivialCharacter
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Reciprocity.FrobeniusExistence
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Reciprocity.FrobeniusPowers
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.ZetaEstimates.Part05
@@ -43,13 +42,4 @@ theorem reciprocity_lemma_one_holds : GaloisSubgroupPrimeLemma := reciprocity_le
 theorem reciprocity_unramified_case_holds : UnramifiedTotallyComplex := reciprocity_unramified_case_of_lemmas ambiguous_classes_holds auxiliary_character_holds artin_map_kernel_holds holdsNF frobenius_generation_holds holdsFE
 theorem holdsRC : ReciprocityWithLocalComponents := thRC reciprocity_unramified_case_holds reciprocity_lemma_one_holds holdsNF holdsFE
 
-open scoped Pointwise in
-theorem memberRC (p : ℕ) [Fact p.Prime] (h2 : p ≠ 2) : ∃ (K Ω : Type) (_ : Field K) (_ : NumberField K) (_ : Field Ω) (_ : Algebra K Ω) (_ : IsAlgClosure K Ω)
-    (_ : IsTotallyComplex K) (r : ℕ) (ψ : (Ω ≃ₐ[K] Ω) →* Multiplicative (ZMod (p ^ r))) (d : Ideal (𝓞 K) → Multiplicative (ZMod (p ^ r))),
-      ψ ≠ 1 ∧ IsOpen (ψ.ker : Set (Ω ≃ₐ[K] Ω)) ∧ Fd p ψ d ∧ ∃ M : ℕ, ∀ ν : 𝓞 K, IsNonzeroCoprimeIdeal p (Ideal.span {ν}) → (∀ w : Ideal (𝓞 Ω), w.IsMaximal → (p : 𝓞 Ω) ∈ w →
-        MulAction.stabilizer (Ω ≃ₐ[K] Ω) w ≤ ψ.ker ∨ ν - 1 ∈ w.comap (algebraMap (𝓞 K) (𝓞 Ω)) ^ M) → om d (Ideal.span {ν}) = 1 := by
-  have : IsCyclotomicExtension {3} ℚ (CyclotomicField 3 ℚ) := CyclotomicField.isCyclotomicExtension 3 ℚ
-  have : IsTotallyComplex (CyclotomicField 3 ℚ) := IsCyclotomicExtension.Rat.isTotallyComplex (n := 3) _ (by norm_num)
-  obtain ⟨r, ψ, d, h1, h3, h4⟩ := exists_ne_one_character_agreesOnFrobenius p h2 (CyclotomicField 3 ℚ) (AlgebraicClosure (CyclotomicField 3 ℚ))
-  exact ⟨_, _, _, inferInstance, _, _, inferInstance, this, r, ψ, d, h1, h3, h4, holdsRC p _ _ r ψ d h3 h4⟩
 end ProPGrothendieck.MeasureValuedCocycles

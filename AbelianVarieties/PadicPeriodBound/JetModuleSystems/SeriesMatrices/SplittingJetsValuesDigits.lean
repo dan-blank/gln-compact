@@ -26,9 +26,6 @@ theorem split_jet {N : ℕ → Type} (nd : ∀ j, ν.ι j → N j) (od : ∀ j, 
     (fun y o l => (cl j y o l).imp fun x s => ⟨s.1, Finsupp.ext (congrFun s.2)⟩) (pt j)
   rw [operator_eq_value_of_evaluationMatrix v h ψ q (e.mono fun j e => ⟨w j, Matrix.ext fun y x => (e y x).trans (r j _ y x).symm⟩)]
   exact graded_value_split v h ψ d (.of_forall fun j s y x n => z j _ _ (p j s y x n))
-theorem split_ev (pt : ∀ j, ν.ι j → Option V → k j) {c : Mat k ν a.ix} (q : IsQuasiIsomorphism₂ c) (e : ∀ᶠ j in (b.U : Filter ℕ), ∀ y x, c j y x = ∏ v, pt j y v ^ (x v : ℕ))
-    (d : ∀ j, ν.ι j → ℕ) : L.gr (ι := ι.mul ν) (fun j a => d j a.2) 1 (L.op (kn ι c) u) = L.op (kn ι c) u :=
-  split_jet v h (fun _ y => y) 0 pt (fun _ _ _ e _ => e) (fun _ y _ l => ⟨y, rfl, (le_antisymm l bot_le).symm⟩) q (by simpa using e) d fun _ _ _ => congrArg _
 theorem splitting_digit (p : ℕ → ℕ) {c : Mat k a'.ix a.ix} (q : IsQuasiIsomorphism₂ c)
     (e : ∀ᶠ j in (b.U : Filter ℕ), ∀ y x, c j y x = ∏ v, (((x v : ℕ).choose (y v % p j) * ((y v : ℕ) / p j) ^ ((x v : ℕ) - (y v : ℕ) % p j) : ℕ) : k j))
     (d : ∀ j, (Option V → ℕ) → ℕ) : L.gr (ι := amb ι a') (fun j y => d j fun v => y.2 v / p j) 1 (L.op (kn ι c) u) = L.op (kn ι c) u :=

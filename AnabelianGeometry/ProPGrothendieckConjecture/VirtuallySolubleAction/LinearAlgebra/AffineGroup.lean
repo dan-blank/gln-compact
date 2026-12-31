@@ -208,5 +208,4 @@ theorem tensorExtensionFoxMatrices_holds : TensorExtensionFoxMatrices := by
   simp only [Function.comp_apply, ← ProSigmaSurfaceGroups.rel_comp_map, FreeGroup.lift_apply_of] at this ⊢
   rw [← this, ← cocycle_apply_one_eq_zero (ψ := fun s => φ Ψ (ρ s)) (by simp) q.2, ← uv.2.1.2.1]
   simp only [Function.comp_def, FreeGroup.lift_apply_of]
-theorem tensorExtensionFoxMatrices_of (_ : SectionsFoxVectorsFibres) : TensorExtensionFoxMatrices := tensorExtensionFoxMatrices_holds
 end ProPGrothendieck.VirtuallySolubleAction

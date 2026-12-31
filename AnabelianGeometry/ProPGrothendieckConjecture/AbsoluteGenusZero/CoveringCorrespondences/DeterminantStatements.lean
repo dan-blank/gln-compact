@@ -46,5 +46,4 @@ def S5 : Prop := ∀ (p r : ℕ) [Fact p.Prime] (E M W : Type) [AddCommGroup E] 
 def S6 : Prop := ∀ (p w : ℕ) [Fact p.Prime] (J : Matrix (Fin w) (Fin w) ℂ_[p]) (z s : Matrix (Fin w) (Fin w) ℚ_[p]) (c : ℂ_[p]) (g : End ℚ_[p] (z - 1).toLin'.range) (n : ℕ), p ≠ 2 → J.det ≠ 0 → z ^ p = 1 →
   (z.map (algebraMap _ _)).transpose * J * z.map (algebraMap _ _) = J → (s.map (algebraMap _ _)).transpose * J * s.map (algebraMap _ _) = c • J → Commute s z → (∀ v, (g v).1 = s.mulVec v) →
   finrank ℚ_[p] (z - 1).toLin'.range = 2 * n → algebraMap _ ℂ_[p] g.det = c ^ n
-def OfL : Prop := (S1 → S2) ∧ (S1 → S3) ∧ (S1 → S4)
 end ProPGrothendieck.AbsoluteGenusZero.N

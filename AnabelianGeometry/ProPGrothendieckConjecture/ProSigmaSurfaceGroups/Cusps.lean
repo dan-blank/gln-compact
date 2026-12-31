@@ -93,31 +93,4 @@ theorem inertia_fixes_prime_pow_root (p2 : p ≠ 2) {k M Ω : Type} [Field k] [C
   simp only [mul_one, l0, zero_mul, add_zero] at this
   exact u2 (left_eq_add.1 this)
 
-theorem allProSigmaPrimeProperty_holds : allProSigmaPrimeProperty := by
-  intro p _ K Ω _ _ _ _ _ L _ C p2 _ f d c na V pl hC t ht hI r e hr
-  obtain ⟨A, le, al, a⟩ : ∃ A ≤ L, Algebra.IsAlgebraic K A ∧ ∀ x ∈ L, IsAlgebraic K x → x ∈ A := ⟨L ⊓ algebraicClosure K Ω, inf_le_left,
-    ⟨fun x => isAlgebraic_iff.2 (mem_algebraicClosure_iff.1 x.2.2)⟩, fun x u v => ⟨u, mem_algebraicClosure_iff.2 v⟩⟩
-  obtain ⟨M, rfl⟩ : ∃ M : IntermediateField A Ω, M.restrictScalars K = L := ⟨extendScalars le, rfl⟩
-  have aM : Algebra.IsAlgebraic M Ω := ‹Algebra.IsAlgebraic (M.restrictScalars K) Ω›
-  have : Algebra.EssFiniteType K M := essFiniteType_iff.2 f
-  have : CharZero A := algebraRat.charZero _
-  have : CharZero (algebraicClosure A Ω) := algebraRat.charZero _
-  have := (algebraicClosure.isAlgClosure A Ω).isAlgClosed
-  obtain ⟨⟨n, hn⟩, hA, -, b1, ψ, S, -, -, b2, b3, b4⟩ := geometricGroup_comparison p A Ω M C ⟨essFiniteType_iff.1 (.of_comp K A M),
-    by rw [← d, hs_tr, hs_tr, ← trdeg_add_eq K A, trdeg_eq_zero (R := K), zero_add],
-    bot_unique fun x u => ⟨⟨x, a _ x.2 ((isAlgebraic_iff.1 (mem_algebraicClosure_iff.1 u)).restrictScalars K)⟩, rfl⟩, aM, c⟩
-  rw [proSigmaKernel_singleton_eq_maxProPUnramifiedKernel _ _ Fact.out] at na ht
-  let i : Ge (M.restrictScalars K) →* (Ω ≃ₐ[CurvesBelowTowersStatements.GeometricFunctionField M] Ω) := MonoidHom.mk' (fun s => ψ.symm ⟨s.1, (hn_ge (K := K) M).le s.2⟩) fun s u =>
-    map_mul ψ.symm ⟨s.1, (hn_ge (K := K) M).le s.2⟩ ⟨u.1, (hn_ge (K := K) M).le u.2⟩
-  have i1 : ∀ s x, i s x = s.1 x := fun s x => (b2 _ x).symm.trans (congrArg (fun y : Ge M => y.1 x) (ψ.apply_symm_apply _))
-  have i2 : ∀ s, CurveSurfaceGroup.FixesMaxProPUnramifiedExtension p S (i s) ↔ s ∈ MaxProPUnramifiedKernel (M.restrictScalars K) C p := fun s => by
-    rw [← b4, show ψ (i s) = ⟨s.1, (hn_ge (K := K) M).le s.2⟩ from ψ.apply_symm_apply _]
-    exact (Subgroup.mem_map_iff_mem (Ge M).subtype_injective).symm.trans ((SetLike.ext_iff.1 (maxProPUnramifiedKernel_restrictScalars_map (K := K) M C p) s.1).symm.trans
-      (Subgroup.mem_map_iff_mem (Ge _).subtype_injective (x := s)))
-  have pl' : IsPlaceTrivialOnConstants A V := ⟨pl.1, fun x hx => pl.2 x (hx.restrictScalars K)⟩
-  obtain ⟨x, y, h⟩ := na
-  refine (i1 t r).symm.trans (inertia_fixes_prime_pow_root p2 hA hn S ⟨i x, i y, fun q => h ((i2 _).1 (by simpa only [map_mul, map_inv] using q))⟩
-    (V := ⟨V.comap (algebraMap (CurvesBelowTowersStatements.GeometricFunctionField M) Ω), fun z => pl'.2 _ (mem_algebraicClosure_iff.1 z.2), fun q => pl.1 (top_le_iff.1 fun z _ =>
-      mem_valuationSubring_of_isAlgebraic (A := CurvesBelowTowersStatements.GeometricFunctionField M) V (fun w => q.ge trivial) (hA.isAlgebraic z))⟩) ((b3 _).2 hC) (O := V)
-    ⟨rfl, fun z => by rw [i1]; exact (b1 V pl' ⟨t.1, (hn_ge (K := K) M).le t.2⟩).2 hI z⟩ ((i2 t).2 ht) (a := CurvesBelowTowersStatements.geometricFunctionFieldInclusion M ⟨_, hr⟩) rfl)
 end ProPGrothendieck.ProSigmaSurfaceGroups

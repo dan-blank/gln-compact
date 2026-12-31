@@ -23,12 +23,6 @@ theorem openSubgroupProPQuotientType_holds : OpenSubgroupProPQuotientType p := P
 theorem comparisonStatement_holds : ComparisonStatement p := QuotientComparison.cm_cmp p (faithfulActionStatement_holds p) (malnormality_holds p) (profiniteSurfaceGroupLocal_Num p) (openSubgroupProPQuotientType_holds p) largest_proL_quotient_holds profiniteSurfaceGroupLocal_Fr
   rankStatement_holds place_orbits_holds absoluteGalois_surjection_holds ProPCurveIsomorphisms.riemannHurwitzWithPoints_holds (DeterminantFactorization.surfaceSubgroupFirstProperty_holds p) fun k _ _ _ M _ _ _ _ _ => ClassGroupPTorsion.unramifiedQuotientGenusBound_holds₃ p k M
 theorem weakHypothesesSuffice_holds : WeakStatement p := SufficientConditions.weakHypothesesSuffice_of_quotientType p largest_proL_quotient_holds (openSubgroupProPQuotientType_holds p) (PuncturedLineInertia.proPPadicPowers_holds₂ p)
-theorem localTheoremMarkedQuotient_holds : LocalTheoremMarkedQuotient p := fun hp _ _ _ _ _ _ _ _ _ _ _ _ _ _ a1 a2 a3 a4 a5 a6 a7 a8 =>
-  TowerChain.as_core p (CrossedProductExtension.localTheoremOneCusp_holds₂ p) profiniteSurfaceGroupLocal_Fr largest_proL_quotient_holds (field_action_holds p) (comparisonStatement_holds p) (larger_normal_subgroup_fixedField_holds p) (isomorphismStatement_holds p) (malnormality_holds p)
-    (malnormality_statement_closed p) (towerChainUnion_holds p) (profiniteSurfaceGroupLocal_End p) perfectnessStatement_holds False False.elim hp a1 a2 a3 a4 a5 a6 a7 a8
-theorem localTheoremAlgebraicForm_holds : LocalTheoremAlgebraicForm p := fun hp Γ E _ _ _ _ _ _ π g n α β x a1 a2 a3 a4 a5 a6 a7 a8 =>
-  localTheoremMarkedQuotient_holds p hp Γ E π g n α β x a1 a2 a3 a4 a5 a6 a7 fun N hN => (a8 N hN).imp fun U h =>
-    ⟨h.1, h.2.1, weakHypothesesSuffice_holds p hp Γ E π g n α β x U a1 a2 a3 a4 a5 a6 a7 h.2.1 h.2.2⟩
 theorem isGaloisGroupUnramifiedOutside_holds : IsGaloisGroupUnramifiedOutside p := fun hp Γ E _ _ _ _ _ _ π g n α β x a1 a2 a3 a4 a5 a6 a7 a8 =>
   TowerChain.as_core p (CrossedProductExtension.localTheoremOneCusp_holds₂ p) profiniteSurfaceGroupLocal_Fr largest_proL_quotient_holds (field_action_holds p) (comparisonStatement_holds p) (larger_normal_subgroup_fixedField_holds p) (isomorphismStatement_holds p) (malnormality_holds p)
     (malnormality_statement_closed p) (towerChainUnion_holds p) (profiniteSurfaceGroupLocal_End p) perfectnessStatement_holds True (fun _ => profiniteSurfaceGroupLocal_Full p) hp a1 a2 a3 a4 a5 a6 a7

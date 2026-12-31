@@ -1,8 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Main.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.Part03
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.Part02
-
-namespace ProPGrothendieck.IR
-theorem levelConclusion_head : IK := levelConclusion_of cofinalLevelsDetermine_holds (hyperbolicCurveOneLevel_of irreducibleLayersFiniteIndex_holds y_IF)
-end ProPGrothendieck.IR

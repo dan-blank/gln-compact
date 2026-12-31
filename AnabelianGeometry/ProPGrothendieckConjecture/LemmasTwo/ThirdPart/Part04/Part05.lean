@@ -28,7 +28,6 @@ theorem exists_quotient_forallOrbitFibration {H : Type} [Group H] [TopologicalSp
     (s'.forall.2 fun g => k.1.forall.2 fun y u v => ((e ..).1 ((hm ..).symm.trans v)).elim fun n w => ?_)⟩
   simpa [show ρ n = 1 from w.1] using f (n * g) y (p y ▸ u) ((mul_smul ..).trans w.2)
 end
-theorem quotientByKernel_holds : QuotientByKernel := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ c s o _ _ _ _ _ _ c' s' => let ⟨Z, a, b, d, e, f, q, _, k, h, _⟩ := exists_quotient_forallOrbitFibration (U := ∅) c s o c' s' fun _ _ => False.elim; ⟨Z, a, b, d, e, f, q, k.continuous, k.surjective, fun y => (h y).2⟩
 theorem exists_smul_eq_of_continuous_lifts : ForallOrbitFibration fun G Y _ _ _ _ _ _ π U => ∀ (A : Type) [TopologicalSpace A] [PreconnectedSpace A] (s s' : A → Y), Continuous s → Continuous s' → π ∘ s = π ∘ s' → (∀ a, π (s a) ∈ U) → ∃ g : G, (∀ a, g • s a = s' a) ∧ ∀ a, s a = s' a → s = s' := by
   intro G Y B _ _ _ _ _ _ _ _ _ _ π U _ _ o f A _ _ s s' c c' e u
   choose h hh using fun a => (o ..).1 (congrFun e a)

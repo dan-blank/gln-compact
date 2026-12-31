@@ -28,8 +28,6 @@ lemma koszul_si_apply (i : Fin t) (f : KoszulMultiComplex p t k) (α : Fin t →
 lemma koszulCoordinateProjection_apply (i : Fin t) (f : KoszulMultiComplex p t k) (α : Fin t → ℕ) : koszulCoordinateProjection i f α =
     if α i = 0 then coordinateZeroProjection i (f α) else 0 := rfl
 
-lemma koszulComplex_end_mul_apply (F G : AddMonoid.End (KoszulMultiComplex p t k)) (f : KoszulMultiComplex p t k) : (F * G) f = F (G f) := rfl
-
 lemma koszulSign_update_self (α : Fin t → ℕ) (i : Fin t) (v : ℕ) :
     koszulSign t (Function.update α i v) i = koszulSign t α i := by
   unfold koszulSign; congr 1

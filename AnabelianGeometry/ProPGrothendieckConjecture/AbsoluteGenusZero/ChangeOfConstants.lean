@@ -54,16 +54,6 @@ theorem change_of_constants_adjoin {k k' Ω : Type} [Field k] [Field k'] [Field 
       ⟨fun ⟨s, a, b⟩ => ⟨ι1 s, a, (congrArg h (e2 s)).trans b⟩, fun ⟨s, a, b⟩ => ⟨ρ s, fun z o => ?_, b⟩⟩)))
     rw [ρe]; exact a z o
 
-theorem f0_adj {k F : Type} [Field k] [Field F] [Algebra k F] {γ : RingAut F} {g : k → k} (o : Og γ g) {t : Set F} (ht : ∀ z ∈ t, γ z = z) :
-    ∀ z ∈ adjoin k t, γ z ∈ adjoin k t := by
-  intro x hx
-  induction hx using adjoin_induction with
-  | mem x hx => rw [ht x hx]; exact subset_adjoin k _ hx
-  | algebraMap c => rw [o c]; exact IntermediateField.algebraMap_mem _ _
-  | add x y _ _ h1 h2 => rw [map_add]; exact add_mem h1 h2
-  | inv x _ h1 => rw [map_inv₀]; exact inv_mem h1
-  | mul x y _ _ h1 h2 => rw [map_mul]; exact mul_mem h1 h2
-
 theorem f0_res {K Ω κ : Type} [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] [Field κ] (ι : Ω →+* κ) (σ : κ ≃+* κ)
     (h : ∀ a : K, σ (ι (algebraMap K Ω a)) = ι (algebraMap K Ω a)) : ∃ τ : Ω ≃ₐ[K] Ω, ∀ y, ι (τ y) = σ (ι y) := by
   let _ : Algebra Ω κ := ι.toAlgebra
@@ -72,41 +62,4 @@ theorem f0_res {K Ω κ : Type} [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosur
   let s : κ ≃ₐ[K] κ := { σ with commutes' := h }
   exact ⟨s.restrictNormal Ω, fun y => s.restrictNormal_commutes Ω y⟩
 
-theorem f0_holds : F0 := by
-  rintro p _ n K Ω P E _ _ _ _ _ _ _ _ _ _ _ X - κ ka ⟨L, k, _, _, _, _, ι, fd, ac, hK, F, _, _, _, M, C, θ, h, mc, H⟩
-  let _ : Algebra ℚ_[p] k := ((algebraMap L k).comp (algebraMap ℚ_[p] L)).toAlgebra
-  have : IsScalarTower ℚ_[p] L k := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : IsAlgClosure ℚ_[p] k := ⟨ac.1, Algebra.IsAlgebraic.trans ℚ_[p] L k⟩
-  have : CharZero L := charZero_of_injective_algebraMap (algebraMap ℚ_[p] L).injective
-  let e : k ≃ₐ[ℚ_[p]] PadicAlgCl p := IsAlgClosure.equiv ℚ_[p] k (PadicAlgCl p)
-  let f : L →ₐ[ℚ_[p]] PadicAlgCl p := (e : k →ₐ[ℚ_[p]] PadicAlgCl p).comp (IsScalarTower.toAlgHom ℚ_[p] L k)
-  let _ : Algebra L (PadicAlgCl p) := f.toRingHom.toAlgebra
-  let g₀ : PadicAlgCl p →ₐ[L] k := { e.symm.toRingEquiv.toRingHom with commutes' := fun a => e.symm_apply_apply _ }
-  let _ : Algebra (PadicAlgCl p) F := (θ.comp g₀).toRingHom.toAlgebra
-  have : IsScalarTower L (PadicAlgCl p) F := IsScalarTower.of_algebraMap_eq fun a => ((θ.comp g₀).commutes a).symm
-  have : Algebra.IsAlgebraic L (PadicAlgCl p) := Algebra.IsAlgebraic.of_injective g₀ g₀.injective
-  obtain ⟨t, ht⟩ := mc.1.1
-  obtain ⟨C', ρ, mc', hρ⟩ := change_of_constants_adjoin (k' := PadicAlgCl p) mc ht
-  refine ⟨F, _, _, inferInstance, _, C', _, e.toRingEquiv.toRingHom.comp ι, f.fieldRange, t, mc', ?_, t.finite_toSet, subset_adjoin _ _, fun γ g o a b => ?_⟩
-  · exact (AlgEquiv.ofInjectiveField f).toLinearEquiv.finiteDimensional
-  have a' : ∀ c : L, g (e (algebraMap L k c)) = e (algebraMap L k c) := fun c => a _ ⟨c, rfl⟩
-  let s : F ≃ₐ[M] F := { γ with
-    commutes' := fun c => ringEquiv_fixes_adjoin_of_fixes_generators (F := L) γ t (fun c => by
-      rw [IsScalarTower.algebraMap_apply L (PadicAlgCl p) F, o]; exact congrArg _ (a' c)) b c.1 (ht ▸ c.2) }
-  let σ : k ≃ₐ[L] k := { (e.toRingEquiv.trans g).trans e.toRingEquiv.symm with
-    commutes' := fun c => e.symm_apply_eq.2 (a' c) }
-  obtain ⟨τ, hτ⟩ := f0_res (K := K) ι σ.toRingEquiv fun c => by
-    obtain ⟨d, hd⟩ := hK c
-    rw [← hd]; exact σ.commutes d
-  obtain ⟨x, rfl⟩ := X.surj τ
-  obtain ⟨q, hq⟩ := H s σ (κ x).1.1 (fun y => (o (e y)).symm.trans (congrArg (fun z => γ (θ z)) (e.symm_apply_apply y))) ⟨x, hτ, (ka.1 x).1⟩
-  refine ⟨X.j q * x, fun y => ?_, fun z => ⟨fun m => ?_, f0_adj o b z⟩, fun u v w => ?_⟩
-  · rw [map_mul, (X.ex _).2 ⟨q, rfl⟩, one_mul]
-    exact (congrArg e (hτ y)).trans (e.apply_symm_apply _)
-  · have := f0_adj (γ := γ.symm) (g := g.symm) (fun c => γ.symm_apply_eq.2 (by rw [o, g.apply_symm_apply])) (fun z m => γ.symm_apply_eq.2 (b z m).symm) _ m
-    rwa [γ.symm_apply_apply] at this
-  · refine (hq (ρ u) (ρ v) (eq_mul_inv_of_mul_eq (AlgEquiv.ext fun z => ?_))).trans (X.inj ?_)
-    · exact (hρ v _).trans ((w z).trans (congrArg γ (hρ u z).symm))
-    · rw [(ka.1 _).1, map_mul, map_mul, (ka.1 _).1, map_inv]
-      simp only [MonoidHom.comp_apply, mul_inv_rev, mul_assoc]
 end ProPGrothendieck.AbsoluteGenusZero

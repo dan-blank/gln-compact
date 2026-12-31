@@ -50,29 +50,10 @@ def IsAddedCuspEquivariantIso (i : B' → B'') (J : Subgroup B') (α : P ≃ₜ*
   ∀ e, A.N.π e ∈ J → ∃ e', A'.N.π e' = i (A.N.π e) ∧ A'.f e' = A.f e ∧
     ∀ q s, e * A.N.j q * e⁻¹ = A.N.j s → e' * A'.N.j (α q) * e'⁻¹ = A'.N.j (α s)
 end
-def AddedCuspUniqueness : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E B' P E' P' E'' W : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E] [Group B'] [TopologicalSpace B'] [Pf B'] [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] [Group P'] [TopologicalSpace P'] [Pf P'] [Group E''] [TopologicalSpace E''] [Pf E'']
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (r : B' →* E) (A : AddedCusp M r P E') (A' : AddedCusp M r P' E'') (J : W → Subgroup B') (w₀ : W) (α : P ≃ₜ* P'),
-  2 < 2 * g + n → Continuous r → ArithmeticCharacterCondition (χ.comp (M.π.toMonoidHom.comp r)) J → (∀ w, ∃ β, IsAddedCuspEquivariantIso A A' id (J w) β) → IsAddedCuspEquivariantIso A A' id (J w₀) α → IsAddedCuspEquivariantIso A A' id ⊤ α
-def MovingCuspExists₂ : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E W : Type) [Nonempty W] [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (J : W → Subgroup B), 2 < 2 * g + n → ArithmeticCharacterCondition χ J →
-  (∀ w, ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E'), Nonempty (AddedCusp M ((J w).comap M.π.toMonoidHom).subtype P E')) →
-  ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E'), Nonempty (AddedCusp M (MonoidHom.id E) P E')
 def MovingCuspUnique : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E P E' P' E'' : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E] [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] [Group P'] [TopologicalSpace P'] [Pf P'] [Group E''] [TopologicalSpace E''] [Pf E'']
   (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (H : Subgroup B) (A : AddedCusp M (H.comap M.π.toMonoidHom).subtype P E') (A' : AddedCusp M (MonoidHom.id E) P' E''),
   2 < 2 * g + n → Continuous χ → (∃ x ∈ H, ¬ IsOfFinOrder (χ x)) →
   ∃ α, IsAddedCuspEquivariantIso A A' Subtype.val ⊤ α ∧ ∀ β, IsAddedCuspEquivariantIso A A' Subtype.val ⊤ β → ∃ q, A'.φ q = 1 ∧ ∀ s, β s = q * α s * q⁻¹
-def AddedCuspUniquenessNumberField : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (F E P E' P' E'' : Type) [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E] [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] [Group P'] [TopologicalSpace P'] [Pf P'] [Group E''] [TopologicalSpace E''] [Pf E'']
-  (M : Mx (cy p K Ω) g n F E) (d : (Ω ≃ₐ[K] Ω) →* E) (A : AddedCusp M d P E') (A' : AddedCusp M d P' E''), 2 < 2 * g + n → Continuous d → (∀ x, M.π (d x) = x) →
-  (∀ v : Ideal (𝓞 K), v.IsMaximal → (p : 𝓞 K) ∈ v → ∃ (w : Ideal (𝓞 Ω)) (J : Subgroup (Ω ≃ₐ[K] Ω)), w.IsMaximal ∧
-    w.comap (algebraMap (𝓞 K) (𝓞 Ω)) = v ∧ J.relIndex (w.inertia (Ω ≃ₐ[K] Ω)) ≠ 0 ∧ ∃ β, IsAddedCuspEquivariantIso A A' id J β) →
-  ∃ (α : P ≃ₜ* P') (Θ : E' ≃ₜ* E''), IsAddedCuspEquivariantIso A A' id ⊤ α ∧ (∀ q, Θ (A.N.j q) = A'.N.j (α q)) ∧ (∀ e, A'.f (Θ e) = A.f e) ∧
-    ∀ β, IsAddedCuspEquivariantIso A A' id ⊤ β → ∃ q, A'.φ q = 1 ∧ ∀ s, β s = q * α s * q⁻¹
-def AddedCuspTheoremProfiniteBase : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (ρ : B →ₜ* (Ω ≃ₐ[K] Ω)) (M : Mx ((cy p K Ω).comp ρ.toMonoidHom) g n F E), 2 < 2 * g + n → Function.Surjective ρ →
-  (∀ v : Ideal (𝓞 K), v.IsMaximal → (p : 𝓞 K) ∈ v → ∃ (w : Ideal (𝓞 Ω)) (J : Subgroup (Ω ≃ₐ[K] Ω)), w.IsMaximal ∧
-    w.comap (algebraMap (𝓞 K) (𝓞 Ω)) = v ∧ J.relIndex (w.inertia (Ω ≃ₐ[K] Ω)) ≠ 0 ∧ ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E'),
-      Nonempty (AddedCusp M ((J.comap ρ.toMonoidHom).comap M.π.toMonoidHom).subtype P E')) →
-  ∃ (P E' : Type) (_ : Group P) (_ : TopologicalSpace P) (_ : Pf P) (_ : Group E') (_ : TopologicalSpace E') (_ : Pf E'), Nonempty (AddedCusp M (MonoidHom.id E) P E')
 def LF : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (F : Type) [Group F] [TopologicalSpace F] [Pf F] (S : ProPSurfaceGroup p g n F) (σ : F ≃ₜ* F) (u : ℤ_[p]ˣ) (q : F),
   2 < 2 * g + n → S.HasCuspExponent σ u → q ≠ 1 → σ q = q → IsOfFinOrder u
 section
@@ -123,7 +104,5 @@ def D6 : Prop := ∀ (p : ℕ) [Fact p.Prime] (c : ℤ_[p] → TestFunctionFunct
   (∀ k r, c 1 k (LocallyConstant.const _ r) = r) →
   (∀ x k (φ ψ : LocallyConstant ℤ_[p] (ZMod (p ^ k))), (∀ t, ψ t = φ (u * t)) →
     c (u * x) k φ = PadicInt.toZModPow k (u : ℤ_[p]) * c x k ψ + PadicInt.toZModPow k s * (φ (u * x) - φ 0)) → IsOfFinOrder u
-def HypothesisPassesToNextLevel : Prop := ∀ (p : ℕ) [Fact p.Prime] (B E W : Type) [Nonempty W] [Group B] [TopologicalSpace B] [Pf B] [Group E] [TopologicalSpace E] [Pf E] (χ : B →* ℤ_[p]ˣ) (π : E →ₜ* B) (J : W → Subgroup B),
-  Function.Surjective π → ArithmeticCharacterCondition χ J → ArithmeticCharacterCondition (χ.comp π.toMonoidHom) fun w => (J w).comap π.toMonoidHom
 def FixedElementExponent : Prop := SurfaceGroupDoubling → PowerExponentMultiplicativity → CuspidalExtensionLemma → D1 → D2 → D3 → D4 → D5 → D6 → LF
 end ProPGrothendieck.CuspidalExtension

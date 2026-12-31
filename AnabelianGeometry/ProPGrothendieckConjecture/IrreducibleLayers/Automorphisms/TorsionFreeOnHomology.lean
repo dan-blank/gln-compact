@@ -80,46 +80,4 @@ theorem torsionFree_on_homology_near_one [CompactSpace Q] {N : Subgroup Q} (le :
     rw [← u, norm_mul] at v
     nlinarith [norm_nonneg ((l ∘ c - l) y)]
 end
-theorem z1_of (zf : CentralizerFiniteOrderOnHomology) (zs : CentralizerDescentStep) (vs : IrreducibleLayerChain) : Z1 := by
-  intro p _ Q _ _ _ _ _ _ g a b G hp pp sf inn hG E _ _ _ _ κ M₀ O₀ O₁ h₀ x₀ χ₀ ck eG c0 c1 l0 u0 m0 i0 gl
-  let Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p := { Q := Q, g := g, a := a, b := b, odd := hp, pro := exists_index_openSubgroup_eq_pow_of_proP Fact.out pp, sf := sf }
-  obtain ⟨L, hL, bot⟩ := vs p Q g a b G hp pp sf inn hG E κ M₀ O₀ O₁ h₀ x₀ χ₀ ck eG c0 c1 l0 u0 m0 i0 gl
-  replace zf := zf p Q g a b G hp pp sf inn hG E κ M₀ O₀ O₁ h₀ x₀ χ₀ ck eG c0 c1 l0 u0 m0 i0 gl
-  obtain ⟨N, le, hN⟩ := exists_uniform_norm_bound_homs Y (hL 0).1.1 (half_pos (norm_pos_iff.2 (Nat.cast_ne_zero (R := ℂ_[p]).2 (Fact.out : p.Prime).ne_zero)))
-  refine ⟨N, fun c ce s => ?_⟩
-  have cj (q : Q) : Continuous (MulAut.conj q) := show Continuous fun y => q * y * q⁻¹ by fun_prop
-  have nm : (MulAut.conj : Q →* _).range.Normal := ⟨by rintro _ ⟨q, rfl⟩ k; exact ⟨k q, MulEquiv.ext fun y => by simp⟩⟩
-  have cc (u : Q) : CentralizesModuloInner G (c * MulAut.conj u) := ⟨ce.1.comp (cj u), fun k m => by
-    convert mul_mem (nm.conj_mem _ (mul_mem ⟨u, rfl⟩ (nm.conj_mem _ (inv_mem ⟨u, rfl⟩) k)) c) (ce.2 k m) using 1
-    group⟩
-  have st (n : ℕ) : ∃ u, ∀ l : Q → ℂ_[p], IsZeroExtendedHom (L n) l → l ∘ ⇑(c * MulAut.conj u : MulAut Q) = l := by
-    induction n with
-    | zero =>
-      obtain ⟨n, n0, f⟩ := zf c _ ce (hL 0).1
-      exact ⟨1, by simpa only [map_one, mul_one] using torsionFree_on_homology_near_one le hN n n0 c ce.1 s f⟩
-    | succ n ih =>
-      obtain ⟨u, f⟩ := ih
-      obtain ⟨h, x, χ, uv⟩ := universalStatement_holds p Q g a b G hp pp sf inn hG (L n) (hL n).1.1
-      obtain ⟨M, hM⟩ := exists_subgroup_fixing_additive_homs (p := p) G (L n)
-      obtain ⟨v, -, k⟩ := zs p Q g a b G hp pp sf inn hG E κ M _ _ h x χ ck eG (hL n).1 (hL n).1 le_rfl uv hM (hL n).2.1 _ (cc u) f (fun U => zf _ U (cc u)) _ (hL n).2.2.1 (hL _).1 (hL n).2.2.2
-      exact ⟨u * v⁻¹, fun l o => funext fun y => by simpa [mul_assoc] using k l o (v⁻¹ * y * v)⟩
-  have cl (n : ℕ) : IsClosed {u : Q | ∀ q, c (u * q * u⁻¹) * q⁻¹ ∈ L n} := by
-    rw [Set.ofPred_forall]
-    exact isClosed_iInter fun q => ((L n).isClosed_of_isOpen (hL n).1.1).preimage ((ce.1.comp (by fun_prop)).mul continuous_const)
-  refine (IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun n => {u : Q | ∀ q, c (u * q * u⁻¹) * q⁻¹ ∈ L n})
-    (fun n u m q => (hL n).2.2.1 (m q)) (fun n => (st n).imp fun u f q => ?_) (cl 0).isCompact cl).elim fun u hu => ?_
-  swap
-  · refine ⟨u⁻¹, MulEquiv.ext fun q => ?_⟩
-    have := bot.le (Subgroup.mem_iInf.2 fun n => Set.mem_iInter.1 hu n (u⁻¹ * q * u))
-    rw [Subgroup.mem_bot, mul_inv_eq_one] at this
-    simpa [mul_assoc] using this.symm
-  · have : (L n).Normal := ⟨fun y m q => (hL n).1.2 _ (cj q) y m⟩
-    refine i2_mem Y (hL n).1.1 _ fun l cl y => ?_
-    obtain ⟨t, ht, e⟩ := exists_extension_of_additive_on_open (hL n).1.1 (fun u => zC p (l u).toAdd) (SurfaceActionWeightCriterion.continuous_zC.comp (continuous_toAdd.comp cl)) (by simp)
-    refine ((algebraMap ℚ_[p] ℂ_[p]).injective.comp Subtype.val_injective : Function.Injective (zC p)) ((e _).symm.trans (.trans ?_ (e y)))
-    have e1 := congrFun (f _ (z1_ho ht (cj q) fun y => ⟨fun m => by simpa [mul_assoc] using this.conj_mem _ m q⁻¹, fun m => this.conj_mem _ m q⟩)) ((c * MulAut.conj u)⁻¹ (q⁻¹ * y * q))
-    have e2 := congrFun (f _ ht) (MulAut.conj q ((c * MulAut.conj u)⁻¹ (q⁻¹ * y * q)))
-    generalize hd : c * MulAut.conj u = d at e1 e2
-    rw [show c (u * q * u⁻¹) = d q from DFunLike.congr_fun hd q]
-    simpa [mul_assoc] using e2.trans e1.symm
 end ProPGrothendieck.IR

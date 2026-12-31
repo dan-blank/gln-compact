@@ -38,9 +38,6 @@ def faithfulQuotientAction : Φ ⧸ actionKernel Φ A →* MulAut (Multiplicativ
     ext n
     simp [lm_ac, (mem_actionKernel Φ A y).1 hy])
 
-theorem faithfulQuotientAction_mk (y : Φ) (a : A) :
-    faithfulQuotientAction Φ A (y : Φ ⧸ actionKernel Φ A) (Multiplicative.ofAdd a) = Multiplicative.ofAdd (y • a) := rfl
-
 abbrev lm_S := Multiplicative A ⋊[faithfulQuotientAction Φ A] (Φ ⧸ actionKernel Φ A)
 
 theorem lm_S_fin [Finite A] (hA : ∃ k : ℕ, ∀ a : A, p ^ k • a = 0) (hfin : Finite (Φ ⧸ actionKernel Φ A))

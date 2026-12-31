@@ -1,7 +1,20 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.MetabelianRigidity.NormsNearOne
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.MetabelianRigidity.TorsionPointCharacters
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.MetabelianRigidity.EvaluationIntegral
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.JacobiSumWeights.Statement
+import AnabelianGeometry.TameKummerData.MarkedActionsRankTwo
+import AnabelianGeometry.TameKummerData.MetabelianModel.PowerSeriesExample
+import AnabelianGeometry.TameKummerData.PowerSeriesIntegrality.Basic
+import Mathlib.RingTheory.MvPowerSeries.Derivative
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import AnabelianGeometry.TameKummerData.MagnusAlgebra.FreeProPGroupLemmas
+import AnabelianGeometry.TameKummerData.MagnusAlgebra.SubstitutionCoefficients
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.Weights.EigenvectorBasis
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.WholeGroup.WeightOne
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.LogarithmOfFactor
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.RankThreeLemmas
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.TriangularMatrixGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.PadicIntegerLimits
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.RankOne.CupProductInvariant
 
 namespace AbsoluteGrothendieck.JacobiSumWeightsMetabelianRigidity.B
 
@@ -18,12 +31,6 @@ theorem norm_torsion_sub_one_lt_one {ξ : ℂ_[p]} {m : ℕ} (h : ξ ^ (p ^ m) =
   · exact hl
   · rw [he, one_pow] at h2
     exact absurd h2 (not_le.2 (inv_lt_one_of_one_lt₀ hp1))
-
-theorem cyclotomicCharPow_ne_zero (σ : padicInertiaSubgroup p) (w : ℤ) : cyclotomicCharPow p σ w ≠ 0 := by
-  intro h0
-  have h := congrArg norm h0
-  rw [AbsoluteGrothendieck.SenOperatorRankOne.Inst.norm_rankOneBaseCp_coe, norm_zero] at h
-  exact Units.ne_zero _ (norm_eq_zero.1 h)
 
 end
 

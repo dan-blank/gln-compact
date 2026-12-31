@@ -155,5 +155,4 @@ def placeComapAction (h : ProfiniteSurfaceGroupLocal.Lin k af) (d : Q) (O : Plac
       have : (af d).symm z ∈ O.1.comap (af d : L ≃+* L) := by rw [ht]; trivial
       simpa using this)⟩
 
-theorem mem_placeComapAction_iff (h : ProfiniteSurfaceGroupLocal.Lin k af) (d : Q) (O : Place k L) (z : L) : z ∈ (placeComapAction h d O).1 ↔ af d z ∈ O.1 := Iff.rfl
 end ProPGrothendieck.SurfaceActionLimitTower.C

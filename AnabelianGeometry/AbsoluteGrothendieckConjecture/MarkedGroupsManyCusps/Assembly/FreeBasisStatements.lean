@@ -35,11 +35,6 @@ def DerivTensorSumAnyBasis : Prop :=
       ∀ i l j k, Θ (wordOfPair i l) (wordOfPair j k) =
         lengthOneBlock p Θ i j * (if l = k then 1 else 0) + (if i = j then 1 else 0) * lengthOneBlock p Θ l k
 
-def DerivativeIsDerivationLengthThree : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ρ : H0 →* MulAut V) (R : ℕ)
-    (b : Fin R → (⊤ : Subgroup V)) μ A3 Θ3, MagnusDerivativeDataAnyBasis p H0 V ρ b μ 3 A3 Θ3 → isWordLeibniz Θ3
-
 def SurfaceGeneratorsFreeBasis : Prop :=
   ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
     [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ρ : H0 →* MulAut V) (g m : ℕ)
@@ -54,28 +49,9 @@ def MagnusDerivativeDataMarkedBasis (H0 : Subgroup (padicInertiaSubgroup p)) (V 
   MarkedGroupHypotheses p H0 V ρ α β x e ∧ IsMagnusSeries₂ p (bs α β x) μ ∧ isMagnusCoordAction p ρ μ 2 A ∧
     isSenDerivMatrix p H0 (repMatrixComplexPadic p A) Θ
 
-def ExistsMagnusSeriesMarkedBasis : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ρ : H0 →* MulAut V) (g m : ℕ)
-    (α β : Fin g → V) (x : Fin (m + 1) → V) (e : Multiplicative ℤ_[p] →* V),
-    MarkedGroupHypotheses p H0 V ρ α β x e → ∃ μ, IsMagnusSeries₂ p (bs α β x) μ
-
-def VanishingOnCubeIsCoordCombination : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ρ : H0 →* MulAut V) (g m : ℕ)
-    (α β : Fin g → V) (x : Fin (m + 1) → V) (e : Multiplicative ℤ_[p] →* V),
-    MarkedGroupHypotheses p H0 V ρ α β x e → ∀ μ, IsMagnusSeries₂ p (bs α β x) μ →
-      ∀ f : V → ℂ_[p], vanishesOnAugmentationCube p f → ∃ d, f = magnusCoordCombination p μ d
-
 def CoordCombinationVanishesOnCube₂ : Prop :=
   ∀ (V : Type) [Group V] [TopologicalSpace V] (R : ℕ) (b : Fin R → (⊤ : Subgroup V))
     (μ : V → List (Fin R) → ℤ_[p]), IsMagnusSeries₂ p b μ → ∀ d, vanishesOnAugmentationCube p (magnusCoordCombination p μ d)
-
-def MagnusCoordRepMarkedBasis : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (ρ : H0 →* MulAut V) (g m : ℕ)
-    (α β : Fin g → V) (x : Fin (m + 1) → V) (e : Multiplicative ℤ_[p] →* V),
-    MarkedGroupHypotheses p H0 V ρ α β x e → ∀ μ, IsMagnusSeries₂ p (bs α β x) μ → ∀ n : ℕ, ∃ A, isMagnusCoordAction p ρ μ n A
 
 def DerivTensorSumMarkedBasis : Prop :=
   ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]

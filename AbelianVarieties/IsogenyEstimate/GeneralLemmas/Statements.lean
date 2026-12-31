@@ -38,11 +38,6 @@ def NormalizedDerivationStatement : Prop :=
       (∀ c : κ, d (algebraMap κ K c) = 0) → d ≠ 0 →
         π / d π * d π = π ∧ ∀ g : K, 0 ≤ v g → 1 ≤ v (π / d π * d g)
 
-def G4pderiv : Prop :=
-  ∀ (σ : Type) (i : σ) (f : MvPolynomial σ ℤ),
-    mvNorm (MvPolynomial.pderiv i f) ≤ f.totalDegree * mvNorm f ∧
-      (MvPolynomial.pderiv i f).totalDegree ≤ f.totalDegree
-
 def G4subst : Prop :=
   ∀ (σ τ : Type) (f : MvPolynomial σ ℤ) (lam : σ → MvPolynomial τ ℤ),
     (∀ M : ℕ, 1 ≤ M → (∀ i, mvNorm (lam i) ≤ M) →

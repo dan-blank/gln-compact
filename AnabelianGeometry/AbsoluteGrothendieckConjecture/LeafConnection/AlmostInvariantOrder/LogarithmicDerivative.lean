@@ -118,10 +118,6 @@ def openSubgroupFilter (Γ : Type) [Group Γ] [TopologicalSpace Γ] : Filter Γ 
   sets_of_superset := fun ⟨U, h1, h2⟩ h => ⟨U, h1, h2.trans h⟩
   inter_sets := fun ⟨U, h1, h2⟩ ⟨V, h3, h4⟩ => ⟨U ⊓ V, h1.inter h3, Set.inter_subset_inter h2 h4⟩
 
-theorem mem_openSubgroupFilter_of_mem_nhds {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] (U : Subgroup Γ)
-    (hU : (U : Set Γ) ∈ 𝓝 (1 : Γ)) : (U : Set Γ) ∈ openSubgroupFilter Γ :=
-  ⟨U, U.isOpen_of_mem_nhds hU, subset_rfl⟩
-
 theorem norm_dlog_sub_le {E : Type} [NormedField E] [IsUltrametricDist E] {u v u' v' du dv du' dv' t c b C : E} {C0 : ℝ}
     (hu : u ≠ 0) (hv : v ≠ 0) (hu' : ‖u'‖ = ‖u‖) (hv' : ‖v'‖ = ‖v‖) (ht : ‖t‖ = 1)
     (hC : C = c * du' * t * v + u' * (b * t) * v + u' * t * dv - (du * v' + u * (c * dv')))

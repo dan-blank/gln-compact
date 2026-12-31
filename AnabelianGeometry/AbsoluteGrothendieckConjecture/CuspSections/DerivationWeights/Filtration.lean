@@ -14,9 +14,6 @@ def lengthFiltration (K : Type) [Field K] (R k : ℕ) : Submodule K (W0 R 3 → 
   zero_mem' := by intro w _; rfl
   smul_mem' := by intro c x hx w hw; simp [hx w hw]
 
-theorem mem_lengthFiltration_iff {k : ℕ} {x : W0 R 3 → K} :
-    x ∈ lengthFiltration K R k ↔ ∀ w : W0 R 3, w.1.length < k → x w = 0 := Iff.rfl
-
 theorem word_length_le_three_cases (w : W0 R 3) : w = emptyWord ∨ (∃ i, w = wordOneLetter i) ∨ (∃ i j, w = wordTwoLetters i j) ∨
     ∃ i j k, w = wordThreeLetters i j k := by
   obtain ⟨l, hl⟩ := w
@@ -85,10 +82,6 @@ theorem prefixShift_nil (i : Fin R) (x : W0 R 3 → K) : prefixShift i x emptyWo
   simp [prefixShift]
 theorem prefixShift_w1 (i j : Fin R) (x : W0 R 3 → K) : prefixShift i x (wordOneLetter j) = x (wordTwoLetters i j) := by
   simp [prefixShift]
-theorem prefixShift_w2 (i j k : Fin R) (x : W0 R 3 → K) :
-    prefixShift i x (wordTwoLetters j k) = x (wordThreeLetters i j k) := by
-  simp [prefixShift]
-
 theorem prefixShift_mem {k : ℕ} {x : W0 R 3 → K} (hx : x ∈ lengthFiltration K R (k + 1)) (i : Fin R) :
     prefixShift i x ∈ lengthFiltration K R k := by
   intro w hw

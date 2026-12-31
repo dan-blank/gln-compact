@@ -91,22 +91,7 @@ theorem inv_mem (ha : φ.toSpecialization a ≠ 0) : a⁻¹ ∈ φ.ring := by
     (φ.valuation_eq_one_iff_toSpecialization_ne_zero (mem_of_toSpecialization_ne_zero ha)).2 ha
   simp [← φ.ring.valuation_le_one_iff, unit]
 
-theorem div_mem (ha : a ∈ φ.ring) (hb : φ.toSpecialization b ≠ 0) : a / b ∈ φ.ring := by
-  rw [div_eq_mul_inv]
-  exact mul_mem ha (inv_mem hb)
-
-theorem toSpecialization_div (ha : a ∈ φ.ring) (hb : φ.toSpecialization b ≠ 0) :
-    φ.toSpecialization (a / b) = φ.toSpecialization a / φ.toSpecialization b :=
-  φ.toSpecialization.map_div ha (mem_of_toSpecialization_ne_zero hb) (inv_mem hb)
-
 variable {R ι : Type*} [CommRing R] [Algebra R k] [Algebra R K] [IsScalarTower R k K] {x : ι → K}
-
-theorem aeval_mem (hx : ∀ i, x i ∈ φ.ring) (p : MvPolynomial ι R) : aeval x p ∈ φ.ring :=
-  aeval_map_algebraMap k x p ▸ φ.isAlgHomOn.aeval_mem hx _
-
-theorem toSpecialization_aeval [Algebra R S] [IsScalarTower R k S] (hx : ∀ i, x i ∈ φ.ring)
-    (p : MvPolynomial ι R) : φ.toSpecialization (aeval x p) = aeval (φ.toSpecialization ∘ x) p :=
-  (φ.isAlgHomOn.restrictScalars R).map_aeval hx p
 
 theorem specializesOver (hx : ∀ i, x i ∈ φ.ring) : SpecializesOver k x (φ.toSpecialization ∘ x) :=
   φ.isAlgHomOn.specializesOver hx

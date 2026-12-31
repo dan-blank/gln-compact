@@ -7,18 +7,6 @@ open AbsoluteGrothendieck.CrossedProductExtension (Fx)
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-def NodalTheoremCircleSection : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
-    (a b : Fin g → (⊤ : Subgroup π.ker)) (ε : ℕ → Qb p),
-    IsInertiaCyclotomicSurfaceExtension p π a b → Circ π → CurveSurfaceGroup.Eps p ε →
-    ∃ (Γ0 : Subgroup (padicAbsGaloisGroup p)) (k : ℕ) (G : CuspidalGraphOfGroups (res π Γ0).ker k 0), Γ0 ≤ Γ ∧ IsOpen (Γ0 : Set (padicAbsGaloisGroup p)) ∧
-      (Γ0.subgroupOf Γ).Normal ∧ 0 < k ∧ G.Good p (nl (res π Γ0).ker) g ∧ G.Rig ∧
-      Nodes (res π Γ0) (nl (res π Γ0).ker) G.c ∧
-      (∀ e : Over π Γ0, ∃ I : CuspidalGraphOfGroups.Iso G G, G.NatBy p G (MulAut.conjNormal e) (chE (res π Γ0) e) I) ∧
-      IsOpen (E1 G : Set (Over π Γ0)) ∧ (E1 G).Normal ∧
-      (∀ v : Fin (G.r + 1), (VertexStabiliser₂ G v).map (res π Γ0) = (E1 G).map (res π Γ0) ∧
-        VertexStabiliser₂ G v ⊓ (res π Γ0).ker = (G.D v).map (res π Γ0).ker.subtype) ∧
-      ∃ (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), HasCurveVertexStabilisers C ε h
 def ActionOnNodalDatum : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
     (a b : Fin g → (⊤ : Subgroup π.ker)) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k 0) (ε : ℕ → Qb p)

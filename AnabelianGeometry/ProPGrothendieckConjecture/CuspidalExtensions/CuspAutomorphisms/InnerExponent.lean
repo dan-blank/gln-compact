@@ -87,16 +87,6 @@ variable {S} {o o' : F → TestFunctionFunctional p (Fin j → F)}
 theorem Kc_of_vanishesOnCuspGroups (h : vanishesOnCuspGroups S o) : IsCoboundaryOnCusps S o := fun i k φ e => by
   simpa using h i 1 (ofAdd 1) k φ fun s t => by simpa using conj_invariant_of_invariant_generator (S.c i) φ e s t
 
-theorem vanishesOnCuspGroups_of_Kc (ho : Zce o) (h : IsCoboundaryOnCusps S o) : vanishesOnCuspGroups S o := fun i y s k φ e => by
-  obtain ⟨ψ, hψ⟩ := exists_Tv_of_continuous 1 (MulAut.conj y ∘ · : (Fin j → F) → _) (continuous_comp_left_tuple _ (continuous_mulAut_conj₂ y)) φ
-  have h1 := ho.1.2.2 y (S.c i s) k φ ψ hψ
-  have h2 := ho.1.2.2 (y * S.c i s * y⁻¹) y k φ φ fun t => by simp only [e, map_one, one_mul]
-  have h3 : ∀ t, ψ (MulAut.conj (S.c i (ofAdd 1)) ∘ t) = ψ t := Tv_conj_invariant hψ (e _)
-  have h4 := cocycle_cusp_eq_toZModPow_mul ho (S.c i) ψ h3 (toAdd s)
-  rw [h i k ψ h3, ofAdd_toAdd] at h4
-  rw [inv_mul_cancel_right] at h2
-  linear_combination h1 - h2 + h4
-
 omit [Pf F] in
 theorem vanishesOnCuspGroups_of_Bc (h : IsMeasureCoboundary₂ o) : vanishesOnCuspGroups S o := fun i y s k φ e => by
   obtain ⟨m, -, h⟩ := h

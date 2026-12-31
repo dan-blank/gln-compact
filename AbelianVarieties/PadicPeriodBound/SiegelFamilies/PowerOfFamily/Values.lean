@@ -115,22 +115,6 @@ omit [Fact l.Prime] in
 theorem Pw.hom (o) {φ : Fin r → Mx g ℤ} (h : ∀ a, Hom Φ (z ∘ e o) (z ∘ e a) (φ a)) : Hom Φ' z z (cl ix o φ) := by
   rw [hom_iff (P.s'.fam.per_unit hz), P.per z hz, diagonalBlocks_inv ix fun a => P.s.fam.per_unit (P.mem z hz a), cl_map _ _ _ Int.cast_zero, diagonalBlocks_mul_columnBlocks, blockColumn_mul_blockDiagonal]
   exact cl_up ix o P.E fun a => (hom_iff (P.s.fam.per_unit (P.mem z hz o)) _).1 (h a)
-omit [Fact l.Prime] in
-theorem Pw.deRham_entry_formula_power (hg : Φ'.Good io z) (hx : Φ'.Near io z x) (o) (φ : Fin r → Mx g ℤ) (L : AH.Leg ((2 * Real.pi * I : ℂ) • Φ.per (z ∘ e o))) (s) :
-    Φ'.val io z x (Φ'.deRhamFormOfTensor (two (cl ix o φ)) s) = cl ix o (fun a => Jm Φ io (z ∘ e a) (x ∘ e a) *
-      ((Φ.per (z ∘ e a) * (φ a).map ((↑) : ℤ → ℂ) * (Φ.per (z ∘ e o))⁻¹ : Mx g ℂ).map io * StandardAlternatingMatrix₂ _ g) * (Jm Φ io (z ∘ e o) (x ∘ e o))ᵀ) (s 1) (s 0) := by
-  obtain ⟨C, hC⟩ := hg.2.2.2
-  refine (P.s'.fam.value_deRham_eq_tensorPower hz hC hx _ s).2.trans (Eq.trans ?_ (congrFun (tensorPower_blockColumn ix o _ _) s))
-  rw [← P.jm hz]
-  refine congrArg (fun v => slotwiseTensorAction _ v s) (funext fun t => ?_)
-  rw [Raw.deRhamFormOfTensor, two_cl ix o P.E, P.per z hz, tensorPower_blockColumn, pow_one]
-  refine (congr_fun₂ (cl_map ix o (fun c => io (2 * Real.pi * I * c)) (by simp) _) _ _).trans (congr_fun₂ (congrArg (cl ix o) (funext fun a => ?_)) _ _)
-  have k := (Z.mul_adj two_pi_I_ne_zero L).2.2
-  rw [Matrix.smul_mul, Matrix.smul_mul, smul_right_inj two_pi_I_ne_zero] at k
-  rw [← Z.map_standardSymplectic io, ← Matrix.map_mul]
-  conv_rhs => rw [← k, Matrix.mul_assoc, Matrix.mul_assoc (Φ.per (z ∘ e o)), nonsing_inv_mul_cancel_left _ _ (P.s.fam.per_unit (P.mem z hz o)),
-    transpose_smul, Matrix.mul_smul, Matrix.mul_smul, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (StandardAlternatingMatrix₂ ℂ g)]
-  rfl
 theorem Pw.sends (hg : ∀ a, Φ.Good io (z ∘ e a)) (hx : Φ'.Near io z x) (σ : ℂ_[p] →+* ℂ_[p]) {ρ : Fin r → Mx g ℤ_[l]}
     (h : ∀ a, Φ.Sends (fun F => σ (Φ.val io (z ∘ e a) (x ∘ e a) F)) (Φ.val io (z ∘ e a) (x ∘ e a)) (ρ a)) :
     Φ'.Sends (fun F => σ (Φ'.val io z x F)) (Φ'.val io z x) (dg ix ρ) := fun ν m m' k => by

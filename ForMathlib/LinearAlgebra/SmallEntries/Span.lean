@@ -1,5 +1,5 @@
 import ForMathlib.Height.Linear
-import ForMathlib.LinearAlgebra.Integral.Projection
+import ForMathlib.LinearAlgebra.Denominator.Basic
 import ForMathlib.LinearAlgebra.BaseChange.RealSpan
 import ForMathlib.LinearAlgebra.SmallEntries.Matrix
 
@@ -13,21 +13,6 @@ def IsSpannedBelow (U : Submodule ℚ (ι → ℚ)) (X : ℝ) : Prop :=
   U ≤ Submodule.span ℚ {x ∈ U | ∃ a : ι → ℤ, x = (↑) ∘ a ∧ ∀ i, (|a i| : ℝ) ≤ X}
 
 variable {U V : Submodule ℚ (ι → ℚ)} {X Y : ℝ} {σ : GrowthScale} {s : ℕ}
-
-theorem isSpannedBelow_span {S : Set (ι → ℤ)} (small : ∀ a ∈ S, ∀ i, (|a i| : ℝ) ≤ X) :
-    (span ℚ ((fun a => ((↑) ∘ a : ι → ℚ)) '' S)).IsSpannedBelow X := by
-  apply span_mono
-  rintro _ ⟨a, ha, rfl⟩
-  exact ⟨subset_span ⟨a, ha, rfl⟩, a, rfl, small a ha⟩
-
-theorem isSpannedBelow_span_of_nsmul {S : Set (ι → ℚ)} {X : ℕ}
-    (small : ∀ x ∈ S, ∃ d > 0, ∃ a : ι → ℤ, (↑) ∘ a = d • x ∧ ∀ i, (a i).natAbs ≤ X) :
-    (span ℚ S).IsSpannedBelow X := by
-  refine span_le.2 fun x hx ↦ ?_
-  obtain ⟨d, pos, a, eq, a_le⟩ := small x hx
-  rw [SetLike.mem_coe, ← smul_mem_iff _ (s := (d : ℚ)) (by positivity), Nat.cast_smul_eq_nsmul]
-  exact subset_span ⟨nsmul_mem (subset_span hx) d, a, eq.symm, fun i ↦
-    Int.natAbs_le_iff_abs_cast_le.1 (a_le i)⟩
 
 theorem IsSpannedBelow.exists_eq_span (hU : U.IsSpannedBelow X) :
     ∃ S : Set (ι → ℤ), (∀ a ∈ S, ∀ i, (|a i| : ℝ) ≤ X) ∧
@@ -51,8 +36,6 @@ theorem IsSpannedBelow.sup (hU : U.IsSpannedBelow X) (hV : V.IsSpannedBelow X) :
     (U ⊔ V).IsSpannedBelow X := by
   simpa using isSpannedBelow_sSup (S := {U, V}) (by simp [hU, hV])
 
-theorem isSpannedBelow_bot : (⊥ : Submodule ℚ (ι → ℚ)).IsSpannedBelow X := bot_le
-
 theorem IsSpannedBelow.map_of_forall (hU : U.IsSpannedBelow X) (f : (ι → ℚ) →ₗ[ℚ] κ → ℚ)
     (small : ∀ a : ι → ℤ, (∀ i, (|a i| : ℝ) ≤ X) →
       ∃ c : κ → ℤ, f ((↑) ∘ a) = (↑) ∘ c ∧ ∀ k, (|c k| : ℝ) ≤ Y) :
@@ -60,10 +43,6 @@ theorem IsSpannedBelow.map_of_forall (hU : U.IsSpannedBelow X) (f : (ι → ℚ)
   refine map_le_iff_le_comap.mpr (hU.trans (span_le.mpr ?_))
   rintro _ ⟨mem, a, rfl, ha⟩
   exact subset_span ⟨mem_map_of_mem mem, small a ha⟩
-
-theorem IsSpannedBelow.map_funLeft (hU : U.IsSpannedBelow X) (e : κ → ι) :
-    (U.map (LinearMap.funLeft ℚ ℚ e)).IsSpannedBelow X :=
-  hU.map_of_forall _ fun a small ↦ ⟨a ∘ e, rfl, fun k ↦ small (e k)⟩
 
 theorem IsSpannedBelow.sum {V : Submodule ℚ (κ → ℚ)} (hU : U.IsSpannedBelow X)
     (hV : V.IsSpannedBelow X) (nonneg : 0 ≤ X) :
@@ -79,46 +58,12 @@ theorem IsSpannedBelow.sum {V : Submodule ℚ (κ → ℚ)} (hU : U.IsSpannedBel
       map_equiv_eq_comap_symm ..
   exact sup_eq ▸ left.sup right
 
-theorem IsSpannedBelow.map₂ {μ : Type*} {V : Submodule ℚ (κ → ℚ)} {Z : ℝ} (hU : U.IsSpannedBelow X)
-    (hV : V.IsSpannedBelow Y) (f : (ι → ℚ) →ₗ[ℚ] (κ → ℚ) →ₗ[ℚ] μ → ℚ)
-    (small : ∀ (a : ι → ℤ) (b : κ → ℤ), (∀ i, (|a i| : ℝ) ≤ X) → (∀ j, (|b j| : ℝ) ≤ Y) →
-      ∃ c : μ → ℤ, f ((↑) ∘ a) ((↑) ∘ b) = (↑) ∘ c ∧ ∀ k, (|c k| : ℝ) ≤ Z) :
-    (Submodule.map₂ f U V).IsSpannedBelow Z := by
-  refine (map₂_le_map₂ hU hV).trans ?_
-  rw [map₂_span_span]
-  apply span_mono
-  rintro _ ⟨_, ⟨mem_U, a, rfl, ha⟩, _, ⟨mem_V, b, rfl, hb⟩, rfl⟩
-  exact ⟨apply_mem_map₂ f mem_U mem_V, small a b ha hb⟩
-
 variable [Fintype ι]
-
-theorem isSpannedBelow_top : (⊤ : Submodule ℚ (ι → ℚ)).IsSpannedBelow 1 := by
-  classical
-  refine (Pi.basisFun ℚ ι).span_eq.ge.trans (span_mono (Set.range_subset_iff.2 fun i ↦ ?_))
-  refine ⟨trivial, Pi.single i 1, by simp [funext_iff, Pi.single_apply], fun j ↦ ?_⟩
-  by_cases eq : j = i <;> simp [eq]
-
-theorem IsSpannedBelow.comap_funLeft {W : Submodule ℚ (κ → ℚ)} (hW : W.IsSpannedBelow X)
-    (one_le : 1 ≤ X) {e : κ → ι} (injective : Function.Injective e) :
-    (W.comap (LinearMap.funLeft ℚ ℚ e)).IsSpannedBelow X := by
-  classical
-  let f := ((Equiv.ofInjective e injective).sumCongr (.refl _)).trans (.sumCompl _)
-  convert (hW.sum (isSpannedBelow_top.mono one_le) (zero_le_one.trans one_le)).map_funLeft f.symm
-  symm
-  rw [comap_top, inf_top_eq]
-  exact map_equiv_eq_comap_symm (.funCongrLeft ℚ ℚ f.symm) _
 
 theorem IsSpannedBelow.map (hU : U.IsSpannedBelow (σ s)) (card : Fintype.card ι ≤ σ.dim s)
     {A : Matrix κ ι ℤ} (small : ∀ i j, (|A i j| : ℝ) ≤ σ s) :
     (U.map (A.map ((↑) : ℤ → ℚ)).mulVecLin).IsSpannedBelow (σ (s + 2)) :=
   hU.map_of_forall _ fun a a_small ↦ ⟨A *ᵥ a, (A.intCast_comp_mulVec a).symm, fun i ↦ by small⟩
-
-theorem exists_nat_isSpannedBelow (U : Submodule ℚ (ι → ℚ)) : ∃ X : ℕ, U.IsSpannedBelow X := by
-  obtain ⟨S, rfl⟩ := IsNoetherian.noetherian U
-  choose d pos a eq using exists_intCast_eq_nsmul (ι := ι)
-  obtain ⟨X, le⟩ := Finite.exists_le fun p : S × ι ↦ (a p.1 p.2).natAbs
-  refine ⟨X, isSpannedBelow_span_of_nsmul fun x hx ↦ ?_⟩
-  exact ⟨d x, pos x, a x, eq x, fun i ↦ le (⟨x, hx⟩, i)⟩
 
 theorem IsSpannedBelow.exists_matrix_range_mulVecLin_eq (hU : U.IsSpannedBelow X) :
     ∃ r ≤ Fintype.card ι, ∃ B : Matrix ι (Fin r) ℤ, (∀ i j, (|B i j| : ℝ) ≤ X) ∧
@@ -148,24 +93,6 @@ theorem IsSpannedBelow.exists_square_matrix_span_rows_eq (hU : U.IsSpannedBelow 
     (hU.trans ((span_mono ?_).trans spans))⟩
   rintro _ ⟨hx, a, rfl, small⟩
   exact ⟨a, ⟨hx, small⟩, rfl⟩
-
-theorem encard_isSpannedBelow_le (card : Fintype.card ι ≤ σ.dim s) :
-    {U : Submodule ℚ (ι → ℚ) | U.IsSpannedBelow (σ s)}.encard ≤ σ (s + 4) := by
-  classical
-  obtain ⟨T, card_le, mem⟩ := exists_finset_card_le_forall_mem_of_abs_le card
-  let rowSpan (A : Matrix ι ι ℤ) := span ℚ (Set.range fun i => ((↑) ∘ A i : ι → ℚ))
-  calc _ ≤ (rowSpan '' T).encard := Set.encard_le_encard fun U hU =>
-        have ⟨A, small, span_eq⟩ :=
-          IsSpannedBelow.exists_square_matrix_span_rows_eq hU (Nat.cast_nonneg _)
-        ⟨A, mem A small, span_eq⟩
-    _ ≤ (T : Set (Matrix ι ι ℤ)).encard := Set.encard_image_le _ _
-    _ ≤ σ (s + 4) := by simpa using card_le
-
-theorem finite_setOf_isSpannedBelow (X : ℝ) :
-    {U : Submodule ℚ (ι → ℚ) | U.IsSpannedBelow X}.Finite := by
-  have few := encard_isSpannedBelow_le (GrowthScale.le_dim_slowest (Fintype.card ι) ⌈X⌉₊ 0)
-  exact (Set.finite_of_encard_le_coe few).subset fun U hU =>
-    IsSpannedBelow.mono hU (Nat.ceil_le.1 (GrowthScale.le_slowest _ _ 0))
 
 theorem le_span_of_mem_iff_mulVec_eq_zero {K : Type*} [Field K] {U : Submodule K (ι → K)}
     {A : Matrix κ ι ℤ} (card : Fintype.card ι ≤ σ.dim s) (small : ∀ k i, (|A k i| : ℝ) ≤ σ s)
@@ -208,15 +135,6 @@ theorem IsSpannedBelow.inf (hU : U.IsSpannedBelow (σ s)) (hV : V.IsSpannedBelow
   simpa only [orthogonalBilin_sup, dotOrthogonal_dotOrthogonal_of_field] using
     ((hU.dotOrthogonal card).sup (hV.dotOrthogonal card)).dotOrthogonal (by small)
 
-theorem IsSpannedBelow.inf_pi_bot (hU : U.IsSpannedBelow (σ s)) (card : Fintype.card ι ≤ σ.dim s)
-    (T : Set ι) : (U ⊓ pi T fun _ => ⊥).IsSpannedBelow (σ (s + 6)) := by
-  have coordinates : (pi T fun _ ↦ (⊥ : Submodule ℚ ℚ)).IsSpannedBelow (σ s) := by
-    convert isSpannedBelow_bot.comap_funLeft (σ.one_le_cast s)
-      (Subtype.val_injective (p := (· ∈ T)))
-    ext x
-    simp [funext_iff]
-  exact hU.inf coordinates card
-
 variable [Fintype κ] {W : Submodule ℚ (κ → ℚ)} (hW : W.IsSpannedBelow (σ s))
   (card : Fintype.card ι ≤ σ.dim s) (card' : Fintype.card κ ≤ σ.dim s)
 include hW card card'
@@ -237,17 +155,5 @@ theorem IsSpannedBelow.iInf_comap {J : Type*} {A : J → Matrix κ ι ℤ}
 theorem IsSpannedBelow.comap {A : Matrix κ ι ℤ} (small : ∀ i j, (|A i j| : ℝ) ≤ σ s) :
     (W.comap (A.map ((↑) : ℤ → ℚ)).mulVecLin).IsSpannedBelow (σ (s + 8)) := by
   simpa using hW.iInf_comap card card' fun _ : Unit ↦ small
-
-theorem IsSpannedBelow.of_mem_iff_forall_mulVec_mem {μ : Type*} {T : Submodule ℚ (μ → ℚ)}
-    (hT : T.IsSpannedBelow X) (m : (μ → ℚ) →ₗ[ℚ] Matrix κ ι ℚ)
-    (small : ∀ a : μ → ℤ, (∀ i, (|a i| : ℝ) ≤ X) →
-      ∃ A : Matrix κ ι ℤ, m ((↑) ∘ a) = A.map (↑) ∧ ∀ i j, (|A i j| : ℝ) ≤ σ s)
-    (mem_iff : ∀ z, z ∈ U ↔ ∀ a ∈ T, m a *ᵥ z ∈ W) : U.IsSpannedBelow (σ (s + 8)) := by
-  obtain ⟨S, S_small, T_eq⟩ := hT.exists_eq_span
-  choose A eq A_le using fun a : S ↦ small a (S_small a a.2)
-  convert hW.iInf_comap card card' A_le
-  ext z
-  calc z ∈ U ↔ T ≤ W.comap ((mulVecBilin ℚ ℚ).flip z ∘ₗ m) := mem_iff z
-    _ ↔ _ := by simp [T_eq, span_le, Set.subset_def, ← eq]
 
 end Submodule

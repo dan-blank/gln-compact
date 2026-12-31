@@ -172,10 +172,6 @@ def CoreAt (n : ℕ) : Prop :=
   ∀ K0 : IntermediateField ℚ ℂ, K0.FG → ∀ (x : ℕ → Fin n → ℂ) (r w : ℕ), CoreHyp K0 x r w →
     (n : ℕ∞) + w ≤ r + rkStar K0 (Set.range (xStar x))
 
-def CoreAlgAt (n : ℕ) : Prop :=
-  ∀ K0 : IntermediateField ℚ ℂ, K0.FG → ∀ (x : ℕ → Fin n → ℂ) (r : ℕ), CoreHyp K0 x r 0 →
-    (∀ᶠ m in hyp, ∀ i, IsAlgebraic K0 (x m i)) → (n : ℕ∞) ≤ r + rkStar K0 (Set.range (xStar x))
-
 def Shape {n : ℕ} (T Cm : Finset (Fin n)) (a : Fin n → Fin n) (y : Fin n → ℂ) : Prop :=
   (∀ i, i ∈ Cm ↔ IsCMValue (y i)) ∧ (∀ i ∈ Cm, a i = i) ∧ (∀ i ∈ T, a i = i) ∧
     ∀ i, i ∉ Cm → a i ∈ T ∧ a i ∉ Cm ∧ ∃ N : ℕ, ModRel N (y (a i)) (y i)
@@ -184,8 +180,6 @@ open Classical in
 def mapPolysToComplex {n : ℕ} {K0 : IntermediateField ℚ ℂ} (Gs : Finset (MvPolynomial (Fin n) K0)) :
     Finset (MvPolynomial (Fin n) ℂ) :=
   Gs.image (MvPolynomial.map (algebraMap K0 ℂ))
-
-def K1 : Prop := ∀ n : ℕ, CoreAlgAt n → CoreAt n
 
 def K2 : Prop :=
   ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B → PWr →
@@ -206,19 +200,6 @@ def LargeOrbitBoundWith (c κ : ℝ) : Prop :=
         (N : ℝ) ≤ c * (Module.finrank ℚ F : ℝ) ^ κ) ∧
       ∀ x : ℂ, x ∈ F → IsCMValue x →
         ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ c * (Module.finrank ℚ F : ℝ) ^ κ ∧ ModRel N x x
-
-def K2' : Prop :=
-  ∀ c κ : ℝ, LargeOrbitBoundWith c κ → PWr →
-    ∀ (n : ℕ) (K0 : IntermediateField ℚ ℂ), K0.FG → ∀ (x : ℕ → Fin n → ℂ) (r : ℕ), r < n →
-      CoreHyp K0 x r 0 → (∀ᶠ m in hyp, ∀ i, IsAlgebraic K0 (x m i)) →
-        ∃ (x' : ℕ → Fin n → ℂ) (T Cm : Finset (Fin n)) (a : Fin n → Fin n)
-          (Gs : Finset (MvPolynomial (Fin n) K0)),
-          (∀ m, ∃ σ : ℂ →ₐ[K0] ℂ, x' m = fun i => σ (x m i)) ∧ CoreHyp K0 x' r 0 ∧
-          rkStar K0 (Set.range (xStar x')) = rkStar K0 (Set.range (xStar x)) ∧ T.card ≤ r ∧
-          (∀ F, F ∈ idealStar K0 x' ↔ F ∈ Ideal.span (Gs : Set (MvPolynomial (Fin n) K0))) ∧
-          ∀ᶠ m in hyp, Shape T Cm a (x' m) ∧
-            ∃ (g : ℝ → Fin n → Matrix (Fin 2) (Fin 2) ℂ) (z : ℝ → Fin n → ℂ),
-              IsArc (mapPolysToComplex Gs) a Cm g z ∧ ZilberPinkModular.modularJTuple (z 0) = x' m
 
 def SpT {n : ℕ} (Y : Set (Fin n → ℂ)) (T : Finset (Fin n)) : Prop :=
   ∀ i : Fin n, (∃ c : ℂ, IsCMValue c ∧ ∀ x ∈ Y, x i = c) ∨ ∃ a ∈ T, ∃ N : ℕ, ∀ x ∈ Y, ModRel N (x a) (x i)

@@ -1,7 +1,6 @@
 import ForMathlib.Modular.Galois.Matrix
 import ForMathlib.Valuation.Place.Conjugate
 import ForMathlib.Valuation.Inertia.Basic
-import ForMathlib.Valuation.Place.Residue
 import ForMathlib.Compatibility02.LemmasPart03
 later_mathlib
 

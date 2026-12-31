@@ -32,21 +32,6 @@ def Indep (l : ℕ) (v : Idx (g + g) j → ℤ) {ρ : ℕ} (γ : Fin ρ → (ℂ
 def Within [Fintype J] (l : ℕ) (v : Idx (g + g) j → ℤ) (V : Submodule ℚ (Idx (g + g) j → ℚ)) : Prop :=
   ∀ lam : Idx (g + g) j → ℤ, (∀ w ∈ V, ∑ x, (lam x : ℚ) * w x = 0) →
     ∀ a γ, ∑ x, (lam x : ZMod (l ^ a)) * Δ.conj j (l ^ a) v γ x = 0
-def GalIndep (l : ℕ) [Fact l.Prime] {s : ℕ} (p : Fin s → Fin (g + g) × Fin (g + g)) : Prop :=
-  ∀ q : MvPolynomial (Fin s) ℤ_[l], (∀ (a : ℕ) (γ : ℂ ≃ₐ[K] ℂ), MvPolynomial.eval₂ (PadicInt.toZModPow a)
-    (fun k => Δ.rho (l ^ a) γ (p k).1 (p k).2) q = 0) → q = 0
 end PolarisedTorusThetaData
-
-def PeriodSharp : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (g : ℕ) (Δ : PolarisedTorusThetaData K g) (l : ℕ), I ∈ K → l.Prime →
-    ∀ (J : Type) [Fintype J] (j : J → ℕ) (v : Idx (g + g) j → ℤ) (U : Submodule K (Idx (g + g) j → K))
-      (V : Submodule ℚ (Idx (g + g) j → ℚ)) (W : Submodule ℂ (Idx (g + g) j → ℂ)) (ρ : ℕ) (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)),
-      tensorPowerAction j Δ.per (fun x => (v x : ℂ)) ∈ cspan U → Δ.Within j l v V → Δ.Indep j l v γ →
-      (∀ w ∈ cspan V, tensorPowerAction j Δ.per w ∈ cspan U → w ∈ W) → ρ ≤ Module.finrank ℂ W
-
-def PeriodDegree : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (g : ℕ) (Δ : PolarisedTorusThetaData K g) (l : ℕ) [Fact l.Prime] (s : ℕ)
-    (p : Fin s → Fin (g + g) × Fin (g + g)), I ∈ K → Δ.GalIndep l p → (s : Cardinal) ≤ Algebra.trdeg ℚ
-      (IntermediateField.adjoin ℚ (Set.range (Function.uncurry Δ.Θ.P) ∪ Set.range (Function.uncurry Δ.Θ.η)))
 
 end MumfordTateTateForms

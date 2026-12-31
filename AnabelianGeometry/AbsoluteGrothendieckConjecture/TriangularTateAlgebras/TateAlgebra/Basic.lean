@@ -51,10 +51,6 @@ theorem unitGaussNorm_lt_of_norm_coeff_lt {f : MvPowerSeries σ K} (hf : IsInUni
   obtain ⟨I, hI⟩ := exists_norm_coeff_eq_unitGaussNorm hf
   rw [← hI]; exact h I
 
-theorem eq_zero_of_unitGaussNorm_eq_zero {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (h : gn f = 0) : f = 0 :=
-  (gaussNorm_eq_zero_iff _ _ f norm_zero (fun a => norm_nonneg a) (fun x hx => norm_eq_zero.mp hx)
-    (fun _ => one_pos) (hasGaussNorm_of_isRestricted hf)).mp h
-
 theorem unitGaussNorm_zero : gn (0 : MvPowerSeries σ K) = 0 := gaussNorm_zero _ _ norm_zero
 
 theorem unitGaussNorm_C (c : K) : gn (C c : MvPowerSeries σ K) = ‖c‖ := by

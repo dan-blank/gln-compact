@@ -162,9 +162,4 @@ theorem primeOfEmbedding_inertia_le_Dk (k : Type) [Field k] [NumberField k] (ι 
     exact ⟨fun u => by simpa using add_mem t u, fun u => by simpa using sub_mem u t⟩)
   exact ⟨(σ, τ), ⟨hτ, trivial⟩, rfl⟩
 
-theorem prime_of_embedding (l : ℕ) [Fact l.Prime] : PrimeOfPadicEmbedding l := fun k _ _ =>
-  ⟨fun ι => ⟨jsW l ι, primeOfEmbedding_isMaximal l ι, prime_mem_primeOfEmbedding l ι, primeOfEmbedding_inertia_le_Dk l k ι⟩, fun w hw h => by
-    have := isAlgClosure_rat_Kb k
-    obtain ⟨ι, rfl⟩ := exists_primeOfEmbedding_eq l w h
-    exact ⟨ι, primeOfEmbedding_inertia_le_Dk l k ι⟩⟩
 end ProPGrothendieck.MeasureValuedCocycles

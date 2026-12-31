@@ -112,8 +112,6 @@ theorem HasSubbands.le (h : 𝔹.HasSubbands) (two : 2 ≤ c) {v w} (p : 𝔹.Is
   simp only [sub_apply, rate_apply, ContinuousLinearMap.proj_apply, e, div_eq_inv_mul] at u u'
   linarith [mul_le_mul_of_nonneg_left (l x) m.1]
 
-theorem HasSubbands.isFirm (h : 𝔹.HasSubbands) : 𝔹.IsFirm := fun _ two _ _ => h.le two
-
 theorem IsFirm.exists_near (h : 𝔹.IsFirm) (two : 2 ≤ c) (a) (pos : 0 < η) : ∃ g ∈ 𝔹.G, ∃ n : ℕ, ∀ ⦃V V'⦄ ⦃W : Mod Λ V⦄ ⦃W' : Mod Λ V'⦄,
     𝔹.Depth c W → 𝔹.Depth c W' → W.len = 1 → W'.len = 1 → W.corank ≤ W'.corank → W'.corank g + 𝔹.defect c W' ≤ 1 / (n + 1) →
       W'.corank a ≤ W.corank a + η := by

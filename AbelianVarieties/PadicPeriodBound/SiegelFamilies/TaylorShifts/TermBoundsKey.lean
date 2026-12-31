@@ -16,7 +16,6 @@ theorem BB {s s'} (hs : s ⊆ s') : Y.X.B s ≤ Y.X.B s' := by
   exact closure_mono (Subring.closure_mono (Set.union_subset_union_right _ fun _ ⟨i, a, b⟩ => ⟨i, hs a, b⟩))
 theorem ne : (Set.univ : Set κ).Nonempty := h.rules.1.coc.1.elim fun i => ⟨i, trivial⟩
 theorem nB {s x} (hx : x ∈ Y.X.B s) : ‖x‖ ≤ 1 := (h.sat.2 _ (ne h)).1.2.1 _ (BB h (Set.subset_univ s) hx)
-theorem nu (i j) : ‖Y.X.u i j‖ ≤ 1 := nB h (uB h (Set.mem_univ i) j)
 theorem np (i k) : ‖Y.X.ph i k‖ ≤ 1 := (h.sat.2 _ (ne h)).2.1.2.1 _ (pG h (Set.mem_univ i) k)
 theorem uinv (i j) : Y.X.u i j * Y.X.u j i = 1 := by rw [h.rules.1.coc.2.2, h.rules.1.coc.2.1]
 theorem clB (s) : IsClosed (Y.X.B s : Set Y.A) := (h.gen s).1 ▸ isClosed_closure

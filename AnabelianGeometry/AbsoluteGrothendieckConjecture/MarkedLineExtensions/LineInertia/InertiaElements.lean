@@ -30,15 +30,5 @@ theorem exists_inertia_root_X_sub_eq_mul : ∀ (K : Type) [Field K] [CharZero K]
   obtain ⟨γ, hγO, hγr⟩ := exists_stabiliser_root_eq_mul_primitiveRoot hO.2.1 hne hu M.pos hζ
   exact ⟨iota K Ω γ, inertia_iota_of_stabilizes hγO, fun r hr ↦ hγr r (by rw [algebraMap_xm_eq_X_sub]; exact hr)⟩
 
-theorem exists_inertia_root_X_inv_eq_mul : ∀ (K : Type) [Field K] [CharZero K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
-    [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] (O : ValuationSubring Ω) (M : ℕ+) (ζ : Ω),
-    ((∀ c : K, algebraMap K Ω c ∈ O) ∧ algebraMap (RatFunc K) Ω RatFunc.X ∉ O) → IsPrimitiveRoot ζ (M : ℕ) →
-    ∃ ν : Ω ≃ₐ[RatFunc K] Ω, Ine K O ν ∧
-      ∀ r : Ω, r ^ (M : ℕ) = (algebraMap (RatFunc K) Ω RatFunc.X)⁻¹ → ν r = ζ * r := by
-  intro K _ _ Ω _ _ _ _ _ O M ζ hO hζ
-  obtain ⟨hne, hu⟩ := ge_inf hO.1 hO.2
-  obtain ⟨γ, hγO, hγr⟩ := exists_stabiliser_root_eq_mul_primitiveRoot hO.1 hne hu M.pos hζ
-  exact ⟨iota K Ω γ, inertia_iota_of_stabilizes hγO, fun r hr ↦ hγr r (by rw [map_inv₀, ge_phi_X]; exact hr)⟩
-
 end
 end AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia

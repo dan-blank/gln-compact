@@ -109,14 +109,6 @@ theorem characterForm_congr_eqOn (T : Pre0 A) {V : Subgroup X.F} {w w' : X.F →
   have hh : T.IsDifferentialFormOf V w = T.IsDifferentialFormOf V w' := funext fun g => propext (isForm_congr_eqOn T h g)
   rw [characterForm, characterForm, hh]
 
-theorem mem_surfaceWeightOneHoms_of_eqOn {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (h : Set.EqOn w w' V) (hw : w ∈ SurfaceWeightOneHoms A V) :
-    w' ∈ SurfaceWeightOneHoms A V := by
-  obtain ⟨h1, h2, U, hU, h3⟩ := hw
-  refine ⟨h1.congr h.symm, fun v hv v' hv' => ?_, U, hU, fun u hu v hv => ?_⟩
-  · rw [← h hv, ← h hv', ← h (V.mul_mem hv hv')]; exact h2 v hv v' hv'
-  · obtain ⟨k1, k2⟩ := h3 u hu v hv
-    exact ⟨k1, by rw [← h k1, ← h hv]; exact k2⟩
-
 def e3_S (T : Pre0 A) (V : Subgroup X.F) : Set T.KK :=
   {z | ∃ w ∈ SurfaceWeightOneHoms A V, ∃ w' ∈ SurfaceWeightOneHoms A V, z = characterFormRatio T V w w'}
 
@@ -131,14 +123,6 @@ theorem ratioField_eq_adjoin₂ (hGal : GaloisTheoryStatement p) (hOm : Differen
   · rintro ⟨w, hw, w', hw', rfl⟩
     exact ⟨_, ⟨w, hw, isForm_characterForm hGal hOm T hV hw⟩, _, ⟨w', hw', isForm_characterForm hGal hOm T hV hw'⟩, rfl⟩
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-noncomputable section
-open MvPolynomial
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 end
@@ -229,13 +213,6 @@ end
 
 section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-noncomputable section
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
@@ -260,14 +237,8 @@ theorem e3_tr_one (w : X.F → ℂ_[p]) : e3_tr (1 : ArithSemidirectProduct A) w
 theorem e3_tr_inv (f : ArithSemidirectProduct A) (w : X.F → ℂ_[p]) : e3_tr f⁻¹ (e3_tr f w) = w := by
   rw [← e3_tr_mul, inv_mul_cancel, e3_tr_one]
 
-theorem transportCharacter_transportCharacter_inv (f : ArithSemidirectProduct A) (w : X.F → ℂ_[p]) : e3_tr f (e3_tr f⁻¹ w) = w := by
-  rw [← e3_tr_mul, mul_inv_cancel, e3_tr_one]
-
 theorem conjKernelSubgroup_inv_conjKernelSubgroup (f : ArithSemidirectProduct A) (V : Subgroup X.F) : conjKernelSubgroup f⁻¹ (conjKernelSubgroup f V) = V := by
   rw [← conjKernelSubgroup_mul, inv_mul_cancel, conjKernelSubgroup_one]
-
-theorem conjKernelSubgroup_conjKernelSubgroup_inv (f : ArithSemidirectProduct A) (V : Subgroup X.F) : conjKernelSubgroup f (conjKernelSubgroup f⁻¹ V) = V := by
-  rw [← conjKernelSubgroup_mul, mul_inv_cancel, conjKernelSubgroup_one]
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
@@ -549,17 +520,9 @@ theorem deckAction_eq_extendedAction_inl (h : e3_Ext T ac) {d : X.F} (hd : d ∈
   rw [Pre0.a, dif_pos hE]
   exact (h.nat ⟨_, hE⟩ z).symm
 
-theorem moves_iff_mem_deck_and_extended_moves (h : e3_Ext T ac) (d : X.F) (O O' : Place (Qb p) T.KK) :
-    T.MapsTowerPlaceTo d O O' ↔ d ∈ T.D ∧ e3_Mv T ac d O O' := by
-  refine and_congr_right fun hd => forall_congr' fun z => ?_
-  rw [deckAction_eq_extendedAction_inl h hd]
-
 theorem e3_mv_mul {d d' : X.F} {O O' O'' : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O' O'')
     (h2 : e3_Mv T ac d' O O') : e3_Mv T ac (d * d') O O'' := fun z => by
   rw [e3_ac_mul]; exact (h2 z).trans (h1 _)
-
-theorem e3_mv_inv {d : X.F} {O O' : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O O') : e3_Mv T ac d⁻¹ O' O :=
-  fun z => by rw [h1, ← e3_ac_mul, mul_inv_cancel, e3_ac_one]
 
 theorem e3_mv_pow {d : X.F} {O : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O O) (n : ℕ) :
     e3_Mv T ac (d ^ n) O O := by
@@ -567,52 +530,6 @@ theorem e3_mv_pow {d : X.F} {O : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O O) (n :
   | zero => intro z; rw [pow_zero, e3_ac_one]
   | succ n ih => rw [pow_succ]; exact e3_mv_mul ih h1
 
-theorem e3_mv_ex (h : e3_Ext T ac) (d : X.F) (O : Place (Qb p) T.KK) : ∃ O', e3_Mv T ac d O O' := by
-  refine ⟨⟨O.1.comap (ac (SemidirectProduct.inl d⁻¹) : T.KK →+* T.KK), fun c => ?_, fun ht => O.2.2 ?_⟩,
-    fun z => ?_⟩
-  · show ac (SemidirectProduct.inl d⁻¹) (algebraMap (Qb p) T.KK c) ∈ O.1
-    rw [e3_ac_const h]; exact O.2.1 c
-  · rw [eq_top_iff]
-    intro z _
-    have hz : ac (SemidirectProduct.inl d) z ∈ O.1.comap (ac (SemidirectProduct.inl d⁻¹) : T.KK →+* T.KK) := by
-      rw [ht]; trivial
-    have hz' : ac (SemidirectProduct.inl d⁻¹) (ac (SemidirectProduct.inl d) z) ∈ O.1 := hz
-    rwa [← e3_ac_mul, inv_mul_cancel, e3_ac_one] at hz'
-  · show _ ↔ ac (SemidirectProduct.inl d⁻¹) (ac (SemidirectProduct.inl d) z) ∈ O.1
-    rw [← e3_ac_mul, inv_mul_cancel, e3_ac_one]
-
-theorem commute_of_mem_procyclic₂ {c b : X.F} (h : c * b = b * c) {a : X.F} (ha : a ∈ Cyc c) : a * b = b * a := by
-  have hcl : IsClosed ((Subgroup.centralizer {b} : Subgroup X.F) : Set X.F) := by
-    have : ((Subgroup.centralizer {b} : Subgroup X.F) : Set X.F) = {g | g * b = b * g} := by
-      ext g; exact Subgroup.mem_centralizer_singleton_iff
-    rw [this]; exact isClosed_eq (by fun_prop) (by fun_prop)
-  have hle : Cyc c ≤ Subgroup.centralizer {b} :=
-    Subgroup.topologicalClosure_minimal _
-      (Subgroup.zpowers_le.2 (Subgroup.mem_centralizer_singleton_iff.2 h)) hcl
-  exact Subgroup.mem_centralizer_singleton_iff.1 (hle ha)
-
-theorem e3_cyc_comm {c a b : X.F} (ha : a ∈ Cyc c) (hb : b ∈ Cyc c) : a * b = b * a :=
-  commute_of_mem_procyclic₂ (commute_of_mem_procyclic₂ rfl hb).symm ha
-
-theorem e3_cyc_conj (t : X.F) {c a : X.F} (ha : a ∈ Cyc c) : t * a * t⁻¹ ∈ Cyc (t * c * t⁻¹) := by
-  have hcl : IsClosed (((Cyc (t * c * t⁻¹)).comap (MulAut.conj t).toMonoidHom : Subgroup X.F) : Set X.F) := by
-    have k : IsClosed ((Cyc (t * c * t⁻¹) : Subgroup X.F) : Set X.F) := Subgroup.isClosed_topologicalClosure _
-    exact k.preimage (f := fun v : X.F => t * v * t⁻¹) (by fun_prop)
-  have hle : Cyc c ≤ (Cyc (t * c * t⁻¹)).comap (MulAut.conj t).toMonoidHom :=
-    Subgroup.topologicalClosure_minimal _
-      (Subgroup.zpowers_le.2 (Subgroup.le_topologicalClosure _ (Subgroup.mem_zpowers _))) hcl
-  exact hle ha
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-variable {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK}
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 end
@@ -665,11 +582,6 @@ theorem e3_new_a (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (d : X.F) (z : T.KK) :
     (extendedBarePretower h hφ).a d z = ac (SemidirectProduct.inl d) z := by
   have hE : SemidirectProduct.inl d ∈ (extendedBarePretower h hφ).E := trivial
   rw [Pre0.a, dif_pos hE]; rfl
-
-theorem e3_new_mv (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (d : X.F) (O O' : Place (Qb p) T.KK) :
-    (extendedBarePretower h hφ).MapsTowerPlaceTo d O O' ↔ e3_Mv T ac d O O' := by
-  refine (and_iff_right (show d ∈ (extendedBarePretower h hφ).D from trivial)).trans (forall_congr' fun z => ?_)
-  rw [e3_new_a]
 
 theorem e3_free (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (O : Place (Qb p) T.KK)
     (e : (⊤ : Subgroup (ArithSemidirectProduct A))) (he : (e : ArithSemidirectProduct A).right = 1) (hO : ∀ z, z ∈ O.1 ↔ ac e z ∈ O.1) : e = 1 := by
@@ -873,14 +785,6 @@ theorem e3_cont (H : e3_Hyp X A) (T : Pre A) (hT : T.Tower) (hB : T.HasOpenGroup
       characterForm_congr_eqOn T.toPre0 (h1 f hf hσ.1).2, characterForm_congr_eqOn T.toPre0 (h2 f hf hσ.2).2]
   exact hle hz
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-noncomputable section
-open Polynomial IntermediateField
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 end

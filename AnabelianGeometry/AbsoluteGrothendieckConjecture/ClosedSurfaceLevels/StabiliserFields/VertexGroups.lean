@@ -8,8 +8,6 @@ export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (Im_cj_of_mem_nz cj_Op
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (cj_sup_distrib coe_NE continuous_conjNormal_ker₂ mul_mul_inv_mem_conjSubgroup mem_extNormaliser_iff_conj_eq mem_proPResidual_iff mem_proPResidual_iff_map_eq_one mem_cE_iff mem_cj_iff mem_normaliser_iff_conj_eq mem_levelPreimage_iff mem_pre')
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Ba (normaliser_le_normaliser_proPResidual conj_mem_of_mem_normaliser₂ levelPreimage_bot pre_cj_q_eq_cj_pre pre_closed levelPreimage_inf levelPreimage_inj levelPreimage_le_iff pre_leN levelPreimage_mono pre_nz levelPreimage_top)
 end AbsoluteGrothendieck.ClosedGroupLevels.Ba
-namespace AbsoluteGrothendieck.ClosedGroupLevels.Chain
-end AbsoluteGrothendieck.ClosedGroupLevels.Chain
 namespace AbsoluteGrothendieck.ClosedGroupLevels.Fd
 export _root_.AbsoluteGrothendieck.LevelTreeComparison.Fd (centraliserModProPResidual_le_normaliser fd_mem_nz fd_nz_closed)
 end AbsoluteGrothendieck.ClosedGroupLevels.Fd
@@ -28,13 +26,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 variable {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
   {π : E →* Γ} {n : ℕ} {x : Fin n → π.ker} {N : Subgroup π.ker}
-
-theorem conj_mem_levelEdges_of_mem_level {C : Subgroup π.ker} (h : C ∈ LevelEdges₂ π x N) {u : π.ker} (hu : u ∈ N) : cj u C ∈ LevelEdges₂ π x N := by
-  obtain ⟨L, hL, e, f, rfl⟩ := h
-  exact ⟨L, hL, e, L.q ⟨u, hu⟩ * f, by rw [cj_mul_left, pre_cj_q_eq_cj_pre]⟩
-theorem conj_mem_levelCusps_of_mem_level {C : Subgroup π.ker} (h : C ∈ LevelCusps₂ π x N) {u : π.ker} (hu : u ∈ N) : cj u C ∈ LevelCusps₂ π x N := by
-  obtain ⟨L, hL, e, f, rfl⟩ := h
-  exact ⟨L, hL, e, L.q ⟨u, hu⟩ * f, by rw [cj_mul_left, pre_cj_q_eq_cj_pre]⟩
 
 theorem fd_flag [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (h1 : LevelNodeIffTree p) (hp : p ≠ 2) {g : ℕ}
     {α β : Fin g → π.ker} (H : IsClosedSurfaceWeightExtension p π α β x) (hN : IsOpen (N : Set π.ker)) {V : Subgroup π.ker}

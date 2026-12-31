@@ -24,13 +24,6 @@ theorem matrixModXPow_trans {k : ℕ} {E F G : Matrix (Fin m) (Fin m) (PowerSeri
 theorem matrixModXPow_mono {k k' : ℕ} (hk : k' ≤ k) {E F : Matrix (Fin m) (Fin m) (PowerSeries R)}
     (h : matrixModXPow k E F) : matrixModXPow k' E F := fun i l => (pow_dvd_pow _ hk).trans (h i l)
 
-theorem matrixModXPow_add {k : ℕ} {E F E' F' : Matrix (Fin m) (Fin m) (PowerSeries R)} (h : matrixModXPow k E F)
-    (h' : matrixModXPow k E' F') : matrixModXPow k (E + E') (F + F') := by
-  intro i l
-  have : (E + E') i l - (F + F') i l = (E i l - F i l) + (E' i l - F' i l) := by
-    simp only [Matrix.add_apply]; ring
-  rw [this]; exact dvd_add (h i l) (h' i l)
-
 theorem matrixModXPow_mul_left {k : ℕ} (A : Matrix (Fin m) (Fin m) (PowerSeries R))
     {E F : Matrix (Fin m) (Fin m) (PowerSeries R)} (h : matrixModXPow k E F) : matrixModXPow k (A * E) (A * F) := by
   intro i l

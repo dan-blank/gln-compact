@@ -18,11 +18,6 @@ theorem der_diagonal_apply {S J : Type} [CommRing S] [Fintype J] [DecidableEq J]
   · intro a _ ha; simp [Matrix.diagonal_apply_ne _ ha]
   · simp
 
-theorem ringHom_map_der_apply {S T J : Type} [CommRing S] [CommRing T] [Fintype J] [DecidableEq J]
-    (f : S →+* T) (X : Matrix (Fin n) (Fin n) S) (w : (J → Fin n) → S) (I : J → Fin n) :
-    f (der X w I) = der (X.map f) (fun i => f (w i)) I := by
-  simp [der, map_sum, map_mul, Matrix.map_apply]
-
 theorem ev_injective_of_det_ne_zero {S J : Type} [Field S] [Fintype J] [DecidableEq J]
     {v : Matrix (Fin n) (Fin n) S} (hv : v.det ≠ 0) {x y : (J → Fin n) → S}
     (h : ev x v = ev y v) : x = y := by

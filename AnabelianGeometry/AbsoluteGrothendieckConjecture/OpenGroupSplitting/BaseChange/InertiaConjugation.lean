@@ -24,10 +24,5 @@ theorem ps_H_conj (g : padicAbsGaloisGroup p) {σ : padicAbsGaloisGroup p} (hσ 
 
 instance ps_H_normal : (padicInertiaSubgroup p).Normal := ⟨fun n hn g => ps_H_conj p g hn⟩
 
-theorem conjugationExists_inertia : ConjugationExists p := by
-  intro σ0
-  refine ⟨MulAut.conjNormal σ0, fun τ => ?_⟩
-  rw [MulAut.conjNormal_apply]
-
 end
 end AbsoluteGrothendieck.SenSplittingMarkedGroup.SenConjugationTransport

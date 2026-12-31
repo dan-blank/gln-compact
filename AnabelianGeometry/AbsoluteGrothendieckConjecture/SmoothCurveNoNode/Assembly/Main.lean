@@ -75,39 +75,5 @@ theorem curveGroupIsMarkedExtension_of_noNode (h : ProPCurveIsomorphisms.In p) (
   exact ⟨b2.1.2.2.1, ⟨α, β, y, b1, b2.2.1⟩, hM, hW Γ G3 H0 E π.ker π _ ρ3 ρ hπ a1 a2 b3 b4,
     (hS Γ G3 E π.ker π _ ρ3 n x hπ a1).2 (hC hp G3 π.ker ρ3 g n x a1.1 hn h3 a3)⟩
 
-theorem smoothCurveExtensionNoNode_of_isMarkedExtension (hC : CurveGroupIsMarkedExtension p) : SmoothCurveExtensionNoNode p := fun hp Γ E _ _ _ _ _ _ π g n x a1 a2 a3 a4 a5 a6 =>
-  (hC hp Γ E π g n x a1 a2 a3 a4 a5 a6).2.2.2.2
-
-theorem curveGroupIffMarkedExtension_of_localTheorem (hC : CurveGroupIsMarkedExtension p) (hT : CrossedProductExtension.NonsplitLocalTheoremAtLeastOneCusp p) : MarkedExtensionIsCurveGroupIff p :=
-  fun hp Γ E _ _ _ _ _ _ π g n α β x a1 a2 a3 a4 a5 a6 =>
-    ⟨fun k => hT hp Γ E π g n α β x a1 a2 a3 a4 a5 a6 k.1 k.2,
-      fun k => (hC hp Γ E π g n x a1 a2 a3 a5.1 a5.2.1 k).2.2.2⟩
-
-theorem curveGroupIffCuspSection_of_noNode (h : ProPCurveIsomorphisms.In p) (hl : PuncturedLineInertia.LangStatement p) (hL : ProPCurveIsomorphisms.LocalTheoremPositiveCusps p) (hC : SmoothCurveGroupNoNode p) :
-    CurveGroupEquivalence p := by
-  intro hp G1 H0 F _ _ _ _ _ _ ρ1 ρ g n α β x c0 hP hM hE hA
-  have ha : CurveSurfaceGroup.Act p ρ1 ρ := ⟨hE.1, hE.2.1, hE.2.2.1, hE.2.2.2.1⟩
-  constructor
-  · rintro ⟨h1, h2, hN⟩
-    obtain ⟨k1, k2, k3⟩ := CurveSurfaceGroup.as_marked hE
-    exact hL G1 H0 F ρ1 ρ g n α β x c0 ⟨⟨hp, k1, hP, CurveSurfaceGroup.freeP_of_markSys hM, k2, h1⟩, hM, k3⟩ h2 hE
-      (hl G1 H0 F ρ1 ρ ha (CurveSurfaceGroup.as_fg F hP (CurveSurfaceGroup.freeP_of_markSys hM)) h1) hA hN
-  · intro hX
-    obtain ⟨_, _, _, -, -, h1, -, -, h2, -⟩ := h.conv hp G1 H0 F ρ1 ρ g n x c0 hM.2.1 ha hX
-    exact ⟨h1.1.2.2.2.2.2, h2, hC hp G1 F ρ1 g n x hE.1 hM.1 hM.2.1 hX⟩
-
-theorem existsCurveGroupWithCuspSection_of_noNode (hI : CurveSurfaceGroup.ExistsMarkedExtensionInstance p) (hC : SmoothCurveGroupNoNode p) : ExistsCurveGroupInstance p := by
-  intro hp g n c0 h3
-  obtain ⟨G1, H0, F, i1, i2, i3, i4, i5, i6, ρ1, ρ, α, β, x, a1, a2, a3, a4, a5, a6⟩ := hI hp g n c0 h3
-  exact ⟨G1, H0, F, i1, i2, i3, i4, i5, i6, ρ1, ρ, α, β, x, a1, a2, a3, a4, a5,
-    hC hp G1 F ρ1 g n x a3.1 a1.2.1.1 h3 a6, a6⟩
-
-theorem existsCurveGroupExtension_of_cuspSection (hI : ExistsCurveGroupInstance p) (hS : NoStableClassFormsEquivalent p) (hH : Hyp_Cut p) : SurfaceGroupExample p := by
-  intro hp g n hn h3
-  obtain ⟨G1, H0, F, i1, i2, i3, i4, i5, i6, ρ1, ρ, α, β, x, a1, a2, a3, a4, -, a6, -⟩ := hI hp g n ⟨0, hn⟩ h3
-  obtain ⟨j1, j2, j3, j4, hs, hy⟩ := hH G1 H0 F ρ1 ρ g n α β x a1.1.2.2.1 a1.2.1 a3 a4 a2
-  exact ⟨G1, galoisSemidirect ρ1, inferInstance, inferInstance, j1, j2, j3, j4, galoisSemidirectRight ρ1, _, _, _, hy,
-    (hS G1 G1 (galoisSemidirect ρ1) F (galoisSemidirectRight ρ1) (semidirectKernelEquiv ρ1) ρ1 n x hy.2.1 hs).2 a6⟩
-
 end
 end AbsoluteGrothendieck.SmoothCurveNoNode.TowerAssembly₂

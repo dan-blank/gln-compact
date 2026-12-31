@@ -30,7 +30,6 @@ variable (a b : Fin g → D) (c : Fin n → D)
 theorem handlePrefix_zero : wa a b 0 = 1 := by simp [wa]
 theorem wa_succ_eq_mul_commutator (i : Fin g) : wa a b (i + 1) = wa a b i * (a i * b i * (a i)⁻¹ * (b i)⁻¹) := prod_take_succ_ofFn _ i
 theorem cuspPrefix_zero : wc a b c 0 = wa a b g := by simp [wc]
-theorem cuspPrefix_succ (k : Fin n) : wc a b c (k + 1) = wc a b c k * c k := by rw [wc, prod_take_succ_ofFn, wc, mul_assoc]
 theorem wc_top_eq_rel : wc a b c n = rel a b c := by
   rw [wc, wa, rel, List.take_of_length_le (by simp), List.take_of_length_le (by simp)]
 theorem wa_dual_eq_inv (i : ℕ) : wa (dA a b) (dB a b) i = (wa a b i)⁻¹ := by
@@ -118,8 +117,4 @@ theorem ProPSurfaceGroup.dense : Dense (Subgroup.closure (Set.range S.a ∪ Set.
   have : x⁻¹ * k ∈ U.toSubgroup := QuotientGroup.eq.1 hkg.symm
   simpa using hU this
 end
-def DualGeneratorsPresentation : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (F : Type) [Group F] [TopologicalSpace F] [Pf F] (S : ProPSurfaceGroup p g n F),
-  ∃ T : ProPSurfaceGroup p g n F, T.a = dA S.a S.b ∧ T.b = dB S.a S.b ∧
-    ∀ k t, T.c k t = wc S.a S.b (fun i => S.c i (ofAdd 1)) k * (S.c k t)⁻¹ * (wc S.a S.b (fun i => S.c i (ofAdd 1)) k)⁻¹
-theorem DG_of : DualGeneratorsPresentation := fun _ _ _ _ _ _ _ _ S => ⟨S.dual, rfl, rfl, S.dual_c⟩
 end ProPGrothendieck.CuspidalExtension

@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.Part11
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part24.Part03.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part24.Part03.Part07
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section12.Part04
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.L

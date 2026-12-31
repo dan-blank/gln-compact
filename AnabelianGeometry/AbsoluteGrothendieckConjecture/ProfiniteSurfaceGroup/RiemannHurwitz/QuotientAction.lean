@@ -25,9 +25,6 @@ def descendedQuotientAction (hq : Function.Surjective q) (hN : ∀ u : U, q u = 
 theorem quotientAction_apply_quotient (hq : Function.Surjective q) (hN : ∀ u : U, q u = 1 → ac u = 1) (u : U) : descendedQuotientAction ac hq hN (q u) = ac u :=
   action_eq_of_quotient_eq ac hN _ _ (Function.surjInv_eq hq _)
 
-theorem quotientAction_eq_surjInv (hq : Function.Surjective q) (hN : ∀ u : U, q u = 1 → ac u = 1) (y : F1) :
-    descendedQuotientAction ac hq hN y = ac ((Function.surjInv hq y : U) : F) := rfl
-
 theorem eq_one_of_quotientAction_eq_one (hq : Function.Surjective q) (hN : ∀ u : U, q u = 1 → ac u = 1) (hN' : ∀ f : F, ac f = 1 → ∃ v : U, q v = 1 ∧ (v : F) = f) (y : F1) :
     descendedQuotientAction ac hq hN y = 1 → y = 1 := by
   intro h

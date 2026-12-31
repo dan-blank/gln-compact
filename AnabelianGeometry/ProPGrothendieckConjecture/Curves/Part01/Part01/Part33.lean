@@ -49,9 +49,4 @@ theorem valuation_le_of_fixed_by_inertia [T2Space Q] [TotallyDisconnectedSpace Q
   have e : fx (Qb p) (MetabelianQuotients.towerRestrict T O.toSubgroup O.isOpen).af ⊤ = fx (Qb p) T.af O :=
     IntermediateField.ext fun a => (tower_mem_fixedField_top_iff (MetabelianQuotients.towerRestrict T O.toSubgroup O.isOpen) a).trans (Subtype.forall.trans (tower_mem_fixedField_iff T _ a).symm)
   exact b_top (MetabelianQuotients.towerRestrict T O.toSubgroup O.isOpen) pl (e ▸ u) (fun V' a b d => ur V' a (e ▸ b) d.1 d.2) l
-theorem b_sz {F : Type} [Field F] [Algebra (Qb p) F] {L : IntermediateField (Qb p) F} {x : F} {W V V' : ValuationSubring F} (h : PlaceLiesInResidueDisc L x W V) (m : ∀ a ∈ ModelLocalRing L x W, a ∈ L) (pl : IsPlaceTrivialOnConstants (Qb p) V')
-    (e : ∀ a ∈ L, a ∈ V' ↔ a ∈ V) : PlaceLiesInResidueDisc L x W V' := ⟨pl, fun a n => (h.2 a n).imp fun c o => ⟨by
-  have := o.1
-  rw [← ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or] at this ⊢
-  rwa [e _ (inv_mem (sub_mem (m a n) (L.algebraMap_mem c)))], o.2⟩⟩
 end ProPGrothendieck.CurveTowers.A.P

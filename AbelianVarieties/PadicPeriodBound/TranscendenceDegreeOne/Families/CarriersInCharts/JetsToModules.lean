@@ -78,14 +78,6 @@ theorem IsModuleOverImage.smul (h : IsModuleOverImage r z) {f : ∀ j, 𝔞 j} {
   rw [e] at q ⊢
   obtain ⟨a, c⟩ := lw.quasiIso_of_mul _ _ sim0 q
   exact ⟨a, by rw [lw.op_mul _ _ a c, fix_of h c (.of_forall fun j => ⟨rfl, _, rfl⟩)]⟩
-theorem copy_one_module_property (x : S.X ι) : IsModuleOverImage r (S.cp 1 x) := by
-  have := il.one (fun _ => 1) _ x (q1 (S := S))
-  rw [lw.op_one, renaming_one_apply] at this
-  refine il.mono _ _ _ _ (il.tn _ _ _ 1 1 this) (.of_forall ?_)
-  rintro j ⟨_, _⟩ ⟨rfl, a, rfl⟩
-  refine Submodule.subset_span ⟨rfl, fun q' q => ?_⟩
-  exact Set.mem_of_eq_of_mem (y := (_, r j a q' q • 1)) (Prod.ext rfl (by ext; simp [mul_comm])) (by
-    change _ • _ ∈ Submodule.span _ _; exact Submodule.smul_mem _ _ (Submodule.subset_span (Prod.ext (inv_mul_cancel _) rfl)))
 structure HighOrderJetData (b : Base) (e : ∀ j, V j → ℕ) where
   n : ∀ j, V j → ℕ
   pos : ∀ j v, 0 < n j v
@@ -113,8 +105,6 @@ theorem via_J {k V α : Type} [CommRing k] [Fintype V] [DecidableEq V] [Fintype 
     rw [← coeff_map, map_mul, map_monomial, (Int.castRingHom k).map_one]; rfl
   · exact congrFun₂ (J_C _) _ _
 theorem HighOrderJetData.ρ_nil (j y) : t.ρ r j (X y ^ t.n j y) = 0 := (congrArg (fun s => reindexAlgEquiv (R j) _ (Equiv.prodComm _ _) (blockMatrixHom (r j) _ s)) (J_nil y)).trans (by rw [map_zero, map_zero])
-theorem HighOrderJetData.ρ_comm {j s} (h : ∀ a, Commute s (r j a)) (p) : Commute (s ⊗ₖ (1 : Matrix (ExponentBox₅ (t.n j)) _ (R j))) (t.ρ r j p) := Matrix.ext fun y x => by
-  refine Eq.trans ?_ ((congrFun₂ (h (Vl.J _ (t.n j) p y.2 x.2)).eq y.1 x.1).trans ?_) <;> simp [mul_apply, sum_prod_type, one_apply] <;> rfl
 theorem viaRepresentation_int_matrix (s : Mat (fun _ => ℤ) κ ι) : vi r (ci _ s) = k1 ν (ci _ s) := by
   funext j; ext y x; simp [via, ← diagonal_intCast, diagonal_apply, one_apply]
 variable (z) (θ θ' : Mat (IntegralRingInVariables V) ι ι)

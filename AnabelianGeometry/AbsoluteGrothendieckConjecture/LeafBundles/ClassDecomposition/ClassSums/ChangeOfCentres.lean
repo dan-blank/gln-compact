@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.LeafBundles.ClassDecomposition.ClassSums.Regrouping
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.LeafBundles.ClassDecomposition.ClassSums.GrowthBasic
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LeafBundles.ClassDecomposition.ClassProjectors.Lattice
 
 namespace AbsoluteGrothendieck.LeafBundles.ClassDecomposition
@@ -54,44 +54,6 @@ theorem near_dot_iff (σ : G) {μ : ℝ} {c x : Cp} :
   refine ⟨fun h => ?_, near_dot σ⟩
   have := near_dot σ⁻¹ h
   rwa [dot_inv, dot_inv] at this
-
-theorem class_transport (N : leafBundle S L Y) {r : ℝ} (hrad : r ∈ admissibleNormRadii Cp p)
-    {μ : ℝ} (hμ : 0 ≤ μ) (Cs : Finset Cp) (hsep : ∀ c ∈ Cs, ∀ c' ∈ Cs, c ≠ c' → μ < ‖c - c'‖)
-    (P : Cp → Fin N.B.n → MvPowerSeries (Fin S.g) Cp)
-    (hP : ∀ c ∈ Cs, P c ∈ idempotentBundleSections (N.B.e r) r ∧ sectionGrowthLe N r c μ (P c))
-    (d : Cp → Cp) (hd : ∀ a ∈ Cs, ∀ b ∈ Cs, a ≠ b → μ < ‖d a - d b‖)
-    (q : Cp → Fin N.B.n → MvPowerSeries (Fin S.g) Cp)
-    (hq : ∀ c ∈ Cs, q c ∈ idempotentBundleSections (N.B.e r) r ∧ sectionGrowthLe N r (d c) μ (q c))
-    (hsum : ∑ c ∈ Cs, P c = ∑ c ∈ Cs, q c) (K K0 : Cp → Prop) [DecidablePred K]
-    [DecidablePred K0] (hK : ∀ c ∈ Cs, ∀ c' ∈ Cs, ‖d c - c'‖ ≤ μ → (K c' ↔ K0 c)) :
-    ∑ c ∈ Cs.filter K, P c = ∑ c ∈ Cs.filter K0, q c := by
-  classical
-  obtain ⟨h1, h2⟩ := eq_sum_ite_norm_sub_le_and_eq_zero N hrad hμ Cs hsep P hP Cs d hd q hq hsum
-  rw [Finset.sum_congr rfl (fun c' hc' => h1 c' (Finset.mem_filter.1 hc').1), Finset.sum_comm,
-    Finset.sum_filter]
-  refine Finset.sum_congr rfl fun c hc => ?_
-  by_cases hex : ∃ c0 ∈ Cs, ‖d c - c0‖ ≤ μ
-  · obtain ⟨c0, hc0, hcl0⟩ := hex
-    have huniq : ∀ c' ∈ Cs, ‖d c - c'‖ ≤ μ → c' = c0 := by
-      intro c' hc' hcl
-      by_contra hne
-      refine (not_le.2 (hsep c' hc' c0 hc0 hne)) ?_
-      rw [show c' - c0 = (d c - c0) - (d c - c') by ring]
-      have hu := IsUltrametricDist.norm_add_le_max (d c - c0) (-(d c - c'))
-      rw [← sub_eq_add_neg, norm_neg] at hu
-      exact hu.trans (max_le hcl0 hcl)
-    by_cases hk : K0 c
-    · rw [if_pos hk, Finset.sum_eq_single c0
-        (fun c' hc' hne => if_neg fun hcl => hne (huniq c' (Finset.mem_filter.1 hc').1 hcl))
-        (fun h => absurd (Finset.mem_filter.2 ⟨hc0, (hK c hc c0 hc0 hcl0).2 hk⟩) h), if_pos hcl0]
-    · rw [if_neg hk]
-      refine Finset.sum_eq_zero fun c' hc' => if_neg fun hcl => ?_
-      have hc'0 := huniq c' (Finset.mem_filter.1 hc').1 hcl
-      subst hc'0
-      exact hk ((hK c hc c' (Finset.mem_filter.1 hc').1 hcl).1 (Finset.mem_filter.1 hc').2)
-  · push Not at hex
-    rw [h2 c hc hex]
-    simp
 
 end
 

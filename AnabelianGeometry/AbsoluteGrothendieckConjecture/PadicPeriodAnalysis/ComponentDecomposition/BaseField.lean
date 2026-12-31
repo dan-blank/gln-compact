@@ -141,9 +141,6 @@ theorem exists_residue_avoiding_finset_of_le (C1 : Subfield Cp) (hC1 : S.C ≤ C
   refine ⟨⟨x, hC1 hx⟩, hx1, fun s hs hs1 => ?_⟩
   exact hxs (s : Cp) (Finset.mem_image_of_mem _ hs) hs1
 
-theorem baseField_exists_residue_avoiding_finset : ∀ T : Finset S.C, ∃ x : S.C, ‖x‖ ≤ 1 ∧ ∀ s ∈ T, ‖s‖ ≤ 1 → 1 ≤ ‖x - s‖ :=
-  exists_residue_avoiding_finset_of_le S S.C le_rfl
-
 @[reducible] def subfieldNontriviallyNormed (C1 : Subfield Cp) (hC1 : S.C ≤ C1) : NontriviallyNormedField C1 :=
   { (inferInstance : NormedField C1) with
     non_trivial := by

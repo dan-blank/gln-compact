@@ -48,14 +48,6 @@ theorem closedDiscGaussNorm_add_le_max (hr : 0 ≤ r) (hf : isBoundedOnClosedDis
 
 theorem closedDiscGaussNorm_neg_le (hf : isBoundedOnClosedDisc r f) : closedDiscGaussNorm r (-f) ≤ closedDiscGaussNorm r f := closedDiscGaussNorm_le_of_bound (bd_neg (bound_closedDiscGaussNorm hf))
 
-theorem closedDiscGaussNorm_mul_le (hr : 0 ≤ r) (hf : isBoundedOnClosedDisc r f) (hg : isBoundedOnClosedDisc r g) : closedDiscGaussNorm r (f * g) ≤ closedDiscGaussNorm r f * closedDiscGaussNorm r g :=
-  closedDiscGaussNorm_le_of_bound (bd_mul hr (bound_closedDiscGaussNorm hf) (bound_closedDiscGaussNorm hg))
-
-theorem closedDiscGaussNorm_derivative (hr : 0 < r) (hf : isBoundedOnClosedDisc r f) : closedDiscGaussNorm r (PowerSeries.derivative (R := CC) f) ≤ closedDiscGaussNorm r f / r :=
-  closedDiscGaussNorm_le_of_bound (bd_deriv hr (bound_closedDiscGaussNorm hf))
-
-theorem norm_constantCoeff_le_closedDiscGaussNorm (hf : isBoundedOnClosedDisc r f) : ‖PowerSeries.constantCoeff f‖ ≤ closedDiscGaussNorm r f := bd_const (bound_closedDiscGaussNorm hf)
-
 theorem C_mul_le (hr : 0 ≤ r) (a : CC) (hg : isBoundedOnClosedDisc r g) : closedDiscGaussNorm r (PowerSeries.C a * g) ≤ ‖a‖ * closedDiscGaussNorm r g :=
   closedDiscGaussNorm_le_of_bound (bd_mul hr (bd_C a) (bound_closedDiscGaussNorm hg))
 

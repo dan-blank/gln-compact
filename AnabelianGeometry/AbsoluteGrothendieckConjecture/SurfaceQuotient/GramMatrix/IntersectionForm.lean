@@ -25,28 +25,13 @@ theorem generatorIntersectionForm_nondegenerate {g : ℕ} (x : ProPSurfaceGroupD
     simpa [generatorIntersectionForm, Pi.single_apply] using this
   · exact c.elim0
 
-theorem generatorIntersectionForm_add_right {g : ℕ} (x y y' : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm x (y + y') = generatorIntersectionForm x y + generatorIntersectionForm x y' := by
-  simp only [generatorIntersectionForm, Pi.add_apply, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
 theorem generatorIntersectionForm_smul_right {g : ℕ} (c : ℤ_[p]) (x y : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm x (c • y) = c * generatorIntersectionForm x y := by
   simp only [generatorIntersectionForm, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
-theorem generatorIntersectionForm_sub_left {g : ℕ} (x x' y : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm (x - x') y = generatorIntersectionForm x y - generatorIntersectionForm x' y := by
-  simp only [generatorIntersectionForm, Pi.sub_apply, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem generatorIntersectionForm_sub_right {g : ℕ} (x y y' : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm x (y - y') = generatorIntersectionForm x y - generatorIntersectionForm x y' := by
   simp only [generatorIntersectionForm, Pi.sub_apply, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
-
-theorem generatorIntersectionForm_smul_left {g : ℕ} (c : ℤ_[p]) (x y : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm (c • x) y = c * generatorIntersectionForm x y := by
-  simp only [generatorIntersectionForm, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
-theorem generatorIntersectionForm_zero_right {g : ℕ} (x : ProPSurfaceGroupDuality.Gen g 0 → ℤ_[p]) : generatorIntersectionForm x 0 = 0 := by
-  simp [generatorIntersectionForm]
 
 theorem gr_th_cc {h : ℕ} (a : Fin h → ℤ_[p]) : MvPowerSeries.constantCoeff (th p a) = 1 := DeterminantFactorization.IntegralLogarithm₃.grp_cc a
 theorem gr_th_add {h : ℕ} (a b : Fin h → ℤ_[p]) : th p (a + b) = th p a * th p b := DeterminantFactorization.IntegralLogarithm₃.grp_add_eq_mul a b

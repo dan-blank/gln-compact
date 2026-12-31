@@ -63,11 +63,6 @@ attribute [local instance low] Fintype.ofFinite
 
 variable {ρ : Type} [Finite ρ] (h : ρ → MvPolynomial σ k)
 
-theorem Lifting.Hc_map : (L.rules k a).Hc f (zeros h) =
-    (L.rules F a).Hc (f.map (algebraMap k F)) (zeros (map (algebraMap k F) ∘ h)) := by
-  rw [Rules.Hc_null _ 𝔸 f h, Rules.Hc_null _ 𝔸 _ (map (algebraMap k F) ∘ h)]
-  simp [rules, map_rename, map_id]
-
 theorem Lifting.duality : (L.rules k 𝔸).Hc f (zeros h) =
     (L.rules k 𝔻).Hc (-f) (disc ∩ tube h) ∘ (lefschetz K F ^ Nat.card σ / ·) := by
   have dual {τ : Type} [Fintype τ] (G : MvPolynomial τ k) : (L.rules k 𝔻).forms 𝔻.box G =

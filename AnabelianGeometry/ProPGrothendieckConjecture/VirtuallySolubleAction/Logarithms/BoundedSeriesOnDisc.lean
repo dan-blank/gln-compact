@@ -97,5 +97,4 @@ theorem leafTranslationRingHom_holds : LeafTranslationRingHom := by
       rw [← map_sub, mul_div_assoc', div_le_one d0] at o
       linarith
     rw [← sub_add_cancel t u, ofAdd_add, map_mul, this, one_mul]
-theorem leafTranslationRingHom_of_boundedOnDisc : LeafTranslationRingHom := leafTranslationRingHom_holds
 end ProPGrothendieck.VirtuallySolubleAction

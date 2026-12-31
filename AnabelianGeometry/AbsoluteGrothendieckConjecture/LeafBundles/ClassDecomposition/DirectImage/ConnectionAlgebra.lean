@@ -88,29 +88,6 @@ theorem vectorComponents_add (hW : W4Norm S) (j : ℕ) {m : ℕ} {g g' : Fin m �
   rw [directImageSection_add₂, directImageSection_vectorComponents hW j hg, directImageSection_vectorComponents hW j hg'] at h1
   exact h1
 
-theorem vectorComponents_subst_smul (hW : W4Norm S) (j : ℕ) {m : ℕ} {f : MvPowerSeries (Fin S.g) Cp}
-    (hf : f ∈ tateAlgebraEqualRadius Cp S.g (Y.rho L.n0)) {g : Fin m → MvPowerSeries (Fin S.g) Cp}
-    (hg : ∀ i, g i ∈ decomposableSubring Y j) :
-    vectorComponents Y j (subst (S.powerSeriesFamilyIterate L.pp j) f • g) = f • vectorComponents Y j g := by
-  have h1 := vectorComponents_phi hW j (v := f • vectorComponents Y j g)
-    (fun x => Subring.mul_mem _ hf (vectorComponents_mem hW j hg x))
-  rw [directImageSection_smul, directImageSection_vectorComponents hW j hg] at h1
-  exact h1
-
-theorem vectorComponents_sum (hW : W4Norm S) (j : ℕ) {m : ℕ} {ι : Type*} (s : Finset ι)
-    (g : ι → Fin m → MvPowerSeries (Fin S.g) Cp) (hg : ∀ l i, g l i ∈ decomposableSubring Y j) :
-    vectorComponents Y j (∑ l ∈ s, g l) = ∑ l ∈ s, vectorComponents Y j (g l) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    have := vectorComponents_phi (Y := Y) hW j (m := m) (v := 0) (fun _ => zero_mem _)
-    rwa [directImageSection_zero] at this
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      vectorComponents_add hW j (hg a) (fun i => by rw [Finset.sum_apply]; exact Subring.sum_mem _ fun l _ => hg l i),
-      ih]
-
 variable (Y) in
 def invScaledConstant (j : ℕ) : Cp := ((p : Cp) ^ j * Y.cs)⁻¹
 
@@ -118,10 +95,6 @@ variable (Y) in
 def scaledConnectionRecompose (N : leafBundle S L Y) (j : ℕ)
     (v : Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp) : Fin N.B.n → MvPowerSeries (Fin S.g) Cp :=
   (MvPowerSeries.C (invScaledConstant Y j) : MvPowerSeries (Fin S.g) Cp) • N.B.na (sectionFromDirectImage Y j v)
-
-theorem scaledConnectionRecompose_add (N : leafBundle S L Y) (j : ℕ) (v w : Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp) :
-    scaledConnectionRecompose Y N j (v + w) = scaledConnectionRecompose Y N j v + scaledConnectionRecompose Y N j w := by
-  simp only [scaledConnectionRecompose, directImageSection_add₂, map_add, smul_add]
 
 theorem scaledConnectionRecompose_sum (N : leafBundle S L Y) (j : ℕ) {ι : Type*} (s : Finset ι)
     (v : ι → Fin N.B.n × (Fin S.h → Fin (p ^ j)) → MvPowerSeries (Fin S.g) Cp) :

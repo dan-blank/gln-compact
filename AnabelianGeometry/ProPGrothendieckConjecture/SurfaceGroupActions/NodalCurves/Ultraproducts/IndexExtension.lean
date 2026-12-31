@@ -41,26 +41,6 @@ theorem eventually_forall_place_of_forall (T : ∀ i, (M i).FunctionFieldPlace �
   obtain ⟨Q, hQ, -⟩ := h.sq P
   filter_upwards [hQ, hT Q] with i h1 h2 using h1 ▸ h2
 
-theorem eventually_poleDegree_le [CharZero K] [IsAlgClosed K] (a : L.F) : ∀ᶠ i in 𝒰, (M i).pd (f a i) ≤ L.pd a := by
-  have h0 : ∀ i z, ∀ P ∈ (L.pv a).support, 0 ≤ Finsupp.single (q P i) (L.pv a P) z := fun i z P _ =>
-    Finsupp.single_nonneg.mpr (L.poleDivisor_pv_nonneg a P) z
-  refine (eventually_forall_place_of_forall h (fun i z => -(L.pv a).mapDomain (q · i) z ≤ ord z (f a i)) fun P => ?_).mono fun i hi => ?_
-  swap
-  · refine ((M i).pd_le_deg_of_mem_ll (fun z => ?_) (Or.inr hi)).trans (le_of_eq ?_)
-    · rw [Finsupp.mapDomain, Finsupp.sum, Finsupp.finsetSum_apply]
-      exact Finset.sum_nonneg (h0 i z)
-    · rw [CoordinatisedFunctionField.poleDegree_eq_deg_poleDivisor]
-      exact Finsupp.sum_mapDomain_index (fun _ => rfl) fun _ _ _ => rfl
-  filter_upwards [(h.od a P).1] with i hi
-  rw [hi.1, Finsupp.mapDomain, Finsupp.sum, Finsupp.finsetSum_apply]
-  have h1 := L.pv_apply_eq_max_neg_ord a P
-  by_cases hP : P ∈ (L.pv a).support
-  · have := Finset.single_le_sum (h0 i (q P i)) hP
-    rw [Finsupp.single_eq_same] at this
-    exact neg_le.mp (le_trans (by omega) this)
-  · have := Finset.sum_nonneg (h0 i (q P i))
-    rw [Finsupp.notMem_support_iff.mp hP] at h1
-    exact neg_le.mp (le_trans (by omega) this)
 end
 
 variable {X : I → NodalCurve C} {Y : NodalCurve K} (e : ∀ i, Y.V → (X i).V) (f : ∀ v, (Y.C v).F → ∀ i, ((X i).C (e i v)).F)
@@ -104,17 +84,6 @@ theorem eventually_functionSeq_sum {J : Type} (s : Finset J) (a : J → Y.Fn) : 
   | insert j s hj ih =>
     filter_upwards [ih, eventually_functionSeq_hom h (a j) (∑ j ∈ s, a j)] with i h1 h2
     rw [Finset.sum_insert hj, Finset.sum_insert hj, h2.1, h1]
-
-theorem functionSeq_injective_of_eventually (a b : Y.Fn) (hab : ∀ᶠ i in 𝒰, functionSeq e f a i = functionSeq e f b i) : a = b := by
-  obtain ⟨i, h1, h2⟩ := (hab.and (eventually_functionSeq_hom h (a - b) b)).exists
-  rw [sub_add_cancel, h1, eq_comm, add_eq_right] at h2
-  exact sub_eq_zero.mp (h2.2.2.2.2.mp h2.1)
-
-theorem exists_functionSeq_eq_of_pd_le (a : ∀ i, (X i).Fn) (n : ℤ) (ha : ∀ᶠ i in 𝒰, ∀ w, ((X i).C w).pd (a i w) ≤ n) :
-    ∃ b, ∀ᶠ i in 𝒰, functionSeq e f b i = a i := by
-  choose b hb using fun v => (h.u v).sf (fun i => a i (e i v)) n (ha.mono fun i hi => hi _)
-  refine ⟨b, ?_⟩
-  filter_upwards [eventually_functionSeq_apply h, eventually_functions_ext h, eventually_all.mpr hb] with i h1 h2 h3 using h2 _ _ fun v => (h1 _ v).trans (h3 v)
 
 theorem eventually_vertexSeq_eq_iff (v w : Y.V) : ∀ᶠ i in 𝒰, e i v = e i w ↔ v = w := h.bij.mono fun _ hi => hi.1.1.eq_iff
 
@@ -172,11 +141,5 @@ theorem eventually_functionSeq_mem_pointSeq_iff (a : Y.Fn) (P : Y.Pt) :
   filter_upwards [eventually_functionSeq_order_and_zero h a P] with i hi
   rw [mem_iff_ord, mem_iff_ord, hi.1]
 
-theorem exists_poleDegree_functionSeq_bound (a : Y.Fn) : ∃ n : ℤ, ∀ᶠ i in 𝒰, ∀ w, ((X i).C w).pd (functionSeq e f a i w) ≤ n := by
-  refine ⟨∑ v, (Y.C v).pd (a v), ?_⟩
-  filter_upwards [h.bij, eventually_functionSeq_apply h, eventually_all.mpr fun v => eventually_poleDegree_le (h.u v) (a v)] with i h1 h2 h3 w
-  obtain ⟨v, rfl⟩ := h1.1.2 w
-  rw [h2]
-  exact (h3 v).trans (Finset.single_le_sum (f := fun v => (Y.C v).pd (a v)) (fun v _ => CoordinatisedFunctionField.poleDegree_pd_nonneg _ _) (Finset.mem_univ v))
 end
 end ProPGrothendieck.NodalCurveReduction

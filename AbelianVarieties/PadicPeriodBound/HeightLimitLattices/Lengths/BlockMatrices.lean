@@ -12,12 +12,7 @@ theorem cols_mulVec [Fintype ι] [Fintype ι'] (a : Matrix κ ι ℝ) (b : Matri
 theorem re_cols [Fintype ι] [Fintype ι'] (a : Matrix κ ι ℚ) (b : Matrix κ ι' ℚ) (x : ι ⊕ ι' → ℝ) :
     re (fromCols a b) *ᵥ x = re a *ᵥ (fun i => x (.inl i)) + re b *ᵥ (fun i => x (.inr i)) := by
   ext k; simp [mulVec, dotProduct, Fintype.sum_sum_type, re]
-theorem re_rows_inl [Fintype ι] (a : Matrix κ ι ℚ) (b : Matrix κ' ι ℚ) (x : ι → ℝ) :
-    (fun k => (re (fromRows a b) *ᵥ x) (.inl k)) = re a *ᵥ x := rfl
-theorem re_rows_inr [Fintype ι] (a : Matrix κ ι ℚ) (b : Matrix κ' ι ℚ) (x : ι → ℝ) :
-    (fun k => (re (fromRows a b) *ᵥ x) (.inr k)) = re b *ᵥ x := rfl
 @[simp] theorem re_zero : re (0 : Matrix κ ι ℚ) = 0 := by ext; simp [re]
-theorem re_neg (a : Matrix κ ι ℚ) : re (-a) = -re a := by ext; simp [re]
 theorem re_smul (q : ℚ) (a : Matrix κ ι ℚ) : re (q • a) = (q : ℝ) • re a := by ext; simp [re]
 theorem re_mul_vec [Fintype ι] [Fintype κ] (s : Matrix κ' κ ℚ) (t : Matrix κ ι ℚ) (x : ι → ℝ) :
     re (s * t) *ᵥ x = re s *ᵥ (re t *ᵥ x) := by rw [re_mul, mulVec_mulVec]

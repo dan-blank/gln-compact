@@ -16,7 +16,4 @@ def T9 : Prop := A1' fun p _ X _ A h x => CurveLayerCondition A ⊤ → ∀ r i 
   ∃ f : A.P → ℂ_[p], ∀ c, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ζ.1 c → ∃ c', NodalCurveWithGroup.IsCharacterCocyclePair ⊤ ξ.1 c' ∧ ∀ᶠ V in A.𝓩, A.bz ζ.1 c V = f V * A.bz ξ.1 c' V
 def U1c : Prop := A1' fun _ _ _ _ A h _ => A.NonhyperellipticSeparation → 6 ≤ h → ∀ u, IsInjectiveLinearOnHoms A A u → LiftsToCocyclesOverFiniteSet A A u → ¬ ScalarActionNearOne A A → (∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → A.bz 1 (u l - l) = 0) → ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → u l = l
 def IsomorphismOnHomologyOfScalar : Prop := ForAllMapsToUnipotentCompletion fun _ i o _ g w => ScalarOnFormsGeneral ∨ ScalarOnFormsFullDisc ∧ w → i → o → g
-def ULc : Prop := ForAllMapsToUnipotentCompletion fun _ i o _ g w => w → i → o → g
-def InvariantIsomorphismExample : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → ¬ ForAllMapsToUnipotentCompletion fun p i o _ _ w => p = q → i → o → ¬ w
-def CommutatorTraceImplications : Prop := (NonhyperellipticGenusSixCondition → NonscalarActionConsequence → TwistedCanonicalSystemsSameRatios → T7 → T8 → T9 → U1c) ∧ (NS' → SurjectionOnFormsOfEigenrows → U1c → IsomorphismOnHomologyOfScalar) ∧ (IsomorphismOnHomologyOfScalar → (ScalarOnFormsGeneral → IsomorphismGeometricOnHomology) ∧ (ScalarOnFormsFullDisc → ULc))
 end ProPGrothendieck.HyperbolicCurves

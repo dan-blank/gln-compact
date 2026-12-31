@@ -18,12 +18,6 @@ theorem curveMapAuxCondition_transfer {A A₁ : Cu X Q} (tg : A.IsProPGroupOfCur
   obtain ⟨u, hu, e⟩ := su (A₁.π s₁)
   obtain ⟨v, hv, f⟩ := su (A₁.π s₂)
   exact ⟨u, hu, v, hv, by rw [e, f]; exact ne⟩
-theorem n0k_cs (hp : p ≠ 2) {A : Cu X Q} {O : Subgroup Q} {u : X.Ω} (h : A.IsUnitFunction O u) : ∃ V, A.IsCuspPlace V := by
-  obtain ⟨V, v, m, e⟩ := (((ev_holds₂ p X hp).2 u h.1).2.1 0).1
-  refine ⟨V, (h.2.2 V v).resolve_right fun o => ?_⟩
-  have := valuation_sub_placeValue_lt_one v m
-  rw [show X.ev V u = 0 from e, map_zero, sub_zero, o] at this
-  exact this.false
 def trivialOnHomsSubgroup₂ {O : Subgroup Q} (ch : SubgroupLayerCondition O) (N : Subgroup (MulAut Q)) (c : ∀ n ∈ N, Continuous n) : Subgroup (MulAut Q) where
   carrier := {n | IsTrivialOnHoms p O n ∧ n ∈ N}
   one_mem' := ⟨⟨c _ N.one_mem, fun _ _ _ _ => rfl⟩, N.one_mem⟩
@@ -45,10 +39,6 @@ theorem normalizes_trivialOnHomsSubgroup {A : Cu X Q} {O : Subgroup Q} (ch : Sub
   simp only [Function.comp, MulAut.apply_inv_self, Pi.one_apply] at e e1
   linear_combination e - e1
 end
-theorem n0_of (n0k : N0k) (lu : FormZerosStatement) : N0 := by
-  intro p _ X hp Q _ _ _ _ _ _ A P _ _ _ _ A₀ A₁ φ tg tg₀ cm cφ na ⟨u, un⟩
-  obtain ⟨N, h⟩ := lu p X hp Q A tg (curveMapAuxCondition_transfer tg na) (n0k_cs hp un)
-  exact n0k p X hp Q A P A₀ A₁ φ tg tg₀ cm cφ na ⟨n0k_cs hp un, N, fun O le r x ch r1 fr => h O le r x ch r1 fr ⟨u, un⟩⟩
 theorem n0a_of (n0k : N0k) (lk : DeepLayersSatisfyLayerCondition) : N0a := by
   intro p _ X hp Q _ _ _ _ _ _ A P _ _ _ _ A₀ A₁ φ tg tg₀ cm cφ na cs
   exact n0k p X hp Q A P A₀ A₁ φ tg tg₀ cm cφ na ⟨cs, lk p X hp Q A tg (curveMapAuxCondition_transfer tg na) cs⟩

@@ -44,9 +44,6 @@ theorem s0_zero : untiltToField p K 0 = 0 := by
 theorem s0_ne_zero {x : unitBallPreTilt p K} (hx : x ≠ 0) : untiltToField p K x ≠ 0 :=
   af1_untilt_ne_zero hx
 
-theorem s0_eq_zero {x : unitBallPreTilt p K} : untiltToField p K x = 0 ↔ x = 0 :=
-  ⟨fun h => by_contra fun hx => s0_ne_zero hx h, fun h => by rw [h, s0_zero]⟩
-
 theorem mk_span_prime_eq_zero_iff_norm_le (w : ultrametricClosedUnitBallSubring K) :
     Ideal.Quotient.mk (span {(p : ultrametricClosedUnitBallSubring K)}) w = 0 ↔ ‖(w : K)‖ ≤ ‖(p : K)‖ := by
   rw [Ideal.Quotient.eq_zero_iff_mem, ← pow_one (span {(p : ultrametricClosedUnitBallSubring K)}),

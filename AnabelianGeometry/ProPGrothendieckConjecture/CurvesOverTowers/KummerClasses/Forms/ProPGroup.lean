@@ -57,17 +57,6 @@ theorem exists_proPGroupOf (p2 : p ≠ 2) (D : CurveWithCusps X) (ht : Transcend
   exact congrArg (QuotientGroup.lift _ μ ku) (pk w)
 theorem exists_subgroup_mem_iff_additive_mem {M : Type} [AddCommGroup M] {l : X.Au → M} (h : ∀ s ∈ D.J, ∀ s' ∈ D.J, l (s * s') = l s + l s') (N : AddSubgroup M) : ∃ H : Subgroup X.Au, ∀ s, s ∈ H ↔ s ∈ D.J ∧ l s ∈ N :=
   ⟨(N.toSubgroup.comap (.mk' (fun u : D.J => ofAdd (l u)) fun a b => congrArg ofAdd (h _ a.2 _ b.2))).map D.J.subtype, fun s => ⟨by rintro ⟨u, m, rfl⟩; exact ⟨u.2, m⟩, fun m => ⟨⟨s, m.1⟩, m.2, rfl⟩⟩⟩
-theorem formRoots_fil {V} (v : V ∈ D.C) {e : X.Au → ℤ_[p]} : (chF D V).IsPadicClass p e ↔ D.IsPadicClass p e ∧ D.Z0 V e := ⟨fun a => ⟨⟨a.1, a.2.1, fun U u => (a.2.2 U u).imp fun _ c => ⟨⟨c.1.1, c.1.2.1, fun Z d f => c.1.2.2 Z d fun g => f g.1⟩, c.2⟩⟩,
-    fun u i j => Hz_apply_eq_zero_of_mem_K a (Subgroup.mem_sInf.2 fun _ c => c.2.2 V (D.st V v).1 (fun g => g.2 1 (one_mem _) (one_smul _ _)) u i j)⟩, fun ⟨a, z⟩ => ⟨a.1, a.2.1, fun U u => by
-  obtain ⟨N, n⟩ := NonarchimedeanAddGroup.is_nonarchimedean U u
-  obtain ⟨K, o, k⟩ := a.2.2 N N.mem_nhds_zero
-  obtain ⟨H, h⟩ := exists_subgroup_mem_iff_additive_mem a.1 N.toAddSubgroup
-  refine ⟨H, ⟨fun s m => ((h s).1 m).1, gm_imp o.2.1 fun s m => (h s).2 ⟨o.1 m, k s m⟩, fun W w c s m r => (h s).2 ⟨m, ?_⟩⟩, fun s m => n ((h s).1 m).2⟩
-  by_cases b : W ∈ D.C
-  · obtain ⟨g, g1, rfl⟩ : ∃ g ∈ D.J, g • V = W := by_contra fun q => c ⟨b, fun g x y => q ⟨g, x, y⟩⟩
-    rw [← class_conj_eq a (inv_mem g1) m, z _ (mul_mem (mul_mem (inv_mem g1) m) (inv_mem (inv_mem g1))) (by rw [inv_inv, mul_smul, mul_smul, r, inv_smul_smul])]
-    exact zero_mem _
-  · exact k s (o.2.2 W w b s m r)⟩⟩
 variable {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] {E : HyperbolicCurves.Cu X Q} (p2 : p ≠ 2) (h : IsProPGroupOf D E)
 include p2 h
 theorem formRoots_dn1 {e : X.Au → ℤ_[p]} (a : D.IsPadicClass p e) : ∃ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l ∧ l ∘ E.π = fun s => zC p (e s) := by
@@ -82,36 +71,6 @@ theorem formRoots_dn1 {e : X.Au → ℤ_[p]} (a : D.IsPadicClass p e) : ∃ l, N
   refine ⟨_, z, funext fun s => (em (s ∈ D.J)).elim (fun m => congrArg _ (ext_of_toZModPow.1 fun n => by rw [k, m2 n s m, toAdd_ofAdd])) fun m => ?_⟩
   rw [Function.comp_apply, h.2.2.1 s m, a.2.1 s m, map_zero]
   exact twistedCocycle_one_eq_zero z
-theorem formRoots_up {N : ℕ} {x : Fin N → Q} (fr : HyperbolicCurves.Fr p ⊤ x) (n2 : 2 ≤ N) : ∃ e : Fin N → X.Au → ℤ_[p], (∀ i, D.IsPadicClass p (e i)) ∧ ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → ∀ s, l (E.π s) = ∑ i, zC p (e i s) * l (x i) := by
-  obtain ⟨N, rfl⟩ : ∃ r, N = r + 1 := ⟨N - 1, by omega⟩
-  obtain ⟨-, -, -, e1, -, e2⟩ := exponentialLogarithm_ec_holds p Q ⊤ N x p2 (by omega) fr
-  choose! ν hν using e2
-  refine ⟨fun i s => ν (E.π s) i, fun i => ?_, fun l z s => hν _ trivial l z⟩
-  obtain ⟨l, z, e⟩ : ∃ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l ∧ ∀ u, l u = zC p (ν u i) := by
-    obtain ⟨a, b, -⟩ := e1 1 (Pi.single i 1) (cocycle_one_zero _)
-    exact ⟨_, a, fun u => by simp [hν u trivial _ a, show ∀ k, ec ⊤ x 1 (Pi.single i 1) (x k) = _ from congrFun b, Pi.single_apply]⟩
-  have zi : Function.Injective (zC p) := (algebraMap ℚ_[p] ℂ_[p]).injective.comp Subtype.val_injective
-  have o : ν 1 i = 0 := zi (by rw [← e, twistedCocycle_one_eq_zero z, map_zero])
-  have ad : ∀ s ∈ D.J, ∀ s' ∈ D.J, ν (E.π (s * s')) i = ν (E.π s) i + ν (E.π s') i := fun s a s' b => zi (by
-    rw [map_add, E.mp.mul s (h.2.1.ge a) s' (h.2.1.ge b), ← e, ← e, ← e, (z.2.2.2 _ trivial _ trivial).2]; simp)
-  refine ⟨ad, fun s m => (congrArg (ν · i) (h.2.2.1 s m)).trans o, fun U u => ?_⟩
-  obtain ⟨K, n⟩ := NonarchimedeanAddGroup.is_nonarchimedean U u
-  obtain ⟨H, k⟩ := exists_subgroup_mem_iff_additive_mem (l := fun s => ν (E.π s) i) ad K.toAddSubgroup
-  obtain ⟨ε, e0, e1⟩ := Metric.mem_nhds_iff.1 K.mem_nhds_zero
-  obtain ⟨O, hO⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one ((Metric.isOpen_ball (x := 0) (ε := ε)).preimage (continuousOn_univ.1 z.2.1)) (by simpa [twistedCocycle_one_eq_zero z] using e0)
-  exact ⟨H, ⟨fun s m => ((k s).1 m).1, gm_imp (gm_and_homomorphismSpace (go_geo D).2 (E.mp.con O.toOpenSubgroup)) fun s m => (k s).2 ⟨m.1, e1 (by simpa [e, norm_zC₂] using hO m.2)⟩, fun W w c s m r => (k s).2 ⟨m, by
-    rw [show E.π s = 1 from by_contra fun q => c (h.2.2.2.1 W ⟨w, s, h.2.1.ge m, r, q⟩), o]; exact zero_mem _⟩⟩, fun s m => n ((k s).1 m).2⟩
-omit p2 [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] in
-theorem eulerRank_add_one_le_of_free {N r : ℕ} {x : Fin N → Q} (fr : HyperbolicCurves.Fr p ⊤ x) (eu : D.HasEulerRank r) : r + 1 ≤ N := by
-  obtain ⟨-, -, z, -, fr⟩ := fr
-  have c := eu p hp.out 1 D ⟨⟨le_rfl, (go_geo D).2, fun _ _ _ _ m _ => m⟩, rfl⟩
-  choose! μ m1 m2 using h.2.2.2.2 1
-  have := Set.ncard_le_ncard_of_injOn (s := {l | D.IsHomExtendedByZero (pure 0) l}) (t := .univ) (fun l i => μ l (z i)) (fun _ _ => trivial) (fun l a l' b e => funext fun s => (em (s ∈ D.J)).elim (fun m => ofAdd.injective (by
-    rw [← m2 l a s m, ← m2 l' b s m]
-    exact DFunLike.congr_fun ((fr _ (IsPGroup.of_card (n := 1) (by simp)) _).unique (y₁ := (μ l).comp (⊤ : Subgroup Q).subtype) (y₂ := (μ l').comp (⊤ : Subgroup Q).subtype)
-                       ⟨(m1 l a).comp_continuous continuous_subtype_val, e⟩ ⟨(m1 l' b).comp_continuous continuous_subtype_val, rfl⟩) ⟨_, trivial⟩)) fun m => (a.2.1 s m).trans (b.2.1 s m).symm)
-  rw [c, Set.ncard_univ] at this
-  simpa [Nat.pow_le_pow_iff_right hp.out.one_lt] using this
 omit h in
 theorem auxiliary_property_of_function {I : Type} (F : Finset I) {c : I → Q → ℂ_[p]} (z : ∀ i, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 (c i)) (w : I → ℂ_[p]) : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 (∑ i ∈ F, w i • c i) ∧ E.bz 1 (∑ i ∈ F, w i • c i) = ∑ i ∈ F, w i • E.bz 1 (c i) := by
   have L := fun c z => ((co_holds p X p2 E.t E.B E.J Q E.π E.mp ⊤).2 1 c z).2.1

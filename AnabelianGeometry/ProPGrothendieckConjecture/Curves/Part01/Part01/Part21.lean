@@ -16,8 +16,6 @@ theorem exists_closed_subgroup_mem_iff_forall_dvd (f : ∀ g h x, n ∣ F (g * h
 theorem k1_ext (f : ∀ g h x, n ∣ F (g * h) x - (F g x + F h (x - ρ g))) (c : ∀ x, Continuous (F · x)) (a : ∀ g ∈ ({S.a 0, S.b 0} : Set _), ∀ x, n ∣ F g x) (h : ∀ (i : Fin r) x, F (S.c i.succ (ofAdd 1)) x = 0) (g x) : n ∣ F g x := by
   obtain ⟨H, k, m⟩ := exists_closed_subgroup_mem_iff_forall_dvd f c
   exact (m g).1 (m2_top S H k ((m _).2 (a _ (.inl rfl))) ((m _).2 (a _ (.inr rfl))) (fun i => (m _).2 fun x => h i x ▸ dvd_zero n) g) x
-theorem k1_hom {E : Y.Q → ℤ_[p]} (f : ∀ g h, n ∣ E (g * h) - (E g + E h)) (c : Continuous E) (a : ∀ g ∈ ({S.a 0, S.b 0} : Set _), n ∣ E g) (h : ∀ i : Fin r, E (S.c i.succ (ofAdd 1)) = 0) (g) : n ∣ E g :=
-  k1_ext S (ρ := fun _ => (0 : ℤ)) (F := fun g _ => E g) (fun g h _ => f g h) (fun _ => c) (fun g m _ => a g m) (fun i _ => h i) g 0
 variable (ρ F) in
 def K1e (H : AddSubgroup G) : Prop := (∀ g h x, F (g * h) x = F g x + F h (x - ρ g)) ∧ (∀ x, Continuous (F · x)) ∧ (∀ g x, ∀ z ∈ H, F g (x + z) = F g x) ∧ ∀ (i : Fin r) x, F (S.c i.succ (ofAdd 1)) x = 0
 variable {H : AddSubgroup G}
@@ -47,14 +45,6 @@ theorem cocycle_conj_eq_translate {d} (m : ρ d ∈ H) (g x) : F (g⁻¹ * d * g
   have := f.1 g (g⁻¹ * d * g) (x + ρ g)
   rw [← mul_assoc, mul_inv_cancel_left, f.1, sub_eq_add_neg, f.2.2.1 _ _ _ (neg_mem m), add_sub_cancel_right] at this
   linear_combination -this
-theorem k1_cl (O : Subgroup Y.Q) (o : IsOpen (O : Set Y.Q)) (m : ∀ d, d ∈ O ↔ ρ d ∈ H) (k : ∀ (i : Fin r) q, ρ (cu S i.succ q) = 0) :
-    ∃ e : O →* Multiplicative ℤ_[p], Continuous e ∧ KillsSubgroup (MarkPowerSubgroup S 0) e ∧ ∀ d, toAdd (e d) = F d 0 := by
-  let e : O →* Multiplicative ℤ_[p] := .mk' (fun d => ofAdd (F d 0)) fun a b => by
-    rw [← ofAdd_add, Subgroup.coe_mul, f.1, sub_eq_add_neg, f.2.2.1 _ _ _ (neg_mem ((m _).1 a.2))]
-  have c : Continuous e := continuous_ofAdd.comp ((f.2.1 0).comp continuous_subtype_val)
-  refine ⟨e, c, m2_kl S ⟨O, o⟩ e c 0 fun i q => ⟨pow_mem ((m _).2 (k i q ▸ zero_mem H)) _, congrArg ofAdd ?_⟩, fun _ => rfl⟩
-  have := cocycle_conj_eq_translate f (d := S.c i.succ (ofAdd 1)) (by simpa [cu] using show ρ (cu S i.succ 1) ∈ H from k i 1 ▸ zero_mem H) q⁻¹ 0
-  simpa [cu, f.2.2.2] using this
 omit f
 variable (p) in
 theorem exists_padicInt_floor_functions : ∃ (f : ℕ → ℤ_[p] → ℤ_[p]) (c : ℤ_[p]), (∀ x, f 0 x = x) ∧ ∀ k x, (∀ z, f k (x + p ^ k * z) = f k x + z) ∧ ∑ i : Fin p, f (k + 1) (x + (i * p ^ k : ℕ)) = f k x + c := by

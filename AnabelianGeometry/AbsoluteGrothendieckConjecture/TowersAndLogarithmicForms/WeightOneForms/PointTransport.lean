@@ -55,11 +55,6 @@ theorem isometricSemilinearAut_mem_FF {γ : G.CC ≃+* G.CC} (h : IsIsometricSem
   rintro _ ⟨b, hb, rfl⟩
   exact hK hb
 
-theorem isometricSemilinearAut_mem_FF_iff {γ : G.CC ≃+* G.CC} (h : IsIsometricSemilinearAut G γ) (c : G.CC) : γ c ∈ G.FF ↔ c ∈ G.FF := by
-  refine ⟨fun hc => ?_, isometricSemilinearAut_mem_FF h c⟩
-  have := isometricSemilinearAut_mem_FF (isIsometricSemilinearAut_symm h) _ hc
-  rwa [γ.symm_apply_apply] at this
-
 theorem isAlgebraicOverSubfield_isometricSemilinearAut {γ : G.CC ≃+* G.CC} (h : IsIsometricSemilinearAut G γ) (s : G.CC) (hs : isAlgebraicOverSubfield G.FF s) :
     isAlgebraicOverSubfield G.FF (γ s) := by
   obtain ⟨q, hq0, hq1, hq2⟩ := hs

@@ -38,21 +38,6 @@ theorem exists_ringHom_planeRestriction_iwasawaToPlane (ho : s.OnP) : ∃ (j : p
   obtain ⟨j, hj, -⟩ := ho.1
   exact ⟨j, j.comp (MvPowerSeries.map (GaussFieldAbelConverse.zc p)), funext fun f => (hj f).symm, funext fun f => (hj _).symm⟩
 
-theorem differential_senOperator_eq_eulerOperator (ho : s.OnP) (hD : Dth_Cut p) (v : Fin M.R → IteratedPowerSeries s.G.CC) :
-    dP s.β s.γ s.δ (ThP s.T v) = PlaneEulerOperator (dP s.β s.γ s.δ v) := by
-  obtain ⟨t, u, hl⟩ := s.sen.2.2.2.2.1
-  obtain ⟨j, jz, hj, -⟩ := exists_ringHom_planeRestriction_iwasawaToPlane s ho
-  refine planeBoundary_theta_of_generators _ _ _ _ (fun r => ?_) v
-  have h := congrArg s.onP (hD X M z s t u hl r)
-  rw [ho.2.2.2.2.1 t u hl] at h
-  have h2 : ∀ a, j (MvPowerSeries.map (GaussFieldAbelConverse.zc p) (th p a)) = ex (s.β a) (s.γ a) := fun a => by
-    rw [← hj]; exact ho.2.1 a
-  rw [hj, map_sum, h2] at h
-  rw [← h]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_mul, map_sub, map_one, h2, ← hj]
-  rfl
-
 theorem differential_cocycle_mulVec_action (ho : s.OnP) (hU : MatrixActionCommutesWithDifferential p) (σ : s.Γ) (v : Fin M.R → IteratedPowerSeries s.G.CC) :
     dP s.β s.γ s.δ ((s.U (s.O.res σ)).map s.iwasawaToPlane *ᵥ fun r => s.a2 σ (v r)) = s.a2 σ (dP s.β s.γ s.δ v) := by
   obtain ⟨j, jz, -, hj⟩ := exists_ringHom_planeRestriction_iwasawaToPlane s ho

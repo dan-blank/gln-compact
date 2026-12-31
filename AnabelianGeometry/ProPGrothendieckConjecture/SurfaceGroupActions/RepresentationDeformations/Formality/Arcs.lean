@@ -30,7 +30,6 @@ theorem finite_adjoin_nilpotent_mul {K C ι : Type} [Field K] [Ring C] [Algebra 
     rw [pow_eq_zero_of_le (not_lt.1 l) h, zero_mul]
     exact zero_mem _
 variable {p : ℕ} [Fact p.Prime] (X : Fr p)
-theorem map_mu_ringHom {A B : Type} [Ring A] [Ring B] (f : A →+* B) {g : ℕ} (Y Z : Fin g ⊕ Fin g → A) : f (mu Y Z) = mu (f ∘ Y) (f ∘ Z) := by simp [mu]
 theorem mu_iota_mem_hd_two : mu (FreeAlgebra.ι ℚ_[p]) (FreeAlgebra.ι ℚ_[p]) ∈ HomogeneousFreeAlgebraPart X 2 := by
   have : ∀ i j : X.I, FreeAlgebra.ι ℚ_[p] i * FreeAlgebra.ι ℚ_[p] j ∈ HomogeneousFreeAlgebraPart X 2 := fun i j => by
     rw [HomogeneousFreeAlgebraPart, sq]; exact Submodule.mul_mem_mul (Submodule.subset_span ⟨i, rfl⟩) (Submodule.subset_span ⟨j, rfl⟩)

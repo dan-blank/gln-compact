@@ -23,9 +23,6 @@ def DegreeOf (Sd : Cond) (c : ℕ) : Prop := ∀ (K₀ : IntermediateField ℚ �
       (∀ γ ∈ Φ.Gal io K' z x, MvPolynomial.eval (fun t => act γ e (q t)) f = 0) → f = 0) →
     (s + 1 : Cardinal) ≤ c + Algebra.trdeg ℚ
       (IntermediateField.adjoin ℚ (Set.range x ∪ Set.range fun t => Φ.val io z x (Φ.deRhamFormOfTensor e t)))
-theorem sharp_iff (c : ℕ) : Sharp c ↔ SharpOf (fun Φ l => Φ.Seeded l) c := Iff.rfl
-theorem degree_iff (c : ℕ) : Degree c ↔ DegreeOf (fun Φ l => Φ.Seeded l) c := Iff.rfl
-
 def DeStmt : Prop := ∀ (Sd : Cond) (c : ℕ), Sd.Rat → SharpOf Sd c → DegreeOf Sd c
 
 def Raw.Deck {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} (Φ : Raw K₀ n g) (γ : Mx g ℤ) : Prop :=

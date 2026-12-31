@@ -69,11 +69,6 @@ theorem inner_comb_eq_zero_of_indep (i : Indep (fun ω α => E α ω) Z) (h : Fi
 theorem inner_jetComb_nonneg (l : Loc Z) (h : FixX W Z y) : 0 ≤ ip y (𝒥.comb E a) := by
   rw [jetComb_eq_box_sum 𝒥 u]
   exact le_trans (sum_nonneg fun α _ => coneInner_comm _ y ▸ 𝒥.pos _ Z _ y (u.one α) l h) (inner_finsetBoxSum _ _ _)
-theorem inner_jetComb_add_independent (i : Indep (fun ω α => E α ω) Z) (h : FixX W Z y) (h' : FixX W Z y') :
-    ip (𝒥.comb E a ⊞₂ y) (𝒥.comb E a' ⊞₂ y') = ip (𝒥.comb E a) (𝒥.comb E a') + ip y y' := by
-  have := 𝒥.prod E Z a a' y y' u i h h'
-  simp only [dist_sq_eq, nrm_box_sq, inner_comb_eq_zero_of_indep 𝒥 u i h, inner_comb_eq_zero_of_indep 𝒥 u i h'] at this
-  linarith
 theorem boxAdd_comb_right_comm (i : Indep (fun ω α => E α ω) Z) (h : FixX W Z y) (h' : FixX W Z y') : (y ⊞₂ 𝒥.comb E a) ⊞₂ y' = (y ⊞₂ y') ⊞₂ 𝒥.comb E a :=
   flat3 (inner_comb_eq_zero_of_indep 𝒥 u i h) (inner_comb_eq_zero_of_indep 𝒥 u i h') (inner_comb_eq_zero_of_indep 𝒥 u i ((fix_cone Z).box h h')).le
 theorem comb_eq_single_boxAdd_compl (α) (a) : 𝒥.comb E a = 𝒥.comb (fun _ : Unit => E α) (fun x => a (α, x.2)) ⊞₂ 𝒥.comb (fun γ : {γ // γ ≠ α} => E γ.1) fun x => a (x.1.1, x.2) := by

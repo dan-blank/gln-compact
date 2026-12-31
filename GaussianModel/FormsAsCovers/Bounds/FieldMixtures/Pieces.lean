@@ -17,9 +17,6 @@ variable {K 𝔄 : Type} [OpField K] [NRing 𝔄] {C : Type*} [Category C] [Abel
 
 theorem eventually_off (c : S.Countable) : ∀ᶠ p in fresh 𝔄, Lies Sᶜ p := mem_iInf_of_mem S (mem_iInf_of_mem c (mem_principal_self _))
 
-theorem eventually_apart (z : γ) : ∀ᶠ p in fresh 𝔄, p ⫫ z :=
-  let ⟨_, c, o⟩ := exists_lies z; (eventually_off c).mono fun _ h => h.apart o disjoint_compl_left
-
 theorem Words.exists_units (W : Words K 𝔄) (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] (c : S.Countable) (z : γ) :
     ∃ E : ι → ι → 𝔄, IsUnits E ∧ (∀ i j, Lies Sᶜ (E i j)) ∧ ∀ i j, z ⫫ E i j := by
   obtain ⟨U, u, o⟩ := exists_lies z

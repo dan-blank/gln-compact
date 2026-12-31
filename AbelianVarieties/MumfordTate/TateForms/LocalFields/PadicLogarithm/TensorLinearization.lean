@@ -35,10 +35,6 @@ theorem clog_ev_smul (c : ℚ_[p]) (w : (J → Fin n) → ℚ_[p]) (A : Matrix (
     ev (c • w) A = c • ev w A := by
   funext I; simp only [ev, Pi.smul_apply, smul_eq_mul, mul_assoc, Finset.mul_sum]
 
-theorem clog_ev_sub (w w' : (J → Fin n) → ℚ_[p]) (A : Matrix (Fin n) (Fin n) ℚ_[p]) :
-    ev (w - w') A = ev w A - ev w' A := by
-  funext I; simp only [ev, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
-
 noncomputable def clogEv (J : Type) [Fintype J] [DecidableEq J] (A : Matrix (Fin n) (Fin n) ℚ_[p]) :
     Module.End ℚ_[p] ((J → Fin n) → ℚ_[p]) where
   toFun w := ev w A

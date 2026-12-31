@@ -15,8 +15,6 @@ def padicIntMulRightHom (a : ℤ_[p]) : Multiplicative ℤ_[p] →* Multiplicati
 theorem padicIntMulRightHom_cont (a : ℤ_[p]) : Continuous (padicIntMulRightHom a) :=
   continuous_ofAdd.comp ((continuous_id.mul continuous_const).comp continuous_toAdd)
 
-theorem padicIntMulRightHom_apply (a b : ℤ_[p]) : padicIntMulRightHom a (Multiplicative.ofAdd b) = Multiplicative.ofAdd (b * a) := rfl
-
 theorem exists_semidirectConjHom_eq_pow_unit {ν : X.F} (hν1 : ν ≠ 1) (hνc : ν ∈ Cusp X.x) :
     ∃ f : Multiplicative ℤ_[p] →* X.F, Continuous f ∧ f (Multiplicative.ofAdd 1) = ν ∧
       ∀ e : CrossedProductGroup A, semidirectConjHom e ν ∈ Cyc ν → semidirectConjHom e ν = f (Multiplicative.ofAdd ((A.u e.right : ℤ_[p]ˣ) : ℤ_[p])) := by

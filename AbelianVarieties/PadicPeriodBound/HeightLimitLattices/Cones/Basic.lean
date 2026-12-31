@@ -76,11 +76,6 @@ theorem flatCone_inner_boxSum {K : Set X} (h : FlatCone K) {z} (hz : z ∈ K) {x
   | succ n ih =>
     have a : ∀ i < n, x i ∈ K := fun i hi => hx i (by omega)
     rw [Finset.sum_range_succ, boxSum, h.add _ ((isCone_of_flatCone h).boxSum a) _ (hx n (by omega)) _ hz, ih a]
-theorem eq_of_cone_inner_eq {x y : X} (h₁ : ip x x = ip x y) (h₂ : ip y x = ip y y) : x = y := by
-  have := dist_sq_eq x y
-  rw [← coneInner_self, ← coneInner_self, h₁, ← h₂, coneInner_comm y x] at this
-  exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (by linarith))
-
 namespace IsoOn
 variable {K : Set X} {f : X → Y} (h : IsoOn K f) (hK : IsClosedUnderAddSmul K)
 include h
@@ -98,14 +93,6 @@ theorem boxSum {x : ℕ → X} {n : ℕ} (hx : ∀ i < n, x i ∈ K) : f (boxSum
   | succ n ih =>
     have a : ∀ i < n, x i ∈ K := fun i hi => hx i (by omega)
     rw [HCone.boxSum, h.box (hK.boxSum a) (hx n (by omega)), ih a]; rfl
-theorem flat {C : Set X} (l : C ⊆ K) (hC : FlatCone C) : FlatCone (f '' C) where
-  zero := ⟨0, hC.zero, h.zero hK⟩
-  smul := by rintro a _ ⟨x, hx, rfl⟩; exact ⟨_, hC.smul a x hx, h.smul a (l hx)⟩
-  box := by rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩; exact ⟨_, hC.box x hx y hy, h.box (l hx) (l hy)⟩
-  add := by
-    rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩
-    rw [← h.box (l hx) (l hy), h.cone_inner_map_map_of_mem hK (l hz) (l (hC.box x hx y hy)), h.cone_inner_map_map_of_mem hK (l hz) (l hx), h.cone_inner_map_map_of_mem hK (l hz) (l hy)]
-    exact hC.add x hx y hy z hz
 end IsoOn
 
 theorem inner_le_of_short_map {f : X → Y} (h : LipschitzWith 1 f) (hn : ∀ x, nrm (f x) = nrm x) (x y : X) :
@@ -156,13 +143,6 @@ theorem mean_lim {p : X} {y : ℕ → X} {c m C : ℝ} (hm : 0 ≤ m) (h : ∀ i
   refine le_trans ?_ (mul_le_mul_of_nonneg_left a (nrm_nonneg p))
   rw [← mul_div_assoc, le_div_iff₀' n1]
   exact mean_le fun i _ => h i
-theorem mean_fix {p y : X} {g : ℕ → X → X} {m C : ℝ} (hm : 0 ≤ m) (hg : ∀ i, Iso (g i)) (hp : ∀ i, g i p = p)
-    (hn : ∀ n : ℕ, nrm (boxSum (fun i => g i y) n) ^ 2 ≤ n ^ 2 * m ^ 2 + C * n) : ip p y ≤ nrm p * m :=
-  mean_lim hm (fun i => by rw [← (hg i).cone_inner_map_map, hp]) hn
-theorem mean_zero {p y : X} {g : ℕ → X → X} {C : ℝ} (hg : ∀ i, Iso (g i)) (hp : ∀ i, g i p = p)
-    (hn : ∀ n : ℕ, nrm (boxSum (fun i => g i y) n) ^ 2 ≤ C * n) : ip p y ≤ 0 := by
-  simpa using mean_fix (m := 0) (C := C) le_rfl hg hp (by simpa using hn)
-
 section Chart
 variable {ι : Type} [Fintype ι] {Ψ : (ι → ℝ≥0) → X} {c : ι → ℝ} (hs : ∀ (t : ℝ≥0) a, Ψ (t • a) = t • Ψ a)
   (hd : ∀ a b, dist (Ψ a) (Ψ b) ^ 2 = ∑ k, c k * ((a k : ℝ) - b k) ^ 2)
@@ -172,18 +152,6 @@ theorem chart_zero : Ψ 0 = 0 := by rw [← _root_.zero_smul ℝ≥0 (0 : ι →
 include hd
 omit [Hadamard X] in
 theorem chart_nrm (a) : nrm (Ψ a) ^ 2 = ∑ k, c k * (a k : ℝ) ^ 2 := by rw [nrm, ← chart_zero hs, hd]; simp
-omit [Hadamard X] in
-theorem chart_inner (a b) : ip (Ψ a) (Ψ b) = ∑ k, c k * (a k * b k) := by
-  rw [ip, chart_nrm hs hd, chart_nrm hs hd, hd, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, Finset.sum_div]
-  exact Finset.sum_congr rfl fun _ _ => by ring
-theorem chart_flat (ha : ∀ a b, Ψ (a + b) = Ψ a ⊞₂ Ψ b) : FlatCone (Set.range Ψ) where
-  zero := ⟨0, chart_zero hs⟩
-  smul := by rintro t _ ⟨a, rfl⟩; exact ⟨_, hs t a⟩
-  box := by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; exact ⟨_, ha a b⟩
-  add := by
-    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ _ ⟨z, rfl⟩
-    rw [← ha, chart_inner hs hd, chart_inner hs hd, chart_inner hs hd, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun _ _ => by simp only [Pi.add_apply, NNReal.coe_add]; ring
 omit hd [Fintype ι] in
 theorem chart_boxSum (ha : ∀ a b, Ψ (a + b) = Ψ a ⊞₂ Ψ b) (a : ℕ → ι → ℝ≥0) (n : ℕ) :
     boxSum (fun i => Ψ (a i)) n = Ψ (∑ i ∈ Finset.range n, a i) := by

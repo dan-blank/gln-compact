@@ -37,9 +37,6 @@ namespace AbsoluteGrothendieck.ProcyclicUniformWeights.Top
 open AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂ AbsoluteGrothendieck.ProcyclicUniformWeights.OrthogonalProcyclicFiniteness₂
 variable (p : ℕ) [Fact p.Prime]
 
-theorem uniformNonzeroWeights_holds : UniformNonzeroWeights p := AbsoluteGrothendieck.ProcyclicUniformWeights.U1.u1_main p
-theorem twistKeepsWeightMultiplicity_holds : TwistKeepsWeightMultiplicity p := AbsoluteGrothendieck.ProcyclicUniformWeights.U1.twist_keeps_weight_multiplicity p
-theorem galois_momentDistributionClopenVanishing_holds : GaloisMomentDistributionClopenVanishing p := AbsoluteGrothendieck.ProcyclicUniformWeights.ClopenVanishing.gc_main p
 theorem existsOrthogonalFamily_holds₂ : ExistsOrthogonalFamily p := AbsoluteGrothendieck.ProcyclicUniformWeights.OrthogonalProcyclicFiniteness₂.existsOrthogonalFamily_holds p
 
 theorem uniformWeightsOfFiniteness_of_actionKeepsWeight (hTR : procyclicLiftsKeepWeight p) (hIW : actionKeepsWeight p) : UniformWeightsOfFiniteness p := fun hKR =>
@@ -50,9 +47,6 @@ theorem uniformWeightsOfFiniteness_of_actionKeepsWeight (hTR : procyclicLiftsKee
 theorem uniformWeightsOfFiniteness_holds : UniformWeightsOfFiniteness p := uniformWeightsOfFiniteness_of_actionKeepsWeight p (u0_tr_tr p) (u0_tr_iwahori_invariant p)
 
 theorem lefschetzTraceEqTwo_holds : LefschetzTraceEqTwo p := lefschetzTraceEqTwo_holds₂ p
-
-theorem galois_senOperatorTraceEqOne_of_interpolation₂ (hI : AbsoluteGrothendieck.ProcyclicUniformWeights.SenOperatorTrace.gt_InterpT_Cut p) : GaloisSenOperatorTraceEqOne p :=
-  AbsoluteGrothendieck.ProcyclicUniformWeights.SenOperatorTrace.galois_senOperatorTraceEqOne_of_interpolation p (AbsoluteGrothendieck.ProcyclicUniformWeights.SenOperatorTrace.gt_haar p (lefschetzTraceEqTwo_holds p)) hI
 
 theorem isotypicWeightsOfFiniteness_of_senOperatorTraceEqOne (hT : GaloisSenOperatorTraceEqOne p) : IsotypicWeightsOfFiniteness p := fun hKR =>
   AbsoluteGrothendieck.ProcyclicUniformWeights.TwistedUniformWeights.isotypicWeightMultiplicity_of_lefschetzTraceEqTwo p (uniformWeightsOfFiniteness_holds p hKR) hT (lefschetzTraceEqTwo_holds p)

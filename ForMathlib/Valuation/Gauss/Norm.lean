@@ -151,48 +151,7 @@ theorem discNorm_le_iff {γ : Γ} : v.discNorm ρ P ≤ γ ↔ ∀ k : ℕ, v (P
 theorem mul_pow_le_discNorm (P : R[X]) (k : ℕ) : v (P.coeff k) * ρ ^ k ≤ v.discNorm ρ P :=
   v.discNorm_le_iff.1 le_rfl k
 
-@[simp] theorem discNorm_C (c : R) : v.discNorm ρ (C c) = v c :=
-  (v.monoidGauss_single _ 0 c).trans (by simp)
-
 @[simp] theorem discNorm_X : v.discNorm ρ X = ρ :=
   (v.monoidGauss_single _ 1 1).trans (by simp)
 
 end Valuation
-
-open MvPolynomial in
-theorem ValuationSubring.exists_mvPolynomial_eq_C_mul_residue_ne_zero {K : Type*} [Field K]
-    (O : ValuationSubring K) {τ : Type*} {P : MvPolynomial τ K} (hP : P ≠ 0) :
-    ∃ (c : K) (Q : MvPolynomial τ O), Q.map (IsLocalRing.residue O) ≠ 0 ∧
-      P = .C c * Q.map (algebraMap O K) := by
-  obtain ⟨m, hm, largest⟩ :=
-    P.support.exists_max_image (O.valuation <| P.coeff ·) (support_nonempty.2 hP)
-  have ne : P.coeff m ≠ 0 := mem_support_iff.1 hm
-  obtain ⟨Q, hQ⟩ : (P.coeff m)⁻¹ • P ∈ Set.range (MvPolynomial.map (algebraMap O K)) := by
-    refine mem_range_map_iff_coeffs_subset.2 fun c hc ↦ ?_
-    obtain ⟨d, hd, rfl⟩ := mem_coeffs_iff.1 hc
-    refine ⟨⟨(P.coeff m)⁻¹ * P.coeff d, O.mem_of_valuation_le_one _ ?_⟩, rfl⟩
-    rw [map_mul, map_inv₀]
-    exact inv_mul_le_one_of_le₀ (largest d (support_smul hd)) zero_le
-  have one : Q.coeff m = 1 := Subtype.ext (by simpa [coeff_map, ne] using congr(($hQ).coeff m))
-  exact ⟨P.coeff m, Q, fun zero ↦ by simpa [coeff_map, one] using congr(($zero).coeff m),
-    by rw [hQ, ← smul_eq_C_mul, smul_inv_smul₀ ne]⟩
-
-open MvPolynomial IsLocalRing in
-theorem ValuationSubring.maximum_principle {K τ : Type*} [Field K] (O : ValuationSubring K)
-    (P : MvPolynomial τ K) :
-    ∃ R : MvPolynomial τ (ResidueField O), R ≠ 0 ∧ R.totalDegree ≤ P.totalDegree ∧
-      ∀ h : τ → O, eval (residue O ∘ h) R ≠ 0 →
-        ∀ m, O.valuation (P.coeff m) ≤ O.valuation (eval (Subtype.val ∘ h) P) := by
-  obtain rfl | ne := eq_or_ne P 0
-  · exact ⟨1, by simp⟩
-  obtain ⟨c, Q, primitive, rfl⟩ := O.exists_mvPolynomial_eq_C_mul_residue_ne_zero ne
-  have c_ne : c ≠ 0 := by simpa using left_ne_zero_of_mul ne
-  refine ⟨Q.map (residue O), primitive, Finset.sup_mono ?support, fun h off m ↦ ?large⟩
-  case support => exact (support_map_subset _ Q).trans fun m ↦ by simp [coeff_map, c_ne]
-  have unit : O.valuation (eval h Q).1 = 1 := by
-    rwa [← O.valuation_eq_one_iff, ← residue_ne_zero_iff_isUnit, map_eval]
-  have value : eval (Subtype.val ∘ h) (Q.map (algebraMap O K)) = eval h Q :=
-    (map_eval (algebraMap O K) ..).symm
-  calc _ = O.valuation c * O.valuation (Q.coeff m).1 := by simp [coeff_map]
-    _ ≤ O.valuation c * O.valuation (eval h Q).1 := by grw [unit, O.valuation_le_one (Q.coeff m)]
-    _ = _ := by rw [map_mul, eval_C, value, map_mul]

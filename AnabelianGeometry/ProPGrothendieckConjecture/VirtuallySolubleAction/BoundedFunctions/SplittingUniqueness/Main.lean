@@ -185,5 +185,4 @@ theorem noIsotropicMovingPart_of_hypotheses_aux (kp : PrimitivesFromValuesAndPai
     (ev_mono₃ (s2 ψ z u v O ab _ _ _ (MonoidHom.ext z1) rx ry rx xy (hx O le o).1 (ty O le o) (au (sg_of_sg_zc_bc bf kp ks un sw yk' ul) O le o _ _ _ rx ry (tm O le o) (px.2 O le o) xy (hx O le o).2
       (au p1 O le o X n px (tm O le o)))) fun N h => holdsOffThinSubset_mono h fun χ _ _ h => sq_splitting_mono h ((span_singleton_le_iff_mem _ _).2 ⟨c, w, (funext l2).symm⟩) le_rfl)
     (.inl (ev_mono₃ (ym O le o).2 fun N h => holdsOffThinSubset_mono h fun _ _ _ h => h.le))
-theorem noIsotropicMovingPart_of_hypotheses : BoundedFunctionRingProperties → SpansStabiliseUniformly → RisingFamiliesPersist → SplittingSymmetries → YK' → CommonConstituentsAreRare → P1 → P2 → TracesOfConstantDeformations → MovingPartHasNonzeroTrace → NoIsotropicMovingPart := noIsotropicMovingPart_of_hypotheses_aux primitivesFromValuesAndPairing_holds (saturatedFamilies_of_boundedRingNoetherianFactorial boundedRingNoetherianFactorial_holds primitivesFromValuesAndPairing_holds)
 end ProPGrothendieck.VirtuallySolubleAction

@@ -14,23 +14,6 @@ def isWordLeibniz {K : Type} [CommRing K] {h n : ℕ} (Θ : nonemptyWordLe h n �
 
 variable (p : ℕ) [Fact p.Prime]
 
-def derivLengthThreeFixesRelator : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ →
-    ∀ A3, isMagnusCoordAction p ρ μ 3 A3 → ∀ Θ3, isSenDerivMatrix p H0 (repMatrixComplexPadic p A3) Θ3 →
-      infiniteMatrixMulVec p Θ3 (fun w => padicIntToComplexPadic p (μ (w21_x gen) w.1)) =
-        fun w => padicIntToComplexPadic p (μ (w21_x gen) w.1)
-
-def derivLengthThreeBlockEq : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) μ A Θ,
-    magnusDerivHypotheses p H0 V g gen ρ e μ A Θ →
-    ∀ A3, isMagnusCoordAction p ρ μ 3 A3 → ∀ Θ3, isSenDerivMatrix p H0 (repMatrixComplexPadic p A3) Θ3 →
-      ∀ w w' : nonemptyWordLe (g * 2) 2, Θ3 (wordLengthTwoToThree w) (wordLengthTwoToThree w') = Θ w w'
-
 def derivLengthThreeLeibniz : Prop :=
   ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
     [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)

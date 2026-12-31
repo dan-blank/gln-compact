@@ -31,10 +31,6 @@ theorem twistedActionJetMap_order_zero {g R : ℕ} (B : Matrix (Fin R) (Fin R) (
     twistedActionJetMap (k := 0) B z ψ y (r, zeroMultiIndex g) = ∑ l, taylorCoeffAt z (B r l) 0 * y (l, zeroMultiIndex g) := by
   simp [twistedActionJetMap, zeroMultiIndex, Finset.HasAntidiagonal.antidiagonal_zero, a_deg_zero, a_box_zero, extendByZeroMultiIndex]
 
-theorem pderiv_C_cpSeries {g : ℕ} (i : Fin g) (a : ℂ_[p]) : pderiv (R := ℂ_[p]) i (C a : padicComplexPowerSeries p g) = 0 := by
-  ext n
-  rw [MvPowerSeries.coeff_pderiv, MvPowerSeries.coeff_add_single_C, zero_mul, map_zero]
-
 theorem taylorCoeffAt_sum₂ {g : ℕ} {r : ℝ} (hr : 0 < r) {z : Fin g → ℂ_[p]} (hz : ∀ i, ‖z i‖ ≤ r) {ι : Type}
     (s : Finset ι) (f : ι → MvPowerSeries (Fin g) ℂ_[p]) (hf : ∀ l, f l ∈ tateAlgebraEqualRadius ℂ_[p] g r)
     (I : Fin g →₀ ℕ) : taylorCoeffAt z (∑ l ∈ s, f l) I = ∑ l ∈ s, taylorCoeffAt z (f l) I := by

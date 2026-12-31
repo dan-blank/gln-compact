@@ -16,10 +16,6 @@ theorem T2_sub {n : ℕ} {f g : IteratedPowerSeries D.K} (hf : T2 (D.r n) (D.ρ 
   obtain ⟨S, hS⟩ := T2_ring (K := D.K) (D.r_pos n) (D.ρ_pos n)
   exact (hS _).1 (S.sub_mem ((hS _).2 hf) ((hS _).2 hg))
 
-theorem levelConvergent_one (n : ℕ) : T2 (D.r n) (D.ρ n) (1 : IteratedPowerSeries D.K) := by
-  obtain ⟨S, hS⟩ := T2_ring (K := D.K) (D.r_pos n) (D.ρ_pos n)
-  exact (hS _).1 S.one_mem
-
 theorem mem_levelRing_of_convergent {n : ℕ} {f : IteratedPowerSeries D.K} (hf : T2 (D.r n) (D.ρ n) f) : D.A n ⊤ f :=
   D.A_T2 n hf (fun _ _ => Subfield.mem_top _)
 

@@ -40,8 +40,6 @@ def twistedExtensionProj : twistedExtension D →* V where
   map_one' := rfl
   map_mul' _ _ := rfl
 
-theorem twistedExtensionProj_apply (x : twistedExtension D) : twistedExtensionProj D x = x.1.1 := rfl
-
 theorem continuous_twistedExtensionProj : Continuous (twistedExtensionProj D) := continuous_fst.comp continuous_subtype_val
 
 def twistedExtensionZeroSection (v : V) : twistedExtension D := ⟨(v, 0), D.A.zero_mem⟩

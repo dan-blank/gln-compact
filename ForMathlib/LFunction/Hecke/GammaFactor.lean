@@ -4,17 +4,6 @@ later_mathlib
 open Complex NumberField.InfinitePlace
 open scoped Real
 
-theorem Complex.exists_differentiable_Gammaℝ_pow_mul_eq_one {r a : ℕ} (le : r ≤ a) (b : ℕ) :
-    ∃ γ, Differentiable ℂ γ ∧
-      ∀ s : ℂ, 0 < s.re → s ^ r * (Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b) * γ s = 1 := by
-  obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le le
-  let e (s : ℂ) := (Gammaℝ s)⁻¹
-  have entire : Differentiable ℂ e := differentiable_Gammaℝ_inv
-  refine ⟨fun s => (e (s + 2) / 2 / π) ^ r * e s ^ c * e (s + 1) ^ b, by fun_prop, fun s pos => ?_⟩
-  simp only [e, Gammaℝ_add_two (ne_zero_of_re_pos pos), div_pow, inv_pow, mul_pow]
-  field [ne_zero_of_re_pos pos, Gammaℝ_ne_zero_of_re_pos pos,
-    Gammaℝ_ne_zero_of_re_pos (s := s + 1) (add_pos pos one_pos)]
-
 namespace NumberField
 
 variable (K : Type*) [Field K] [NumberField K]

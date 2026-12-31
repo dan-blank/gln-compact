@@ -51,47 +51,5 @@ theorem ht_eig {φ : (⊤ : Subgroup F) → ℂ_[p]} (hφ : isContinuousHomToCp 
   simp only [inertia_smul_inv_smul_Cp, padicInertia_smul_mul, ht_fix] at h2
   exact h2
 
-theorem ht_main (p : ℕ) [Fact p.Prime] : HT_Cut p := by
-  intro hp H0 F _ _ _ _ _ _ ρ g n α β x m A f hH _ hA hM hK _ hk hW hl hx
-  obtain ⟨n, rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by have := hM.1; omega⟩
-  obtain ⟨π, hR⟩ := ht_rep hM
-  have hinv : ∀ φ ∈ ht_K p {d : F | ∃ a, d ∈ A a}, ∀ (σ : H0) (z : F),
-      φ (iso0_t (ρ σ z)) = φ (iso0_t z) := fun φ hφ σ z =>
-    ht_inv hR {d : F | ∃ a, d ∈ A a} z _ (fun l h1 h2 => hl l h1 (fun a d hd => h2 d ⟨a, hd⟩) σ z) hφ.1 hφ.2
-  have hGV : ht_K p {d : F | ∃ a, d ∈ A a} ≤ ht_K p (Set.range fun c : Fin n => x c.succ) := by
-    intro φ hφ
-    refine ⟨hφ.1, ?_⟩
-    rintro _ ⟨c, rfl⟩
-    obtain ⟨a, s, hs⟩ := hx c.succ
-    rw [← hφ.2 _ ⟨a, hs⟩, ← AbsoluteGrothendieck.CurveSurfaceGroup.wt_quo_conj hφ.1 (iso0_t s⁻¹)]
-    exact congrArg φ (Subtype.ext (by simp [iso0_t]))
-  have hVst : ∀ σ : H0, ∀ φ ∈ ht_K p (Set.range fun c : Fin n => x c.succ),
-      ht_tw ρ σ φ ∈ ht_K p (Set.range fun c : Fin n => x c.succ) := by
-    intro σ φ hφ
-    refine ⟨ht_tw_hom hA hφ.1 σ, ?_⟩
-    rintro _ ⟨c, rfl⟩
-    rw [ht_cusp hK hφ.1, hφ.2 _ ⟨c, rfl⟩, ht_zeroFirstPair, mul_zero]
-  have hVH : ht_K p (Set.range fun c : Fin n => x c.succ) ≤ ContinuousPadicComplexHoms p ⊤ := fun φ hφ => hφ.1
-  obtain ⟨r, b, hbV, hb, hsp⟩ := ht_dec hp hH hA hR hinv _ hVH hGV
-    (exists_weight_vectors_mod_killing_homs hR hk hW _ hVH hVst)
-  have hd := ht_dual (ht_B p α β) (ht_tw ρ) _ _ hp hH (fun σ a b => funext fun u => padicInertia_smul_add _ _ _)
-    (fun σ c a => funext fun u => padicInertia_smul_mul _ _ _) hGV (killing_homs_le_span_twist_invariants hR hinv) (ht_form hM hK) (ht_nondeg hM)
-    b hbV hb hsp
-  obtain ⟨r', b', hbV', hb', hsp'⟩ := ht_dec hp hH hA hR hinv _ le_rfl (hGV.trans hVH)
-    (exists_weight_vectors_mod_killing_homs hR hk hW _ le_rfl fun σ φ hφ => ht_tw_hom hA hφ σ)
-  intro φ hφ
-  refine (sup_le (le_trans (Submodule.span_mono ?_) (hd.trans (Submodule.span_mono ?_)))
-    (Submodule.span_mono ?_) : _ ≤ _) (hsp' hφ)
-  · rintro q ⟨h1, h2⟩
-    refine ⟨⟨h1, ?_⟩, h2⟩
-    rintro _ ⟨c, rfl⟩
-    refine ht_tate hp hH fun σ => ?_
-    rw [← ht_cusp hK h1]
-    exact sub_eq_zero.1 ((hGV (h2 σ)).2 _ ⟨c, rfl⟩)
-  · rintro q ⟨h1, h2⟩
-    exact ⟨0, Or.inl rfl, ht_eig h1.1 fun σ => by rw [h2, chiPow_zero, one_smul]⟩
-  · rintro _ ⟨j, rfl⟩
-    exact ⟨1, Or.inr rfl, ht_eig (hbV' j) fun σ => hb' σ j⟩
-
 end
 end AbsoluteGrothendieck.NodalDataConverse.HodgeTateWeights₂

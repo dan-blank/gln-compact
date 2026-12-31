@@ -8,10 +8,6 @@ noncomputable section
 
 section Alg
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k] (X : Cv k)
-def BasicStatement : Prop := (∀ (W : Place k X.F) (f : X.F) (c : k), Val W f c ↔ f ∈ W.1 ∧ vl W f = c) ∧
-  (∀ W Z : Place k X.F, Rep (cl W Z) (Finsupp.single W 1 - Finsupp.single Z 1)) ∧
-  ∀ (τ : k ≃+* k) (σ : RingAut X.F) (W W' Z Z' : Place k X.F), Semi (X := X) (Y := X) τ σ → Tr σ W W' → Tr σ Z Z' →
-    aJ σ (cl W Z) = cl W' Z'
 def EigenbasisWeightCount : Prop := ∀ (Z : Place k X.F) (u y : X.F), Gd Z u y → ∃ G : k[X][X],
   (derivative G).evalEval 0 0 ≠ 0 ∧ (∀ p : k[X][X], aevalAeval u y p = 0 ↔ G ∣ p) ∧
   (∀ a b : k, G.evalEval a b = 0 → ∃ W : Place k X.F, Val W u a ∧ Val W y b) ∧

@@ -92,45 +92,6 @@ theorem gh_lift (x : WittVector q R) (a : ℕ → R) (h : ∀ l < w, (q : R) ^ (
       · exact ⟨0, fun h => absurd h hl⟩)
   exact ⟨.mk q y, hy⟩
 
-theorem dwork : DworkPartsDef5 q := by
-  intro R _ F h hF
-  letI : Inhabited R := ⟨0⟩
-  have ex : ∀ a : R, ∃ y : WittVector q R, ∀ l, ghostComponent l y = F^[l] a := fun a => by
-    obtain ⟨y, hy⟩ := seq_ex (fun l (y : ℕ → R) => ghostComponent l (WittVector.mk q y) = F^[l] a)
-      (fun l y y' e H => by rw [← gh_mk_congr l y y' e]; exact H) (fun l y H => by
-        rcases l with _ | l
-        · exact ⟨a, by rw [gh_update]; simp⟩
-        · have h1 : (q : R) ^ (l + 1) ∣ ∑ i ∈ Finset.range (l + 1), ((q : R) ^ i * F (y i) ^ q ^ (l - i) - (q : R) ^ i * (y i ^ q) ^ q ^ (l - i)) :=
-            Finset.dvd_sum fun i hi => dvd_term (hF _) (by have := Finset.mem_range.1 hi; omega)
-          obtain ⟨t, ht⟩ := h1
-          refine ⟨t, ?_⟩
-          rw [gh_update, Function.iterate_succ_apply', ← H l l.lt_succ_self, ← ht, Finset.sum_sub_distrib, ghostComponent_apply,
-            aeval_wittPolynomial, map_sum, add_sub_left_comm, ← Finset.sum_sub_distrib, Finset.sum_eq_zero (s := Finset.range (l + 1))
-            (f := fun i => (q : R) ^ i * y i ^ q ^ (l + 1 - i) - (q : R) ^ i * (y i ^ q) ^ q ^ (l - i))]
-          · simp
-          · intro i hi
-            have := Finset.mem_range.1 hi
-            rw [← pow_mul, ← pow_succ', show l - i + 1 = l + 1 - i by omega, sub_self])
-    exact ⟨_, hy⟩
-  choose s hs using ex
-  refine ⟨{ toFun := s
-            map_one' := gh_inj h fun l => by simp [hs]
-            map_mul' := fun a b => gh_inj h fun l => by simp [hs]
-            map_zero' := gh_inj h fun l => by simp [hs]
-            map_add' := fun a b => gh_inj h fun l => by simp [hs] }, hs, fun y => sub_mem_verschiebungIdeal_iff.2 fun i hi => ?_, fun y hy => gh_inj h fun l => ?_,
-    fun y => gh_inj h fun l => ?_⟩
-  · obtain rfl : i = 0 := by omega
-    have := hs y 0
-    rw [gh_eq] at this
-    simpa using this
-  · change ghostComponent l (s y) = _
-    rw [hs, ghostComponent_teichmuller]
-    induction l with
-    | zero => simp
-    | succ l ih => rw [Function.iterate_succ_apply', ih, map_pow, hy, ← pow_mul, pow_succ']
-  · change ghostComponent l (s (F y)) = ghostComponent l (WittVector.map F (s y))
-    rw [gh_map, hs, hs, ← Function.iterate_succ_apply, Function.iterate_succ_apply']
-
 theorem subsingleton_or_charP (h : (q : R) = 0) : Subsingleton R ∨ CharP R q := by
   rcases subsingleton_or_nontrivial R with H | H
   · exact .inl H

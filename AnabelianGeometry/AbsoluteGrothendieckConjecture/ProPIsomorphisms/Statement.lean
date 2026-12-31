@@ -139,27 +139,6 @@ def GroupIsoFromFieldIso : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloi
     (∃ (ψ : M ≃+* M') (Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M'), Semi p σ ψ ∧ Ind π π' ψ Ψ φ) ∧
     ∀ (ψ ψ1 : M ≃+* M') (Ψ Ψ1 : AlgebraicClosure M ≃+* AlgebraicClosure M'), Semi p σ ψ → Ind π π' ψ Ψ φ →
       Semi p σ ψ1 → Ind π π' ψ1 Ψ1 φ → ∀ z : KernelFixedField₃ π, Ψ z = Ψ1 z
-def CurveIsoIffGroupIso : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F]
-    (ρ1 : G1 →* MulAut F) (g n : ℕ) (x : Fin n → F)
-    (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-    [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M] (b : Fin n → Place (Qb p) M)
-    (S : Finset (Place (Qb p) M)) (π : GaM M →* F) (a : G1 →* RingAut M) (ε : ℕ → Qb p)
-    (G1' : Subgroup (padicAbsGaloisGroup p)) (F' : Type) [Group F'] [TopologicalSpace F'] [IsTopologicalGroup F'] [CompactSpace F'] [T2Space F']
-    [TotallyDisconnectedSpace F']
-    (ρ1' : G1' →* MulAut F') (g' n' : ℕ) (x' : Fin n' → F')
-    (M' : Type) [Field M'] [Algebra (RatFunc (Qb p)) M'] [FiniteDimensional (RatFunc (Qb p)) M']
-    [Algebra (Qb p) M'] [IsScalarTower (Qb p) (RatFunc (Qb p)) M'] (b' : Fin n' → Place (Qb p) M')
-    (S' : Finset (Place (Qb p) M')) (π' : GaM M' →* F') (a' : G1' →* RingAut M') (ε' : ℕ → Qb p)
-    (σ : padicAbsGaloisGroup p), IsCurveW p ρ1 x g M b S π a ε → IsCurveW p ρ1' x' g' M' b' S' π' a' ε' →
-    IsOpen (G1 : Set (padicAbsGaloisGroup p)) → (∀ τ : padicAbsGaloisGroup p, τ ∈ G1 ↔ σ * τ * σ⁻¹ ∈ G1') → 2 ≤ n' → 3 ≤ 2 * g + n →
-    3 ≤ 2 * g' + n' →
-    (∀ φ : F ≃* F', Continuous φ → PreservesCuspClasses x x' φ → IsOuterEquivariant p σ ρ1 ρ1' φ →
-      ∃! ψ : M ≃+* M', IsPointedCurveIso p σ a a' b b' ψ ∧
-        ∃ Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M', Ind π π' ψ Ψ φ) ∧
-    ∀ ψ : M ≃+* M', IsPointedCurveIso p σ a a' b b' ψ → ∃ φ : F ≃* F', Continuous φ ∧ PreservesCuspClasses x x' φ ∧ IsOuterEquivariant p σ ρ1 ρ1' φ ∧
-      ∀ φ1 : F ≃* F', (∃ Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M', Ind π π' ψ Ψ φ1) ↔
-        ∃ t : F', ∀ y : F, φ1 y = t * φ y * t⁻¹
 def DescentTheorem : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F]
     (ρ1 : G1 →* MulAut F) (g n : ℕ) (x : Fin n → F)

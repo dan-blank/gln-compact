@@ -61,10 +61,6 @@ theorem logDerivLimitLinearRelation_thm_at (S : gaussFieldSetting p CC) (ε : �
     tendsto_finsetSum _ fun i _ => (hla i j).const_mul _
   exact tendsto_nhds_unique t1 (tendsto_zero_of_norm_le_prime_rpow hbound)
 
-theorem logDerivLimitLinearRelation_thm : logDerivLimitLinearRelation := by
-  intro p _ CC _ _ _ _ _ S ε r κ D h P f rf ka w
-  exact logDerivLimitLinearRelation_thm_at S ε r κ D P f rf ka w
-
 end AbsoluteGrothendieck.GaussFields.LogDerivativeLimits
 
 end

@@ -33,9 +33,6 @@ theorem le_ord_iff {x : K} (hx : x ≠ 0) {n : ℤ} :
 
 theorem ord_nonneg_iff {x : K} : 0 ≤ v.ord x ↔ v.valuation K x ≤ 1 := Valuation.ord_nonneg_iff _
 
-theorem ord_pos_iff {x : K} (hx : x ≠ 0) : 0 < v.ord x ↔ v.valuation K x < 1 :=
-  Valuation.ord_pos_iff _ hx
-
 theorem ord_eq_zero_iff {x : K} (hx : x ≠ 0) : v.ord x = 0 ↔ v.valuation K x = 1 :=
   Valuation.ord_eq_zero_iff _ hx
 

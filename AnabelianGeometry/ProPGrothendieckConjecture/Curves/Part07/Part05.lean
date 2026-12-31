@@ -42,19 +42,6 @@ theorem cm_rep (e : w ^ 2 = aeval y f) (i : ∀ α β : k[X], aeval y α + aeval
   refine ⟨_, m ▸ mul_ne_zero o n, ?_⟩
   rw [m, ← mul_assoc, div_mul_cancel₀ _ o]
   exact mul_mem (l ha) ⟨_, _, rfl⟩
-theorem cm_inf (t : Transcendental k y) {α β : k[X]} {n : ℕ} (h : aeval y α = y ^ n * aeval y⁻¹ β) : α.natDegree ≤ n := by
-  have y0 : y ≠ 0 := fun o => t (o ▸ isAlgebraic_zero)
-  by_cases a : α = 0
-  · simp [a]
-  let _ := invertibleOfNonzero (inv_ne_zero y0)
-  have r := eval₂_reverse_mul_pow (algebraMap k E) y⁻¹ β
-  rw [invOf_eq_inv, inv_inv, ← aeval_def, ← aeval_def] at r
-  have : α * X ^ β.natDegree = X ^ n * β.reverse := transcendental_iff_injective.1 t (by simp only [map_mul, map_pow, aeval_X, h, ← r, inv_pow]; field_simp)
-  have := congrArg natDegree this
-  have b := natDegree_mul_le (p := X ^ n) (q := β.reverse)
-  have := reverse_natDegree_le β
-  rw [natDegree_mul_X_pow _ a, natDegree_X_pow] at *
-  omega
 theorem cm_pow {p : ℕ} (hp : p.Prime) (t : Transcendental k y) {r : E} (h : ∀ n, ∃ s ∈ k⟮y⟯, r = s ^ p ^ n) : ∃ c, r = algebraMap k E c := by
   by_cases r0 : r = 0
   · exact ⟨0, by simp [r0]⟩

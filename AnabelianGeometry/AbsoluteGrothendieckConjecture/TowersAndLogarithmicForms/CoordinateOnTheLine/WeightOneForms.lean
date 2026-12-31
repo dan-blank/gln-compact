@@ -53,8 +53,6 @@ def weightOneFormSubspace : Submodule (Qb p) (T.M ⊤) where
       rw [zero_add, ← Algebra.smul_def]; rfl
     rw [he]; exact h.2
 
-theorem mem_weightOneFormSubspace_iff (g : T.M ⊤) : g ∈ weightOneFormSubspace hO T ↔ (g : T.KK) ∈ T.Frm ⊤ := Iff.rfl
-
 end
 end
 end AbsoluteGrothendieck.CrossedProductTowers.CoordinateOnTheLine

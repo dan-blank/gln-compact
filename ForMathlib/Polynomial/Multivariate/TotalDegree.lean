@@ -43,25 +43,9 @@ theorem totalDegree_aeval_le_mul {S : Type*} [CommSemiring S] [Algebra R S]
         rw [← Finset.sum_mul]
         exact Nat.mul_le_mul_right n (le_totalDegree ha)
 
-theorem totalDegree_pderiv_le (i : σ) (p : MvPolynomial σ R) :
-    (pderiv i p).totalDegree ≤ p.totalDegree := by
-  refine Finset.sup_le fun a ha ↦ (Finsupp.degree_mono le_self_add).trans
-    (le_totalDegree (s := a + .single i 1) ?_)
-  rw [mem_support_iff, coeff_pderiv] at ha
-  exact mem_support_iff.2 (left_ne_zero_of_mul ha)
-
 end Semiring
 
 variable {R σ ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
   {A : Matrix ι ι (MvPolynomial σ R)} {D : ι → ℕ}
-
-theorem totalDegree_det_le (hA : ∀ i j, (A i j).totalDegree ≤ D i) : A.det.totalDegree ≤
-    ∑ i, D i := by
-  rw [Matrix.det_apply]
-  refine totalDegree_finsetSum_le fun π _ ↦ ?_
-  calc (π.sign • ∏ i, A (π i) i).totalDegree
-      ≤ (∏ i, A (π i) i).totalDegree := totalDegree_smul_le (π.sign : ℤ) _
-    _ ≤ ∑ i, (A (π i) i).totalDegree := totalDegree_finsetProd _ _
-    _ ≤ ∑ i, D i := by grw [hA, Equiv.sum_comp π D]
 
 end MvPolynomial

@@ -32,6 +32,4 @@ def InertiaProPTameLayersGood : Prop := ForallSurfaceTower fun p _ X => (∀ d �
 def TameGeneratorStatement : Prop := ForallSurfaceTower fun _ _ X => ∀ N, X.IsModelOverPadicField N → ∃ θ c, X.IsTameGenerator N θ c
 def VanishingCycleExists : Prop := ForallSurfaceTower fun p _ X => ∀ U l, X.IsRamifiedLayerDegreeP U → l.Prime → l ≠ p → ∃ z : U.toSubgroup, z.1 ∈ X.DecompositionSet₂ X.v ∧ Tendsto (fun k => z ^ l ^ k) atTop (𝓝 1) ∧ (∀ V : OpenNormalSubgroup X.P, ¬ p ∣ V.toSubgroup.index → z.1 ∈ V) ∧
   ∀ F : Set U.toSubgroup, F = {y | ∀ f : U.toSubgroup →* Multiplicative (ZMod l), Continuous f → f y = 1} → z ∈ F ∧ ∃ O, IsOpenNormalOfPrimePowerIndex l O ∧ z ∉ O ∧ ∀ y ∈ F, ∀ u, y * u * y⁻¹ * u⁻¹ ∈ O
-def TwistInfiniteOrder : Prop := ForallSurfaceTower fun p _ X => ∀ N θ c U l, X.IsModelOverPadicField N → X.IsTameGenerator N θ c → X.IsRamifiedLayerDegreeP U → l.Prime → l ≠ p → ∀ m ≠ 0, ∀ d : U.toSubgroup, ∃ (O : Subgroup U.toSubgroup) (y y' : U.toSubgroup), IsOpenNormalOfPrimePowerIndex l O ∧ y'.1 = (c ^ (m : ℕ)) y ∧ y'⁻¹ * (d * y * d⁻¹) ∉ O
-def OfT : Prop := (InertiaProPTameLayersGood → VanishingCycleExists) ∧ (InertiaProPTameLayersGood → VanishingCycleExists → TwistInfiniteOrder)
 end ProPGrothendieck.MotivicMarkedExtensions.T1

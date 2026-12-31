@@ -120,34 +120,6 @@ theorem act_bd (hβ : IsSymplecticMatrix β) (H : ℝ) : ∃ H' : ℝ, ∀ Ω u 
   · simpa using a.1.2.posSemidef.dotProduct_mulVec_nonneg v
   · exact le_add_of_le_of_nonneg (by gcongr) (by positivity)
 
-theorem periodMatrix_hermitian_form (h : Sieg Ω) : NormalizedPeriodMatrix Ω * StandardAlternatingMatrix₂ ℂ g * (NormalizedPeriodMatrix Ω)ᴴ = (2 * I) • cx (Ω.map im) := by
-  rw [mul_symplecticMatrix_mul_conjTranspose, ← Matrix.one_mul (NormalizedPeriodMatrix Ω), submatrix_mul_periodMatrix_castAdd,
-    submatrix_mul_periodMatrix_natAdd]
-  ext i j
-  apply Complex.ext <;> simp [cx, h.1.apply i j, ← two_mul]
-
-theorem act_det (hβ : IsSymplecticMatrix β) (h : Act β Ω u A) :
-    √((Ω.map im).det) = ‖A.det‖ * √((u.map im).det) := by
-  have s : cx (qr (zq β)) * StandardAlternatingMatrix₂ ℂ g * (cx (qr (zq β)))ᴴ = StandardAlternatingMatrix₂ ℂ g := by
-    rw [complexify_conjTranspose, ← complexify_symplecticMatrix_eq, ← complexifyMatrix_mul₂, ← complexifyMatrix_mul₂]
-    exact congrArg cx (isSymplectic_intCast hβ).transpose
-  have y : cx (Ω.map im) = A * cx (u.map im) * Aᴴ := by
-    apply smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero)
-    simp only
-    rw [← Matrix.smul_mul, ← Matrix.mul_smul, ← periodMatrix_hermitian_form h.1, ← periodMatrix_hermitian_form h.2.1]
-    conv_lhs => rw [← s]
-    simp only [← Matrix.mul_assoc]
-    rw [Matrix.mul_assoc _ _ (NormalizedPeriodMatrix Ω)ᴴ, ← conjTranspose_mul, h.period_mul_eq_of_action, conjTranspose_mul]
-    simp only [← Matrix.mul_assoc]
-  have e := congrArg det y
-  have c : ∀ Y : Mat ℝ g, (cx Y).det = Y.det := fun Y => (ofRealHom.map_det Y).symm
-  rw [det_mul, det_mul, det_conjTranspose, c, c] at e
-  rw [norm_def, ← Real.sqrt_mul (normSq_nonneg _)]
-  congr 1
-  apply ofReal_injective
-  rw [e, ofReal_mul, ← mul_conj, mul_right_comm]
-  rfl
-
 theorem translate_comp_symplectic_mulVec (hk : IsSymplecticMatrix k) (y F) : tr y (fun x => F (k *ᵥ x)) = fun x => tr (k *ᵥ y) F (k *ᵥ x) := by
   funext x; simp [tr, realSymplecticForm_mulVec hk, mulVec_add]
 theorem translate_translate_comm (a b : Fin (g + g) → ℝ) (F) : tr a (tr b F) = ee (RealAlternatingForm b a) • tr b (tr a F) := by
@@ -158,14 +130,6 @@ theorem intCast_mulVec_divVector (M : ℕ) (m) : qr (zq β) *ᵥ rr M m = rr M (
 theorem intCast_mulVec_intVector (m) : qr (zq β) *ᵥ zr m = zr (β *ᵥ m) := by
   ext; simp [qr, zq, zr, mulVec, dotProduct]
 theorem mo_norm (x : ℝ) : ‖ee x‖ = 1 := by simp [ee, norm_exp]
-theorem exp_symplecticForm_div_two_pow_eq_one {M : ℕ} (hM : M ≠ 0) (m m' : Fin (g + g) → ℤ) :
-    ee (RealAlternatingForm (rr M m) (rr M m') / 2) ^ (2 * M ^ 2) = 1 := by
-  have e : ∀ m : Fin (g + g) → ℤ, rr M m = (M : ℝ)⁻¹ • zr m := fun m => by
-    ext; simp [rr, zr, div_eq_inv_mul]
-  rw [← expTwoPiI_natCast_mul, ← expTwoPiI_intCast₂, ← symplecticForm_intCast m m', e, e]
-  simp only [RealAlternatingForm, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
-  congr 1; push_cast; field_simp
-
 theorem theta_symplectic_eq_smul_half_translate (hF : Facts g) (hβ : IsSymplecticMatrix β) : ∃ h, ∀ Ω u A, Act β Ω u A → ∃ c : ℂ, c ≠ 0 ∧
     (fun x => thetaConstantWithChar Ω (qr (zq β) *ᵥ x)) = c • tr (rr 2 h) (thetaConstantWithChar u) := by
   have s := isSymplectic_intCast hβ
@@ -200,91 +164,5 @@ theorem theta_symplectic_eq_smul_half_translate (hF : Facts g) (hβ : IsSymplect
     translate_smul₂] at e'
   simp only [neg_zero, zero_div, expTwoPiI_zero, one_smul] at e'
   exact ⟨c, fun z => n (by rw [e', z, zero_smul]), e'⟩
-
-theorem exists_moves (hF : Facts g) {ι : Type} [Finite ι] {M : ℕ} (hM : M ≠ 0) (he : Even M)
-    {p : ι → FactorCharacteristic g} (hp : ∀ i, Lev M (p i)) : ∃ T : Set (ι → FactorCharacteristic g), T.Finite ∧
-    ∀ β : Mat ℤ (g + g), IsSymplecticMatrix β → ∃ p' ∈ T, Move β p p' ∧ (∀ i, Lev M (p' i)) ∧
-      ∃ β' : Mat ℤ (g + g), IsSymplecticMatrix β' ∧ ∀ i a, ∃ m : ℤ,
-        2 * (p' i).2 a = 2 * (qr (zq β') *ᵥ (p i).2) a + m := by
-  have M0 : (0 : ℤ) < M := by positivity
-  have Mr : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hM
-  have fin : {ζ : ℂ | ζ ^ (2 * M ^ 2) = 1}.Finite :=
-    (Polynomial.nthRoots (2 * M ^ 2) (1 : ℂ)).finite_toSet.subset fun _ h =>
-      (Polynomial.mem_nthRoots (by positivity)).2 h
-  refine ⟨_, Set.Finite.pi' fun i => (fin.image ((p i).1 * ·)).prod
-    ((Set.finite_Icc (0 : Fin (g + g) → ℤ) fun _ => M).image (rr M)), fun β hβ => ?_⟩
-  obtain ⟨h, hh⟩ := theta_symplectic_eq_smul_half_translate hF hβ
-  obtain ⟨N, hN⟩ := he
-  choose n m hm using hp
-  have N0 : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  have e₂ : rr 2 h = rr M (N • h) := by
-    ext; simp [rr, hN, ← two_mul]; field_simp
-  have K : ∀ y : Fin (g + g) → ℤ, ∃ (ζ : ℂ) (r l : Fin (g + g) → ℤ), ζ ^ (2 * M ^ 2) = 1 ∧
-      r ∈ Set.Icc (0 : Fin (g + g) → ℤ) (fun _ => M) ∧ rr M y + rr 2 h = rr M r + zr l ∧
-      ∀ u, Sieg u → tr (rr M y) (tr (rr 2 h) (thetaConstantWithChar u)) = ζ • tr (rr M r) (thetaConstantWithChar u) := fun y => by
-    set r := fun a => (y + N • h) a % M
-    set l := fun a => (y + N • h) a / M
-    have z : zr l = rr M (M • l) := by ext; simp [zr, rr, mul_div_cancel_left₀ _ Mr]
-    have e : rr M y + rr 2 h = rr M r + zr l := by
-      rw [e₂, z]
-      ext a
-      simp only [rr, Pi.add_apply, ← add_div, ← Int.cast_add]
-      congr 2
-      exact (Int.emod_add_mul_ediv _ _).symm
-    refine ⟨ee (RealAlternatingForm (rr 2 h) (rr M y) / 2) * (ee (RealAlternatingForm (rr M r) (zr l) / 2) * (-1) ^ (fs l ⬝ᵥ sn l)), r, l,
-      ?_, ⟨fun a => Int.emod_nonneg _ M0.ne', fun a => (Int.emod_lt_of_pos _ M0).le⟩, e, fun u s => ?_⟩
-    · rw [mul_pow, mul_pow, e₂, z, exp_symplecticForm_div_two_pow_eq_one hM, exp_symplecticForm_div_two_pow_eq_one hM, ← zpow_natCast, ← _root_.zpow_mul,
-        mul_comm (fs l ⬝ᵥ sn l), _root_.zpow_mul, zpow_natCast, pow_mul]
-      simp
-    · rw [tr_tr, e, mul_smul, mul_smul, ← translate_smul₂ _ (_ ^ _), ← hF.per _ s, tr_tr,
-        smul_smul (ee (RealAlternatingForm (rr M r) _ / 2)), ← expTwoPiI_add₂, symplecticForm_antisymm₃ (zr l), neg_div, add_neg_cancel,
-        expTwoPiI_zero, one_smul]
-  choose ζ r l h₁ h₂ h₃ h₄ using K
-  have s := isSymplectic_intCast hβ
-  refine ⟨fun i => ((p i).1 * ζ (β⁻¹ *ᵥ m i), rr M (r (β⁻¹ *ᵥ m i))),
-    fun i => ⟨⟨_, h₁ _, rfl⟩, _, h₂ _, rfl⟩, fun Ω u A a => ?_, fun i => ⟨?_, _, rfl⟩, β⁻¹, hβ.inv,
-    fun i a => ⟨h a - 2 * l (β⁻¹ *ᵥ m i) a, ?_⟩⟩
-  · obtain ⟨c, c0, e⟩ := hh _ _ _ a
-    refine ⟨c, c0, ?_, fun i x => ?_⟩
-    · have o : Function.Surjective (qr (zq β) *ᵥ ·) := fun x =>
-        ⟨(qr (zq β))⁻¹ *ᵥ x, by simp [symplectic_mul_inv₂ s]⟩
-      rw [sup, sup, ← o.iSup_comp, ← (add_right_surjective (rr 2 h)).iSup_comp (‖thetaConstantWithChar u ·‖),
-        Real.mul_iSup_of_nonneg (norm_nonneg _)]
-      exact iSup_congr fun x => by simp [congrFun e x, tr, mo_norm]
-    · have t := translate_comp_symplectic_mulVec s (rr M (β⁻¹ *ᵥ m i)) (thetaConstantWithChar Ω)
-      rw [e, translate_smul₂, h₄ _ _ a.2.1, intCast_mulVec_divVector, mulVec_mulVec,
-        mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hβ.isUnit), one_mulVec, ← hm] at t
-      simp only [sec, Pi.smul_apply, ← congrFun t x, smul_eq_mul]
-      ring
-  · rw [norm_mul, n, one_mul]
-    exact norm_eq_one_of_pow_eq_one (h₁ _) (by positivity)
-  · have := congrFun (h₃ (β⁻¹ *ᵥ m i)) a
-    rw [hm, intCast_mulVec_divVector]
-    simp only [Pi.add_apply, zr, show rr 2 h a = h a / 2 by simp [rr]] at this
-    push_cast
-    linarith
-
-theorem exists_sep (hF : Facts g) (h : Sieg Ω) : ∃ q : Fin (g + g) → FactorCharacteristic g,
-    (∀ a, Lev 12 (q a) ∧ jt Ω (q a) [] ≠ 0) ∧ Sep q := by
-  choose b hb using fun a : Fin (g + g) => hF.nz Ω h (Pi.single a (1 / 3))
-  refine ⟨fun a => (1, rr 12 (th a (b a))), fun a => ⟨⟨norm_one, _, rfl⟩, ?_⟩, fun β hβ i => ?_⟩
-  · rw [jet_nil, one_mul]
-    convert hb a using 2
-    ext j
-    simp only [rr, th, ch, Pi.add_apply, Pi.single_apply]
-    split_ifs <;> push_cast <;> ring
-  by_contra! c
-  have d : ∀ a, 3 ∣ β i a := fun a => by
-    obtain ⟨m, e⟩ := c a
-    have e' : (β *ᵥ th a (b a)) i = 6 * m := by
-      simp only [intCast_mulVec_divVector, rr] at e
-      exact_mod_cast (by push_cast at e; linarith : (((β *ᵥ th a (b a)) i : ℤ) : ℝ) = 6 * m)
-    have : (β *ᵥ th a (b a)) i = β i a * 4 + 3 * ∑ j, β i j * (b a j : ℕ) := by
-      simp [mulVec, dotProduct, th, mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_left_comm]
-    omega
-  have : (3 : ℤ) ∣ (β * β⁻¹) i i := by
-    rw [mul_apply]; exact Finset.dvd_sum fun a _ => (d a).mul_right _
-  rw [mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hβ.isUnit), one_apply_eq] at this
-  omega
 
 end MumfordTateTateForms.AH

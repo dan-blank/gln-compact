@@ -106,17 +106,4 @@ theorem orderedMonomialMulFormula_holds : orderedMonomialMulFormula := by
           rw [ih', hmove, pow_add w, ← pow_add (V 0)]
           simp only [mul_assoc]
 
-theorem orderedMonomialCocycleFormula_holds : orderedMonomialCocycleFormula := by
-  intro h q R G _ _ V w ψ P S hq hwq hw hVq hrel hP hS σ τ
-  have hSV : ∀ (g : G) (a : Fin h → ZMod q), S g * orderedMonomial V a = orderedMonomial V a * S g := by
-    intro g a
-    refine (Commute.list_prod_right _ _ fun x hx => ?_).eq
-    obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
-    exact (show Commute (S g) (V i) from hS g i).pow_right _
-  rw [hP, map_mul]
-  calc orderedMonomial V (P σ) * S σ * (orderedMonomial V (P τ) * S τ)
-      = orderedMonomial V (P σ) * (S σ * orderedMonomial V (P τ)) * S τ := by simp only [mul_assoc]
-    _ = (orderedMonomial V (P σ) * orderedMonomial V (P τ)) * (S σ * S τ) := by rw [hSV]; simp only [mul_assoc]
-    _ = _ := by rw [orderedMonomialMulFormula_holds h q R V w ψ hq hwq hw hVq hrel]; simp only [mul_assoc]
-
 end AbsoluteGrothendieck.GaussFields.ScalarCommutators

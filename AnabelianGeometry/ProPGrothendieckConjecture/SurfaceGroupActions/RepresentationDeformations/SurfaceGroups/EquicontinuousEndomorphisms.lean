@@ -5,14 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.WeightCr
 noncomputable section
 namespace ProPGrothendieck.SurfaceGroupOuterActions.A
 open AbsoluteGrothendieck AbsoluteGrothendieck.SecondMomentDistributions Filter Topology
-theorem exists_isProPSurfaceGroup (p : ℕ) [Fact p.Prime] (g : ℕ) (hp : p ≠ 2) (hg : 2 ≤ g) : ∃ (Q : Type) (_ : Group Q) (_ : TopologicalSpace Q) (_ : IsTopologicalGroup Q)
-    (_ : CompactSpace Q) (_ : T2Space Q) (_ : TotallyDisconnectedSpace Q) (a b : Fin g → Q), ProP p Q ∧ IsProPSurfaceGroup p a b := by
-  obtain ⟨_, E, _, _, _, _, _, _, π, α, β, -, hπ, -, h0, -⟩ := (ProfiniteSurfaceLocalTheorem.instances_section_condition p hp).2 g hg
-  have : CompactSpace π.ker := isCompact_iff_compactSpace.1 (show IsClosed {x | π x = 1} from isClosed_eq hπ continuous_const).isCompact
-  have h1 : IsProPSurfaceGroup p α β := ProSigmaSurfaceGroups.sf_of_sfS (Set.mem_univ p) (ProSigmaSurfaceGroups.profiniteSurface_of_preAll hg h0)
-  have h2 := SurfaceActionWeightCriterion.sf_comp_mulEquiv (Subgroup.topEquiv (G := π.ker)).symm (continuous_id.subtype_mk _) continuous_subtype_val h1
-  obtain ⟨⟨F, _, _, _, _, _, _, q, hq⟩, h3⟩ := ProfiniteSurfaceGroupLocal.largest_proL_quotient_holds p π.ker ⊤ isOpen_univ
-  exact ⟨F, _, _, inferInstance, inferInstance, inferInstance, inferInstance, _, _, (h3 F q hq).1, ProSigmaSurfaceGroups.isProPSurfaceGroup_comp_proP_quotient isOpen_univ hq h2⟩
 section
 variable (Q : Type) [Group Q] [TopologicalSpace Q]
 def endomorphismsEquicontinuous : Prop := ∀ U ∈ 𝓝 (1 : Q), ∀ᶠ x in 𝓝 (1 : Q), ∀ f : Q →* Q, Continuous f → f x ∈ U

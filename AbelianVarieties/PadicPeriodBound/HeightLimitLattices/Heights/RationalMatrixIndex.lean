@@ -35,9 +35,6 @@ theorem castMatrix_rat_inj {t t' : Matrix κ ι ℤ} (h : intCastMatrix₂ ℚ t
 theorem map_rationalKer_mul (s : Matrix μ κ ℚ) (t : Matrix κ ι ℚ) (S : A.M.Sub ι) :
     ((kerQ (s * t) S).map t : A.M.Sub κ) = kerQ s (S.map t) := by
   rw [kerQ, ← Sub.comap_comap, Sub.map_inf_comap]
-theorem word_kerQ (g : Matrix κ ι ℚ) {S : A.M.Sub ι} (h : A.Word S) : A.Word (kerQ g S) :=
-  word_inf h (word_comap _ word_bot)
-
 include dg
 theorem tau_smul {q : ℤ} (hq : q ≠ 0) (t : Matrix κ ι ℤ) {S : A.M.Sub ι} (h : A.Word S) :
     A.tau (q • t) S = A.tau t S + lg (img t S) * Real.log |(q : ℝ)| := by

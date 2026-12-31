@@ -31,25 +31,6 @@ theorem tay_close {h : ℕ} {z : Fin h → ℂ_[p]} (hz : ∀ i, ‖z i‖ < 1) 
             (pow_nonneg hr0.le _) zero_le_one
       _ ≤ ε / 2 := by rw [one_mul]; exact hN.le
 
-theorem taylor_continuous_eval_coeff_padicInt {h : ℕ} (z : Fin h → ℂ_[p]) (hz : ∀ i, ‖z i‖ < 1) :
-    Continuous (fun b : (Fin h →₀ ℕ) → ℤ_[p] => padicSeriesTaylorCoeff p z (b : padicIntMvPowerSeries p h) 0) := by
-  classical
-  obtain ⟨r, hr0, hr1, hzr⟩ := tay_rad z hz
-  rw [continuous_iff_continuousAt]
-  intro b0
-  refine Metric.tendsto_nhds.2 fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (half_pos hε) hr1
-  have hev : ∀ᶠ b in 𝓝 b0, ∀ J ∈ multiIndicesDegreeLe h N, ‖b J - b0 J‖ < ε / 2 := by
-    refine (Filter.eventually_all_finset _).2 fun J _ => ?_
-    have hc : Continuous fun b : (Fin h →₀ ℕ) → ℤ_[p] => b J - b0 J :=
-      (continuous_apply J).sub continuous_const
-    have := hc.tendsto b0
-    rw [sub_self] at this
-    exact this.norm.eventually (gt_mem_nhds (by rw [norm_zero]; exact half_pos hε))
-  filter_upwards [hev] with b hb
-  rw [dist_eq_norm]
-  exact tay_close hz hr0 hr1 hzr hN hε b b0 hb
-
 theorem exists_mem_of_antitone_isClosed {h : ℕ} (K : ℕ → Set ((Fin h →₀ ℕ) → ℤ_[p]))
     (hanti : ∀ n, K (n + 1) ⊆ K n) (hne : ∀ n, (K n).Nonempty) (hcl : ∀ n, IsClosed (K n)) :
     ∃ b, ∀ n, b ∈ K n := by

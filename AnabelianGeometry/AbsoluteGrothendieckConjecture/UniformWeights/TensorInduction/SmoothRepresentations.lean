@@ -48,8 +48,6 @@ def stableSubmoduleRep : Representation (ZMod p) G N where
   map_one' := by ext m; simp
   map_mul' g h := by ext m; simp
 
-theorem coe_stableSubmoduleRep_apply (g : G) (m : N) : ((stableSubmoduleRep ρ N hN g m : N) : M) = ρ g m := rfl
-
 def stableQuotientRep : Representation (ZMod p) G (M ⧸ N) where
   toFun g := N.mapQ N (ρ g) (fun m hm => hN g m hm)
   map_one' := by ext m; simp

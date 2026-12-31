@@ -34,22 +34,6 @@ def ChowFormAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.
           ∀ y' : Fin (M.d + 1) → Ω, y' ≠ 0 →
             ((∃ i, ∃ la : Ω, y' = la • y i) ↔ ∑ j, t j * y' j = 0 ∧ ∃ y0, z.IsVisible₂ y0 ∧ Spec p y0 y'))
 
-def CuspClassesSimpleDistinct : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F),
-    AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → Cyc (t * X.x c * t⁻¹) ≠ Cyc (X.x c0) →
-    ∃ N0 : Subgroup X.F, IsOpen (N0 : Set X.F) ∧ ∀ U : Subgroup X.F, IsOpen (U : Set X.F) → U ≤ N0 →
-    ∃ (y : X.F) (M : Mod X) (z : Pt M) (q : ℕ) (f : Fin (q + 1) → X.F)
-      (α : Fin (q + 1) → Fin (M.d + 1) → ℂ_[p]) (H : Subgroup (padicInertiaSubgroup p)), M.V ≤ U ∧ y ∈ M.V ∧
-      Cyc y = Cyc (t * X.x c * t⁻¹) ⊓ U ∧ z.Alg A ∧ (∀ u ∈ U, ∀ v ∈ M.V, u * v * u⁻¹ ∈ M.V) ∧
-      (∀ u ∈ U, M.ab (u * y * u⁻¹) = 0) ∧
-      (∀ w ∈ WeightOneHomomorphisms A U, w y = 0 → ∀ v ∈ M.V, M.ab v = 0 → w v = 0) ∧
-      f 0 = 1 ∧ (∀ i, f i ∈ U) ∧ (∀ u ∈ U, ∃! i, u * (f i)⁻¹ ∈ M.V) ∧ IsOpen (H : Set (padicInertiaSubgroup p)) ∧
-      (∀ i, z.m (∑ j, z.G.θ j * z.G.io (α i j)) = 1 ∧
-        ∀ σ : X.H0, (σ : padicInertiaSubgroup p) ∈ H → ∀ v ∈ M.V,
-          v * X.ρ σ (f i * y * (f i)⁻¹) * v⁻¹ ∈ Cyc (f i * y * (f i)⁻¹) → ∀ j, form (z.c j) (M.ab v) =
-            α i j - chi p ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) * ((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • α i j) ∧
-      (∀ i i', Eqv z.β (∑ j, z.G.θ j * z.G.io (α i j)) (∑ j, z.G.θ j * z.G.io (α i' j)) → i = i') ∧
-      ∀ x, z.Cl x → z.eta x = 0 → ∃ i, Eqv z.β (∑ j, z.G.θ j * z.G.io (α i j)) x
-
 variable {p}
 def IsClassOfPoint {X : Ctx p} {A : Arith X} (T : Pre0 A) {M : Mod X} (z : Pt M) (B : Finset T.KK) (U : Subgroup (padicInertiaSubgroup p))
     (io : T.KK →+* z.G.CC) (x : z.G.CC) (q : z.G.De → X.F) : Prop :=
@@ -60,11 +44,6 @@ def IsClassOfPoint {X : Ctx p} {A : Arith X} (T : Pre0 A) {M : Mod X} (z : Pt M)
 def yB {X : Ctx p} {M : Mod X} (z : Pt M) (w : Fin M.R → PowerSeries z.G.CC) (i : Fin M.h) : z.G.CC :=
   ∑ r, W72.ev0 w r * z.G.zp (M.ab (M.b r) i)
 variable (p)
-
-def PointClassEigensectionValues : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M : Mod X) (z : Pt M) (B : Finset T.KK)
-    (U : Subgroup (padicInertiaSubgroup p)) (io : T.KK →+* z.G.CC) (x : z.G.CC) (q : z.G.De → X.F),
-    Gens T.toPre0 M.V B U → z.Grp U → IsClassOfPoint T.toPre0 z B U io x q →
-    ∀ k, ∃ w ∈ z.K x, ∀ i, yB z w i = - z.eta x i k
 
 def TowerHasBranchPoint : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 : Fin X.n), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → 2 ≤ X.n →
     NoStableNoncuspidalClass p X.ρ X.x → ∃ T : Pre A, T.Tower ∧ T.Br

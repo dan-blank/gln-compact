@@ -34,9 +34,6 @@ theorem eq_zero_of_beta_eq_zero₄ (hC : ClassesOfPoint p) {a : M.B} (h : z.β a
   rw [h, norm_zero] at this
   exact norm_le_zero_iff.mp (le_of_mul_le_mul_left (by simpa using this) hc)
 
-theorem point_beta_add (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
-  simp only [Pt.β, form, Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib, mul_add]
-
 theorem point_beta_neg (a : M.B) : z.β (-a) = -z.β a := by
   simp only [Pt.β, form, Pi.neg_apply, map_neg, neg_mul, Finset.sum_neg_distrib, mul_neg]
 

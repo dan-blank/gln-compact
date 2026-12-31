@@ -39,8 +39,6 @@ def phi_Y (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K] : T1 K :=
 
 theorem phi_Y_coe : ((phi_Y K : T1 K) : MvPowerSeries (Fin 1) K) = X 0 := rfl
 
-theorem tateGaussNorm_variable : nT (phi_Y K) = 1 := polyradiusGaussNorm_X (fun _ => one_pos) 0
-
 theorem phi_mono (a : K) (n : ℕ) :
     ((cT K a * phi_Y K ^ n : T1 K) : MvPowerSeries (Fin 1) K) = monomial (Finsupp.single 0 n) a := by
   ext J

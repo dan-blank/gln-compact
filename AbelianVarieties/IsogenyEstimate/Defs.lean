@@ -19,14 +19,6 @@ def a2 (l : Om) : Om := -(1 + l)
 
 def Leg (l : Om) : WeierstrassCurve Om := { a₁ := 0, a₂ := a2 l, a₃ := 0, a₄ := l, a₆ := 0 }
 
-omit [CharZero Om] [DecidableEq Om] in
-theorem leg_nonsingular_zero {l : Om} (hl : l ≠ 0) : (Leg l).toAffine.Nonsingular 0 0 := by
-  rw [nonsingular_iff']
-  refine ⟨by simp [equation_iff, Leg], Or.inl ?_⟩
-  simpa [Leg] using hl
-
-def e0 (l : Om) (hl : l ≠ 0) : (Leg l).toAffine.Point := .some 0 0 (leg_nonsingular_zero hl)
-
 def xc {W : WeierstrassCurve.Affine Om} : W.Point → Om
   | .zero => 0
   | .some x _ _ => x
@@ -90,8 +82,6 @@ open MvPolynomial
 variable (k : Type*) [CommRing k]
 
 abbrev FiveVariablePolynomialRing : Type _ := MvPolynomial (Fin 5) k
-
-abbrev Y : Type := FiveVariablePolynomialRing ℤ
 
 def VariableL : FiveVariablePolynomialRing k := X 0
 def VariableA : FiveVariablePolynomialRing k := X 1

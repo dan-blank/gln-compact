@@ -5,22 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussCompletionMoments.M
 
 noncomputable section
 
-theorem interKerPartialEqSubfield_thm : interKerPartialEqSubfield := by
-  intro K _ _ _ _ hK d J
-  exact ker_gaussCompletionPderiv_eq_omitVarsClosure hK J
-
-theorem fullConstantsEqBase_thm : fullConstantsEqBase := by
-  intro K _ _ _ _ hK d f hf
-  exact exists_const_of_forall_gaussCompletionPderiv_eq_zero hK f hf
-
-theorem polynomialOfPartialPowEqZero_thm : polynomialOfPartialPowEqZero := by
-  intro K _ _ _ _ hK d j N f hf
-  exact poly_of_iterate hK j N f hf
-
-theorem rationalOfSeparatelyRational_thm : rationalOfSeparatelyRational := by
-  intro K _ _ _ _ hK d f hf
-  exact rationalOfSeparatelyRational_var hK f hf
-
 theorem partialsExtendToGalois_thm : partialsExtendToGalois := by
   intro K _ _ _ _ _ d HH _ _ _ _ j
   exact partialsExtendToGalois_var HH j

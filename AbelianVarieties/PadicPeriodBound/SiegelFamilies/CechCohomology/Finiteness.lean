@@ -125,59 +125,6 @@ lemma mem_twistedModule_iff_mem_span (L : Subring A) (x : ι → Aˣ) (w : σ �
     | smul c _ _ a => exact chartRing_smul_mem_twistedModule L x w e s c.2 _ a
 
 variable {N r : ℕ}
-def rg (t : Fin r ↪o Fin N) : Finset (Fin N) := univ.map t.toEmbedding
-lemma coe_orderEmbRange (t : Fin r ↪o Fin N) : (rg t : Set (Fin N)) = Set.range t := by simp [rg]
-lemma cechCoboundary_orderEmbRange (F : Finset (Fin N) → W) (t : Fin (r + 1) ↪o Fin N) : dd F (rg t) = cob (fun t => F (rg t)) t := by
-  rw [dd, cob, rg, sum_map]
-  refine sum_congr rfl fun j _ => ?_
-  congr 1
-  · rw [ep, prod_map]
-    simp [sg, prod_ite, filter_gt_eq_Iio]
-  · congr 1
-    ext k
-    simp only [rg, mem_erase, mem_map, mem_univ, true_and]
-    constructor
-    · rintro ⟨h, i, rfl⟩
-      obtain ⟨i, rfl⟩ := Fin.exists_succAbove_eq (x := i) (y := j) fun c => h (by rw [c])
-      exact ⟨i, rfl⟩
-    · rintro ⟨i, rfl⟩
-      exact ⟨fun c => Fin.succAbove_ne j i (t.injective c), _, rfl⟩
-def xt (f : (Fin r ↪o Fin N) → W) (s : Finset (Fin N)) : W := if h : s.card = r then f (s.orderEmbOfFin h) else 0
-lemma extendCochain_range (f : (Fin r ↪o Fin N) → W) (t : Fin r ↪o Fin N) : xt f (rg t) = f t := by
-  have h : (rg t).card = r := by simp [rg]
-  rw [xt, dif_pos h, ← orderEmbOfFin_unique' h (f := t) fun i => by simp [rg]]
-lemma exists_orderEmbRange_eq_of_card {s : Finset (Fin N)} (h : s.card = r) : ∃ t : Fin r ↪o Fin N, s = rg t :=
-  ⟨s.orderEmbOfFin h, coe_injective (by rw [coe_orderEmbRange, range_orderEmbOfFin])⟩
-
-theorem ser (free : Prop) (N r : ℕ) : Ser free N r := by
-  intro A W _ _ _ L _ x m w e _ M
-  have hM : ∀ {r} (t : Fin r ↪o Fin (N + 1)) v, v ∈ TwistedGeneratorSubmodule L x w e (rg t) ↔ v ∈ M (Set.range t) := fun t v => by
-    rw [mem_twistedModule_iff_mem_span, coe_orderEmbRange]
-  obtain ⟨S, a, b, c⟩ := (twistedGenerators_hasFiniteCechGroup (L := L) x w e r).pull LinearMap.id _ (Submodule.map_id _).le
-  obtain ⟨k, z, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 a
-  refine ⟨k, fun a t => z a (rg t), fun a => ?_, fun f hf hm => ?_⟩
-  · have := b (Submodule.subset_span ⟨a, rfl⟩)
-    exact ⟨funext fun t => (cechCoboundary_orderEmbRange _ t).symm.trans (congrFun (show dd (z a) = 0 from this.2) (rg t)), fun t => (hM t _).1 (mem_Co.1 this.1 _).1⟩
-  · have h0 : ∀ s : Finset (Fin (N + 1)), s.card ≠ r + 1 → xt f s = 0 := fun s h => dif_neg h
-    have h1 : xt f ∈ Co (TwistedGeneratorSubmodule L x w e) (r + 1) := mem_Co.2 fun s => ⟨by
-      by_cases h : s.card = r + 1
-      · obtain ⟨t, rfl⟩ := exists_orderEmbRange_eq_of_card h
-        rw [extendCochain_range]; exact (hM t _).2 (hm t)
-      · rw [h0 s h]; exact zero_mem _, h0 s⟩
-    have h2 : dd (xt f) = 0 := funext fun s => by
-      by_cases h : s.card = r + 1 + 1
-      · obtain ⟨t, rfl⟩ := exists_orderEmbRange_eq_of_card h
-        rw [cechCoboundary_orderEmbRange, funext (extendCochain_range f), hf]; rfl
-      · exact coboundary_eq_zero_of_card_ne h0 s h
-    obtain ⟨y, hy, v, ⟨-, h, hh, hv⟩, e⟩ := Submodule.mem_sup.1 (c ⟨h1, h2⟩)
-    obtain ⟨a, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun L).1 hy
-    refine ⟨a, fun t => h (rg t), fun t => (hM t _).1 (mem_Co.1 hh _).1, funext fun t => ?_⟩
-    rw [← extendCochain_range f t, ← e, Pi.add_apply, Pi.add_apply, ← cechCoboundary_orderEmbRange, Finset.sum_apply, Finset.sum_apply, show v = dd h from hv.symm]
-    rfl
 end P
-
-theorem serFree_of : SerFree := P.ser True
-theorem serStep_of : SerStep := fun N r _ _ => P.ser False N r
-theorem serRow_of : SerRow := P.ser False
 
 end MumfordTateTateForms.LG.LevelRing

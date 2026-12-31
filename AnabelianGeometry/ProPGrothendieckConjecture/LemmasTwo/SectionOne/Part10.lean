@@ -143,26 +143,4 @@ theorem mul_mem_span_correspondences {g σ a} {ρ : End ℂ_[p] (CurveHomProduct
   · rw [smul_mul_assoc]
     exact Submodule.smul_mem _ (⟨z.1, bot_le (a := Z) z.2⟩ : Z) hx
 end
-open Multiplicative in
-theorem lm_cusp {p : ℕ} [Fact p.Prime] {g r : ℕ} {B P E : Type} [Group B] [TopologicalSpace B] [Group P] [TopologicalSpace P] [MeasureValuedCocycles.Pf P] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
-    {χ : B →* ℤ_[p]ˣ} (X : Mx χ g r P E) (e : E) (x : P) (m : x ∈ ⋃₀ CuspGroups₄ X.S) : ∃ y ∈ ⋃₀ CuspGroups₄ X.S, X.j y = e * X.j x * e⁻¹ := by
-  have ex : ∀ q, ∃ y, X.j y = e * X.j q * e⁻¹ := fun q => (X.ex _).1 (by simp [(X.ex _).2 ⟨q, rfl⟩])
-  choose σ hσ using ex
-  obtain ⟨_, rfl | ⟨i, q, rfl⟩, m⟩ := m
-  · exact ⟨1, ⟨_, Or.inl rfl, rfl⟩, by simp [show x = 1 from m]⟩
-  obtain ⟨t, rfl⟩ := m
-  obtain ⟨i', k⟩ := (X.mark e σ hσ).1 i
-  obtain ⟨s, k⟩ := isConj_iff.1 k
-  have c := fun i => (X.S.c i).continuous
-  have d := X.j.continuous
-  have w : ∀ t : ℤ_[p], e * X.j (X.S.c i (ofAdd t)) * e⁻¹ = X.j (s * X.S.c i' (ofAdd (χ (X.π e) * t)) * s⁻¹) := fun t => by
-    refine PadicInt.denseRange_natCast.induction_on t (isClosed_eq ((continuous_const.mul (d.comp ((c i).comp continuous_ofAdd))).mul continuous_const) (d.comp (by
-      have := (c i').comp (continuous_ofAdd.comp (continuous_const_mul (χ (X.π e) : ℤ_[p])))
-      exact (continuous_const.mul this).mul continuous_const))) fun n => ?_
-    rw [mul_comm _ (n : ℤ_[p]), ← nsmul_eq_mul, ← nsmul_one, ofAdd_nsmul, ofAdd_nsmul, map_pow, map_pow, map_pow, ← conj_pow, ← conj_pow, k, map_pow, hσ]
-  refine ⟨σ q * s * X.S.c i' (ofAdd (χ (X.π e) * toAdd t)) * (σ q * s)⁻¹, ⟨_, Or.inr ⟨i', σ q * s, rfl⟩, _, rfl⟩, ?_⟩
-  have := w (toAdd t)
-  rw [ofAdd_toAdd] at this
-  rw [mul_inv_rev, mul_assoc, mul_assoc, map_mul, ← mul_assoc s, ← mul_assoc (s * _), map_mul, ← this, map_inv, hσ]
-  simp [mul_assoc]
 end ProPGrothendieck.MotivicMarkedExtensions

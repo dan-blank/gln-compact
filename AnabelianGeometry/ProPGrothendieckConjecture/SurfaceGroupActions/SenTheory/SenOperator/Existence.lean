@@ -89,16 +89,6 @@ theorem mul_eq_mul_of_exp_intertwine {A B b : E} (q : ∀ᶠ s : Γ in 𝓝 1, s
   have y := ex_iso hp b (nB.trans δ1) (nA.trans δ1)
   rw [e, sub_self, norm_zero, eq_comm, norm_eq_zero, sub_eq_zero, mul_smul_comm, smul_mul_assoc] at y
   exact (smul_right_injective _ (l0 g2) y).symm
-theorem senOperator_intertwine {u v : Γ → E} (hu : ∀ s t, u (s * t) = u s * s • u t) (hv : ∀ s t, v (s * t) = v s * s • v t) {P Q : Eˣ} {A B T : E} (g : OdG χ u P A) (g' : OdG χ v Q B)
-    (i : ∀ᶠ s : Γ in 𝓝 1, u s * s • T = T * v s) : P * A * P⁻¹.1 * T = T * (Q * B * Q⁻¹.1) := by
-  have := mul_eq_mul_of_exp_intertwine hp h (A := A) (B := B) (b := P⁻¹.1 * T * Q) (by
-    filter_upwards [senOperator_eventually_fixed hp h hu g, senOperator_eventually_fixed hp h hv g', g, g', i] with s a b c d e
-    refine ⟨a, b, fun l hl => ?_⟩
-    rw [mul_assoc _ Q.1, ← d l hl, ← P.mul_right_inj, ← mul_assoc, ← c l hl, mul_assoc, ← smul_mul']
-    simp only [mul_assoc, Units.mul_inv_cancel_left, smul_mul']
-    rw [← mul_assoc, e, mul_assoc])
-  have := congrArg (fun x => P.1 * x * Q⁻¹.1) this
-  simpa [mul_assoc] using this
 omit hp [TotallyDisconnectedSpace Γ] [NormedAlgebra ℚ_[p] E] [IsUltrametricDist E] [CompleteSpace E] in
 theorem cocycle_norm_sub_one_le_of_chi_near_one {w : Γ → E} (c : Continuous w) (U : OpenNormalSubgroup Γ) (z : ∀ s ∈ U, χ s = 1 → w s = 1) {δ : ℝ} (d : 0 < δ) : ∃ ε > 0, ∀ s ∈ U, ‖(χ s : ℤ_[p]) - 1‖ < ε → ‖w s - 1‖ ≤ δ := by
   have K : IsCompact {s | s ∈ U ∧ δ ≤ ‖w s - 1‖} := (U.isClosed.inter (isClosed_le continuous_const (c.sub continuous_const).norm)).isCompact

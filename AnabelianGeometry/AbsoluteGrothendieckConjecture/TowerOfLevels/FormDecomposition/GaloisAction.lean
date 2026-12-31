@@ -7,8 +7,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 theorem galois_smul_mul₂ (σ : padicAbsGaloisGroup p) (x y : ℂ_[p]) : σ • (x * y) = σ • x * σ • y := map_mul (galoisExtendCompletion σ) x y
-theorem galois_smul_add₂ (σ : padicAbsGaloisGroup p) (x y : ℂ_[p]) : σ • (x + y) = σ • x + σ • y := map_add (galoisExtendCompletion σ) x y
-theorem galois_smul_sub₂ (σ : padicAbsGaloisGroup p) (x y : ℂ_[p]) : σ • (x - y) = σ • x - σ • y := map_sub (galoisExtendCompletion σ) x y
 theorem galois_smul_neg (σ : padicAbsGaloisGroup p) (x : ℂ_[p]) : σ • (-x) = -(σ • x) := map_neg (galoisExtendCompletion σ) x
 theorem galois_smul_inv (σ : padicAbsGaloisGroup p) (x : ℂ_[p]) : σ • x⁻¹ = (σ • x)⁻¹ := map_inv₀ (galoisExtendCompletion σ) x
 theorem galois_smul_zero (σ : padicAbsGaloisGroup p) : σ • (0 : ℂ_[p]) = 0 := map_zero (galoisExtendCompletion σ)

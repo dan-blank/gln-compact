@@ -37,9 +37,6 @@ def cosetMapOfHom (φ : F →* F) (c g : F) (h : ∀ z ∈ Cyc c, g⁻¹ * φ z 
     rw [e]
     exact h _ hxy)
 
-theorem cosetMapOfHom_mk (φ : F →* F) (c g : F) (h : ∀ z ∈ Cyc c, g⁻¹ * φ z * g ∈ Cyc c) (x : F) :
-    cosetMapOfHom φ c g h (QuotientGroup.mk x) = QuotientGroup.mk (φ x * g) := rfl
-
 theorem cosetMapOfHom_cont (φ : F →* F) (hφ : Continuous φ) (c g : F)
     (h : ∀ z ∈ Cyc c, g⁻¹ * φ z * g ∈ Cyc c) : Continuous (cosetMapOfHom φ c g h) :=
   Continuous.quotient_map' (hφ.mul continuous_const) _

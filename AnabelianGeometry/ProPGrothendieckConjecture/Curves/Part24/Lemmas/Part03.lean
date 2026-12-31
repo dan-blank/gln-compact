@@ -12,5 +12,4 @@ end
 def FreeClassesOnHighLevels : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (I : Subgroup Y.Q) (τ : _ →* Multiplicative ℤ_[p]) (U : OpenNormalSubgroup Y.Q), NormsSupportedOn I τ → ∀ᶠ k in Filter.atTop, ∀ O : OpenNormalSubgroup Y.Q, O.toSubgroup = U.toSubgroup ⊓ LevelSubgroupAt τ k →
   ∃ l : _ →* Multiplicative ℤ_[p], Continuous l ∧ ConjugatesIndependentOn (I ⊓ τ.ker) (LevelSubgroupAt τ k) O.toSubgroup l
 def EnoughLayersLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (I : Subgroup Y.Q) (τ : _ →* Multiplicative ℤ_[p]), NormsSupportedOn I τ → HasEnoughLayers p (SurjectsOntoAllLevelsOver I τ)
-def OfF : Prop := (R1 → FreeClassesOnHighLevels) ∧ (FreeClassesOnHighLevels → R2 → EnoughLayersLemma)
 end ProPGrothendieck.CurveTowers.X.E

@@ -22,5 +22,4 @@ def G3 : Prop := A1' fun p _ X Y A h _ => A.NonhyperellipticSeparation → 6 ≤
   ∃ᶠ W in A.𝓩, ∃ (l : _) (m : ℕ) (V : Fin (m + 1) → A.P), V 0 = W ∧ A.HasDistinguishingStableLine l V ∧ A.bz 1 (ξ l) W = 0
 def ExistsOtherParameter : Prop := A1' fun p _ X Y A h _ => A.NonhyperellipticSeparation → 6 ≤ h → ∀ W : X.ValuationRings, IsPlaceTrivialOnConstants ℚ_[p] W → ∃ (A' : Cu X Y.Q) (w : X.Ω), A'.J = A.J ∧ A'.π = A.π ∧ A'.NonhyperellipticSeparation ∧ W ∈ X.PP A'.t A'.Bᶜ ∧ (∀ l, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → (A.bz 1 l = 0 ↔ A'.bz 1 l = 0)) ∧
   ∀ l G, NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l → A.Lw ⊤ G → (∀ V, A.bz 1 l V = X.ev V G) → A'.Lw ⊤ (w * G) ∧ (∀ V, A'.bz 1 l V = X.ev V (w * G)) ∧ (W ∉ X.PP A.t A.Bᶜ → (A.IsRegularAtPlace ⊤ G W ↔ X.ev W (w * G) ≠ 0))
-def SmallRepresentationImplications : Prop := (SmallRepresentationBound → RowDerivativeAnalytic) ∧ (RowDerivativeAnalytic → D2' → G6) ∧ (DiscClassesNotFinitelyGenerated → GenericZerosParallelPair → G3) ∧ (NonhyperellipticGenusSixCondition → D2' → G3 → G6 → ExistsOtherParameter → ScalarOnFormsGeneral)
 end ProPGrothendieck.HyperbolicCurves

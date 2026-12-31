@@ -253,11 +253,6 @@ theorem principal_res_smul {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) (c :
     (by rwa [degree_C_mul hc]) hsm, coeff_C_mul]
   rfl
 
-theorem principal_res_neg {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) (g : RatFunc k) :
-    res p (-g) = -res p g := by
-  have h := principal_res_smul hp hirr (-1) g
-  rwa [neg_one_smul, neg_one_mul] at h
-
 theorem principal_res_sub {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) (g h : RatFunc k) :
     res p (g - h) = res p g - res p h := by
   have e := principal_res_add hp hirr (g - h) h
@@ -366,30 +361,6 @@ theorem principal_resInfty_smul (c : k) (g : RatFunc k) : resInfty (c • g) = c
   rw [principal_resInfty_eq (c • g) _ _ _ hD (by rwa [degree_C_mul hc]) hsm, coeff_C_mul]
   show _ = c * -(_)
   ring
-
-theorem principal_resInfty_neg (g : RatFunc k) : resInfty (-g) = -resInfty g := by
-  have h := principal_resInfty_smul (-1) g
-  rwa [neg_one_smul, neg_one_mul] at h
-
-theorem principal_resInfty_sub (g h : RatFunc k) :
-    resInfty (g - h) = resInfty g - resInfty h := by
-  have e := principal_resInfty_add (g - h) h
-  rw [sub_add_cancel] at e
-  rw [e]; ring
-
-theorem principal_res_eq_hyps {p : k[X]} (hp : p.Monic) (hirr : Irreducible p) (g : RatFunc k) :
-    ∃ (n : ℕ) (R S C : k[X]), ¬ p ∣ C ∧ R.degree < (p ^ n).degree ∧
-      g = algebraMap k[X] (RatFunc k) R / algebraMap k[X] (RatFunc k) (p ^ n) +
-        algebraMap k[X] (RatFunc k) S / algebraMap k[X] (RatFunc k) C := by
-  obtain ⟨S, hS⟩ := eq_principal_add_thm hp hirr g
-  exact ⟨_, _, S, _, principal_not_dvd_cofactor hp hirr g, (principalNum_spec_thm hp hirr g).1, hS⟩
-
-theorem principal_resInfty_eq_hyps (g : RatFunc k) :
-    ∃ Q r B : k[X], B.Monic ∧ r.degree < B.degree ∧
-      g = algebraMap k[X] (RatFunc k) Q +
-        algebraMap k[X] (RatFunc k) r / algebraMap k[X] (RatFunc k) B :=
-  ⟨_, _, _, RatFunc.monic_denom g, degree_modByMonic_lt _ (RatFunc.monic_denom g),
-    principal_eq_divByMonic_add g⟩
 
 end RatFun
 

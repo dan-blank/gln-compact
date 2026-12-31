@@ -29,23 +29,6 @@ theorem formalActionOnSeries_apply (P : discreteValuedGaloisData p Cp G) (σ : G
         (map (MulSemiringAction.toRingHom G Cp σ) f) :=
   twistedBinomialSubst_apply P σ f
 
-theorem formalActionOnSeries_C (P : discreteValuedGaloisData p Cp G) (σ : G) (a : Cp) :
-    formalActionOnSeries P σ (C a) = C (σ • a) :=
-  twistedBinomialSubst_C P σ a
-
-theorem formalActionOnSeries_one (P : discreteValuedGaloisData p Cp G) : formalActionOnSeries P 1 = RingHom.id _ := by
-  ext f : 1
-  exact twistedBinomialSubst_one P (binomialOneLaw_holds P) f
-
-theorem formalActionOnSeries_mul (P : discreteValuedGaloisData p Cp G) (σ τ : G) :
-    formalActionOnSeries P (σ * τ) = (formalActionOnSeries P σ).comp (formalActionOnSeries P τ) := by
-  ext f : 1
-  exact twistedBinomialSubst_mul P (binomialCompositionLaw_holds P) σ τ f
-
-theorem formalActionOnSeries_int (P : discreteValuedGaloisData p Cp G) (σ : G) (f : MvPowerSeries (Fin 1) Cp)
-    (hf : ∀ I, ‖coeff I f‖ ≤ 1) : ∀ I, ‖coeff I (formalActionOnSeries P σ f)‖ ≤ 1 :=
-  twistedBinomialSubst_int P σ f hf
-
 def formalActionOnIntegral (P : discreteValuedGaloisData p Cp G) : G →* ((rankOneBase P).integralPowerSeries ≃+* (rankOneBase P).integralPowerSeries) :=
   formalActionOfLaws P (binomialCompositionLaw_holds P) (binomialOneLaw_holds P)
 
@@ -74,11 +57,6 @@ theorem exists_formalActionOnIntegral_eq_C_mul (P : discreteValuedGaloisData p C
       (formalActionOnIntegral P σ f : MvPowerSeries (Fin (rankOneBase P).g) Cp) =
         C κ * (g' : MvPowerSeries (Fin (rankOneBase P).g) Cp) :=
   formalActionOfLaws_preserves_C_mul P _ _ σ κ f g hκ hf
-
-theorem formalActionOnIntegral_X (P : discreteValuedGaloisData p Cp G) (σ : G) :
-    ((formalActionOnIntegral P σ ⟨X 0, X_mem_integralPowerSeries₄ P⟩).val : MvPowerSeries (Fin 1) Cp) =
-      (padicBinomialSeries₂ (rankOneBase P).ι ((P.chi σ : ℤ_[p]ˣ) : ℤ_[p]) - 1 : MvPowerSeries (Fin 1) Cp) :=
-  formalActionOfLaws_X P _ _ σ
 
 end
 

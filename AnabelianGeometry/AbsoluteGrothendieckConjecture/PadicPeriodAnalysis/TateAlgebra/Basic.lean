@@ -8,9 +8,6 @@ noncomputable section
 
 variable {C' : Type*} [NontriviallyNormedField C'] [IsUltrametricDist C'] {g : ℕ}
 
-theorem mem_tate_iff (rh : Fin g → ℝ) (f : MvPowerSeries (Fin g) C') :
-    f ∈ polyradiusTateAlgebra C' g rh ↔ MvPowerSeries.IsRestricted rh f := Iff.rfl
-
 theorem polyradius_prod_pow_pos₂ {rh : Fin g → ℝ} (hrh : ∀ i, 0 < rh i) (t : Fin g →₀ ℕ) :
     0 < t.prod (rh · ^ ·) :=
   Finset.prod_pos fun i _ => pow_pos (hrh i) _

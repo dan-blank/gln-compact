@@ -182,10 +182,6 @@ def subfieldAdjoinFractions (F : Subfield H) (t : H) : Subfield H where
       rw [← e]
       field_simp
 
-theorem mem_subfieldAdjoinFractions_iff (F : Subfield H) (t x : H) :
-    x ∈ subfieldAdjoinFractions F t ↔ ∃ P Q : Polynomial F, Polynomial.aeval t Q ≠ 0 ∧
-      x * Polynomial.aeval t Q = Polynomial.aeval t P := Iff.rfl
-
 theorem subfieldAdjoinFractions_stable (F : Subfield H) (δ : Derivation ℤ H H) (hF : ∀ x ∈ F, δ x ∈ F)
     (t : H) (ht : δ t = 0) : ∀ x ∈ subfieldAdjoinFractions F t, δ x ∈ subfieldAdjoinFractions F t := by
   rintro x ⟨P, Q, h, e⟩

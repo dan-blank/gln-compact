@@ -32,26 +32,5 @@ theorem intermediateField_eq_top_of_isConstExt (hι : IsConstExt k k' ι) (M : I
   rw [Algebra.smul_def, hb]
   exact mul_mem (hc _) (hM _)
 
-theorem mem_span_image_ker_of_isConstExt (hι : IsConstExt k k' ι) (P : Submodule k F) (T : F → F) (T' : F' →ₗ[k'] F')
-    (hT : ∀ f : F, T' (ι f) = ι (T f)) {z : F'} (hz : z ∈ Submodule.span k' (ι '' (P : Set F))) (h0 : T' z = 0) :
-    z ∈ Submodule.span k' (ι '' {f : F | f ∈ P ∧ T f = 0}) := by
-  obtain ⟨m, c, f, hc, hfP, rfl⟩ := exists_linearIndependent_repr_of_mem_span_image hι _ hz
-  have h1 : ∀ j, T (f j) = 0 := pt_indep hι m c (fun j => T (f j)) hc (by
-    rw [← h0, map_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← Algebra.smul_def, ← Algebra.smul_def, map_smul, hT])
-  refine Submodule.sum_mem _ fun j _ => ?_
-  rw [← Algebra.smul_def]
-  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨f j, ⟨hfP j, h1 j⟩, rfl⟩)
-
-theorem finrank_span_image_of_isConstExt (hι : IsConstExt k k' ι) (P : Submodule k F) [FiniteDimensional k P]
-    [FiniteDimensional k' (Submodule.span k' (ι '' (P : Set F)))] :
-    Module.finrank k' (Submodule.span k' (ι '' (P : Set F))) = Module.finrank k P :=
-  le_antisymm (ex_dim_le hι P) (ex_dim_ge hι P _ Submodule.subset_span)
-
-theorem span_image_WW_zero_of_isConstExt (hι : IsConstExt k k' ι) :
-    (Submodule.span k' (ι '' WW (0 : Dv k F)) : Set F') = WW (0 : Dv k' F') :=
-  ((ext (k := k) (F := F) k' F' ι hι).2 0 0 (fun _ _ _ => rfl) (fun _ _ => rfl)).2.2.2.2
-
 end
 end AbsoluteGrothendieck.CurvePicardCorrespondences

@@ -44,23 +44,6 @@ theorem isLocallyConstant_toZModPow₉ (n : ℕ) : IsLocallyConstant (PadicInt.t
   rw [toZModPow_eq_iff_norm_sub_le₃]
   exact (mem_ball_iff_norm.1 hb).le
 
-theorem exists_level_of_isLocallyConstant {ι R : Type*} [Fintype ι] (φ : (ι → ℤ_[p]) → R) (hφ : IsLocallyConstant φ) :
-    ∃ N : ℕ, ∀ t t' : ι → ℤ_[p], (∀ i, PadicInt.toZModPow N (t i) = PadicInt.toZModPow N (t' i)) → φ t = φ t' := by
-  obtain ⟨δ, hδ, H⟩ := lebesgue_number_lemma_of_metric (s := Set.univ) (c := fun t : ι → ℤ_[p] => φ ⁻¹' {φ t}) isCompact_univ
-    (fun t => hφ _) (fun t _ => Set.mem_iUnion.2 ⟨t, rfl⟩)
-  have hp : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hδ (inv_lt_one_of_one_lt₀ hp)
-  refine ⟨N, fun t t' h => ?_⟩
-  obtain ⟨i, hi⟩ := H t trivial
-  have h1 := hi (Metric.mem_ball_self hδ)
-  have h2 : t' ∈ Metric.ball t δ := by
-    rw [Metric.mem_ball, dist_pi_lt_iff hδ]
-    intro j
-    rw [dist_eq_norm]
-    refine lt_of_le_of_lt ((toZModPow_eq_iff_norm_sub_le₃ N _ _).1 (h j).symm) ?_
-    rwa [zpow_neg, zpow_natCast, ← inv_pow]
-  exact h1.trans (hi h2).symm
-
 theorem exists_padicInt_of_compatible_residues₂ (a : ∀ k, ZMod (p ^ k)) (h : ∀ k k' (hk : k ≤ k'), ZMod.castHom (pow_dvd_pow p hk) (ZMod (p ^ k)) (a k') = a k) :
     ∃ x : ℤ_[p], ∀ k, PadicInt.toZModPow k x = a k := by
   have := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed (fun k => PadicInt.toZModPow (p := p) k ⁻¹' {a k})

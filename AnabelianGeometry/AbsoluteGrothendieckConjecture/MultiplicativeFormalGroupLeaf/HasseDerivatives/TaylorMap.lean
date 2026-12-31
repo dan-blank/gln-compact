@@ -55,11 +55,6 @@ lemma De'_coeff_single (f : MvPowerSeries (Fin 1) R) (m : ℕ) :
   rw [De'_coeff]
   simp
 
-theorem De'_constantCoeff (f : MvPowerSeries (Fin 1) R) :
-    constantCoeff (hasseMulTaylor f) = f := by
-  rw [← coeff_zero_eq_constantCoeff_apply, De'_coeff]
-  simp [seriesHasseDeriv_zero]
-
 theorem De'_X :
     hasseMulTaylor (X 0 : MvPowerSeries (Fin 1) R) = C (X 0) + C oneAddXSeries * X 0 := by
   refine MvPowerSeries.ext fun t => ?_

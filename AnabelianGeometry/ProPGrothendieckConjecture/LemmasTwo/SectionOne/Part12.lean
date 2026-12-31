@@ -1,5 +1,9 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part19
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImageFamilies.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.CuspidalInertia.ConjugationOnKernel
 
 noncomputable section
@@ -7,19 +11,6 @@ namespace ProPGrothendieck.MotivicMarkedExtensions
 open ProPGrothendieck.CuspidalExtension Module Filter Topology Function
 open ProPGrothendieck.MeasureValuedCocycles (Pf cy)
 variable {p : ℕ} [Fact p.Prime]
-theorem motive_pullback_of_hom_of_linearEquiv {Ω Ω' : Type} [Field Ω] [Field Ω'] [Algebra Ω Ω'] {r : ℕ} {C : Fin r → IntermediateField Ω Ω'} {Γ Γ' H H' : Type} [Group Γ] [TopologicalSpace Γ] [Group Γ'] [TopologicalSpace Γ']
-    [AddCommGroup H] [Module ℂ_[p] H] [AddCommGroup H'] [Module ℂ_[p] H'] {π : Γ → Ω → Ω} {η : Γ →* End ℂ_[p] H} {π' : Γ' → Ω → Ω} {η' : Γ' →* End ℂ_[p] H'} {Z : Subfield ℂ_[p]}
-    {ε : End ℂ_[p] (AbsoluteGenusZero.CurveHomProduct p C)} {d : ℕ} {T : Fin d → H →ₗ[ℂ_[p]] AbsoluteGenusZero.CurveHomProduct p C} (φ : Γ' →* Γ) (hφ : Continuous φ) (Φ : H' ≃ₗ[ℂ_[p]] H) (hπ : ∀ e, π' e = π (φ e))
-    (hη : ∀ e l, Φ (η' e l) = η (φ e) (Φ l)) (h : AbsoluteGenusZero.IsCurveMotiveRealization C π η Z ε (Set.range T)) : AbsoluteGenusZero.IsCurveMotiveRealization C π' η' Z ε (Set.range fun i => T i ∘ₗ Φ.toLinearMap) := by
-  obtain ⟨σ, a, ρ, h1, h2, h3, h4, h5, h6⟩ := h
-  refine ⟨σ.comp φ, fun e => a (φ e), fun e => ρ (φ e), fun i => ⟨(h1 i).1, fun z m => ⟨((h1 i).2 z m).1.preimage hφ, fun e e' => by have := ((h1 i).2 z m).2 (φ e) (φ e'); rwa [← map_mul] at this⟩⟩,
-    fun e => ⟨hπ e ▸ (h2 _).1, (h2 _).2.1, ?_⟩, h3, h4, h5, h6.trans ?_⟩
-  · rintro _ ⟨i, rfl⟩
-    refine LinearMap.ext fun l => ?_
-    have := LinearMap.congr_fun ((h2 (φ e)).2.2 (T i) ⟨i, rfl⟩) (Φ l)
-    simpa [hη] using this
-  · rw [iSup_range, iSup_range]
-    exact iSup_congr fun i => (LinearEquiv.range_comp Φ (T i)).symm
 section
 variable {G G' : Type} [Group G] [TopologicalSpace G] [Group G'] [TopologicalSpace G']
 variable (p) in
@@ -61,57 +52,4 @@ theorem mulAut_inv_mem_of_finite_index {P : Type} [Group P] (O : Subgroup P) (h0
   obtain ⟨y, k, rfl⟩ := Subgroup.relIndex_eq_one.1 o m
   show s⁻¹ (s y) ∈ O
   rw [MulAut.inv_apply_self]; exact k
-section
-variable {g n : ℕ} {K Ω P E : Type} [Field K] [Field Ω] [Algebra K Ω] [Group P] [TopologicalSpace P] [Pf P] [Group E] [TopologicalSpace E] [Pf E] {χ : (Ω ≃ₐ[K] Ω) →* ℤ_[p]ˣ}
-omit [Pf P] [Pf E] in
-theorem lq_im (X : Mx χ g n P E) (O : OpenSubgroup P) (e : E) (h : ∀ x ∈ O, KernelConj X e x ∈ O) : ∀ x ∈ O, KernelConj X e⁻¹ x ∈ O := by
-  obtain ⟨a, ha⟩ := X.S.pro O
-  rw [map_inv]
-  exact mulAut_inv_mem_of_finite_index O.toSubgroup (by rw [ha]; exact pow_ne_zero _ (Fact.out : p.Prime).ne_zero) _ h
-theorem lq_dat (X : Mx χ g n P E) (O : OpenSubgroup P) : ∃ (N : Subgroup E) (Δ : Subgroup N) (_ : Δ.Normal) (H : Submodule ℂ_[p] (O → ℂ_[p])) (ϖ : N ⧸ Δ → Ω → Ω) (η : N ⧸ Δ →* End ℂ_[p] H),
-    (∀ e, e ∈ N ↔ ∀ x : O, ∃ y : O, X.j y = e * X.j x * e⁻¹) ∧ (∀ e, e ∈ Δ ↔ ∃ x : O, X.j x = e.1) ∧ (H : Set (O → ℂ_[p])) = AbsoluteGenusZero.PadicComplexHoms p {x : O | x.1 ∈ ⋃₀ CuspGroups₄ X.S} ∧ (∀ e : N, ϖ e = X.π e) ∧
-    ∀ (e : N) (l : H) (x y : O), X.j y = e * X.j x * e.1⁻¹ → (η e l).1 y = l.1 x := by
-  have c0 : ∀ e, (∀ x : O, ∃ y : O, X.j y = e * X.j x * e⁻¹) ↔ ∀ x ∈ O, KernelConj X e x ∈ O := fun e => ⟨fun h x m => by
-    obtain ⟨y, k⟩ := h ⟨x, m⟩
-    rw [← j_kernelConj] at k
-    exact X.inj k ▸ y.2, fun h x => ⟨⟨_, h x x.2⟩, j_kernelConj X e x⟩⟩
-  let N : Subgroup E :=
-    { carrier := {e | ∀ x ∈ O, KernelConj X e x ∈ O}
-      mul_mem' := fun a b x m => by rw [map_mul]; exact a _ (b x m)
-      one_mem' := fun x m => by simpa using m
-      inv_mem' := fun a => lq_im X O _ a }
-  let Δ : Subgroup N := (O.toSubgroup.map X.j.toMonoidHom).subgroupOf N
-  have hΔ : ∀ e, e ∈ Δ ↔ ∃ x : O, X.j x = e.1 := fun e => ⟨fun ⟨x, m, k⟩ => ⟨⟨x, m⟩, k⟩, fun ⟨x, k⟩ => ⟨x, x.2, k⟩⟩
-  have nΔ : Δ.Normal := ⟨fun e m a => (hΔ _).2 (by
-    obtain ⟨x, k⟩ := (hΔ _).1 m
-    exact ⟨⟨_, a.2 x x.2⟩, by rw [j_kernelConj, k]; rfl⟩)⟩
-  let c : N → O → O := fun e x => ⟨KernelConj X e.1 x.1, e.2 x x.2⟩
-  let H := additiveMapsSubmodule p {x : O | x.1 ∈ ⋃₀ CuspGroups₄ X.S}
-  have hc : ∀ e, ∀ l ∈ H, LinearMap.funLeft ℂ_[p] ℂ_[p] (c e) l ∈ H := fun e l m =>
-    ⟨m.1.comp (Continuous.subtype_mk (continuous_kernelConj_apply X continuous_const continuous_subtype_val) _), fun x y => by
-      show l (c e (x * y)) = l (c e x) + l (c e y)
-      rw [← m.2.1]; exact congrArg l (Subtype.ext (map_mul _ _ _)), fun x k => m.2.2 _ (by
-      obtain ⟨z, a, b⟩ := cusp_union_conj_stable X rfl e.1 x.1 k
-      rw [← j_kernelConj] at b
-      show KernelConj X e.1 x.1 ∈ ⋃₀ CuspGroups₄ X.S
-      exact X.inj b ▸ a)⟩
-  have ci : ∀ (e : N) (y : O), X.j (c e⁻¹ y) = e.1⁻¹ * X.j y * e.1 := fun e y => by
-    show X.j (KernelConj X (e.1)⁻¹ y.1) = _
-    rw [j_kernelConj, inv_inv]
-  let η₀ : N →* End ℂ_[p] H :=
-    { toFun := fun e => (LinearMap.funLeft _ _ (c e⁻¹)).restrict (hc e⁻¹)
-      map_one' := LinearMap.ext fun l => Subtype.ext (funext fun x => congrArg l.1 (Subtype.ext (by simp [c])))
-      map_mul' := fun a b => LinearMap.ext fun l => Subtype.ext (funext fun x => congrArg l.1 (Subtype.ext (by simp [c, map_mul]))) }
-  refine ⟨N, Δ, nΔ, H, fun q => QuotientGroup.lift Δ (X.π.toMonoidHom.comp N.subtype) (fun e m => ?_) q, QuotientGroup.lift Δ η₀ fun e m => ?_, fun e => (c0 e).symm, hΔ, rfl, fun e => rfl, fun e l x y k => ?_⟩
-  · obtain ⟨x, k⟩ := (hΔ e).1 m
-    show X.π e.1 = 1
-    rw [← k]; exact Mx_proj_comp_j X _
-  · obtain ⟨x, k⟩ := (hΔ e).1 m
-    refine LinearMap.ext fun l => Subtype.ext (funext fun y => ?_)
-    show l.1 (c e⁻¹ y) = l.1 y
-    rw [show c e⁻¹ y = x⁻¹ * y * x⁻¹⁻¹ from Subtype.ext (X.inj ((ci e y).trans (by simp [← k])))]
-    exact conj_invariant_of_hasTopPowerWeightCofinally l.2 _ _
-  · show l.1 (c e⁻¹ y) = l.1 x
-    exact congrArg l.1 (Subtype.ext (X.inj ((ci e y).trans (by simp [k, mul_assoc]))))
-end
 end ProPGrothendieck.MotivicMarkedExtensions

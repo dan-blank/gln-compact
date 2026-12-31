@@ -14,8 +14,6 @@ namespace AbsoluteGrothendieck.LeafAlmostInvariantDescent
 variable (p : ℕ) [Fact p.Prime]
 
 theorem functionsDirectSumDecomposition_holds₂ : IndependenceStatement p := ClosedDiscInduction.functionsDirectSumDecomposition_holds₃ p
-theorem oneVariableClosedDisc_holds₂ : OneVariableClosedDisc p := ClosedDiscInduction.oneVariableClosedDisc_holds p
-theorem lineCoordinatesExist_holds : LineCoordinatesExist p := LineCoordinates.exists_line_coordinates p
 theorem productCoordinatesExist_holds₂ : ProductCoordinatesExist p := LineCoordinates.productCoordinatesExist_holds p
 theorem coordinateNormProperties_holds : CoordinateNormProperties p := CoordinateNorm.nu_nu p (functionsDirectSumDecomposition_holds₂ p)
 theorem isNormProperties_holds : IsNormProperties p := CoordinateNorm.isNormProperties_of_directSumDecomposition p (functionsDirectSumDecomposition_holds₂ p)
@@ -25,7 +23,6 @@ theorem fractionFieldNormCompletion_holds : FractionFieldNormCompletion := De.fr
 theorem characterTranslationIsometric_holds : CharacterTranslationIsometric p := by apply Tr.tr_of_ind; exact functionsDirectSumDecomposition_holds₂ p
 theorem weightZeroOneDecomposition_holds₂ : WeightZeroOneDecomposition p := De.weightZeroOneDecomposition_of_translationIsometric p (characterTranslationIsometric_holds p) (isNormProperties_holds p)
 theorem almostInvariantLowLevelBound_holds : AlmostInvariantLowLevelBound p := by apply AlmostInvariantOrder.almostInvariantLowLevelBound_of_norm_properties; exacts [constantIndependentOfOpenSubgroup_holds₂ p, isNormProperties_holds p, functionsDirectSumDecomposition_holds₂ p, fractionFieldNormCompletion_holds]
-theorem axFixedElementMem_holds : AxDescentStatement p := by apply AxLemma₃.ax_main; exacts [isNormProperties_holds p, functionsDirectSumDecomposition_holds₂ p, fractionFieldNormCompletion_holds]
 theorem almostInvariantFromLowLevel_holds : AlmostInvariantFromLowLevel p := by apply AxLemma₃.almostInvariantFromLowLevel_of_bound; exacts [isNormProperties_holds p, weightZeroOneDecomposition_holds₂ p, almostInvariantLowLevelBound_holds p, fractionFieldNormCompletion_holds]
 theorem leafAlmostInvariantFromLowLevel_holds₂ : LeafAlmostInvariantFromLowLevel p := DiscBasis.leafAlmostInvariantFromLowLevel_holds p (almostInvariantFromLowLevel_holds p) (coordinateNormProperties_holds p) (isNormProperties_holds p) (functionsDirectSumDecomposition_holds₂ p)
 theorem lineLatticeStatement_holds : LineLatticeStatement p := by apply LineLattice.nn_N

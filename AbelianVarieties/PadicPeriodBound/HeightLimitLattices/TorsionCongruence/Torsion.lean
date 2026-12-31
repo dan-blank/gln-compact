@@ -61,21 +61,4 @@ def TorsionData (X : GalRep K n) (l l' : ℕ) : Prop :=
     ∀ a b : ℕ, C ≤ ((l ^ a * l' ^ b : ℕ) : ℝ) →
       Nonempty (Level X C c (ν (l ^ a * l' ^ b)) (l ^ a * l' ^ b))
 
-def FormFixed {S : Type*} [CommRing S] {k : ℕ} (R : Matrix (Fin n) (Fin n) S) (u : S)
-    (e : (Fin (2 * k) → Fin n) → S) : Prop :=
-  ∀ j : Fin (2 * k) → Fin n, ∑ i : Fin (2 * k) → Fin n, e i * ∏ s, R (i s) (j s) = u ^ k * e j
-
-def FixedMod (X : GalRep K n) {k : ℕ} (N : ℕ) (e : (Fin (2 * k) → Fin n) → ℤ) : Prop :=
-  ∀ γ, FormFixed (X.r N γ) (X.χ N γ) (fun i => (e i : ZMod N))
-
-def ShortFixed (X : GalRep K n) (l l' : ℕ) : Prop :=
-  ∀ (k b : ℕ) (δ : ℝ), 0 < δ → ∃ a₀ : ℕ, ∀ a ≥ a₀, ∀ e : (Fin (2 * k) → Fin n) → ℤ,
-    FixedMod X (l ^ a * l' ^ b) e →
-    (∀ i, |(e i : ℝ)| ≤ ((l ^ a * l' ^ b : ℕ) : ℝ) ^ (1 - δ)) →
-    FixedMod X (l ^ a * l' ^ b * l') e
-
-def CoreStatement : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K], I ∈ K → ∀ (n : ℕ) (X : GalRep K n) (l l' : ℕ),
-    l.Prime → l'.Prime → TorsionData X l l' → ShortFixed X l l'
-
 end MumfordTateTateForms

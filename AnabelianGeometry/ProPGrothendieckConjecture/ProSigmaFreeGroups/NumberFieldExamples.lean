@@ -1,6 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaFreeGroups.Statements
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.SurfaceGroupPresentation
-import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.GenusTwoExample
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.KernelAndConstants
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeGroupTowers.CharacterTrivialOnInertia
 
 noncomputable section
@@ -44,70 +44,4 @@ example : (∀ g : ℕ, ∃ (K Ω : Type) (_ : Field K) (_ : NumberField K) (_ :
   · rintro ⟨K, Ω, _, _, _, _, _, _, _, L, C, ⟨a, b, c, d, -⟩, e, V, f, -⟩
     exact ⟨K, Ω, _, ‹_›, _, _, ‹_›, ‹_›, ‹_›, L, V, ⟨a, b, c, d, Set.finite_empty⟩, e, f⟩
 
-theorem curveGroupExtension_of_ker_eq {K Ω Q : Type} [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Group Q] [TopologicalSpace Q]
-    [IsTopologicalGroup Q] [T2Space Q] {M : IntermediateField K Ω} {D : Set (ValuationSubring M)} (hC : Cv M D) {P : Set ℕ}
-    (h : Ge M →* Q) (h1 : Continuous h) (h2 : Function.Surjective h) (hk : h.ker = NuS M D P) :
-    CompactSpace Q ∧ TotallyDisconnectedSpace Q ∧ curveGroupExtension P K Ω Q := by
-  have := hC.2.2.2.1
-  have := isGalois_of_isAlgClosed_of_charZero M
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have : IsAlgClosed (algebraicClosure K Ω) := IsAlgClosure.isAlgClosed K
-  obtain ⟨⟨c1, c2, c3⟩, -⟩ := res_main K Ω M D hC P Q h h1 h2 hk.ge
-  have hN : (h.ker.map (Ge M).subtype).Normal :=
-    hk ▸ (kl_main 2 P K Ω M M le_rfl D _ hC.1 hC.1 hC.2.1 hC.2.2.2.2 rfl).2.1
-  obtain ⟨E, _, _, _, _, j, i, j1, j2, i1, i2, i3, i4⟩ := FreeGroupTowers.exists_quotient_by_ker_map_subtype (Ge M) (isClosed_Ge M) h h1 h2 hN
-  let A := algebraicClosure K Ω
-  have : IsGalois K A := inferInstance
-  let r := restrictRestrictAlgEquivMapHom K A M Ω
-  have ra : ∀ s (x : A), (r s x : Ω) = s x := restrictRestrictAlgEquivMapHom_apply A M
-  have rk : ∀ s, r s = 1 ↔ s ∈ Ge M := fun s => by
-    rw [mem_Ge_iff_fixes_algebraic]
-    refine ⟨fun hs x hx => ?_, fun hs => AlgEquiv.ext fun x => Subtype.ext ?_⟩
-    · have := ra s ⟨x, mem_algebraicClosure_iff.2 hx⟩
-      rw [hs] at this
-      exact this.symm
-    · exact (ra s x).trans (hs _ (mem_algebraicClosure_iff.1 x.2))
-  have le : i.ker ≤ r.ker := fun s hs => (rk s).2 (Subgroup.map_subtype_le _ (i3.le hs))
-  let π : E →* (A ≃ₐ[K] A) := i.liftOfRightInverse _ (Function.rightInverse_surjInv i2) ⟨r, le⟩
-  have e : ∀ s, π (i s) = r s := fun x => i.liftOfRightInverse_comp_apply _ _ _ x
-  refine ⟨c1, c2, c3, M, D, E, _, _, ‹_›, ‹_›, j, i, π, hC, ⟨j1, j2, fun y => ⟨fun hy => ?_, ?_⟩⟩, ⟨i1, i2⟩,
-    fun s c => by rw [e, ra], SetLike.ext_iff.1 (hk ▸ i3)⟩
-  · obtain ⟨s, rfl⟩ := i2 y
-    exact ⟨_, i4 ⟨s, (rk s).1 ((e s).symm.trans hy)⟩⟩
-  · rintro ⟨q, rfl⟩
-    obtain ⟨x, rfl⟩ := h2 q
-    rw [i4, e]
-    exact (rk _).2 x.2
-
-theorem exists_complete_curve_genus_numberField (g : ℕ) : ∃ (K Ω : Type) (_ : Field K) (_ : NumberField K) (_ : Field Ω) (_ : Algebra K Ω) (_ : IsAlgClosed Ω)
-    (_ : CharZero (algebraicClosure K Ω)) (_ : IsAlgClosed (algebraicClosure K Ω)) (M : IntermediateField K Ω),
-    Cv M ∅ ∧ IsFunctionFieldOfGenus (algebraicClosure K Ω) (GeometricFunctionField M) g := by
-  obtain ⟨K, Ω, _, iK, hK, _, _, _, _, _, M, -, -, hM, -, hG, -⟩ := curveWithDoubleCoverExists_holds ℚ g
-  have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ K).injective
-  obtain rfl : iK = DivisionRing.toRatAlgebra := Subsingleton.elim _ _
-  exact ⟨K, Ω, _, ⟨⟩, _, _, ‹_›, ‹_›, ‹_›, M, hM, hG⟩
-
-theorem memC_holds₂ : SurfaceGroupExtensionExamples := fun g hg => (curveGroupExtensionExampleExists_iff _).1 fun P => by
-  obtain ⟨K, Ω, _, _, _, _, _, _, _, M, hM, hG⟩ := exists_complete_curve_genus_numberField g
-  have : Algebra.IsAlgebraic ℚ (algebraicClosure K Ω) := Algebra.IsAlgebraic.trans ℚ K _
-  obtain ⟨Q, _, _, _, _, a, b, h, hS, h1, h2, hk⟩ := completeCurveProPGroup_holds K Ω M ∅ hM 2 P g
-    ⟨(IsAlgClosed.lift : algebraicClosure K Ω →ₐ[ℚ] Qb 2).toRingHom⟩ hG hg
-  obtain ⟨c1, c2, c3⟩ := curveGroupExtension_of_ker_eq hM h h1 h2 hk
-  exact ⟨K, Ω, Q, _, ‹_›, _, _, ‹_›, _, _, ‹_›, c1, c2, ⟨a, b, hS⟩, c3⟩
-
-theorem memF_of_memR (h : FreeQuotientExamplesNumberField) : FreeGroupExtensionExamples := fun r hr => (curveGroupExtensionExampleExists_iff _).1 fun P => by
-  obtain ⟨K, Ω, Q, _, _, _, _, _, L, M, C, D, _, _, _, _, a, h, i, -, hL, hS, h1, h2, -, -, lt, hM, hk, hi⟩ := h P r hr
-  have := hL.2.2.2.1
-  have := hM.2.2.2.1
-  obtain ⟨c1, c2, c3⟩ := curveGroupExtension_of_ker_eq hM i (continuous_geometricGroup_hom_of_compatible hL.1 h i h1 hi) (fun q => by
-    obtain ⟨s, rfl⟩ := h2 q
-    obtain ⟨t, ht⟩ := exists_geometricGroup_eq_of_le lt.le s
-    exact ⟨t, hi s t ht⟩) hk
-  exact ⟨K, Ω, Q, _, ‹_›, _, _, ‹_›, _, _, ‹_›, c1, c2, ⟨a, hS⟩, c3⟩
-
-theorem memB_holds : MarkedCurvesOverNumberFieldsExist := fun g => by
-  obtain ⟨K, Ω, _, _, _, _, _, _, _, M, ⟨a, b, c, d, -⟩, hG⟩ := exists_complete_curve_genus_numberField g
-  obtain ⟨W, -⟩ := exists_place_order_function hG
-  obtain ⟨V, hV, -⟩ := rep_up (GeometricFunctionField M).val W
-  exact ⟨K, Ω, _, ‹_›, _, _, ‹_›, ‹_›, ‹_›, M, {V.comap (algebraMap M Ω)}, ⟨a, b, c, d, Set.finite_singleton _⟩, hG, V, hV, rfl⟩
 end ProPGrothendieck.ProSigmaFreeGroups

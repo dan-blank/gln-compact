@@ -87,8 +87,6 @@ theorem par_ae (h : Tight W z) (h' : Tight W z') (l : ∀ᶠ x in ae ι, z x.1 x
 theorem Nea.symm (h : Nea z z') : Nea z' z := Tendsto.congr (fun _ => dist_comm _ _) h
 theorem Nea.trans (h : Nea z z') (h' : Nea z' y) : Nea z y :=
   squeeze_zero (fun _ => dist_nonneg) (fun _ => dist_triangle _ _ _) (by simpa using Tendsto.add h h')
-theorem Nea.box (h : Nea z z') (h' : Nea y y') : Nea (fun j s => z j s ⊞₂ y j s) fun j s => z' j s ⊞₂ y' j s :=
-  squeeze_zero (fun _ => dist_nonneg) (fun _ => dist_box _ _ _ _) (by simpa using Tendsto.add h h')
 theorem limit_finsetBoxSum_of_tight {σ : Type} (s : Finset σ) {z : σ → ∀ j, ι.ι j → (W j).M.F} (t : ∀ α, Tight W (z α)) :
     Tight W (fun j a => finsetBoxSum s fun α => z α j a) ∧ S.par (fun j a => finsetBoxSum s fun α => z α j a) = finsetBoxSum s fun α => S.par (z α) := by
   unfold finsetBoxSum

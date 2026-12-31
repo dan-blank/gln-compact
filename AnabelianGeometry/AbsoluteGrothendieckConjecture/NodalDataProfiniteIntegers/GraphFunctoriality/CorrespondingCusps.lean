@@ -36,16 +36,6 @@ theorem st_pow_pow {y w : F} {u : ProfiniteInt₂} (h : PwA y u w) (m : ℕ) : P
   rw [mul_comm] at h4
   rwa [eq_pow_of_profinitePow_natCast h1, profinitePow_unique h3 h4] at h2
 
-theorem st_mk_symm {n : ℕ} {x : Fin n → F} {x' : Fin n → F'} {φ : F ≃* F'} (hφ : Continuous φ) {u : ProfiniteInt₂ˣ}
-    (h : MkA x x' φ u) : MkA x' x φ.symm (u⁻¹ : ProfiniteInt₂ˣ) := by
-  intro j
-  obtain ⟨f, hf⟩ := h j
-  have h1 := profinitePow_conj (φ.symm f) (profinitePow_map (φ.symm : F' →* F) (MarkedGraphOfGroups.as_symm_cont φ hφ) (profinitePow_unit_symm hf))
-  refine ⟨(φ.symm f)⁻¹, ?_⟩
-  simp only [MonoidHom.coe_coe, map_mul, map_inv, MulEquiv.symm_apply_apply] at h1
-  rw [inv_inv]
-  rwa [show φ.symm f * ((φ.symm f)⁻¹ * x j * φ.symm f) * (φ.symm f)⁻¹ = x j by group] at h1
-
 theorem st_mark {n n1 : ℕ} {x : Fin n → F} {x' : Fin n → F'} {ψ : F ≃* F'} {a : ProfiniteInt₂ˣ} {U0 : Subgroup F}
     {U : Subgroup F'} {q : U →* F1} {y : Fin n1 → F1} {cb : Fin n1 → Fin n} {tb : Fin n1 → F'} (hM : MkA x x' ψ a)
     (hU : IsOpen (U : Set F')) (hq : Continuous q) (hL : ProfiniteSurfaceGroupLocal.ListsCuspDoubleCosets x' U cb tb) (hI : ProfiniteSurfaceGroupLocal.Img x' q cb tb y)

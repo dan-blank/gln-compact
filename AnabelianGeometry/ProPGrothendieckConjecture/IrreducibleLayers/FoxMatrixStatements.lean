@@ -15,5 +15,4 @@ def KoszulMiddleHomologyFree : Prop := ∀ (R : Type) [CommRing R] (h : ℕ) (ξ
 def SurfaceFoxMatrixProducts : Prop := ForallSurfaceLayer fun p _ Q _ _ G O h x χ => 2 ≤ h ∧ (∀ y : O, (χ y = 1 ↔ y ∈ closure (commutator O : Set O)) ∧ (χ y = 1 ↔ ∀ l : O →* Multiplicative ℤ_[p], Continuous l → l y = 1) ∧ (χ y = 1 ↔ ∀ l : Q → ℂ_[p], IsZeroExtendedHom O l → l y = 0)) ∧
   ∀ k ∈ HomologyTrivialStabilizer₂ p G O, ∀ k' ∈ HomologyTrivialStabilizer₂ p G O, k ∘ k' ∈ HomologyTrivialStabilizer₂ p G O ∧ ∀ J t δ J' t' δ' J'' t'' δ'', IsSurfaceCohomologyMatrix x χ k J t δ → IsSurfaceCohomologyMatrix x χ k' J' t' δ' → IsSurfaceCohomologyMatrix x χ (k ∘ k') J'' t'' δ'' → J *ᵥ X = X ∧
     ∀ (R : Type) [CommRing R] (ev : SurfacePowerSeriesRing p h →+* R) w, mu (ev ∘ X) w = 0 → J''.map ev *ᵥ w = J'.map ev *ᵥ (J.map ev *ᵥ w)
-def OfK : Prop := FX → SurfaceFoxMatrixProducts
 end ProPGrothendieck.IR

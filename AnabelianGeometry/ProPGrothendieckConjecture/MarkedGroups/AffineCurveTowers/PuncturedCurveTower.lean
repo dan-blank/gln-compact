@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.RamifiedTowerDefs
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OnePuncture.GoodReduction.PuncturedCurveTower
 
 noncomputable section
 namespace ProPGrothendieck.MarkedSurfaceGroups

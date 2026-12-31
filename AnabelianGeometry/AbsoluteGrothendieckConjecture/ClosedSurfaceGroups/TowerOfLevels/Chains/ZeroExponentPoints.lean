@@ -41,10 +41,6 @@ theorem cl_sc_eta : (sc z e).eta = z.eta := by
   funext x
   show (sc z e).G.hy ((sc z e).G.PP (sc z e).β x) = _
   rw [cl_sc_beta z e he]; rfl
-theorem cl_sc_K : (sc z e).K = z.K := by
-  funext x
-  show KK (sc z e).β (M.T.map (onS (sc z e).G.io (sc z e).β)) _ x = _
-  rw [cl_sc_beta z e he]; rfl
 theorem cl_sc_m : (sc z e).m = z.m := by
   obtain ⟨c, h1, h2, G⟩ := z
   have h : (fun l => (p : ℂ_[p]) ^ e l • c l) = c := cl_sc_c ⟨c, h1, h2, G⟩ e he

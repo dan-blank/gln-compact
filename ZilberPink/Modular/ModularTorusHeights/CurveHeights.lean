@@ -8,13 +8,10 @@ import ZilberPink.ModularCurves.GeneralField.DescentMain
 import ZilberPink.ModularCurves.GeneralField.ModularRelationAlgebraic
 import ZilberPink.Modular.ModularTorusHeights.HeightLemmas
 import ZilberPink.ModularCurves.Counting.Curve
-import ZilberPink.ModularCurves.GaloisOrbits.LargeOrbitsConditional
-import ZilberPink.ModularCurves.GaloisOrbits.HeightBound
 import ZilberPink.ModularCurves.GeneralField.LargeOrbitsConditional
 import ZilberPink.ModularCurves.GeneralField.Specialisation
 import ZilberPink.ModularCurves.GeneralField.Algebraicity
-import ZilberPink.ModularCurves.LocalCount.Main
-import ZilberPink.ModularCurves.Counting.NondegeneracyOfAxSchanuel
+import ZilberPink.ModularCurves.LocalCount.Determinant
 import ZilberPink.ModularCurves.AxSchanuel.Main
 import ZilberPink.ModularCurves.GeneralField.CoreImplication
 import ZilberPink.Modular.ModularTorusHeights.ModularPolynomial

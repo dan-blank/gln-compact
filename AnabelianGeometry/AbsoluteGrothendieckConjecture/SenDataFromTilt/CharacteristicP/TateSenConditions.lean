@@ -20,9 +20,6 @@ def kerChiFixedTiltField : Subfield Cb where
   neg_mem' := fun {x} hx σ hσ => by rw [smul_neg, hx σ hσ]
   inv_mem' := fun x hx σ hσ => by rw [smul_inv'', hx σ hσ]
 
-theorem mem_kerChiFixedTiltField_iff {x : Cb} : x ∈ kerChiFixedTiltField (p := p) (Cb := Cb) ↔ x ∈ (tiltKerChiFixed p : Set Cb) :=
-  Iff.rfl
-
 include TD in
 theorem continuous_tilt_galois_smul (σ : baseGaloisGroup p) : Continuous fun x : Cb => σ • x :=
   AddMonoidHomClass.continuous_of_bound (DistribMulAction.toAddMonoidHom Cb σ) 1

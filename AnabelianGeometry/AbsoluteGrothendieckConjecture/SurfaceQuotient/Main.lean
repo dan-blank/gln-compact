@@ -20,10 +20,8 @@ namespace AbsoluteGrothendieck.SurfaceGroupFreeCover
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-theorem openSubgroupFormUnitIndex_holds₂ : OpenSubgroupFormUnitIndex p := as_cov p
 theorem shapiro_formSumOfTranslates_holds : ShapiroFormSumOfTranslates p := formSumOfTranslates_shapiro p
 theorem surfaceGroupFreeCoverExists_holds₂ : SurfaceGroupFreeCoverExists p := surfaceGroupFreeCoverExists_holds p
-theorem w97_Hext : H2_Cut := as_h2
 theorem surfaceQuotient_relator_obstruction : CorestrictedCupProductUnitMulForm p := relator_obstruction p
 theorem surfaceQuotient_integral_classes : Lam_Cut p := lm_lam p
 theorem surfaceQuotient_torsion_free_classes : FixedClassFamilyModPNonzero p := torsion_free_classes p
@@ -36,8 +34,6 @@ theorem surfaceQuotient_index_dvd_rank : Div_Cut p := index_dvd_rank p
 theorem surfaceQuotient_rank_divisibility_powerSeries : SemilinearDivisibilityOverGroupRing p := rank_divisibility_powerSeries p
 theorem surfaceQuotient_discriminant_exponent : Exp_Cut p := discriminantExponent_holds p
 theorem w97_Act : Act_Cut p := ac_act p
-theorem towerIndexPChains_holds₂ : TowerIndexPChains p := towerIndexPChains_holds p
-theorem w97_DvL : FloorRanksDivisibleByIndex p := rankDivisibilityLevel_holds p
 theorem surfaceQuotient_level_raising : Up_Cut p := up_up p
 theorem surfaceQuotient_first_gram_matrix : FirstGramMatrixNonorthogonalForms p := first_gram_matrix p
 theorem surfaceQuotient_projector_extension : Ext_Cut p := ex_ext p

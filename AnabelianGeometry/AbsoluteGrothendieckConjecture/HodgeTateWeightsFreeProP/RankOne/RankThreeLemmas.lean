@@ -19,8 +19,6 @@ theorem padicIntToCp_mul (a b : ℤ_[p]) : padicIntToPadicComplex p (a * b) = pa
 
 theorem padicIntToCp_one : padicIntToPadicComplex p 1 = 1 := map_one (rankOneBaseCp p).ι
 
-theorem padicIntToCp_zero : padicIntToPadicComplex p 0 = 0 := map_zero (rankOneBaseCp p).ι
-
 theorem one_lt_prime_real₄ : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
 
 theorem alg_isometry : Isometry (algebraMap ℚ_[p] ℂ_[p]) :=
@@ -43,24 +41,6 @@ theorem padicIntToCp_injective : Function.Injective (padicIntToPadicComplex p) :
   have : ‖padicIntToPadicComplex p (a - b)‖ = 0 := by rw [padicIntToCp_sub, h, sub_self, norm_zero]
   rw [norm_padicIntToCp, norm_eq_zero] at this
   exact sub_eq_zero.mp this
-
-theorem smul_padicIntToCp (σ : padicAbsGaloisGroup p) (a : ℤ_[p]) : σ • padicIntToPadicComplex p a = padicIntToPadicComplex p a := by
-  rw [padicIntToCp_eq_algebraMap, padicAbsGalois_smul_algebraMap]
-
-theorem smulH_iota (σ : padicInertiaSubgroup p) (a : ℤ_[p]) : σ • padicIntToPadicComplex p a = padicIntToPadicComplex p a :=
-  smul_padicIntToCp p (σ : padicAbsGaloisGroup p) a
-
-theorem smul_log (τ : padicAbsGaloisGroup p) (u : ℂ_[p]) : τ • padicLogPadicComplex p u = padicLogPadicComplex p (τ • u) := by
-  have hl : Function.LeftInverse (galoisExtendCompletion τ⁻¹) (galoisExtendCompletion τ) := by
-    intro x
-    have h := inv_smul_smul τ x
-    exact h
-  simp only [padicLogPadicComplex, padicLogSeries, padicAbsGalois_smul_def]
-  rw [Function.LeftInverse.map_tsum (g := galoisExtendCompletion τ) _ (galoisExtendCompletion_continuous τ)
-    (galoisExtendCompletion_continuous τ⁻¹) hl]
-  congr 1
-  funext k
-  simp [map_div₀, map_pow, map_sub, map_neg, map_mul]
 
 theorem log_alg (q : ℚ_[p]) :
     padicLogPadicComplex p (algebraMap ℚ_[p] ℂ_[p] q) = algebraMap ℚ_[p] ℂ_[p]
@@ -110,13 +90,6 @@ theorem inertiaCyclotomicChar_surjective (u : ℤ_[p]ˣ) : ∃ σ : padicInertia
   rw [hS.closure_eq] at hmem
   obtain ⟨σ, hσ⟩ := hmem
   exact ⟨σ, Units.ext hσ⟩
-
-theorem exists_padicCyclotomicChar_eq_neg_one : ∃ τ : padicAbsGaloisGroup p, ((padicCyclotomicChar (p := p) τ : ℤ_[p]ˣ) : ℤ_[p]) = -1 := by
-  obtain ⟨σ, hσ⟩ := inertiaCyclotomicChar_surjective p (-1)
-  refine ⟨(σ : padicAbsGaloisGroup p), ?_⟩
-  have : padicCyclotomicChar (p := p) (σ : padicAbsGaloisGroup p) = -1 := hσ
-  rw [this]
-  simp
 
 theorem exists_cyclotomicChar_ne_one_of_isOpen (G : Subgroup (padicInertiaSubgroup p)) (hG : IsOpen (G : Set (padicInertiaSubgroup p))) :
     ∃ σ ∈ G, inertiaCyclotomicCharVal p σ ≠ 1 := by

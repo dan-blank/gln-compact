@@ -255,31 +255,6 @@ theorem IsHolomorphicSection.smul (hF : IsHolomorphicSection Ω k F) (c : ℂ) :
   exact ⟨c • f, hf.const_smul c, fun a => by
     simp only [Pi.smul_apply, e, smul_eq_mul]; ring⟩
 
-theorem IsHolomorphicSection.mul_ne_zero (h : IsPeriodMatrix Ω) {k' : ℝ} {G : RealVector n →
-    ℂ} (hF : IsHolomorphicSection Ω k F) (hG : IsHolomorphicSection Ω k' G)
-    (h₁ : F ≠ 0) (h₂ : G ≠ 0) : F * G ≠ 0 := by
-  obtain ⟨f, hf, e⟩ := hF
-  obtain ⟨g, hg, e'⟩ := hG
-  obtain ⟨P, hP⟩ := h.exists_continuousLinearEquiv_periodMap
-  intro h0
-  obtain ⟨a, ha⟩ := Function.ne_iff.1 h₁
-  have hfa : f (periodPoint Ω a) ≠ 0 := fun h => ha (by rw [e, h]; simp)
-  have hfg : ∀ z, f z ≠ 0 → g z = 0 := by
-    intro z hz
-    obtain ⟨x, rfl⟩ := P.surjective z
-    have := congrFun h0 x
-    rw [Pi.mul_apply, e, e', ← hP] at this
-    simpa [expPiI_ne_zero, hz] using this
-  have hga : AnalyticOnNhd ℂ g Set.univ :=
-    analyticOnNhd_of_differentiableOn isOpen_univ hg.differentiableOn
-  have hev : g =ᶠ[nhds (periodPoint Ω a)] 0 := by
-    filter_upwards [hf.continuous.continuousAt.eventually_ne hfa] with z hz using hfg z hz
-  have hg0 := hga.eqOn_zero_of_preconnected_of_eventuallyEq_zero isPreconnected_univ
-    (Set.mem_univ _) hev
-  apply h₂
-  funext x
-  rw [e', hg0 (Set.mem_univ _)]; simp
-
 theorem IsHolomorphicSection.prod (h : IsPeriodMatrix Ω) {α n' : Type} [Fintype α] [Fintype n']
     [DecidableEq n']
     {W : α → Matrix n' n' ℂ} (hW : ∀ i, IsPeriodMatrix (W i)) {l : α → ℝ} {G : α → RealVector n' →

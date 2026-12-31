@@ -108,5 +108,4 @@ theorem vertexFunctionFields_holds : VertexFunctionFields := by
       have : IntermediateField.extendScalars le = L := IntermediateField.ext fun z => rg z
       exact (IntermediateField.relfinrank_eq_finrank_of_le le).trans (by rw [this]; exact l4)
 
-theorem vertexFunctionFields_of_embeddedPlaces : EmbeddedFunctionFieldPlaces → VertexFunctionFields := fun _ => vertexFunctionFields_holds
 end ProPGrothendieck.NodalCurveReduction

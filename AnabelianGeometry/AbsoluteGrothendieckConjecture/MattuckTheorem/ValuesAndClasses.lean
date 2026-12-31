@@ -97,10 +97,5 @@ theorem placeValue_tr_val {τ : k ≃+* k} {σ : RingAut X.F} {W W' : Place k X.
   obtain ⟨π, p1, p2, -⟩ := GoodReductionLogForms.semilinear_preserves_place_orders X τ σ h
   rw [(p1 _ _).1 h1]; exact ((p2 W f).2.2.1 a).2 ha
 
-variable (X) in
-theorem placeValuesAndClasses_holds : BasicStatement X :=
-  ⟨fun _ _ _ => ⟨fun h => ⟨mem_place_of_val₈ h, vl_eq_of_val h⟩, fun h => h.2 ▸ val_vl_of_mem h.1⟩, rep_cl_single_sub_single,
-    fun _ _ _ _ _ _ h h1 h2 => placeDifferenceClass_of_semi h h1 h2⟩
-
 end
 end AbsoluteGrothendieck.CurvePlaceCharts

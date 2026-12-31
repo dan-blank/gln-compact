@@ -16,51 +16,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
 
 variable (S : W4Base p Cp G) (hgh : S.g = S.h)
 
-def mulGroupLeafExists : Prop :=
-  ∃ (L : LeafData S) (Y : leafFunctionData S L),
-    (∃ hg : S.g = S.h,
-      (∀ i : Fin S.g, Y.ua (Pi.single (Fin.cast hg i) 1) = 1 + X i) ∧
-      (∀ (σ : G) (i : Fin S.g),
-        Y.act σ (X i) = Y.ua (S.act σ (Pi.single (Fin.cast hg i) 1)) - 1) ∧
-      (∀ i, L.pp i = (1 + X i) ^ p - 1) ∧
-      ∀ i, Y.ds (X i) = C (S.c 0 (Pi.single (Fin.cast hg i) 1)) * (1 + X i)) ∧
-    ∃ C0 : ℝ, ∀ n, L.n0 ≤ n → ∀ x ∈ S.A n ⊤, S.snorm (Y.dA n x) ≤ C0 * S.snorm x
-
-section K
-
-variable {S hgh}
-
-theorem ainfExpMapScaled_zero (hk : restrictionIdentities S hgh) (hd : S.d = 0) (n : ℕ) : ainfExpMapScaled S hgh n 0 = 0 := by
-  have h := (hk hd n).1 0 0
-  rw [add_zero] at h
-  exact (add_eq_left.mp h.symm)
-
-theorem ainfExpMapScaled_sub (hk : restrictionIdentities S hgh) (hd : S.d = 0) (n : ℕ) (x y : S.Ainf) :
-    ainfExpMapScaled S hgh n (x - y) = ainfExpMapScaled S hgh n x - ainfExpMapScaled S hgh n y := by
-  have h := (hk hd n).1 (x - y) y
-  rw [sub_add_cancel] at h
-  rw [h, add_sub_cancel_right]
-
-theorem eq_of_k (hk : restrictionIdentities S hgh) (hinj : restrictionInjective S hgh) (hd : S.d = 0) (hN : W4Norm S)
-    {n : ℕ} (hT : S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h))) {x y : S.Ainf} (hx : x ∈ S.A n ⊤)
-    (hy : y ∈ S.A n ⊤) (h : ainfExpMapScaled S hgh n x = ainfExpMapScaled S hgh n y) : x = y := by
-  have := hinj hd hN n hT (x - y) (Subring.sub_mem _ hx hy) (by rw [ainfExpMapScaled_sub hk hd, h, sub_self])
-  exact sub_eq_zero.mp this
-
-theorem ainfExpMapScaledInv_eq_of_eq (hk : restrictionIdentities S hgh) (hinj : restrictionInjective S hgh) (hd : S.d = 0) (hN : W4Norm S)
-    {n : ℕ} (hT : S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h))) {x : S.Ainf} (hx : x ∈ S.A n ⊤) (f : S.PS)
-    (hf : ainfExpMapScaled S hgh n x = f) : ainfExpMapScaledInv S hgh n f = x := by
-  have hex : ∃ x ∈ S.A n ⊤, ainfExpMapScaled S hgh n x = f := ⟨x, hx, hf⟩
-  rw [ainfExpMapScaledInv, dif_pos hex]
-  exact eq_of_k hk hinj hd hN hT hex.choose_spec.1 hx (hex.choose_spec.2.trans hf.symm)
-
-theorem ainfExpMapScaledInv_spec {n : ℕ} {f : S.PS} (hex : ∃ x ∈ S.A n ⊤, ainfExpMapScaled S hgh n x = f) :
-    ainfExpMapScaledInv S hgh n f ∈ S.A n ⊤ ∧ ainfExpMapScaled S hgh n (ainfExpMapScaledInv S hgh n f) = f := by
-  rw [ainfExpMapScaledInv, dif_pos hex]
-  exact hex.choose_spec
-
-end K
-
 theorem actA_mem (σ : G) {n : ℕ} {x : S.Ainf} (hx : x ∈ S.A n ⊤) :
     ainfAction S σ x ∈ S.A n ⊤ := by
   have hle : S.A n ⊤ ≤ (S.A n ⊤).comap (ainfAction S σ).toRingHom := by

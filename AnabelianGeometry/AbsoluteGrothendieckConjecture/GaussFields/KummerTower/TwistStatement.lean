@@ -17,8 +17,6 @@ def rootTwistingAutExistsAt (S : gaussFieldSetting p CC) : Prop :=
         ∀ i n (h : r i n ∈ K),
           ((τ ⟨r i n, h⟩ : K) : CC) = ε n ^ (PadicInt.toZModPow n (a i)).val * r i n
 
-def rootTwistingAutExists.{u} : Prop := forAllGaussFieldSettings.{u} rootTwistingAutExistsAt
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

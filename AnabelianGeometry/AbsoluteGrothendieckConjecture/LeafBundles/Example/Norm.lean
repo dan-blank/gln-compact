@@ -84,12 +84,6 @@ theorem rankOneBase_normHypotheses (P : discreteValuedGaloisData p Cp G) (hp2 : 
     have h : (rankOneBase P).gnorm a < expConvergenceRadius p := ha
     exact (rankOneBase_gnorm P a).symm.trans_lt h)⟩
 
-theorem rankOneBase_taAreMonomialVariables (P : discreteValuedGaloisData p Cp G) : (rankOneBase P).taAreMonomialVariables := fun i => Fin.elim0 i
-
-theorem exists_rankOne_base (P : discreteValuedGaloisData p Cp G) (hp2 : p ≠ 2) :
-    ∃ S : W4Base p Cp G, W4Norm S ∧ S.taAreMonomialVariables ∧ S.h = 1 ∧ S.K' = P.K' ∧ S.C = ⊤ ∧ S.F' = ⊤ :=
-  ⟨rankOneBase P, rankOneBase_normHypotheses P hp2, rankOneBase_taAreMonomialVariables P, rfl, rfl, rfl, rfl⟩
-
 end
 
 end AbsoluteGrothendieck.LeafBundles.LeafBundleExample

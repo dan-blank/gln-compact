@@ -22,10 +22,6 @@ def derivationOfLeibniz {L : Type*} [Field L] (D : L → L) (hadd : ∀ x y, D (
       leibniz' := fun x y => by
         simpa [smul_eq_mul] using hmul x y }
 
-theorem derivationOfLeibniz_apply {L : Type*} [Field L] (D : L → L) (hadd : ∀ x y, D (x + y) = D x + D y)
-    (hmul : ∀ x y, D (x * y) = x * D y + y * D x) (x : L) :
-    (derivationOfLeibniz D hadd hmul).deriv x = D x := rfl
-
 set_option backward.isDefEq.respectTransparency false in
 theorem ext_sep (F L : Type*) [Field F] [Field L] [Algebra F L] [FiniteDimensional F L]
     [Algebra.IsSeparable F L] [Differential F] :

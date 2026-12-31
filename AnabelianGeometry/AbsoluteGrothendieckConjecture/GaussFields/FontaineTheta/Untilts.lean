@@ -31,9 +31,6 @@ theorem af1_r_succ_pow (n : ℕ) (x : PreTilt (ultrametricClosedUnitBallSubring 
   rw [af1_r, af1_r, Function.iterate_succ_apply']
   exact this
 
-theorem af1_r_mul (n : ℕ) (x y : PreTilt (ultrametricClosedUnitBallSubring K) p) : af1_r n (x * y) = af1_r n x * af1_r n y := by
-  rw [af1_r, af1_r, af1_r, iterate_map_mul, map_mul]
-
 theorem af1_untilt_eq_zero {x : PreTilt (ultrametricClosedUnitBallSubring K) p} (hx : x.untilt = 0) : x = 0 := by
   apply Perfection.ext
   intro n

@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProPNodal.Notation
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.GluedExtensionDatum
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataConverse.Assembly.GluedExtensionCurves
 
 namespace AbsoluteGrothendieck.ClosedProPSurfaceNodal
 open AbsoluteGrothendieck.NodalDataConverse

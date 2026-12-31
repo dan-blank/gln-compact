@@ -2,7 +2,8 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.P
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part08
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part13.Basic
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Part05
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section01.Part14
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Lemmas
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part08
 import AnabelianGeometry.ProPGrothendieckConjecture.CurveGroupHomomorphisms.Assembly.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.FunctionFieldTowers.UnbranchedTower
 

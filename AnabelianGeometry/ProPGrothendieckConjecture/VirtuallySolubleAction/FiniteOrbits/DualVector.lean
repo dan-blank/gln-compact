@@ -12,10 +12,8 @@ theorem mu_add_left₃ : mu (a + b) c = mu a c + mu b c := by simp only [mu, Pi.
 theorem mu_sr : mu a (t • b) = t * mu a b := by simp only [mu, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
 theorem mu_sl : mu (t • a) b = t * mu a b := by simp only [mu, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by ring
 theorem mu_sub_right₂ : mu a (b - c) = mu a b - mu a c := by simp only [mu, Pi.sub_apply, ← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun _ _ => by ring
-theorem mu_sub_left₂ : mu (a - b) c = mu a c - mu b c := by simp only [mu, Pi.sub_apply, ← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun _ _ => by ring
 theorem mu_antisymm₂ : mu a b = -mu b a := by simp only [mu, ← Finset.sum_neg_distrib]; exact Finset.sum_congr rfl fun _ _ => by ring
 theorem mu_self₄ : mu a a = 0 := Finset.sum_eq_zero fun _ _ => by ring
-theorem mu_zero_left₂ : mu 0 a = 0 := by simp [mu]
 def du (i : Fin h ⊕ Fin h) : Fin h ⊕ Fin h → A := Sum.elim (fun j => Pi.single (.inr j) 1) (fun j => Pi.single (.inl j) (-1)) i
 theorem mu_dualVector (i) : mu a (du i) = a i := by
   rcases i with j | j <;> simp [mu, du, Pi.single_apply]

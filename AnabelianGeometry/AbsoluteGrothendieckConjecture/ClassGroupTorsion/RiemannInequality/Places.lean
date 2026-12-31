@@ -213,19 +213,6 @@ theorem comap_eq_of_liesOver {V W : Place k F} {p : k[X]} (hp : p.Monic) (hirr :
   rw [ValuationSubring.mem_comap, ValuationSubring.mem_comap, places_mem_iff_liesOver hp hirr hV,
     places_mem_iff_liesOver hp hirr hW]
 
-theorem liesOver_of_comap_eq {V W : Place k F} {p : k[X]} (hV : LiesOver V p)
-    (h : W.1.comap (algebraMap (RatFunc k) F) = V.1.comap (algebraMap (RatFunc k) F)) :
-    LiesOver W p := by
-  have key : ∀ g : RatFunc k, algebraMap (RatFunc k) F g ∈ W.1 ↔ algebraMap (RatFunc k) F g ∈ V.1 :=
-    fun g => by rw [← ValuationSubring.mem_comap, ← ValuationSubring.mem_comap, h]
-  unfold LiesOver at hV ⊢
-  rw [← ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or] at hV ⊢
-  rcases hV with h0 | hinv
-  · exact Or.inl h0
-  · right
-    rw [← map_inv₀] at hinv ⊢
-    rwa [key]
-
 theorem places_mem_iff_infty {V : Place k F} (hV : LiesOverInfty V) (g : RatFunc k) :
     algebraMap (RatFunc k) F g ∈ V.1 ↔ g.num.natDegree ≤ g.denom.natDegree := by
   by_cases hg0 : g = 0
@@ -240,10 +227,6 @@ theorem places_mem_iff_infty {V : Place k F} (hV : LiesOverInfty V) (g : RatFunc
   rw [← V.1.valuation_le_one_iff, hg', map_div₀,
     places_val_infty V hV (RatFunc.num_ne_zero hg0), places_val_infty V hV g.denom_ne_zero,
     div_le_one₀ (pow_pos (lt_trans zero_lt_one hv) _), pow_le_pow_iff_right₀ hv]
-
-theorem mem_of_liesOverInfty {V : Place k F} (hV : LiesOverInfty V) {g : RatFunc k}
-    (hg : g.num.natDegree ≤ g.denom.natDegree) : algebraMap (RatFunc k) F g ∈ V.1 :=
-  (places_mem_iff_infty hV g).mpr hg
 
 theorem comap_eq_of_liesOverInfty {V W : Place k F} (hV : LiesOverInfty V)
     (hW : LiesOverInfty W) :

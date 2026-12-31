@@ -100,8 +100,5 @@ def star (σ : D.Γ) (v : Fin R → IteratedPowerSeries D.K) : Fin R → Iterate
   (kC (D.ck σ)⁻¹ * D.br (-D.κ σ)) • (D.U σ *ᵥ fun r => D.a2 σ (v r))
 end ConstantClassModuloVectorData
 
-def kernelAtLeastHalfDimension (p : ℕ) [Fact p.Prime] : Prop := ∀ (h R : ℕ) (D : ConstantClassModuloVectorData p h R), D.m ≤ 2 * Module.finrank D.K D.WedgeVanishingKernel ∧
-    ((∀ e ∈ D.WedgeVanishingKernel, ∀ ψ : AddChar (Fin h → ℤ_[p]) D.K, Tors D.β ψ → ∀ q, val D.β ψ (e q) = 0) → D.m = 0)
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.LagrangianKernel

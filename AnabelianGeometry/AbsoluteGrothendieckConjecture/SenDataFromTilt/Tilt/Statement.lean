@@ -23,11 +23,6 @@ structure PreTiltData (Cb : Type) [NontriviallyNormedField Cb] [IsUltrametricDis
   eps_act : ∀ (σ : baseGaloisGroup p) (n a : ℕ), ((inertiaCyclotomicChar p σ : ℤ_[p]ˣ) : ℤ_[p]) = a → σ • eps n = eps n ^ a
   norm_eps_sub_one : ‖eps 0 - 1‖ = (p : ℝ) ^ (-((p : ℝ) / ((p : ℝ) - 1)))
 
-def PreTiltDataExists : Prop :=
-  ∃ (Cb : Type) (_ : NontriviallyNormedField Cb) (_ : IsUltrametricDist Cb) (_ : CompleteSpace Cb)
-    (_ : CharP Cb p) (_ : PerfectRing Cb p) (_ : MulSemiringAction (baseGaloisGroup p) Cb),
-    Nonempty (PreTiltData p Cb)
-
 end
 
 end AbsoluteGrothendieck.SenDataFromTilt.T1

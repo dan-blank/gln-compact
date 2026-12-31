@@ -51,6 +51,4 @@ def IndependenceIsOpen : Prop := AO' fun _ _ X _ _ _ A O => ∀ m (V : Fin m →
 def GeneratorsAndCharacterOnLine : Prop := AO' fun p _ _ Q _ _ A O => (∃ (n : ℕ) (x : Fin n → Q), (∀ i, x i ∈ O) ∧ (∀ a : Fin n → ℤ_[p], ∃ u ∈ O, ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair O 1 l → l u = ∑ i, zC p (a i) * l (x i)) ∧
     ∀ u ∈ O, ∃ a : Fin n → ℤ_[p], ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair O 1 l → l u = ∑ i, zC p (a i) * l (x i)) ∧ ∀ l n z (ψ : CharacterSpace₂ p O), IsBoundedHom O l → IsExponentialOnLine l n z ψ → A.bz ψ.1 (ψ.1 - 1) = z • A.bz 1 l
 def LKg : Prop := AO' fun _ _ _ _ _ _ A O => (A.S9 O fun _ V => A.I6 O V) → CurveLayerCondition A O
-def OfK : Prop := (RestrictionCompositionFormRules ∧ OrderOfZeroOfForms ∧ GaloisActionAndLayers ∧ WeightsZeroAndOne₂ ∧ GeneratorsAndCharacterOnLine) → ExistsFixingSubPadicGaloisSubgroup ∧ S0 ∧ VanishingOfVanishingNearOne ∧ G0 ∧ (S0 → S1' ∧ S2' ∧ S3 ∧ NonvanishingIsOpen ∧ SimpleZerosMoveContinuously ∧ IndependenceIsOpen) ∧ (ST → S0 → S1' → S2' → S3 → K0) ∧ (S0 → K0 → SimpleZerosMoveContinuously → AdditionalZeroCondition) ∧
-  (BB → ExistsFixingSubPadicGaloisSubgroup → VanishingOfVanishingNearOne → NonvanishingIsOpen → IndependenceIsOpen → AdditionalZeroCondition → LKg) ∧ (I4 → G0 → LKg → DeepLayersSatisfyLayerCondition)
 end ProPGrothendieck.HyperbolicCurves

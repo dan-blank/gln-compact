@@ -44,9 +44,6 @@ def pt (h : Prim ρ x y F Δ) (u t : ℂ) (hu : Δ.eval u ≠ 0) (ht : E2 u t F 
     rw [ptFun_of h ht _ (C (C c * Δ)) (by rw [ev_C, map_mul, aeval_C, mul_comm]), E2_C, eval_mul,
       eval_C, mul_div_assoc, div_self hu, mul_one]
 
-theorem pt_apply (h : Prim ρ x y F Δ) (u t : ℂ) (hu : Δ.eval u ≠ 0) (ht : E2 u t F = 0) (f : R) :
-    pt h u t hu ht f = E2 u t (qf h f) / Δ.eval u := rfl
-
 theorem pt_x (h : Prim ρ x y F Δ) (u t : ℂ) (hu : Δ.eval u ≠ 0) (ht : E2 u t F = 0) :
     pt h u t hu ht x = u := by
   show ptFun h u t x = u

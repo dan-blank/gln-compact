@@ -22,11 +22,6 @@ theorem twistedCocycle_one_left (x : V) : D.c 1 x = 0 := by
   rw [one_mul, one_mul, D.c11, map_one, Units.val_one, one_mul] at h
   linear_combination -h
 
-theorem twistedCocycle_one_right (x : V) : D.c x 1 = 0 := by
-  have h := D.twistedCocycle₂ x 1 1
-  rw [mul_one, mul_one, D.c11, mul_zero, zero_add] at h
-  linear_combination h
-
 def twistedCocycleMul (x y : V × R) : V × R := (x.1 * y.1, x.2 + (D.ps x.1 : R) * y.2 + D.c x.1 y.1)
 def twistedCocycleInv (x : V × R) : V × R := (x.1⁻¹, -((D.ps x.1⁻¹ : R) * x.2) - D.c x.1⁻¹ x.1)
 
@@ -63,8 +58,6 @@ instance : Group (twistedExtension D) := Group.ofLeftAxioms
     ring)
 
 instance : TopologicalSpace (twistedExtension D) := instTopologicalSpaceSubtype
-
-theorem continuous_twistedExtension_val : Continuous fun x : twistedExtension D => (x.1 : V × R) := continuous_subtype_val
 
 end
 end AbsoluteGrothendieck.ProPSurfaceGroupDuality.ExtensionSections

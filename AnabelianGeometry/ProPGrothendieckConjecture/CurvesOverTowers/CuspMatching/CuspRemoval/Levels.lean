@@ -48,35 +48,4 @@ theorem chF_chF_C_nonempty_of_C4 (h : D.C4) (V W : X.ValuationRings) : (chF (chF
   have k : ∀ Z : X.ValuationRings, ∀ i j, (∃ s ∈ D.J, s • Z = U i) → (∃ s ∈ D.J, s • Z = U j) → i = j := fun Z i j ⟨s, a, b⟩ ⟨u, c, d⟩ => (h i).2 j _ (mul_mem c (inv_mem a)) (by rw [mul_smul, ← b, inv_smul_smul, d])
   have : ∀ i, (∃ s ∈ D.J, s • V = U i) ∨ ∃ s ∈ D.J, s • W = U i := fun i => by_contra fun q => o ⟨U i, ⟨(h i).1, fun s a b => q (.inr ⟨s, a, b⟩)⟩, fun s a b => q (.inl ⟨s, a, b⟩)⟩
   rcases this 0 with a | a <;> rcases this 1 with b | b <;> rcases this 2 with c | c <;> first | exact absurd (k _ _ _ a b) (by decide) | exact absurd (k _ _ _ a c) (by decide) | exact absurd (k _ _ _ b c) (by decide)
-theorem exists_mem_J_smul_eq_of_Z0_imp_Z0 (eu : EulerRankExistsUnique) (p2 : p ≠ 2) (h : D.C4) (v : V ∈ D.C) (w : W ∈ D.C) (z : ∀ e, D.IsPadicClass p e → D.Z0 W e → D.Z0 V e) : ∃ s ∈ D.J, s • W = V := by_contra fun o => by
-  obtain ⟨e, a, s, m, r, b⟩ := exists_Hz_stabilizer_apply_eq_one (D := chF D W) eu p2 ⟨v, fun s m r => o ⟨s, m, r⟩⟩ (chF_chF_C_nonempty_of_C4 h V W)
-  exact one_ne_zero (b.symm.trans (z e ⟨a.1, a.2.1, fun U u => (a.2.2 U u).imp fun H c => ⟨⟨c.1.1, c.1.2.1, fun Z d f => c.1.2.2 Z d fun g => f g.1⟩, c.2⟩⟩
-    (fun u i j => Hz_apply_eq_zero_of_mem_K a (Subgroup.mem_sInf.2 fun H c => c.2.2 W (D.st W w).1 (fun g => g.2 1 (one_mem _) (one_smul _ _)) u i j)) s m r))
-theorem mem_map_prodComm_iff {s s'} : (s', s) ∈ R.map MulEquiv.prodComm.toMonoidHom ↔ (s, s') ∈ R := Subgroup.mem_map_iff_mem (x := (s, s')) MulEquiv.prodComm.injective
-theorem mem_geometric_iff_of_mem_graph (w : A.IsClosedIsomorphismGraph₂ A' n R) {s s'} (m : (s, s') ∈ R) : s ∈ A.J ↔ s' ∈ A'.J :=
-  ⟨fun a => ((w.1.nm _ m).2 (res_eq_one_iff_fixes_Cs.2 ((go_geo A).1 a))).2, fun a => ((w.2.1.nm _ (mem_map_prodComm_iff.2 m)).2 (res_eq_one_iff_fixes_Cs.2 ((go_geo A').1 a))).2⟩
-theorem exists_Pw_succ_of_Le_left (lv : LevelsRanksParameters) (sb : TransportAlongGraphCoverings) (p2 : p ≠ 2) (w : A.IsClosedIsomorphismGraph₂ A' n R) (l : A.IsCoveringWithSameCusps A₁) : ∃ A₁' R₁, A'.IsCoveringWithSameCusps A₁' ∧ A₁.IsClosedIsomorphismGraph₂ A₁' (n + 1) R₁ ∧ R₁ ≤ R ∧ (HyperbolicCurves.HoldsNearIdentity₃ X fun s => ∀ s', (s, s') ∈ R → (s, s') ∈ R₁) ∧ ∀ g ∈ R, g.1 ∈ A₁.J ∨ g.2 ∈ A₁'.J → g ∈ R₁ := by
-  obtain ⟨A₁', R₁, a, b, c, z⟩ := (sb p X p2 A X' A' n R w).2.2.2.1 A₁ l
-  refine ⟨A₁', R₁, a, b, c, z, fun ⟨s, s'⟩ m o => o.elim (fun o => ?_) fun o => ?_⟩
-  · obtain ⟨u, d⟩ := b.1.su s o
-    simpa using mul_mem (mem_map_prodComm_iff.1 ((b.2.1.k (s' * u⁻¹)).2 (((lv p X' p2 A').2.1 _ a).1.ge ((w.2.1.k _).1 (mem_map_prodComm_iff.2 (by simpa using mul_mem m (inv_mem (c d)))))))) d
-  · obtain ⟨u, d⟩ := b.2.1.su s' o
-    rw [mem_map_prodComm_iff] at d
-    simpa using mul_mem ((b.1.k (s * u⁻¹)).2 (((lv p X p2 A).2.1 _ l).1.ge ((w.1.k _).1 (by simpa using mul_mem m (inv_mem (c d)))))) d
-theorem exists_Pw_succ_of_Le_right (lv : LevelsRanksParameters) (sb : TransportAlongGraphCoverings) (p2 : p ≠ 2) (w : A.IsClosedIsomorphismGraph₂ A' n R) (l : A'.IsCoveringWithSameCusps A₁') : ∃ A₁ R₁, A.IsCoveringWithSameCusps A₁ ∧ A₁.IsClosedIsomorphismGraph₂ A₁' (n + 1) R₁ ∧ R₁ ≤ R ∧ (HyperbolicCurves.HoldsNearIdentity₃ X fun s => ∀ s', (s, s') ∈ R → (s, s') ∈ R₁) ∧ ∀ g ∈ R, g.1 ∈ A₁.J ∨ g.2 ∈ A₁'.J → g ∈ R₁ := by
-  obtain ⟨A₁, a, j⟩ := (lv p X p2 A).1 _ ((sb p X p2 A X' A' n R w).2.2.2.2 A₁' l)
-  obtain ⟨B, R₁, b, c, d, z, f⟩ := exists_Pw_succ_of_Le_left lv sb p2 w a
-  have : B.J = A₁'.J := Subgroup.ext fun s' => ⟨fun m => by
-    obtain ⟨s, o⟩ := c.2.1.su s' m
-    rw [mem_map_prodComm_iff] at o
-    obtain ⟨⟨_, u⟩, ⟨r, q⟩, rfl⟩ := j.le ((mem_geometric_iff_of_mem_graph c o).2 m)
-    simpa using A₁'.J.mul_mem (Subgroup.mem_sInf.1 ((w.2.1.k (s' * u⁻¹)).1 (mem_map_prodComm_iff.2 (by simpa using mul_mem (d o) (R.inv_mem r)))) _ l.1) q, fun m => by
-    obtain ⟨s, o⟩ := w.2.1.su s' (l.1.1 m)
-    rw [mem_map_prodComm_iff] at o
-    have := j.ge ⟨_, ⟨o, m⟩, rfl⟩
-    exact (mem_geometric_iff_of_mem_graph c (f _ o (.inl this))).1 this⟩
-  obtain rfl : B = A₁' := by
-    have h := b.2.trans l.2.symm
-    cases B; cases A₁'; congr
-  exact ⟨A₁, R₁, a, c, d, z, f⟩
 end ProPGrothendieck.CurvesOverTowers

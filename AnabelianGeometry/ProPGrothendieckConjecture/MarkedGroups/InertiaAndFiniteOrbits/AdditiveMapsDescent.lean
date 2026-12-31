@@ -12,19 +12,6 @@ open AbsoluteGrothendieck.ProcyclicUniformWeights (Cyc MaxCyc)
 open AbsoluteGrothendieck.LevelTreeComparison (Op cj)
 open AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal (Up)
 variable {p : ℕ} [Fact p.Prime] {Q G : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q]
-theorem sl_cnt {g n : ℕ} {a b : Fin g → Q} {x : Fin n → Q} (h : ProfiniteSurfaceGroupLocal.PreAll a b x) : {N : Subgroup Q | IsOpenCharacteristicSubgroup N}.Countable := by
-  refine (Set.countable_iUnion fun k : ℕ => ((Set.Finite.of_injOn (f := fun t : Q →* Equiv.Perm (Fin k) => (t ∘ a, t ∘ b, t ∘ x)) (s := {t | IsLocallyConstant t}) (Set.mapsTo_univ _ _)
-    (fun s hs t ht e => ?_) Set.finite_univ).image MonoidHom.ker).countable).mono fun N ⟨o, c⟩ => ?_
-  · simp only [Prod.ext_iff] at e
-    exact (h.2 _ (t ∘ a) (t ∘ b) (t ∘ x) ((CurveSurfaceGroup.as_rel_map t a b x).symm.trans (by rw [h.1, map_one]))).unique ⟨hs, congrFun e.1, congrFun e.2.1, congrFun e.2.2⟩
-      ⟨ht, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
-  · have : N.Normal := ⟨fun u m s => c (MulAut.conj s) (continuous_mulAut_conj₅ s) u m⟩
-    have := N.quotient_finite_of_isOpen o
-    have := QuotientGroup.discreteTopology o
-    let t := (Finite.equivFin (Q ⧸ N)).permCongrHom.toMonoidHom.comp (MulAction.toPermHom (Q ⧸ N) (Q ⧸ N))
-    have i : Function.Injective t := fun _ _ e => MulAction.toPerm_injective ((Finite.equivFin (Q ⧸ N)).permCongrHom.injective e)
-    exact Set.mem_iUnion.2 ⟨_, t.comp (QuotientGroup.mk' N), ((IsLocallyConstant.iff_continuous _).2 QuotientGroup.continuous_mk).comp t,
-      by rw [← MonoidHom.comap_ker, t.ker_eq_bot_iff.2 i, MonoidHom.comap_bot, QuotientGroup.ker_mk']⟩
 theorem sl_kill {O : Subgroup Q} (o : IsOpen (O : Set Q)) {ψ : O → ℂ_[p]} (c : Continuous ψ) (h : ∀ u v, ψ (u * v) = ψ u + ψ v) (u : O) (m : u.1 ∈ Op p O) : ψ u = 0 := by
   have : CompactSpace O := isCompact_iff_compactSpace.1 (O.isClosed_of_isOpen o).isCompact
   let f : O →* Multiplicative ℂ_[p] := .mk' (fun x => .ofAdd (ψ x)) h

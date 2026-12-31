@@ -97,10 +97,5 @@ theorem c1_subst_rescale {z : PowerSeries CC} (hz : constantCoeff z = 0) (c : CC
   rw [rescale_eq_subst, subst_comp_subst_apply (HasSubst.smul_X' c) (HasSubst.of_constantCoeff_zero' hz),
     subst_smul (HasSubst.of_constantCoeff_zero' hz), subst_X (HasSubst.of_constantCoeff_zero' hz), smul_eq_C_mul]
 
-theorem c1_rescale_subst {z : PowerSeries CC} (hz : constantCoeff z = 0) (c : CC) (f : PowerSeries CC) :
-    rescale c (f.subst z) = f.subst (rescale c z) := by
-  rw [rescale_eq_subst, subst_comp_subst_apply (HasSubst.of_constantCoeff_zero' hz) (HasSubst.smul_X' c),
-    ← rescale_eq_subst]
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LineCoordinates

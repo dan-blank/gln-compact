@@ -199,10 +199,6 @@ theorem snorm_le_mul_snorm_sum_latticeModPowRep (hW : W4Norm S) (n j : ℕ) (hT 
   rw [snorm_mono S hW _ (hsg κ0 b hb).2]
   exact hbound b hb
 
-theorem levelExtensionFree_thm : levelExtensionFree S := by
-  intro hW n j hT
-  exact ⟨fun x hx => exists_eq_sum_mono_latticeModPowRep_mul S n j hx, snorm_le_mul_snorm_sum_latticeModPowRep S hW n j hT⟩
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem

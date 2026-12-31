@@ -64,11 +64,6 @@ theorem realRowSpaceMatrix_smul_complexify (w : ℂ) (W : Mat ℝ (g + g)) :
   rw [realRowSpaceMatrix, h1, h2, Matrix.add_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul,
     Matrix.mul_smul]
 
-theorem realRowSpaceMatrix_real_smul (r : ℝ) (M : Mat ℂ (g + g)) : realRowSpaceMatrix (r • M) = r • realRowSpaceMatrix M := by
-  have h1 : (r • M).map Complex.re = r • M.map Complex.re := by ext i j; simp
-  have h2 : (r • M).map Complex.im = r • M.map Complex.im := by ext i j; simp
-  rw [realRowSpaceMatrix, realRowSpaceMatrix, h1, h2, Matrix.mul_smul, smul_add]
-
 theorem realRowSpaceMatrix_one : realRowSpaceMatrix (1 : Mat ℂ (g + g)) = 1 := by
   have h1 : (1 : Mat ℂ (g + g)).map Complex.re = 1 := by
     ext i j; simp [Matrix.one_apply]; split_ifs <;> simp
@@ -112,9 +107,6 @@ theorem alternatingConjugation_smul (r : ℝ) (M : Mat ℝ (g + g)) : alternatin
 
 theorem alternatingConjugation_one : alternatingConjugation (1 : Mat ℝ (g + g)) = 1 := by
   unfold alternatingConjugation; rw [Matrix.mul_one, symplecticForm_mul_self, neg_neg]
-
-theorem alternatingConjugation_symplecticMatrix : alternatingConjugation (StandardAlternatingMatrix₂ ℝ g) = StandardAlternatingMatrix₂ ℝ g := by
-  unfold alternatingConjugation; rw [symplecticForm_mul_self, Matrix.neg_mul, Matrix.one_mul, neg_neg]
 
 theorem alternatingConjugation_of_commute {M : Mat ℝ (g + g)} (h : StandardAlternatingMatrix₂ ℝ g * M = M * StandardAlternatingMatrix₂ ℝ g) : alternatingConjugation M = M := by
   unfold alternatingConjugation; rw [h, Matrix.mul_assoc, symplecticForm_mul_self, Matrix.mul_neg, Matrix.mul_one, neg_neg]

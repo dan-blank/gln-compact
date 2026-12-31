@@ -111,18 +111,6 @@ def RankOneReductionValuation.Good {X : Cv k} {Y : Cv k'} (_ : RankOneReductionV
 def RankOneReductionValuation.Reg {X : Cv k} {Y : Cv k'} (R : RankOneReductionValuation X Y) : Prop :=
   (∃ h : algebraMap (RatFunc k) X.F RatFunc.X ∈ R.O, R.r ⟨_, h⟩ = algebraMap (RatFunc k') Y.F RatFunc.X) ∧
     Module.finrank (RatFunc k') Y.F = Module.finrank (RatFunc k) X.F
-def RankOneReductionValuation.Nrm {q : ℕ} [Fact q.Prime] {X : Cv k} {Y : Cv k'} (R : RankOneReductionValuation X Y) (j : k →+* AbsoluteGrothendieck.L0.Qb q) : Prop :=
-  ∀ c : k, algebraMap k X.F c ∈ R.O ↔ ‖j c‖ ≤ 1
-def RankOneReductionValuation.Eqv {X : Cv k} {Y : Cv k'} (R : RankOneReductionValuation X Y) (σ : RingAut X.F) (σ' : RingAut Y.F) : Prop :=
-  (∀ f : X.F, σ f ∈ R.O ↔ f ∈ R.O) ∧ ∀ (f : R.O) (h : σ f ∈ R.O), R.r ⟨σ f, h⟩ = σ' (R.r f)
-def RankOneReductionValuation.ReductionLiesOver {k₁ k₁' : Type} [Field k₁] [Field k₁'] {X : Cv k} {Y : Cv k'} {X₁ : Cv k₁} {Y₁ : Cv k₁'} (R : RankOneReductionValuation X Y)
-    (R' : RankOneReductionValuation X₁ Y₁) (a : X.F →+* X₁.F) (b : Y.F →+* Y₁.F) : Prop :=
-  (∀ f : X.F, a f ∈ R'.O ↔ f ∈ R.O) ∧ ∀ (f : R.O) (h : a f ∈ R'.O), R'.r ⟨a f, h⟩ = b (R.r f)
-def IsRegularExactDifferential (X : Cv k) (f : X.F) : Prop := ∀ (V : Place k X.F) (t h : X.F), IsUnif V t →
-  KaehlerDifferential.D k X.F f = h • KaehlerDifferential.D k X.F t → h ∈ V.1
-def Dec {q : ℕ} [Fact q.Prime] (j : k →+* AbsoluteGrothendieck.L0.Qb q) (τ : k → k) : Prop := ∀ c : k, ‖j (τ c)‖ = ‖j c‖
-def RankOneReductionValuation.Red {X : Cv k} {Y : Cv k'} (R : RankOneReductionValuation X Y) (red : Place k X.F → Place k' Y.F) : Prop :=
-  ∀ (f : R.O) (D : Dv k X.F), R.r f ≠ 0 → IsDiv X (f : X.F) D → IsDiv Y (R.r f) (Finsupp.mapDomain red D)
 def IsReductionOfDivisorClasses {X : Cv k} {Y : Cv k'} (red : Place k X.F → Place k' Y.F) (ρ : J X →+ J Y) : Prop :=
   ∀ (x : J X) (D : Dv k X.F), Rep x D → Rep (ρ x) (Finsupp.mapDomain red D)
 end Pic

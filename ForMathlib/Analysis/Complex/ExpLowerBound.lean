@@ -41,24 +41,4 @@ lemma ExpBoundedBelow.pow {f : ℝ → ℂ} (hf : ExpBoundedBelow f) (n : ℕ) :
   | zero => simpa using ExpBoundedBelow.one
   | succ n ih => simpa only [pow_succ] using ih.mul hf
 
-lemma ExpBoundedBelow.of_one_le_abs {f : ℝ → ℂ} (h0 : ∀ t, f t ≠ 0) (hc : Continuous fun t => (f t)⁻¹) (C : ℝ)
-    (h : ∀ t : ℝ, 1 ≤ |t| → Real.exp (-(C * (1 + |t|))) ≤ ‖f t‖) : ExpBoundedBelow f := by
-  obtain ⟨M, hM⟩ := (isCompact_Icc (a := (-1 : ℝ)) (b := 1)).exists_bound_of_continuousOn hc.continuousOn
-  have hM0 : 0 < M := by
-    have h1 := hM 0 (by simp)
-    have h2 : 0 < ‖(f 0)⁻¹‖ := norm_pos_iff.2 (inv_ne_zero (h0 0))
-    linarith
-  refine ⟨max C |Real.log M⁻¹|, fun t => ?_⟩
-  have ht : 0 ≤ 1 + |t| := by positivity
-  rcases le_total 1 |t| with h1 | h1
-  · refine le_trans (Real.exp_le_exp.2 ?_) (h t h1)
-    have := mul_le_mul_of_nonneg_right (le_max_left C |Real.log M⁻¹|) ht
-    linarith
-  · refine le_trans (Real.exp_le_exp.2 ?_) ((exp_neg_abs_log_mul_le (inv_pos.2 hM0) t).trans ?_)
-    · have := mul_le_mul_of_nonneg_right (le_max_right C |Real.log M⁻¹|) ht
-      linarith
-    · have h2 := hM t (abs_le.1 h1)
-      rw [norm_inv] at h2
-      exact inv_le_of_inv_le₀ (norm_pos_iff.2 (h0 t)) h2
-
 end AnalyticNumberTheory

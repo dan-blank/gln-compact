@@ -50,9 +50,6 @@ def partialDerivationOfLog (S : gaussFieldSetting p CC) (D : Fin S.g → CC → 
       rw [isLogDerivations_mul hD k a.2 b.2]
       ring)
 
-theorem partialDerivationOfLog_apply (S : gaussFieldSetting p CC) (D : Fin S.g → CC → CC) (hD : isLogDerivations S D)
-    (k : Fin S.g) (a : S.FF) : ((partialDerivationOfLog S D hD k a : S.FF) : CC) = (S.y k)⁻¹ * D k a := rfl
-
 def weightedLimitMatrix (S : gaussFieldSetting p CC) {h : ℕ} (w : Fin S.g → Fin h → CC)
     (la : Fin h → Fin S.g → CC) (a k : Fin S.g) : CC :=
   ∑ i, w a i * la i k

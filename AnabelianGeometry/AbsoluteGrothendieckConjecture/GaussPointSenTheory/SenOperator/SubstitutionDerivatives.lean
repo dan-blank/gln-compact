@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.MultiplicativeLeafOperator.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.MultiplicativeLeafOperator.LeibnizOnDenseSet
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.MultiplicativeLeafOperator.SpectralNormBound
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.Statements.Defs
 
 namespace AbsoluteGrothendieck.GaussPointSenTheory.SenOperator
@@ -34,20 +35,6 @@ def isSenOperatorAtRadius {g R : ℕ} (Y : padicInertiaSubgroup p → MvPowerSer
     ∀ ε : ℝ, 0 < ε → ∃ (k : ℕ) (a : Fin k → ℂ_[p]) (u : Fin k → Fin R → MvPowerSeries (Fin g) ℂ_[p]),
       (∀ l, ∃ w, hasSenDerivative Y r H U (u l) w) ∧
       vectorGaussNorm r (fun i => v i - ∑ l, C (a l) * u l i) < ε
-
-theorem DiffA_iff {h R : ℕ} (act : padicInertiaSubgroup p →* (padicRationalSpace p h ≃ₗ[ℚ_[p]] padicRationalSpace p h)) (r : ℝ)
-    (H : Subgroup (padicInertiaSubgroup p)) (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p h))
-    (v w : Fin R → padicComplexPowerSeries p h) :
-    hasSenDerivativePowerSeries p act r H U v w ↔ hasSenDerivative (inertiaPowerSeriesAction p act) r H (cocycleOverPadicComplex p U) v w := Iff.rfl
-
-theorem PinA_iff (d e : ℕ)
-    (act : padicInertiaSubgroup p →* (padicRationalSpace p (d + 1 + e) ≃ₗ[ℚ_[p]] padicRationalSpace p (d + 1 + e)))
-    (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])) (th : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e))
-    (r : ℝ) (H : Subgroup (padicInertiaSubgroup p)) {R : ℕ}
-    (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e)))
-    (T0 : Matrix (Fin R) (Fin R) (padicComplexPowerSeries p (d + 1 + e))) :
-    isSenOperatorPowerSeriesAtRadius p d e act c th r H U T0 ↔
-      isSenOperatorAtRadius (inertiaPowerSeriesAction p act) (senDerivation₂ p d e c th) r H (cocycleOverPadicComplex p U) T0 := Iff.rfl
 
 end Defs
 

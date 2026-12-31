@@ -25,19 +25,6 @@ theorem ex_inst (hEx : NodalExtensionExistsOfDatum p) (hB : ClosedNodalConverse 
   obtain ⟨h5, h6⟩ := hB hp Γ E π g' α β k _ h1 h2
   exact ⟨E, i1, i2, i3, i4, i5, i6, π, α, β, A.gr, h5, h2, h6⟩
 
-def ex_v : GraphFlag 3 0 → Fin (1 + 1)
-  | Sum.inl (_, s) => if s then 1 else 0
-  | Sum.inr _ => 0
-
-theorem isStableConnectedShape_example : IsStableConnectedShape (in_sh 1 ex_v) := by
-  refine ⟨by decide, ?_, fun A h0 h => ?_⟩
-  · change ∀ v : Fin (1 + 1), 3 ≤ 2 * 0 + Fintype.card {b : GraphFlag 3 0 // ex_v b = v}
-    decide
-  · exact Fin.forall_fin_two.2 ⟨h0, (h 0).1 h0⟩
-
-theorem closedProfiniteNodalExists_of_converse (hEx : NodalExtensionExistsOfDatum p) (hB : ClosedNodalConverse p) : ClosedProfiniteNodalExists p := fun hp Γ hΓ =>
-  ex_inst p hEx hB hp Γ hΓ ex_v isStableConnectedShape_example rfl
-
 theorem closedProfiniteNodalExistsGenus_of_converse (hEx : NodalExtensionExistsOfDatum p) (hB : ClosedNodalConverse p) : ClosedProfiniteNodalExistsGenus p := fun hp Γ g hΓ hg =>
   ex_inst p hEx hB hp Γ hΓ (ClosedProPSurfaceNodal.bouquetFlagVertex g) (ClosedProPSurfaceNodal.ok0_nodal_shape_of_two_le_genus hg) rfl
 

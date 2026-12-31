@@ -10,8 +10,6 @@ variable {p : ℕ} [Fact p.Prime]
 section
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
 
-theorem self_Cyc (c : F) : c ∈ Cyc c := Subgroup.le_topologicalClosure _ (Subgroup.mem_zpowers c)
-
 theorem chainCount_Cyc_ne {n c : F} (hn : n ≠ 1) (h : n ∈ Cyc c) : c ≠ 1 := by
   rintro rfl
   have h1 : Cyc (1 : F) ≤ ⊥ := Subgroup.topologicalClosure_minimal _ (by simp) (by simp)

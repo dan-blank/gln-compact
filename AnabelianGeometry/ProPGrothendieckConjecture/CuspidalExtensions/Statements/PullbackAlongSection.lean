@@ -4,20 +4,12 @@ noncomputable section
 namespace ProPGrothendieck.CuspidalExtension
 open Multiplicative NumberField ProPGrothendieck.MeasureValuedCocycles AbsoluteGrothendieck.ResiduesAndForms.C.Res
 open AbsoluteGrothendieck.CurveSurfaceGroup (Ine NuO)
-def CurveIsPullbackOfMovingCusp : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (P E' : Type) [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (r : B →* E) (A : AddedCusp M r P E')
-  (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (ρ : B →* Ω ≃ₐ[K] Ω), 2 < 2 * g + n → Continuous ρ → Function.Surjective ρ →
-  χ = (cy p K Ω).comp ρ → Continuous r → (∀ x, M.π (r x) = x) → Lc A.N ρ → Lc M ρ ∧
-    ∀ (P' E'' : Type) [Group P'] [TopologicalSpace P'] [Pf P'] [Group E''] [TopologicalSpace E''] [Pf E''] (U : AddedCusp M (MonoidHom.id E) P' E''), ∃ α, IsAddedCuspEquivariantIso A U r ⊤ α
 section
 variable {p : ℕ} [Fact p.Prime] {P F : Type} [Group P] [TopologicalSpace P] [Group F] [TopologicalSpace F] (φ : P →* F)
 variable (p) in
 def PowersAgreeOnCharacters (y y' : P) : Prop := ∀ (U : Subgroup F) (k : ℕ) (l : U.comap φ →* Multiplicative (ZMod (p ^ k))) (m : ℕ) (h : y ^ m ∈ U.comap φ) (h' : y' ^ m ∈ U.comap φ),
   IsOpen (U : Set F) → U.Normal → IsLocallyConstant l → l ⟨_, h⟩ = l ⟨_, h'⟩
 end
-def PullbackSectionLemma1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (B F E : Type) [Group B] [TopologicalSpace B] [Pf B] [Group F] [TopologicalSpace F] [Pf F] [Group E] [TopologicalSpace E] [Pf E]
-  (χ : B →* ℤ_[p]ˣ) (M : Mx χ g n F E) (P E' : Type) [Group P] [TopologicalSpace P] [Pf P] [Group E'] [TopologicalSpace E'] [Pf E'] (r : B →* E) (A : AddedCusp M r P E')
-  (C : FunctionFieldGaloisData) (i : C.G →* E'), 2 < 2 * g + n → (∀ x, M.π (r x) = x) → IsProPCurveGroup₂ A.N C i → IsProPCurveGroup₂ M C (A.f.toMonoidHom.comp i)
 def SurfaceGroupPairLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (P F : Type) [Group P] [TopologicalSpace P] [Pf P] [Group F] [TopologicalSpace F] [Pf F] (A : FilledCuspSurfaceGroup p g n P F) (Λ : KernelMeasureFiltration A) (k : ℕ) (ψ : LocallyConstant (Fin 1 → F) (ZMod (p ^ k))),
   ∃ T : Set (Subgroup F), (∃ U ∈ T, IsOpen (U : Set F) ∧ U.Normal) ∧
     (0 < n → ∀ U : Subgroup F, IsOpen (U : Set F) → U.Normal → (∀ u ∈ U, ∀ t, ψ (u • t) = ψ t) → U ∈ T) ∧

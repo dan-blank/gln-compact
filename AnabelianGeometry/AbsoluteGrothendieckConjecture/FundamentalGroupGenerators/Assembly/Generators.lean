@@ -22,18 +22,4 @@ theorem as_gen (hA : GeneratedByInertiaElements ℂ) (hSt : St_Cut) (hD : Desc_C
   exact @hF k _ _ _ M _ A' h1 _ h2 L i1 i2 i3 i4 i5 i6 i7 i8 i9 Q _ ψ S (hSt hA k hk) ⟨P, hP⟩
     (fun V hV => by rw [hinf V hV]; exact hP) hψ hψ1
 
-theorem analyticGenerators_of_generatedByInertiaElements (hA : GeneratedByInertiaElements ℂ) : AnalyticStatement := by
-  classical
-  intro L _ _ _ _ _ _ m a _ hun
-  obtain ⟨D, g, hD, hg, hcl⟩ := hA L (Finset.univ.image a)
-  refine ⟨fun i => g (a i), fun i => hg _ (hD (Finset.mem_image_of_mem a (Finset.mem_univ i))), ?_⟩
-  rw [eq_top_iff, ← hcl, Subgroup.closure_le]
-  rintro _ ⟨d, hd, rfl⟩
-  by_cases h : ∃ i : Fin m, a i = d
-  · obtain ⟨i, rfl⟩ := h
-    exact Subgroup.subset_closure ⟨i, rfl⟩
-  · obtain ⟨V, h1, h2⟩ := hg d hd
-    rw [hun d V (g d) (fun i hi => h ⟨i, hi⟩) h1 h2]
-    exact one_mem _
-
 end AbsoluteGrothendieck.CurveFundamentalGroupGenerators.GeneratorsAssembly

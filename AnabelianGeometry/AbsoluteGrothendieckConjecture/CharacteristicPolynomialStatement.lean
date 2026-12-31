@@ -33,33 +33,4 @@ def unitBallNormLeIdeal (F : Type*) [NormedField F] [IsUltrametricDist F] (ε : 
     simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
     exact (mul_le_of_le_one_left (norm_nonneg _) hc).trans hx
 
-def charpolyStableLatticeIndependent : Prop :=
-  ∀ (F : Type) [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteSpace F]
-    (ε : NNReal) (δ : F →+ F) (C : Subfield F) (m : ℕ) (U : (Fin m → F) →+ (Fin m → F)),
-    (∀ f g : F, δ (f * g) = δ f * g + f * δ g) →
-    (∀ f : F, ‖δ f‖ ≤ ε * ‖f‖) →
-    (∀ c ∈ C, δ c = 0) →
-    (∀ f : F, f ≠ 0 → ∃ c ∈ C, ‖c‖ = ‖f‖) →
-    (∀ (f : F) (v : Fin m → F), U (f • v) = δ f • v + f • U v) →
-    ∀ (b₁ b₂ : Module.Basis (Fin m) F (Fin m → F))
-      (A₁ A₂ : Matrix (Fin m) (Fin m) (ultrametricUnitBallSubring F)),
-    (∀ j, U (b₁ j) = ∑ i, (A₁ i j : F) • b₁ i) →
-    (∀ j, U (b₂ j) = ∑ i, (A₂ i j : F) • b₂ i) →
-    A₁.charpoly.map (Ideal.Quotient.mk (unitBallNormLeIdeal F ε)) =
-      A₂.charpoly.map (Ideal.Quotient.mk (unitBallNormLeIdeal F ε))
-
-def twoLatticesSatisfiable : Prop :=
-  ∃ (F : Type) (_ : NontriviallyNormedField F) (_ : IsUltrametricDist F) (_ : CompleteSpace F)
-    (ε : NNReal) (δ : F →+ F) (C : Subfield F) (U : (Fin 1 → F) →+ (Fin 1 → F))
-    (b₁ b₂ : Module.Basis (Fin 1) F (Fin 1 → F)) (A₁ A₂ : Matrix (Fin 1) (Fin 1) (ultrametricUnitBallSubring F)),
-    ε < 1 ∧
-    (∀ f g : F, δ (f * g) = δ f * g + f * δ g) ∧
-    (∀ f : F, ‖δ f‖ ≤ ε * ‖f‖) ∧
-    (∀ c ∈ C, δ c = 0) ∧
-    (∀ f : F, f ≠ 0 → ∃ c ∈ C, ‖c‖ = ‖f‖) ∧
-    (∀ (f : F) (v : Fin 1 → F), U (f • v) = δ f • v + f • U v) ∧
-    (∀ j, U (b₁ j) = ∑ i, (A₁ i j : F) • b₁ i) ∧
-    (∀ j, U (b₂ j) = ∑ i, (A₂ i j : F) • b₂ i) ∧
-    ∃ i j, 1 < ‖b₁.repr (b₂ j) i‖
-
 end AbsoluteGrothendieck

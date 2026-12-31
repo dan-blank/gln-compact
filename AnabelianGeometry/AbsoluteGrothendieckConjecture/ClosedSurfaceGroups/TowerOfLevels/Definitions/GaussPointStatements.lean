@@ -46,20 +46,6 @@ end
 
 section
 
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.TransportRankOne
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
-  AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo.E AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 Filter Topology
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def Cof_Of : Prop := ClosedGroupDataExist p → NoUniversalUnramifiedNorm p → CofinalityStatement p
-
-end
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.TransportRankOne
-end
-
-section
-
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 Filter Topology Matrix
@@ -164,13 +150,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-def CommutingEndomorphismKillsPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (x : z.G.CC) (e : M.B →ₗ[ℤ_[p]] M.B)
-    (H : Subgroup (padicInertiaSubgroup p)), z.Cl x → IsOpen (H : Set (padicInertiaSubgroup p)) →
-    (∀ u : X.H0, (u : padicInertiaSubgroup p) ∈ H → ∀ v ∈ M.V, ∀ w ∈ M.V, M.ab w = e (M.ab v) →
-      M.ab (X.ρ u w) = e (M.ab (X.ρ u v))) →
-    (∀ i k, ∑ i', z.G.zp (e (Pi.single i' 1) i) * z.eta x i' k = 0) →
-    ∀ σ : z.G.De, Eqv z.β x (σ.1 x) → e (z.P x σ) = 0
-
 def EveryPointVisible : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M), 3 ≤ M.h → M.IsFull → z.Level → ∃ k0 : ℕ,
     ∀ (M' : Mod X) (z' : Pt M') (s : Step z z'), M'.IsFull → k0 ≤ s.k → s.Stab M.V → ∀ᶠ N in atTop,
       (∀ (y : Fin (M'.d + 1) → z'.G.CC) (x1' x2' : z'.G.CC) (x1 x2 : z.G.CC), (s.pt N).Cl x1' → (s.pt N).Cl x2' →
@@ -183,47 +162,7 @@ variable {p}
 variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'}
 def tw (z' : Pt M') (q : M'.B →ₗ[ℤ_[p]] M'.B) (γ : RingAut z'.G.CC) (y : Fin M'.h → z'.G.CC) (i : Fin M'.h) :
     z'.G.CC := ∑ i0, z'.G.zp (q (Pi.single i0 1) i) * γ (y i0)
-def IsPairActionSystem (s : Step z z') (Γ : Subgroup (X.F × RingAut z'.G.CC)) (mp : Γ →* Equiv.Perm z'.G.CC)
-    (q : X.F → (M'.B →ₗ[ℤ_[p]] M'.B)) : Prop :=
-  (∀ v ∈ M.V, ∀ w ∈ M'.V, q v (M'.ab w) = M'.ab (v * w * v⁻¹)) ∧
-  (∀ g : Γ, g.1.1 ∈ M.V ∧ (∀ a, ‖g.1.2 a‖ = ‖a‖) ∧ (∀ a, g.1.2 (z'.G.io a) = z'.G.io a) ∧
-    (∀ x, z'.Cl x → ∀ i j, z'.eta (mp g x) i (s.ι j) = tw z' (q g.1.1) g.1.2 (fun i0 => z'.eta x i0 (s.ι j)) i) ∧
-    (g.1.1 ∈ M'.V → (∀ a ∈ z'.G.FF, g.1.2 a = a) ∧ ∀ x, mp g x = g.1.2 x + z'.β (M'.ab g.1.1))) ∧
-  ∀ x' κ, z'.Cl x' → z.Cl κ → s.Clu x' κ → ∀ δ : z.G.De, Eqv z.β κ (δ.1 κ) →
-    ∃ g : Γ, mp g x' = x' ∧ (∀ a, g.1.2 (s.φ a) = s.φ ((δ ^ M.R.factorial).1 a)) ∧
-      Cong s.k (M.ab g.1.1) (-((M.R.factorial : ℤ_[p]) • z.P κ δ))
 end
-
-def PairsAndClassStabilizers : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (z' : Pt M') (s : Step z z'), M'.IsFull →
-    s.Stab M.V → ∀ᶠ N in atTop, ∃ Γ mp q, IsPairActionSystem (s.scale N) Γ mp q
-
-def I_Cut : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M), 3 ≤ M.h → M.IsFull → z.Level → ∀ l1 l2 a : M.B,
-    LinearIndependent ℤ_[p] ![l1, l2] → a ≠ 0 → ∃ k0 : ℕ, ∀ k, k0 ≤ k → ∀ M' : Mod X, M'.IsFull →
-    M.IsModPowerKernel k M'.V → ∀ g1 ∈ M.V, ∀ g2 ∈ M.V, ∀ v ∈ M.V, Cong k (M.ab g1) l1 → Cong k (M.ab g2) l2 →
-    Cong k (M.ab v) a → M'.ab (v * (g1 * g2 * g1⁻¹ * g2⁻¹) * v⁻¹) ≠ M'.ab (g1 * g2 * g1⁻¹ * g2⁻¹)
-
-def ClosedFormWeightSeparation : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
-    (∀ y : Fin M.h → z.G.CC, (∀ j, z.G.frm (z.c j) y = 0) → (∀ c, M.FormHasWeight₂ 0 c → z.G.frm c y = 0) → y = 0) ∧
-    ∀ x, z.Cl x → ∃ (L : Subfield z.G.CC) (x0 : z.G.CC) (F : Polynomial z.G.CC)
-      (hL : GaussFieldAbelConverse.GenOver z.G.FF L x0 F) (D : Fin (M.d + 1) → z.G.CC → z.G.CC), isLogDerivations (z.G.ext hL) D ∧
-      F.natDegree ≤ M.R ∧ (∀ i k, z.eta x i k ∈ L) ∧
-      ∀ i k l, D l (z.eta x i k) / z.G.θ l = D k (z.eta x i l) / z.G.θ k
-
-def IsometryFixesPoint : Prop := ∀ n : ℕ, ∃ la : ℝ, 0 < la ∧ ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (z' : Pt M')
-    (s : Step z z') (x' : z'.G.CC) (j0 : Fin (M.d + 1)), M'.R ≤ n → M'.IsFull → z'.Level → z'.Cl x' →
-    z'.E x' (s.ι j0) (s.ι j0) ≠ 0 →
-    (∀ l, l ∉ Set.range s.ι → ‖z'.E x' l (s.ι j0)‖ ≤ la * ‖z'.E x' (s.ι j0) (s.ι j0)‖) →
-    ∀ γ : RingAut z'.G.CC, (∀ a, ‖γ a‖ = ‖a‖) → (∀ a, γ (s.φ a) = s.φ a) →
-    (∀ j, γ (z'.E x' (s.ι j) (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)) =
-      z'.E x' (s.ι j) (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)) →
-    ∀ i, γ (z'.eta x' i (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)) = z'.eta x' i (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)
-
-def GaussPointAuxiliaryProperty : Prop := ClosedGroupDataExist p → EtaExistsUnique p → ClassesOfPoint p → EtaBoundByIndex p → W71.ArithmeticFormsExistDense p → CommutingEndomorphismKillsPoint p
-def PairOrbitProperty : Prop := ClosedGroupDataExist p → ClassesOfPoint p → TransportPreservesMultiplicity p → TransportsAndPairsExist p → StepProperties p → PairsAndClassStabilizers p
-def EtaClosedProperty : Prop := ClosedGroupDataExist p → EtaExistsUnique p → ClassesOfPoint p → ClosedFormWeightSeparation p
-def VisibilityAuxiliaryProperty : Prop := ClassesOfPoint p → LevelEtaRankOne p → ClosedFormWeightSeparation p → IsometryFixesDerivationKernel p → IsometryFixesPoint p
-def VisibilityProperty : Prop := ClosedGroupDataExist p → EtaExistsUnique p → ClassesOfPoint p → LevelEtaRankOne p → StepProperties p → CommutingEndomorphismKillsPoint p → PairsAndClassStabilizers p →
-  I_Cut p → ClosedFormWeightSeparation p → IsometryFixesPoint p → EveryPointVisible p
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80

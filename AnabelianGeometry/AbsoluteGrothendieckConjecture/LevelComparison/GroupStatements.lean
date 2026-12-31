@@ -47,26 +47,6 @@ def B_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E :
         IsConjugacyRepresentatives (LevelEdges π x N') N C → (∀ i : Fin a, HasCharacterRank p (Op p N) (Im p N (V i)) (ρ i)) →
         N.index * (2 * g + n - 2) + a ≤ ∑ i : Fin a, ρ i +
           (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card
-open Classical in
-def G_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsMarkedProfiniteSurfaceExtension p π α β x →
-    ∀ N N' : Subgroup π.ker, IsOpen (N' : Set π.ker) → N' ≤ N → N ≤ nz N' →
-      ∀ (a b : ℕ) (V : Fin a → Subgroup π.ker) (C : Fin b → Subgroup π.ker), IsConjugacyRepresentatives (LevelVertices π x N') N V → IsConjugacyRepresentatives (LevelEdges π x N') N C →
-        (Finset.univ.filter fun i : Fin a => ¬ HasNonvanishingFlag π x N N' (V i)).card ≤
-          (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card ∧
-        ((Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card ≤
-          (Finset.univ.filter fun i : Fin a => ¬ HasNonvanishingFlag π x N N' (V i) ∧ Im p N (V i) = Op p N).card →
-          ∀ (U : Subgroup π.ker) (f : Subgroup π.ker → Prop), IsOpen (U : Set π.ker) → Op p N ≤ U → U ≤ N →
-            (∀ W ∈ LevelVertices π x N', ∀ u ∈ U, f (cj u W) ↔ f W) →
-            (∀ X V1 V2 : Subgroup π.ker, Ends π x N' X V1 V2 → Im p N X ≠ Op p N → (f V1 ↔ f V2)) →
-            ∀ V1 V2 : Subgroup π.ker, HasNonvanishingFlag π x N N' V1 → HasNonvanishingFlag π x N N' V2 → (f V1 ↔ f V2)) ∧
-        ∀ (m : Fin a → ℕ) (O : Fin a → Subgroup π.ker) (z : ∀ i : Fin a, Fin (m i) → (N ⊓ nz (V i) : Subgroup π.ker))
-          (X : ∀ i : Fin a, Fin (m i) → Subgroup π.ker), (∀ i : Fin a, LsF π x N' (V i) (N ⊓ nz (V i)) (O i) (z i) (X i)) →
-          ∑ i : Fin a, (Finset.univ.filter fun j : Fin (m i) => Im p N (X i j) = Op p N).card =
-            2 * (Finset.univ.filter fun j : Fin b => ¬ Inv π x N N' (C j) ∧ Im p N (C j) = Op p N).card +
-              (Finset.univ.filter fun j : Fin b => Inv π x N N' (C j)).card
-
 section
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] {k n : ℕ} (G : CuspidalGraphOfGroups F k n)
 def Big (v : Fin (G.r + 1)) : Prop := MarkSys p (G.α v) (G.β v) (G.z v) ∧

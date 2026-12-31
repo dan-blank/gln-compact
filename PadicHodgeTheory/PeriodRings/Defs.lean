@@ -84,11 +84,6 @@ def Admissible (B : Subring (BdR p R)) (H : Subgroup G) (ρ : G →* GL (Fin d) 
     M * N = 1 ∧ ∀ g ∈ H, ∀ φ, IsLift p R (MulSemiringAction.toRingHom G R g) φ →
       deRhamRepMatrix p R ρ g * M.map φ = M
 
-def CAdmissible (ρ : G →* GL (Fin d) ℚ_[p]) : Prop :=
-  ∃ M : Matrix (Fin d) (Fin d) (DeRhamPeriodRingPlus₂ p R), M.det ∉ fil p R 1 ∧
-    ∀ g φ, IsLift p R (MulSemiringAction.toRingHom G R g) φ → ∀ i j, ∃ y ∈ fil p R 1,
-      (deRhamRepMatrix p R ρ g * (M.map (toB p R)).map φ - M.map (toB p R)) i j = toB p R y
-
 end Rings
 
 abbrev AlgClosureIntegers (O K : Type) [CommRing O] [Field K] [Algebra O K] : Type :=

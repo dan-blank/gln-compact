@@ -36,14 +36,5 @@ theorem additive_form_map_sub (b : (Fin h → ℤ_[p]) → CC) (hb : ∀ x y, b 
     b (x - y) = b x - b y := by
   have := hb (x - y) y; rw [sub_add_cancel] at this; linear_combination -this
 
-theorem finite_quotient_of_finset_representatives (T : AddSubgroup (Fin h → ℤ_[p])) (Ξ : Finset (Fin h → ℤ_[p]))
-    (hΞ : ∀ a, ∃ ξ ∈ Ξ, a - ξ ∈ T) : Finite ((Fin h → ℤ_[p]) ⧸ T) := by
-  have : Finite Ξ := inferInstance
-  refine Finite.of_surjective (fun ξ : Ξ => (QuotientAddGroup.mk (ξ : Fin h → ℤ_[p]) : (Fin h → ℤ_[p]) ⧸ T)) ?_
-  intro c
-  obtain ⟨a, rfl⟩ := QuotientAddGroup.mk_surjective c
-  obtain ⟨ξ, hξ, hT⟩ := hΞ a
-  exact ⟨⟨ξ, hξ⟩, (QuotientAddGroup.eq_iff_sub_mem.mpr hT).symm⟩
-
 end
 end AbsoluteGrothendieck.DiscClassDeformation.FiniteOrderTranslations

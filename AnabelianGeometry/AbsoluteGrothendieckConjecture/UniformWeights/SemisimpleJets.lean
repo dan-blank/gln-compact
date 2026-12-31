@@ -40,9 +40,5 @@ def EigenbasesOnLinesAndPlanes : Prop := ExistsSemisimpleCorrection p → ∀ (M
     (∀ ζ : Fin M.h → ℂ_[p], (∃ k : ℕ, ∀ i : Fin M.h, ζ i ^ p ^ k = 1) → IsSemisimpleOnCycleJets (lfb p M b w ζ)) →
     M.L1 ∧ ∀ c : ℕ, 1 ≤ c →
       M.L2 c (Module.finrank ℂ_[p] (Module.End.eigenspace (Matrix.toLin' M.N) (-(c : ℂ_[p]))) - 1)
-def MaximalLeafCycleJetsSemisimple : Prop := ∀ (X : Ctx p) (M : Mod X) (m : ℕ) (b : Fin (m + 1) → Fin M.h → ℂ_[p]) (w : Fin (m + 1) → ℤ),
-    J1 p X.ρ → IsMaximalLeafBasis p M.toDat b w →
-    ∀ ζ : Fin M.h → ℂ_[p], (∃ k : ℕ, ∀ i : Fin M.h, ζ i ^ p ^ k = 1) → IsSemisimpleOnCycleJets (lfb p M.toDat b w ζ)
-
 end
 end AbsoluteGrothendieck.UniformWeights

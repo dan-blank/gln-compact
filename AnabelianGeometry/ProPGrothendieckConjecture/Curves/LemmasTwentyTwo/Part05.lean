@@ -1,5 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Part02
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part09.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part04.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.ZariskiDensity.HyperellipticTower
+import AnabelianGeometry.ProPGrothendieckConjecture.Part07.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.SenTheory.Towers.RootsExistence
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part16
 

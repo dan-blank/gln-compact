@@ -33,10 +33,6 @@ theorem mul_symplecticMatrix_natAdd (P : Matrix m (Fin (g + g)) R) (x : m) (j : 
 theorem symplecticMatrix_mul_castAdd (M : Matrix (Fin (g + g)) m R) (i : Fin g) (y : m) :
     (StandardAlternatingMatrix₂ R g * M) (Fin.castAdd g i) y = M (Fin.natAdd g i) y := by
   simp [mul_apply, Fin.sum_univ_add, one_apply]
-theorem symplecticMatrix_mul_natAdd (M : Matrix (Fin (g + g)) m R) (i : Fin g) (y : m) :
-    (StandardAlternatingMatrix₂ R g * M) (Fin.natAdd g i) y = -M (Fin.castAdd g i) y := by
-  simp [mul_apply, Fin.sum_univ_add, one_apply]
-
 theorem mul_symplecticMatrix_mul_transpose (P Q : Matrix (Fin g) (Fin (g + g)) R) :
     P * StandardAlternatingMatrix₂ R g * Qᵀ = -(P.submatrix id (Fin.natAdd g) * (Q.submatrix id (Fin.castAdd g))ᵀ) +
       P.submatrix id (Fin.castAdd g) * (Q.submatrix id (Fin.natAdd g))ᵀ := by

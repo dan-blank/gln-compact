@@ -40,5 +40,4 @@ theorem repDeformation_n1 (an : LogarithmConvergenceBounds) (rp : FamiliesDeriva
   have sk := sk_of an (k0_of an) fm (actionBySymplecticSimilitudes_of_characterCoordinates padicCharacterCoordinates_holds)
   n1_of sk gr sp_holds₃ (nonscalarOffHandleTermExists_of_nonScalarLeadingTerm sk fm gr (sz_main sp_holds₃) ns) (evenSymplecticOffHandleTerm_of_wordGrading sk fm gr)
 theorem repDeformation_co (gr : WordGrading) (n1 : N1) : GoodPointsDenseInCone := co_of c1_main c2_main (c3_main gr n1 (sz_main sp_holds₃) sp_holds₃)
-theorem me_holds₂ : FrattiniTrivialActionExists := frattiniTrivialActionExists_of_similitudesLift padicCharacterCoordinates_holds (similitudesLift_of_padicCharacterCoordinates padicCharacterCoordinates_holds)
 end ProPGrothendieck.SurfaceGroupOuterActions

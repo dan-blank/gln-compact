@@ -30,9 +30,6 @@ def fr_fr (W : Subgroup F) : Subgroup F where
 
 theorem fr_fr_le (W : Subgroup F) : fr_fr p W ≤ W := fun _ hx => hx.1
 
-theorem fr_fr_mem {W : Subgroup F} {x : F} :
-    x ∈ fr_fr p W ↔ x ∈ W ∧ ∀ l, isLocallyConstantHomZMod p W l → l x = 0 := Iff.rfl
-
 variable (F) in
 def fr_W : ℕ → Subgroup F
   | 0 => ⊤

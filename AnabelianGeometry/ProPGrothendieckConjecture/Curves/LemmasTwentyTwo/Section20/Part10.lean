@@ -1,4 +1,7 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part05.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part02.Part09
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
 
 noncomputable section
@@ -93,45 +96,4 @@ theorem isSmoothWithCoordinate_adjoin_two : IsSmoothWithCoordinate v D (Qb p)⟮
 omit p2
 variable (S' : cmC k v Γ x⁻¹ (w * x⁻¹ ^ (n + 2)) f' x'⁻¹ (w' * x'⁻¹ ^ (n + 2))) (eL : (Qb p)⟮x⁻¹, w * x⁻¹ ^ (n + 2)⟯ = (Qb p)⟮x, w⟯)
 include S' eL
-theorem exists_polynomial_reduction {ξ : F} (h : ReducesToRegularForm v D (Qb p)⟮x, w⟯ ξ) (l : v ξ ≤ 1) : ∃ P α : k[X], (ξ * w, aeval x' P + aeval x' (0 : k[X]) * w') ∈ Γ ∧ aeval x' P = x' ^ n * aeval x'⁻¹ α := by
-  have x0 : x ≠ 0 := fun o => S.H.t (o ▸ isAlgebraic_zero)
-  have x1 : x' ≠ 0 := fun o => S.H'.t (o ▸ isAlgebraic_zero)
-  obtain ⟨η, o⟩ := S.ex (a := ξ * w) (by simpa [cm_w S] using l)
-  obtain ⟨P, β, rfl⟩ := cm_reg S d1 h o
-  obtain ⟨α', β', e⟩ := cm_reg S' (δ := -x ^ 2 • D) (by simp [D.leibniz_inv, d1, x0]) (ξ := -x ^ 2 * ξ) (η := -((aeval x' P + aeval x' β * w') * x'⁻¹ ^ n))
-    (eL ▸ ⟨mul_mem (neg_mem (pow_mem (subset_adjoin _ _ (by simp)) _)) h.1, fun W s a b => by
-      rw [Derivation.smul_apply, smul_eq_mul, mul_div_mul_left _ _ (by simpa using x0)]; exact h.2 W s a b⟩)
-    (by
-      rw [show -x ^ 2 * ξ * (w * x⁻¹ ^ (n + 2)) = -(ξ * w * x⁻¹ ^ n) by rw [pow_add]; field_simp]
-      exact neg_mem (mul_mem o (pow_mem S'.hy n)))
-  have xm := mem_adjoin_simple_self k x'
-  have tm : ∀ g : k[X], aeval x'⁻¹ g ∈ k⟮x'⟯ := fun g => adjoin_simple_le_iff.2 (inv_mem xm) (aeval_mem_adjoin_simple₂ g)
-  have t1 : x'⁻¹ ^ n * x' ^ n = 1 := by rw [← mul_pow, inv_mul_cancel₀ x1, one_pow]
-  obtain ⟨e1, e2⟩ := eq_and_eq_of_add_mul_eq_add_mul S.H' (aeval_mem_adjoin_simple₂ P) (aeval_mem_adjoin_simple₂ β) (mul_mem (pow_mem xm n) (tm (-α'))) (tm (-β' * X * X)) (by
-    simp only [map_mul, map_neg, aeval_X]
-    linear_combination -x' ^ n * e - (aeval x' P + aeval x' β * w' + aeval x'⁻¹ β' * w' * x'⁻¹ ^ 2) * t1)
-  obtain rfl : β = 0 := by_contra fun b => by
-    have := cm_inf S.H'.t (α := β * X) (β := -β' * X) (n := 0) (by rw [map_mul, e2, map_mul _ _ X]; simp [x1])
-    rw [natDegree_mul_X b] at this
-    omega
-  exact ⟨P, _, o, e1⟩
-theorem v2_or (car : ∀ P Q c : k[X], c ≠ 0 → P.natDegree < n + 1 → 2 * P * c ^ p = 2 * derivative Q * f.map (algebraMap _ k) + Q * derivative (f.map (algebraMap _ k)) → P = 0) : G.HasNoExactRegularForm v D (Qb p)⟮x, w⟯ := fun G m l h => by
-  obtain ⟨P, α, o, e1⟩ := exists_polynomial_reduction S d1 S' eL h ((cm_der S d1 m).2.trans l)
-  obtain ⟨d, a1, a2⟩ := exists_mul_aeval_mem_hyperellipticRing S m l
-  obtain ⟨a, b, a3⟩ := mul_mem a2 (pow_mem (aeval_mem_hyperellipticRing S.e d) (p - 1))
-  rw [mul_assoc, mul_pow_sub_one hp.out.ne_zero] at a3
-  replace a3 := congrArg D a3
-  simp only [map_add, D.leibniz, D.leibniz_pow, cm_dp d1, smul_eq_mul, nsmul_eq_mul] at a3
-  obtain ⟨G', g⟩ := S.ex l
-  have g1 := cm_ev k S.hy d
-  have := (cm_eq S.tocmS (cm_mul cm_2 (cm_add (cm_mul o (pow_mem_reductionGraph g1 p)) (prime_mul_zero_mem_reductionGraph (cm_mul (cm_mul (cm_mul S.hw g) (pow_mem_reductionGraph g1 (p - 1))) (cm_ev k S.hy (derivative d))))))
-    (aeval_add_aeval_mul_mem_reductionGraph S (2 * derivative b * f + b * derivative f) (2 * derivative a))).2 (by
-      convert show v 0 < 1 by simp
-      simp only [map_add, map_mul, ← S.e, ← two_mul_mul_deriv_eq_aeval_derivative S d1, map_ofNat]
-      linear_combination 2 * w * a3)
-  have e3 := (eq_and_eq_of_add_mul_eq_add_mul S.H' (aeval_mem_adjoin_simple₂ (2 * P * d.map (algebraMap _ k) ^ p)) (zero_mem _) (aeval_mem_adjoin_simple₂ _) (aeval_mem_adjoin_simple₂ _) (Eq.trans (by simp [map_ofNat, mul_assoc]) this)).1
-  obtain rfl := car P (b.map (algebraMap _ k)) (d.map (algebraMap _ k)) (fun z => (cm_one S.tocmS g1).2 a1 (by rw [z, map_zero])) (Nat.lt_succ_of_le (cm_inf S.H'.t e1)) (by
-    rw [transcendental_iff_injective.1 S.H'.t e3]
-    simp only [Polynomial.map_add, Polynomial.map_mul, derivative_map, Polynomial.map_ofNat])
-  simpa [cm_w S] using (S.z o).1 (by simp)
 end ProPGrothendieck.CurveTowers.V

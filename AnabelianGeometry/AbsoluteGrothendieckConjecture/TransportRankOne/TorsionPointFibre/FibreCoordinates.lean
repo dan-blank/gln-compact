@@ -16,8 +16,6 @@ theorem inertia_smul_mul₅ (σ : padicInertiaSubgroup p) (x y : ℂ_[p]) : σ �
   map_mul (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ) x y
 theorem inertia_smul_zero₄ (σ : padicInertiaSubgroup p) : σ • (0 : ℂ_[p]) = 0 :=
   map_zero (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ)
-theorem inertia_smul_sub₄ (σ : padicInertiaSubgroup p) (x y : ℂ_[p]) : σ • (x - y) = σ • x - σ • y :=
-  map_sub (MulSemiringAction.toRingHom (padicInertiaSubgroup p) ℂ_[p] σ) x y
 variable {h R : ℕ} (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p h)) (ζ : Fin h → ℂ_[p])
 
 theorem fibreAction_add (σ : padicInertiaSubgroup p) (x y : Fin R → ℂ_[p]) :

@@ -38,12 +38,4 @@ def WeightsFromOperators : Prop := ForAllFibreMaps fun p _ X _ => ∀ (E : Type)
   (∀ (ι : Type) [Fintype ι] [DecidableEq ι] ρ φ O, TransformsBy₂ ρ φ → IsHomomorphismBasis O φ → Θ ι ρ * Θ ι ρ = -Θ ι ρ) →
   (∀ (n : Type) [Fintype n] [DecidableEq n] (ρ : X.E →* Matrix n n ℚ_[p]), IsVirtuallyOuterRep ρ → ∀ (w : n → ℤ) (P : GL n ℂ_[p]), Θ n ρ * P.1 = P.1 * diagonal (fun i => (w i : ℂ_[p])) →
     EventuallyMatrixRelation S a (ρ ∘ pr) fun c P P' => P' = P * diagonal fun i => c ^ w i) → HasWeightsZeroOneOn₂ S a fun e => X.κ (pr e)
-def GenusZeroFibreAtPoint : Prop := ∀ (p : ℕ) [Fact p.Prime] (Γ Q E : Type) [Group Γ] [TopologicalSpace Γ] [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-  [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] r (B : Subgroup Γ) In (g n : ℕ) (α β : Fin g → Q) (x : Fin n → Q) (j : Q →* E) (π : E →* Γ) (κ : E →* MulAut Q),
-  p ≠ 2 → ProP p Q → CuspedSurfaceGroupWeights.MarkSys p α β x → (∀ z : Q, (∀ y, z * y = y * z) → z = 1) → isBasePointData r B In → Continuous j → Continuous π → Function.Surjective π → (Continuous fun x : E × Q => κ x.1 x.2) →
-  (∀ q, π (j q) = 1 ∧ κ (j q) = MulAut.conj q) → (∀ e, In (π e) → ∃ q, κ e = MulAut.conj q) → (∀ e, MarkedLine.PreservesMarks p x (κ e) (padicCyclotomicChar (r (π e)) : ℤ_[p]ˣ)) → HasWeightsZeroOneOn₂ (π ⁻¹' B) (r ∘ π) (κ ·) →
-  ∃ (k : IntermediateField ℚ_[p] (PadicAlgCl p)) (E' : Type) (_ : Group E') (_ : TopologicalSpace E') (_ : IsTopologicalGroup E') (_ : CompactSpace E') (_ : T2Space E') (_ : TotallyDisconnectedSpace E')
-    (π' : E' →* k.fixingSubgroup) (ε : Q ≃* π'.ker) (m : B.comap π →* E'), FiniteDimensional ℚ_[p] k ∧ Continuous ε ∧ Continuous ε.symm ∧ Continuous m ∧ Function.Surjective m ∧
-    (∀ e, (π' (m e)).1 = r (π e) ∧ ∀ q, ε (κ e q) = MulAut.conjNormal (m e) (ε q)) ∧ MarkedGraphOfGroups.Hyp p π' (ε ∘ α) (ε ∘ β) (ε ∘ x) ∧
-    (ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π' (ε ∘ x) → CrossedProductExtension.IsCurveE p (π'.ker.subtype.comp ε.toMonoidHom) π' x g)
 end ProPGrothendieck.SurfaceGroupOuterActions.K

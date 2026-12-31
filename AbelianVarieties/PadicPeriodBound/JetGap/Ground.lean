@@ -83,17 +83,7 @@ def li₁ (θ₀ : a₁.MatO) : w.Op := fun j => lin (cp (w.e j) ((θ₀ j).map 
 variable {w}
 def Tame (f : w.Op) : Prop := Tendsto (fun j => jetGapDef4 (AddMonoidHom.ker (f j))) R.U (𝓝 0)
 def Off (f f' : w.Op) : Prop := Tendsto (fun j => jetGapDef4 (AddMonoidHom.range (f j - f' j : En _ _))) R.U (𝓝 0)
-structure TameLaws (w : Win a a₁) : Prop where
-  mul : ∀ f f' : w.Op, Tame f → Tame f' → Tame (f * f')
-  of_mul : ∀ f f' : w.Op, Tame (f * f') → Tame f ∧ Tame f'
-  off : ∀ f f' : w.Op, Tame f → Off f f' → Tame f'
-  nu : ∀ (f : w.Op) (k : ℕ → ℕ), Tendsto (fun j => (k j : ℝ) / w.d j) R.U (𝓝 0) →
-    (∀ᶠ j in (R.U : Filter ℕ), Nu (w.q j).1 (k j) (f j)) → Tame f
-  det : ∀ θ₀ : a₁.MatO, Tower.Inv (T := a₁.T) (fun j => (θ₀ j).map (algebraMap _ _)) →
-    Tower.Int (T := a₁.T) (fun j => (θ₀ j).map (algebraMap _ _)) → Tame (w.li₁ θ₀)
 end Win
-def JetGapDef3 : Prop := ∀ {R : Reg} {F : Fld} {a a₁ : Mu R F} (w : Win a a₁), w.TameLaws
-
 open Win in
 structure QLook {a a₁ : Mu R F} {P : Src R} {n : ℕ → ℕ} (up : Upper A a.ext P n) (up₁ : Upper A a₁.ext P n) (w : Win a a₁)
     (v : up.W.X) where
@@ -134,16 +124,6 @@ structure WLaws {X : Ext R} {P : Src R} {n : ℕ → ℕ} (up : Upper A X P n) :
     (∀ a : ℕ → Fin n → ℤ, (∀ j i, |a j i| ≤ ϱ' j) → P.mv (fun j => k j (a j)) (fun j => t j (a j)) y = y) → Tower.Inv θ →
     (∀ᶠ j in (R.U : Filter ℕ), θ j = ∑ a ∈ Finset.Icc (fun _ => -(ϱ j : ℤ)) (fun _ => ϱ j), kr (X.L j) (k j a) (intCastMatrix₂ (X.L j) (t j a) ⊗ₖ c j a)) →
     up.W.op θ (up.io y) = up.io y
-def Heavy (U : Filter ℕ) (H : ℕ → ℝ) (Q : ℕ → Finset Nat.Primes) (dp : ℕ → Nat.Primes → ℕ) : Prop :=
-  (∀ j, (Q j).Nonempty ∧ ∀ q ∈ Q j, 0 < dp j q) ∧ Tendsto (fun j => H j / ∑ q ∈ Q j, dp j q * Real.log q.1) U (𝓝 0)
-def Duo (A : Arith) (P : Src R) (n : ℕ → ℕ) : Prop := ∀ (F : Fld) (a : Mu R F), ∃ up : Upper A a.ext P n, WLaws up ∧
-  ∀ v ∈ up.W.K, ∀ Q dp, Heavy R.U a.H Q dp → ∃ q : ℕ → Nat.Primes, (∀ j, q j ∈ Q j) ∧ ∀ a₁ : Mu R F, ∃ up₁ : Upper A a₁.ext P n,
-    ∀ w : Win a a₁, w.q = q → (∀ j, w.d j = dp j (q j)) → Nonempty (QLook up up₁ w v)
-open Setup in
-def ArenaT : Prop := ∀ A : Arith, Degree A → Slow fun S => ∀ (s ρ : ℕ) (D : Rd S s) (Λ : Long D ρ),
-  ∃ (Pl : Plain S) (d : _), ∀ y ∈ Pl.K, ∀ h : ℕ → S.IntegralAffineSequences, (∀ w, h w ∈ S.BoundedTranslationShearSubgroup ∧ Pl.m (dg (h w)) (h w) y = y) →
-    ∃ nb : ℕ → ℕ, Tendsto nb S.U atTop ∧ Duo A (Pre.src ⟨Pl, d, Λ.St, Λ.n, y, h, nb⟩) Λ.n
-
 structure Wn (A : Arith) (q : Nat.Primes) (d : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι] : Type 1 where
   T : Type
   [rk : RkLat T]
@@ -164,13 +144,7 @@ structure Wn (A : Arith) (q : Nat.Primes) (d : ℕ) (ι : Type) [Fintype ι] [De
   red_sup : ∀ S S' : A.M.Sub ι, A.tauAtE q (fromCols (1 : Matrix ι ι ℤ) 1) (Arith.subDirectSum S S') ≠ ⊤ →
     val (red.f fun _ => S ⊔ S') ≤ val (red.f (fun _ => S) ⊔ red.f fun _ => S') + A.supDef q S S' / (d * card ι)
 attribute [instance] Wn.rk
-def WnStmt : Prop := ∀ (A : Arith) (q : Nat.Primes) (d : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] [Nonempty ι], 0 < d →
-  Nonempty (Wn A q d ι)
-
 variable {dg : Degree A}
-def IsGr {a : Mu R F} (W : LatW dg a.T) (gr : LengthPreservingMonotoneMap W.N W.N) : Prop := ∀ x y : ∀ j, W.Tj j, (∀ j, W.e j (y j) =
-  PeriodBoundGradedLattices.Gr.cuts (PeriodBoundGradedLattices.Gr.ev (fun x : a.T.G j => a.deg j x.2.2) _) (Nat.log 2 (card (a.T.G j)) + 1) (W.e j (x j))) →
-  gr.f (W.U.cls x) = W.U.cls y
 def cpS {G σ μ μ₁ ν β : Type} [Fintype G] [Fintype σ] [Fintype μ] [Fintype μ₁] [Fintype ν] [Fintype β] (e : μ ≃ μ₁ × ν)
     (S : A.M.Sub ((G × σ × μ₁) × β)) : A.M.Sub ((G × σ × μ) × β) :=
   Arith.perm (⟨fun x => ((x.1.1.1, x.1.1.2.1, e.symm (x.1.1.2.2, x.2)), x.1.2),
@@ -204,13 +178,4 @@ structure LatQ {a a₁ : Mu R F} (W : LatW dg a.T) (W₁ : LatW dg a₁.T) (w : 
     (∀ j, W.e j (x j) = ext (F.L j) (Ov.kap (R.π j) (a.μ j) (z j))) →
     (act fun j => scal _ _ (c j)).f (red.f (W.U.cls x)) = red.f (W.U.cls x)
 attribute [instance] LatQ.rk
-def JetGapDef2Lattice : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} {F : Fld} {a a₁ : Mu R F} (W : LatW dg a.T) (W₁ : LatW dg a₁.T)
-  (w : Win a a₁), Nonempty (LatQ W W₁ w)
-open Win in
-def GradeQ : Prop := ∀ {A : Arith} {dg : Degree A} {R : Reg} {F : Fld} {a : Mu R F} (W : LatW dg a.T) (gr : LengthPreservingMonotoneMap W.N W.N), IsGr W gr →
-  ∀ v ∈ WF.St W.K, ∀ Q dp, Heavy R.U a.H Q dp → ∃ q : ℕ → Nat.Primes, (∀ j, q j ∈ Q j) ∧ ∀ (a₁ : Mu R F) (W₁ : LatW dg a₁.T)
-    (gr₁ : LengthPreservingMonotoneMap W₁.N W₁.N) (w : Win a a₁) (V : LatQ W W₁ w), IsGr W₁ gr₁ → w.q = q → (∀ j, w.d j = dp j (q j)) →
-    ∀ f f₀, Tame f → Tame f₀ → (∀ᶠ j in (R.U : Filter ℕ), TriQ (fun x => a.deg j x.2.2) (f j) (f₀ j)) → ∀ x ∈ WF.St W₁.K,
-      (V.act f).fil (V.red₁.fil x) = V.red.fil v → (V.act f₀).fil (V.red₁.fil (gr₁.fil x)) = V.red.fil (gr.fil v)
-
 end PeriodBoundJetGap

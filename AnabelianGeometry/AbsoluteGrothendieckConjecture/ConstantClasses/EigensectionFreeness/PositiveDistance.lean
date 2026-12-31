@@ -28,11 +28,6 @@ theorem fr_sep (S : Finset D.K) : (∀ y ∈ S, ∀ a, y ≠ D.β a) → ∃ δ 
   · exact (min_le_right _ _).trans (hδ2 a)
   · exact (min_le_left _ _).trans (hδ1 y' hy' a)
 
-theorem fr_r_mono {n n' : ℕ} (hn : n ≤ n') : D.r n ≤ D.r n' := by
-  unfold PB.r
-  have : (1 : ℝ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_le
-  gcongr
-
 theorem fr_far (S : Finset D.K) (hS : ∀ y ∈ S, ∀ a, y ≠ D.β a) :
     ∃ n0 : ℕ, ∀ n, n0 ≤ n → ∀ y ∈ S, ∀ a, expConvergenceRadius p ≤ ‖y - D.β a‖ * D.r n := by
   obtain ⟨δ, hδ, hδS⟩ := fr_sep D S hS

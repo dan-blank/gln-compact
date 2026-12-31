@@ -8,9 +8,6 @@ variable {p : ℕ} [Fact p.Prime] {m : ℕ}
 
 def levelParameter₂ (n : ℕ) (a : Fin m → ℕ∞) : Fin (m + 1) → ℕ := Fin.cons n fun i => n - (a i).toNat
 
-theorem radius_exponent_le_level (n : ℕ) (a : Fin m → ℕ∞) (i : Fin (m + 1)) : levelParameter₂ n a i ≤ n :=
-  Fin.cases le_rfl (fun _ => Nat.sub_le _ _) i
-
 theorem rd_eq_pow_mul_rd_zero (R : ℝ) (δ : Fin m → ℝ) (n : ℕ) (a : Fin m → ℕ∞) (i : Fin (m + 1)) :
     rd p R δ n a i = (p : ℝ) ^ levelParameter₂ n a i * rd p R δ 0 0 i := by
   refine Fin.cases ?_ (fun i => ?_) i

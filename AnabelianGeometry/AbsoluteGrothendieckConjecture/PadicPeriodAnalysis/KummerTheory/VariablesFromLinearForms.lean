@@ -50,10 +50,6 @@ theorem w_gens_of (C1 : Subfield Cp)
   ⟨w_approx_of_linComb S C1 h0, fun j => w_approx_of_linComb S C1 (h1 j),
     fun l => w_approx_of_linComb S C1 (h2 l)⟩
 
-lemma w_lin_zero' (a : padicRationalSpace p S.h) : S.lin a 0 = S.be a := rfl
-
-lemma w_lin_succ (a : padicRationalSpace p S.h) (l : Fin S.e) : S.lin a l.succ = S.up l a := rfl
-
 lemma w_sum_linForm (α : Fin S.h → Cp) :
     ∑ i, MvPowerSeries.C (α i) * linearFormSeries S (S.lin (Pi.single i 1)) =
       MvPowerSeries.C (∑ i, α i * S.be (Pi.single i 1)) * MvPowerSeries.X 0 +

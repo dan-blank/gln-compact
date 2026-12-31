@@ -72,9 +72,6 @@ def padicAlgClActionEquiv (σ : Cl.F.G) : padicAbsGaloisGroup p :=
       show padicAlgClAction Cl iK σ⁻¹ (padicAlgClAction Cl iK σ a) = a
       rw [← padicAlgClAction_mul, inv_mul_cancel, padicAlgClAction_one])
 
-theorem padicAlgClActionEquiv_apply (σ : Cl.F.G) (a : PadicAlgCl p) :
-    padicAlgClActionEquiv Cl iK σ a = padicAlgClAction Cl iK σ a := rfl
-
 theorem padicAlgClActionEquiv_mem (σ : Cl.F.G) : padicAlgClActionEquiv Cl iK σ ∈ padicInertiaSubgroup p := by
   rintro ⟨x, hx⟩
   show padicAlgClAction Cl iK σ x = x

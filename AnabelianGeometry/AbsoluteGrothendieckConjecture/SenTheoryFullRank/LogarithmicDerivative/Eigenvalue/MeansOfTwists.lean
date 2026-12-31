@@ -57,9 +57,6 @@ theorem dA_weightedTwistMean {L : LeafData S} (Y : leafFunctionData S L) (n : �
     Y.dA n (weightedTwistMean S ζ hζ w z) = weightedTwistMean S ζ hζ w (Y.dA n z) := by
   simp only [weightedTwistMean, map_sum, dA_mono_zero_C_mul, dA_charTwistQuotientHom]
 
-theorem weightedTwistMean_mem {k : ℕ} {z : S.Ainf} (hz : z ∈ S.A k ⊤) : weightedTwistMean S ζ hζ w z ∈ S.A k ⊤ :=
-  Subring.sum_mem _ fun i _ => Subring.mul_mem _ (mono_zero_C_mem_A₂ S k _) (charTwistQuotientHom_mem_A S _ _ hz)
-
 theorem weightedTwistMean_bound (hn : ∀ i v, ‖additiveCharValue (ζ i) v‖ = 1) {B : ℝ} (hB : 0 ≤ B)
     (hw : ∀ i, ‖w i‖ ≤ B) {k : ℕ} {z : S.Ainf} (hz : z ∈ S.A k ⊤) :
     S.snorm (weightedTwistMean S ζ hζ w z) ≤ B * S.snorm z := by

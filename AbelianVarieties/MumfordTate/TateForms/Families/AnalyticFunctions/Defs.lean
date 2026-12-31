@@ -26,7 +26,6 @@ structure IsSz {S : Type} [CommRing S] (Z : ℕ → S → Prop) : Prop where
 def l1 {V : Type} (P : MvPolynomial V ℤ) : ℤ := ∑ μ ∈ P.support, |P.coeff μ|
 def Gro {p : ℕ} [Fact p.Prime] (F : MvPowerSeries (Fin n) ℂ_[p]) : Prop :=
   ∃ (M : ℝ) (C : ℕ), ∀ d, ‖MvPowerSeries.coeff d F‖ ≤ M * (d.degree + 2) ^ C
-def HasIntegralCoeff {p : ℕ} [Fact p.Prime] (F : MvPowerSeries (Fin n) ℂ_[p]) : Prop := ∀ d, ‖MvPowerSeries.coeff d F‖ ≤ 1
 def evS {p : ℕ} [Fact p.Prime] (w : Fin n → ℂ_[p]) (F : MvPowerSeries (Fin n) ℂ_[p]) : ℂ_[p] :=
   ∑' d : Fin n →₀ ℕ, MvPowerSeries.coeff d F * ∏ i, w i ^ d i
 

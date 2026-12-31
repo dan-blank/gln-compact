@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.FrameExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.FrameDescent.InductionStep
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.FrameKeyLemma.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.HahnSeriesInstance.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.HahnSeries.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.HahnSeries.CoefficientField
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WittFrames.AlgebraicClosedness.AbsoluteValueUniqueness
@@ -27,7 +26,6 @@ theorem bestApproximationExistence_holds : BestApproximationExistence := Ultrame
 theorem orthonormal_basis_existence : OrthonormalBasisExistence := UltrametricOrthonormalBases.orthonormalBasisExistence_holds
 theorem frame_mod_p : FrameModP := UltrametricOrthonormalBases.frameModP_holds
 theorem descentModP_holds : DescentModP := De.descentModP_of_bestApproximation bestApproximationExistence_holds orthonormal_basis_existence residueSurjectiveFieldStep_holds automorphismMovesOffFiniteSet_holds
-theorem vertex_kernel_second_step (p : ℕ) [Fact p.Prime] : VertexKernelSecondStep p := IntegralWittVectors.vertexKernelSecondStep_holds₄ p
 theorem finite_dimensionality (p : ℕ) [Fact p.Prime] : FinitenessProperties p := FrobeniusSolutions.finiteDimensionality_holds p
 theorem wittFrameKeyStatement_holds (p : ℕ) [Fact p.Prime] : WittFrameKeyStatement p := FrameKeyLemma.wittFrameKeyStatement_of_finiteDimensionality p (finite_dimensionality p)
 theorem frameOverBigField_holds (p : ℕ) [Fact p.Prime] : FrameOverBigField p := SphericallyCompleteFrames.frameOverBigField_of_frameModP p frame_mod_p
@@ -35,7 +33,5 @@ theorem frameDescent_holds (p : ℕ) [Fact p.Prime] : FrameDescent p := FrameDes
 
 theorem frameExistence_holds₂ (p : ℕ) [Fact p.Prime] : FrameExistence p :=
   FrameExistence₃.as_frame p coefficient_properties hahn_series_field_existence spherically_complete_isAlgClosed extensionStatement_holds₂ (frameOverBigField_holds p) (frameDescent_holds p)
-
-theorem existsCompleteCurveInstance_holds₁₀ (p : ℕ) [Fact p.Prime] : ExistsCompleteCurveInstance p := In.in_of p hahn_series_field_existence spherically_complete_isAlgClosed
 
 end AbsoluteGrothendieck.WittFrames

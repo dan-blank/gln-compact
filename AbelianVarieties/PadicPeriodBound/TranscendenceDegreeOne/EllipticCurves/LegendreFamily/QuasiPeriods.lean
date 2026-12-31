@@ -94,20 +94,6 @@ theorem zeroR {a b : ℝ} (e : s 0 (a * P 0 + b * P 1) = 0) : ∃ m n : ℤ, a =
   have := h.periods_real_independent (a := a - m) (b := b - n) (by push_cast; linear_combination k)
   exact ⟨m, n, by linarith [this.1], by linarith [this.2]⟩
 
-theorem liouville_doubly_periodic {f : ℂ → ℂ} (hf : Differentiable ℂ f) (p : ∀ a z, f (z + P a) = f z) (z w) : f z = f w := by
-  refine hf.apply_eq_apply_of_bounded ?_ z w
-  have c : IsCompact ((fun x : ℝ × ℝ => f (x.1 * P 0 + x.2 * P 1)) '' (Set.Icc 0 1 ×ˢ Set.Icc 0 1)) :=
-    (isCompact_Icc.prod isCompact_Icc).image (hf.continuous.comp (by fun_prop))
-  refine c.isBounded.subset ?_
-  rintro _ ⟨z, rfl⟩
-  obtain ⟨a, b, rfl⟩ := h.periods_span_real z
-  refine ⟨(Int.fract a, Int.fract b), ⟨⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩, Int.fract_nonneg _, (Int.fract_lt_one _).le⟩, ?_⟩
-  have p0 : Function.Periodic f (P 0) := p 0
-  have p1 : Function.Periodic f (P 1) := p 1
-  simp only [Int.fract]
-  rw [← p0.int_mul ⌊a⌋, ← p1.int_mul ⌊b⌋]
-  congr 1; push_cast; ring
-
 theorem ε_rel (a) : h.ε 0 a * h.ε 1 a = h.ε 2 a * h.ε 3 a := by
   have v := fun i => h.isQuasiPeriod_coordinate i a 0
   simp only [zero_add] at v

@@ -1,5 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedGroupsManyCusps.ProjectorKernelDimension.FreeBasis
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.KernelDimensionTorsion
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.KernelFromRows
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.FreeProPGroups.FreeBases
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SecondMoment.WeightRowsDerivative
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SecondMoment.FibreRows
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SecondMoment.TorsionPointStabilizer
 
 namespace AbsoluteGrothendieck.MagnusFoxCusps.ExistsTypeProjector
 
@@ -28,9 +32,6 @@ theorem le_finrank_ker_of_linearIndependent_vecMul {K : Type} [Field K] {R n : �
   rw [Matrix.rank_transpose] at h5
   rw [Module.finrank_fin_fun] at h2 h3
   omega
-
-theorem mul_mul_inv_mul_inv_eq_one_of_commGroup {G : Type} [CommGroup G] (a b : G) : a * b * a⁻¹ * b⁻¹ = 1 := by
-  rw [mul_inv_eq_one, mul_right_comm, mul_inv_cancel, one_mul]
 
 theorem char_last_cusp_eq_one {V : Type} [Group V] {g m : ℕ} (α β : Fin g → V) (x : Fin (m + 1) → V)
     (hrel : rel α β x = 1) (ψ : (⊤ : Subgroup V) →* ℂ_[p]ˣ)

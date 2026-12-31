@@ -34,7 +34,5 @@ def GenusZeroLocalTheoremSplit : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup
     (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (n : ℕ) (α β : Fin 0 → F) (x : Fin n → F),
     MarkedGaloisHypotheses p H0 F ρ α β x → Ext p ρ1 ρ x → HasHodgeTateHomology ρ1 → 3 ≤ n → NoStableNoncuspidalProcyclic p ρ1 x → IsLine1 p ρ1 x
 
-def GenusZeroLocalTheoremGoodSection : Prop := ∀ (X : Ctx p) (A : Arith X), X.g = 0 → 3 ≤ X.n → NoStableNoncuspidalClass p X.ρ X.x → IsLine1 p A.ρ1 X.x
-
 end
 end AbsoluteGrothendieck.L0

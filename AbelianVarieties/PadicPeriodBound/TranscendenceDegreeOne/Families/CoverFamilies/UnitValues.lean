@@ -68,6 +68,4 @@ theorem into_self_of_fixed_by_units {σ : Type} [Fintype σ] {n n' : ℕ → ℕ
     rw [NNReal.coe_one, show (card σ : ℝ) * (n' j * (2 * 1 / (n j + 1))) = 2 * card σ * (n' j / (n j + 1)) by ring]; linarith)))
   rw [move_unit_eq_map_rename, Function.comp_assoc, Equiv.symm_comp_self, Function.comp_id] at this
   exact m ▸ this
-theorem unitValuesStatement_holds : UnitValuesStatement := fun _ _ _ _ _ _ _ _ _ _ _ _ u => into_self_of_fixed_by_units u
-
 end TranscendenceDegreeOne.E

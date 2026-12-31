@@ -22,8 +22,6 @@ theorem autImage_one (X : Subgroup F) : cA 1 X = X := by
   ext y; simp [mem_autImage_iff]
 theorem autImage_inv_autImage (φ : MulAut F) (X : Subgroup F) : cA φ⁻¹ (cA φ X) = X := by
   rw [← autImage_mul, inv_mul_cancel, autImage_one]
-theorem autImage_autImage_inv (φ : MulAut F) (X : Subgroup F) : cA φ (cA φ⁻¹ X) = X := by
-  rw [← autImage_mul, mul_inv_cancel, autImage_one]
 theorem autImage_inj {φ : MulAut F} {X Y : Subgroup F} (h : cA φ X = cA φ Y) : X = Y := by
   rw [← autImage_inv_autImage φ X, h, autImage_inv_autImage]
 theorem autImage_mono (φ : MulAut F) {X Y : Subgroup F} (h : X ≤ Y) : cA φ X ≤ cA φ Y := Subgroup.map_mono h

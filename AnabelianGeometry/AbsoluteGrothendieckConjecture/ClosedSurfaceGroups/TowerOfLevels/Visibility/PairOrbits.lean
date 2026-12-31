@@ -12,11 +12,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
-variable {g : ℕ} (G : GaussField₂ p g)
-
-end
-
-section
 variable {X : Ctx p} {M : Mod X} (z : Pt M)
 def ps_f (w : X.F) : Fin (M.d + 1) → ℂ_[p] := fun j => form (z.c j) (M.ab w)
 
@@ -150,26 +145,6 @@ def ps_can (hC : ClassesOfPoint p) (z : Pt M) (y : Sym M M) (v : X.F) (hy : y.Co
 def isCocycleVector (z : Pt M) (v : X.F) (a : Fin (M.d + 1) → ℂ_[p]) : Prop := ps_Ev X fun τ => ∀ j,
   ps_f z (v⁻¹ * X.ρ τ v) j = chi p ((τ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) * ((τ : padicInertiaSubgroup p) : padicAbsGaloisGroup p) • a j - a j
 
-theorem isCocycleVector_of_transport {z : Pt M} (t : Tr z z) {v : X.F} (h : t.y.u = ps_u v) : isCocycleVector z v t.a := by
-  obtain ⟨H, h1, h2⟩ := t.ha
-  refine ps_ev_mono (ps_ev_of h1) fun τ hτ j => ?_
-  rw [← h2 τ hτ j, h, ps_u_coe]
-  rfl
-
-theorem isCocycleVector_unique {z : Pt M} {v : X.F} {a a' : Fin (M.d + 1) → ℂ_[p]} (h : isCocycleVector z v a) (h' : isCocycleVector z v a') :
-    a = a' := by
-  funext j
-  refine sub_eq_zero.mp (ps_ev_tate (X := X) _ (ps_ev_mono (ps_ev_and h h') fun τ hτ => ?_))
-  have h1 := (hτ.1 j).symm.trans (hτ.2 j)
-  rw [galois_smul_sub_complexPadic]
-  linear_combination h1
-
-theorem isCocycleVector_of_mem (hC : ClassesOfPoint p) (z : Pt M) {v : X.F} (hv : v ∈ M.V) : isCocycleVector z v (ps_f z v) := by
-  refine ps_ev_mono (ps_ev_u hC z v) fun τ hτ j => ?_
-  have h1 := congrFun (ps_f_mul z hv hτ.2) j
-  rw [mul_inv_cancel_left, hτ.1.2 v hv j, Pi.add_apply] at h1
-  linear_combination -h1
-
 def isConjugationMatrix (z : Pt M) (v : X.F) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]) : Prop :=
   ∀ w ∈ M.V, v * w * v⁻¹ ∈ M.V ∧ ps_f z (v * w * v⁻¹) = N.mulVec (ps_f z w)
 
@@ -275,9 +250,6 @@ theorem ps_N_mul {v v' : X.F} (hv : v ∈ W) (hv' : v' ∈ W) : D.N (v * v') = D
 theorem ps_N_mem {v : X.F} (hv : v ∈ W) (hv' : v ∈ M.V) : D.N v = 1 :=
   isConjugationMatrix_unique (ps_D_N D hv) (isConjugationMatrix_one_of_mem z hv')
 
-theorem ps_a_mem {v : X.F} (hv : v ∈ W) (hv' : v ∈ M.V) : D.a v = ps_f z v :=
-  isCocycleVector_unique (ps_D_a D hv) (isCocycleVector_of_mem D.cl z hv')
-
 def ps_G : Subgroup (X.F × RingAut z.G.CC) where
   carrier := {g | g.1 ∈ W ∧ (∀ a, ‖g.2 a‖ = ‖a‖) ∧ (∀ a, g.2 (z.G.io a) = z.G.io a) ∧
     ∀ j, g.2 (z.G.θ j) = ∑ l, z.G.θ l * z.G.io (D.N g.1 l j)}
@@ -328,26 +300,6 @@ def ps_tr (g : ps_G D) : Tr z z where
   a := D.a g.1.1
   ha := D.ha _ g.2.1
 
-theorem ps_tr_map (g : ps_G D) (x : z.G.CC) : (ps_tr D g).map x = ps_mp D g x := by
-  show z.G.io (chi p (D.y g.1.1).σ) * _ = _
-  rw [(D.conj _ g.2.1).1, ps_chi_one, map_one, one_mul]
-  rfl
-
-theorem ps_of_tr (t : Tr z z) {v : X.F} (hv : v ∈ W) (hy : t.y = D.y v) (hN : t.N = D.N v) :
-    ∃ g : ps_G D, g.1.1 = v ∧ (∀ x, g.1.2 x = t.γ x) ∧ ∀ x, ps_mp D g x = t.map x := by
-  have hσ : t.y.σ = 1 := hy ▸ (D.conj v hv).1
-  refine ⟨⟨(v, t.γ), hv, t.γ_norm, fun a => ?_, fun j => ?_⟩, rfl, fun _ => rfl, fun x => ?_⟩
-  · have h := t.mapEmbeddingEqSmul a
-    rw [hσ, galois_one_smul_complexPadic] at h
-    exact h
-  · have h := t.γ_θ j
-    rw [hN] at h
-    exact h
-  · have h : t.a = D.a v := isCocycleVector_unique (isCocycleVector_of_transport t (hy ▸ D.hu v hv)) (ps_D_a D hv)
-    show t.γ (x + ps_Th z.G (D.a v)) = _
-    rw [Tr.map, hσ, ps_chi_one, map_one, one_mul, h]
-    rfl
-
 theorem ps_mp_eqv (g : ps_G D) {x x' : z.G.CC} (h : Eqv z.β x x') : Eqv z.β (ps_mp D g x) (ps_mp D g x') := by
   obtain ⟨b, rfl⟩ := h
   obtain ⟨w, hw, rfl⟩ := (ConjugationOnLattice.isHom_ab_and_surjective M).2 b
@@ -371,37 +323,6 @@ def ps_St (x : z.G.CC) : Subgroup (ps_G D) where
     have h1 := Eta.et_symm z (ps_mp_eqv D g⁻¹ h)
     rw [← Equiv.Perm.mul_apply, ← map_mul, inv_mul_cancel, map_one] at h1
     exact h1
-
-theorem ps_mem_fix (g : ps_G D) (hg : g.1.1 ∈ M.V) :
-    (∀ a ∈ z.G.FF, g.1.2 a = a) ∧ ∀ x, ps_mp D g x = g.1.2 x + z.β (M.ab g.1.1) := by
-  have h4 := g.2.2.2.2
-  have hN := ps_N_mem D g.2.1 hg
-  refine ⟨ps_fix z.G _ g.2.2.1 g.2.2.2.1 fun j => by rw [h4, hN, ps_Th_one], fun x => ?_⟩
-  rw [ps_mp_apply, map_add, ps_Th_map z.G _ _ g.2.2.2.1 h4, hN, Matrix.one_mulVec, ps_a_mem D g.2.1 hg, ps_beta]
-
-theorem ps_mem_one {v : X.F} (hv : v ∈ W) (hv' : v ∈ M.V) : (v, 1) ∈ ps_G D :=
-  ⟨hv, fun _ => rfl, fun _ => rfl, fun j => by
-    rw [ps_N_mem D hv hv', ps_Th_one]
-    rfl⟩
-
-theorem ps_D_ex (hC : ClassesOfPoint p) (hP : TransportsAndPairsExist p) (Q : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p] → Prop)
-    (h : ∀ v ∈ W, ∃ (y : Sym M M) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]),
-      y.Conj v ∧ y.Lat z z N ∧ Q N) : ∃ D : ps_D z W, ∀ v ∈ W, Q (D.N v) := by
-  have h1 : ∀ v ∈ W, ∃ t : Tr z z, t.y.Conj v ∧ t.y.u = ps_u v ∧ Q t.N := by
-    intro v hv
-    obtain ⟨y, N, h1, h2, h3⟩ := h v hv
-    obtain ⟨t, h4, h5⟩ := hP.1 X X M M z z (ps_can hC z y v h1) N h2
-    exact ⟨t, h4 ▸ h1, h4 ▸ rfl, h5 ▸ h3⟩
-  have h2 : ∀ v, ∃ t : Tr z z, v ∈ W → t.y.Conj v ∧ t.y.u = ps_u v ∧ Q t.N := by
-    intro v
-    by_cases hv : v ∈ W
-    · obtain ⟨t, ht⟩ := h1 v hv
-      exact ⟨t, fun _ => ht⟩
-    · obtain ⟨t, -⟩ := h1 1 W.one_mem
-      exact ⟨t, fun h => absurd h hv⟩
-  choose t ht using h2
-  exact ⟨⟨fun v => (t v).y, fun v => (t v).N, fun v => (t v).a, hC, fun v hv => (ht v hv).1,
-    fun v hv => (ht v hv).2.1, fun v _ => (t v).lat, fun v _ => (t v).ha⟩, fun v hv => (ht v hv).2.2⟩
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W80.Ps

@@ -22,10 +22,6 @@ theorem constantActDivisor_apply (H : isConstantExtensionAction ι act) (σ : k'
   conv_lhs => rw [← P_inv' H σ V]
   exact constantActDivisor_constantActPlace H σ D _
 
-theorem deg_constantActDivisor (σ : k' ≃ₐ[k] k') (D : Dv k' M') : deg (constantActDivisor act σ D) = deg D := by
-  unfold deg constantActDivisor
-  exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-
 theorem constantActDivisor_add (σ : k' ≃ₐ[k] k') (D E : Dv k' M') : constantActDivisor act σ (D + E) = constantActDivisor act σ D + constantActDivisor act σ E :=
   Finsupp.mapDomain_add
 
@@ -41,19 +37,6 @@ theorem constantActDivisor_smul (H : isConstantExtensionAction ι act) (σ : k' 
 
 theorem constantActDivisor_single (σ : k' ≃ₐ[k] k') (V : Place k' M') (n : ℤ) :
     constantActDivisor act σ (Finsupp.single V n) = Finsupp.single (constantActPlace act σ V) n := Finsupp.mapDomain_single
-
-theorem constantActDivisor_mul (H : isConstantExtensionAction ι act) (σ τ : k' ≃ₐ[k] k') (D : Dv k' M') :
-    constantActDivisor act (σ * τ) D = constantActDivisor act σ (constantActDivisor act τ D) := by
-  ext V
-  rw [constantActDivisor_apply H, constantActDivisor_apply H, constantActDivisor_apply H, mul_inv_rev, constantActPlace_mul H]
-
-theorem constantActDivisor_one (H : isConstantExtensionAction ι act) (D : Dv k' M') : constantActDivisor act 1 D = D := by
-  ext V
-  rw [constantActDivisor_apply H, inv_one, constantActPlace_one H]
-
-theorem constantActDivisor_mono (H : isConstantExtensionAction ι act) (σ : k' ≃ₐ[k] k') {D E : Dv k' M'} (h : D ≤ E) :
-    constantActDivisor act σ D ≤ constantActDivisor act σ E := fun V => by
-  rw [constantActDivisor_apply H, constantActDivisor_apply H]; exact h _
 
 theorem divisorAction_principalDivisor (H : isConstantExtensionAction ι act) (σ : k' ≃ₐ[k] k') (f : M') : constantActDivisor act σ (dv k' f) = dv k' (act σ f) := by
   ext V

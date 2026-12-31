@@ -106,5 +106,4 @@ theorem u4_holds : U4 := by
   · have := cm (V j) (V l) u o
     rw [v2, v2] at this
     exact congrArg _ ((hW j).2.2 l _ (r ⟨u, m⟩).2 this)
-theorem u4_of (_gs : ProPGrothendieck.HyperbolicCurves.SubPadicGaloisFieldClass) (_sm : ProPGrothendieck.HyperbolicCurves.TrivialCentraliserInfiniteImageUp) (_cf : ProPGrothendieck.HyperbolicCurves.TrivialActionPreservesCusps) : ProPGrothendieck.HyperbolicCurves.U4 := u4_holds
 end ProPGrothendieck.HyperbolicCurves

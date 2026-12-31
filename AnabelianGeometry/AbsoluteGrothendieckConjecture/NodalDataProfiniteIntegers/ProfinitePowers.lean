@@ -84,10 +84,6 @@ theorem eq_pow_of_profinitePow_natCast [T2Space F] {y w : F} {c : ℕ} (h : PwA 
   obtain ⟨e, -, rfl, rfl⟩ := h
   exact profiniteIntHom_natCast e c
 
-theorem eq_one_of_profinitePow_zero {y w : F} (h : PwA y 0 w) : w = 1 := by
-  obtain ⟨e, -, -, rfl⟩ := h
-  exact map_one e
-
 section
 variable [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
 theorem profinitePow_natCast (y : F) (c : ℕ) : PwA y c (y ^ c) := by
@@ -112,11 +108,6 @@ theorem map_profinitePow_eq_pow_residue {P : Type} [Group P] (ψ : F →* P) (h�
   have := profinitePow_iff_isLevelwisePow.1 h ψ.ker m inferInstance (hψ.isOpen_fiber 1) (by rw [MonoidHom.mem_ker, map_pow, hm])
   rwa [MonoidHom.mem_ker, map_mul, map_inv, mul_inv_eq_one, map_pow] at this
 end
-
-theorem ne_one_of_ful_of_pwA {y : F} (hy : ProfinitePowInjective y) {w : F} {u : ProfiniteInt₂} (h : PwA y u w) (hu : u ≠ 0) : w ≠ 1 := by
-  rintro rfl
-  obtain ⟨e, he, h1, h2⟩ := h
-  exact hu (hy _ _ _ ⟨e, he, h1, h2⟩ ⟨e, he, h1, map_one e⟩)
 
 theorem padicPowers_holds₂ : PadicPowers := fun _ _ _ _ _ _ _ y =>
   ⟨fun u => (exists_profinitePow y u).elim fun w h => ⟨w, h, fun _ h' => profinitePow_unique h' h⟩,

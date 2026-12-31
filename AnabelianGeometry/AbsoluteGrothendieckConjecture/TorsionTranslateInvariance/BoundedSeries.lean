@@ -34,10 +34,6 @@ theorem bd_C (a : CC) : Bd r ‖a‖ (PowerSeries.C a) := fun n => by
   · simp [h]
   · simp
 theorem bd_one : Bd r 1 (1 : PowerSeries CC) := by simpa using bd_C (r := r) (1 : CC)
-theorem bd_X (hr : 0 ≤ r) : Bd r r (PowerSeries.X : PowerSeries CC) := fun n => by
-  rw [PowerSeries.coeff_X]; split_ifs with h
-  · simp [h]
-  · simpa using hr
 theorem bd_divX (hr : 0 < r) (h : Bd r c (PowerSeries.X * f)) : Bd r (c / r) f := fun n => by
   have := h (n + 1)
   rw [PowerSeries.coeff_succ_X_mul, pow_succ, ← mul_assoc] at this
@@ -49,15 +45,6 @@ theorem bd_deriv (hr : 0 < r) (h : Bd r c f) : Bd r (c / r) (PowerSeries.derivat
   rw [PowerSeries.coeff_derivative, norm_mul]
   refine mul_le_mul_of_nonneg_right (mul_le_of_le_one_right (norm_nonneg _) ?_) (pow_nonneg hr.le n)
   exact_mod_cast IsUltrametricDist.norm_natCast_le_one CC (n + 1)
-theorem bd_eq_zero (hr : 0 < r) (h : ∀ ε : ℝ, 0 < ε → Bd r ε f) : f = 0 := by
-  ext n
-  have h1 : ‖PowerSeries.coeff n f‖ * r ^ n ≤ 0 := le_of_forall_pos_le_add fun ε hε => by simpa using h ε hε n
-  have h2 := pow_pos hr n
-  have : ‖PowerSeries.coeff n f‖ ≤ 0 := by
-    by_contra hh
-    exact absurd h1 (not_le.mpr (mul_pos (not_le.mp hh) h2))
-  simpa using this
-
 theorem conv_bd (h : Conv r f) : ∃ c : ℝ, 0 < c ∧ Bd r c f := by
   obtain ⟨c, hc⟩ := h.bddAbove_range
   exact ⟨max c 1, by positivity, fun n => (hc ⟨n, rfl⟩).trans (le_max_left _ _)⟩

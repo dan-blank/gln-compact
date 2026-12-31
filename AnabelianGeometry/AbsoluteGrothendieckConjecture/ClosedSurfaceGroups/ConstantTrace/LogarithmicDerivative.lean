@@ -31,38 +31,9 @@ theorem dth_trace_logDeriv_comm {h R : ℕ} (φ ψ : padicRationalSpace p h →+
     Matrix.trace_add, neg_mul, neg_mul, Matrix.trace_neg, Matrix.trace_neg, Matrix.mul_assoc _ V,
     Matrix.mul_assoc _ V, Matrix.trace_mul_comm (V * U.map (auxiliaryDerivationDatum p ψ))]
 
-theorem dth_log_eq_C {h : ℕ} (φ : padicRationalSpace p h →+ ℂ_[p]) (i : Fin h) :
-    auxiliaryDerivationDatum p φ (logOneAddX₂ p i) = C (φ (Pi.single i 1)) := by
-  rw [auxiliaryDerivationDatum, Finset.sum_eq_single i]
-  · exact (congrArg _ (AbsoluteGrothendieck.SenOperatorDepthTwo.Core.invariantDerivation_logOneAddX_self p i)).trans (mul_one _)
-  · exact fun m _ hm => (congrArg _ (AbsoluteGrothendieck.SenOperatorDepthTwo.Core.invariantDerivation_logOneAddX_of_ne p hm)).trans (mul_zero _)
-  · exact fun h => absurd (Finset.mem_univ i) h
-
 variable {d e : ℕ} {act : OpenInertiaAction p (d + 1 + e)} {c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])}
   {up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])} {t : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e)}
   {u : Fin e → padicComplexPowerSeries p (d + 1 + e)}
-
-theorem dth_logCoordinate (hHT : openActionHodgeTateData p d e act c up) (k : Fin (d + 1)) (m : Fin (d + 1 + e)) :
-    auxiliaryDerivationDatum p (c k) (invMatrixLogCoordinate c up m) = if m = Fin.castAdd e k then 1 else 0 := by
-  have h1 := congrFun (congrFun (linearFormMatrixInv_mul_linearFormMatrix hHT) m) (Fin.castAdd e k)
-  rw [Matrix.mul_apply, Matrix.one_apply] at h1
-  simp only [linearFormMatrix_left] at h1
-  simp only [invMatrixLogCoordinate, dth_map_sum, dth_mul_leibniz, dth_C_eq_zero, mul_zero, add_zero, dth_log_eq_C, ← map_mul, ← map_sum, h1]
-  split_ifs <;> simp
-
-theorem dth_t_eq_ite (hHT : openActionHodgeTateData p d e act c up) (hL : isLogHodgeTateDecomposition p d e c up t u) (k j : Fin (d + 1)) :
-    auxiliaryDerivationDatum p (c k) (t j) = if j = k then 1 else 0 := by
-  rw [th_eq_logCoordinate_castAdd₂ hHT hL, dth_logCoordinate hHT]
-  simp only [(Fin.castAdd_injective _ _).eq_iff]
-
-theorem dth_u_eq_zero (hHT : openActionHodgeTateData p d e act c up) (hL : isLogHodgeTateDecomposition p d e c up t u) (k : Fin (d + 1)) (l : Fin e) :
-    auxiliaryDerivationDatum p (c k) (u l) = 0 := by
-  rw [u_eq_logCoordinate_natAdd₂ hHT hL, dth_logCoordinate hHT, if_neg]
-  intro h
-  have := congrArg Fin.val h
-  have := k.2
-  simp only [Fin.val_natAdd, Fin.val_castAdd] at *
-  omega
 
 theorem tr_ev_t (hS : TorsionTranslationRingHom p) (hHT : openActionHodgeTateData p d e act c up) (hL : isLogHodgeTateDecomposition p d e c up t u)
     {ζ : Fin (d + 1 + e) → ℂ_[p]} (hζ : IsPrimePowerTorsionPoint p ζ) (j : Fin (d + 1)) : t j ∈ polydiscFunctionSubring p _ ∧ evZ p ζ (t j) = 0 := by

@@ -85,32 +85,12 @@ theorem FD.aeval (hd : Fil d) {τ : Type} (g : MvPolynomial τ ℤ) (x : τ → 
     ((isFiltration_wittDegreeSubgroup hd).prod m.support (a := fun i => m i * δ) fun i _ => (isFiltration_wittDegreeSubgroup hd).pow (hx i) _))
   rw [zero_add, ← Finset.sum_mul, mul_comm]
   exact Nat.mul_le_mul_left _ (le_totalDegree hm)
-theorem FD.of_gh (hd : Fil d) (h : ∀ i y, (q : R) * y ∈ d i → y ∈ d i) (δ : ℕ) (x : WittVector q R)
-    (hx : ∀ l < w, ghostComponent l x ∈ d (δ * q ^ l)) : FD q w d δ x := by
-  have hp : ∀ i k y, (q : R) ^ k * y ∈ d i → y ∈ d i := fun i k => by
-    induction k with
-    | zero => simp
-    | succ k ih => exact fun y hy => ih y (h _ _ (by rwa [pow_succ', mul_assoc] at hy))
-  intro i
-  induction i using Nat.strong_induction_on with
-  | _ i ih =>
-    intro hi
-    have := hx i hi
-    rw [gh_eq] at this
-    refine hp _ i _ ((add_mem_cancel_left (sum_mem fun j hj => hd.nat ?_ _ _)).1 this)
-    have hj := Finset.mem_range.1 hj
-    have := hd.pow (ih j hj (hj.trans hi)) (q ^ (i - j))
-    rwa [mul_left_comm, ← pow_add, Nat.sub_add_cancel hj.le] at this
 theorem FD.gh (hd : Fil d) {δ : ℕ} {x : WittVector q R} (hx : FD q w d δ x) {l : ℕ} (hl : l < w) : ghostComponent l x ∈ d (δ * q ^ l) := by
   rw [gh_eq]
   refine add_mem (sum_mem fun j hj => hd.nat ?_ _ _) (hd.nat (hx l hl) _ _)
   have hj := Finset.mem_range.1 hj
   have := hd.pow (hx j (hj.trans hl)) (q ^ (l - j))
   rwa [mul_left_comm, ← pow_add, Nat.sub_add_cancel hj.le] at this
-
-theorem vStmt : PartsDef39 q w := fun _ _ =>
-  ⟨fun _ _ => mem_verschiebungIdeal_iff, gh_lift, mem_verschiebungIdeal_of_ghost_eq_zero, fun h => ⟨verschiebungIdeal_mul_le h, natCast_mem_verschiebungIdeal_one h⟩, fun _ _ _ f ε j hf => exists_lift_ghostComponent_mem_span f ε j hf, fun _ hd =>
-    ⟨fun _ _ _ _ hx => ⟨fun hy => ⟨hx.add hd hy, hx.sub hd hy⟩, hx.mul hd⟩, fun _ => FD.aeval hd, FD.of_gh hd⟩⟩
 
 theorem eval_hasseDeriv_eq_coeff_taylor {A τ : Type} [CommRing A] (φ : A →+* S) (x : τ → S) (g : MvPolynomial τ A) (α : τ →₀ ℕ) :
     eval₂ φ x (hd α g) = (eval₂Hom (C.comp φ) (fun i => C (x i) + X i) g : MvPolynomial τ S).coeff α := by

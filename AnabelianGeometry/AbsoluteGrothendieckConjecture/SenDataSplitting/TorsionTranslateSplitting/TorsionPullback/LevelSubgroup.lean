@@ -110,8 +110,4 @@ theorem isOpen_levelSubgroupOfAction
   rw [e2, e1, ← dist_eq_norm]
   exact (Metric.mem_ball.1 (hm i j)).le
 
-theorem mem_congruenceLevelSet_of_mem_levelSubgroup
-    {hA : ∀ (σ : padicInertiaSubgroup p) (a : padicRationalSpace p h), (∀ i, ‖a i‖ ≤ 1) → ∀ i, ‖act σ a i‖ ≤ 1} {n : ℕ}
-    {σ : padicInertiaSubgroup p} (hσ : σ ∈ levelSubgroupOfAction act hA n) : σ ∈ inertiaCongruenceLevelSet p act n := hσ.2
-
 end AbsoluteGrothendieck.W71.TorsionTranslateSplitting

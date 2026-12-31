@@ -92,10 +92,6 @@ theorem ultrametric_norm_sum_lt {E : Type} [SeminormedAddCommGroup E] [IsUltrame
     exact ultrametric_norm_add_lt₂ (h a (Finset.mem_insert_self a s))
       (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-theorem twistedGroupRing_co_single {ι : Type} [AddCommGroup ι] [DecidableEq ι] {A : Type} [CommRing A]
-    (cc : symmetricTwoCocycle ι A) (a k : ι) (x : A) :
-    (twistedGroupRing.single cc a x).co cc k = if k = a then x else 0 := rfl
-
 section TwistedCoefficientSum
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] [CompleteSpace K]
@@ -125,15 +121,6 @@ theorem sum_map_co_mul (hψ : ∀ a b, ψ (D.expTwoCocycle.c a b) = 1) (x y : D.
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.mul_sum]
   exact Fintype.sum_equiv (Equiv.subRight a) _ _ (fun k => rfl)
-
-theorem sum_map_co_single (a : D.ι) (v : D.TwistedTateAmbientAlgebra) :
-    ∑ k : D.ι, ψ ((twistedGroupRing.single D.expTwoCocycle a v).co D.expTwoCocycle k) = ψ v := by
-  rw [Finset.sum_eq_single a]
-  · rw [twistedGroupRing_co_single, if_pos rfl]
-  · intro k _ hk
-    rw [twistedGroupRing_co_single, if_neg hk, map_zero]
-  · intro h
-    exact absurd (Finset.mem_univ a) h
 
 end TwistedCoefficientSum
 
@@ -253,19 +240,6 @@ abbrev familyParameters.FirstTateVariable : P.FamilyTateAlgebra := polyradiusTat
 theorem familyParameters.familyTateAlgebra_norm_C (c : F.Cp) : ‖(polyradiusTateAlgebra₂.C c : P.FamilyTateAlgebra)‖ = ‖c‖ :=
   norm_algebraMap' P.FamilyTateAlgebra c
 
-theorem familyParameters.polyradiusTateAlgebra_pd_X (i j : P.σ) :
-    polyradiusTateAlgebra₂.pd i (polyradiusTateAlgebra₂.X j : P.FamilyTateAlgebra) = if j = i then 1 else 0 := by
-  apply polyradiusTateAlgebra₂.ext
-  rw [polyradiusTateAlgebra₂.val_pd_eq_pderiv, polyradiusTateAlgebra₂.val_X]
-  split_ifs with h
-  · subst h
-    rw [MvPowerSeries.pderiv_X_self, polyradiusTateAlgebra₂.val_one]
-  · rw [MvPowerSeries.pderiv_X_of_ne h, polyradiusTateAlgebra₂.val_zero]
-
-theorem familyParameters.polyradiusTateAlgebra_pd_C_mul (i : P.σ) (c : F.Cp) (g : P.FamilyTateAlgebra) :
-    polyradiusTateAlgebra₂.pd i (polyradiusTateAlgebra₂.C c * g) = polyradiusTateAlgebra₂.C c * polyradiusTateAlgebra₂.pd i g := by
-  rw [polyradiusTateAlgebra₂.partialDeriv_mul₅, polyradiusTateAlgebra₂.partialDeriv_C, zero_mul, zero_add]
-
 def familyParameters.yf (t : padicRationalSpace p (d + f + 1 + (e + e''))) : P.FamilyTateAlgebra :=
   ∑ k : Fin S.g, polyradiusTateAlgebra₂.C (S.lin (P.bS t) k) * polyradiusTateAlgebra₂.X (Sum.inl k) +
   ∑ i : Fin f, polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹ * O.io (Q.nu i t)) * P.FirstTateVariable *
@@ -352,100 +326,6 @@ def familyParameters.β : P.Λ →+ P.FamilyTateAlgebra where
       Finset.sum_add_distrib]
     abel
 
-def familyParameters.DOm : P.FamilyTateAlgebra →+ P.FamilyTateAlgebra :=
-  (AddMonoidHom.mulLeft (polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n))).comp (polyradiusTateAlgebra₂.pd (Sum.inl 0))
-
-theorem familyParameters.familyTateDerivation_y (t : P.Λ) : P.DOm (P.y t) = P.β t := by
-  have h0 : ((p : F.Cp) ^ P.n) ≠ 0 :=
-    pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)
-  have hA : polyradiusTateAlgebra₂.pd (Sum.inl 0) (∑ k : Fin S.g, polyradiusTateAlgebra₂.C (S.lin (P.bS t.1) k) *
-      (polyradiusTateAlgebra₂.X (Sum.inl k) : P.FamilyTateAlgebra)) = polyradiusTateAlgebra₂.C (S.be (P.bS t.1)) := by
-    rw [map_sum, Finset.sum_eq_single 0]
-    · rw [P.polyradiusTateAlgebra_pd_C_mul, P.polyradiusTateAlgebra_pd_X, if_pos rfl, mul_one]
-      simp only [W4Base.lin, Fin.cons_zero]
-    · intro k _ hk
-      rw [P.polyradiusTateAlgebra_pd_C_mul, P.polyradiusTateAlgebra_pd_X, if_neg (fun h => hk (Sum.inl_injective h)), mul_zero]
-    · intro h
-      exact absurd (Finset.mem_univ 0) h
-  have hB : polyradiusTateAlgebra₂.pd (Sum.inl 0) (∑ i : Fin f,
-      polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹ * O.io (Q.nu i t.1)) * P.FirstTateVariable *
-        (polyradiusTateAlgebra₂.X (Sum.inr (Sum.inl i)) : P.FamilyTateAlgebra)) =
-      ∑ i : Fin f, polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹ * O.io (Q.nu i t.1)) *
-        (polyradiusTateAlgebra₂.X (Sum.inr (Sum.inl i)) : P.FamilyTateAlgebra) := by
-    rw [map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_assoc, P.polyradiusTateAlgebra_pd_C_mul, polyradiusTateAlgebra₂.partialDeriv_mul₅, P.polyradiusTateAlgebra_pd_X (Sum.inl 0) (Sum.inl 0),
-      P.polyradiusTateAlgebra_pd_X, if_pos rfl, if_neg Sum.inr_ne_inl, one_mul, mul_zero, add_zero]
-  have hC : polyradiusTateAlgebra₂.pd (Sum.inl 0) (∑ l : Fin e'', polyradiusTateAlgebra₂.C (O.io (Q.upp l t.1)) *
-      (polyradiusTateAlgebra₂.X (Sum.inr (Sum.inr l)) : P.FamilyTateAlgebra)) = 0 := by
-    rw [map_sum]
-    refine Finset.sum_eq_zero fun l _ => ?_
-    rw [P.polyradiusTateAlgebra_pd_C_mul, P.polyradiusTateAlgebra_pd_X, if_neg Sum.inr_ne_inl, mul_zero]
-  change polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) (P.yf t.1) = _
-  unfold familyParameters.yf
-  rw [map_add, map_add, hA, hB, hC, add_zero, mul_add, Finset.mul_sum]
-  change _ = polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n * S.be (P.bS t.1)) +
-    ∑ i : Fin f, polyradiusTateAlgebra₂.C (O.io (Q.nu i t.1)) * polyradiusTateAlgebra₂.X (Sum.inr (Sum.inl i))
-  rw [map_mul]
-  congr 1
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← mul_assoc, ← map_mul, ← mul_assoc, mul_inv_cancel₀ h0, one_mul]
-
-theorem familyParameters.familyTateDerivation_mul (x y : P.FamilyTateAlgebra) : P.DOm (x * y) = P.DOm x * y + x * P.DOm y := by
-  change polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) (x * y) =
-    polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) x * y +
-      x * (polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) y)
-  rw [polyradiusTateAlgebra₂.partialDeriv_mul₅]
-  ring
-
-theorem familyParameters.familyTateDerivation_smul (c : F.Cp) (x : P.FamilyTateAlgebra) : P.DOm (c • x) = c • P.DOm x := by
-  rw [Algebra.smul_def, Algebra.smul_def, polyradiusTateAlgebra₂.algebraMap_eq]
-  change polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) (polyradiusTateAlgebra₂.C c * x) =
-    polyradiusTateAlgebra₂.C c * (polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) x)
-  rw [P.polyradiusTateAlgebra_pd_C_mul, mul_left_comm]
-
-theorem familyParameters.norm_familyTateDerivation_le (x : P.FamilyTateAlgebra) : ‖P.DOm x‖ ≤ ((p : ℝ) ^ P.n)⁻¹ / ‖S.vr‖ * ‖x‖ := by
-  change ‖polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) x‖ ≤ _
-  have hr : P.r (Sum.inl 0) = ‖S.vr‖ := by
-    simp only [familyParameters.r, Sum.elim_inl, W4Base.rad, Fin.cons_zero]
-  have hpn : ‖(polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) : P.FamilyTateAlgebra)‖ = ((p : ℝ) ^ P.n)⁻¹ := by
-    rw [P.familyTateAlgebra_norm_C, norm_pow, S.norm_p, inv_pow]
-  calc _ ≤ ‖(polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) : P.FamilyTateAlgebra)‖ * ‖polyradiusTateAlgebra₂.pd (Sum.inl 0) x‖ :=
-        norm_mul_le _ _
-    _ ≤ ((p : ℝ) ^ P.n)⁻¹ * (‖x‖ / P.r (Sum.inl 0)) := by
-        rw [hpn]
-        exact mul_le_mul_of_nonneg_left (polyradiusTateAlgebra₂.norm_pd_le _ x)
-          (inv_nonneg.mpr (pow_nonneg (Nat.cast_nonneg p) _))
-    _ = _ := by
-        rw [hr]
-        ring
-
-theorem familyParameters.familyTateDerivation_C (c : F.Cp) : P.DOm (polyradiusTateAlgebra₂.C c) = 0 := by
-  change polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0) (polyradiusTateAlgebra₂.C c : P.FamilyTateAlgebra) = 0
-  rw [polyradiusTateAlgebra₂.partialDeriv_C, mul_zero]
-
-def familyParameters.dX : P.X →+ P.X := P.D.der P.DOm P.β
-
-theorem familyParameters.familyRingDerivation_mul (x y : P.X) : P.dX (x * y) = P.dX x * y + x * P.dX y := by
-  exact P.D.der_mul P.DOm P.familyTateDerivation_mul P.familyTateDerivation_smul _ P.norm_familyTateDerivation_le P.β P.familyTateDerivation_y x y
-
-theorem familyParameters.dX_algebraMap (c : F.Cp) : P.dX (algebraMap F.Cp P.X c) = 0 := by
-  exact P.D.der_alg P.DOm P.β (fun c => P.familyTateDerivation_C c) c
-
-def familyParameters.sX : P.X := twistedGroupRing.incl P.D.expTwoCocycle (polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹) * P.FirstTateVariable)
-
-theorem familyParameters.dX_sX_eq_one : P.dX P.sX = 1 := by
-  have h0 : ((p : F.Cp) ^ P.n) ≠ 0 :=
-    pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)
-  have hD : P.DOm (polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹) * P.FirstTateVariable) = 1 := by
-    change polyradiusTateAlgebra₂.C ((p : F.Cp) ^ P.n) * polyradiusTateAlgebra₂.pd (Sum.inl 0)
-      (polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹) * polyradiusTateAlgebra₂.X (Sum.inl 0) : P.FamilyTateAlgebra) = 1
-    rw [P.polyradiusTateAlgebra_pd_C_mul, P.polyradiusTateAlgebra_pd_X, if_pos rfl, mul_one, ← map_mul, mul_inv_cancel₀ h0, map_one]
-  have hβ0 : P.β (P.D.rep 0) = 0 := (congrArg P.β P.D.rep_zero).trans (map_zero P.β)
-  exact (twistedGroupRing.der_incl P.D.expTwoCocycle P.DOm (fun a => P.β (P.D.rep a)) hβ0
-    (polyradiusTateAlgebra₂.C (((p : F.Cp) ^ P.n)⁻¹) * P.FirstTateVariable)).trans
-    ((congrArg (twistedGroupRing.incl P.D.expTwoCocycle) hD).trans (map_one _))
-
 theorem base_rad_pos {Cp : Type} [NontriviallyNormedField Cp] [IsUltrametricDist Cp] [CompleteSpace Cp]
     [IsAlgClosed Cp] [CharZero Cp] {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (S : W4Base p Cp G) : ∀ i, 0 < S.rad i := by
@@ -519,16 +399,6 @@ def familyParameters.sec : P.X →+* MvPowerSeries (Fin f) F.Cp where
   map_mul' := P.zeroSectionFun_mul
   map_zero' := P.zeroSectionFun_zero
   map_add' := P.zeroSectionFun_add
-
-theorem familyParameters.sec_mem (x : P.X) : P.sec x ∈ tateAlgebraEqualRadius F.Cp f P.η := by
-  exact Subring.sum_mem _ fun a _ => (P.kε (x.co P.D.expTwoCocycle a)).restricted
-
-theorem familyParameters.sec_u (t : P.Λ) : P.sec (P.D.u t) = 1 := by
-  have hk : QuotientAddGroup.mk' P.ExpLatticePreimage (t - P.rep (P.D.pr t)) = 0 := pr_sub_rep_pr_eq_zero P.D t
-  have h2 : (polyradiusTateAlgebra₂.valHom.comp P.kε) (tateAlgebrasDef1 (K := F.Cp) (P.y (t - P.rep (P.D.pr t)))) = 1 := by
-    rw [RingHom.comp_apply, P.kEpsilon_bexp_of_mk_eq_zero _ hk, map_one]
-  rw [← h2]
-  exact sum_map_co_single P.D (polyradiusTateAlgebra₂.valHom.comp P.kε) (P.D.pr t) _
 
 end
 

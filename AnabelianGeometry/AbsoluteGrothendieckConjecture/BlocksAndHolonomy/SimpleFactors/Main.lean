@@ -6,9 +6,6 @@ noncomputable section
 variable {k K V : Type} [Field k] [Field K] [Algebra k K] [AddCommGroup V] [Module K V] [Module k V]
   [IsScalarTower k K V] {E : k → k} {EK : K → K} {Θ : V → V}
 
-theorem mem_scaledSubmodule {s : K} {U : Submodule k V} {v : V} : v ∈ sm s U ↔ ∃ u ∈ U, s • u = v := Iff.rfl
-theorem mem_cap_iff₂ {La : Submodule k V} {W : Submodule K V} {v : V} : v ∈ cap La W ↔ v ∈ La ∧ v ∈ W := Iff.rfl
-
 theorem leib_restrictScalars (h : ∀ a, EK (algebraMap k K a) = algebraMap k K (E a)) (hL : Leib EK Θ) : Leib E Θ :=
   ⟨hL.1, fun a v => by rw [← algebraMap_smul K a v, hL.2, h, algebraMap_smul, algebraMap_smul]⟩
 

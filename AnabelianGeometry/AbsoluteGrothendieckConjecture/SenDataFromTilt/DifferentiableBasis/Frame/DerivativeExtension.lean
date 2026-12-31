@@ -286,10 +286,6 @@ theorem frameUniformDerivative_of_three_le (hp3 : 3 ≤ p) : frameUniformDerivat
     exact (frameCombinationAddHom_le g hgb j i _).trans hmσ
 
 
-theorem frameUniformDerivative_of_pow_of_log (hp3 : 3 ≤ p) (_hPow : matrixPadicPowProps p) (_hLog : padicIntPowLogProps p) :
-    frameUniformDerivative p :=
-  frameUniformDerivative_of_three_le hp3
-
 end
 
 end AbsoluteGrothendieck.SenDataFromTilt.Claim

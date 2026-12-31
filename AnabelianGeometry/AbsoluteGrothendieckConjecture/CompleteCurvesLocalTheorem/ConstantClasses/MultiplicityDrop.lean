@@ -6,9 +6,6 @@ open AbsoluteGrothendieck.L0 (KK Eqv Tors Hol val es form chi onZ onS IsEig dd T
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem point_beta_add₃ {X : Ctx p} {M : Mod X} (z : Pt M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
-  simp only [Pt.β, form, Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib, mul_add]
-
 theorem point_beta_neg₃ {X : Ctx p} {M : Mod X} (z : Pt M) (a : M.B) : z.β (-a) = -z.β a := by
   simp only [Pt.β, form, Pi.neg_apply, map_neg, neg_mul, Finset.sum_neg_distrib, mul_neg]
 

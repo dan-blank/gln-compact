@@ -27,31 +27,5 @@ def FullTowerIsCurveTower : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p))
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)) (s : ℤ → ℕ), Hyp p ρ a b s →
     NoNeg p ρ → (∀ V : Subgroup F, IsOpen (V : Set F) → DemushkinQuotientIsSurfaceGroupFormNonzero p ρ V) → ∀ k : ℤ, k < 0 → s k = 0
 
-def WeightDetermination : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)) (s : ℤ → ℕ), Hyp p ρ a b s →
-    AugmentationJetsHodgeTate p ρ → OnlyWeightsZeroOne p ρ
-
-def QuotientByCuspInertia : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    GaloisEigenclassElements p ρ ⊆ Cusp x → AugmentationJetsHodgeTate p ρ → OnlyWeightsZeroOne p ρ
-
-def MarkedExtensionHasNodalDatum : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    AugmentationJetsHodgeTate p ρ → OnlyWeightsZeroOne p ρ
-
-def CurveGroupOfHodgeTateJets : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F]
-    (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (g n : ℕ) (α β : Fin g → F) (x : Fin n → F) (c0 : Fin n),
-    MarkedGaloisHypotheses p H0 F ρ α β x → AugmentationJetsHodgeTate p ρ → L0.Ext p ρ1 ρ x → MagnusFoxCusps.AtCusp p ρ (x c0) → 2 ≤ n → L0.NoStableNoncuspidalProcyclic p ρ1 x →
-    L1.IsCurve1 p ρ1 x g
-
-def WeightConditionOfSenWeights : Prop := WeightDetermination p → WeightsZeroAndOne p
-def CappingOfWeightCondition : Prop := WeightDetermination p → QuotientByCuspInertia p
-def AllMarkedOfWeightCondition : Prop := WeightDetermination p → MarkedExtensionHasNodalDatum p
-def CurveGroupOfWeightCondition : Prop := WeightDetermination p → CurveGroupOfHodgeTateJets p
-
 end
 end AbsoluteGrothendieck.UniformWeights

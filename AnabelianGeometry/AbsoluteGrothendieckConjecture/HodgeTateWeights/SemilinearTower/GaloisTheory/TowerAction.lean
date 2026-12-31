@@ -55,12 +55,8 @@ theorem exists_isOpen_subgroup_towerAction_apply_eq (z : T.KK) : ∃ N : Subgrou
   · simp only [SemidirectProduct.right_inl, OneMemClass.coe_one]
     exact U.one_mem
 
-theorem mem_tower_fixed_field_iff {V : Subgroup X.F} {z : T.KK} : z ∈ T.M V ↔ ∀ d ∈ T.D ⊓ V, T.a d z = z := Iff.rfl
-
 theorem tower_fixed_field_antitone {V V' : Subgroup X.F} (h : V' ≤ V) {z : T.KK} (hz : z ∈ T.M V) : z ∈ T.M V' :=
   fun d hd => hz d ⟨hd.1, h hd.2⟩
-
-theorem isClosed_tower_D : IsClosed (T.D : Set X.F) := T.D_closed
 
 end
 end AbsoluteGrothendieck.CurveHodgeTateWeights.R.TowerGaloisTheory

@@ -31,9 +31,6 @@ def restrictActionToStableSubgroup (U : Subgroup T) (ρ : G →* MulAut T) (h : 
     show ρ (g * g') (u : T) = ρ g (ρ g' u)
     rw [map_mul, MulAut.mul_apply]
 
-theorem restrictActionToStableSubgroup_apply (U : Subgroup T) (ρ : G →* MulAut T) (h : ∀ g, ∀ u ∈ U, ρ g u ∈ U) (g : G) (u : U) :
-    ((restrictActionToStableSubgroup U ρ h g u : U) : T) = ρ g u := rfl
-
 theorem map_mulAut_eq_of_stable (N : Subgroup T) (ρ : G →* MulAut T) (h : ∀ g, ∀ z ∈ N, ρ g z ∈ N) (g : G) :
     N.map ((ρ g : T ≃* T) : T →* T) = N := by
   apply le_antisymm

@@ -51,18 +51,6 @@ def WeakStatement : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup 
     (α β : Fin g → π.ker) (x : Fin n → π.ker) (U : Subgroup π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π →
     1 ≤ n → 3 ≤ 2 * g + n → PreAll α β x →
     MkAll p π x → IsOpenNormalInExtension p π U → HypW p π x U → QuotientIsMarkedExtension p π x U
-def LocalTheoremMarkedQuotient : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π →
-    1 ≤ n → 3 ≤ 2 * g + n → PreAll α β x →
-    MkAll p π x → (∀ N : Subgroup π.ker, IsOpen (N : Set π.ker) → ∃ U ≤ N, IsOpenNormalInExtension p π U ∧ QuotientIsMarkedExtension p π x U) →
-    IsQuotE p π.ker.subtype π x g False
-def LocalTheoremAlgebraicForm : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π →
-    1 ≤ n → 3 ≤ 2 * g + n → PreAll α β x →
-    MkAll p π x → (∀ N : Subgroup π.ker, IsOpen (N : Set π.ker) → ∃ U ≤ N, IsOpenNormalInExtension p π U ∧ HypW p π x U) →
-    IsQuotE p π.ker.subtype π x g False
 def IsGaloisGroupUnramifiedOutside : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
     (α β : Fin g → π.ker) (x : Fin n → π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π →

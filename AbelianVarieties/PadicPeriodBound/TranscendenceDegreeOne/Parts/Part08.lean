@@ -168,6 +168,4 @@ theorem cx_of (hB : FamilyBlocksStatement) : TameFramesAlongScalesExist := by
     pQ.mono fun v w => w.mono fun j w => w.2 (Finset.mem_filter.1 (Finset.mem_subtype.1 w.1)).2,
     (hm.and (τT.eventually_ge_atTop l)).mono fun j w => w.1.1.trans (Nat.mul_le_mul_left _ w.2), fun j => ⟨ν0 j, tp j, tp' j⟩⟩
 theorem parts_lemma71 : TameFramesAlongScalesExist := cx_of family_blocks_holds
-theorem cx_all : TameFramesAlongScalesExist ∧ ScaleDataExist := ⟨parts_lemma71, parts_lemma85⟩
-
 end TranscendenceDegreeOne.E

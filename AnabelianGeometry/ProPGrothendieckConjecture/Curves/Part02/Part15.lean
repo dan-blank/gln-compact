@@ -94,11 +94,6 @@ theorem c7H.d0 {a : F} (m : a ∈ A) (m' : a ∈ L) : v (D a / D u) ≤ v a := b
   rw [norm_mul, PadicComplex.norm_extends, PadicComplex.norm_extends] at this
   exact (d1.symm.trans this).trans_le ((mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one _ _)).trans (c1.2 ⟨_, rfl⟩))
 include na
-theorem c7H.d1 {a : F} (m : a ∈ L) : v (D a / D u) ≤ v a := by
-  obtain ⟨β, b1, b2, b3, b4⟩ := h.fr a m
-  have := abv_sub_le_of_le_of_le na ((h.d0 b4 (mul_mem b2 m)).trans_eq (by rw [map_mul, b3, one_mul])) (b := a * (D β / D u)) (by
-    rw [map_mul]; exact mul_le_of_le_one_right (v.nonneg _) ((h.d0 b1 b2).trans_eq b3))
-  rwa [D.leibniz, smul_eq_mul, smul_eq_mul, add_div, mul_div_assoc a, add_sub_cancel_right, mul_div_assoc, map_mul, b3, one_mul] at this
 theorem c7H.ph : ∃ φ : ↥(A ⊓ L.toSubring ⊓ integralElementsSubring₂ na) →+* integralSeriesOverFiniteExtensions p, ∀ a, integralSeriesGaussNorm p (φ a) = v a ∧ (∀ z, Z z → ∀ o : ‖z u - 1‖ < 1, integralSeriesEval o (φ a) = z a) ∧ ∃ a', a'.1 = D a / D u ∧ φ a' = integralSeriesDerivation p (φ a) := by
   choose c c1 c2 c3 using fun a : ↥(A ⊓ L.toSubring ⊓ integralElementsSubring₂ na) => h.se a a.2.1.1 a.2.1.2
   let φ : ↥(A ⊓ L.toSubring ⊓ integralElementsSubring₂ na) → integralSeriesOverFiniteExtensions p := fun a => ⟨.mk (c a), ⟨_, c1 a, fun n => by rw [coeff_mk]; exact subset_adjoin _ _ ⟨n, rfl⟩⟩, fun n => by rw [coeff_mk]; exact ((c2 a).2 ⟨n, rfl⟩).trans a.2.2⟩
@@ -205,49 +200,4 @@ theorem c7H.nf {ζ : Qb p} (hz : IsPrimitiveRoot ζ p) {y g₀ G₀ g₁ G₁ : 
 end
 variable {Y : ClosedProPSurfaceGroup p} {T : BranchedGaloisCover (Qb p) Y.Q} {v : AbsoluteValue T.KK ℝ} {O : Subgroup Y.Q} {P : ValuationSubring T.KK → Prop} {t : T.KK} (h : mxH T v O P t)
 include h
-theorem exists_mul_mem_regularAtPlacesSubring₂ (M : Submonoid T.KK) (le : ∀ a ∈ M, a ∈ regularAtPlacesSubring P) (e : T.KK) (k : ∀ V, P V → e ∉ V → ∃ a ∈ M, V.valuation a < 1) : ∃ a ∈ M, a * e ∈ regularAtPlacesSubring P := by
-  classical
-  by_cases e0 : e = 0
-  · exact ⟨1, one_mem _, by simp [e0]⟩
-  have l1 : ∀ V, P V → ∃ a ∈ M, a * e ∈ V := fun V m => by
-    by_cases o : e ∈ V
-    · exact ⟨1, one_mem _, by simpa⟩
-    obtain ⟨a, a1, a2⟩ := k V m o
-    obtain ⟨c, c1, c2⟩ := h.t2 m
-    obtain ⟨n, hn⟩ := h.dv m c2 e0
-    have t0 : V.valuation (t - algebraMap _ _ c) ≠ 0 := (map_ne_zero _).2 (v.ne_zero_iff.1 (h.t1 c c1 ▸ one_ne_zero))
-    refine ⟨_, pow_mem a1 n.natAbs, (V.valuation_le_one_iff _).1 ?_⟩
-    rw [map_mul, map_pow, hn]
-    refine (mul_le_mul_left (pow_le_pow_left' (h.ur m c2 a a2) _) _).trans ?_
-    rw [← zpow_natCast, ← zpow_add₀ t0]
-    exact zpow_le_one₀ (zero_lt_iff.2 t0) c2.le (by omega)
-  have l2 : ∀ c : Qb p, ∃ a ∈ M, ∀ V, P V → mxE V t c → a * e ∈ V := fun c => by
-    by_cases o : ∃ V, P V ∧ mxE V t c
-    swap
-    · exact ⟨1, one_mem _, fun V a b => absurd ⟨V, a, b⟩ o⟩
-    obtain ⟨U, m, o⟩ := o
-    have q : ∀ d, ∀ a ∈ M, T.af d a ∈ U := fun d a n => let ⟨V, b, c⟩ := h.mv m d; (c a).2 (le a n V b)
-    obtain ⟨a, a1, a2⟩ := isCompact_univ.induction_on (p := fun s : Set Y.Q => ∃ a ∈ M, ∀ d ∈ s, T.af d (a * e) ∈ U) ⟨1, one_mem _, by simp⟩ (fun _ _ i ⟨a, b, c⟩ => ⟨a, b, fun d n => c d (i n)⟩)
-      (fun _ _ ⟨a, b, c⟩ ⟨a', b', c'⟩ => ⟨a * a', mul_mem b b', fun d n => n.elim (fun n => by rw [mul_right_comm, map_mul]; exact mul_mem (c d n) (q d _ b'))
-        fun n => by rw [mul_assoc, map_mul]; exact mul_mem (q d _ b) (c' d n)⟩) fun d _ => by
-      obtain ⟨V, b, c⟩ := h.mv m d
-      obtain ⟨a, a1, a2⟩ := l1 V b
-      refine ⟨_, mem_nhdsWithin_of_mem_nhds (((T.lin.2 (a * e)).preimage (continuous_const_mul d⁻¹)).mem_nhds (by simp)), a, a1, fun d' n => ?_⟩
-      rw [← mul_inv_cancel_left d d', map_mul T.af, RingAut.mul_apply, show T.af (d⁻¹ * d') (a * e) = a * e from n]
-      exact (c _).2 a2
-    exact ⟨a, a1, fun V b c => let ⟨d, k⟩ := h.cj m b o c; (k _).1 (a2 d trivial)⟩
-  choose a a1 a2 using l2
-  refine ⟨∏ c ∈ (h.fn e0).toFinset, a c, prod_mem fun c _ => a1 c, fun V m => ?_⟩
-  obtain ⟨c, -, c2⟩ := h.t2 m
-  by_cases o : V.valuation e = 1
-  · exact mul_mem (prod_mem fun c _ => le _ (a1 c) V m) ((V.valuation_le_one_iff _).1 o.le)
-  · rw [← prod_erase_mul _ _ ((h.fn e0).mem_toFinset.2 ⟨V, m, c2, o⟩), mul_assoc]
-    exact mul_mem (prod_mem fun c _ => le _ (a1 c) V m) (a2 c V m c2)
-theorem exists_invariant_mul_mem_regularAtPlacesSubring₂ (e : T.KK) : ∃ β ∈ regularAtPlacesSubring P, (∀ d, T.af d β = β) ∧ v β = 1 ∧ β * e ∈ regularAtPlacesSubring P := by
-  obtain ⟨β, ⟨a, b, c⟩, d⟩ := exists_mul_mem_regularAtPlacesSubring₂ h ⟨⟨{β | β ∈ regularAtPlacesSubring P ∧ (∀ d, T.af d β = β) ∧ v β = 1}, fun a b => ⟨mul_mem a.1 b.1, fun d => by rw [map_mul, a.2.1, b.2.1], by rw [map_mul, a.2.2, b.2.2, mul_one]⟩⟩,
-    one_mem _, fun d => map_one _, map_one _⟩ (fun a m => m.1) e fun V m _ => by
-      obtain ⟨c, c1, c2⟩ := h.t2 m
-      refine ⟨_, ⟨fun U n => sub_mem ?_ (SurfaceActionLimitTower.A.place_algebraMap_mem (h.pl n) c), fun d => by rw [map_sub, h.tM, T.lin.1], h.t1 c c1⟩, c2⟩
-      exact (h.t2 n).elim fun _ k => SurfaceActionLimitTower.A.mem_place_of_valuation_sub_lt_one₃ (h.pl n) k.2
-  exact ⟨β, a, b, c, d⟩
 end ProPGrothendieck.CurveTowers.C

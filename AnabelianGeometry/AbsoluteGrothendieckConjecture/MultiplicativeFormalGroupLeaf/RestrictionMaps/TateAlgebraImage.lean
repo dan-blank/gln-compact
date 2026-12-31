@@ -189,12 +189,6 @@ theorem levelRestriction_mem (hp3 : 3 ≤ p) (n : ℕ) (x : (rankOneBase P).Ainf
     exact (levelRestriction_mono_tate P hp3 n a ha f hf).1
   exact h hx
 
-theorem levelRestriction_gauss_mono (hp3 : 3 ≤ p) (n : ℕ) (a : padicRationalSpace p (rankOneBase P).h)
-    (ha : a ∈ (rankOneBase P).lat n) (f : (rankOneBase P).PS) (hf : f ∈ (rankOneBase P).PolydiscTateAlgebra ⊤) :
-    polyradiusGaussNorm (fun _ : Fin 1 => levelRadius p n) (levelRestriction P n ((rankOneBase P).mono a f)) ≤
-      (rankOneBase P).gauss f :=
-  (levelRestriction_mono_tate P hp3 n a ha f hf).2
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps

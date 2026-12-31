@@ -28,8 +28,6 @@ def cubicLeadingForm (α β : Fin g → V) : (F → ℂ_[p]) →ₗ[ℂ_[p]] (Fi
 theorem cubicLeadingForm_apply (f : F → ℂ_[p]) (r s t : Fin g × Bool) :
     cubicLeadingForm α β f r s t = dif [gn α β r, gn α β s, gn α β t] f := rfl
 
-theorem intersectionFormOnCoords_restrict (φ ψ : V → ℂ_[p]) : intersectionFormOnCoords (of_res α β φ) (of_res α β ψ) = om p α β φ ψ := rfl
-
 theorem of_tri (hV : IsOpenNormalOverN V) {f : F → ℂ_[p]} (hf : f ∈ quotientFunctionsDegreeLT p V 4) (u v : V) :
     (fun w : V => dif [(w : F), u, v] f) ∈ HomsKillingCusps p V ∧ (fun w : V => dif [(u : F), w, v] f) ∈ HomsKillingCusps p V ∧
       (fun w : V => dif [(u : F), v, w] f) ∈ HomsKillingCusps p V := by

@@ -35,8 +35,6 @@ def degreeZeroMonomialHom : S.PolydiscTateAlgebra ⊤ →+* S.Ainf where
     unfold W4Base.mono
     rw [AddMonoidAlgebra.single_add, map_add]
 
-theorem degreeZeroMonomialHom_apply (f : S.PolydiscTateAlgebra ⊤) : degreeZeroMonomialHom S f = S.mono 0 (f : S.PS) := rfl
-
 theorem mono_zero_right₂ (a : padicRationalSpace p S.h) : S.mono a 0 = 0 := by
   unfold W4Base.mono
   rw [AddMonoidAlgebra.single_zero, map_zero]

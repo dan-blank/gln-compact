@@ -203,10 +203,6 @@ theorem hom_uniq_of (h : Std Φ K l) (hφ : ∀ f, ‖φ f‖ ≤ 1) (free : ∀
   obtain rfl := free σ hσ fun f => e f ▸ near f
   exact RingHom.ext e
 omit h in
-theorem hom_uniq [Φ.InvertsTwo] (h : Std Φ K l) (hφ : ∀ f, ‖φ f‖ ≤ 1) (ψ : X.S →+* ℂ_[p]) (near : ∀ f, ‖ψ f - φ f‖ < 1)
-    (hc : ∀ c hc, ψ ⟨cst Φ c, hc⟩ = φ ⟨_, hc⟩) (hy : ∀ i, ψ (X.y i) = φ (X.y i)) : ψ = φ :=
-  X.hom_uniq_of φ h hφ (X.sep_res φ hφ) ψ near hc hy
-omit h in
 theorem analyticFunctions_lemma1₂ (h : Std Φ K l) (hφ : ∀ f, ‖φ f‖ ≤ 1) {u v : Fin n → ℂ_[p]} (hu : ∀ i, ‖u i‖ < 1) (hv : ∀ i, ‖v i‖ < 1) (ψ : X.S →+* ℂ_[p])
     (e : ∀ f, ψ f = evS u (X.tay h.fam φ f)) (f) : evS v (X.tay h.fam ψ f) = evS (v + u) (X.tay h.fam φ f) := by
   let A (x : (Fin n →₀ ℕ) × (Fin n →₀ ℕ)) : ℂ_[p] :=

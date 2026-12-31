@@ -42,13 +42,8 @@ theorem bas_ev_spec (hf : f ∈ V) : V.valuation (f - X.c (X.ev V f)) < 1 := by
   rw [h.1] at h; exact h.2
 theorem bas_ev_c (a : Qb p) : X.ev V (X.c a) = a := ((ev p X hp).1 V hV).2.1 a
 theorem bas_ev_zero : X.ev V 0 = 0 := by simpa using bas_ev_c ev hp hV 0
-theorem bas_ev_one : X.ev V 1 = 1 := by simpa using bas_ev_c ev hp hV 1
 theorem bas_ev_add (hf : f ∈ V) (hg : g ∈ V) : X.ev V (f + g) = X.ev V f + X.ev V g := by
   have h := map_add (bas_e ev hp hV) ⟨f, hf⟩ ⟨g, hg⟩
-  simp only [bas_e_apply] at h
-  exact h
-theorem bas_ev_sub (hf : f ∈ V) (hg : g ∈ V) : X.ev V (f - g) = X.ev V f - X.ev V g := by
-  have h := map_sub (bas_e ev hp hV) ⟨f, hf⟩ ⟨g, hg⟩
   simp only [bas_e_apply] at h
   exact h
 theorem bas_ev_neg (hf : f ∈ V) : X.ev V (-f) = -X.ev V f := by
@@ -72,22 +67,6 @@ theorem bas_ev_sum {ι : Type*} (s : Finset ι) {u : ι → X.Ω} (hu : ∀ i �
   | insert a s ha ih =>
     have hs : ∀ i ∈ s, u i ∈ V := fun i hi => hu i (Finset.mem_insert_of_mem hi)
     rw [Finset.sum_insert ha, Finset.sum_insert ha, bas_ev_add ev hp hV (hu a (Finset.mem_insert_self _ _)) (sum_mem hs), ih hs]
-theorem bas_ev_prod {ι : Type*} (s : Finset ι) {u : ι → X.Ω} (hu : ∀ i ∈ s, u i ∈ V) : X.ev V (∏ i ∈ s, u i) = ∏ i ∈ s, X.ev V (u i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using bas_ev_one ev hp hV
-  | insert a s ha ih =>
-    have hs : ∀ i ∈ s, u i ∈ V := fun i hi => hu i (Finset.mem_insert_of_mem hi)
-    rw [Finset.prod_insert ha, Finset.prod_insert ha, bas_ev_mul ev hp hV (hu a (Finset.mem_insert_self _ _)) (prod_mem hs), ih hs]
-theorem bas_ev_inv (h : V.valuation f = 1) : X.ev V f⁻¹ = (X.ev V f)⁻¹ := by
-  have h0 : f ≠ 0 := by rintro rfl; simp at h
-  have := bas_ev_mul ev hp hV (bas_inv_mem h).1 (bas_inv_mem h).2
-  rw [mul_inv_cancel₀ h0, bas_ev_one ev hp hV] at this
-  exact eq_inv_of_mul_eq_one_right this.symm
-theorem bas_ev_zpow (h : V.valuation f = 1) (n : ℤ) : X.ev V (f ^ n) = X.ev V f ^ n := by
-  cases n with
-  | ofNat n => simpa using bas_ev_pow ev hp hV (bas_inv_mem h).1 n
-  | negSucc n => rw [zpow_negSucc, zpow_negSucc, bas_ev_inv ev hp hV (by rw [map_pow, h, one_pow]), bas_ev_pow ev hp hV (bas_inv_mem h).1]
 theorem bas_ev_ne_zero (hf : f ∈ V) : X.ev V f ≠ 0 ↔ V.valuation f = 1 := by
   have hs := bas_ev_spec ev hp hV hf
   constructor
@@ -98,20 +77,6 @@ theorem bas_ev_ne_zero (hf : f ∈ V) : X.ev V f ≠ 0 ↔ V.valuation f = 1 := 
   · intro h h0
     rw [h0, map_zero, sub_zero, h] at hs
     exact lt_irrefl _ hs
-theorem bas_ev_eq_zero (hf : f ∈ V) : X.ev V f = 0 ↔ V.valuation f < 1 := by
-  rw [← not_iff_not, ← Ne, bas_ev_ne_zero ev hp hV hf, not_lt]
-  exact ⟨fun h => h.ge, le_antisymm ((V.valuation_le_one_iff _).2 hf)⟩
-theorem bas_ev_eq_iff (hf : f ∈ V) {a : Qb p} : X.ev V f = a ↔ V.valuation (f - X.c a) < 1 := by
-  rw [← bas_ev_eq_zero ev hp hV (sub_mem hf (bas_c_mem hV a)), bas_ev_sub ev hp hV hf (bas_c_mem hV a), bas_ev_c ev hp hV, sub_eq_zero]
-theorem bas_ev_of_lt {a : Qb p} (h : V.valuation (f - X.c a) < 1) : f ∈ V ∧ X.ev V f = a := by
-  have hf : f ∈ V := by simpa using add_mem ((V.valuation_le_one_iff _).1 h.le) (bas_c_mem hV a)
-  exact ⟨hf, (bas_ev_eq_iff ev hp hV hf).2 h⟩
-theorem bas_ev_aeval (hf : f ∈ V) (q : (Qb p)[X]) : aeval f q ∈ V ∧ X.ev V (aeval f q) = q.eval (X.ev V f) := by
-  induction q using Polynomial.induction_on' with
-  | add a b ha hb => rw [map_add, eval_add, bas_ev_add ev hp hV ha.1 hb.1, ha.2, hb.2]; exact ⟨add_mem ha.1 hb.1, rfl⟩
-  | monomial n a =>
-    rw [aeval_monomial, eval_monomial]
-    exact ⟨mul_mem (bas_c_mem hV a) (pow_mem hf n), (bas_ev_c_mul ev hp hV a (pow_mem hf n)).trans (by rw [bas_ev_pow ev hp hV hf])⟩
 theorem isPlace_smul₂ (s : X.Au) : IsPlaceTrivialOnConstants ℚ_[p] (s • V) := (((ev p X hp).1 V hV).2.2.1 s).1
 theorem bas_ev_smul (s : X.Au) (hf : f ∈ V) : X.ev (s • V) (s f) = X.res s (X.ev V f) := (((ev p X hp).1 V hV).2.2.1 s).2 f hf
 theorem bas_eq_of_pow (hf : f ∈ V) (hg : g ∈ V) {n : ℕ} (hn : n ≠ 0) (h : f ^ n = g ^ n) (he : X.ev V f = X.ev V g) (h0 : X.ev V g ≠ 0) : f = g := by
@@ -212,10 +177,7 @@ def unramifiedSubfield : Subfield X.Ω where
   zero_mem' _ _ s _ _ := map_zero s
   neg_mem' ha V hV s hs h := by rw [map_neg, ha V hV s hs h]
   inv_mem' _ ha V hV s hs h := by rw [map_inv₀, ha V hV s hs h]
-theorem mem_unramifiedSubfield {f : X.Ω} : f ∈ unramifiedSubfield c ↔ f ∈ c.UnramifiedElements := Iff.rfl
-theorem coe_unramifiedSubfield : (unramifiedSubfield c : Set X.Ω) = c.UnramifiedElements := rfl
 theorem const_mem_unramified (a : Qb p) : X.c a ∈ c.UnramifiedElements := fun _ _ _ hs _ => mem_pointwiseFixer_iff₂.1 hs _ (Or.inr ⟨a, rfl⟩)
-theorem constants_subset_unramified : X.ConstantField₃ ⊆ c.UnramifiedElements := by rintro _ ⟨a, rfl⟩; exact const_mem_unramified c a
 variable {c} {f g : X.Ω} {M N : ℝ}
 theorem bas_Bd_mono (h : c.Bd f M) (hM : M ≤ N) : c.Bd f N := fun V hV => ⟨(h V hV).1, (h V hV).2.trans hM⟩
 variable (ev : PlaceValuesAndConjugacy) (hp : p ≠ 2)
@@ -250,11 +212,8 @@ theorem bas_Bd_nonneg (h : c.Bd f M) : 0 ≤ M := by
 theorem bas_Bd_add (hf : c.Bd f M) (hg : c.Bd g N) : c.Bd (f + g) (max M N) := fun V hV => ⟨add_mem (hf V hV).1 (hg V hV).1, by
   rw [bas_ev_add ev hp hV.1 (hf V hV).1 (hg V hV).1]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max (hf V hV).2 (hg V hV).2)⟩
-theorem bas_Bd_add' (hf : c.Bd f M) (hg : c.Bd g M) : c.Bd (f + g) M := by simpa using bas_Bd_add ev hp hf hg
 theorem bas_Bd_neg (hf : c.Bd f M) : c.Bd (-f) M := fun V hV => ⟨neg_mem (hf V hV).1, by
   rw [bas_ev_neg ev hp hV.1 (hf V hV).1, norm_neg]; exact (hf V hV).2⟩
-theorem bas_Bd_sub (hf : c.Bd f M) (hg : c.Bd g N) : c.Bd (f - g) (max M N) := sub_eq_add_neg f g ▸ bas_Bd_add ev hp hf (bas_Bd_neg ev hp hg)
-theorem bas_Bd_sub' (hf : c.Bd f M) (hg : c.Bd g M) : c.Bd (f - g) M := by simpa using bas_Bd_sub ev hp hf hg
 theorem bas_Bd_mul (hf : c.Bd f M) (hg : c.Bd g N) : c.Bd (f * g) (M * N) := fun V hV => ⟨mul_mem (hf V hV).1 (hg V hV).1, by
   rw [bas_ev_mul ev hp hV.1 (hf V hV).1 (hg V hV).1, norm_mul]
   exact mul_le_mul (hf V hV).2 (hg V hV).2 (norm_nonneg _) (bas_Bd_nonneg ev hp hf)⟩
@@ -265,16 +224,6 @@ theorem bas_Bd_c_iff {a : Qb p} : c.Bd (X.c a) M ↔ ‖a‖ ≤ M := by
 theorem bas_Bd_zero (hM : 0 ≤ M) : c.Bd 0 M := by simpa using (bas_Bd_c_iff (c := c) ev hp (a := 0)).2 (by simpa using hM)
 theorem bas_Bd_one : c.Bd 1 1 := by simpa using bas_Bd_c (c := c) ev hp 1
 theorem bas_Bd_c_mul (a : Qb p) (hf : c.Bd f M) : c.Bd (X.c a * f) (‖a‖ * M) := bas_Bd_mul ev hp (bas_Bd_c ev hp a) hf
-theorem bas_Bd_pow (hf : c.Bd f M) (n : ℕ) : c.Bd (f ^ n) (M ^ n) := by
-  induction n with
-  | zero => simpa using bas_Bd_one ev hp
-  | succ n ih => rw [pow_succ, pow_succ]; exact bas_Bd_mul ev hp ih hf
-theorem bas_Bd_sum {ι : Type*} (s : Finset ι) {u : ι → X.Ω} (hM : 0 ≤ M) (hu : ∀ i ∈ s, c.Bd (u i) M) : c.Bd (∑ i ∈ s, u i) M :=
-  Finset.sum_induction u (c.Bd · M) (fun _ _ => bas_Bd_add' ev hp) (bas_Bd_zero ev hp hM) hu
-theorem bas_Bd_prod {ι : Type*} (s : Finset ι) {u : ι → X.Ω} {m : ι → ℝ} (hu : ∀ i ∈ s, c.Bd (u i) (m i)) : c.Bd (∏ i ∈ s, u i) (∏ i ∈ s, m i) := fun V hV =>
-  ⟨prod_mem fun i hi => (hu i hi V hV).1, by
-    rw [bas_ev_prod ev hp hV.1 s fun i hi => (hu i hi V hV).1, norm_prod]
-    exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i hi => (hu i hi V hV).2⟩
 theorem bas_Bd_of_pow {n : ℕ} (hn : n ≠ 0) (hM : 0 ≤ M) (h : c.Bd (f ^ n) (M ^ n)) : c.Bd f M := fun V hV => by
   have h1 := bas_mem_of_pow hn (h V hV).1
   have h2 := (h V hV).2
@@ -288,8 +237,6 @@ theorem bas_Bd_smul {s : X.Au} (hs : s ∈ c.G) (h : c.Bd f M) : c.Bd (s f) M :=
   have h3 := (bas_smul_mem (s := s)).2 (h _ h1).1
   rw [smul_inv_smul] at h2 h3
   exact ⟨h3, by rw [h2, bas_norm_gal]; exact (h _ h1).2⟩
-theorem bas_Bd_smul_iff {s : X.Au} (hs : s ∈ c.G) : c.Bd (s f) M ↔ c.Bd f M :=
-  ⟨fun h => by simpa using bas_Bd_smul ev hp (inv_mem hs) h, bas_Bd_smul ev hp hs⟩
 theorem map_mem_unramified {s : X.Au} (hs : s ∈ c.G) (h : f ∈ c.UnramifiedElements) : s f ∈ c.UnramifiedElements := fun V hV t ht hVt => by
   have h1 := h _ (smul_mem_chart_Y0 ev hp (inv_mem hs) hV) (s⁻¹ * t * s) (mem_pointwiseFixer_iff₂.2 ?_) (by rw [mul_smul, mul_smul, smul_inv_smul, hVt])
   · simpa using congrArg s h1
@@ -316,7 +263,5 @@ def boundedUnramifiedSubring₂ : Subring X.Ω where
   one_mem' := ⟨(unramifiedSubfield c).one_mem, _, bas_Bd_one ev hp⟩
   zero_mem' := ⟨(unramifiedSubfield c).zero_mem, _, bas_Bd_zero ev hp le_rfl⟩
   neg_mem' := fun ⟨h, _, h'⟩ => ⟨(unramifiedSubfield c).neg_mem h, _, bas_Bd_neg ev hp h'⟩
-theorem mem_boundedUnramifiedSubring : f ∈ boundedUnramifiedSubring₂ c ev hp ↔ f ∈ c.Rb := Iff.rfl
-theorem coe_boundedUnramifiedSubring : (boundedUnramifiedSubring₂ c ev hp : Set X.Ω) = c.Rb := rfl
 end
 end ProPGrothendieck.SenTheoryCharts

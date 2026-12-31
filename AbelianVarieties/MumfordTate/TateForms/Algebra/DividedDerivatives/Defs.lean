@@ -10,6 +10,4 @@ def l1 {τ : Type} (g : MvPolynomial τ ℤ) : ℕ := ∑ m ∈ g.support, (g.co
 def Low {τ : Type} (κ C : ℕ) (g : MvPolynomial τ ℤ) : Prop :=
   (∀ i, g.degreeOf i ≤ κ ^ C) ∧ ∀ m, |(g.coeff m : ℝ)| ≤ Real.exp (κ ^ C)
 def HasSmallDegreeAndCoefficients {τ : Type} (d : ℕ) (g : MvPolynomial τ ℤ) : Prop := g.totalDegree ≤ d ∧ (l1 g : ℝ) ≤ Real.exp d
-def GaussianCentreCondition (z : ℂ) : Prop := ∃ g : GaussianInt, z = g
-
 end MumfordTateTateForms.AS

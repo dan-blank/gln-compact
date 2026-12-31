@@ -110,31 +110,6 @@ theorem cleanQuotient_lemma3 {φ ψ : MvPowerSeries σ K} (hφ : constantCoeff �
 
 end Formal
 
-section Tate
-
-variable (p : ℕ) [Fact p.Prime] {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K]
-  [CharZero K] [CompleteSpace K] (hp : ‖(p : K)‖ = (p : ℝ)⁻¹) {σ : Type} [Fintype σ]
-  [DecidableEq σ] {r : σ → ℝ} [posPolyradius r]
-
-include hp in
-theorem cleanQuotient_lemma1 (z : polyradiusTateAlgebra₂ K σ r) (hz : ‖z‖ < expConvergenceRadius p)
-    (hz0 : constantCoeff z.val = 0) :
-    (tateAlgebrasDef1 (K := K) z).val = formalExp z.val := by
-  have hs : PowerSeries.HasSubst z.val := PowerSeries.HasSubst.of_constantCoeff_zero hz0
-  ext I
-  have hf : ∀ k : ℕ, coeff I ((((k.factorial : K)⁻¹) • z ^ k : polyradiusTateAlgebra₂ K σ r)).val =
-      PowerSeries.coeff k (PowerSeries.exp K) • coeff I (z.val ^ k) := by
-    intro k
-    rw [Algebra.smul_def, polyradiusTateAlgebra₂.algebraMap_eq, polyradiusTateAlgebra₂.val_mul, polyradiusTateAlgebra₂.val_C,
-      polyradiusTateAlgebra_val_pow, coeff_C_mul, PowerSeries.coeff_exp, smul_eq_mul]
-    congr 1
-    simp
-  unfold tateAlgebrasDef1
-  rw [polyradiusTateAlgebra_coeff_tsum (tateAlgebras_lemma10 p hp z hz), tsum_congr hf, cleanQuotient_lemma5,
-    PowerSeries.coeff_subst hs, tsum_eq_finsum (PowerSeries.coeff_subst_finite hs _ I)]
-
-end Tate
-
 end
 
 end AbsoluteGrothendieck.SenFunctionGaussPoints.U.Ty

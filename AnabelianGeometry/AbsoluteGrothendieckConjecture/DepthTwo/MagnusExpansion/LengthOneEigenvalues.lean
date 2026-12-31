@@ -190,29 +190,6 @@ theorem additive_eq_sum_basis_mul_magnus {V : Type} [Group V] [TopologicalSpace 
     simp [apply_ite, Finset.sum_ite_eq']
   exact congrFun (hA1.unique ⟨hZψ, fun i => rfl⟩ ⟨hZf, hval⟩) u
 
-theorem additive_basis_row_eigen_cyclotomicCharPow {H0 : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V] [TopologicalSpace V]
-    [IsTopologicalGroup V] [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] {g : ℕ}
-    (gen : Fin g × Fin 2 → V) (hPicZeroTorsionFree : IsFreeProPBasis p (⊤ : Subgroup V) (g * 2) (surfaceBasisTop gen))
-    (ρ : H0 →* MulAut V) (μ : V → List (Fin (g * 2)) → ℤ_[p]) (hMag : isMagnusSeries p gen μ)
-    (A : padicInertiaSubgroup p → Matrix (nonemptyWordLe (g * 2) 2) (nonemptyWordLe (g * 2) 2) ℤ_[p])
-    (hA : ∀ σ : H0, ∀ v w, μ (ρ σ v) w.1 = ∑ w', A σ w w' * μ v w'.1)
-    (HW : Subgroup (padicInertiaSubgroup p)) (k : ℤ) (ψ : (⊤ : Subgroup V) → ℂ_[p])
-    (hE : isCyclotomicEigenHom p ρ ⊤ HW k ψ) (σ : H0) (hσ : (σ : padicInertiaSubgroup p) ∈ HW) (j : Fin (g * 2)) :
-    ∑ i, ψ (surfaceBasisTop gen i) * repMatrixComplexPadic p A σ (wordOfLetter i) (wordOfLetter j) =
-      cyclotomicCharPow p σ k * (σ : padicInertiaSubgroup p) • ψ (surfaceBasisTop gen j) := by
-  have h1 := hE.2 σ hσ (surfaceBasisTop gen j) (Subgroup.mem_top _)
-  rw [additive_eq_sum_basis_mul_magnus p gen hPicZeroTorsionFree μ hMag ψ hE.1] at h1
-  refine Eq.trans ?_ h1
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  have hx : μ ((ρ σ) (surfaceBasisTop gen j : V)) [i] =
-      ∑ w', A σ (wordOfLetter i) w' * μ (surfaceBasisTop gen j : V) w'.1 := hA σ _ (wordOfLetter i)
-  show padicIntToComplexPadic p (A σ (wordOfLetter i) (wordOfLetter j)) = padicIntToComplexPadic p (μ ((ρ σ) (surfaceBasisTop gen j : V)) [i])
-  rw [hx]
-  congr 1
-  simp only [hMag.2.2.2 j, gen1_w p j, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
-
 theorem lengthOneCovector_eigen {h : ℕ} (A : padicInertiaSubgroup p → Matrix (nonemptyWordLe h 2) (nonemptyWordLe h 2) ℤ_[p])
     (σ : padicInertiaSubgroup p) (k : ℤ) (r : Fin h → ℂ_[p])
     (hrow : ∀ j, ∑ i, r i * repMatrixComplexPadic p A σ (wordOfLetter i) (wordOfLetter j) = cyclotomicCharPow p σ k * σ • r j)
@@ -299,80 +276,6 @@ theorem covector_eigen_of_hasSenDerivAt {I : Type} [Fintype I] [DecidableEq I] (
       nlinarith
     linarith
   exact sub_eq_zero.1 (norm_eq_zero.1 h0)
-
-theorem linearBlock_diagonalisable_zero_one : linearBlockDiagonalisableZeroOne p := by
-  intro H0 V _ _ _ _ _ _ g gen ρ e μ A Θ hG
-  obtain ⟨hp2, hHyp, hMag, hAct, hDer⟩ := hG
-  obtain ⟨-, -, -, hPicZeroTorsionFree, -, -, -, -, hW, -⟩ := hHyp
-  obtain ⟨HW, hWo, -, hWsp⟩ := hW
-  have hSsp : Submodule.span ℂ_[p] (eigenHomRows p H0 V g gen ρ HW) = ⊤ := by
-    rw [eq_top_iff]
-    have hA1 := (free_basis_exists_homs p V ⊤ (g * 2) (surfaceBasisTop gen) (by simp) hPicZeroTorsionFree).2.2 1
-      (isPPowerOrderChar_one p)
-    intro v _
-    obtain ⟨φ, ⟨hφc, hφm⟩, hφg⟩ := (hA1 v).exists
-    have hφ : isContinuousHomToCp p ⊤ φ := ⟨hφc, fun u w => by rw [hφm]; simp⟩
-    obtain ⟨n, c, ψ, kk, hk, hφe⟩ := hWsp φ hφ
-    have hv : v = ∑ i, c i • (fun j => ψ i (surfaceBasisTop gen j)) := by
-      funext j
-      rw [← hφg j, hφe]
-      simp [Finset.sum_apply]
-    rw [hv]
-    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _
-      (Submodule.subset_span ⟨kk i, ψ i, (hk i).1, (hk i).2, rfl⟩)
-  obtain ⟨r, hrS, hrli⟩ : ∃ r : Fin (g * 2) → Fin (g * 2) → ℂ_[p],
-      (∀ m, r m ∈ eigenHomRows p H0 V g gen ρ HW) ∧ LinearIndependent ℂ_[p] r := by
-    obtain ⟨b, hbS, hbsp, hbli⟩ := exists_linearIndependent ℂ_[p] (eigenHomRows p H0 V g gen ρ HW)
-    have hbtop : ⊤ ≤ Submodule.span ℂ_[p] (Set.range ((↑) : b → Fin (g * 2) → ℂ_[p])) := by
-      rw [Subtype.range_coe, hbsp, hSsp]
-    let eqv := (Module.Basis.mk hbli hbtop).indexEquiv (Pi.basisFun ℂ_[p] (Fin (g * 2)))
-    exact ⟨fun m => (eqv.symm m : Fin (g * 2) → ℂ_[p]), fun m => hbS (eqv.symm m).2,
-      hbli.comp _ eqv.symm.injective⟩
-  have hrS' : ∀ m, ∃ (w : ℤ) (ψ : (⊤ : Subgroup V) → ℂ_[p]), (w = 0 ∨ w = 1) ∧
-      isCyclotomicEigenHom p ρ ⊤ HW w ψ ∧ r m = fun j => ψ (surfaceBasisTop gen j) := fun m => hrS m
-  choose w ψr hw01 hEig hr using hrS'
-  have hrowΘ : ∀ m j, ∑ i, r m i * lengthOneBlock p Θ i j = (w m : ℂ_[p]) * r m j := by
-    intro m j
-    have hc : ∀ σ ∈ H0, σ ∈ HW → ∀ w', ∑ x, lengthOneCovector p (r m) x * repMatrixComplexPadic p A σ x w' =
-        cyclotomicCharPow p σ (w m) * σ • lengthOneCovector p (r m) w' := by
-      intro σ hσ0 hσW w'
-      refine lengthOneCovector_eigen p A σ (w m) (r m) (fun j => ?_) (hAct.2.1 σ) w'
-      rw [hr m]
-      exact additive_basis_row_eigen_cyclotomicCharPow p gen hPicZeroTorsionFree ρ μ hMag A hAct.1 HW (w m) (ψr m) (hEig m) ⟨σ, hσ0⟩ hσW j
-    have h := covector_eigen_of_hasSenDerivAt p H0 (repMatrixComplexPadic p A) Θ hDer (lengthOneCovector p (r m)) (w m)
-      (fun v d hD => senDeriv_cyclotomic_eigen_sum_key p hp2 H0 HW hWo _ _ (w m) (hw01 m) hc v d hD) (wordOfLetter j)
-    rw [lengthOneCovector_dot, lengthOneCovector_w1] at h
-    exact h
-  have hRu : IsUnit (Matrix.of r) := Matrix.linearIndependent_rows_iff_isUnit.1 hrli
-  have hdet : IsUnit (Matrix.of r).det := (Matrix.isUnit_iff_isUnit_det (A := Matrix.of r)).1 hRu
-  have hRQ : Matrix.of r * (Matrix.of r)⁻¹ = 1 := Matrix.mul_nonsing_inv (A := Matrix.of r) hdet
-  have hQR : (Matrix.of r)⁻¹ * Matrix.of r = 1 := Matrix.nonsing_inv_mul (A := Matrix.of r) hdet
-  generalize (Matrix.of r)⁻¹ = Q at hRQ hQR
-  have hRT : Matrix.of r * lengthOneBlock p Θ =
-      Matrix.diagonal (fun m => (w m : ℂ_[p])) * Matrix.of r := by
-    ext m j
-    rw [Matrix.mul_apply, Matrix.diagonal_mul]
-    exact hrowΘ m j
-  have hTQ : lengthOneBlock p Θ * Q = Q * Matrix.diagonal (fun m => (w m : ℂ_[p])) := by
-    calc lengthOneBlock p Θ * Q = Q * (Matrix.of r * lengthOneBlock p Θ) * Q := by
-          rw [← Matrix.mul_assoc, hQR, Matrix.one_mul]
-      _ = Q * Matrix.diagonal (fun m => (w m : ℂ_[p])) * (Matrix.of r * Q) := by
-          rw [hRT]
-          simp only [Matrix.mul_assoc]
-      _ = Q * Matrix.diagonal (fun m => (w m : ℂ_[p])) := by rw [hRQ, Matrix.mul_one]
-  refine ⟨g * 2, fun l i => Q i l, w, hw01, fun l => ?_, fun v => ⟨Matrix.mulVec (Matrix.of r) v, ?_⟩⟩
-  · funext i
-    have h := congrFun (congrFun hTQ i) l
-    rw [Matrix.mul_apply, Matrix.mul_diagonal] at h
-    simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul]
-    rw [h, mul_comm]
-  · have h := congrArg (fun M => Matrix.mulVec M v) hQR
-    simp only [← Matrix.mulVec_mulVec, Matrix.one_mulVec] at h
-    funext i
-    rw [Finset.sum_apply]
-    conv_lhs => rw [← h]
-    simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul]
-    exact Finset.sum_congr rfl fun l _ => mul_comm _ _
 
 end
 

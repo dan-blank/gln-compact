@@ -65,35 +65,4 @@ theorem exists_continuous_log_hom_padicInt_units (l : IsPadicLogOnNormOne lg) : 
   choose f e using this
   refine ⟨.mk' (fun u => ofAdd (f u)) fun u v => congrArg ofAdd (isometry_padicIntToPadicComplex.injective (by simp only [toAdd_ofAdd, map_add, e, Units.val_mul, map_mul, l.1 _ _ (n _) (n _)])), ?_, e⟩
   exact continuous_ofAdd.comp (isometry_padicIntToPadicComplex.isEmbedding.continuous_iff.2 ((l1.comp_continuous (isometry_padicIntToPadicComplex.continuous.comp Units.continuous_val) n).congr fun u => (e u).symm))
-theorem weightsExistUnique_of_weightDataExists (_ck : ProPGrothendieck.NumberFieldCase₂.CharacterClosedLeCyclotomicKer) (_fr : ProPGrothendieck.NumberFieldCase₂.WeightDataExists) : ProPGrothendieck.NumberFieldCase₂.WeightsExistUnique := by
-  intro p _ L N _ _ _ _ _ _ M lg _ l
-  classical
-  refine ⟨fun z c => by simpa only [IsWeightVector₂, frobeniusData_comp_restrictNormalHom_iff] using existsUnique_isWeightVector l (z.comp (AlgEquiv.restrictNormalHom M : (N ≃ₐ[L] N) →* _)) (c.comp (InfiniteGalois.restrictNormalHom_continuous M)), ?_⟩
-  obtain ⟨f, c, e⟩ := exists_continuous_log_hom_padicInt_units l
-  let D : Ideal (𝓞 L) → ℤ_[p]ˣ := fun q => if h : IsUnit (Ideal.absNorm q : ℤ_[p]) then h.unit else 1
-  have fd : Fd p (cy p L N) D := fun g q a b c => Units.ext (by
-    have := KummerCharacters₂.E.cyclotomic_frobenius_eq_absNorm₂ a b c
-    simp only [D, dif_pos (this ▸ Units.isUnit _), IsUnit.unit_spec, this])
-  refine ⟨f.comp (cy p L N), c.comp (cyclotomicCharacter.continuous p L N), f ∘ D, fun g q a b c => congrArg f (fd g q a b c), fun x m => ?_⟩
-  have a : Units.coeHom _ (om D (Ideal.span {x})) = (Ideal.absNorm (Ideal.span {x}) : ℤ_[p]) := by
-    conv_rhs => rw [← Ideal.prod_normalizedFactors_eq_self m.1, map_multiset_prod, Nat.cast_multiset_prod, Multiset.map_map]
-    rw [map_om_eq_prod_normalizedFactors]
-    refine congrArg _ (Multiset.map_congr rfl fun q hq => ?_)
-    have h1 := UniqueFactorizationMonoid.prime_of_normalized_factor q hq
-    have h3 : q.IsMaximal := (Ideal.isPrime_of_prime h1).isMaximal h1.ne_zero
-    have h4 : (p : 𝓞 L) ∉ q := fun hp => h3.ne_top (top_le_iff.1 (m.2.ge.trans (sup_le (Ideal.le_of_dvd (UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hq)) ((Ideal.span_singleton_le_iff_mem _).2 hp))))
-    obtain ⟨w, u, rfl⟩ := gal_over L N q
-    obtain ⟨g, v⟩ := exists_frobenius_of_isMaximal (K := L) w u
-    exact (congrArg Units.val (fd g w u (by simpa using h4) v)).trans (KummerCharacters₂.E.cyclotomic_frobenius_eq_absNorm₂ u (by simpa using h4) v)
-  have n := (coprime_span_singleton_iff_norm_embedding_eq_one x).1 m
-  have b := Algebra.norm_eq_prod_embeddings ℚ ℂ_[p] (x : L)
-  rw [← Algebra.coe_norm_int, eq_ratCast, Rat.cast_intCast, ← (RingHom.equivRatAlgHom _ _).prod_comp] at b
-  replace b : _ = ∏ τ : L →+* ℂ_[p], τ x := b
-  rw [om, ← map_om_eq_prod_normalizedFactors]
-  refine (e _).trans ?_
-  simp only [Pi.one_apply, one_mul, ← padicLog_prod l _ _ n, ← b]
-  rw [show (om D _).1 = _ from a, map_natCast, Ideal.absNorm_span_singleton]
-  have n1 : ‖((Algebra.norm ℤ x : ℤ) : ℂ_[p])‖ = 1 := by rw [b, norm_prod]; simp [n]
-  refine mul_left_cancel₀ (Nat.cast_ne_zero.2 two_ne_zero) ?_
-  rw [← padicLog_pow_of_norm_eq_one₂ l n1, ← padicLog_pow_of_norm_eq_one₂ l (by rw [← Int.cast_natCast, ← n1]; rcases Int.natAbs_eq (Algebra.norm ℤ x) with h | h <;> rw [h] <;> simp), ← Int.cast_natCast, ← Int.cast_pow, Int.natAbs_sq, Int.cast_pow]
 end ProPGrothendieck.NumberFieldCase₂

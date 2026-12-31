@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.VisiblePoints.TraceStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.VisiblePoints.FunctionFieldPresentation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveAndResidues.ConjugatePoints
 
 open MvPolynomial
@@ -65,7 +65,5 @@ theorem componentEmbeddingsVisiblePoints_thm {K : Type} [NontriviallyNormedField
       ∀ j, σ ⟨algebraMap HH Ω (u y j), IntermediateField.subset_adjoin k0 _ ⟨j, rfl⟩⟩ =
         algebraMap HH Ω (u y' j) :=
   exists_adjoin_algHom_apply_eq k0 Ω _ _ hs
-
-theorem componentEmbeddingsVisiblePoints_check : componentEmbeddingsVisiblePoints = type_of% @componentEmbeddingsVisiblePoints_thm := rfl
 
 end AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂

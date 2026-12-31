@@ -66,13 +66,5 @@ theorem fr_CorZero : transferFromSmallNormalVanishes p := by
 
 theorem fr_V0s : surfaceRegularCrossedMapsCoboundary p := fr_V0_of p (fr_CorZero p)
 
-theorem isMeasureCoboundary_of_free_surfaceGroup : ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-    [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)),
-    ProP p F → SurfSys p ⊤ g a b →
-    ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X]
-      [MulAction F X] [ContinuousSMul F X], (∀ (g : F) (x : X), g • x = x → g = 1) →
-      ∀ u : F → zmodMeasure p X, isZModMeasureCrossedMap p u → isMeasureCoboundary p u :=
-  crossedMapsCoboundarySurfaceGroup_holds p (fr_V0s p)
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.FreeActionCrossedMaps

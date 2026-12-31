@@ -1,7 +1,6 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.Assembly.Part01
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.LocalEquivalence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.GenusStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.JetConditionStatements
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.HodgeTateJetStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.CappedQuotient.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeightMultiplicities.MayerVietorisTheorem
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPTrees.Assembly.Main
@@ -31,23 +30,6 @@ theorem WcP_of_TP_of_weightSetSymmetric (J : ActionCondition₂ p) (hSym : Unifo
 
 theorem cappingForCondition_of_passesToQuotients (J : ActionCondition₂ p) (hU : CappedGroupUniformWeights p) (hQ : ConditionPassesToQuotients p J) (hR : PassesToOpenSubgroups₂ p J) (hW : WcP p J) : CappingForCondition p J :=
   CapQ.cuspidalGroupWeights_of_closedGroupWeights p J (CapQ.cappedQuotientExists_holds p) hU hQ hR hW
-
-theorem curveGroup_of_cappingForCondition (J : ActionCondition₂ p) (hC : CappingForCondition p J) : L1P p J := by
-  intro G1 H0 F _ _ _ _ _ _ ρ1 ρ g n α β x c0 hM hJ hE hc hn hN
-  have hZ := cuspSupportOfNoStableClass_holds p H0 F ρ g n α β x hM (CrossedProductTowers.TowerReduction₂.noStableNoncuspidalClass_of_ext hM hE hN)
-  exact (CurveSurfaceGroup.localTheoremIff_holds p hM.1.1 G1 H0 F ρ1 ρ g n α β x c0 hM.1.2.2.1 hM.2.1 hE hc hn hN).1
-    ⟨hM.1.2.2.2.2.2, hC H0 F ρ g n α β x hM hZ hJ⟩
-
-theorem weight_equivalence_of_all_parts (hA : AllP p (cM p)) : IffW p (cM p) := by
-  intro H0 F _ _ _ _ _ _ ρ g n α β x hM c hc
-  exact ⟨hA H0 F ρ g n α β x hM, fun hW => SenOperatorOnFunctions.Top.inertiaFrobeniusOutsideFiniteSet_holds p H0 F ρ g n α β x hM hW c hc⟩
-
-theorem as_imp_all {J J' : ActionCondition₂ p} (h : ConditionImplies p J J') (hA : AllP p J') : AllP p J :=
-  fun H0 F _ _ _ _ _ _ ρ g n α β x hM hJ =>
-    hA H0 F ρ g n α β x hM (h H0 F ρ hM.1.2.1 hM.1.2.2.2.2.1 hJ)
-
-theorem as_imp_t {J J' : ActionCondition₂ p} (h : ConditionImplies p J J') (hA : TheoremUnderCondition p J') : TheoremUnderCondition p J :=
-  fun H0 F _ _ _ _ _ _ ρ g a b s hH hJ => hA H0 F ρ g a b s hH (h H0 F ρ hH.1.2.1 hH.1.2.2.2.2.1 hJ)
 
 section
 variable {H0 H1 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]

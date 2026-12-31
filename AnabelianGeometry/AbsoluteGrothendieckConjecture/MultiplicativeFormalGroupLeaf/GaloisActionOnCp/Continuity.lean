@@ -35,16 +35,6 @@ instance continuousSMul_padicAbsGalois_padicComplex : ContinuousSMul (padicAbsGa
     _ < ε / 2 + ε / 2 := by rw [dist_padicAbsGalois_smul]; exact add_lt_add h2 h1
     _ = ε := add_halves ε
 
-theorem fix_bar (a : PadicAlgCl p) (ha : ∀ σ : padicAbsGaloisGroup p, σ a = a) :
-    a ∈ Set.range (algebraMap ℚ_[p] (PadicAlgCl p)) := by
-  have h := InfiniteGalois.fixedField_fixingSubgroup (⊥ : IntermediateField ℚ_[p] (PadicAlgCl p))
-  have hmem : a ∈ IntermediateField.fixedField
-      (⊥ : IntermediateField ℚ_[p] (PadicAlgCl p)).fixingSubgroup := by
-    intro σ
-    exact ha σ
-  rw [h] at hmem
-  exact IntermediateField.mem_bot.1 hmem
-
 section Closed
 
 variable (H : Subgroup (padicAbsGaloisGroup p))

@@ -183,43 +183,6 @@ theorem exists_smithFormRelation_diagonal_pow {R : Type} [CommRing R] (π : R) (
         rw [e4, if_neg hia, Units.val_one, one_mul, e3o i i hia, e2, e1, e1,
           if_neg (fun h => his h.1), zero_mul, add_zero, hσo i his, hk']
 
-theorem zmod_prime_pow_eq_unit_mul_pow (q d : ℕ) (hq : q.Prime) (x : ZMod (q ^ d)) :
-    ∃ k, k ≤ d ∧ ∃ u : (ZMod (q ^ d))ˣ, x = u * (q : ZMod (q ^ d)) ^ k := by
-  haveI : NeZero (q ^ d) := ⟨pow_ne_zero _ hq.ne_zero⟩
-  by_cases hx : x = 0
-  · refine ⟨d, le_rfl, 1, ?_⟩
-    rw [hx, Units.val_one, one_mul, ← Nat.cast_pow, ZMod.natCast_self]
-  · have hn : x.val ≠ 0 := by rwa [Ne, ZMod.val_eq_zero]
-    obtain ⟨k, m, hm, hkm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn q hq.ne_one
-    have hlt := ZMod.val_lt x
-    have hm0 : m ≠ 0 := by rintro rfl; rw [mul_zero] at hkm; exact hn hkm
-    have hk : k ≤ d := by
-      by_contra h
-      have h1 : q ^ d ≤ q ^ k := Nat.pow_le_pow_right hq.pos (by omega)
-      have h2 : q ^ k ≤ x.val := by rw [hkm]; exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero hm0)
-      omega
-    have hcop : Nat.Coprime m (q ^ d) :=
-      (Nat.Coprime.pow_left d ((Nat.Prime.coprime_iff_not_dvd hq).2 hm)).symm
-    refine ⟨k, hk, ZMod.unitOfCoprime m hcop, ?_⟩
-    rw [ZMod.coe_unitOfCoprime, ← ZMod.natCast_zmod_val x, hkm]
-    push_cast; ring
-
-theorem card_range_pow_mul_zmod_prime_pow (q d k : ℕ) (hq : q.Prime) (hk : k ≤ d) :
-    Nat.card (Set.range fun y : ZMod (q ^ d) => (q : ZMod (q ^ d)) ^ k * y) = q ^ (d - k) := by
-  haveI : NeZero (q ^ d) := ⟨pow_ne_zero _ hq.ne_zero⟩
-  have hset : (Set.range fun y : ZMod (q ^ d) => (q : ZMod (q ^ d)) ^ k * y) =
-      (AddSubgroup.zmultiples (((q ^ k : ℕ)) : ZMod (q ^ d)) : Set (ZMod (q ^ d))) := by
-    ext z
-    simp only [Set.mem_range, SetLike.mem_coe, AddSubgroup.mem_zmultiples_iff, zsmul_eq_mul,
-      Nat.cast_pow]
-    constructor
-    · rintro ⟨y, rfl⟩
-      exact ⟨(y.val : ℤ), by rw [Int.cast_natCast, ZMod.natCast_zmod_val, mul_comm]⟩
-    · rintro ⟨m, rfl⟩
-      exact ⟨(m : ZMod (q ^ d)), mul_comm _ _⟩
-  rw [hset, SetLike.coe_sort_coe, Nat.card_zmultiples, ZMod.addOrderOf_coe _ (pow_ne_zero _ hq.ne_zero),
-    Nat.gcd_eq_right (Nat.pow_dvd_pow q hk), Nat.pow_div hk hq.pos]
-
 theorem card_range_unit_mul_diagonal_mul_unit {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
     (U V : (Matrix ι ι R)ˣ) (w : ι → R) :
     Nat.card ((U.1 * diagonal w * V.1).mulVecLin.toAddMonoidHom.range) =
@@ -252,16 +215,4 @@ theorem card_range_unit_mul_diagonal_mul_unit {R : Type} [CommRing R] {ι : Type
     _ = Nat.card (∀ i, (Set.range fun y : R => w i * y)) := Nat.card_congr (Equiv.Set.univPi _)
     _ = ∏ i, Nat.card (Set.range fun y : R => w i * y) := Nat.card_pi
 
-theorem exists_smithNormalForm_zmod_prime_pow (q d : ℕ) (hq : q.Prime) (ι : Type) [Fintype ι] [DecidableEq ι] (t : Matrix ι ι (ZMod (q ^ d))) :
-    ∃ (U V : (Matrix ι ι (ZMod (q ^ d)))ˣ) (k : ι → ℕ), (∀ i, k i ≤ d) ∧
-      t = U.1 * diagonal (fun i => (q : ZMod (q ^ d)) ^ k i) * V.1 ∧
-      Nat.card (t.mulVecLin.toAddMonoidHom.range) = q ^ ∑ i, (d - k i) := by
-  obtain ⟨k, hk, U, V, hUV⟩ := exists_smithFormRelation_diagonal_pow (q : ZMod (q ^ d)) d (zmod_prime_pow_eq_unit_mul_pow q d hq)
-    (Finset.univ : Finset ι) t (fun i j _ h => by simp at h) (fun i h => absurd (Finset.mem_univ i) h)
-  have ht : t = ((U⁻¹ : (Matrix ι ι (ZMod (q ^ d)))ˣ) : Matrix ι ι (ZMod (q ^ d))) *
-      diagonal (fun i => (q : ZMod (q ^ d)) ^ k i) * ((V⁻¹ : (Matrix ι ι (ZMod (q ^ d)))ˣ) : Matrix ι ι (ZMod (q ^ d))) := by
-    rw [← hUV]; simp [Matrix.mul_assoc]
-  refine ⟨U⁻¹, V⁻¹, k, hk, ht, ?_⟩
-  rw [ht, card_range_unit_mul_diagonal_mul_unit, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_congr rfl fun i _ => card_range_pow_mul_zmod_prime_pow q d (k i) hq (hk i)
 end MumfordTateTateForms.T

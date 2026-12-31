@@ -126,17 +126,6 @@ theorem ainfDerivation_mono (n : ℕ) (a : padicRationalSpace p S.h) (f : S.PS) 
   rw [ainfDerivationFun_mk, groupAlgebraDerivation_single]
   rfl
 
-theorem ainfDerivation_one (n : ℕ) (t : padicRationalSpace p S.h) :
-    ainfDerivation S n (S.mono t 1) = S.mono t (MvPowerSeries.C ((p : Cp) ^ n * S.be t)) := by
-  rw [ainfDerivation_mono, Derivation.map_one_eq_zero, add_zero, mul_one, map_mul]
-
-theorem ainfDerivation_exp (n : ℕ) (t : padicRationalSpace p S.h) :
-    ainfDerivation S n (S.mono 0 (S.expLin (S.lin t))) =
-      S.mono 0 (MvPowerSeries.C ((p : Cp) ^ n * S.be t) * S.expLin (S.lin t)) := by
-  have hlin : S.lin t 0 = S.be t := by simp [W4Base.lin]
-  rw [ainfDerivation_mono, base_be_zero, pderiv_expLin, hlin, map_zero, zero_mul, zero_add,
-    map_mul, mul_assoc]
-
 end Gen
 
 end

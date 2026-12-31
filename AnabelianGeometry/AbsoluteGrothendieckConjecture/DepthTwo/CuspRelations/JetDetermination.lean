@@ -222,34 +222,6 @@ theorem firstJetMap_infiniteMatrixMulVec (hp2 : p ≠ 2) {h R : ℕ} (hR : 0 < R
     _ = ε := by ring
 
 
-variable (p) in
-theorem senJetIndependence_holds : senJetIndependence p := by
-  intro H0 V _ _ _ _ _ _ g gen ρ e hp2 hHyp H a U hFox k Th hMk hDk m Th' hMm hDm
-  have hR : 0 < g * 2 := by
-    have := hHyp.2.1
-    omega
-  have hM : isSemilinearModuleData p H a U := hFox.2.2.1
-  obtain ⟨Θ, hΘ⟩ := exists_matrix_senDeriv_firstJetAction hp2 hR hM k Th hDk
-  have hcol : ∀ (j : Fin (g * 2)) (x : Fin ((g * 2) * (g * 2 + 1))),
-      firstJetMap (sharpRootEpsilonSubOne p hp2 k) (fun y => Th y (j, 0)) x =
-        firstJetMap (sharpRootEpsilonSubOne p hp2 m) (fun y => Th' y (j, 0)) x := by
-    intro j x
-    have hs : tendstoZeroCofinite p (Pi.single (j, (0 : Fin (g * 2) →₀ ℕ)) (1 : ℂ_[p])) :=
-      op_c0_fin {(j, 0)} (Set.finite_singleton _) fun y hy => by
-        rw [Set.mem_singleton_iff] at hy
-        rw [Pi.single_apply, if_neg hy]
-    have h1 := firstJetMap_infiniteMatrixMulVec hp2 hR hM Θ hΘ k Th hMk hDk _ hs
-    have h2 := firstJetMap_infiniteMatrixMulVec hp2 hR hM Θ hΘ m Th' hMm hDm _ hs
-    rw [infiniteMatrixMulVec_single] at h1 h2
-    rw [h1, h2, firstJetMap_single (sharpRootEpsilonSubOne p hp2 k) (sharpRootEpsilonSubOne p hp2 m)]
-  refine ⟨?_, fun l => ?_⟩
-  · funext i j
-    have := hcol j (finProdFinEquiv (i, 0))
-    simpa [firstJetMap_apply, jetBasisIndex, jetMultiIndex_zero, senMatrixConstTerm] using this
-  · funext i j
-    have := hcol j (finProdFinEquiv (i, l.succ))
-    simpa [firstJetMap_apply, jetBasisIndex, jetMultiIndex_succ, senMatrixLinearCoeff, div_eq_mul_inv] using this
-
 end
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo.Core

@@ -22,10 +22,4 @@ def LoopCyclotomicPower : Prop := ForallBranchedGaloisCover fun k Q _ _ _ _ _ _ 
 def FreeRankTwoCompactGroupProperty : Prop := SurfaceGroupOuterActions.K.E.A2 fun p _ Q _ _ _ a b _ => ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (κ : G →* MulAut Q) (e : Fin (2 * 1 + 1) → G) (ε : _ → ℤˣ),
   (Continuous fun z : G × Q => κ z.1 z.2) → (∀ s (l m : ContinuousPadicCharacter p Q), om p (κ s ∘ a) (κ s ∘ b) l.1 m.1 = om p a b l.1 m.1) → ∏ i, ε i = -1 → (∀ (l : ContinuousPadicCharacter p Q) q, l.1 (κ (List.ofFn e).prod q) = l.1 q) →
   (∀ i, ∃ D, KillingCharactersRankLeOne p D ∧ ∀ l : ContinuousPadicCharacter p Q, ∀ d ∈ D, l.1 (κ (e i) d) = l.1 d ^ (ε i : ℤ)) → SurfaceGroupOuterActions.K.E.HasOpenImageGenusOne p a b (Set.range κ)
-def LineFamilyOpenImage : Prop := ∀ (p : ℕ) [Fact p.Prime] (X : ClosedCurveField p) t, p ≠ 2 → Transcendental (Qb p) t → ∃ (Q E : Type) (_ : Group Q) (_ : TopologicalSpace Q) (_ : IsTopologicalGroup Q) (_ : CompactSpace Q)
-  (_ : TotallyDisconnectedSpace Q) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E) (_ : T2Space E) (a b : Fin 1 → Q) (u : Multiplicative ℤ_[p] →* Q) (j : Q →* E) (κ : E →* MulAut Q)
-  (π : E →* X.Au), (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) ∧ SurfaceActionLimitTower.F2 p a b ∧ Continuous u ∧ u (.ofAdd 1) = rel a b ∧ Continuous j ∧ Function.Injective j ∧ (∀ e q, j (κ e q) = e * j q * e⁻¹) ∧
-  (∀ z, IsOpen {e | π e z = z}) ∧ π.ker = j.range ∧ π.range = X.PointwiseFixingSubgroup {t} ∧ (∀ e, ∃ q, κ e (rel a b) = q * u (.ofAdd (cyclotomicCharacter X.Ω p (π e).toRingEquiv : ℤ_[p]ˣ)) * q⁻¹) ∧
-  SurfaceGroupOuterActions.K.E.HasOpenImageGenusOne p a b (κ '' {e | X.res (π e) = 1}) ∧
-  ∀ V ∈ X.PP t (Set.range fun i : Fin (2 * 1) => ((i : ℕ) + 1 : Qb p))ᶜ, ∀ s ∈ X.PointwiseFixingSubgroup (insert t X.ConstantField₃), s • V = V → ∃ e, π e = s ∧ κ e = 1
 end ProPGrothendieck.SurfaceActionWeightCriterion

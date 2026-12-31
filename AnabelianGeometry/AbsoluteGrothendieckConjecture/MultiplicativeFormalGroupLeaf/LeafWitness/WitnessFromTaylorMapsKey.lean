@@ -1,10 +1,10 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.LeafWitness.WitnessOverCp
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.GaloisActionOnCp.DiscreteNorm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MultiplicativeFormalGroupLeaf.RestrictionSections.Basic
 
 namespace AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness
 
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.LeafBundles.LeafBundleExample AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.GaloisActionOnSeries AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.KummerRestrictionMaps AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionMapIdentities AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RestrictionSections
-  AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.TwoAsm MvPowerSeries
+  AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal MvPowerSeries
 
 noncomputable section
 
@@ -64,40 +64,6 @@ def leafSectionDataOfSections (P : discreteValuedGaloisData p Cp G) (hp3 : 3 ≤
   k_levelRestriction := levelRestriction_restrictionSection P hO
   k_inj := hI
 
-theorem three_le_of_ne_two (hp2 : p ≠ 2) : 3 ≤ p := by
-  have := (Fact.out : p.Prime).two_le
-  omega
-
-theorem witness_key (P : discreteValuedGaloisData p Cp G) (hp2 : p ≠ 2) (k : ℕ) (hk : 1 ≤ k)
-    (hI : levelRestrictionInjective P) (hO : levelRestrictionSurjective P) (hN : levelRestrictionNormLower P) (Tt : levelTaylorData P hI hO) :
-    W4Norm (rankOneBase P) ∧ (rankOneBase P).taAreMonomialVariables ∧ (rankOneBase P).h = 1 ∧
-      ∃ N : leafBundle (rankOneBase P) (rankOneLeafData P (kummerDataOfSections P hI hO hN Tt))
-          (multiplicativeLeaf P _ (leafSectionDataOfSections P (three_le_of_ne_two hp2) hI hO hN Tt)), N.B.m = 2 ∧
-        ∀ i j : Fin 2, i ≠ j →
-          (twoClassAnalyticData P _ (leafSectionDataOfSections P (three_le_of_ne_two hp2) hI hO hN Tt) k hk).x i -
-            (twoClassAnalyticData P _ (leafSectionDataOfSections P (three_le_of_ne_two hp2) hI hO hN Tt) k hk).x j ∉
-              leafClassLattice (rankOneBase P) := by
-  obtain ⟨h1, h2, h3, N, hN', hcl, _⟩ :=
-    rankTwoLeafBundle_twoClassAnalyticData_spec P hp2 k hk _ (leafSectionDataOfSections P (three_le_of_ne_two hp2) hI hO hN Tt)
-  exact ⟨h1, h2, h3, N, hN', hcl⟩
-
 end
-
-theorem witness_Cp_key {p : ℕ} [Fact p.Prime] (T2 : unramifiedDiscreteProps p) (hp2 : p ≠ 2) (k : ℕ)
-    (hk : 1 ≤ k) (hI : levelRestrictionInjective (galoisDataOfUnramifiedDiscrete T2)) (hO : levelRestrictionSurjective (galoisDataOfUnramifiedDiscrete T2))
-    (hN : levelRestrictionNormLower (galoisDataOfUnramifiedDiscrete T2)) (Tt : levelTaylorData (galoisDataOfUnramifiedDiscrete T2) hI hO) :
-    W4Norm (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) ∧ (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).taAreMonomialVariables ∧
-      (rankOneBase (galoisDataOfUnramifiedDiscrete T2)).h = 1 ∧
-      ∃ N : leafBundle (rankOneBase (galoisDataOfUnramifiedDiscrete T2))
-          (rankOneLeafData (galoisDataOfUnramifiedDiscrete T2) (kummerDataOfSections (galoisDataOfUnramifiedDiscrete T2) hI hO hN Tt))
-          (multiplicativeLeaf (galoisDataOfUnramifiedDiscrete T2) _
-            (leafSectionDataOfSections (galoisDataOfUnramifiedDiscrete T2) (three_le_of_ne_two hp2) hI hO hN Tt)), N.B.m = 2 ∧
-        ∀ i j : Fin 2, i ≠ j →
-          (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfSections (galoisDataOfUnramifiedDiscrete T2) (three_le_of_ne_two hp2) hI hO hN Tt) k hk).x i -
-            (twoClassAnalyticData (galoisDataOfUnramifiedDiscrete T2) _
-              (leafSectionDataOfSections (galoisDataOfUnramifiedDiscrete T2) (three_le_of_ne_two hp2) hI hO hN Tt) k hk).x j ∉
-              leafClassLattice (rankOneBase (galoisDataOfUnramifiedDiscrete T2)) :=
-  witness_key (galoisDataOfUnramifiedDiscrete T2) hp2 k hk hI hO hN Tt
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.RankOneLeafWitness

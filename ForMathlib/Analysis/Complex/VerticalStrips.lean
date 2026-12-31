@@ -44,17 +44,6 @@ theorem entireBoundedInStrips_of_weakFEPair (P : WeakFEPair ℂ) : EntireBounded
       (Real.rpow_le_rpow_of_exponent_ge ht h.le (show a - 1 ≤ s.re - 1 by linarith)) (norm_nonneg (P.f_modif t))
     exact le_add_of_le_of_nonneg this h2
 
-lemma EntireBoundedInStrips.entirePolyGrowthInStrips {F : ℂ → ℂ} (h : EntireBoundedInStrips F) : EntirePolyGrowthInStrips F :=
-  ⟨h.diff, fun a b => by
-    obtain ⟨C, hC⟩ := h.bdd a b
-    exact ⟨C, 0, fun s h1 h2 => by simpa using hC s h1 h2⟩⟩
-
-lemma entirePolyGrowthInStrips_const (c : ℂ) : EntirePolyGrowthInStrips (fun _ => c) :=
-  ⟨differentiable_const c, fun _ _ => ⟨‖c‖, 0, fun s _ _ => by simp⟩⟩
-
-lemma entirePolyGrowthInStrips_id : EntirePolyGrowthInStrips (fun s => s) :=
-  ⟨differentiable_id, fun _ _ => ⟨1, 1, fun s _ _ => by simp⟩⟩
-
 lemma EntirePolyGrowthInStrips.mul {F G : ℂ → ℂ} (hF : EntirePolyGrowthInStrips F) (hG : EntirePolyGrowthInStrips G) : EntirePolyGrowthInStrips (fun s => F s * G s) :=
   ⟨hF.diff.mul hG.diff, fun a b => by
     obtain ⟨C, N, hC⟩ := hF.bdd a b
@@ -62,16 +51,6 @@ lemma EntirePolyGrowthInStrips.mul {F G : ℂ → ℂ} (hF : EntirePolyGrowthInS
     refine ⟨C * D, N + M, fun s h1 h2 => ?_⟩
     rw [norm_mul, pow_add, mul_mul_mul_comm]
     exact mul_le_mul (hC s h1 h2) (hD s h1 h2) (norm_nonneg _) ((norm_nonneg _).trans (hC s h1 h2))⟩
-
-lemma EntirePolyGrowthInStrips.add_const {F : ℂ → ℂ} (hF : EntirePolyGrowthInStrips F) (c : ℂ) : EntirePolyGrowthInStrips (fun s => F s + c) :=
-  ⟨hF.diff.add_const c, fun a b => by
-    obtain ⟨C, N, hC⟩ := hF.bdd a b
-    refine ⟨C + ‖c‖, N, fun s h1 h2 => ?_⟩
-    have h3 : 1 ≤ (1 + ‖s‖) ^ N := one_le_pow₀ (by linarith [norm_nonneg s])
-    have h4 := norm_add_le (F s) c
-    have h5 := hC s h1 h2
-    have h6 := mul_le_mul_of_nonneg_left h3 (norm_nonneg c)
-    linarith⟩
 
 theorem ExpGrowthInStrips.exists_nonneg {E : ℂ → ℂ} (h : ExpGrowthInStrips E) (a b : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖E s‖ ≤ C * Real.exp (C * |s.im|) := by
@@ -110,34 +89,6 @@ theorem ExpGrowthInStrips.prod {ι : Type} (t : Finset ι) {E : ι → ℂ → �
   | insert i t hi ih =>
     simp only [Finset.prod_insert hi]
     exact ExpGrowthInStrips.mul (hE i) ih
-
-theorem ExpGrowthInStrips.comp_add_one {E : ℂ → ℂ} (hE : ExpGrowthInStrips E) : ExpGrowthInStrips fun s => E (s + 1) := by
-  intro a b
-  obtain ⟨C, hC⟩ := hE (a + 1) (b + 1)
-  exact ⟨C, fun s h1 h2 => by simpa using hC (s + 1) (by simpa using h1) (by simpa using h2)⟩
-
-lemma differentiable_dslope {Φ : ℂ → ℂ} (hΦ : Differentiable ℂ Φ) (c : ℂ) : Differentiable ℂ (dslope Φ c) :=
-  differentiableOn_univ.1 ((differentiableOn_dslope univ_mem).2 hΦ.differentiableOn)
-
-theorem ExpGrowthInStrips.dslope_zero {f : ℂ → ℂ} (hf : Differentiable ℂ f) (h0 : f 0 = 0) (hb : ExpGrowthInStrips f) :
-    Differentiable ℂ (dslope f 0) ∧ ExpGrowthInStrips (dslope f 0) ∧ ∀ s : ℂ, s ≠ 0 → dslope f 0 s = f s / s := by
-  have hd : Differentiable ℂ (dslope f 0) := differentiable_dslope hf 0
-  have he : ∀ s : ℂ, s ≠ 0 → dslope f 0 s = f s / s := fun s hs => by
-    rw [dslope_of_ne _ hs, slope_def_field, h0, sub_zero, sub_zero]
-  refine ⟨hd, fun a b => ?_, he⟩
-  obtain ⟨C, hC⟩ := hb a b
-  obtain ⟨M, hM⟩ := (isCompact_closedBall (0 : ℂ) 1).exists_bound_of_continuousOn hd.continuous.continuousOn
-  refine ⟨max (max C M) 0, fun s h1 h2 => ?_⟩
-  rcases le_or_gt ‖s‖ 1 with h | h
-  · calc _ ≤ M := hM s (by simpa using h)
-      _ ≤ max (max C M) 0 * 1 := by simp
-      _ ≤ _ := by gcongr; exact Real.one_le_exp (by positivity)
-  · have hn : s ≠ 0 := by rintro rfl; simp at h; linarith
-    rw [he s hn, norm_div]
-    refine (div_le_self (norm_nonneg _) h.le).trans ((hC s h1 h2).trans ?_)
-    calc _ ≤ max (max C M) 0 * Real.exp (C * |s.im|) := by
-            gcongr; exact (le_max_left C M).trans (le_max_left _ _)
-      _ ≤ _ := by gcongr; exact (le_max_left C M).trans (le_max_left _ _)
 
 theorem ExtendsToRightHalfPlane.congr {F G : ℂ → ℂ} (h : ExtendsToRightHalfPlane F) (e : ∀ s : ℂ, 1 < s.re → G s = F s) : ExtendsToRightHalfPlane G := by
   obtain ⟨H, h1, h2⟩ := h

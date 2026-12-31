@@ -53,5 +53,4 @@ theorem exists_transcendental_single_zero {k F : Type} [Field k] [IsAlgClosed k]
     rw [← WithZero.exp_zero, WithZero.exp_le_exp] at this
     omega
 theorem g7_holds : G7 := fun _ _ _ _ _ _ _ tr al uL fg => exists_transcendental_single_zero tr al uL fg
-theorem t1h_g7 : G7 := g7_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

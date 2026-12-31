@@ -51,15 +51,6 @@ def NonsplitLocalTheoremAtLeastOneCusp : Prop := p ≠ 2 → ∀ (Γ : Subgroup 
     (α β : Fin g → π.ker) (x : Fin n → π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π →
     Function.Surjective π → ProP p π.ker → MarkSys p α β x → IsMarkedExtension p π x → KernelHomologyHodgeTateZeroOne p π → ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π x →
     IsCurveE p π.ker.subtype π x g
-def NonsplitLocalTheoremAtLeastTwoCusps : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E]
-    [IsTopologicalGroup E] [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π →
-    Function.Surjective π → ProP p π.ker → MarkSys p α β x → IsMarkedExtension p π x → KernelHomologyHodgeTateZeroOne p π → ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π x → 2 ≤ n →
-    IsCurveE p π.ker.subtype π x g
-
-def CrossedProductLocalTheorem (m : ℕ) : Prop := ∀ (X : Ctx p) (A : L0.Arith X) (c0 : Fin X.n), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → m ≤ X.n →
-    NoStableNoncuspidalClass p X.ρ X.x → IsCurveE p (CrossedProductTowers.GroupCrossedProduct.inl : X.F →* CrossedProductTowers.GroupCrossedProduct A) CrossedProductTowers.GroupCrossedProduct.rightHom X.x X.g
-
 def Sec_Cut : Prop := ∀ (E G : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E]
     [T2Space E] [TotallyDisconnectedSpace E] [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [T2Space G] [TotallyDisconnectedSpace G] (π : E →* G) (C : Set G) (s0 : C → E), Continuous π →
@@ -74,7 +65,5 @@ def Ctx_Cut : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E
     Function.Surjective π → ProP p π.ker → MarkSys p α β x → IsMarkedExtension p π x → KernelHomologyHodgeTateZeroOne p π → ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π x →
     ∃ ρ : ClosedSurfaceGroups.InertiaOfOpenSubgroup p Γ →* MulAut π.ker, ClosedSurfaceGroups.IsSectionConjOverInertia p π ρ ∧ MarkedGaloisHypotheses p (ClosedSurfaceGroups.InertiaOfOpenSubgroup p Γ) π.ker ρ α β x ∧ OnlyWeightsZeroOne p ρ ∧
       Good p ρ ∧ AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (x c0) ∧ NoStableNoncuspidalClass p ρ x
-def Red_Cut : Prop := Sec_Cut → Ctx_Cut p → (CrossedProductLocalTheorem p 2 → NonsplitLocalTheoremAtLeastTwoCusps p) ∧ (CrossedProductLocalTheorem p 1 → NonsplitLocalTheoremAtLeastOneCusp p)
-
 end
 end AbsoluteGrothendieck.CrossedProductExtension

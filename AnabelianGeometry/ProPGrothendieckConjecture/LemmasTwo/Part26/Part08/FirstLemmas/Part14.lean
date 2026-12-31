@@ -91,5 +91,4 @@ theorem t1h_g5 : G5 := by
   obtain ⟨δ, d0, h⟩ := M ε e0
   exact ⟨δ, d0, fun a ha => h a fun d => ha d.1 d.2⟩
 
-theorem g5_of : G5 := t1h_g5
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

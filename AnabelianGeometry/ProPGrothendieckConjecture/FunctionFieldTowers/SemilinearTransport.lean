@@ -130,15 +130,4 @@ theorem solutionsMoveAlongTwist_of_genusBasicProperties (hGN : GenusBasicPropert
   · rintro ⟨w, rfl⟩
     exact ⟨w, rfl⟩
 
-theorem exists_branchedGaloisCover_unit_example (n : ℕ) : ∃ T : BranchedGaloisCover k Unit, T.LiesOverWithActionFixing id 1 1 ∅ ∧ T.Sol n ⊤ ∧ T.Ext (RingHom.id k) T (RingHom.id _) := by
-  obtain ⟨M, _, _, h, -⟩ := exists_function_field_of_genus (k := k) n
-  have hL : ProfiniteSurfaceGroupLocal.Lin k (1 : Unit →* RingAut M) := ⟨fun _ _ => rfl, fun _ => isOpen_discrete _⟩
-  have hm : ∀ z, RingHom.id M z ∈ fx k (1 : Unit →* RingAut M) ⊤ := fun z => (mem_fixedField_iff_of_linear_action k Unit _ _ hL _ _).2 fun _ _ => rfl
-  let f := (RingHom.id M).codRestrict (fx k (1 : Unit →* RingAut M) ⊤) hm
-  have hg : IsFunctionFieldOfGenus k (fx k (1 : Unit →* RingAut M) ⊤) n := ((genusBasicProperties_holds (k := k) _ _ n h).1 (RingEquiv.refl k)
-    (RingEquiv.ofBijective f ⟨f.injective, fun z => ⟨z.1, rfl⟩⟩) (fun _ => rfl) n).2 rfl
-  let T : BranchedGaloisCover k Unit := ⟨M, 1, hL, fun _ _ _ => rfl, ⟨n, hg⟩, ∅, fun _ _ hd _ => (hd rfl).elim⟩
-  refine ⟨T, ⟨fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩, ⟨T, AlgHom.id _ _, ⟨hg, fun _ _ _ => rfl⟩, fun _ _ => rfl,
-    eq_top_iff.2 fun z _ => ⟨z, rfl⟩⟩, fun _ => rfl, fun _ _ => rfl, eq_top_iff.2 fun z _ => subset_adjoin _ _ ⟨z, rfl⟩⟩
-
 end ProPGrothendieck

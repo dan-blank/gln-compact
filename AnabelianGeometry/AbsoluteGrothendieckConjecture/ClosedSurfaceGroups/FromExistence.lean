@@ -36,10 +36,6 @@ theorem transportMatrixModCusps_of_existence : TransportMatrixModCusps p := Tr.t
 theorem th_Pair : TransportsAndPairsExist p :=
   TransportRankOne.Pair.transports_and_pairs_exist_of_inputs p (th_Ex p hN) (AbsoluteGrothendieck.W71.gaussFieldIsometricEmbeddings_holds₂ p) (closedSurface_classesOfPoint p) (closedSurface_stepProperties p) AbsoluteGrothendieck.GaussFieldAbelConverse.tateTwistH1VanishingCp_holds₂ (transportPreservesMultiplicity_of_existence p hN)
 theorem th_StepEx : StepsExist p := W72.stepsExist_of_existence p (th_Ex p hN) (AbsoluteGrothendieck.W71.gaussFieldIsometricEmbeddings_holds₂ p) (th_Pair p hN)
-theorem closedSurface_constantClassDimensionBound : ConstantClassDimensionBound p := Ce.constantClassDimensionBound_of_transport p (th_Ex p hN) (closedSurface_classesOfPoint p) (cuspStatement_holds₂ p) (closedSurface_classDuality p) (th_One p hN)
-  (th_Pair p hN) (transportPreservesMultiplicity_of_existence p hN) (transportMatrixModCusps_of_existence p hN)
-theorem th_Drop : MultiplicityDrops p := Ce.multiplicityDrops_of_transport p (th_Ex p hN) (closedSurface_classesOfPoint p) (cuspStatement_holds₂ p) (closedSurface_classDuality p) (th_One p hN)
-  (th_Pair p hN) (transportPreservesMultiplicity_of_existence p hN) (transportMatrixModCusps_of_existence p hN) (closedSurface_stepProperties p)
 theorem closedSurface_familyContainsLevel : FamilyContainsLevel p := Ce.familyContainsLevel_of_stepProperties p (th_Ex p hN) (closedSurface_classesOfPoint p) (cuspStatement_holds₂ p) (closedSurface_classDuality p) (th_One p hN)
   (th_Pair p hN) (transportPreservesMultiplicity_of_existence p hN) (transportMatrixModCusps_of_existence p hN) (closedSurface_stepProperties p)
 

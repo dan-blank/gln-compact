@@ -104,8 +104,5 @@ theorem isOpen_cosetStabilizer (X : Ctx p) (M : Mod X) (act : OpenInertiaAction 
   rintro τ ⟨hG, h0, hu⟩
   exact ⟨hG, h0, by rwa [Set.mem_preimage, cosetCocycle_of_mem X v h0] at hu⟩
 
-theorem cosetStabilizer_le_H0 (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : Pair p X.ρ M.V act M.ab)
-    (v : X.F) : cosetStabilizer X M act hP v ≤ X.H0 := fun τ h => h.2.1
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.OneCuspConstantClasses

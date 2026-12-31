@@ -38,16 +38,10 @@ theorem intJetSum_add : zk 𝒮 q t (a + a') V = zk 𝒮 q t a V ⊞₂ zk 𝒮 
   unfold zk; split_ifs; exacts [scaledJetSum_add, (zero_box _).symm]
 theorem integerJetSum_zero : zk 𝒮 q t 0 V = 0 := by
   unfold zk; split_ifs; exacts [scaledJetSum_zero, rfl]
-theorem boxSum_scaledJetSum (c : ℕ → JetWeights₂ σ q.1 w) (N) : HCone.boxSum (fun i => zc 𝒮 q t (c i) E) N = zc 𝒮 q t (∑ i ∈ range N, c i) E := by
-  induction N with
-  | zero => exact scaledJetSum_zero.symm
-  | succ n ih => rw [sum_range_succ, scaledJetSum_add, ← ih]; rfl
 theorem boxSum_intJetSum (c : ℕ → JetWeights₂ σ q.1 w) (N) : HCone.boxSum (fun i => zk 𝒮 q t (c i) V) N = zk 𝒮 q t (∑ i ∈ range N, c i) V := by
   induction N with
   | zero => exact integerJetSum_zero.symm
   | succ n ih => rw [sum_range_succ, intJetSum_add, ← ih]; rfl
-theorem finsetBoxSum_scaledJetSum {B : Type} (s : Finset B) (c : B → JetWeights₂ σ q.1 w) : finsetBoxSum s (fun i => zc 𝒮 q t (c i) E) = zc 𝒮 q t (∑ i ∈ s, c i) E :=
-  boxSum_rel (r := fun y c => y = zc 𝒮 q t c E) scaledJetSum_zero.symm (by rintro _ c _ c' rfl rfl; exact scaledJetSum_add.symm) fun _ _ => rfl
 theorem finsetBoxSum_intJetSum {B : Type} (s : Finset B) (c : B → JetWeights₂ σ q.1 w) : finsetBoxSum s (fun i => zk 𝒮 q t (c i) V) = zk 𝒮 q t (∑ i ∈ s, c i) V :=
   boxSum_rel (r := fun y c => y = zk 𝒮 q t c V) integerJetSum_zero.symm (by rintro _ c _ c' rfl rfl; exact intJetSum_add.symm) fun _ _ => rfl
 theorem scaledJetSum_fixed : FixX (A.res q) (fun ω α => E α ω) (zc 𝒮 q t a E) := by
@@ -62,8 +56,6 @@ theorem inner_scaledJetSum_eq_zero_of_indep (i : Indep (fun ω α => E α ω) Z)
   by_cases h : 7 ≤ q.1 ∧ JointlyUniform E
   · rw [scaledJetSum_eq_comb h.1 h.2]; exact inner_comb_eq_zero_of_indep _ h.2 i f
   · rw [zc, dif_neg h, coneInner_comm, coneInner_zero_right]
-theorem boxAdd_scaledJetSum_right_comm (i : Indep (fun ω α => E α ω) Z) (f : FixX (A.res q) Z y) (f' : FixX (A.res q) Z y') : (y ⊞₂ zc 𝒮 q t a E) ⊞₂ y' = (y ⊞₂ y') ⊞₂ zc 𝒮 q t a E :=
-  flat3 (inner_scaledJetSum_eq_zero_of_indep i f) (inner_scaledJetSum_eq_zero_of_indep i f') (inner_scaledJetSum_eq_zero_of_indep i ((fix_cone Z).box f f')).le
 theorem scaledJetSum_norm_sq_le_and_dist_clip_le {C : ℝ} (t0 : 0 < t) (l : Real.log q.1 ≤ C * t) (h : Wt ϱ a) : nrm (zc 𝒮 q t a E) ^ 2 ≤ card σ * ϱ ^ 2 * w * |C| ∧
     ∀ r : ℝ≥0, 0 < r → dist (zc 𝒮 q t a E) ((zc 𝒮 q t a E).clip r) ≤ 4 * nrm (zc 𝒮 q t a E) ^ 2 / r := by
   by_cases k : 7 ≤ q.1 ∧ JointlyUniform E
@@ -87,15 +79,10 @@ theorem inner_scaledJetSum_eq_of_uniform (u' : JointlyUniform E') : ip (zc 𝒮 
 theorem inner_scaledJetSum_eq_sum {F : NameSampleSpace → ZMod (q.1 ^ w)} (f : JetTheory.Unif F) : ip (zc 𝒮 q t a E) (zc 𝒮 q t a' E) =
     ∑ α, ip (zc 𝒮 q t (fun x => a (α, x.2)) fun _ : Unit => F) (zc 𝒮 q t (fun x => a' (α, x.2)) fun _ : Unit => F) := by
   rw [scaledJetSum_eq_comb h u, scaledJetSum_eq_comb h u, inner_comb_eq_sum _ u f]; exact sum_congr rfl fun α _ => by rw [scaledJetSum_eq_comb h (jointlyUniform_single f), scaledJetSum_eq_comb h (jointlyUniform_single f)]; rfl
-theorem inner_scaledJetSum_add_independent (i : Indep (fun ω α => E α ω) Z) (f : FixX (A.res q) Z y) (f' : FixX (A.res q) Z y') :
-    ip (zc 𝒮 q t a E ⊞₂ y) (zc 𝒮 q t a' E ⊞₂ y') = ip (zc 𝒮 q t a E) (zc 𝒮 q t a' E) + ip y y' := by
-  rw [scaledJetSum_eq_comb h u, scaledJetSum_eq_comb h u, inner_jetComb_add_independent _ u i f f']
 theorem scaledJetSum_shift_boxAdd_eq (i : Indep (fun ω α => E α ω) Z) (l : Wt 1 a) (κ : σ → Γ → ZMod (q.1 ^ w)) :
     zc 𝒮 q t a (fun α ω => E α ω + κ α (Z ω)) ⊞₂ sc t • FZ _ Z = zc 𝒮 q t a E ⊞₂ sc t • FZ _ Z := by
   rw [scaledJetSum_eq_comb h u, scaledJetSum_eq_comb h (E := fun α ω => E α ω + κ α (Z ω)) (ShiftOrder.shift u i fun z α => κ α z).1]
   exact comb_shift_boxAdd_eq _ u i (fun α x => by simpa only [Pi.smul_apply, smul_eq_mul, ← mul_sum] using mul_le_of_le_one_right' (l α x)) κ
-theorem scaledJetSum_shear {α γ : σ} (n : γ ≠ α) (l : ∀ x, a (α, x) ≤ a (γ, x)) (χ) : zc 𝒮 q t a (Sh E α γ χ) = zc 𝒮 q t a E := by
-  rw [scaledJetSum_eq_smul_comb h u, scaledJetSum_eq_smul_comb h (unif_sh u n χ), comb_shear₂ _ u n l]
 theorem scaledJetSum_linear_change_of_det_ne_zero [Fact (q.1 ^ w).Prime] (a) (M : Matrix σ σ (ZMod (q.1 ^ w))) (d : M.det ≠ 0) : JointlyUniform (fun α ω => ∑ γ, M α γ * E γ ω) ∧
     zc 𝒮 q t (alR σ a) (fun α ω => ∑ γ, M α γ * E γ ω) = zc 𝒮 q t (alR σ a) E := have k := jetComb_invertible_matrix (𝒮 q h).1 a M d E u
   ⟨k.1, by rw [scaledJetSum_eq_smul_comb h u, scaledJetSum_eq_smul_comb h k.1, k.2]⟩

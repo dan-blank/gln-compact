@@ -64,8 +64,6 @@ theorem mv_cyc_conj (a x z : F) : x ∈ Cyc (a⁻¹ * z * a) ↔ a * x * a⁻¹ 
 
 def conjComapSubgroup₂ (V : Subgroup F) (g : F) : Subgroup F := V.comap (MulAut.conj g).toMonoidHom
 
-theorem mem_conjComapSubgroup (V : Subgroup F) (g x : F) : x ∈ conjComapSubgroup₂ V g ↔ g * x * g⁻¹ ∈ V := Iff.rfl
-
 theorem isOpen_conjComapSubgroup (V : Subgroup F) (hV : IsOpen (V : Set F)) (g : F) :
     IsOpen (conjComapSubgroup₂ V g : Set F) :=
   hV.preimage (f := fun x => g * x * g⁻¹) ((continuous_const.mul continuous_id).mul continuous_const)

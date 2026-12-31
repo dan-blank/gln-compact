@@ -75,9 +75,6 @@ theorem seriesLinearPart_truncMul {R : ℕ} (x y : W0 R 2 → K) :
   funext i
   simp only [seriesLinearPart, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [truncMul_apply_one_letter]; ring
-theorem truncateLengthTwo_truncMul {R : ℕ} (x y : W0 R 3 → K) : truncateLengthTwo (truncMul x y) = truncMul (truncateLengthTwo x) (truncateLengthTwo y) := by
-  funext w
-  simp only [truncateLengthTwo, truncMul_apply]
 end ring
 
 variable (p : ℕ) [Fact p.Prime]
@@ -106,13 +103,6 @@ theorem app_neg {I : Type} [Fintype I] (Θ : I → I → ℂ_[p]) (u : I → ℂ
     infiniteMatrixMulVec p Θ (-u) = -infiniteMatrixMulVec p Θ u := by
   funext i
   simp [app_eq]
-theorem app_sum {I ι : Type} [Fintype I] (Θ : I → I → ℂ_[p]) (s : Finset ι) (f : ι → I → ℂ_[p]) :
-    infiniteMatrixMulVec p Θ (∑ l ∈ s, f l) = ∑ l ∈ s, infiniteMatrixMulVec p Θ (f l) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [app_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, app_add, ih]
-
 variable {V : Type} [Group V] [TopologicalSpace V] {R : ℕ} {b : Fin R → (⊤ : Subgroup V)}
   {μ : V → List (Fin R) → ℤ_[p]}
 

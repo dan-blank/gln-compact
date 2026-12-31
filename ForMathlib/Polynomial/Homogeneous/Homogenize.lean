@@ -16,13 +16,6 @@ noncomputable def homogenize (b : ι) (T : τ → ι) (e : ℕ) (f : MvPolynomia
     MvPolynomial ι R :=
   ∑ i ∈ Finset.range (e + 1), X b ^ (e - i) * rename T (homogeneousComponent i f)
 
-theorem isHomogeneous_homogenize (b : ι) (T : τ → ι) (e : ℕ) (f : MvPolynomial τ R) :
-    (homogenize b T e f).IsHomogeneous e := by
-  refine IsHomogeneous.sum _ _ _ fun i hi ↦ ?_
-  simpa [Nat.sub_add_cancel (Finset.mem_range_succ_iff.1 hi)] using
-    (isHomogeneous_X_pow b (e - i)).mul
-      ((homogeneousComponent_isHomogeneous i f).rename_isHomogeneous (f := T))
-
 section Value
 
 variable {b : ι} {T : τ → ι} {e : ℕ} {f : MvPolynomial τ R} {y : ι → A} {x : τ → A}
@@ -48,20 +41,6 @@ theorem eval₂_homogenize (degree_le : f.totalDegree ≤ e) (φ : R →+* A)
 
 variable {K L : Type*} [Field K] [Field L] [Algebra R K] [Algebra R L]
 
-theorem aeval_homogenize_of_ne_zero (degree_le : f.totalDegree ≤ e) {y : ι → K} (hy : y b ≠ 0) :
-    aeval y (homogenize b T e f) = y b ^ e * aeval (fun l ↦ y (T l) / y b) f :=
-  aeval_homogenize degree_le fun _ ↦ (div_mul_cancel₀ _ hy).symm
-
-theorem aeval_div_eq_zero_of_forall_isHomogeneous {x : ι → K} {y : ι → L} (hx : x b ≠ 0)
-    (hy : y b ≠ 0)
-    (relations : ∀ (a : MvPolynomial ι R) e, a.IsHomogeneous e → aeval x a = 0 → aeval y a = 0)
-    {p : MvPolynomial ι R} (hp : aeval (fun i ↦ x i / x b) p = 0) :
-    aeval (fun i ↦ y i / y b) p = 0 := by
-  have zero : aeval y (homogenize b id p.totalDegree p) = 0 :=
-    relations _ _ (isHomogeneous_homogenize ..)
-      (by simp [aeval_homogenize_of_ne_zero le_rfl hx, hp])
-  simpa [aeval_homogenize_of_ne_zero le_rfl hy, hy] using zero
-
 end Value
 
 noncomputable def dehomogenize : MvPolynomial (Option τ) R →ₐ[R] MvPolynomial τ R :=
@@ -72,27 +51,11 @@ theorem aeval_dehomogenize [Algebra R A] {x : Option τ → A} (one : x none = 1
   rw [dehomogenize, comp_aeval_apply]
   congr 2 with (_ | i) <;> simp [one]
 
-theorem IsHomogeneous.aeval_div_dehomogenize {L : Type*} [Field L] [Algebra R L]
-    {H : MvPolynomial (Option τ) R} {d : ℕ} (hH : H.IsHomogeneous d) {y : Option τ → L}
-    (hy : y none ≠ 0) :
-    MvPolynomial.aeval (fun i => y (some i) / y none) (dehomogenize H) =
-      MvPolynomial.aeval y H / y none ^ d :=
-  (aeval_dehomogenize (x := fun o => y o / y none) (div_self hy) H).trans (hH.aeval_div y _)
-
 theorem dehomogenize_monomial (ν : Option τ →₀ ℕ) (r : R) :
     dehomogenize (monomial ν r) = monomial ν.some r := by
   rw [dehomogenize, aeval_monomial,
     Finsupp.prod_option_index _ _ (fun _ ↦ pow_zero _) fun _ ↦ pow_add _]
   simp [monomial_eq]
-
-theorem map_dehomogenize (φ : R →+* A) (H : MvPolynomial (Option τ) R) :
-    map φ (dehomogenize H) = dehomogenize (map φ H) := by
-  induction H using induction_on' <;> simp [*, dehomogenize_monomial]
-
-theorem exists_dehomogenize_eq {p : MvPolynomial τ R} {d : ℕ} (hp : p.totalDegree ≤ d) :
-    ∃ H : MvPolynomial (Option τ) R, H.IsHomogeneous d ∧ dehomogenize H = p := by
-  refine ⟨homogenize none some d p, isHomogeneous_homogenize .., ?_⟩
-  rw [dehomogenize, aeval_homogenize hp (x := X)] <;> simp
 
 theorem IsHomogeneous.totalDegree_dehomogenize_le {H : MvPolynomial (Option τ) R} {d : ℕ}
     (hH : H.IsHomogeneous d) : (dehomogenize H).totalDegree ≤ d := by

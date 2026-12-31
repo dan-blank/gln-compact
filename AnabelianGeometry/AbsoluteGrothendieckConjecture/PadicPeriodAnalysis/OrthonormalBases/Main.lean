@@ -6,9 +6,6 @@ namespace AbsoluteGrothendieck.PadicPeriodAnalysis.OrthonormalBases
 
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs
 
-theorem equivariantCoordinateFunctionals_main (p : ℕ) (L : Type) [NontriviallyNormedField L] [IsUltrametricDist L]
-    [CompleteSpace L] [IsAlgClosed L] [CharZero L] : equivariantCoordinateFunctionals p L := equivariantCoordinateFunctionals_thm p L
-
 theorem baseEquivariantFunctionals_thm {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]

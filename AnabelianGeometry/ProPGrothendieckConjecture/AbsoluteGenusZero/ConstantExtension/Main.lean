@@ -83,5 +83,4 @@ theorem of_bv (bv : HomsConstantFieldExtension) : MotiveConstantFieldExtension :
   choose Φ hΦ using fun i => exists_linearEquiv_span_of_bijOn (r i) (rs i) (rb i)
   exact ⟨F, _, _, ‹_›, n, D, _, _, fun Γ' _ _ _ => mo_conj_image_constantExtension ι J r (LinearEquiv.piCongrRight Φ) hD dv rc rs re (fun l i x => hΦ i (l i) x) ex φ mo⟩
 
-theorem motiveConstantFieldExtension_of (bv : HomsConstantFieldExtension) (_ex : SubfieldMapExtension) : MotiveConstantFieldExtension := of_bv bv
 end ProPGrothendieck.AbsoluteGenusZero

@@ -8,7 +8,5 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem nn_N : LineLatticeStatement p := nn_glue p (nn_free p) (nn_lat p)
 
-theorem nn_main (_h1 : LineCoordinatesExist p) (_h2 : IndependenceStatement p) (_h3 : CoordinateNormProperties p) : LineLatticeStatement p := nn_N p
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LineLattice

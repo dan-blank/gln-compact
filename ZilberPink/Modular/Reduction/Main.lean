@@ -260,7 +260,4 @@ theorem exists_isMinimalSpecialCoordinateSet {n : ℕ} (p : Ideal (MvPolynomial 
   obtain ⟨T, hT, hsp⟩ := Nat.sInf_mem hne
   exact ⟨T, hsp, le_antisymm hT (Nat.sInf_le ⟨T, le_rfl, hsp⟩)⟩
 
-noncomputable def mx {n : ℕ} (x : Fin n → ℂ) : Ideal (MvPolynomial (Fin n) ℂ) :=
-  RingHom.ker (MvPolynomial.eval x)
-
 end ZilberPinkModular.Z.MainReduction₂

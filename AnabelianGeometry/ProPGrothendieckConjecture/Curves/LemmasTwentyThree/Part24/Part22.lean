@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part18
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasNineteen.Part20
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.W
@@ -115,9 +114,6 @@ theorem mul_mem_productSumsSubgroup {i j a b} (u : a ∈ productSumsSubgroup G i
   refine (AddSubgroup.closure_le ((productSumsSubgroup G (i + j)).comap (AddMonoidHom.mulLeft (∏ i, m i)))).2 ?_ v
   rintro _ ⟨m', x', rfl⟩
   exact AddSubgroup.subset_closure ⟨Fin.append m m', Fin.addCases (by simpa using x) (by simpa using x'), by simp [Fin.prod_univ_add]⟩
-theorem pow_mem_productSumsSubgroup {i a} (u : a ∈ productSumsSubgroup G i) : ∀ j, a ^ j ∈ productSumsSubgroup G (i * j)
-  | 0 => AddSubgroup.subset_closure ⟨Fin.elim0, fun i => i.elim0, by simp⟩
-  | j + 1 => pow_succ a j ▸ mul_mem_productSumsSubgroup (pow_mem_productSumsSubgroup u j) u
 theorem mem_productSumsSubgroup_one {a} (u : a ∈ G) : a ∈ productSumsSubgroup G 1 := AddSubgroup.subset_closure ⟨fun _ => a, fun _ => u, by simp⟩
 theorem coeff_mem_productSumsSubgroup_of_mem_closure {r : E[X]} (h : r ∈ Subring.closure ((C · * X) '' G)) : ∀ n, r.coeff n ∈ productSumsSubgroup G n := by
   induction h using Subring.closure_induction with

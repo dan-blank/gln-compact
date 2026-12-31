@@ -78,9 +78,6 @@ theorem towerAction_one₄ (T : Pre0 A) (z : T.KK) : T.a 1 z = z := by
   rw [this, map_one]
   rfl
 
-theorem towerAction_inv_apply_apply₂ {T : Pre0 A} {d : X.F} (hd : d ∈ T.D) (z : T.KK) : T.a d⁻¹ (T.a d z) = z := by
-  rw [← towerAction_mul₃ (T.D.inv_mem hd) hd, inv_mul_cancel, towerAction_one₄]
-
 theorem towerAction_apply_inv_apply₂ {T : Pre0 A} {d : X.F} (hd : d ∈ T.D) (z : T.KK) : T.a d (T.a d⁻¹ z) = z := by
   rw [← towerAction_mul₃ hd (T.D.inv_mem hd), mul_inv_cancel, towerAction_one₄]
 

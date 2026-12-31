@@ -7,14 +7,14 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemm
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part31
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part13
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part14
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part33
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part21
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part20
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Part19
+import AnabelianGeometry.ProPGrothendieckConjecture.VirtuallySolubleAction.Logarithms.MatrixLogarithm.LieAlgebra
+import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FreeProPQuotients.LocallyConstantModule
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part22
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OneFibre.Steps.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part19
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part10
 
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.K
 theorem k_g0 (gs : FixedClassesGiveGoodModel) : G0 := g0_of tt_holds (fixed_class_statement_of_previous t1e_sq_holds) gs extensionAuxiliaryStatement_holds
-theorem k_lc (na : CurveAtEachPlace.Z.MotivesGiveCurveAllTypes) : LC := lc_of na extensionWeights_holds proPQuotientStatement_holds
-theorem co_pre (c1 : C1) (na : CurveAtEachPlace.Z.MotivesGiveCurveAllTypes) (gs : FixedClassesGiveGoodModel) : CriterionWithoutLocalClause := co_of c1 (k_lc na) (lo_of t1e_sq_holds) (unramified_statement_of_unramified_almost_everywhere uniformApprox_holds) inertiaActionStatement_holds (k_g0 gs) no_holds necessityAuxiliaryStatement_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.K

@@ -273,8 +273,6 @@ theorem connectionIterateBound_holds : connectionIterateBound D := by
   refine (hsum univ).2.trans ?_
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hla0 hla.le k) hKw0
 
-theorem connection_bound_of_preserves_sections : boundOfPreservesSections D := fun _ => connectionIterateBound_holds D
-
 end
 
 end AbsoluteGrothendieck.SenModuleBundle.Bd

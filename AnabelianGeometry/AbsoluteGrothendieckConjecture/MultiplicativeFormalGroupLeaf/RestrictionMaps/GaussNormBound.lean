@@ -38,48 +38,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (P : discreteValuedGaloisData p Cp G)
 
-theorem rankOneBase_gauss_coeff_le_repNorm (y : AddMonoidAlgebra (rankOneBase P).PS (padicRationalSpace p (rankOneBase P).h))
-    (a : padicRationalSpace p (rankOneBase P).h) :
-    (rankOneBase P).gauss (y.coeff a) ≤ (rankOneBase P).repNorm y := by
-  classical
-  have hnn : ∀ b, 0 ≤ (rankOneBase P).gauss (y.coeff b) := fun b =>
-    MvPowerSeries.gaussNorm_nonneg _ _ _ fun x => norm_nonneg x
-  have hbdd : BddAbove (Set.range fun b => (rankOneBase P).gauss (y.coeff b)) := by
-    refine ⟨∑ b ∈ y.coeff.support, (rankOneBase P).gauss (y.coeff b), ?_⟩
-    rintro _ ⟨b, rfl⟩
-    by_cases hb : b ∈ y.coeff.support
-    · exact Finset.single_le_sum (f := fun b => (rankOneBase P).gauss (y.coeff b))
-        (fun c _ => hnn c) hb
-    · show (rankOneBase P).gauss (y.coeff b) ≤ _
-      rw [Finsupp.notMem_support_iff.mp hb]
-      unfold W4Base.gauss
-      rw [MvPowerSeries.gaussNorm_zero _ _ norm_zero]
-      exact Finset.sum_nonneg fun c _ => hnn c
-  exact le_ciSup hbdd a
-
-theorem gauss_rep (hp3 : 3 ≤ p) (n : ℕ)
-    (y : AddMonoidAlgebra (rankOneBase P).PS (padicRationalSpace p (rankOneBase P).h))
-    (hy : ∀ a, y.coeff a ∈ (rankOneBase P).PolydiscTateAlgebra ⊤)
-    (hs : ∀ a ∈ y.coeff.support, a ∈ (rankOneBase P).lat n) :
-    levelRestriction P n (Ideal.Quotient.mk _ y) ∈ tateAlgebraEqualRadius Cp 1 (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key.levelRadius p n) ∧
-      polyradiusGaussNorm (fun _ : Fin 1 => AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Key.levelRadius p n) (levelRestriction P n (Ideal.Quotient.mk _ y)) ≤
-        (rankOneBase P).repNorm y := by
-  have hy' : y = ∑ a ∈ y.coeff.support, AddMonoidAlgebra.single a (y.coeff a) :=
-    (AddMonoidAlgebra.sum_coeff_single y).symm
-  have hk : levelRestriction P n (Ideal.Quotient.mk _ y) =
-      ∑ a ∈ y.coeff.support, levelRestriction P n ((rankOneBase P).mono a (y.coeff a)) := by
-    conv_lhs => rw [hy']
-    rw [map_sum, map_sum]
-    rfl
-  have hM : 0 ≤ (rankOneBase P).repNorm y :=
-    (MvPowerSeries.gaussNorm_nonneg _ _ _ fun x => norm_nonneg x).trans
-      (rankOneBase_gauss_coeff_le_repNorm P y 0)
-  rw [hk]
-  exact sum_mem_tateAlgebra_and_gaussNorm_le₂ (r_bounds (p := p) n).1 _ _
-    (fun a ha => (levelRestriction_mono_tate P hp3 n a (hs a ha) _ (hy a)).1) hM
-    (fun a ha => (levelRestriction_mono_tate P hp3 n a (hs a ha) _ (hy a)).2.trans
-      (rankOneBase_gauss_coeff_le_repNorm P y a))
-
 theorem rankOneBase_exists_representative_lat (n : ℕ) (x : (rankOneBase P).Ainf) (hx : x ∈ (rankOneBase P).A n ⊤) :
     ∃ y : AddMonoidAlgebra (rankOneBase P).PS (padicRationalSpace p (rankOneBase P).h),
       (∀ a, y.coeff a ∈ (rankOneBase P).PolydiscTateAlgebra ⊤) ∧ (∀ a ∈ y.coeff.support, a ∈ (rankOneBase P).lat n) ∧

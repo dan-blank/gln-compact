@@ -18,19 +18,6 @@ def smallExpInTate {F : Subfield Cp} (hF : S.F' ≤ F) (x : padicRationalSpace p
   ⟨S.expLin (S.lin x), w_exp_mem (S.lin x) (fun j => hF (w_lin_mem S x j))
     ((aedeca_mem_small S).mp hx)⟩
 
-lemma smallExpInTate_add {F : Subfield Cp} (hF : S.F' ≤ F) {x y : padicRationalSpace p S.h}
-    (hx : x ∈ aedeca_small S) (hy : y ∈ aedeca_small S) :
-    smallExpInTate S hF (x + y) (add_mem hx hy) = smallExpInTate S hF x hx * smallExpInTate S hF y hy := by
-  apply Subtype.ext
-  show S.expLin (S.lin (x + y)) = S.expLin (S.lin x) * S.expLin (S.lin y)
-  rw [aedeca_lin_add, aedeca_expLin_add]
-
-lemma smallExpInTate_zero {F : Subfield Cp} (hF : S.F' ≤ F) :
-    smallExpInTate S hF 0 (zero_mem _) = 1 := by
-  apply Subtype.ext
-  show S.expLin (S.lin 0) = 1
-  rw [aedeca_lin_zero, aedeca_expLin_zero]
-
 def expCharacterTateUnits {F : Subfield Cp} (hF : S.F' ≤ F) (A : AddSubgroup (padicRationalSpace p S.h)) :
     Multiplicative ((aedeca_small S).addSubgroupOf A) →* (S.PolydiscTateAlgebra F)ˣ where
   toFun t :=

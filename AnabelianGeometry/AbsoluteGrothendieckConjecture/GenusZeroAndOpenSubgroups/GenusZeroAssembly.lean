@@ -13,24 +13,10 @@ open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendi
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-def genusZeroSupportConditional : Prop := NoncuspidalNotConjIntoMirror p → MirrorSide p → FlowsByCuspEdges p → TreeCrossingHom p → GenusZeroTreeStatement p → G1Q_Cut p →
-  CuspFilling p → GenusZeroSupportStructure p
-
-theorem genusZeroWeightsZeroOne_of_finiteStructureReduction (hNC : NoncuspidalNotConjIntoMirror p) (hMIR : MirrorSide p) (hcuspEdgeFlows : FlowsByCuspEdges p)
-    (hUNIT : TreeCrossingHom p) (hOrthogonalTreeFlows : GenusZeroTreeStatement p) (hG1Q : G1Q_Cut p) (hQUO : CuspFilling p)
-    (hBUN : LaminarFamilySingletons p) (hZ0 : genusZeroSupportConditional p) (hLaminarFamilyFunctions : FiniteStructureReduction p) : GenusZeroStatement p :=
-  hLaminarFamilyFunctions (hZ0 hNC hMIR hcuspEdgeFlows hUNIT hOrthogonalTreeFlows hG1Q hQUO) hBUN
-
 theorem genusZeroWeightsZeroOne_of_support_of_laminar (hZ : GenusZeroSupportStructure p) (hBUN : LaminarFamilySingletons p) : GenusZeroStatement p :=
   LaminarFamilyFunctions.fin0_main p hZ hBUN
 
 theorem genusZeroWeightsZeroOne_of_supportStructure (hZ : GenusZeroSupportStructure p) : GenusZeroStatement p := genusZeroWeightsZeroOne_of_support_of_laminar p hZ (GraphFlows.laminarFamilySingletons_holds p)
-
-theorem genusZeroSupportStructure_of_conditional (hZ0 : genusZeroSupportConditional p) : GenusZeroSupportStructure p :=
-  hZ0 (CuspidalElements.noncuspidalNotConjIntoMirror_holds p) (CuspidalElements.mirrorSide_holds p) (GraphFlows.graph_main p) (CrossingHomomorphism.unit_cut p) (OrthogonalTreeFlows.genusZeroTreeStatement_holds p)
-    EquivariantQuotient.g1q_main EquivariantQuotient.quo_main
-
-theorem genusZeroWeightsZeroOne_of_conditional (hZ0 : genusZeroSupportConditional p) : GenusZeroStatement p := genusZeroWeightsZeroOne_of_supportStructure p (genusZeroSupportStructure_of_conditional p hZ0)
 
 end
 end AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopA

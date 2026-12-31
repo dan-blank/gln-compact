@@ -75,18 +75,4 @@ theorem m_wd : RationalPointProperties → DecompositionGroupConj → PointConne
     obtain ⟨V, hV, rfl⟩ := hx
     obtain ⟨V', hV', rfl⟩ := hy
     exact ⟨we_of_germActsThrough (k V' hV').2.1 (weightCriterion_we_holds p Y Z' W' V hV V' hV' (we_of_germActsThrough (k V hV).2.2 h.1)), near_second_homology_of_germActsThrough (k V' hV').2.1 (surfaceGroupAction_ho p Y Z' W' V hV V' hV' (near_second_homology_of_germActsThrough (k V hV).2.2 h.2))⟩
-theorem du_dw_dl_of_decompositionGroupConj_wd_kd_nd : DecompositionGroupConj → WeightsSpreadOverPoints → M.HigherBaseCore → M.HigherBaseNormalForm → SurfaceActionLimitTower.OneFibreAnyDimensionCriterion ∧ SurfaceActionLimitTower.WeightsZeroOneNoFiniteOrbitCriterion ∧ (M.OpenImageGivesWeights → SurfaceActionLimitTower.DL) := by
-  intro lod wd kd nd
-  refine ⟨?_, ?_, fun hd => ?_⟩ <;> intro p _ K Ω Q E _ _ _ _ _ _ F _ A R _ _ _ _ _ _ _ _ _ _ g a b j π h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 <;>
-    obtain ⟨_, Y, Z, W, k1, k2, k3, k4, k5, k6, k7⟩ := nd p K Ω Q E F A R g a b j π h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
-  · intro o
-    obtain ⟨x, hx⟩ := k1 o
-    have H := weightCriterion_cw_holds p Y Z _ (lod p Y Z W x).1 hx
-    exact k7 (kd p Y Z W (fun y => wd p Y Z W x y ⟨H.1, nr_of_forall_mem H.2.2⟩) (k3.1 (k4 (ns_top_of_ns H.2.1))))
-  · intro h w n
-    obtain ⟨x, hx⟩ := k2 w
-    exact k7 (kd p Y Z W (fun y => wd p Y Z W x y ⟨hx, ⊤, fun e _ _ => k5 h e⟩) (k3.1 n))
-  · intro h s
-    obtain ⟨n, x, hx⟩ := hd p Y Z W (k5 h) (k6 s)
-    exact k7 (kd p Y Z W (fun y => wd p Y Z W x y ⟨hx, ⊤, fun e _ _ => k5 h e⟩) n)
 end ProPGrothendieck.SurfaceActionLimitTower.M

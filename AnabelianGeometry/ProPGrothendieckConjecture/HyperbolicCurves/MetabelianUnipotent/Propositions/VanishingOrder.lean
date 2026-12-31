@@ -9,5 +9,4 @@ def ForAllVanishingOrderData (T : ∀ (p : ℕ) [Fact p.Prime] (X : ClosedCurveF
 def LeadingCoefficientEstimate : Prop := ForAllVanishingOrderData fun p _ X t _ J _ ρ D ψ c s j M => ∀ ε : ℝ, ‖ρ‖ ≤ 1 → (∀ g ∈ J, ‖ψ g - 1‖ ≤ ε ∧ ‖c g‖ ≤ 1) → ∃ L : ℂ_[p], ∀ W ∈ D, ‖cr X t ψ c W - L * s W ^ j‖ ≤ p ^ 12 * M * max (max ε ‖ρ‖) (‖s W‖ / ‖ρ‖) * ‖s W‖ ^ j
 def VanishingOrderRises : Prop := ForAllVanishingOrderData fun p _ X t B J V ρ D ψ c s j M => (∀ g ∈ J, ‖ψ g - 1‖ * p ^ 12 ≤ 1) → (∀ δ > (0 : ℝ), ∃ (J' : Subgroup X.Au) (ρ' : _) (b' : _), J' ≤ J ∧ AutomorphismCondition X (· ∈ J') ∧ IsSheetOverDisc X t B J' V ρ' b' ∧ ∀ W ∈ PadicSimpsonCocycles.SheetPlacesOverDisc X t V ρ' b', ‖cr X t ψ c W‖ ≤ δ * ‖s W‖ ^ j) →
   ∀ W ∈ D, ‖cr X t ψ c W‖ * ‖ρ‖ ≤ M * ‖s W‖ ^ (j + 1)
-def VanishingOrderImplication : Prop := LeadingCoefficientEstimate → VanishingOrderRises → B9 → J3
 end ProPGrothendieck.HyperbolicCurves

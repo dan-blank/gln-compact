@@ -14,9 +14,6 @@ variable {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : Univ
 
 def sf {b : Base} {V : Type} [Fintype V] (K : ℕ → Type) [∀ j, Field (K j)] (ι : ExponentialSizeIndexSets b) (a : MonomialBoxLevel b V) (u : Option V) (i : ℕ → ℕ) : Mat K (amb ι a) (amb ι a) :=
   fun j y z => if y.1 = z.1 ∧ ∀ u', (y.2 u' : ℕ) = z.2 u' + if u' = u then i j else 0 then 1 else 0
-def ModularOfShiftInvariantTiling : Prop := ∀ {A : Arith} {b : Base} {F : Fld} (g : ModuleSystemFoundation A b F) {V : Type} [Fintype V] {ι : ExponentialSizeIndexSets b} (a a' : MonomialBoxLevel b V) (y : g.toGlobalLocalConeSystem.S.X (amb ι a)),
-  Tendsto b.H₀ b.U atTop → (∀ p, Tendsto p b.U atTop → Times p a a' →
-    (∀ u i, (∀ j, i j ≤ a.s j u) → g.toGlobalLocalConeSystem.S.op (sf _ ι a' u i) (up _ a a' y) = up _ a a' y) → IsModularAtLevel _ a y) ∧ (Fit a a' → IsModularAtLevel _ a y → IsModularAtLevel _ a' (up _ a a' y))
 abbrev JointlyUniformMod {σ : Type} [Fintype σ] {m : ℕ} [NeZero m] (E : σ → NameSampleSpace → ZMod m) : Prop := JetTheory.Unif fun ω α => E α ω
 namespace Cx
 variable (c : Cx A T x) {σ : Type} [Fintype σ]
@@ -51,17 +48,10 @@ def CvG : Prop := ∀ v (σ : Type) [Fintype σ] (d : σ → ℕ) (G : c.Nam σ)
 def Hul : Prop := ∀ (σ : Type) [Fintype σ] (d : σ → ℕ) (G : c.Nam σ), (∀ p, d p ≤ 2 * k) → (∀ v, c.IsContextWindow v → BoundedDegreeNearlyUniform v G) → Lw G →
   ∃ y ∈ c.HeightIndexedElementSet (c.sc 1) (c.O c.a₂), IsModularAtLevel _ _ y ∧ IsG d G _ y ∧ ∀ a, Fit c.a₂ a → (∀ᶠ j in c.UU, ∀ u, a.s j u ≤ c.Q j) →
     up _ _ a y ∈ c.HeightIndexedElementSet (c.sc 1) _ ∧ IsModularAtLevel _ _ (up _ _ a y) ∧ IsG d G a (up _ _ a y)
-def Cel : Prop := ∀ d ≤ 2 * k, ∀ (μ : ℕ → ℕ) (Z : ∀ j, NameSampleSpace → c.Zn j),
-  (∀ᶠ j in c.UU, JetTheory.Unif (Z j) ∧ c.Q j ^ (2 * k + 2) ≤ μ j ∧ μ j * c.Q j ^ (2 * k + 1) ≤ l ^ c.ν j) → ∃ y ∈ c.HeightIndexedElementSet (fun j => c.D j / c.D₁ j) (one c.b),
-    ∀ᶠ v in c.most, c.red v y = (c.pl v).pt _ fun j ω => (c.qi v d j * Z j ω).val / μ j
 def Pos : Prop := ∀ d : Fin n → ℕ, (∀ p, d p ≤ 2 * k) → ∀ y : c.TruncationAuxType, IsModularAtLevel _ _ y →
   (∀ g : ℕ → Ren, (∀ j, (∀ e, c.Z j e ∘ (g j).1 = c.Z j e) ∧ ∀ h, Commute (c.π j h) (g j)) → c.K.S.ren g y = y) → 0 ≤ ip y (c.hD d)
 end Cx
-def HullPointsAuxiliaryStatement : Prop := All fun c => c.Pos
 def AtomsStatement : Prop := All fun c => c.Ats
 def VariableNamesStatement : Prop := All fun c => c.Nms
-def HullCellStatement : Prop := All fun c => c.CvG
 def HullStatement : Prop := All fun c => c.Ats → c.CvG → c.Hul
-def CellsStatement : Prop := All fun c => c.Ats → c.Cel
-
 end JetModuleSystems.S

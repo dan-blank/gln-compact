@@ -11,19 +11,6 @@ variable {C' : Type} [NontriviallyNormedField C'] [IsUltrametricDist C'] {g : �
   {act : G → MvPowerSeries (Fin g) C' → MvPowerSeries (Fin g) C'}
   {d : Derivation C' (MvPowerSeries (Fin g) C') (MvPowerSeries (Fin g) C')}
 
-theorem one_piece (B : polydiscConnectionBundle p C' g act d) (x la' : C') (t : ℝ) (R : Finset C')
-    (E : C' → ℝ → Matrix (Fin B.n) (Fin B.n) (MvPowerSeries (Fin g) C'))
-    (himg : ∀ r ∈ admissibleNormRadii C' p, ∀ b ∈ R, ∀ w,
-      (w ∈ idempotentBundleSections (B.e r) r ∧ (E b r).mulVec w = w) ↔ w ∈ sectionsOfGrowthLe B (x + la' * b) t r)
-    (hsum : ∀ r ∈ admissibleNormRadii C' p, ∑ b ∈ R, E b r = B.e r)
-    {b₀ : C'} (hb₀ : b₀ ∈ R) (hzero : ∀ r ∈ admissibleNormRadii C' p, ∀ b ∈ R, b ≠ b₀ → E b r = 0) :
-    ∀ r ∈ admissibleNormRadii C' p, ∀ w ∈ idempotentBundleSections (B.e r) r, w ∈ sectionsOfGrowthLe B (x + la' * b₀) t r := by
-  intro r hr w hw
-  have hE : E b₀ r = B.e r := by
-    rw [← hsum r hr, Finset.sum_eq_single b₀ (fun b hb hbb => hzero r hr b hb hbb)
-      (fun h => absurd hb₀ h)]
-  exact (himg r hr b₀ hb₀ w).1 ⟨hw, by rw [hE]; exact hw.2⟩
-
 theorem pieces_dichotomy (R : Finset C') {n : ℕ}
     (E : C' → ℝ → Matrix (Fin n) (Fin n) (MvPowerSeries (Fin g) C')) (S : Set ℝ) :
     (∃ b₀ ∈ R, ∀ r ∈ S, ∀ b ∈ R, b ≠ b₀ → E b r = 0) ∨

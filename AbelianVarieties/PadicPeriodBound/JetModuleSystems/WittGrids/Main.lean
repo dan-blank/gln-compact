@@ -29,30 +29,4 @@ theorem cnt_le (k : ℕ) : Nat.card {m : σ × Fin w →₀ ℕ // Finsupp.weigh
     rw [← Nat.div_add_mod (m.1 x) (q ^ (w - 1 - x.2)), a, b, Nat.div_add_mod]
   · rw [Nat.card_prod, h0, Nat.card_pi]
     simp only [Nat.card_eq_fintype_card, Fintype.card_fin, le_refl]
-omit hq in
-theorem mul_simplexCount_le_add_sq_mul (N k : ℕ) : (k + N) * lv (N + 1) (k + N) ≤ (k + N) * lv (N + 1) k + N ^ 2 * lv (N + 1) (k + N) := by
-  rcases N with _ | n
-  · simp
-  have a := Nat.mul_le_mul_left (k + (n + 1)) (levelCount_add_le n k (n + 1))
-  have b := Nat.mul_le_mul_left (n + 1) (mul_levelCount_le (n + 1) (k + (n + 1)))
-  nlinarith
-theorem grid_cnt (k : ℕ) :
-    (k - (card σ * w) ^ 2 : ℝ) * Nat.card {m : σ × Fin w →₀ ℕ // Finsupp.weight (wt q w) m ≤ q ^ (w - 1) * k} ≤
-      k * Nat.card {d : σ × Fin w → ℕ // ∑ x, d x + card σ * w ≤ k} * ∏ x : σ × Fin w, (q : ℝ) ^ (w - 1 - x.2) := by
-  rcases le_total (k - (card σ * w) ^ 2 : ℝ) 0 with h | h
-  · exact (mul_nonpos_of_nonpos_of_nonneg h (Nat.cast_nonneg _)).trans (by positivity)
-  have h1 : (card σ * w) ^ 2 ≤ k := by exact_mod_cast sub_nonneg.1 h
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' ((Nat.le_self_pow two_ne_zero _).trans h1)
-  have h0 := card_simplex (σ × Fin w) j
-  rw [Fintype.card_prod, Fintype.card_fin] at h0
-  simp only [add_le_add_iff_right]
-  rw [h0]
-  refine (mul_le_mul_of_nonneg_left (Nat.cast_le.2 (cnt_le _)) h).trans ?_
-  have h2 := (Nat.cast_le (α := ℝ)).2 (mul_simplexCount_le_add_sq_mul (card σ * w) j)
-  push_cast at h2 ⊢
-  rw [← mul_assoc]
-  exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-
-theorem gridStatement_holds : GridStmt q w := fun _ _ _ _ _ k => ⟨grid_onto k, grid_cnt k, mem_powerIdeal_iff_coeff_eq_zero, gh_nil⟩
-theorem w2 : W2Stmt := ⟨zeroStmt, fun _ _ => ⟨dwork, tay, fun _ => ⟨tauStatement_holds, ghostStatement_holds, gridStatement_holds, vStmt⟩⟩⟩
 end MumfordTateTateForms.AW

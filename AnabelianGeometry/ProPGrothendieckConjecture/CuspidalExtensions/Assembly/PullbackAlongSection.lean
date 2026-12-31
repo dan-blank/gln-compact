@@ -3,5 +3,4 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Curves.Co
 
 namespace ProPGrothendieck.CuspidalExtension
 theorem cuspidalInertia_SG_holds : ExtensionSectionLemma := cuspidalInertia_SG_of_GQ constantReduction_main
-theorem pullback_movingCusp_along_section_holds : CurveIsPullbackOfMovingCusp := pullback_along_section_of_GQ constantReduction_main
 end ProPGrothendieck.CuspidalExtension

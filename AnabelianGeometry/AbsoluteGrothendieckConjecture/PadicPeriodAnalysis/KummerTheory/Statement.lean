@@ -40,10 +40,6 @@ def onePlusPowSmallBound (L : Type*) [NormedField L] [IsUltrametricDist L] (p : 
 def onePlusPowLargeBound (L : Type*) [NormedField L] [IsUltrametricDist L] (p : ℕ) : Prop :=
   p.Prime → extendsPadicNorm L p → ∀ x : L, padicExpRadius p < ‖x‖ → ‖(1 + x) ^ p - 1 - x ^ p‖ < ‖x‖ ^ p
 
-def multiaffineNotPthPowerCharP (k : Type*) [Field k] (p g : ℕ) : Prop :=
-  p.Prime → CharP k p → ∀ f : MvPolynomial (Fin g) k, (∀ I ∈ f.support, ∀ i, I i ≤ 1) → (∃ I ∈ f.support, I ≠ 0) →
-    ∀ q : FractionRing (MvPolynomial (Fin g) k), q ^ p ≠ algebraMap _ _ f
-
 def expNotPthPower (F L : Type*) [NontriviallyNormedField F] [IsUltrametricDist F]
     [NormedField L] [IsUltrametricDist L] [CompleteSpace L] (p g : ℕ) : Prop :=
   p.Prime → extendsPadicNorm F p → ∀ rh : Fin g → ℝ, (∀ i, 0 < rh i) →
@@ -51,14 +47,6 @@ def expNotPthPower (F L : Type*) [NontriviallyNormedField F] [IsUltrametricDist 
       ∀ f : MvPolynomial (Fin g) F, isMultiaffineNoConst f →
         padicExpRadius p / p < ‖φ f‖ → ‖φ f‖ < padicExpRadius p →
           ∀ z : L, z ^ p ≠ normedFieldExpSeries₂ (φ f)
-
-def KummerExpRootAdjoinIsField (F L : Type*) [NontriviallyNormedField F] [IsUltrametricDist F]
-    [NormedField L] [IsUltrametricDist L] [CompleteSpace L] (p g : ℕ) : Prop :=
-  p.Prime → extendsPadicNorm F p → ∀ rh : Fin g → ℝ, (∀ i, 0 < rh i) →
-    ∀ φ : MvPolynomial (Fin g) F →+* L, isGaussFieldOfPolydisc rh φ →
-      ∀ f : MvPolynomial (Fin g) F, isMultiaffineNoConst f →
-        padicExpRadius p / p < ‖φ f‖ → ‖φ f‖ < padicExpRadius p →
-          IsField (AdjoinRoot (Polynomial.X ^ p - Polynomial.C (normedFieldExpSeries₂ (φ f))))
 
 def kummerTheoryPGroup (L : Type*) [Field L] (p : ℕ) : Prop :=
   p.Prime → (∀ k : ℕ, ∃ ζ : L, IsPrimitiveRoot ζ (p ^ k)) →

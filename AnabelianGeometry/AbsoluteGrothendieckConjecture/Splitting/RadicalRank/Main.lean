@@ -31,8 +31,5 @@ theorem radicalRank_of_koszul_of_powerStep_of_generic (hLv : varyingFactorKoszul
 
 theorem radicalRank_of_powerStep (hPw : RadicalRankSecondStep p) (hGen : Gen_Cut p) : R_Cut p := radicalRank_of_koszul_of_powerStep_of_generic p (varyingFactorKoszulLemma_holds p) hPw hGen
 
-theorem radicalRank_of_localisedRelation_of_generic (_hGb : GroupBasisCoefficientBound p) (hPt : Pt_Cut p) (hR1 : R1_Cut p) (hGen : Gen_Cut p) : R_Cut p :=
-  radicalRank_of_powerStep p (radicalRankPowerStep_of_rank_bounds p hPt hR1 (Cons.co_cons p) SplittingAssembly.as_gram (Bd.bd_Bd p)) hGen
-
 end
 end AbsoluteGrothendieck.WeightTowerSplitting.R

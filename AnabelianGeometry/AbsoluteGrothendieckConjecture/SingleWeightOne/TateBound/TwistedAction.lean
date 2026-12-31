@@ -35,11 +35,6 @@ theorem cyclotomicTwistedAction_mul₃ (σ τ : padicInertiaSubgroup p) (y : ℂ
   rw [map_mul, Units.val_mul, map_mul, inertia_mul_smul₂, inertia_smul_mul₂, AbsoluteGrothendieck.SenDataFromTilt.KummerCocycleData.padicInertiaSubgroup_smul_padicInt_coe]
   ring
 
-theorem cyclotomicTwistedAction_add₂ (σ : padicInertiaSubgroup p) (y z : ℂ_[p]) :
-    cyclotomicTwistedAction σ (y + z) = cyclotomicTwistedAction σ y + cyclotomicTwistedAction σ z := by
-  unfold cyclotomicTwistedAction
-  rw [AbsoluteGrothendieck.SenDataFromTilt.KummerCocycleData.padicInertiaSubgroup_smul_add, mul_add]
-
 theorem cyclotomicTwistedAction_sub (σ : padicInertiaSubgroup p) (y z : ℂ_[p]) :
     cyclotomicTwistedAction σ (y - z) = cyclotomicTwistedAction σ y - cyclotomicTwistedAction σ z := by
   unfold cyclotomicTwistedAction

@@ -117,24 +117,6 @@ def MonomialMatrixLimitStatement : Prop := (∀ Ω [Fintype Ω] [Nonempty Ω] w,
   ∀ (C ε : ℝ), 0 < ε → ∃ a : ℝ≥0, ∀ F [Field F] (W : LeveledPartitionPartyModel F) (x : LeveledPartitionParty Name) (c : ℝ≥0), x.Plus →
     nrm (c • W.F x) ≤ C → dist (c • W.F x) ((c • W.F x).clip a) ≤ ε
 
-def CurveProperty : Prop := ∀ η > 0, ∃ ε > 0, ∃ p₀ : ℕ, ∀ (P : Nat.Primes) [NeZero P.1] (W : LeveledPartitionPartyModel (Kbar P)) (Ω : Type)
-  [Fintype Ω] (w : ℕ) (ν : UniformizingLabelling Ω w) (E E' : Ω → ZMod P) (m : ℕ) (a : ℝ), p₀ ≤ P.1 → P.1 ^ 2 ≤ w →
-  IsNearUniform ε (fun ω => (E ω, E' ω)) → (P.1 : ℝ) ^ (1 - ε) ≤ m → ∃ (Γ : W.M.Sub (Fin m)) (Bad : Finset (ZMod P)),
-    (Bad.card : ℝ) ≤ η * m ∧ (∀ s : ZMod P, m * (FiniteLengthSystem.lg ((W.F (ν.par (Setoid.ker (E + s • E')))).step a) - η) ≤ FiniteLengthSystem.lg Γ) ∧
-    ∀ s ∉ Bad, ValLat.rel (Γ.map (fun (_ : Unit) (i : Fin m) => ((s.val : Kbar P)) ^ (i : ℕ)) : W.M.Sub Unit)
-      ((W.F (ν.par (Setoid.ker (E + s • E')))).step a) ≤ η
-
-def GridCoordinateInvariance : Prop := ∀ (b : ℕ) (η : ℝ), 0 < η → ∃ ε > 0, ∃ p₀ : ℕ, ∀ (V : Type) [Fintype V] [DecidableEq V] (P : Nat.Primes)
-  [NeZero P.1] (W : LeveledPartitionPartyModel (Kbar P)) (Ω : Type) [Fintype Ω] (w : ℕ) (ν : UniformizingLabelling Ω w) (E₀ : Ω → ZMod P)
-  (E : V → Ω → ZMod P) (T : ℕ) (a : ℝ) (V₁ : Set V) (c : (V → ZMod P) → V → ZMod P), card V ≤ b → p₀ ≤ P.1 → P.1 ^ 2 ≤ w →
-  (P.1 : ℝ) ^ (1 - ε) ≤ T → T < P.1 → (∀ x : V → ZMod P, IsNearUniform ε (E₀ + ∑ v, x v • E v)) →
-  (∀ v, E v = 0 ∨ ∀ x : V → ZMod P, IsNearUniform ε fun ω => ((E₀ + ∑ v, x v • E v) ω, E v ω)) →
-  (∀ x, ∀ v ∉ V₁, c x v = 0) → (∀ x x', (∀ v ∉ V₁, x v = x' v) → c x = c x') →
-  let J : (Mon V T → V → ZMod P) → W.M.Sub (Mon V T) := fun x =>
-    (HarderNarasimhan.directSumSub fun s => (W.F (ν.par (Setoid.ker (E₀ + ∑ v, x s v • E v)))).step a).comap
-      (evM T fun s v => ((x s v).val : Kbar P))
-  ValLat.d1 (J (ptM _)) (J fun s => ptM _ s + c (ptM _ s)) ≤ η * card (Mon V T)
-
 section
 variable {𝕀 : Type} (𝓕 : Filter 𝕀) {W : 𝕀 → Type} [∀ i, Fintype (W i)] (Lg : 𝕀 → ℝ)
 def HasFewClasses (Y : ∀ i, Setoid (W i)) : Prop := ∃ C : ℝ, ∀ᶠ i in 𝓕, ∃ m : ℕ, Real.log m ≤ C * Lg i ∧ Det m ⊤ (Y i)

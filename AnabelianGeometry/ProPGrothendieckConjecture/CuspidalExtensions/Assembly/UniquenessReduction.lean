@@ -15,26 +15,18 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Filtratio
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Measures.LimitOfLevels
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.SurfaceGroups.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Measures.ReductionOfFunctions
-import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Measures.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Filtration.LevelOfFunction
-import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Filtration.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.CuspidalInertia.FilledGroup
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.CuspidalInertia.Part03
-import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Filtration.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.PuncturedLine.MembershipUniqueness
+import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.PuncturedLine.FillingCusp
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.Combined
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.MarkedLineExtension
 
 namespace ProPGrothendieck.CuspidalExtension
 theorem levelOfFunction_FY_holds : FilteredGroupLemma1 := levelOfFunction_FY_of_MZ measures_MZ_holds
-theorem limitOfLevels_OW_holds : ProfiniteActionLemma3 := limitOfLevels_OW_of_LV profiniteActionLemma2_holds
-theorem uniqueness_W0 : W0 := W0_of limitOfLevels_OW_holds
-theorem uniquenessReduction_WB_holds : ProfiniteActionLemma4 := wb_of_lv_w0 profiniteActionLemma2_holds uniqueness_W0
-theorem filtration_CB_holds : FilteredGroupLemma2 := filtration_CB_of_FY_WB levelOfFunction_FY_holds uniquenessReduction_WB_holds
 theorem exists_function_with_symbol_of_centralisers (cz : CentralisersProcyclicMalnormal) : FilledSurfaceGroupLemmaTwo := SC_of quotientRelation_QS_holds (unitriangular_CU_of_CZ cz) measures_SJ_holds zx_holds₂
 theorem degreeFiltration_FI_of_CZ (cz : CentralisersProcyclicMalnormal) : FilledCuspLemma2 := degreeFiltration_FI_of_SB_SC_SL cuspidalInertia_SB_holds (exists_function_with_symbol_of_centralisers cz) SL_of
 theorem duality_DU_of_CZ_HB (cz : CentralisersProcyclicMalnormal) (hb : OneMeasureBoundsAll) : SurfaceMeasureCocycleLemma := duality_DU_of_CZ_HB_CU_SJ_ZX cz hb (unitriangular_CU_of_CZ cz) measures_SJ_holds zx_holds₂
 theorem antisymmetry_BM_of_CZ_HB (cz : CentralisersProcyclicMalnormal) (hb : OneMeasureBoundsAll) : FilledCuspLemma3 := antisymmetry_BM_of_QS_CU_TL_DU quotientRelation_QS_holds (unitriangular_CU_of_CZ cz) counting_TL_holds (duality_DU_of_CZ_HB cz hb)
 theorem uniquenessReduction_GS_of_CZ_HB (cz : CentralisersProcyclicMalnormal) (hb : OneMeasureBoundsAll) : FilledCuspFiltrationLemma := filledCuspFiltrationLemma_of cz quotientRelation_QS_holds (unitriangular_CU_of_CZ cz) measures_SJ_holds (degreeFiltration_FI_of_CZ cz) (antisymmetry_BM_of_CZ_HB cz hb)
-theorem addedCusp_unique_of_CZ_HB_LF (cz : CentralisersProcyclicMalnormal) (hb : OneMeasureBoundsAll) (lf : LF) : AddedCuspUniqueness := addedCuspUniqueness_of lf filtration_AL_holds (unitriangular_CU_of_CZ cz) (uniquenessReduction_GS_of_CZ_HB cz hb) filtration_CB_holds
-theorem addedCusp_unique_numberField_of_CZ_HB_LF (cz : CentralisersProcyclicMalnormal) (hb : OneMeasureBoundsAll) (lf : LF) : AddedCuspUniquenessNumberField := addedCuspUniquenessNumberField_of (unitriangular_CU_of_CZ cz) (uniquenessReduction_GS_of_CZ_HB cz hb) levelOfFunction_FY_holds (addedCusp_unique_of_CZ_HB_LF cz hb lf)
-theorem addedCuspUniquenessExample_of_centralisers (ex : EveryTypeOccurs) (cz : CentralisersProcyclicMalnormal) : AddedCuspUniquenessExample := addedCuspUniquenessExample_of_cuspLemma ex (unitriangular_CU_of_CZ cz)
 end ProPGrothendieck.CuspidalExtension

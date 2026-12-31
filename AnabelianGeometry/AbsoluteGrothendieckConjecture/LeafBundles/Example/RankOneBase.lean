@@ -14,9 +14,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
 def padicUnitsCharacter (P : discreteValuedGaloisData p Cp G) : G →* ℚ_[p]ˣ :=
   (Units.map (PadicInt.Coe.ringHom (p := p)).toMonoidHom).comp P.chi
 
-theorem padicUnitsCharacter_coe (P : discreteValuedGaloisData p Cp G) (σ : G) :
-    ((padicUnitsCharacter P σ : ℚ_[p]ˣ) : ℚ_[p]) = ((P.chi σ : ℤ_[p]ˣ) : ℤ_[p]) := rfl
-
 def rankOneCharacterAction (P : discreteValuedGaloisData p Cp G) : G →* (padicRationalSpace p 1 ≃ₗ[ℚ_[p]] padicRationalSpace p 1) :=
   (DistribMulAction.toModuleAut ℚ_[p] (padicRationalSpace p 1)).comp (padicUnitsCharacter P)
 

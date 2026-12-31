@@ -175,8 +175,4 @@ theorem koszulMiddleHomologyFree_holds : KoszulMiddleHomologyFree := by
     rw [LinearMap.det_eq_det_mul_det L _ hL, k1.2, k2.2, LinearMap.det_toLin'] at t1
     rw [t1]; ring
 
-theorem exists_int_fixed_vector_mu_scaled : ∃ (ξ : Fin 2 ⊕ Fin 2 → ℤ) (J : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℤ) (m : ℤ),
-    (∃ i, IsUnit (ξ i)) ∧ J *ᵥ ξ = ξ ∧ ∀ w, mu ξ (J *ᵥ w) = m * mu ξ w :=
-  ⟨fun _ => 1, 1, 1, ⟨.inl 0, isUnit_one⟩, by simp, by simp⟩
-
 end ProPGrothendieck.IR

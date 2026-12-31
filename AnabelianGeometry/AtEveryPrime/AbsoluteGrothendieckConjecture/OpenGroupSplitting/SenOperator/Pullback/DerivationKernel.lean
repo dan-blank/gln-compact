@@ -5,8 +5,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.OpenGroupSp
 
 
 namespace AbsoluteGrothendieck.SenSplittingMarkedGroup.O
-open AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.OpenImageLeafPullback
-open AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.Stmt AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.OpenImageBaseStatements
+open AbsoluteGrothendieck.SenFunctionGaussPoints.Gen.Stmt
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.GaussPointSenTheory.Stmt Topology
 
 noncomputable section

@@ -83,10 +83,6 @@ theorem exists_eq_scaledLatticeVector_of_mem_lattice {n : ℕ} {a : padicRationa
     have h1 : Fin.cast s.O.hh.symm (Fin.cast s.O.hh i) = i := by ext; simp
     rw [h1, Nat.cast_pow, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)), one_mul]
 
-theorem eulerOperator_restriction_eq_differential {L : LeafData s.S} (Y : leafFunctionData s.S L) (n : ℕ) (x : s.S.Ainf) :
-    PlaneEulerOperator (rho s n x) = kC (firstGaussVariable s) * PowerSeries.X * rho s n (Y.dA n x) :=
-  eulerDerivation_rho_eq_rho_dA s.S (substitutionScalars₂ s n) Y n (firstGaussVariable s) rfl x
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Up.ConstantClassPlane.Rho
 end

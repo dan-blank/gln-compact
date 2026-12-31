@@ -1,5 +1,4 @@
 import AbelianVarieties.MumfordTate.ThetaModels.ThetaSectionProperties
-import AbelianVarieties.MumfordTate.ThetaModels.TateRationalUniform
 import AbelianVarieties.MumfordTate.ThetaModels.KleinThetaSystem
 import AbelianVarieties.MumfordTate.ThetaModels.KleinTateTensors
 

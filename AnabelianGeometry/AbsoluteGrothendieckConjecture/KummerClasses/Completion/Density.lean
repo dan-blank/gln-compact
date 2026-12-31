@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.KummerClasses.DecompositionGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.Statement
 
 namespace AbsoluteGrothendieck.KummerClassesFrobenius.KummerCompletion
 open Polynomial

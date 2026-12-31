@@ -30,8 +30,6 @@ theorem key [Fact l.Prime] {s I ν m μ : ℕ} (hm : m = l ^ s) (hμ : μ = l ^ 
     PadicInt.cast_toZModPow _ _ h, eq_add_of_sub_eq hu, map_mul, map_pow, map_natCast, nsmul_eq_mul]
   push_cast
   linear_combination (PadicInt.toZModPow (s + I) y * u) * z0
-theorem exists_fun_eventually_of_eventually_exists₂ {U : Filter ℕ} {B : ℕ → Type} [∀ j, Nonempty (B j)] {P : ∀ j, B j → Prop} (h : ∀ᶠ j in U, ∃ x, P j x) : ∃ f : ∀ j, B j, ∀ᶠ j in U, P j (f j) :=
-  ⟨fun j => epsilon (P j), h.mono fun _ => epsilon_spec⟩
 theorem at_inj (y : Lt) (J : ℕ) [NeZero J] : Function.Injective (y.at (g := g) (δ := δ) J) := fun _ _ e => Subtype.ext (congrArg Prod.fst e)
 theorem col_inj {J J' ϱ : ℕ} [NeZero J'] (h : J * ϱ ≤ J') {y y' : ℕ × Fin ϱ} (a : y.1 < J) (a' : y'.1 < J)
     (e : Fin.ofNat J' (y.2 + ϱ * y.1) = Fin.ofNat J' (y'.2 + ϱ * y'.1)) : y = y' := by
@@ -172,54 +170,4 @@ theorem uni [Fact l.Prime] {j u I J ϱ m : ℕ} (a : m = l ^ u) (b : c.μ' j = l
   exact funext fun ω => Prod.ext (funext fun α => cast_mod d₁ (by rw [f, a, b, ← pow_add]) _) (funext fun y => cast_min d₂ _)
 end FH
 open FH
-theorem chain_holds₂ : ChainFromTieStatement := fun K₀ n g Φ K _ A l k δ Ax _ _ c p _ s _ ϱ T χ kf _ ⟨D, _, cn, bar, um, _, pc, tw⟩ nea eq low mv => by
-  obtain ⟨u, I, e⟩ := exists_eventually_eq_pow_exponents s
-  have eI : ∀ᶠ j in c.UU, I j ≤ c.ν j := e.mono fun _ e => by omega
-  obtain ⟨h, bd, hQ⟩ := exists_growth_bound_sequence s eI
-  have lo := kf.par _ _ (eventually_levelMap_local_and_entropy_le c s.T.n₁)
-  have hw := kf.hw _ s.N s.dj
-  have mem : ∀ y ∈ D, (y ⊞₂ χ.Λ.bar s.lo) ⊞₂ (χ.Λ.bar (s.hw s.N.G) ⊞₂ χ.Λ.bar s.lo) ∈ D := fun y m =>
-    cn.box (cn.box m (bar _ lo.1 lo.2.1)) (cn.box (bar _ hw.1 hw.2.1) (bar _ lo.1 lo.2.1))
-  refine ⟨{
-    R := (Uz δ).σ g δ, Γ := T.Γ, ind := T.ind, t := c.lg, t_top := c.tendsto_logScale_atTop₃, ν := fun j => u j + (I j + c.J j), s := u, I := I
-    le := fun a => (c.J_top.eventually_ge_atTop a).mono fun _ _ => by omega
-    H_eq := lim s (e.mono fun _ e => ⟨e.2.1, e.2.2.2⟩), h := h, bud := bd
-    Z := fun j ω α => (letterCount₂ (c := c) (s.T.n₁ * c.μ') (Uz δ) j α ω : ℕ)
-    X := fun j y ω => (cl c (y.2 + ϱ * y.1) j ω).valMinAbs
-    uni := fun J => (e.and (c.J_top.eventually_ge_atTop (J * ϱ))).mono fun j a => by convert uni a.1.1 a.1.2.1 a.1.2.2.1 a.2 (N := s.T.n₁ * c.μ') rfl
-    o := fun _ => s.π.o, w := fun _ => s.π.w, ι := fun _ => χ.Λ.I c.F₁, M := fun a => T.M χ a (χ.um χ.Λ), M₀ := T.M χ none (χ.Λ.bar s.T.u)
-    near := le_trans (pow_le_pow_left₀ dist_nonneg (((tw none).1.2 _ (mem _ (bar _ s.T.mem.1 s.T.mem.2)) _ (mem _ um)).1.trans_le
-      ((dist_box_left _ _ _).trans (dist_box_left _ _ _))) 2) nea.1
-    low := fun f => low (fun j x => f j fun α => (x α : ℕ)) _ rfl
-    one := fun ch Y a b y => (eq a Y _ ((y.and (ent c (Fin ϱ) eI)).mono fun j x => ⟨x.1.1, (U.Sh.H_card x.1.1).trans (by simpa using x.2)⟩)).2 ch
-      (hQ.mono fun j x => (b j).trans x)
-    mv := fun J i a => ?_ }⟩
-  obtain ⟨α, hα⟩ := exists_fun_eventually_of_eventually_exists₂ (T.vec.mono fun j x => skolem.1 fun σ => x σ a)
-  obtain ⟨r, hr⟩ := (e.mono fun j x => neg_ex (a := c.nl j (.inr (Fin.ofNat _ (a + ϱ * i)))) (show 2 ≤ c.μ' j from x.2.1 ▸
-    Nat.one_lt_pow (by have := NeZero.pos (c.J j); omega) c.std.1.one_lt)).choice
-  have m := mv a (a + ϱ * i) r _ _ ((hr.and hα).mono fun j x => ⟨x.1.1, fun σ => x.2 σ _ _⟩) rfl
-  rw [← s.law.op_one (T.M χ a (χ.um χ.Λ)), E.Cx.Pt.Loc.sheetwiseRightProduct] at m
-  refine ⟨_, fun _ => 1, _, _, _, s.law.quasiIso_of_unit _ (fun _ => 1) (.of_forall fun _ => ⟨mul_one _, mul_one _⟩), ?_, ?_, ?_, m, ?_⟩
-  · refine UltrafilterModuleSystem.AsymptoticMatrixCondition.mx (.of_forall fun j x y q => ?_) (.of_eq (.of_forall fun _ => rfl))
-    obtain ⟨q, q₂⟩ := Prod.mk.inj q
-    obtain ⟨q, q₁⟩ := Prod.mk.inj q
-    rw [q₂] at q
-    obtain ⟨q, q₀⟩ := Prod.mk.inj q
-    exact Prod.ext (Prod.ext (Prod.ext (by simpa using q) q₀) q₁) q₂
-  · exact fun j x y q => by simp only [(equivFin _).injective (Fin.ext q)]
-  · rw [s.law.op_one]
-    exact ((UltrafilterModuleSystem.directSumLaws_of_laws s.law).ex _ (fun _ x => equivFin _ x) fun _ _ _ q => (equivFin _).injective (Fin.ext q)).1 (pc _ ((tw a).2.1 _ (mem _ um)))
-  filter_upwards [e, hr, c.J_top.eventually_ge_atTop ((J + i + 1) * ϱ)] with j e hr hJ x
-  have fx : ∀ β y, y ≠ .inr (Fin.ofNat _ (a + ϱ * i)) → ∀ ω, coord β (c.nl j y) ((r j).1.symm ω) = coord β (c.nl j y) ω := fun β y q =>
-    congrFun (JetTheory.Renaming.varMove_eq_of_disjoint hr.1 (J := {nm β (c.nl j y)}) (Finset.disjoint_singleton.2 fun z => q ((c.nl j).injective (congrArg Prod.snd z :)).symm) (JetTheory.Vars.dependsOn_coord _ _))
-  have t := translation_action_formula (a + ϱ * i) j (s.T.n₁ j • fun x' => PadicInt.toZModPow (c.ν j) (T.Γ a x' + (l : ℤ_[l]) * ∑ a', α j (χ.Λ.sh j x.2.1) a' * T.Γ a' x'))
-  refine ⟨⟨α j (χ.Λ.sh j x.2.1), funext fun ω => funext fun x' => Eq.trans ?_ (key e.1 e.2.1 e.2.2.1 _ _ _)⟩, fun y hy => funext fun ω => ?_⟩
-  · exact congrArg (fun z : c.Zn j => ((z.val % (s.T.n₁ j * c.μ' j) : ℕ) : ZMod (l ^ (u j + (I j + c.J j))))) ((fx _ _ (by simp) _).trans ((t ω).1 x'))
-  · split_ifs with q
-    · subst q
-      refine (congrArg ZMod.valMinAbs ((congrFun hr.2 _).trans (congrArg _ ((t ω).2 _)))).trans (ZMod.valMinAbs_neg_of_ne_half fun z => ?_)
-      have : Odd (c.μ' j) := e.2.1 ▸ c.std.2.1.b_dvd.1.pow
-      exact Nat.not_even_iff_odd.2 this ⟨_, z.symm.trans (two_mul _)⟩
-    · exact congrArg ZMod.valMinAbs ((fx _ _ (fun z => q (col_inj (y' := (i, a)) hJ (by omega) (by simp) (Sum.inr.inj z))) _).trans ((t ω).2 _))
-
 end TranscendenceDegreeOne.E

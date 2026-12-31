@@ -32,14 +32,3 @@ theorem stepProperties_of_eta (hE : MarkedGroupDataExist p) (hF : FunAuxiliarySt
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
 end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
-open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
-variable (p : ℕ) [Fact p.Prime]
-
-theorem classes_indep_of_torsion_translate : U_Top p := fun hE hM hO hS h0 hg hB hF hI =>
-  U.u_main p hE hM hO hS h0 hg hB hF (splitting_comparison_near_points p hF hI) (Tau.tau_main p hF)
-
-end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W72
-end

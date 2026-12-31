@@ -40,8 +40,6 @@ theorem isUnit_binomialMatrix (η : τ → R) : IsUnit (bn n η) := by
   have := ((isUnit_iff_isUnit_det _).2 (bin_unit (k := ℤ) (n := n))).map (av η).mapMatrix
   rw [← binomialMatrix_X, RingHom.mapMatrix_apply, boxBinomialMatrix_map] at this
   simpa using this
-theorem shiftedGridMatrix_eq_aeval (p : τ → R) : BoxValueMatrix n p = cy mon (.pi fun c : ExponentBox₅ n => (aeval fun v => p v + (c v : ℕ)).toLinearMap) := by
-  ext; simp [cy, BoxValueMatrix, aeval_monomial, Finsupp.prod_fintype]
 theorem isUnit_boxValueMatrix_zero {K : Type} [Field K] (h : ∀ v, ∀ a : ℕ, 0 < a → a < n v → (a : K) ≠ 0) : IsUnit (BoxValueMatrix n (0 : τ → K)) := by
   convert ev_unit (K := K) (mo := mon (e := n)) (fun _ _ => mon_inj.1) (fun e s l => ex_mon fun v => (l v).trans_lt (e v).2) fun e v a p l => h v a p (l.trans_lt (e v).2)
   ext; simp [BoxValueMatrix, monomialMatrix_eval_apply]

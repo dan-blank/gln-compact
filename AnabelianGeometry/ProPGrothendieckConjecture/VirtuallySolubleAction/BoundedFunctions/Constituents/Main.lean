@@ -96,5 +96,4 @@ theorem exists_sections_mem_annihilator_iff_class : ForAllGroupsAndSublayers fun
       (fun j k y y' => by_contra fun m => o ⟨j, k, _, _, _, _, y.1.2, y.2.2, y'.1.2, y'.2.2, m⟩) (fun j => l (x₀ j)) fun j => m (x₀ j)
     exact e2 (w α β ((D2 l m hl hm α β).2 fun a b i i' => e1 (⟨a, i⟩, ⟨b, i'⟩)))
 theorem c0s_holds : c0S := fun p _ Q _ _ _ _ _ _ g a b G₀ h1 h2 h3 h4 h5 E _ _ _ _ κ h6 h7 U₀ h8 h9 U le op => exists_sections_mem_annihilator_iff_class p Q g a b G₀ h1 h2 h3 h4 h5 E κ h6 h7 U₀ h8 h9 U le op U₀ le
-theorem c0_of (_ : BoundedFunctionRingProperties) (un : SpansStabiliseUniformly) : C0 := c0_core un (saturatedFamilies_of_boundedRingNoetherianFactorial boundedRingNoetherianFactorial_holds primitivesFromValuesAndPairing_holds) c0s_holds
 end ProPGrothendieck.VirtuallySolubleAction

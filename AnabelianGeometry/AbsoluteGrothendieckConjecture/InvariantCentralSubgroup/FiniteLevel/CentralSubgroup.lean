@@ -50,30 +50,6 @@ theorem exists_invariant_central_subgroup_pair (h1 : SurfaceGroupHnnPresentation
   obtain ⟨b, hb, h⟩ := a9 (some i) g c hc
   exact ⟨b, hle i hb, h⟩
 
-theorem acts_trivially_of_mem_bot {G P : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group P]
-    (act : P →* MulAut G) : ∀ π ∈ (⊥ : Subgroup P), Tr l (act π).toMonoidHom := by
-  intro π hπ t _ x
-  rw [Subgroup.mem_bot] at hπ
-  simp [hπ]
-
-theorem invariantCentralInCommutator_of_leadingForms (h1 : SurfaceGroupHnnPresentation l) (hM : SurfaceGroupMagnusLeadingForms l) (hA : AssemblyStatement l) (hI : ExistsCompleteCurveInstance l) :
-    InvariantCentralInCommutator l := by
-  intro G _ _ _ _ _ _ P _ _ act ι _ B U hp hs hP hc hB hU
-  exact exists_invariant_central_subgroup_pair l h1 hM hA hI G P act ⊥ ι B B U hp hs inferInstance (by simpa using hP)
-    (acts_trivially_of_mem_bot l act) hc hB (fun _ => le_rfl) hU
-
-theorem openSubgroupFormulation_of_leadingForms (h1 : SurfaceGroupHnnPresentation l) (hM : SurfaceGroupMagnusLeadingForms l) (hA : AssemblyStatement l) (hI : ExistsCompleteCurveInstance l) :
-    FormStatement l := by
-  intro G _ _ _ _ _ _ P _ _ act ι _ B U hp hs hP hc hB hU
-  refine exists_invariant_central_subgroup_pair l h1 hM hA hI G P act ⊥ ι B (fun i => (⁅B i, B i⁆ : Subgroup G).topologicalClosure) U
-    hp hs inferInstance (by simpa using hP) (acts_trivially_of_mem_bot l act) hc (fun i => ⟨Subgroup.isClosed_topologicalClosure _,
-      Subgroup.topologicalClosure_mono (Subgroup.commutator_mono le_top le_top), (hB i).1⟩) (fun i => ?_) hU
-  refine Subgroup.topologicalClosure_minimal _ ?_ (hB i).2
-  rw [Subgroup.commutator_le]
-  intro a ha b hb
-  rw [commutatorElement_def]
-  exact mul_mem (mul_mem (mul_mem ha hb) (inv_mem ha)) (inv_mem hb)
-
 theorem FormO_of (h1 : SurfaceGroupHnnPresentation l) (hM : SurfaceGroupMagnusLeadingForms l) (hA : AssemblyStatement l) (hI : ExistsCompleteCurveInstance l)
     (hS : NonProcyclicMeetsCommutator l) : InvariantCentralNonProcyclic l := by
   intro G _ _ _ _ _ _ Φ _ act N ι _ B U hp hs hN hi ht hc hB hU

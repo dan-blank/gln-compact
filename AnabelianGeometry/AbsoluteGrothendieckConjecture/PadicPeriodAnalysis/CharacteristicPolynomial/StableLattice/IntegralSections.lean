@@ -55,29 +55,6 @@ theorem bundleOperatorData_U [Fact (∀ i : Fin g, 0 < uniformPolyradius g r i)]
     (bundleOperatorData B hr hd hp x la' hla n0 hdec).U = scaledConnectionTate B hr x la' := rfl
 
 
-theorem iota_sectionToTate_add [Fact (∀ i : Fin g, 0 < uniformPolyradius g r i)] (X : gaussPointOperatorData (C' := C') (uniformPolyradius g r) B.n B.m)
-    {v w : Fin B.n → MvPowerSeries (Fin g) C'} (hv : ∀ i, v i ∈ tateAlgebraEqualRadius C' g r) (hw : ∀ i, w i ∈ tateAlgebraEqualRadius C' g r) :
-    X.ι (sectionToTateVector B (fun i => Subring.add_mem _ (hv i) (hw i)) : Fin B.n → polyradiusTateAlgebra C' g (uniformPolyradius g r)) =
-      X.ι (sectionToTateVector B hv) + X.ι (sectionToTateVector B hw) := by
-  funext i
-  simp only [gaussPointOperatorData.ι, sectionToTateVector, Pi.add_apply]
-  rw [← map_add]; rfl
-
-theorem iota_sectionToTate_smul [Fact (∀ i : Fin g, 0 < uniformPolyradius g r i)] (X : gaussPointOperatorData (C' := C') (uniformPolyradius g r) B.n B.m)
-    {f : MvPowerSeries (Fin g) C'} (hf : f ∈ tateAlgebraEqualRadius C' g r)
-    {w : Fin B.n → MvPowerSeries (Fin g) C'} (hw : ∀ i, w i ∈ tateAlgebraEqualRadius C' g r) :
-    X.ι (sectionToTateVector B (fun i => Subring.mul_mem _ hf (hw i)) : Fin B.n → polyradiusTateAlgebra C' g (uniformPolyradius g r)) =
-      algebraMap (polyradiusTateAlgebra C' g (uniformPolyradius g r)) (tateGaussField C' g (uniformPolyradius g r)) ⟨f, hf⟩ • X.ι (sectionToTateVector B hw) := by
-  funext i
-  simp only [gaussPointOperatorData.ι, sectionToTateVector, Pi.smul_apply, smul_eq_mul]
-  rw [← map_mul]; rfl
-
-theorem iota_sectionToTate_congr [Fact (∀ i : Fin g, 0 < uniformPolyradius g r i)] (X : gaussPointOperatorData (C' := C') (uniformPolyradius g r) B.n B.m)
-    {v w : Fin B.n → MvPowerSeries (Fin g) C'} (h : v = w) (hv : ∀ i, v i ∈ tateAlgebraEqualRadius C' g r)
-    (hw : ∀ i, w i ∈ tateAlgebraEqualRadius C' g r) : X.ι (sectionToTateVector B hv) = X.ι (sectionToTateVector B hw) := by
-  subst h; rfl
-
-
 open Classical in
 def seriesVectorToGaussField (r : ℝ) [Fact (∀ i : Fin g, 0 < uniformPolyradius g r i)] {n : ℕ} (w : Fin n → MvPowerSeries (Fin g) C') :
     Fin n → tateGaussField C' g (uniformPolyradius g r) :=

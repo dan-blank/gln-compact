@@ -27,10 +27,6 @@ theorem hermOfCoords_apply_upper (x : Coords n) (p : LabelPair n) :
     (hermOfCoords x : Mat n) p.1.1 p.1.2 = x.2 p := by
   simp [hermOfCoords_apply, p.2]
 
-theorem hermOfCoords_apply_lower (x : Coords n) (p : LabelPair n) :
-    (hermOfCoords x : Mat n) p.1.2 p.1.1 = conj (x.2 p) := by
-  simp [hermOfCoords_apply, p.2, p.2.not_gt]
-
 def toMat : Coords n →L[ℝ] Mat n where
   toFun x := (hermOfCoords x : Mat n)
   map_add' := by
@@ -84,14 +80,6 @@ def hermHomeo : Coords n ≃ₜ Herm n where
   continuous_toFun := Continuous.subtype_mk toMat.continuous _
   continuous_invFun := ofMat.continuous.comp continuous_subtype_val
 
-def adCoords (A : Mat n) : Coords n →L[ℝ] Coords n where
-  toFun x := ofMat (A * toMat x * star A)
-  map_add' := by intro x y; rw [map_add, Matrix.mul_add, Matrix.add_mul, map_add]
-  map_smul' := by
-    intro c x
-    rw [map_smul, Matrix.mul_smul, Matrix.smul_mul, map_smul, RingHom.id_apply]
-  cont := ofMat.continuous.comp ((continuous_const.mul toMat.continuous).mul continuous_const)
-
 def cayleyMat (H : Mat n) : Mat n := SymmetricSpaces.cayley (Complex.I • H)
 
 def cayleyInvMat (U : Mat n) : Mat n := Complex.I • ((1 - U) * (1 + U)⁻¹)
@@ -133,10 +121,6 @@ theorem det_one_add_ne_zero (H : Herm n) : (1 + Complex.I • (H : Mat n)).det �
   rw [← one_add_mul_one_sub, det_mul] at h
   exact left_ne_zero_of_mul h
 
-theorem norm_det_one_add (H : Herm n) :
-    ‖(1 + Complex.I • (H : Mat n)).det‖ = ‖(1 - Complex.I • (H : Mat n)).det‖ := by
-  rw [← star_one_sub, star_eq_conjTranspose, det_conjTranspose, norm_star]
-
 private theorem cayleyMat_mem (H : Herm n) : cayleyMat (H : Mat n) ∈ unitaryGroup (Fin n) ℂ := by
   rw [mem_unitaryGroup_iff']
   have hB := (det_one_sub_ne_zero H).isUnit
@@ -148,17 +132,5 @@ private theorem cayleyMat_mem (H : Herm n) : cayleyMat (H : Mat n) ∈ unitaryGr
     ← one_add_mul_one_sub, mul_assoc, mul_nonsing_inv _ hB, mul_one, nonsing_inv_mul _ hA]
 
 def cayley (H : Herm n) : unitaryGroup (Fin n) ℂ := ⟨cayleyMat (H : Mat n), cayleyMat_mem H⟩
-
-def offDiagUnitary (z : LabelPair n → ℂ) : unitaryGroup (Fin n) ℂ := cayley (hermOfCoords (0, z))
-
-def conjChart (x : Coords n) : Coords n :=
-  ofMat (cayleyMat (toMat (0, x.2)) * toMat (x.1, 0) * star (cayleyMat (toMat (0, x.2))))
-
-def offDiagDeriv (z : LabelPair n → ℂ) : (LabelPair n → ℂ) →L[ℝ] (LabelPair n → ℂ) :=
-  (2 : ℝ) • ((ContinuousLinearMap.snd ℝ _ _).comp
-    ((adCoords (1 + Complex.I • toMat ((0 : Fin n → ℝ), z))⁻¹).comp (ContinuousLinearMap.inr ℝ _ _)))
-
-def orbitalIntegral (μ : Measure (unitaryGroup (Fin n) ℂ)) (B : Herm n) (h : Fin n → ℝ) : ℝ :=
-  ∫ U, Real.exp (∑ i, h i * ((hermConj U B : Mat n) i i).re) ∂μ
 
 end Science.WeylIntegration

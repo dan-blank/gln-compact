@@ -17,5 +17,4 @@ def ForAllSubPadicSurfaceExtensions (p : ℕ) [Fact p.Prime] (K : Type) [Field K
     (∀ m : Ideal (integralClosure R Ω), m.IsMaximal → ∀ s : Ω ≃ₐ[F] Ω, (∀ y z : integralClosure R Ω, z.1 = s y → z - y ∈ m) → ∃ e, π e = s ∧ ∀ q, e * j q = j q * e) →
     T g (Algebra.trdeg K F) (∃ m : Ideal (integralClosure R Ω), m.IsMaximal ∧ HasPotentiallyCompleteFibre p j π m) (IsCompleteCurveGroup₂ p π)
 def OneFibreCriterionSubPadic : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K], p ≠ 2 → IsSubPadic p K → ForAllSubPadicSurfaceExtensions p K fun _ _ o c => o → c
-def SubPadicSurfaceExtensionExamples : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (r d : ℕ), p ≠ 2 → IsSubPadic p K → 2 ≤ r → ¬ ForAllSubPadicSurfaceExtensions p K fun g t o _ => g = r → t = d → ¬ o
 end ProPGrothendieck.SurfaceActionLimitTower

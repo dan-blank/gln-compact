@@ -10,8 +10,6 @@ def continuousConjHom (h : D) : D →ₜ* D where
   continuous_toFun := by
     change Continuous fun x => h * x * h⁻¹
     fun_prop
-theorem continuousConjHom_apply (h x : D) : continuousConjHom h x = h * x * h⁻¹ := rfl
-
 theorem padicHom_eq_conj_of_one (c c' : Multiplicative ℤ_[p] →ₜ* D) (s : D) (h : c (ofAdd 1) = s * c' (ofAdd 1) * s⁻¹) (t) : c t = s * c' t * s⁻¹ :=
   DFunLike.congr_fun (continuous_hom_padicInt_ext_one c.toMonoidHom ((continuousConjHom s).comp c').toMonoidHom c.continuous_toFun ((continuousConjHom s).comp c').continuous_toFun h) t
 

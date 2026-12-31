@@ -1,6 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.Family.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.Normalizer.Part02
-
-namespace ProPGrothendieck.IR.SingleIrreducibleLayer
-theorem complexBaseSingleLayerCriterion_of (dt : LargeEigenvaluesLargeMultiplier) (ia : FiniteGeometricInfiniteFrobenius) (f0 : F0) : ComplexBaseSingleLayerCriterion := complexBaseSingleLayerCriterion_of₂ oneLayerGivesAllLayers_holds fc0_f4 algClosedBaseCase_holds dt ia f0
-end ProPGrothendieck.IR.SingleIrreducibleLayer

@@ -89,6 +89,4 @@ theorem moduleCurveBound_of_lines (hT : BasicLawsStatement) (hZ : JetSumStatemen
   · rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_add_one, ← mul_assoc, ← mul_assoc]
     have := Real.log_natCast_nonneg p
     gcongr; linarith
-theorem curveBound_of_lines (hT : BasicLawsStatement) (hZ : JetSumStatement) (hL : JetLineStatement) : JetWindowStatement := (moduleCurveBound_of_lines hT hZ hL).cv
-
 end JetModuleSystems.U

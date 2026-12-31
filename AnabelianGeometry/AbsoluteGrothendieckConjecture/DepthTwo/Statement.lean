@@ -57,12 +57,6 @@ def isHodgeTateAugmentationModCube (H0 : Subgroup (padicInertiaSubgroup p)) (V :
 
 end
 
-def depthTwoFromWeightsOneCusp (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V),
-    p ≠ 2 → oneCuspSurfaceHypotheses p H0 V g gen ρ e → isHodgeTateAugmentationModCube p H0 V ρ
-
 noncomputable section
 
 variable (p : ℕ) [Fact p.Prime]
@@ -90,18 +84,5 @@ def senMatrixLinearCoeff {R h : ℕ} (c : ℂ_[p]) (Th : Fin R × (Fin h →₀ 
   fun i j => Th (i, Finsupp.single l 1) (j, 0) / c
 
 end
-
-def foxDerivProjectionVanishing (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V] [IsTopologicalGroup V]
-    [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] (g : ℕ) (gen : Fin g × Fin 2 → V)
-    (ρ : H0 →* MulAut V) (e : Multiplicative ℤ_[p] →* V) (hp2 : p ≠ 2),
-    oneCuspSurfaceHypotheses p H0 V g gen ρ e →
-    ∀ (H : Subgroup (padicInertiaSubgroup p)) (a : padicInertiaSubgroup p → Matrix (Fin (g * 2)) (Fin (g * 2)) ℤ_[p])
-      (U : padicInertiaSubgroup p → Matrix (Fin (g * 2)) (Fin (g * 2)) (AbsoluteGrothendieck.MultivariableSenOperator.Stmt.padicIntMvPowerSeries p (g * 2))),
-      basisFoxMatrixData p H0 gen ρ H a U →
-      ∀ (n : ℕ) (Th : Fin (g * 2) × (Fin (g * 2) →₀ ℕ) → Fin (g * 2) × (Fin (g * 2) →₀ ℕ) → ℂ_[p]),
-        isNullColMatrix Th → isSenDerivMatrix p H (rescaledActionMatrix p hp2 a U n) Th →
-        ∀ y : Fin (g * 2) → ℂ_[p], (∀ j, ∑ i, y i * senMatrixConstTerm p Th i j = 0) →
-          senMatrixConstTerm p Th * (∑ l, y l • senMatrixLinearCoeff p (sharpRootEpsilonSubOne p hp2 n) Th l) * senMatrixConstTerm p Th = 0
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo

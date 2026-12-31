@@ -1,24 +1,11 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part10
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part05.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImageFamilies.Main
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1
 open Polynomial IntermediateField ProPGrothendieck.CurveTowers ProPGrothendieck.CurveTowers.G ProPGrothendieck.CurveTowers.F ProPGrothendieck.CurveTowers.M
 open AbsoluteGrothendieck.L0 (Qb)
-theorem exists_int_polynomial_separable_reduction {p : ℕ} (hp : p.Prime) {r : ℕ} (r0 : r ≠ 0) : ∃ Φ : ℤ[X], Φ.IsMonicOfDegree (2 * r + 1) ∧ Φ.eval 0 = 1 ∧
-    ∀ (k : Type) [Field k] [IsAlgClosed k] (φ : ℤ →+* k), (∀ n : ℕ, (n : k) = 0 → p ∣ n) → (Φ.map φ).Separable := by
-  obtain ⟨a, ha⟩ : ∃ a : ℕ, ¬ p ∣ (2 * r + 1) ^ (2 * r + 1) + a * (2 * r * a) ^ (2 * r) := by
-    by_cases o : p ∣ 2 * r + 1
-    · refine ⟨1, fun h => hp.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right (hp.dvd_of_dvd_pow (n := 2 * r) ?_)).1 o))⟩
-      simpa using (Nat.dvd_add_right (dvd_pow o (Nat.succ_ne_zero _))).1 h
-    · exact ⟨0, fun h => o (hp.dvd_of_dvd_pow (by simpa using h))⟩
-  refine ⟨X ^ (2 * r + 1) + (C (a : ℤ) * X + C 1), (isMonicOfDegree_X_pow ℤ _).add_right (natDegree_linear_le.trans_lt (by omega)), by simp, fun k _ _ φ h =>
-    (isCoprime_iff_aeval_ne_zero_of_isAlgClosed k k _ _).2 fun z => by_contra fun o => ha (h _ ?_)⟩
-  have ⟨o1, o2⟩ : z ^ (2 * r + 1) + (a * z + 1) = 0 ∧ (2 * r + 1) * z ^ (2 * r) + a = 0 := by simpa [derivative_X_pow] using o
-  have o3 : (2 * r + 1 : k) = -(2 * r * a * z) := by linear_combination (2 * r + 1) * o1 - z * o2
-  have o4 : (2 * r + 1 : k) ^ (2 * r) = (2 * r * a) ^ (2 * r) * z ^ (2 * r) := by rw [o3, (even_two_mul r).neg_pow, mul_pow]
-  push_cast
-  linear_combination (2 * r + 1 : k) * o4 + (2 * r * a : k) ^ (2 * r) * o2
 theorem exists_abv_derivation_good_reduction {p : ℕ} [hp : Fact p.Prime] (p2 : p ≠ 2) {F : Type} [Field F] [Algebra (Qb p) F] {n : ℕ} {Φ : ℤ[X]} (mo : Φ.IsMonicOfDegree (2 * (n + 1) + 1))
     (hq : ∀ (k : Type) [Field k] [IsAlgClosed k] (φ : ℤ →+* k), (∀ n : ℕ, (n : k) = 0 → p ∣ n) → (Φ.map φ).Separable) {x w : F} (t : Transcendental (Qb p) x) (al : Algebra.IsAlgebraic (Qb p)⟮x⟯ F)
     (e : w ^ 2 = aeval x Φ) : ∃ (v : AbsoluteValue F ℝ) (D : Derivation (Qb p) F F), IsNonarchimedean v ∧ (∀ c : Qb p, v (algebraMap _ F c) = ‖c‖) ∧ D x = 1 ∧ Gd v D (Qb p)⟮x, w⟯ x := by

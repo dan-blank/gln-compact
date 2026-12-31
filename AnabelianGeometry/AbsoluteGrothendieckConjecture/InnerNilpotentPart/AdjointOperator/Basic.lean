@@ -26,8 +26,6 @@ def quotientPolynomialFunctions (p : ℕ) [Fact p.Prime] (V : Subgroup F) (j : �
     rw [f2 l hl hn y, mul_zero] at this
     exact this
 
-theorem ad_mem {V : Subgroup F} {j : ℕ} {f : F → ℂ_[p]} : f ∈ quotientPolynomialFunctions p V j ↔ f ∈ Pol p V j ∧ FactorsThroughCuspQuotient f := Iff.rfl
-
 omit [IsTopologicalGroup F] [ClosedNormalSubgroupData F] in
 theorem ad_pol_le {V V' : Subgroup F} (h : V' ≤ V) {j : ℕ} {f : F → ℂ_[p]} (hf : f ∈ Pol p V j) : f ∈ Pol p V' j :=
   ⟨hf.1, fun l hl hn y => hf.2 l (fun v hv => h (hl v hv)) hn y⟩

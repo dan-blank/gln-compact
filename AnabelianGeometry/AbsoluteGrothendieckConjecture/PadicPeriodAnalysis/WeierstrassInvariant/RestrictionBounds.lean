@@ -44,9 +44,6 @@ def gaussIndexWeight (S : W4Base p Cp G) (h : S.PS) (I : Fin S.g →₀ ℕ) : �
 theorem coeff_specializeSeries (S : W4Base p Cp G) (u0 : Fin S.e → Cp) (h : S.PS) (t : Fin 1 →₀ ℕ) :
     coeff t (specializeSeries S u0 h) = S.vr ^ (t 0) * ∑' J, specializationTerm S u0 h (t 0) J := rfl
 
-theorem gaussIndexWeight_nonneg (S : W4Base p Cp G) (h : S.PS) (I : Fin S.g →₀ ℕ) : 0 ≤ gaussIndexWeight S h I :=
-  mul_nonneg (norm_nonneg _) (AbsoluteGrothendieck.PadicPeriodAnalysis.TateGaussNorm.polyradius_prod_pow_pos₂ (polydisc_rad_pos S) I).le
-
 theorem specializationTerm_le (S : W4Base p Cp G) {u0 : Fin S.e → Cp} (hu : ∀ l, ‖u0 l‖ ≤ ‖S.vr' l‖)
     (h : S.PS) (n : ℕ) (J : Fin S.e →₀ ℕ) :
     ‖S.vr‖ ^ n * ‖specializationTerm S u0 h n J‖ ≤ gaussIndexWeight S h (consIndex S.e n J) := by

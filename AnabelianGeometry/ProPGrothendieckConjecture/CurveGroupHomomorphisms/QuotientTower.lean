@@ -188,10 +188,6 @@ theorem quo_ram [T2Space Q] (hV : IsOpen (V : Set G)) (hc : Continuous q) : ∃ 
   rwa [inv_inv, hu, mul_inv_cancel_left, ← hu] at this
 end
 
-omit [IsTopologicalGroup G] [CompactSpace G] in
-theorem map_fixedField_top_eq_of_quotientTower {T : BranchedGaloisCover k G} {V : Subgroup G} {q : V →* Q} {T1 : BranchedGaloisCover k Q} {i : T1.KK →ₐ[k] T.KK}
-    (hs : Function.Surjective q) (h : Quo T V q T1 i) : (fx k T1.af ⊤).map i = fx k T.af V := map_fixedField_top_eq_fixedField hs h.1 h.2
-
 theorem quo_of (F : InF) : allQuotientTowerExists := by
   intro k _ _ _ Q _ _ _ _ _ _ G _ _ _ _ _ _ T V q hV hc hs
   let L := fx k (T.af.comp V.subtype) q.ker

@@ -99,11 +99,4 @@ theorem exists_direct_image (j : SitedFieldEmbedding k Ω) (fixed : ρ.fixed = j
     fun i => mem.2 ⟨l i, ker i⟩, fun b o => ⟨mem.2 ⟨(up j).lies_iff.2 o, fun g _ => fix b g⟩, rat _ _ (fix b)⟩, fun n => ⟨sub n, w n⟩, lim⟩
   simpa [(w _).mul fun g => (up (ρ g)).lies_iff.2 (mem.1 x.2).1] using (lim x).mul (lim y)
 
-theorem exists_rational_value (j : SitedFieldEmbedding k Ω) (fixed : ρ.fixed = j.range) (dense : Dense Δ) {a : I → Op Ω} (cS : S.Countable)
-    (l : ∀ i, Lies S (a i)) {Z : Set (I → Op Ω)} (closed : IsClosed Z)
-    (means : ∀ (s : Finset G) e, ↑s ⊆ Δ → IsWeights S s e → (fun i => ∑ g ∈ s, e g * up (ρ g) (a i)) ∈ Z) :
-    ∃ b : I → Op k, (fun i => up j (b i)) ∈ Z := by
-  obtain ⟨B, φ, s, e, m, -, w, lim⟩ := exists_direct_image ρ j fixed dense cS l
-  exact ⟨fun i => φ ⟨_, m i⟩, closed.mem_of_tendsto (tendsto_pi_nhds.2 fun i => lim ⟨_, m i⟩) (.of_forall fun n => means _ _ (w n).1 (w n).2)⟩
-
 end FormsAsCovers.Labels

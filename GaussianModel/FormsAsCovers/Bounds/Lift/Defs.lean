@@ -69,8 +69,6 @@ def IsContinuous : Prop := ∀ ⦃P : Type 1⦄ ⦃I : Type⦄ [Category.{0} P] 
 
 def Keeps (B : Shape J') : Prop := ∀ ⦃b C⦄ (M : J' ⥤ A.Obj C), (∀ a, B.mem b C (M ⋙ A.row C a)) → B.mem b _ (M ⋙ r.H C)
 
-def IsLipschitz : Prop := ∃ s : Multiset J, ∀ {C} {M N : A.Obj C} (f : M ⟶ N), isoError ((r.H C).map f) ≤ (s.map fun a => isoError (f.hom.app a)).sum
-
 end Exact
 
 structure Rule (A : Shape J) extends Exact A where

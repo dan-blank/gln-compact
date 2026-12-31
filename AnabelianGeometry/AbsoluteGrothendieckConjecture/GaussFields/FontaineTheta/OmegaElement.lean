@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.FontaineTheta.RootOfUnityNorms
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.FontaineTheta.Period
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.FontaineTheta.Naturality
 
 namespace AbsoluteGrothendieck.GaussFields.H1
 

@@ -1,5 +1,43 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasOne.SectionSix.Part05
-import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.PicardAssembly
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.LatticeBasics
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.UniqueMultiplication
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.SaturatedLattice
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.FullSpaceImage
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.ReductionOverDisc
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.FrobeniusRelation
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.Nonvanishing
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.AutomorphismShift
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.KummerClasses
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.KummerTransport
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.CoverBase
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.GaloisAction
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.ConstantExtension.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.FreeBasis
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.StandardCusps.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LayerTower.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.TowerLemmas
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Homomorphisms
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SemilinearExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DivisibleElements.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.RootExponent
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.ConstantExtensionStabilizers.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LargerConstantsAction.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.OpenSubgroupFixedField.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.MarkedLine.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Rigidity.CharacterStabilizer
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Rigidity.FiniteOrderCharacter
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.EquivariantMapsBound
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.OperatorCoordinates
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.LinearFunctional
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.DualIdempotents
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.TransferAdditiveMap
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.Projection
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.BasisSurjection
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.Correspondences.ScalarExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.CyclotomicTwistForms
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.KummerCoveringDisc.RootOfUnityNorm
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CoveringCorrespondences.FunctionsBaseChange
 
 noncomputable section
 namespace ProPGrothendieck.ProPGrothendieckLemmas
@@ -23,13 +61,6 @@ theorem exists_mem_closure_apply_eq_smul {j : U →ₗ[k] E} (m : ∃ N : ℤ, N
 end
 section
 variable {l : ℕ} [Fact l.Prime] {Ω κ F : Type} [Field Ω] [Field κ] [Field F] [Algebra Ω F] {b : ConstantFieldWithResidueMap l Ω κ} {a : κ} {ε : ℤˣ} {k k' : FinitePadicSubfield l} {τ : Au l → ConstantPreservingAut₃ Ω F} {T : PicardTorsionBasis l Ω F} {Λ : Lw b a ε k} {Λ' : Lw b a ε k'} {M : GaussModel b F} (c : AbsoluteGenusZero.N.Lc τ T Λ M)
-theorem saturation_sum {H I : Type} [AddCommGroup H] [Fintype I] {A : AddSubgroup H} {x : I → H} (h : ∀ i, PadicSections.G.LocalCurveModels.IsInSaturation A (x i)) : PadicSections.G.LocalCurveModels.IsInSaturation A (∑ i, x i) := by
-  choose N n h using h
-  refine ⟨∏ i, N i, Finset.prod_ne_zero_iff.2 fun i _ => n i, ?_⟩
-  rw [Finset.smul_sum]
-  refine sum_mem fun i _ => ?_
-  rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ i), mul_smul]
-  exact zsmul_mem (h i) _
 theorem not_nonconstant_of_pushPullFamily_empty (Φ : Fa Λ.E c.S (Fin 0)) (s : LatticesFilledFormDefinite Φ Λ.Y c.X) (u : ∀ i, PtL a (M.Fb i)) (i) : ¬ IsNonconstantPoint a (u i) := by
   choose J hJ using fun i => (existsUnique_Uc hG3 hY0 hU0 c.X Λ.E i (u i)).exists
   obtain ⟨N, n, e⟩ := s.2.2.2.1 (∑ i, J i) (sum_mem fun i _ => AddSubgroup.subset_closure ⟨i, _, hJ i⟩)

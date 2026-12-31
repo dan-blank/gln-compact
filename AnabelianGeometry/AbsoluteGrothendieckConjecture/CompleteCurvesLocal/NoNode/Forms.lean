@@ -3,37 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.NoNo
 section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {g : ℕ} (G : GaussField₂ p g)
-variable {G}
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -73,27 +42,6 @@ theorem padicHom_eq_sum_of_isDualCoordinates {X : Base p} {V : Subgroup X.F} {R 
     (fun x hx y hy => by rw [hl.2 x hx y hy, map_add]) v hv]
   simp [form]
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-variable {KK Γ : Type} [Field KK] [Algebra (Qb p) KK] {x : KK} {act : Γ → KK → KK} {Q : Set Γ}
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 end
@@ -219,9 +167,6 @@ theorem semidirect_conj_left (f e : ArithSemidirectProduct A) :
   simp only [SemidirectProduct.mul_left, SemidirectProduct.inv_left, SemidirectProduct.mul_right,
     kernelConjEquiv_apply, map_mul, MulAut.mul_apply, galoisAction_apply_inv_self]
   group
-
-theorem semidirect_inl_injective : Function.Injective (SemidirectProduct.inl : X.F → ArithSemidirectProduct A) :=
-  SemidirectProduct.inl_injective
 
 theorem om_openSubgroupNhds (S : Set A.G1) (hS : IsOpen S) (h1 : (1 : A.G1) ∈ S) :
     ∃ W : Subgroup (padicAbsGaloisGroup p), IsOpen (W : Set (padicAbsGaloisGroup p)) ∧ ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ W → u ∈ S := by
@@ -443,29 +388,6 @@ open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding Differ
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p}
-theorem map_mem_procyclic₂ (φ : X.F →* X.F) (hφ : Continuous φ) (y d : X.F) (hd : d ∈ Cyc y) : φ d ∈ Cyc (φ y) := by
-  have hd' : d ∈ closure ((Subgroup.zpowers y : Subgroup X.F) : Set X.F) := hd
-  show φ d ∈ closure ((Subgroup.zpowers (φ y) : Subgroup X.F) : Set X.F)
-  refine closure_mono ?_ (image_closure_subset_closure_image hφ ⟨d, hd', rfl⟩)
-  rintro _ ⟨b, ⟨n, rfl⟩, rfl⟩
-  exact ⟨n, by simp⟩
-
-theorem mem_procyclic_trans (y z d : X.F) (hz : z ∈ Cyc y) (hd : d ∈ Cyc z) : d ∈ Cyc y :=
-  Subgroup.topologicalClosure_minimal _ ((Subgroup.zpowers_le).2 hz)
-    (Subgroup.isClosed_topologicalClosure _) hd
-
-theorem padic_pow_mem_procyclic (e : Multiplicative ℤ_[p] →* X.F) (he : Continuous e) (a : ℤ_[p]) :
-    e (Multiplicative.ofAdd a) ∈ Cyc (e (Multiplicative.ofAdd 1)) := by
-  let g : ℤ_[p] → X.F := fun b => e (Multiplicative.ofAdd b)
-  have hg : Continuous g := he.comp continuous_ofAdd
-  have ha : a ∈ closure (Set.range (Nat.cast : ℕ → ℤ_[p])) := (PadicInt.denseRange_natCast (p := p)).closure_eq ▸ trivial
-  show g a ∈ closure ((Subgroup.zpowers (e (Multiplicative.ofAdd 1)) : Subgroup X.F) : Set X.F)
-  refine closure_mono ?_ (image_closure_subset_closure_image hg ⟨a, ha, rfl⟩)
-  rintro _ ⟨b, ⟨n, rfl⟩, rfl⟩
-  refine ⟨n, ?_⟩
-  show e (Multiplicative.ofAdd 1) ^ (n : ℤ) = e (Multiplicative.ofAdd (n : ℤ_[p]))
-  rw [zpow_natCast, ← map_pow, ← ofAdd_nsmul, nsmul_one]
-
 variable {A : Arith X} (T : FinitelyRamifiedPretower A) (f : ArithSemidirectProduct A)
 def placeToConjugate (O : Place (Qb p) T.KK) : Place (Qb p) (TwistedConstantsField T.toPre0 (omS f)⁻¹) :=
   ⟨O.1, fun _ => O.2.1 _, O.2.2⟩
@@ -477,10 +399,6 @@ def placeOfConjugate (O : Place (Qb p) (TwistedConstantsField T.toPre0 (omS f)�
       (algebraMap (Qb p) T.KK ((omS f)⁻¹ (omS f c)) : T.KK) from rfl, ← AlgEquiv.mul_apply, inv_mul_cancel,
       AlgEquiv.one_apply] at h
     exact h, O.2.2⟩
-
-theorem placeToConjugate_placeOfConjugate (O : Place (Qb p) (TwistedConstantsField T.toPre0 (omS f)⁻¹)) : placeToConjugate T f (placeOfConjugate T f O) = O := rfl
-
-theorem placeOfConjugate_placeToConjugate (O : Place (Qb p) T.KK) : placeOfConjugate T f (placeToConjugate T f O) = O := rfl
 
 theorem mem_deck_conjBarePretower_iff (d : X.F) : d ∈ (conjBarePretower T.toPre0 f).D ↔ (omK A f).symm d ∈ T.D := by
   show SemidirectProduct.inl d ∈ omE T.toPre0 f ↔ SemidirectProduct.inl _ ∈ T.E
@@ -534,15 +452,6 @@ open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding Differ
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X} (T : FinitelyRamifiedPretower A) (f : ArithSemidirectProduct A)
-theorem eq_inl_kernelConjEquiv_of_right_eq_one (e : omE T.toPre0 f) (he : (e : ArithSemidirectProduct A).right = 1) :
-    (e : ArithSemidirectProduct A) = SemidirectProduct.inl (omK A f (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct A).left) := by
-  have k1 : (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct A).right = 1 := by rw [conjSubgroupEquiv_symm]; simp [he]
-  have k2 : (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct A) =
-      SemidirectProduct.inl (((conjSubgroupEquiv T.toPre0 f).symm e : T.E) : ArithSemidirectProduct A).left :=
-    SemidirectProduct.ext rfl (by rw [k1]; rfl)
-  rw [← conj_inl_eq_inl_kernelConjEquiv, ← k2, conjSubgroupEquiv_symm]
-  group
-
 def conjugatePretower : FinitelyRamifiedPretower A where
   toPre0 := conjBarePretower T.toPre0 f
   ram := conjSubgroupAction_finitely_ramified T f
@@ -809,28 +718,6 @@ open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding Differ
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
-variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k] {F : Type} [Field F] [Algebra (RatFunc k) F]
-  [FiniteDimensional (RatFunc k) F] [Algebra k F] [IsScalarTower k (RatFunc k) F]
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
 variable {X : Base p} {A : Arith X}
 theorem logFormPullbackAt_iff_dualCoordinates (hH : EtaExistsUnique p) (T : Pre0 A) {V : Subgroup X.F} {R : ℕ} {b : Fin R → X.F}
     {P0 : X.F → Fin R → ℤ_[p]} (hb : IsDualCoordinates V b P0) {m0 : ℕ} {c0 : Fin R → ℂ_[p]} {a0 : Fin m0 → ℂ_[p]}
@@ -887,10 +774,6 @@ open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding Differ
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-section
-variable {k R K : Type} [Field k] [Field R] [Field K] [Algebra k R] [Algebra R K] [Algebra k K] [IsScalarTower k R K]
-  (M : IntermediateField R K) {m : ℕ}
-end
 variable {X : Base p} {A : Arith X}
 theorem exists_form_residue_eq_character (hH : EtaExistsUnique p) (hE : EmbeddingStatement p) (hN : EtaEmbeddingNaturality p) (hP : Pnt_Cut p) (hDe : DifferentialOfPadicHom p) (T : FinitelyRamifiedPretower A)
     {V : Subgroup X.F} [FiniteDimensional (RatFunc (Qb p)) (T.M V)] (hV : IsOpen (V : Set X.F)) {R : ℕ}
@@ -917,16 +800,6 @@ theorem exists_form_residue_eq_character (hH : EtaExistsUnique p) (hE : Embeddin
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
 
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-end
-
-section
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
-open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers hiding DifferentialOfPadicHom₂ DifferentialOfCharacter ConjugationStatement closedSurfaceTowers_De closedSurfaceTowers_Om closedSurfaceTowers_Conj
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 Topology
-noncomputable section
-variable {p : ℕ} [Fact p.Prime]
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.N.OM
 end

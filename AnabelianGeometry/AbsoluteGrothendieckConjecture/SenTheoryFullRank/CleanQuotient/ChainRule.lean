@@ -94,19 +94,6 @@ theorem pderiv_subst_eq_sum {K σ τ : Type*} [CommRing K] [Fintype σ] [Decidab
     (funext fun P => pderiv_subst_mvPolynomial ha P k)
   exact congrFun hEq f
 
-theorem renameEquiv_pderiv {K σ τ : Type*} [CommRing K] [Fintype σ] [DecidableEq σ] [DecidableEq τ]
-    (e : σ ≃ τ) (i : σ) (φ : MvPowerSeries σ K) :
-    renameEquiv K e (pderiv (R := K) i φ) = pderiv (R := K) (e i) (renameEquiv K e φ) := by
-  have hX : HasSubst (X ∘ e : σ → MvPowerSeries τ K) := HasSubst.X_comp _
-  show rename e (pderiv (R := K) i φ) = pderiv (R := K) (e i) (rename e φ)
-  rw [rename_eq_subst, rename_eq_subst,
-    pderiv_subst_eq_sum hX, Finset.sum_eq_single i]
-  · simp [pderiv_X_self]
-  · intro j _ hj
-    simp only [Function.comp_apply, pderiv_X]
-    rw [Pi.single_eq_of_ne' (fun h => hj (e.injective h).symm), mul_zero]
-  · intro hi; exact absurd (Finset.mem_univ i) hi
-
 end
 
 end AbsoluteGrothendieck.SenFunctionGaussPoints.U.SubstChainRule

@@ -41,9 +41,6 @@ def placeOfConjugate (O : Place (Qb p) (TwistedConstantsField T.toPre0 (omS f)�
       AlgEquiv.one_apply] at h
     exact h, O.2.2⟩
 
-theorem placeToConjugate_placeOfConjugate (O : Place (Qb p) (TwistedConstantsField T.toPre0 (omS f)⁻¹)) : placeToConjugate T f (placeOfConjugate T f O) = O := rfl
-theorem placeOfConjugate_placeToConjugate (O : Place (Qb p) T.KK) : placeOfConjugate T f (placeToConjugate T f O) = O := rfl
-
 theorem mem_conjBarePretower_geometric_iff (d : X.F) : d ∈ (conjBarePretower T.toPre0 f).D ↔ (omK A f).symm d ∈ T.D := by
   show SemidirectProduct.inl d ∈ omE T.toPre0 f ↔ SemidirectProduct.inl _ ∈ T.E
   rw [mem_conjSubgroup_iff₃, inv_conj_inl_eq_inl_kernelConj_symm]

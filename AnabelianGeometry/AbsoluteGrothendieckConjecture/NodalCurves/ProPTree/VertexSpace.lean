@@ -15,9 +15,6 @@ def cosetRightMul (H K : Subgroup F) (g : F) (h : ∀ c ∈ H, g⁻¹ * c * g �
     convert this using 1
     group
 
-theorem cosetRightMul_mk (H K : Subgroup F) (g : F) (h : ∀ c ∈ H, g⁻¹ * c * g ∈ K) (x : F) :
-    cosetRightMul H K g h (x : F ⧸ H) = ((x * g : F) : F ⧸ K) := rfl
-
 theorem continuous_cosetRightMul (H K : Subgroup F) (g : F) (h : ∀ c ∈ H, g⁻¹ * c * g ∈ K) :
     Continuous (cosetRightMul H K g h) :=
   Continuous.quotient_map' (continuous_mul_const g) _

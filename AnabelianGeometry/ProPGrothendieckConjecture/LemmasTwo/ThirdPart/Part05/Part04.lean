@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part05.StatementsPart04
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part05.StatementsPart02
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part03.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.KummerClasses
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CyclotomicCharacter.KummerTransport
@@ -129,34 +131,4 @@ omit cx K'
 theorem comparison_aut_eq_cyclotomic_smul_action (s : ConstantPreservingAut₃ Ω C) (hs : ∀ z : C, a.1.1 z = s.σ z) : ∀ v, th e (ms T s v) = (((cyclotomicCharacter Ω p a.1.2 : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) • ac p a (th e v) :=
   comparison_apply_eq_cyclotomic_smul_action cv cv K K a (fun z o => hs ⟨z, o⟩ ▸ Subtype.mem _) _ fun v n D f d hf => ⟨HDiv.push s D, by rw [← map_torsion_basis_eq_matrix_apply Pf.tm_holds₂, d]; rfl, by
     rw [show (⟨_, _⟩ : C) = s.σ f from Subtype.ext (hs f), ← map_nsmul]; exact ⟨(map_ne_zero _).2 hf.1, PadicSections.G.LtL_XTo_A.div_push s hf.2⟩⟩
-omit K hp in
-theorem exists_correspondence_of_sum_for_all_primes (rb : CompleteCurveMapsFreeValues) (m : ∀ (l : ℕ) [Fact l.Prime], Nonempty (Ω →+* Qb l)) {I : Type} [Fintype I] (x : I → ConstantPreservingAutomorphisms Ω F →₀ ℤ) (h : ∀ i, ∀ b ∈ (x i).support, b.1.2 = 1) : ∃ (A : I → _), ∃ d ≠ (0 : ℕ), ∀ i, Cor (A i) ∧
-    ∀ (l : ℕ) [Fact l.Prime] ξ (T : PicardTorsionBasis l Ω C) e, Kw ξ T e → ∀ v v', th e v' = G.ev l (x i) (th e v) → mq T (A i) v = d • v' := by
-  let S := Finset.univ.biUnion fun i => (x i).support
-  let a := fun i => (S.equivFin.symm i).1
-  have h1 : ∀ i, (a i).1.2 = 1 := fun i => let ⟨j, _, o⟩ := Finset.mem_biUnion.1 (S.equivFin.symm i).2; h j _ o
-  obtain ⟨J, hJ⟩ := cv.1
-  obtain ⟨X, cx, l, hX⟩ : ∃ X : IntermediateField Ω F, Cv X ∅ ∧ C ≤ X ∧ ∀ i, ∀ z ∈ C, (a i).1.1 z ∈ X := by
-    refine ⟨_, cv_sup_adjoin_finset cv (Finset.univ.biUnion fun i => J.image (a i).1.1), le_sup_left, fun i z hz => le_sup_right (α := IntermediateField Ω F) ?_⟩
-    rw [← hJ] at hz
-    induction hz using IntermediateField.adjoin_induction with
-    | mem y hy => exact IntermediateField.subset_adjoin _ _ (Finset.mem_coe.2 (Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, Finset.mem_image_of_mem _ hy⟩))
-    | algebraMap r => rw [(a i).2 r]; exact IntermediateField.algebraMap_mem _ _
-    | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-    | inv x _ hx => rw [map_inv₀]; exact inv_mem hx
-    | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy
-  have fC := (isFunField_and_exists_comparison cv rb (m 2)).1
-  have fX := (isFunField_and_exists_comparison cx rb (m 2)).1
-  obtain ⟨d, d0, hd⟩ := exists_push_pull_eq_degree_smul fC fX (em 1 rfl l)
-  refine ⟨fun k => ∑ i, x k (a i) • (ph (em 1 rfl l)).comp (PadicSections.G.Mv.pu (em _ (h1 i) (hX i))), d, d0, fun k => ⟨isCorrespondence_sum_push_comp_pull fC fC _ (fun _ => X) (fun _ => fX) _ (fun _ => em 1 rfl l) _, fun p hp ξ T e K v v' o => tb_eq_of_forall_smul_eq T fun c => ?_⟩⟩
-  obtain ⟨T'⟩ := Pf.tb_holds₂ p Ω X (Or.inl inferInstance) fX (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  obtain ⟨e', K'⟩ := (isFunField_and_exists_comparison cx rb (m p)).2 ξ K.1 T'
-  choose M hM using fun i => exists_linearMap_comparison_eq_action cv cx K K' (a i) fC fX (h1 i) (hX i)
-  obtain ⟨M₀, h₀⟩ := exists_linearMap_comparison_eq_action cv cx K K' 1 fC fX rfl l
-  have key : M₀ (c • v') = ∑ i, x k (a i) • M i (c • v) := (injective_comparison_and_mem_iff_range e' cx).1 (by
-    rw [(h₀ _).2, g_1, map_smul, o, ← map_smul, ← map_smul, map_sum, G.ev, Finsupp.sum_of_support_subset _ (Finset.subset_biUnion_of_mem (fun i => (x i).support) (Finset.mem_univ k)) _ (by simp), LinearMap.sum_apply,
-      ← Finset.sum_coe_sort, ← S.equivFin.symm.sum_comp]
-    exact Finset.sum_congr rfl fun i _ => by rw [map_zsmul, (hM i _).2]; rfl)
-  rw [← map_smul, ← map_torsion_basis_eq_matrix_apply Pf.tm_holds₂, AddMonoidHom.finsetSum_apply, smul_comm, map_nsmul, ← hd, (h₀ _).1, key, map_sum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [AddMonoidHom.smul_apply, AddMonoidHom.comp_apply, (hM i _).1, map_zsmul, map_zsmul]
 end ProPGrothendieck.MotivicMarkedExtensions.ProPCurves.L

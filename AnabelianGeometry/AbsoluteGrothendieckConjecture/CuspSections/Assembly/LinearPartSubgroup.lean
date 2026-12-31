@@ -159,8 +159,5 @@ theorem conditionDOfWAtCusps_of_restriction (hSch : OpenSubgroupTypeWithCusps p)
     rw [h5] at h4
     exact h4
 
-theorem top_d0_of (hG0 : GenusZeroStatement p) (hDW : ConditionDOfWAtCusps p) : ConditionDGenusZero p :=
-  fun H0 F _ _ _ _ _ _ ρ g n α β x hM hg => hDW H0 F ρ g n α β x hM (hG0 H0 F ρ g n α β x hM hg)
-
 end
 end AbsoluteGrothendieck.TruncatedMagnusSeries.Top

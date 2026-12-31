@@ -88,11 +88,6 @@ theorem cocycleCongruenceInertia_mem (ρ : H0 →* MulAut F) (k : H0 → F)
   subst this
   exact h0
 
-theorem cocycleCongruenceInertia_le (ρ : H0 →* MulAut F) (k : H0 → F)
-    (hcoc : ∀ σ τ, k (σ * τ) = k σ * ρ σ (k τ)) (V : Subgroup F) :
-    cocycleCongruenceInertia p ρ k hcoc V ≤ H0 := by
-  rintro _ ⟨σ0, -, rfl⟩; exact σ0.2
-
 theorem cocycleCongruenceInertia_open [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F) (hA : isJointlyContinuousAction p H0 F ρ)
     (hH0 : IsOpen (H0 : Set (padicInertiaSubgroup p))) (k : H0 → F) (hkc : Continuous k)
@@ -184,48 +179,6 @@ theorem w01_tr (hW : OnlyWeightsZeroOne p ρ) : OnlyWeightsZeroOne p ρ' := by
     (fun σ hσ => V.inv_mem (cocycleCongruenceInertia_mem p ρ k hcoc V σ hσ.2).2) (fun σ hσ u hu => ?_) kk φ heig
   exact (act_mem_iff_of_mem_cocycleCongruenceInertia p ρ ρ' k hk hcoc hkc hA hH0 V σ hσ.2 u).2 hu
 end
-
-section
-variable {H0 : Subgroup (padicInertiaSubgroup p)} {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-
-theorem act_of_fromExt (π : E →* H0) (ρ : H0 →* MulAut π.ker) (h : FromExt p π ρ) :
-    isJointlyContinuousAction p H0 π.ker ρ := by
-  obtain ⟨s, hs, -, hρ⟩ := h
-  show Continuous fun q : H0 × π.ker => ρ q.1 q.2
-  refine continuous_induced_rng.2 ?_
-  have : (Subtype.val ∘ fun q : H0 × π.ker => ρ q.1 q.2) =
-      fun q => s q.1 * q.2 * (s q.1)⁻¹ := by
-    funext q; exact hρ q.1 q.2
-  rw [this]
-  exact ((hs.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd)).mul
-    (hs.comp continuous_fst).inv
-
-theorem exists_cocycle_conj_of_fromExt (π : E →* H0) (ρ ρ' : H0 →* MulAut π.ker) (h : FromExt p π ρ)
-    (h' : FromExt p π ρ') :
-    ∃ k : H0 → π.ker, Continuous k ∧ (∀ σ f, ρ' σ f = k σ * ρ σ f * (k σ)⁻¹) ∧
-      ∀ σ τ, k (σ * τ) = k σ * ρ σ (k τ) := by
-  obtain ⟨s, hs, hsπ, hρ⟩ := h
-  obtain ⟨s', hs', hsπ', hρ'⟩ := h'
-  have hmem : ∀ σ, s' σ * (s σ)⁻¹ ∈ π.ker := fun σ => by
-    rw [MonoidHom.mem_ker, map_mul, map_inv, hsπ, hsπ', mul_inv_cancel]
-  refine ⟨fun σ => ⟨s' σ * (s σ)⁻¹, hmem σ⟩, ?_, fun σ f => Subtype.ext ?_,
-    fun σ τ => Subtype.ext ?_⟩
-  · exact Continuous.subtype_mk (hs'.mul hs.inv) _
-  · simp only [Subgroup.coe_mul, Subgroup.coe_inv, hρ, hρ']; group
-  · simp only [Subgroup.coe_mul, hρ, map_mul]; group
-end
-
-theorem cuspClassesIndependent_holds : IndependenceStatement₂ p := by
-  intro H0 E _ _ _ _ _ _ π ρ ρ' hH0 hπ h h'
-  have hcl : IsClosed (π.ker : Set E) := isClosed_singleton.preimage hπ
-  have : CompactSpace π.ker := isCompact_iff_compactSpace.mp hcl.isCompact
-  obtain ⟨k, hkc, hk, hcoc⟩ := exists_cocycle_conj_of_fromExt p π ρ ρ' h h'
-  obtain ⟨k', hkc', hk', hcoc'⟩ := exists_cocycle_conj_of_fromExt p π ρ' ρ h' h
-  have hA := act_of_fromExt p π ρ h
-  have hA' := act_of_fromExt p π ρ' h'
-  exact ⟨g1_tr p ρ ρ' k hk hcoc hkc hA hH0, w01_tr p ρ ρ' k hk hcoc hkc hA hH0,
-    Set.Subset.antisymm (ZG_subset_ZG_of_sections p ρ ρ' k hk hcoc hkc hA hH0)
-      (ZG_subset_ZG_of_sections p ρ' ρ k' hk' hcoc' hkc' hA' hH0)⟩
 
 end
 end AbsoluteGrothendieck.InertiaProjectiveLifting.SectionConsequences

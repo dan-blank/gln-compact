@@ -87,8 +87,6 @@ theorem Tame.mul {u : S.Mat μ κ} (h' : Tame u) (h : Tame t) : Tame (S := S) fu
 theorem Tame.of_mul_right {u : S.Mat μ κ} (h' : Tame (S := S) fun j p => u j p * t j p) (h : Tame t) : Tame u := tame_iff.2 ⟨(ExponentialSizeIndexSets.Sim.symm h.1).trans h'.1,
   .cancel h ((h'.up.trans₀ h.lo).congr (fun _ _ => rfl) fun _ _ => Matrix.one_mul _),
   .cancel h ((h.up.trans₀ h'.lo).congr (fun _ _ => Matrix.one_mul _) fun _ _ => rfl)⟩
-theorem Tame.of_mul_left {u : S.Mat μ κ} (h' : Tame (S := S) fun j p => u j p * t j p) (h : Tame u) : Tame t := have s : ι.Sim κ := ExponentialSizeIndexSets.Sim.trans h'.1 (ExponentialSizeIndexSets.Sim.symm h.1)
-  tame_iff.2 ⟨s, (h.tame_mul_dominated_below s t).trans₀ h'.up, h'.lo.trans₀ (h.tame_mul_dominated_above s t)⟩
 theorem Tame.kron {c : S.Mat ν' ν} (h : Tame t) (h' : Tame c) :
     Tame (S := S) (ι := ι.mul ν) (κ := κ.mul ν') fun j p => t j p ⊗ₖ c j p := by
   simpa only [← mul_kronecker_mul, Matrix.mul_one, Matrix.one_mul] using (h.kron_one ν').1.mul (h'.kron_one ι).2
@@ -135,10 +133,6 @@ theorem Off.of_rank (h : ∀ ε > 0, ∀ᶠ j in (b.U : Filter ℕ), ∀ p, ((t 
 theorem Off.of_eq (h : ∀ᶠ j in (b.U : Filter ℕ), ∀ p, t j p = t' j p) : Off t t' := .of_rank fun ε e => h.mono fun j a p => by simpa [a p] using (mul_pos e (ι.pos j)).le
 theorem Off.symm (h : Off t t') : Off t' t := off_iff.2 ((off_iff.1 h).neg.congr (fun _ _ => (neg_sub _ _).symm) fun _ _ => rfl)
 theorem Off.trans (h : Off t t') (h' : Off t' t'') : Off t t'' := off_iff.2 (((off_iff.1 h).add (off_iff.1 h')).congr (fun _ _ => (sub_add_sub_cancel _ _ _).symm) fun _ _ => rfl)
-theorem Off.mul_left {u : S.Mat μ κ} (h' : Tame u) (s : ι.Sim κ) (h : Off t t') :
-    Off (S := S) (fun j p => u j p * t j p) fun j p => u j p * t' j p := off_iff.2 (by
-  have := (h'.tame_mul_dominated_above s _).trans (off_iff.1 h); rw [zero_add] at this
-  exact this.congr (fun _ _ => (Matrix.mul_sub _ _ _).symm) fun _ _ => rfl)
 theorem Off.mul_right {u u' : S.Mat μ κ} (h' : Off u u') (h : Tame t) :
     Off (S := S) (fun j p => u j p * t j p) fun j p => u' j p * t j p := off_iff.2 (Rl.trans₀
   (((off_iff.1 h').mul h.1 t).congr (fun _ _ => (Matrix.sub_mul _ _ _).symm) fun _ _ => (Matrix.one_mul _).symm) h.up)

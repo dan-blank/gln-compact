@@ -77,7 +77,5 @@ theorem no_pole_implication_holds (p : ℕ) [Fact p.Prime] : Pole_Of p := by
   rw [mul_sub, ← mul_assoc, ← mul_assoc]
   exact this
 
-theorem no_pole_holds (p : ℕ) [Fact p.Prime] : Pole_Cut p := no_pole_implication_holds p (LineEigenbases.torsion_point_generation_holds p)
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceClasses.NoPoleWeightFiltration

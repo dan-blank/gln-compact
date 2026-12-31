@@ -29,9 +29,6 @@ instance (A : Variety F) : IsCommMonObj A.X := isCommMonObj_of_isProper_of_geome
 abbrev Variety.Points (A : Variety F) (i : F →+* Ω) : Type :=
   Over.mk (Spec.map (CommRingCat.ofHom i)) ⟶ A.X
 
-def Carries {A : Variety F} {i : F →+* Ω} (ψ : RingAut Ω) (P Q : A.Points i) : Prop :=
-  Spec.map (CommRingCat.ofHom (ψ : Ω →+* Ω)) ≫ P.left = Q.left
-
 end
 
 noncomputable def _root_.Abc.Galois.restrict {k M : AlgNumberField} (h : k ≤ M) :

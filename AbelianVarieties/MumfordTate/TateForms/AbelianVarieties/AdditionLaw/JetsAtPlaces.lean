@@ -46,10 +46,6 @@ theorem AbsAtPlaceLe.congr (h : AbsAtPlaceLe π r x) (e : x = y) : AbsAtPlaceLe 
 theorem AbsAtPlaceLe.sum {κ : Type} (t : Finset κ) {f : κ → ℂ} (hr : 0 ≤ r) (h : ∀ k ∈ t, AbsAtPlaceLe π r (f k)) :
     AbsAtPlaceLe π r (∑ k ∈ t, f k) :=
   Finset.sum_induction _ _ (fun _ _ => AbsAtPlaceLe.add) (AbsAtPlaceLe.zero hr) h
-theorem AbsAtPlaceLe.nat (m : ℕ) : AbsAtPlaceLe π 1 m := by
-  induction m with
-  | zero => simpa using AbsAtPlaceLe.zero zero_le_one
-  | succ m ih => simpa using ih.add AbsAtPlaceLe.one
 theorem AbsAtPlaceLe.inv (h0 : x ≠ 0) (h : AbsAtPlaceLe π 1 x⁻¹) (k : AbsAtPlaceLe π r (y - x)) (hr : r < 1) :
     y ≠ 0 ∧ AbsAtPlaceLe π 1 y⁻¹ := by
   obtain ⟨a, ha, h⟩ := h

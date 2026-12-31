@@ -31,9 +31,6 @@ theorem jInvariant_mul_discriminant (τ : ℍ) : modularJ τ * discriminant τ =
   unfold modularJ
   exact div_mul_cancel₀ _ (discriminant_ne_zero τ)
 
-theorem modRel_one (τ : ℍ) : ModRel 1 (modularJ τ) (modularJ τ) :=
-  ⟨τ, τ, by simp, rfl, rfl⟩
-
 theorem not_modRel_zero (x y : ℂ) : ¬ ModRel 0 x y := by
   rintro ⟨τ, τ', h, -, -⟩
   have := τ'.im_pos

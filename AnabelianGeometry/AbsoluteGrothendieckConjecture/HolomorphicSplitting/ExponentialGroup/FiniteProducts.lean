@@ -61,15 +61,6 @@ theorem expProduct_mul {U : Set ℂ} {T T' : ℂ → E} (h : GG U T) (h' : GG U 
   show T u * T' u = _
   rw [hT u hu, hT' u hu, List.map_append, List.prod_append]
 
-omit [CompleteSpace E] in
-theorem expProduct_exp {U : Set ℂ} {f : ℂ → E} (h : IsBoundedHolomorphicOn U f) : GG U fun u : ℂ => exp (f u) :=
-  ⟨[f], fun F hF => by rw [List.mem_singleton.mp hF]; exact h, fun _ _ => by simp⟩
-
-omit [CompleteSpace E] in
-theorem expProduct_congr {U : Set ℂ} {T T' : ℂ → E} (h : GG U T) (h' : ∀ u ∈ U, T' u = T u) : GG U T' := by
-  obtain ⟨l, hl, hT⟩ := h
-  exact ⟨l, hl, fun u hu => (h' u hu).trans (hT u hu)⟩
-
 end
 
 theorem groupProperty_prod_exp : GroupProperty := fun _ _ _ _ _ _ _ h =>

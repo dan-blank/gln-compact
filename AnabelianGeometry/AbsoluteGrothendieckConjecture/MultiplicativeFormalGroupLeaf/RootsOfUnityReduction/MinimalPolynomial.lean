@@ -70,8 +70,4 @@ theorem levelSpanReduction_of_Irr (h : residuePowersIndependent p) : levelSpanRe
 theorem Red_of_Irr (h : residuePowersIndependent p) : integralSpanReduction p :=
   Red_of_RedM (levelSpanReduction_of_Irr h)
 
-theorem K0_discrete_of_Irr (h : residuePowersIndependent p) :
-    ∀ a ∈ maxUnramified p, a ≠ 0 → ∃ n : ℤ, ‖a‖ = (p : ℝ) ^ n :=
-  discrete_exists_norm_eq_zpow_of_mem_maxUnramified₂ (Red_of_Irr h)
-
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Red

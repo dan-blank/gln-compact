@@ -46,9 +46,6 @@ theorem matrix_map_derivation_mul₂ (D : Derivation CC A A) {a b c : ℕ} (X : 
     ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun l _ => by ring
 
-theorem matrix_map_derivation_add (D : Derivation CC A A) {a b : ℕ} (X Y : Matrix (Fin a) (Fin b) A) :
-    (X + Y).map D = X.map D + Y.map D := Matrix.map_add D (map_add D) X Y
-
 theorem matrix_map_derivation_one (D : Derivation CC A A) {a : ℕ} : (1 : Matrix (Fin a) (Fin a) A).map D = 0 := by
   ext i j
   simp only [Matrix.map_apply, Matrix.one_apply, Matrix.zero_apply]

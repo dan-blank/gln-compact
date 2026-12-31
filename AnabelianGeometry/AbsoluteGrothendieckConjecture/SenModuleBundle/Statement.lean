@@ -107,12 +107,6 @@ def senModuleLeafTheorem : Prop :=
     ∃ C C' : Matrix (Fin D.R) (Fin D.R) S.PS, ∃ N : leafBundle S L Y,
       leafBundleRealizesSenData D C C' N ∧ leafBundleDecomposes N
 
-def senModuleLeafTheoremCp : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p → ∀ (L : LeafData (AbsoluteGrothendieck.PadicGaloisTowers.Top.rankOneTateTwistBase p))
-    (Y : leafFunctionData _ L) (D : senModuleData _ L Y),
-    ∃ C C' : Matrix (Fin D.R) (Fin D.R) (AbsoluteGrothendieck.PadicGaloisTowers.Top.rankOneTateTwistBase p).PS,
-      ∃ N : leafBundle _ L Y, leafBundleRealizesSenData D C C' N ∧ leafBundleDecomposes N
-
 end
 
 end AbsoluteGrothendieck.SenModuleBundle.Stmt

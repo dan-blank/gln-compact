@@ -1,7 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part18
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part04
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part11
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part09
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.SL
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section11.Part12
@@ -14,7 +14,5 @@ namespace ProPGrothendieck.CurveTowers.T.K
 theorem lu_holds₂ : SmoothLayersFormModPower := smoothLayersFormModPower_of_smooth_layer sl_of
 theorem inertiaConsequence_xa : XA' := xaN_of lu_holds₂
 theorem inertiaConsequence_gm : GM' := gmN_of inertiaConsequence_xa (g2_of' lu_holds₂ mp_of (formDivisionLemma_of_smoothLayers lu_holds₂))
-theorem inertiaConsequence_m2 : M2' := m2p_of lu_holds₂ mp_of
 theorem rm_holds₂ : SmallSizesGiveTotalInertia := smallSizesGiveTotalInertia_of lu_holds₂
-theorem xt_holds₂ : TowerTracesLemma := towerTracesLemma_of lu_holds₂
 end ProPGrothendieck.CurveTowers.T.K

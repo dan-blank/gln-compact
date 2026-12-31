@@ -49,8 +49,5 @@ theorem HLe_tw {R f : ℕ} {L : LeafModule₂ p CC m h R f} (y : L.Iso) {g : PS 
     simp only [Equiv.coe_toEmbedding, Equiv.symm_apply_apply]
     exact gaussLe_seriesTwist _ (fun x => y.γ_norm x) _ y.u_norm (hv a ha)
 
-theorem twist_mem_Hl {R f : ℕ} {L : LeafModule₂ p CC m h R f} (y : L.Iso) {g : PS m CC} (hg : g ∈ HolomorphicFunctions L.β r) :
-    tw (y.γ : CC →+* CC) y.u g ∈ HolomorphicFunctions L.β r := by
-  obtain ⟨K, hK⟩ := hg; exact ⟨K, HLe_tw y hK⟩
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

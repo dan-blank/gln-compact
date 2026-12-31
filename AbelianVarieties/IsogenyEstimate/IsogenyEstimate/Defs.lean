@@ -65,21 +65,6 @@ def dv (v : Fin 4 → ℂ) : Derivation ℂ Pol Pol := ∑ i, v i • Λ.dI i
 
 end Lat
 
-def DegreeParameter (ℓ : ℕ) : ℕ := ℓ ^ 14
-
-def hvec {K1 : Type} [Field K1] (l1 : K1) (r : Fin 3 → K1) : Fin 9 → K1 :=
-  ![1, l1, -(1 + l1), -(r 0 + r 1 + r 2), r 0 * r 1 + r 0 * r 2 + r 1 * r 2, -(r 0 * r 1 * r 2),
-    r 0, r 1, r 2]
-
-def h0 {K1 : Type} [Field K1] [CharZero K1] (l1 : K1) (N : ℕ) : ℝ :=
-  3 * hgt l1 + 26 * Real.log (6 * (N : ℝ))
-
-theorem zero_le (ℓ : ℕ) (hℓ : 144 ≤ ℓ) : (144 * DegreeParameter ℓ) ^ 6 ≤ ℓ ^ 90 := by
-  unfold DegreeParameter
-  calc (144 * ℓ ^ 14) ^ 6 = 144 ^ 6 * ℓ ^ 84 := by ring
-    _ ≤ ℓ ^ 6 * ℓ ^ 84 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hℓ 6)
-    _ = ℓ ^ 90 := by ring
-
 end
 
 end IsogenyEstimate.TranscendenceArgument

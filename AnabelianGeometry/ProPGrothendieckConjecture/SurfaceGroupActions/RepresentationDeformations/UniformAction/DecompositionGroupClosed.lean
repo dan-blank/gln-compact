@@ -18,7 +18,6 @@ theorem submatrix_exp_equiv (e : m ≃ n) (A : Matrix n n ℂ_[p]) : (exp A).sub
   simp only [map_smul, map_pow] at this
   exact this
 def reindexGL (e : m ≃ n) (P : GL n ℂ_[p]) : GL m ℂ_[p] := Units.map (reindexAlgEquiv ℂ_[p] ℂ_[p] e.symm).toMonoidHom P
-theorem reindexGL_val₈ (e : m ≃ n) (P : GL n ℂ_[p]) : (reindexGL e P).1 = P.1.submatrix e e := rfl
 theorem nv_submatrix (e : m ≃ n) {B : Set E} {r : E → padicAbsGaloisGroup p} {ρ : E → Matrix n n ℚ_[p]} {ρ' : E → Matrix m m ℚ_[p]} (h : ∀ s, ρ' s = (ρ s).submatrix e e) {R R'}
     (k : ∀ c P P', R c P P' → R' c (P.submatrix e e) (P'.submatrix e e)) : EventuallyMatrixRelation B r ρ R → EventuallyMatrixRelation B r ρ' R' := fun ⟨P, a⟩ =>
   ⟨reindexGL e P, a.mono fun s a b => by

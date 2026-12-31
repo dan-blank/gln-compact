@@ -1,5 +1,7 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart10.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part16
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part18
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part10
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.FamilyTower
 
 noncomputable section
 namespace ProPGrothendieck.MonodromyTensorLemmas.X

@@ -25,24 +25,6 @@ def TP (Fl : ℕ → Setoid Ω) (I : ℕ) : LeveledPartitionParty Name :=
   wp (fun n : Fin I => I - 1 - n) (fun n => vr ν.e ((Fl (n + 1)).comap Prod.fst)) univ
 omit [Fintype Ω] in
 theorem coneSystems_lemma2 (Fl I) : (TP ν Fl I).Plus := ⟨_, wp_on _ fun _ _ => partitionVariable_on _ _⟩
-omit [Fintype Ω] in
-theorem coneSystems_lemma1 (Fl : ℕ → Setoid Ω) (I) (g : Equiv.Perm Ω) (h : ∀ m ≤ I, ∀ a b, Fl m (g.symm a) (g.symm b) ↔ Fl m a b) :
-    W.mv (ν.π g) (W.F (TP ν Fl I)) = W.F (TP ν Fl I) := by
-  have key : ∀ ω, (ν.e (rs ν.I ((ν.π g).1.symm ω))).1 = g.symm (ν.e (rs ν.I ω)).1 := fun ω => by
-    have := congrArg Prod.fst (ν.hπ g ((ν.π g).1.symm ω))
-    rw [Equiv.apply_symm_apply] at this
-    rw [this]; simp
-  rw [W.mv_F _ (coneSystems_lemma2 ν Fl I)]
-  refine congrArg _ (funext fun t => ?_)
-  simp only [LeveledPartitionParty.move, TP, wp]
-  split_ifs
-  · exact le_antisymm (fun _ _ x => (ν.π g).1.symm.injective x) bot_le
-  · refine Setoid.ext fun x y => ?_
-    refine (inf_iff _ _ _ _).trans (Iff.trans ?_ (inf_iff _ _ _ _).symm)
-    refine forall₂_congr fun i _ => ?_
-    change Fl _ (ν.e _).1 (ν.e _).1 ↔ Fl _ (ν.e _).1 (ν.e _).1
-    rw [key, key, h _ i.2]
-
 structure Dg (Fl : ℕ → Setoid Ω) (I : ℕ) {K : Type} {Γ : K → Type} (z : Ω → Fin I → ∀ k, Γ k) : Prop where
   unif : Unif z
   flag : ∀ m ≤ I, ∀ a b, Fl m a b ↔ ∀ n : Fin I, n.1 < m → z a n = z b n

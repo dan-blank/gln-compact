@@ -44,69 +44,6 @@ theorem gaussianInt_equiv_eq_re_add_im {O : Type} [CommRing O] (g : GaussianInt 
   conv_lhs => rw [hz]
   simp only [map_add, map_mul, map_intCast]
 
-theorem eq_I_or_eq_neg_I_of_sq_eq_neg_one {w : ℂ} (hw : w ^ 2 = -1) : w = Complex.I ∨ w = -Complex.I := by
-  have : (w - Complex.I) * (w + Complex.I) = 0 := by
-    linear_combination hw - Complex.I_sq
-  rcases mul_eq_zero.mp this with h1 | h1
-  · exact Or.inl (sub_eq_zero.mp h1)
-  · exact Or.inr (eq_neg_of_add_eq_zero_left h1)
-
-theorem embedding_sqrtd_sq_eq_neg_one {L : Type} [Field L] (g : GaussianInt ≃+* 𝓞 L) (σ : L →+* ℂ) :
-    (σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom)) Zsqrtd.sqrtd ^ 2 = -1 := by
-  rw [sq, ← map_mul, Zsqrtd.dmuld]
-  simp
-
-theorem embedding_eq_toComplex_or_conj {L : Type} [Field L] (g : GaussianInt ≃+* 𝓞 L) (σ : L →+* ℂ) :
-    σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom) = GaussianInt.toComplex ∨
-    σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom) = (starRingEnd ℂ).comp GaussianInt.toComplex := by
-  rcases eq_I_or_eq_neg_I_of_sq_eq_neg_one (embedding_sqrtd_sq_eq_neg_one g σ) with h1 | h1
-  · left; apply Zsqrtd.hom_ext; rw [h1]; simp [GaussianInt.toComplex_def]
-  · right; apply Zsqrtd.hom_ext; rw [h1]; simp [GaussianInt.toComplex_def]
-
-set_option backward.isDefEq.respectTransparency false in
-theorem gauss : ∃ (L : Type) (_ : Field L) (_ : NumberField L) (g : GaussianInt ≃+* 𝓞 L) (σ : L →+* ℂ), ∀ z, σ (g z) = GaussianInt.toComplex z := by
-  have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ (CyclotomicField 4 ℚ)
-  set ζ := IsCyclotomicExtension.zeta 4 ℚ (CyclotomicField 4 ℚ)
-  have hz2 : ζ ^ 2 = -1 := by
-    have : IsPrimitiveRoot (ζ ^ 2) 2 := by
-      simpa using hζ.pow_of_dvd two_ne_zero (by norm_num : 2 ∣ 4)
-    exact this.eq_neg_one_of_two_right
-  have hη : hζ.toInteger * hζ.toInteger = ((-1 : ℤ) : 𝓞 (CyclotomicField 4 ℚ)) := by
-    ext
-    simp [IsPrimitiveRoot.coe_toInteger, ← sq, hz2]
-  let φ : GaussianInt →+* 𝓞 (CyclotomicField 4 ℚ) := Zsqrtd.lift ⟨hζ.toInteger, hη⟩
-  let σ₀ : (CyclotomicField 4 ℚ) →+* ℂ := (IsAlgClosed.lift (R := ℚ) (S := (CyclotomicField 4 ℚ)) (M := ℂ)).toRingHom
-  have hs : σ₀ ζ ^ 2 = -1 := by rw [← map_pow, hz2, map_neg, map_one]
-  obtain ⟨σ, hσ⟩ : ∃ σ : (CyclotomicField 4 ℚ) →+* ℂ, σ ζ = Complex.I := by
-    rcases eq_I_or_eq_neg_I_of_sq_eq_neg_one hs with h1 | h1
-    · exact ⟨σ₀, h1⟩
-    · exact ⟨(starRingEnd ℂ).comp σ₀, by simp [h1]⟩
-  have hcomp : σ.comp ((algebraMap (𝓞 (CyclotomicField 4 ℚ)) (CyclotomicField 4 ℚ)).comp φ) = GaussianInt.toComplex := by
-    apply Zsqrtd.hom_ext
-    simp [φ, IsPrimitiveRoot.coe_toInteger, hσ, GaussianInt.toComplex_def]
-  have hinj : Function.Injective φ := by
-    intro a b hab
-    apply GaussianInt.toComplex_injective
-    rw [← hcomp]
-    simp [hab]
-  have hsurj : Function.Surjective φ := by
-    intro x
-    have hx : x ∈ Algebra.adjoin ℤ {hζ.toInteger} := by
-      rw [IsCyclotomicExtension.Rat.adjoin_singleton_eq_top hζ]; trivial
-    induction hx using Algebra.adjoin_induction with
-    | mem y hy => rw [Set.mem_singleton_iff.mp hy]; exact ⟨Zsqrtd.sqrtd, by simp [φ]⟩
-    | algebraMap n => exact ⟨n, by simp⟩
-    | add y z _ _ hy hz =>
-      obtain ⟨a, rfl⟩ := hy
-      obtain ⟨b, rfl⟩ := hz
-      exact ⟨a + b, map_add _ _ _⟩
-    | mul y z _ _ hy hz =>
-      obtain ⟨a, rfl⟩ := hy
-      obtain ⟨b, rfl⟩ := hz
-      exact ⟨a * b, map_mul _ _ _⟩
-  exact ⟨CyclotomicField 4 ℚ, inferInstance, inferInstance, RingEquiv.ofBijective φ ⟨hinj, hsurj⟩, σ,
-    fun z => RingHom.congr_fun hcomp z⟩
-
 theorem rank_two {L : Type} [Field L] [NumberField L] (g : GaussianInt ≃+* 𝓞 L) : Module.finrank ℚ L = 2 := by
   rw [← RingOfIntegers.rank, ← g.toAddEquiv.toIntLinearEquiv.finrank_eq]
   let e : GaussianInt ≃ₗ[ℤ] (ℤ × ℤ) :=
@@ -117,19 +54,6 @@ theorem rank_two {L : Type} [Field L] [NumberField L] (g : GaussianInt ≃+* �
       left_inv := fun z => rfl
       right_inv := fun q => rfl }
   rw [e.finrank_eq]
-  simp
-
-theorem not_real {L : Type} [Field L] (g : GaussianInt ≃+* 𝓞 L) (σ : L →+* ℂ) : ¬ComplexEmbedding.IsReal σ := by
-  intro hr
-  have h1 := ComplexEmbedding.isReal_iff.mp hr
-  have h2 : starRingEnd ℂ ((σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom)) Zsqrtd.sqrtd) =
-      (σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom)) Zsqrtd.sqrtd :=
-    RingHom.congr_fun h1 _
-  rcases eq_I_or_eq_neg_I_of_sq_eq_neg_one (embedding_sqrtd_sq_eq_neg_one g σ) with h3 | h3 <;> rw [h3] at h2 <;> simp [Complex.ext_iff] at h2 <;> linarith
-
-theorem house {L : Type} [Field L] (g : GaussianInt ≃+* 𝓞 L) (σ : L →+* ℂ) (z) : ‖σ (g z)‖ = ‖GaussianInt.toComplex z‖ := by
-  have hz : σ (g z) = (σ.comp ((algebraMap (𝓞 L) L).comp g.toRingHom)) z := rfl
-  rcases embedding_eq_toComplex_or_conj g σ with h1 | h1 <;> rw [hz, h1]
   simp
 
 variable {O : Type} [CommRing O] (g : GaussianInt ≃+* O) {p : ℕ} (hp : p.Prime) (h : p % 4 = 1)
@@ -264,26 +188,5 @@ theorem res_card {I : Ideal O} (m : I.IsMaximal) (e : (p : O) ∈ I) : Nat.card 
     _ = Nat.card (ℤ ⧸ Ideal.span {(p : ℤ)}) := by rw [hker]
     _ = Nat.card (ZMod p) := Nat.card_congr (Int.quotientSpanNatEquivZMod p).toEquiv
     _ = p := Nat.card_zmod p
-
-theorem res_pow {I : Ideal O} (m : I.IsMaximal) (e : (p : O) ∈ I) (x : O) : x ^ p - x ∈ I := by
-  haveI := Fact.mk hp
-  obtain ⟨a, ha⟩ := res_int g hp h m e x
-  have h1 : (p : ℤ) ∣ a ^ p - a := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    rw [ZMod.pow_card, sub_self]
-  have h2 : ((a ^ p - a : ℤ) : O) ∈ I := (intCast_mem_maximal_iff_dvd g hp h m e _).mpr h1
-  have h3 : x ^ p - (a : O) ^ p ∈ I := Ideal.mem_of_dvd _ (sub_dvd_pow_sub_pow x a p) ha
-  have : x ^ p - x = (x ^ p - (a : O) ^ p) + ((a ^ p - a : ℤ) : O) - (x - a) := by push_cast; ring
-  rw [this]
-  exact I.sub_mem (I.add_mem h3 h2) ha
-
-theorem res_int_pow {I : Ideal O} (m : I.IsMaximal) (e : (p : O) ∈ I) (d : ℕ) (x : O) : ∃ a : ℤ, x - a ∈ I ^ d := by
-  obtain ⟨s, hs⟩ := vjg_key g hp h m e d
-  obtain ⟨y, rfl⟩ := g.surjective x
-  refine ⟨y.re + s * y.im, ?_⟩
-  rw [gaussianInt_equiv_eq_re_add_im g y]
-  convert (I ^ d).mul_mem_left (y.im : O) hs using 1
-  push_cast; ring
 
 end MumfordTateTateForms.VJ

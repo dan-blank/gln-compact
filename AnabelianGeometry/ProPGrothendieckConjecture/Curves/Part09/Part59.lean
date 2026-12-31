@@ -106,30 +106,4 @@ theorem exists_small_dominant_linear_term (p2 : p ≠ 2) {ρ δ ε : ℝ} (A : �
     _ = ‖l‖ * (‖c‖ * (27 * A) / (‖ω 1‖ * ρ ^ 2)) := by rw [nc]; field_simp
     _ < _ := mul_lt_of_lt_one_right L0 ((div_lt_one (by positivity)).2 (by nlinarith [pow_pos ρ0 2]))
 variable {Y : ClosedProPSurfaceGroup p} {T : BranchedGaloisCover (Qb p) Y.Q} {x : T.KK} {W : ValuationSubring T.KK}
-theorem action_mem_discRegularFunctions (q : Y.Q) {a : T.KK} (h : a ∈ DiscRegularFunctions₂ T x W) : T.af q a ∈ DiscRegularFunctions₂ T x W := by
-  obtain ⟨c, c0, i⟩ := h
-  have s : ModelLocalRing (fx (Qb p) T.af ⊤) x W ⊆ (fx (Qb p) T.af ⊤).toSubfield.toSubring := by
-    rintro a ⟨y, _, _, b, m, o, e⟩
-    have b0 : b ≠ 0 := by rintro rfl; simp at o
-    simpa [b0] using div_mem e.1 m.1
-  have := i.map_of_comp_eq (RingHom.id _) (T.af q).toRingHom (RingHom.ext fun b => ((tower_mem_fixedField_iff T ⊤ _).1 (Subring.closure_le.2 s b.2) q trivial).symm)
-  exact ⟨c, c0, by simpa [Algebra.smul_def, T.lin.1] using this⟩
-theorem exists_subring_discRegularFunctions (auxiliaryFullCondition : T.IsFreeOnPlacesWithGenus Y.g) (h : ∀ a, a ∈ DiscRegularFunctions₂ T x W ↔ ∀ V, PlaceLiesInResidueDisc (fx (Qb p) T.af ⊤) x W V → a ∈ V) : ∃ R : Subalgebra (Qb p) T.KK, (∀ a, a ∈ R ↔ a ∈ DiscRegularFunctions₂ T x W) ∧ (∀ a n, n ≠ 0 → a ^ n ∈ R → a ∈ R) ∧
-    ∀ (d : Derivation (Qb p) T.KK T.KK) z, ∀ r ∈ R, r ∈ fx (Qb p) T.af ⊤ → IsDiscPoint₂ T x W z → d r = 1 → (∀ a ∈ R, d a ∈ R) → tlP R d z r := by
-  let R : Subalgebra (Qb p) T.KK :=
-    { carrier := DiscRegularFunctions₂ T x W
-      mul_mem' := fun o o' => (h _).2 fun V m => mul_mem ((h _).1 o V m) ((h _).1 o' V m)
-      add_mem' := fun o o' => (h _).2 fun V m => add_mem ((h _).1 o V m) ((h _).1 o' V m)
-      algebraMap_mem' := fun c => (h _).2 fun V m => m.1.2 _ (isAlgebraic_algebraMap c) }
-  refine ⟨R, fun _ => Iff.rfl, fun a n o m => (h _).2 fun V s => ?_, fun d z r m mx pn dx dm => ?_⟩
-  · have := (h _).1 m V s
-    rwa [← V.valuation_le_one_iff, map_pow, pow_le_one_iff o, V.valuation_le_one_iff] at this
-  have ht : Transcendental (Qb p) r := fun h => by
-    obtain ⟨c, rfl⟩ := minpoly.mem_range_of_degree_eq_one _ r (IsAlgClosed.degree_eq_one_of_irreducible _ (minpoly.irreducible h.isIntegral))
-    simp at dx
-  have al : Algebra.IsAlgebraic (Qb p)⟮r⟯ T.KK := ⟨fun w => let ⟨U, h⟩ := SurfaceActionWeightCriterion.exists_openNormalSubgroup_fixes T.lin.2 w; (MarkedExtensions₂.M.isAlgebraic_and_exists_primitive_element_fixed_field T auxiliaryFullCondition mx ht U.toOpenSubgroup).1 w ((tower_mem_fixedField_iff T _ w).2 h)⟩
-  refine ⟨dm, pn.1, pn.2.1, m, dx, al, fun e => ?_⟩
-  obtain ⟨⟨y, my⟩, y0, i⟩ := ((isAlgebraic_adjoin_iff_top.1 al).1 e).exists_integral_multiple
-  obtain ⟨q, rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval (Qb p) r ▸ my
-  exact ⟨q, fun o => y0 (Subtype.ext (by simp [o])), (h _).2 fun V s => mem_valuationSubring_of_isIntegral₃ V (fun a => (h _).1 (Algebra.adjoin_le (S := R) (Set.singleton_subset_iff.2 m) a.2) V s) i⟩
 end ProPGrothendieck.CurveTowers.O

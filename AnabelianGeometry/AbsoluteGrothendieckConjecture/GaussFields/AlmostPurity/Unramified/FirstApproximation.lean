@@ -45,8 +45,6 @@ noncomputable instance af4_resField : Field (addValuationIntegers v ⧸ addValua
 
 def subfieldIntegers (K : Subfield N) : Subring (addValuationIntegers v) := K.toSubring.comap (addValuationIntegers v).subtype
 
-theorem mem_subfieldIntegers_iff {K : Subfield N} {a : addValuationIntegers v} : a ∈ subfieldIntegers v K ↔ (a : N) ∈ K := Iff.rfl
-
 noncomputable def subfieldIntegersReduction (K : Subfield N) : subfieldIntegers v K →+* (addValuationIntegers v ⧸ addValuationMaximalIdeal v) :=
   (Ideal.Quotient.mk (addValuationMaximalIdeal v)).comp (subfieldIntegers v K).subtype
 
@@ -74,9 +72,6 @@ noncomputable def subfieldResidueField (K : Subfield N) : Subfield (addValuation
           exact inv_mul_cancel₀ hxne))
         refine ⟨b, ?_⟩
         exact eq_inv_of_mul_eq_one_left (by rw [← map_mul, hba, map_one]) }
-
-theorem mem_subfieldResidueField {K : Subfield N} {y : addValuationIntegers v ⧸ addValuationMaximalIdeal v} :
-    y ∈ subfieldResidueField v K ↔ y ∈ (subfieldIntegersReduction v K).range := Iff.rfl
 
 end
 

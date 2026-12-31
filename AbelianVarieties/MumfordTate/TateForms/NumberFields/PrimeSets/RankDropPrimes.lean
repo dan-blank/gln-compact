@@ -25,71 +25,12 @@ theorem rankDrop_det_le {n : Type} [Fintype n] [DecidableEq n] (M : Matrix n n �
         Finset.sum_le_sum (fun σ _ => key σ)
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, nsmul_eq_mul]
 
-theorem rank_add_rank_le_rank_mul_add_card {K m n o : Type} [Field K] [Fintype m] [Fintype n] [Fintype o]
-    (A : Matrix m n K) (B : Matrix n o K) : A.rank + B.rank ≤ (A * B).rank + card n := by
-  classical
-  unfold Matrix.rank
-  rw [Matrix.mulVecLin_mul, LinearMap.range_comp]
-  have h1 := LinearMap.finrank_range_add_finrank_ker
-    (A.mulVecLin.domRestrict (LinearMap.range B.mulVecLin))
-  have h2 := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-  rw [LinearMap.range_domRestrict] at h1
-  rw [Module.finrank_fintype_fun_eq_card] at h2
-  have h3 : Module.finrank K (LinearMap.ker (A.mulVecLin.domRestrict (LinearMap.range B.mulVecLin)))
-      ≤ Module.finrank K (LinearMap.ker A.mulVecLin) := by
-    rw [(Submodule.equivMapOfInjective (LinearMap.range B.mulVecLin).subtype
-      Subtype.val_injective _).finrank_eq]
-    apply Submodule.finrank_mono
-    rintro _ ⟨x, hx, rfl⟩
-    simpa [LinearMap.mem_ker] using hx
-  omega
-
-theorem three_mul_card_le_four_mul_rank_gram {G : Type} [Group G] [Fintype G] (V : Vals G) :
-    3 * card G ≤ 4 * (V.Hᵀ * V.H).rank := by
-  have h1 := rank_add_rank_le_rank_mul_add_card V.Hᵀ V.H
-  rw [Matrix.rank_transpose] at h1
-  have h2 := V.rank
-  have h3 : V.H.rank ≤ card G := Matrix.rank_le_card_width V.H
-  omega
-
-theorem rank_le_rank_map_ringHom {k k' κ ι : Type} [Field k] [Field k'] [Fintype κ] [Fintype ι]
-    (f : k →+* k') (A : Matrix κ ι k) : A.rank ≤ (A.map f).rank := by
-  classical
-  obtain ⟨a, b, hab⟩ := exists_minor A
-  have e1 : ((A.map f).submatrix a b).det = f (A.submatrix a b).det := by
-    rw [RingHom.map_det]; rfl
-  have h1 : ((A.map f).submatrix a b).det ≠ 0 := by
-    rw [e1]; exact (map_ne_zero f).mpr hab
-  have h2 := Matrix.rank_of_det_ne_zero h1
-  rw [Fintype.card_fin] at h2
-  calc A.rank = ((A.map f).submatrix a b).rank := h2.symm
-    _ ≤ (A.map f).rank := Matrix.rank_submatrix_le _ _ _
-
 theorem rankModIdeal_submatrix_le {R κ ι μ ν : Type} [CommRing R] [Fintype ι] [Fintype ν] (I : Ideal R)
     (hI : I.IsMaximal) (A : Matrix κ ι R) (a : μ → κ) (b : ν → ι) :
     rkI I (A.submatrix a b) ≤ rkI I A := by
   haveI := hI
   letI := Ideal.Quotient.field I
   exact Matrix.rank_submatrix_le (A.map (Ideal.Quotient.mk I)) a b
-
-theorem rankModIdeal_submatrix_le_rank_zmod {κ ι μ ν : Type} [Fintype κ] [Fintype ι] [Fintype μ] [Fintype ν]
-    (p : ℕ) (hp : p.Prime) (A : Matrix κ ι ℤ) (a : μ → κ) (b : ν → ι) :
-    rkI (Ideal.span {(p : ℤ)}) (A.submatrix a b) ≤ (A.map (Int.cast : ℤ → ZMod p)).rank := by
-  haveI : (Ideal.span {(p : ℤ)}).IsMaximal :=
-    PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.mp hp).irreducible
-  letI := Ideal.Quotient.field (Ideal.span {(p : ℤ)})
-  haveI := Fact.mk hp
-  have e1 : ((A.submatrix a b).map (Ideal.Quotient.mk (Ideal.span {(p : ℤ)}))).map
-      (Int.quotientSpanNatEquivZMod p).toRingHom = (A.map (Int.cast : ℤ → ZMod p)).submatrix a b := by
-    ext i j
-    simp only [Matrix.map_apply, Matrix.submatrix_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-    rw [eq_intCast (Ideal.Quotient.mk _), map_intCast]
-  calc rkI (Ideal.span {(p : ℤ)}) (A.submatrix a b)
-      ≤ (((A.submatrix a b).map (Ideal.Quotient.mk (Ideal.span {(p : ℤ)}))).map
-          (Int.quotientSpanNatEquivZMod p).toRingHom).rank :=
-        rank_le_rank_map_ringHom (Int.quotientSpanNatEquivZMod p).toRingHom _
-    _ = ((A.map (Int.cast : ℤ → ZMod p)).submatrix a b).rank := by rw [e1]
-    _ ≤ _ := Matrix.rank_submatrix_le _ _ _
 
 theorem sum_embedding_le_sum_of_nonneg {α β : Type} [Fintype α] [Fintype β] (e : α ↪ β) (f : β → ℝ)
     (hf : ∀ x, 0 ≤ f x) : ∑ i, f (e i) ≤ ∑ x, f x := by
@@ -197,114 +138,5 @@ theorem drop {L ι κ : Type} [Field L] [NumberField L] [Fintype ι] [Fintype κ
     ring
   rw [hsum, div_le_iff₀ hdpos]
   nlinarith [hlog, hfac, mul_le_mul_of_nonneg_left hfac hdpos.le]
-
-theorem Vals.sum_log_rankDropPrimes_le {G : Type} [Group G] [Fintype G] (V : Vals G) (Gx : Matrix G G ℤ) (e : Gx.map (↑) = V.Hᵀ * V.H) (Q : Finset ℕ)
-    (hQ : ∀ p ∈ Q, p.Prime ∧ 2 * (Gx.map (Int.cast : ℤ → ZMod p)).rank ≤ card G) :
-    ∑ p ∈ Q, Real.log p ≤ 8 * (V.h + Real.log (card G)) := by
-  classical
-  have e' : Gx.map (Int.cast : ℤ → ℂ) = V.Hᵀ * V.H := e
-  have hn : (0 : ℝ) < card G := Nat.cast_pos.mpr Fintype.card_pos
-  have hρ : 3 * card G ≤ 4 * (Gx.map (Int.cast : ℤ → ℂ)).rank := by
-    rw [e']; exact three_mul_card_le_four_mul_rank_gram V
-  have hρn : (Gx.map (Int.cast : ℤ → ℂ)).rank ≤ card G := Matrix.rank_le_card_width _
-  obtain ⟨a, b, hab⟩ := exists_minor (Gx.map (Int.cast : ℤ → ℂ))
-  have hδC : (((Gx.submatrix a b).det : ℤ) : ℂ) = ((Gx.map (Int.cast : ℤ → ℂ)).submatrix a b).det := by
-    rw [show (((Gx.submatrix a b).det : ℤ) : ℂ) = (Int.castRingHom ℂ) (Gx.submatrix a b).det from rfl,
-      RingHom.map_det]
-    rfl
-  have hδ : (Gx.submatrix a b).det ≠ 0 := by
-    intro h0; apply hab; rw [← hδC, h0, Int.cast_zero]
-  have hdiv : ∀ p ∈ Q, ((p : ℤ) ^ ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-      rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b))) ∣ (Gx.submatrix a b).det := by
-    intro p hp
-    have hmax : (Ideal.span {(p : ℤ)}).IsMaximal :=
-      PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.mp (hQ p hp).1).irreducible
-    have := det_mem _ hmax (Gx.submatrix a b)
-    rwa [Fintype.card_fin, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at this
-  have hk : ∀ p ∈ Q, card G ≤ 4 * ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-      rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b)) := by
-    intro p hp
-    have h1 := rankModIdeal_submatrix_le_rank_zmod p (hQ p hp).1 Gx a b
-    have h2 := (hQ p hp).2
-    omega
-  have hprod : (∏ p ∈ Q, (p : ℤ) ^ ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-      rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b))) ∣ (Gx.submatrix a b).det := by
-    apply Finset.prod_dvd_of_coprime
-    · intro p hp q hq hpq
-      exact (Nat.isCoprime_iff_coprime.mpr ((Nat.coprime_primes (hQ p hp).1 (hQ q hq).1).mpr hpq)).pow
-    · exact hdiv
-  have hle : (∏ p ∈ Q, (p : ℝ) ^ ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-      rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b))) ≤ |((Gx.submatrix a b).det : ℝ)| := by
-    have h1 := Int.le_of_dvd (abs_pos.mpr hδ) ((dvd_abs _ _).mpr hprod)
-    have h2 : (((∏ p ∈ Q, (p : ℤ) ^ ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-        rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b)) : ℤ)) : ℝ) ≤
-        ((|(Gx.submatrix a b).det| : ℤ) : ℝ) := by exact_mod_cast h1
-    simp only [Int.cast_prod, Int.cast_pow, Int.cast_natCast, Int.cast_abs] at h2
-    exact h2
-  have hentry : ∀ i j, ‖(Gx.map (Int.cast : ℤ → ℂ)) i j‖ ≤
-      Real.exp ((Real.log (card G) + V.h) + V.h) := by
-    intro i j
-    rw [e', Matrix.mul_apply]
-    calc ‖∑ g, V.Hᵀ i g * V.H g j‖ ≤ ∑ g, ‖V.Hᵀ i g * V.H g j‖ := norm_sum_le _ _
-      _ ≤ ∑ _g : G, Real.exp V.h * Real.exp V.h := by
-          apply Finset.sum_le_sum
-          intro g _
-          rw [norm_mul, Matrix.transpose_apply]
-          exact mul_le_mul (V.le g i) (V.le g j) (norm_nonneg _) (Real.exp_pos _).le
-      _ = _ := by
-          rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.exp_add, Real.exp_add,
-            Real.exp_log hn]
-          ring
-  have hdet : |((Gx.submatrix a b).det : ℝ)| ≤
-      Real.exp (card G * (2 * Real.log (card G) + 2 * V.h)) := by
-    have h1 := rankDrop_det_le ((Gx.map (Int.cast : ℤ → ℂ)).submatrix a b)
-      (fun _ => Real.log (card G) + V.h) (fun _ => V.h) (fun i j => hentry _ _)
-    rw [← hδC, Complex.norm_intCast] at h1
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
-    have hf : (((Gx.map (Int.cast : ℤ → ℂ)).rank).factorial : ℝ) ≤
-        Real.exp ((Gx.map (Int.cast : ℤ → ℂ)).rank * Real.log (card G)) := by
-      rw [Real.exp_nat_mul, Real.exp_log hn]
-      exact_mod_cast (Nat.factorial_le_pow _).trans (Nat.pow_le_pow_left hρn _)
-    have hnn : 0 ≤ 2 * Real.log (card G) + 2 * V.h := by
-      have := Real.log_natCast_nonneg (card G); linarith [V.h_ge]
-    calc |((Gx.submatrix a b).det : ℝ)|
-        ≤ (((Gx.map (Int.cast : ℤ → ℂ)).rank).factorial : ℝ) *
-          Real.exp ((Gx.map (Int.cast : ℤ → ℂ)).rank * (Real.log (card G) + V.h) +
-            (Gx.map (Int.cast : ℤ → ℂ)).rank * V.h) := h1
-      _ ≤ Real.exp ((Gx.map (Int.cast : ℤ → ℂ)).rank * Real.log (card G)) *
-          Real.exp ((Gx.map (Int.cast : ℤ → ℂ)).rank * (Real.log (card G) + V.h) +
-            (Gx.map (Int.cast : ℤ → ℂ)).rank * V.h) :=
-          mul_le_mul_of_nonneg_right hf (Real.exp_pos _).le
-      _ = Real.exp ((Gx.map (Int.cast : ℤ → ℂ)).rank * (2 * Real.log (card G) + 2 * V.h)) := by
-          rw [← Real.exp_add]; congr 1; ring
-      _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by exact_mod_cast hρn) hnn)
-  have hlog : ∑ p ∈ Q, (((Gx.map (Int.cast : ℤ → ℂ)).rank -
-      rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b) : ℕ) : ℝ) * Real.log p ≤
-      card G * (2 * Real.log (card G) + 2 * V.h) := by
-    have hpos : 0 < ∏ p ∈ Q, (p : ℝ) ^ ((Gx.map (Int.cast : ℤ → ℂ)).rank -
-        rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b)) :=
-      Finset.prod_pos (fun p hp => pow_pos (Nat.cast_pos.mpr (hQ p hp).1.pos) _)
-    have := Real.log_le_log hpos (hle.trans hdet)
-    rw [Real.log_exp, Real.log_prod (fun p hp => (pow_pos (Nat.cast_pos.mpr (hQ p hp).1.pos) _).ne')]
-      at this
-    simpa only [Real.log_pow] using this
-  have hsum : (card G : ℝ) * ∑ p ∈ Q, Real.log p ≤ 4 * (card G * (2 * Real.log (card G) + 2 * V.h)) := by
-    rw [Finset.mul_sum]
-    calc ∑ p ∈ Q, (card G : ℝ) * Real.log p
-        ≤ ∑ p ∈ Q, 4 * ((((Gx.map (Int.cast : ℤ → ℂ)).rank -
-            rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b) : ℕ) : ℝ) * Real.log p) := by
-          apply Finset.sum_le_sum
-          intro p hp
-          have h1 : (card G : ℝ) ≤ 4 * (((Gx.map (Int.cast : ℤ → ℂ)).rank -
-              rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b) : ℕ) : ℝ) := by exact_mod_cast hk p hp
-          have h2 : 0 ≤ Real.log p := Real.log_natCast_nonneg p
-          nlinarith
-      _ = 4 * ∑ p ∈ Q, (((Gx.map (Int.cast : ℤ → ℂ)).rank -
-            rkI (Ideal.span {(p : ℤ)}) (Gx.submatrix a b) : ℕ) : ℝ) * Real.log p := by
-          rw [Finset.mul_sum]
-      _ ≤ _ := by linarith [hlog]
-  have h8 : (card G : ℝ) * ∑ p ∈ Q, Real.log p ≤ card G * (8 * (V.h + Real.log (card G))) := by
-    linarith [hsum]
-  exact le_of_mul_le_mul_left h8 hn
 
 end MumfordTateTateForms.N

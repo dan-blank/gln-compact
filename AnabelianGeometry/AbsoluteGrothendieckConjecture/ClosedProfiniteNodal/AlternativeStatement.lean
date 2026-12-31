@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.ClassificationStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.EquivalenceStatement
 
 namespace AbsoluteGrothendieck.ClosedProfiniteNodalTheorem
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal

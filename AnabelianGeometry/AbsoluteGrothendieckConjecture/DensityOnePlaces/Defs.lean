@@ -38,8 +38,6 @@ def IsAdmissibleDegreeOnePlace (v : HeightOneSpectrum (𝓞 k)) (p : ℕ) [Fact 
   ∃ (ι : Kb k →+* Qb p) (x' : Fin (m + 3) → (prT pr p ι).ker),
     (∀ c : k, ι (algebraMap k (Kb k) c) = algebraMap ℚ_[p] (Qb p) (algebraMap k ℚ_[p] c)) ∧
     Same pr x p ι x' ∧ CofinalWeightConditions pr p ι x' ∧ ∀ M : ℕ+, IsCyclotomicLevel p M → ThreeCuspCharactersOccur pr ε x p ι M
-def IsMarkedLineOverExtension (p : ℕ) (K : Type) [Field K] [Algebra k K] (y : Fin (m + 2) → K) : Prop := Function.Injective y ∧
-  ∃ ε' : ℕ+ → Kb k, Eps ε' ∧ IsMarkedMapWithInfinity pr ε' x K y ∧ ∀ M : ℕ+, IsCyclotomicLevel p M → ε' M = ε M
 end
 
 end

@@ -42,28 +42,6 @@ theorem same_curve_of_proportional (T T' : Pre0 A) (V : Subgroup X.F) {n : ℕ} 
     rw [h0, map_zero, mul_zero] at key
     exact (map_eq_zero io).mp ((mul_eq_zero.mp key).resolve_left (pow_ne_zero _ hα))
 
-theorem embeddings_agree_of_proportional (T : Pre0 A) (V : Subgroup X.F) {n : ℕ} (G : GaussField₂ p n) (io io' : T.KK →+* G.CC)
-    (hio : IsEmbeddingOverAlgClosure₃ T G io) (hio' : IsEmbeddingOverAlgClosure₃ T G io') (α β : G.CC) (hα : α ≠ 0)
-    (h : ∀ g ∈ T.Frm V, io g * α = io' g * β) (h0 : ∃ g ∈ T.Frm V, g ≠ 0) :
-    ∀ a ∈ T.CoverFunctionField V, io a = io' a := by
-  obtain ⟨g0, hg0, hne⟩ := h0
-  have hβ : β ≠ 0 := by
-    intro hb
-    have := h g0 hg0
-    rw [hb, mul_zero] at this
-    exact hne ((map_eq_zero io).mp ((mul_eq_zero.mp this).resolve_right hα))
-  have key : ∀ g ∈ T.Frm V, io g = io' g * (β / α) := fun g hg => by
-    rw [← mul_div_assoc, eq_div_iff hα, h g hg]
-  let S : IntermediateField (Qb p) T.KK :=
-    (RingHom.eqLocusField io io').toIntermediateField fun s => (hio s).trans (hio' s).symm
-  have hS : T.CoverFunctionField V ≤ S := by
-    refine IntermediateField.adjoin_le_iff.mpr ?_
-    rintro z ⟨g, hg, g', hg', rfl⟩
-    change io (g / g') = io' (g / g')
-    rw [map_div₀, map_div₀, key g hg, key g' hg', mul_div_mul_right _ _ (div_ne_zero hβ hα)]
-  intro a ha
-  exact hS ha
-
 theorem exists_factors_of_same_class (h : In p) (hSp : AlgebraicFormsSpan p) (hFL : FiniteSetInFiniteExtension p) (M : Mod X) (hfull : M.IsFull) {n : ℕ}
     (G : GaussField₂ p n) (T T' : Pre A) (io : T.KK →+* G.CC) (io' : T'.KK →+* G.CC) (q q' : G.De → X.F)
     (hP : IsPt T.toPre0 M.V G io q) (hP' : IsPt T'.toPre0 M.V G io' q')

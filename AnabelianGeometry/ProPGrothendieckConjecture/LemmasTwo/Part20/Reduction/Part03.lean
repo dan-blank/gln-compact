@@ -1,5 +1,20 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Reduction.Part05
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part03.Lemmas.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part03.StatementPart01
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part10
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.ConstantExtension.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.FreeBasis
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.StandardCusps.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LayerTower.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.TowerLemmas
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Homomorphisms
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.SemilinearExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DivisibleElements.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.RootExponent
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.LargerConstantsAction.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.OpenSubgroupFixedField.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.MarkedLine.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Rigidity.CharacterStabilizer
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.Rigidity.FiniteOrderCharacter
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S
@@ -30,8 +45,4 @@ def J2 : Prop := ForallCyclicLayers fun p _ _ _ _ _ _ G α O l m N d s => ∀ D 
 def J3 : Prop := Z.A0 fun p _ _ _ _ Ω _ E _ _ _ _ _ _ _ _ X => ∀ ι : Ω →+* Qb p, (∀ σ τ : padicAbsGaloisGroup p, (∀ y, σ (ι y) = τ (ι y)) → σ = τ) ∧ ∀ V : OpenSubgroup E, ∃ (Γ : Type) (_ : Group Γ) (_ : TopologicalSpace Γ) (_ : IsTopologicalGroup Γ) (f : Γ →* E)
   (π : Γ →* RingAut (Qb p)), Continuous f ∧ (∀ z, IsOpen {γ | π γ z = z}) ∧ (∀ e (τ : RingAut (Qb p)), (∃ γ, f γ = e ∧ π γ = τ) ↔ e ∈ V ∧ ∀ y, ι (X.π e y) = τ (ι y)) ∧
     ∀ U ∈ 𝓝 (1 : Γ), f '' U ∈ 𝓝 1 ∧ ∃ U' ∈ 𝓝 (1 : E), ∃ J : Finset (Qb p), ∀ γ, f γ ∈ U' → (∀ z ∈ J, π γ z = z) → γ ∈ U
-def J4 : Prop := Z.A0 fun p _ _ n _ Ω P E _ _ _ _ _ _ _ _ X => n = 0 → LocalExtensionCondition X → ∀ (ι : Ω →+* Qb p) (α : E →* MulAut P) (N : Subgroup P) (z : P) (Γ : Type) [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] (f : Γ →* E) (π : Γ →* RingAut (Qb p))
-  (g : Γ →* End ℚ_[p] (NewForms₂ p N z)) ζ, (∀ e q, X.j (α e q) = e * X.j q * e⁻¹) → IsOpen (N : Set P) → z ^ p ∈ N → Continuous f → (∀ z, IsOpen {γ | π γ z = z}) → (∀ γ y, ι (X.π (f γ) y) = π γ (ι y)) → (∀ γ, ∀ x ∈ N, α (f γ) x ∈ N) →
-    (∀ γ v, (g γ v).1 ∘ α (f γ) = v) → f ζ = X.j z → π ζ = 1 → IsCutOutOfCurves₂ π g
-def OfJ : Prop := (PointsToValuations → J1) ∧ (Z.MotivesForAllPartsOverLargerConstants → CutOutDescentToPadics → J4) ∧ (MR' → J0 → J1 → J2 → J3 → J4 → L7 → L8 → AllTailsAndMotivesGiveMember)
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.S

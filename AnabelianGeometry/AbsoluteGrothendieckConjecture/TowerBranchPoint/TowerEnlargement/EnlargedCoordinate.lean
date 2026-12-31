@@ -58,8 +58,6 @@ theorem enlargedPreTower_a_of_mem_D₂ {d : X.F} (hd : d ∈ T.D) (z : T.KK) : (
   rw [enlargedPreTower_a_eq_enlargedAction H T hT hV hMx (le_curveStabiliser H T hT hE), Pre0.a, dif_pos hE]
   exact enlargedAction_eq_act H T hT ⟨_, hE⟩ z
 
-theorem D_new : (enlargedPreTower₂ H T hT hV hMx).D = (curveStabiliser H T hT).comap SemidirectProduct.inl := rfl
-
 end
 end
 end AbsoluteGrothendieck.W82.En

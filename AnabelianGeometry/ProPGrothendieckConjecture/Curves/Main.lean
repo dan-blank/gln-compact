@@ -26,5 +26,4 @@ def AV (T : ∀ (p : ℕ) [Fact p.Prime] (_ : ℕ) (K κ Ω Q E : Type) [Field K
     [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E] M ι h (j : Q →* E) (π : E →* (κ ≃ₐ[K] κ)) (a b : Fin g → Q), p ≠ 2 → IsProPSurfaceGroup p a b → HyperbolicCurves.IsProPCurveGroup p ∅ h →
     Continuous j → Function.Injective j → Continuous π → Function.Surjective π → π.ker = j.range → Lo ι h j π → T p g K κ Ω Q E M ι h j π
 def CurveOfCurveAtOnePlace : Prop := AV fun p _ g _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ι h j π => ∀ t, IsRetractionOfRank g t → HasRigidBallsUnderRetraction ι h j π t → SurfaceActionLimitTower.IsCompleteCurveGroup₂ p π
-def RetractionRigidBallConclusion : Prop := ∀ q r : ℕ, q.Prime → q ≠ 2 → 2 ≤ r → ¬ AV fun p _ g K _ _ _ _ _ _ _ _ _ _ _ _ _ _ ι h j π => p = q → g = r → NumberField K → ∀ t, IsRetractionOfRank g t → ¬ HasRigidBallsUnderRetraction ι h j π t
 end ProPGrothendieck.CurveTowers

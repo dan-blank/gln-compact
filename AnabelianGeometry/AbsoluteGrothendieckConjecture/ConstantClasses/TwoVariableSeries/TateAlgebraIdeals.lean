@@ -56,31 +56,6 @@ theorem conv_TT (hρ : 0 < ρ) (f : TT K ρ) : Conv ρ (f : PowerSeries K) := by
   have := (mem_TT (f : PowerSeries K)).1 f.2
   rwa [abs_of_pos hρ] at this
 
-theorem g1_one (hρ : 0 < ρ) : g1 ρ (1 : PowerSeries K) = 1 := by
-  rw [← (T2_C (K := K) one_pos hρ 1).2, map_one, ← map_one (kC (K := K)), (twoVarTate_planeConst_and_gaussNorm (K := K) one_pos hρ 1).2, norm_one]
-
-theorem TT_unit_g1 (hρ : 0 < ρ) (f : TT K ρ) (h : IsUnit f) :
-    g1 ρ (f : PowerSeries K) = ‖PowerSeries.constantCoeff (f : PowerSeries K)‖ := by
-  obtain ⟨u, hu⟩ := h.exists_right_inv
-  have hfu : (f : PowerSeries K) * u = 1 := congrArg Subtype.val hu
-  have h1 : g1 ρ (f : PowerSeries K) * g1 ρ (u : PowerSeries K) = 1 := by
-    rw [← g1_mul hρ (conv_TT hρ f) (conv_TT hρ u), hfu, g1_one hρ]
-  have hc : ‖PowerSeries.constantCoeff (f : PowerSeries K)‖ * ‖PowerSeries.constantCoeff (u : PowerSeries K)‖ = 1 := by
-    rw [← norm_mul, ← map_mul, hfu, map_one, norm_one]
-  have ha : ‖PowerSeries.constantCoeff (f : PowerSeries K)‖ ≤ g1 ρ (f : PowerSeries K) := by
-    simpa using g1_le hρ (conv_TT hρ f) 0
-  have hb : ‖PowerSeries.constantCoeff (u : PowerSeries K)‖ ≤ g1 ρ (u : PowerSeries K) := by
-    simpa using g1_le hρ (conv_TT hρ u) 0
-  have hB : 0 < ‖PowerSeries.constantCoeff (u : PowerSeries K)‖ := by
-    rcases (norm_nonneg (PowerSeries.constantCoeff (u : PowerSeries K))).lt_or_eq with h' | h'
-    · exact h'
-    · rw [← h', mul_zero] at hc; exact absurd hc zero_ne_one
-  refine le_antisymm ?_ ha
-  have : g1 ρ (f : PowerSeries K) * ‖PowerSeries.constantCoeff (u : PowerSeries K)‖ ≤
-      ‖PowerSeries.constantCoeff (f : PowerSeries K)‖ * ‖PowerSeries.constantCoeff (u : PowerSeries K)‖ := by
-    rw [hc, ← h1]; exact mul_le_mul_of_nonneg_left hb (g1_nonneg hρ.le _)
-  exact le_of_mul_le_mul_right this hB
-
 end Gauss
 end
 end AbsoluteGrothendieck.ConstantClassPlane

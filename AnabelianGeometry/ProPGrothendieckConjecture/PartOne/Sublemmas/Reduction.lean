@@ -25,5 +25,4 @@ def ForAllBaseFieldData (R : ∀ (p : ℕ) [Fact p.Prime] (κ F : Type) [Field �
   ∀ (p : ℕ) [Fact p.Prime] (κ F : Type) [Field κ] [Field F] [Algebra (Qb p) F] (b : ConstantFieldWithResidueMap p (Qb p) κ) L, (∀ c, ‖b.j c‖ = ‖c‖) → ProPGrothendieck.Cv L ∅ → R p κ F b L
 def A2 : Prop := ForAllBaseFieldData fun _ _ _ _ _ _ _ b L => ∀ q, ProPGrothendieck.MotivicMarkedExtensions.T1.K.DeepMembersAreFixed L q → IsUnramifiedOnSpecialFibres b L q
 def D3 : Prop := ForAllBaseFieldData fun p _ _ _ _ _ _ b L => ∀ (M : GaussModel b L) i, ModelIndexCondition M i → (∀ j, j = i) → (∀ h, h ^ p ≠ M.red i M.t) → ProPGrothendieck.MotivicMarkedExtensions.T1.K.HasGoodModel₂ L M.t.1
-def SubReductionImplications : Prop := (C1 → C2) ∧ (SecondReductionStatement₂ → A2) ∧ (D2 → D3) ∧ (A2 → B1 → C2 → D1 → D3 → ProPGrothendieck.MotivicMarkedExtensions.T1.K.FixedClassesGiveGoodModel)
 end ProPGrothendieck.PlaceModelReduction.L.K

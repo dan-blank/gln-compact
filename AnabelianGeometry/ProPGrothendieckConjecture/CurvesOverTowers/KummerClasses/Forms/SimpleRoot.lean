@@ -80,26 +80,6 @@ theorem exists_hasDerivAt_ser_euler {φ : ℕ → ℂ_[p]} {ρ : ℝ} (r0 : 0 < 
     simpa [th, mul_assoc] using this
   · rintro rfl
     simpa [P, th] using H.hasFPowerSeriesAt.deriv
-theorem exists_simple_zero_of_isSimpleRootOffRoots_prod {ι : Type} [Fintype ι] {N d : ℂ_[p][X]} {a : Qb p} {ρ : ℝ} (r0 : 0 < ρ) {φ : ι → ℕ → ℂ_[p]} (h : ∀ q, Bd (φ q) ρ) {k : ℕ}
-    (e : ∀ u : Qb p, ‖u‖ ≤ ρ → N.eval (a + u : ℂ_[p]) * u ^ k = d.eval (a + u : ℂ_[p]) * ∏ q, ser (th (φ q)) u) {z : ℂ_[p]} (l : ‖z‖ ≤ ρ) (z0 : z ≠ 0) (s : IsSimpleRootOffRoots N d (a + z)) : ∃ q, IsSimpleZeroOfDlogForm 0 (φ q) z := by
-  classical
-  have o := IsUltrametricDist.isOpen_closedBall (0 : ℂ_[p]) r0.ne'
-  have df : ∀ q, ∀ u ∈ Metric.closedBall (0 : ℂ_[p]) ρ, DifferentiableAt ℂ_[p] (ser (th (φ q))) u := fun q u m => (exists_hasDerivAt_ser_euler r0 (h q) (by simpa using m)).elim fun _ b => b.1.differentiableAt
-  have E : Set.EqOn (fun u : ℂ_[p] => N.eval (a + u) * u ^ k) (fun u : ℂ_[p] => d.eval (a + u) * ∏ q, ser (th (φ q)) u) (Metric.closedBall (0 : ℂ_[p]) ρ) :=
-    Set.EqOn.of_subset_closure (by rintro _ ⟨m, u, rfl⟩; exact e u (by simpa using m)) (by fun_prop)
-      (ContinuousOn.mul (by fun_prop) (continuousOn_finsetProd _ fun q _ u m => (df q u m).continuousAt.continuousWithinAt)) Set.inter_subset_left (denseRange_algebraMap_padicComplex.open_subset_closure_inter o)
-  have m : z ∈ Metric.closedBall (0 : ℂ_[p]) ρ := by simpa using l
-  have := E m
-  simp only [s.1, zero_mul] at this
-  obtain ⟨q, -, hq⟩ := Finset.prod_eq_zero_iff.1 ((mul_eq_zero.1 this.symm).resolve_left s.2.2)
-  obtain ⟨D, d1, d2, -⟩ := exists_hasDerivAt_ser_euler r0 (h q) l
-  refine ⟨q, z0, by simp [hq], d2 ▸ mul_ne_zero z0 fun D0 => ?_⟩
-  have g : DifferentiableAt ℂ_[p] (fun u : ℂ_[p] => d.eval (a + u) * ∏ j ∈ Finset.univ.erase q, ser (th (φ j)) u) z :=
-    ((d.hasDerivAt _).comp_const_add _ _).differentiableAt.mul (DifferentiableAt.fun_finsetProd fun j _ => df j z m)
-  have := (((N.hasDerivAt _).comp_const_add (a : ℂ_[p]) z).mul (hasDerivAt_pow k z)).unique ((d1.mul g.hasDerivAt).congr_of_eventuallyEq (eventually_of_mem (o.mem_nhds m) fun u n => (E n).trans (by
-    simp only [Pi.mul_apply]
-    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ q), mul_left_comm])))
-  simp [D0, hq, s.1, s.2.1, z0] at this
 variable {X : ClosedCurveField p} {t : X.Ω} {J : Subgroup X.Au} {ι κ : Type} [Fintype ι] [Fintype κ] {r : ι → X.Au} {G : κ → X.Ω}
 def IsNormFormQuotient (t : X.Ω) (r : ι → X.Au) (G : κ → X.Ω) (N : MvPolynomial κ (Qb p)[X]) (d : (Qb p)[X]) : Prop :=
   d ≠ 0 ∧ MvPolynomial.map (aeval t).toRingHom N = MvPolynomial.C (aeval t d) * ∏ q, ∑ i, MvPolynomial.C (r q (G i)) * MvPolynomial.X i

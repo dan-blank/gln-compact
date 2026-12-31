@@ -15,10 +15,6 @@ def rectMatrixMul {I J K : Type} (a : I → J → S) (b : J → K → S) : I →
 def isRectCzeroMatrix {I J : Type} (a : I → J → S) : Prop :=
   (∃ C : ℝ, ∀ i j, ‖a i j‖ ≤ C) ∧ ∀ j, Tendsto (fun i => a i j) cofinite (𝓝 0)
 
-theorem isRectCzeroMatrix_of_isMat {I : Type} {a : I → I → S} (h : isNullColMatrix a) : isRectCzeroMatrix a := h
-
-theorem isMat_of_RMat {I : Type} {a : I → I → S} (h : isRectCzeroMatrix a) : isNullColMatrix a := h
-
 theorem exists_bound_of_isRectCzeroMatrix {I J : Type} {a : I → J → S} (ha : isRectCzeroMatrix a) :
     ∃ C, 0 ≤ C ∧ ∀ i j, ‖a i j‖ ≤ C := by
   obtain ⟨C, hC⟩ := ha.1
@@ -73,12 +69,6 @@ theorem tendsto_entry_mul_entry_cofinite_prod {J K L : Type} {b : J → K → S}
       linarith
     · exact hcon (Set.mem_biUnion (x := m) hm (Set.mk_mem_prod hk (Set.mem_singleton m)))
 
-theorem rectMatrixMul_le {I J K : Type} {a : I → J → S} {b : J → K → S} {A B : ℝ} (hA0 : 0 ≤ A)
-    (hB0 : 0 ≤ B) (hA : ∀ i j, ‖a i j‖ ≤ A) (hB : ∀ j k, ‖b j k‖ ≤ B) (i : I) (k : K) :
-    ‖rectMatrixMul a b i k‖ ≤ A * B :=
-  IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (mul_nonneg hA0 hB0)
-    fun j => (norm_mul_le _ _).trans (mul_le_mul (hA i j) (hB j k) (norm_nonneg _) hA0)
-
 variable [CompleteSpace S]
 
 theorem summable_mul_of_isRectCzeroMatrix {I J K : Type} {a : I → J → S} {b : J → K → S} {A : ℝ}
@@ -86,47 +76,6 @@ theorem summable_mul_of_isRectCzeroMatrix {I J K : Type} {a : I → J → S} {b 
     Summable (fun j => a i j * b j k) :=
   NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero
     (tendsto_mul_of_bdd (fun j => hA i j) (hb.2 k))
-
-theorem isRectCzeroMatrix_mul {I J K : Type} {a : I → J → S} {b : J → K → S} (ha : isRectCzeroMatrix a)
-    (hb : isRectCzeroMatrix b) : isRectCzeroMatrix (rectMatrixMul a b) := by
-  obtain ⟨A, hA0, hA⟩ := exists_bound_of_isRectCzeroMatrix ha
-  obtain ⟨B, hB0, hB⟩ := exists_bound_of_isRectCzeroMatrix hb
-  refine ⟨⟨A * B, rectMatrixMul_le hA0 hB0 hA hB⟩, fun k => ?_⟩
-  rw [Metric.tendsto_nhds]
-  intro ε hε
-  have hA1 : 0 < A + 1 := by linarith
-  have hB1 : 0 < B + 1 := by linarith
-  have hF : {j | ¬ ‖b j k‖ < ε / (2 * (A + 1))}.Finite := by
-    simpa only [dist_zero_right] using
-      eventually_cofinite.1 (Metric.tendsto_nhds.1 (hb.2 k) _
-        (div_pos hε (mul_pos two_pos hA1)))
-  have hG : ∀ j, {i | ¬ ‖a i j‖ < ε / (2 * (B + 1))}.Finite := fun j => by
-    simpa only [dist_zero_right] using
-      eventually_cofinite.1 (Metric.tendsto_nhds.1 (ha.2 j) _
-        (div_pos hε (mul_pos two_pos hB1)))
-  rw [eventually_cofinite]
-  refine (hF.biUnion fun j _ => hG j).subset ?_
-  intro i hi
-  have hi' : ε ≤ ‖rectMatrixMul a b i k‖ := by simpa using hi
-  by_contra hcon
-  have hsmall : ∀ j, ¬ ‖b j k‖ < ε / (2 * (A + 1)) → ‖a i j‖ < ε / (2 * (B + 1)) := by
-    intro j hj
-    by_contra h'
-    exact hcon (Set.mem_biUnion (x := j) hj h')
-  have hle : ‖rectMatrixMul a b i k‖ ≤ ε / 2 := by
-    unfold rectMatrixMul
-    refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (half_pos hε).le fun j => ?_
-    by_cases hj : ‖b j k‖ < ε / (2 * (A + 1))
-    · calc ‖a i j * b j k‖ ≤ ‖a i j‖ * ‖b j k‖ := norm_mul_le _ _
-        _ ≤ (A + 1) * (ε / (2 * (A + 1))) :=
-            mul_le_mul (by linarith [hA i j]) hj.le (norm_nonneg _) hA1.le
-        _ = ε / 2 := by field_simp
-    · calc ‖a i j * b j k‖ ≤ ‖a i j‖ * ‖b j k‖ := norm_mul_le _ _
-        _ ≤ (ε / (2 * (B + 1))) * (B + 1) :=
-            mul_le_mul (hsmall j hj).le (by linarith [hB j k]) (norm_nonneg _)
-              (div_pos hε (mul_pos two_pos hB1)).le
-        _ = ε / 2 := by field_simp
-  linarith [half_lt_self hε]
 
 theorem rectMatrixMul_assoc {I J K L : Type} {a : I → J → S} {b : J → K → S} {c : K → L → S}
     {A : ℝ} (hA : ∀ i j, ‖a i j‖ ≤ A) (hb : isRectCzeroMatrix b) (hc : isRectCzeroMatrix c) :

@@ -7,24 +7,6 @@ noncomputable section
 
 variable (p : ℕ) [Fact p.Prime]
 
-def groupRingBasisSubOne (O : Type) [CommRing O] {h k : ℕ} (m : Fin h) :
-    AddMonoidAlgebra O (Fin h → ZMod (p ^ k)) :=
-  AddMonoidAlgebra.single (Pi.single m 1) 1 - 1
-
-def groupRingAugmentation {O : Type} [CommRing O] {h k : ℕ} (y : AddMonoidAlgebra O (Fin h → ZMod (p ^ k))) :
-    O :=
-  y.coeff.sum fun _ c => c
-
-def augmentationBoundGroupRing : Prop :=
-  ∀ (O : Type) [CommRing O] (h k j : ℕ)
-    (y : Finset (Fin h) → AddMonoidAlgebra O (Fin h → ZMod (p ^ k)))
-    (s : Fin h → Oˣ) (q : Fin h → Fin h → ZMod (p ^ k)) (π : Equiv.Perm (Fin h))
-    (ε : Finset (Fin h) → Fin h → Oˣ),
-    (∀ J' : Finset (Fin h), J'.card + 1 = j →
-      ∑ i ∈ Finset.univ \ J', (AddMonoidAlgebra.single (q i) ((ε J' i : O) * (s i : O)) *
-        groupRingBasisSubOne p O (π i)) * y (insert i J') = 0) →
-    ∀ J : Finset (Fin h), J.card = j → ∃ c : O, groupRingAugmentation p (y J) = (p : O) ^ (j * k) * c
-
 def groupRingEvalAtRoots {h k : ℕ} (y : (Fin h → ZMod (p ^ k)) → ℂ_[p]) (ζ : Fin h → ℂ_[p]) : ℂ_[p] :=
   ∑ a, y a * ∏ m, ζ m ^ (a m).val
 

@@ -136,9 +136,6 @@ theorem formSizes_core (h4 : H4) (nz : hhZ) (sm : InertiaFieldSmooth) (f1 : F1) 
     rwa [action_eq_of_pow_dvd_toAdd_sub (mU _) (mψ k) (g' := t ^ (j * p ^ a)) (by rw [tT']; simp [nc.1]), td, ← pow_one (w₂ p)])
   rw [vm w₁ g₁.1, eN, map_prod, Finset.prod_congr rfl fun j _ => (show w₁ (X.T.af (ι T ^ j).1 (ψ k)) = w₁ (ψ k) from map_pow ι T j ▸ h.2.2.1 (T ^ j) _), Finset.prod_const, Finset.card_range, k1] at this
   nlinarith
-theorem mainStatement_of_hypotheses (h4 : H4) (nz : ZeroFreeDiscExists) (sm : InertiaFieldSmooth) (f1 : F1) (f2 : F2p) : RamificationSpreads := formSizes_core h4 (fun p _ X ζ O τ z c w₁ w₂ y₁ y₂ ξ g₁ g₂ l =>
-  let ⟨u, a1, a2, a3, a4, a⟩ := nz p X ζ O τ z c w₁ w₂ y₁ y₂ ξ O le_rfl g₁ g₂ l
-  ⟨u, a1, a2, a3, a4, fun γ γ0 => let ⟨ω, _, _, b⟩ := a _ rfl γ γ0; ⟨ω, b⟩⟩) sm f1 f2
 theorem hh_of_h4_ny_sm_f1_f2p (h4 : H4) (ny : ZeroFreeDiscWithParameter) (sm : InertiaFieldSmooth) (f1 : F1) (f2 : F2p) : RamificationSpreads := formSizes_core h4 (fun p _ X ζ O τ z c w₁ w₂ y₁ y₂ ξ g₁ g₂ l =>
   let ⟨u, a1, a2, a4, a⟩ := ny p X ζ O τ z c w₁ w₂ y₁ y₂ ξ O le_rfl g₁ g₂ l
   ⟨u, a1, by simpa using (a2 1 O.one_mem).1, by simpa using (a2 1 O.one_mem).2, a4, fun γ γ0 => let ⟨ω, _, _, b⟩ := a _ rfl γ γ0; ⟨ω, b⟩⟩) sm f1 f2

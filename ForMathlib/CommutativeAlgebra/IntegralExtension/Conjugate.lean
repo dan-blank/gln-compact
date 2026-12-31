@@ -84,17 +84,6 @@ theorem exists_eq_comp_smul_of_eqOn_invariants [TopologicalSpace G] [CompactSpac
   refine ⟨g, fun b hb ↦ ?_⟩
   simpa [q] using congr(($same).coeff (s.equivFin ⟨b, hb⟩))
 
-theorem mem_of_inertia_le_of_eqOn_invariants [TopologicalSpace G] [CompactSpace G]
-    (locallyConstant : ∀ b : B, IsLocallyConstant fun g : G ↦ g • b) {N : Subgroup G}
-    (closed : IsClosed (N : Set G)) (inertia : ∀ g : G, (∀ b, f (g • b) = f b) → g ∈ N) {g : G}
-    (agree : ∀ c, (∀ h : N, h • c = c) → f (g • c) = f c) : g ∈ N := by
-  have : CompactSpace N := isCompact_iff_compactSpace.1 closed.isCompact
-  obtain ⟨h, same⟩ : ∃ h : N, ∀ b, f b = f (g • h.1 • b) :=
-    exists_eq_comp_smul_of_eqOn_invariants (f := f.comp (MulSemiringAction.toRingHom G B g))
-      (fun b ↦ (locallyConstant b).comp_continuous continuous_subtype_val) fun c hc ↦
-        (agree c hc).symm
-  exact (mul_mem_cancel_right h.2).1 (inertia _ fun b ↦ by rw [mul_smul, ← same])
-
 end RingHom
 
 theorem AlgEquiv.isLocallyConstant_smul (K : Type*) {Ω : Type*} [Field K] [Field Ω] [Algebra K Ω]
@@ -104,18 +93,3 @@ theorem AlgEquiv.isLocallyConstant_smul (K : Type*) {Ω : Type*} [Field K] [Fiel
 instance instIsInvariantAlgEquivOfIsGalois {K Ω : Type*} [Field K] [Field Ω] [Algebra K Ω] [IsGalois K Ω] :
     Algebra.IsInvariant K Ω Gal(Ω/K) :=
   ⟨fun a ↦ (InfiniteGalois.mem_range_algebraMap_iff_fixed a).2⟩
-
-theorem Subfield.mem_of_forall_smul_eq {Ω G : Type*} [Field Ω] [CharZero Ω] [Group G]
-    [MulSemiringAction G Ω] [TopologicalSpace G] [CompactSpace G]
-    (locallyConstant : ∀ b : Ω, IsLocallyConstant fun g : G ↦ g • b) {L : Subfield Ω}
-    (le : ∀ a, (∀ g : G, g • a = a) → a ∈ L) {y : Ω}
-    (fixed : ∀ g : G, (∀ a ∈ L, g • a = a) → g • y = y) : y ∈ L := by
-  have : Algebra.IsIntegral L Ω := ⟨fun a ↦ MulAction.isIntegral_of_finite_orbit
-    (locallyConstant a).range_finite fun b _ hb ↦ ⟨⟨b, le b hb⟩, rfl⟩⟩
-  let ι := algebraMap Ω (AlgebraicClosure Ω)
-  obtain ⟨a, eq⟩ : ι y ∈ Set.range (algebraMap L _) := by
-    refine (InfiniteGalois.mem_range_algebraMap_iff_fixed _).2 fun σ ↦ ?_
-    obtain ⟨g, same : ∀ b, σ (ι b) = ι (g • b)⟩ := RingHom.exists_eq_comp_smul_of_eqOn_invariants
-      (f := ι) (f' := σ.toRingHom.comp ι) locallyConstant fun a ha ↦ σ.commutes ⟨a, le a ha⟩
-    rw [same, fixed g fun a ha ↦ ι.injective ((same a).symm.trans (σ.commutes ⟨a, ha⟩))]
-  exact ι.injective eq ▸ a.2

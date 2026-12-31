@@ -71,15 +71,6 @@ theorem closed_subgroup_eq_top_of_surface_generators_mem [CompactSpace G] [T2Spa
   have := DFunLike.congr_fun (e1.trans e2.symm) ⟨x, Subgroup.mem_top x⟩
   simpa using this
 
-theorem tfg_of_proP_surf [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G] (hP : ProP l G)
-    (hS : Surf l (⊤ : Subgroup G)) : Tfg G := by
-  obtain ⟨g, a, b, hS⟩ := hS
-  refine ⟨Set.range (fun i : Fin g => (a i : G)) ∪ Set.range (fun i : Fin g => (b i : G)),
-    (Set.finite_range _).union (Set.finite_range _), ?_⟩
-  refine closed_subgroup_eq_top_of_surface_generators_mem l hP hS _ (Subgroup.isClosed_topologicalClosure _) (fun i => ?_) (fun i => ?_)
-  · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inl ⟨i, rfl⟩))
-  · exact Subgroup.le_topologicalClosure _ (Subgroup.subset_closure (Or.inr ⟨i, rfl⟩))
-
 theorem exists_locallyConstant_hom_of_surface_system {g : ℕ} {a b : Fin g → (⊤ : Subgroup G)} (hS : SurfSys l ⊤ g a b)
     (P : Type) [Group P] [Finite P] (hQ : IsPGroup l P) (α β : Fin g → P)
     (hr : (List.ofFn fun i : Fin g => α i * β i * (α i)⁻¹ * (β i)⁻¹).prod = 1) :

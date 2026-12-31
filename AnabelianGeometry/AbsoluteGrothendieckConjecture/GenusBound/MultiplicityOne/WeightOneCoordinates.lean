@@ -59,18 +59,6 @@ theorem weight_one_coordinates_of_hypotheses (h : In p) : At_Cut p := by
     fun io' x' q' ⟨d1, d2, d3, _⟩ e1 e2 => eta_ext h z c1 d1 fun j k => ?_⟩
   rw [h3, key io' x' q' d2 d3 L x0 F hL D hD (e2 ▸ hx), e1, e2]
 
-theorem weightOneCoordinates_holds (h : In p) : CommonCuspExponent p := by
-  intro X A T hn hF
-  obtain ⟨la, hla⟩ := CoordinateOnTheLine.exists_unit_pw_canonicalCuspGenerator h.w.gal h.w.lam h.w.cuspCondition₂ T hF hn
-  exact ⟨CoordinateOnTheLine.cuspGroupPlace T.toPre0 hF, CoordinateOnTheLine.canonicalCuspGenerator h.w.gal T.toPre0 hF, la, fun c =>
-    ⟨CoordinateOnTheLine.cuspGroupPlace_spec T.toPre0 hF c, CoordinateOnTheLine.canonicalCuspGenerator_gen h.w.gal T.toPre0 hF c, hla c⟩⟩
-
-theorem localTheoremReduction_holds : LocalTheoremReduction p := by
-  intro hEx hL G1 H0 F _ _ _ _ _ _ ρ1 ρ g n α β x c0 hyp hW hE hT hat hn hN
-  let X : Ctx p := ⟨H0, F, ρ, g, n, α, β, x, hyp, hW, hEx.2.2.1 H0 F ρ g n α β x hyp hW c0 hat⟩
-  let A : Arith X := ⟨G1, hE.1, ρ1, hE.2.1, hE.2.2.1, hE.2.2.2.1, hE.2.2.2.2, hT⟩
-  exact hL X A c0 hat hn (TowerReduction₂.noStableNoncuspidalClass_of_ext hyp hE hN)
-
 theorem genusBound_implication_of_towerGenusLe_of_curve (h4 : In p → TowerGenusLe p) (hE : In p → CurveOfGenusBound p) : W83.GenusBoundMainStatement p := by
   intro h hB h83 X A c0 hat hn hNS
   obtain ⟨a, b, c⟩ := towersAtCuspProperties_holds p h.w X A c0 hn hat

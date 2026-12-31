@@ -13,8 +13,6 @@ namespace AbsoluteGrothendieck.CurveHodgeTateWeights
 variable (p : ℕ) [Fact p.Prime]
 
 theorem senMatrixExists_holds₂ : SenMatrixExists p := CurveSenOperator.senMatrixExists_proof p
-theorem equivariantMapCommutesSen_holds : EquivariantMapCommutesSen p := CurveSenOperator.equivariantMapCommutesSen_proof p
-theorem sen_operator_fibre_holds : Fib_Cut p := CurveSenOperator.sen_operator_fibre p
 theorem w85_End : End_Cut p := CurveSenOperator.senOperator_end p
 theorem characterVectorIsSenEigenvector_holds : CharacterVectorIsSenEigenvector p := Js.theta_eigenvector_of_pure_weight
 theorem sectionGivesEigensections_holds : SectionGivesEigensections p := EigensectionCount.dec_pt0 (characterVectorIsSenEigenvector_holds p)

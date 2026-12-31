@@ -107,13 +107,6 @@ theorem exists_section_hodgeTate_jets_weights (hp : p ≠ 2) {Γ : Subgroup (pad
   obtain ⟨U, hU, h⟩ := hs.2.2 (algebraMap M (AlgebraicClosure M) z)
   exact ⟨U, hU, fun σ hσ => hi (by rw [← hsa, h σ hσ])⟩
 
-theorem complete_curve_hodgeTate_section : Sec_Cut p := by
-  intro hp Γ E _ _ _ _ _ _ π g hΓ hπ hsu hg hX
-  have : CompactSpace π.ker :=
-    isCompact_iff_compactSpace.mp (isClosed_singleton.preimage hπ : IsClosed (π.ker : Set E)).isCompact
-  obtain ⟨G, H, s, ρ3, ρ, h1, h2, h3, -, h5⟩ := exists_section_hodgeTate_jets_weights hp π hΓ hπ hsu (by omega) hX
-  exact ⟨G, H, s, ρ3, ρ, h1, h2, CurveSurfaceGroup.as_g1 (CurveSurfaceGroup.homologyHodgeTateWeightsLeOne_holds p hp G H π.ker ρ3 ρ g 0 _ h2 h5), h3⟩
-
 end
 
 end AbsoluteGrothendieck.ProfiniteSurfaceLocalTheorem.ExtensionsWithSection

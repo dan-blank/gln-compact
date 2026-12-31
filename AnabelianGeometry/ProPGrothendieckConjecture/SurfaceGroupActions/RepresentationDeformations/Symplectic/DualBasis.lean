@@ -58,23 +58,14 @@ theorem one_add_smul_tv_mem_symplecticGroup₂ (v : Fin g ⊕ Fin g → F) (c : 
 theorem tv_zero₂ : tv (0 : Fin g ⊕ Fin g → F) = 0 := by
   simp [tv]
 
-theorem supportedOnHandles_zero : sps s (0 : Fin g ⊕ Fin g → F) := fun _ h => absurd rfl h
-
 theorem supportedOnHandles_add {u v : Fin g ⊕ Fin g → F} (hu : sps s u) (hv : sps s v) : sps s (u + v) := by
   intro i h
   rcases em (u i = 0) with h1 | h1
   · exact hv i (by simpa [h1] using h)
   · exact hu i h1
 
-theorem supportedOnHandles_smul (c : F) {u : Fin g ⊕ Fin g → F} (hu : sps s u) : sps s (c • u) :=
-  fun i h => hu i (right_ne_zero_of_mul h)
-
 theorem supportedOnHandles_neg {u : Fin g ⊕ Fin g → F} (hu : sps s u) : sps s (-u) :=
   fun i h => hu i (by simpa using h)
-
-theorem supportedOnHandles_sub {u v : Fin g ⊕ Fin g → F} (hu : sps s u) (hv : sps s v) : sps s (u - v) := by
-  rw [sub_eq_add_neg]
-  exact supportedOnHandles_add hu (supportedOnHandles_neg hv)
 
 theorem supportedOnHandles_single {a : Fin g ⊕ Fin g} (h : s (a.elim id id)) (c : F) : sps s (Pi.single a c) := by
   intro i hi
@@ -103,9 +94,6 @@ theorem su_add₂ {A B : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) F} (hA : IsS
 
 theorem su_neg₂ {A : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) F} (hA : IsSupportedOnHandles s A) : IsSupportedOnHandles s (-A) :=
   fun i k h => hA i k (by simpa using h)
-
-theorem su_smul₂ (c : F) {A : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) F} (hA : IsSupportedOnHandles s A) : IsSupportedOnHandles s (c • A) :=
-  fun i k h => hA i k (right_ne_zero_of_mul (by simpa using h))
 
 theorem su_mul₂ {A B : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) F} (hA : IsSupportedOnHandles s A) (hB : IsSupportedOnHandles s B) : IsSupportedOnHandles s (A * B) := by
   intro i k h

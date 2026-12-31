@@ -37,7 +37,5 @@ def JumpRelationUnitCoeffsUnique : Prop := ∀ (F : Type) [Group F] [Topological
       ∀ z : Fin k → ℤ_[p], (∀ h : Fin R → F → ℤ_[p], (∀ ω, IsHom p (stabilizer F (r ω)) (h ω)) →
         ∑ s, z s * vertexFamilyJump c ωs xs h s = 0) → ∀ s s', z s * ε s' = z s' * ε s
 
-def JumpRelationDescent : Prop := JumpRelationUnitCoeffsUnique p → PadicIntNoPPowerRootsOfUnity p → ProcyclicInterSubgroup → ProcyclicCosetOrbitCount →
-  ModPHomLiftsToPadicInt p → PrimitivityStatement p → TreeForOpenNormalSubgroup p → ExistsRepresentatives p → RelationStatement p
 end
 end AbsoluteGrothendieck.ProPTreeDecomposition.VertexRelation

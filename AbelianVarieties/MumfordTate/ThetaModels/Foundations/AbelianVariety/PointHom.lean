@@ -18,10 +18,6 @@ def IsGeometricHom {A : Variety K} {B : Variety F} (φ : GeometricPoint A →+ G
       (specMorphism (algebraMap K AlgNumbers))),
       s ≫ pullback.fst _ _ = P.toSchemeHom → s ≫ pullback.snd _ _ = 𝟙 _ → (φ P).toSchemeHom = s ≫ f
 
-structure IsRationalHom {A B : Variety K} (φ : GeometricPoint A →+ GeometricPoint B) : Prop where
-  alg : IsGeometricHom φ
-  smul : ∀ (g : AbsGalois K) P, φ (g • P) = g • φ P
-
 attribute [instance] PlaceAbove.prime
 
 end Abc.AbelianVariety
@@ -80,15 +76,6 @@ theorem IsGeometricHom.add {A : Variety K} {B : Variety F}
   obtain ⟨f', hf'⟩ := hψ
   refine ⟨f * f', fun P s h₁ h₂ => ?_⟩
   rw [MonObj.comp_mul, ← hf P s h₁ h₂, ← hf' P s h₁ h₂]
-  rfl
-
-theorem IsGeometricHom.neg {A : Variety K} {B : Variety F}
-    {φ : GeometricPoint A →+ GeometricPoint B} (hφ : IsGeometricHom φ) :
-    IsGeometricHom (-φ) := by
-  rw [isAlgebraicMap_iff_exists_overHom] at hφ ⊢
-  obtain ⟨f, hf⟩ := hφ
-  refine ⟨f⁻¹, fun P s h₁ h₂ => ?_⟩
-  rw [GrpObj.comp_inv, ← hf P s h₁ h₂]
   rfl
 
 end Abc.AbelianVariety

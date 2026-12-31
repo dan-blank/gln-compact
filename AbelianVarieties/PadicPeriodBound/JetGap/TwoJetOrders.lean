@@ -61,18 +61,6 @@ structure Link {Δ : Cusped K n} {Cr : Carrier n j} {X : Fix Δ Cr} {C C' : Type
   row : Ψ false * lin (mo C' T μ 1 (addRow (Cr.sp 1) (Function.extend Cr.top (r.ρ ∘ t y₀) 0)).1) =
     lin (mo C' T μ 1 (addRow (Cr.sp 1) (Function.extend Cr.top (r.ρ ∘ t x₀) 0)).1) * Ψ false
 
-def Moved (Δ : Cusped K n) (j : J → ℕ) (θ : Idx n j → ℂ) : Prop := ∃ C e q₀, ∀ q > q₀, ∀ v, Over q v → ∃ φ : Phi Δ v q C, ∃ σ,
-  Frob q v σ ∧ ∃ x y, (q : ℝ)⁻¹ ^ e < v (tensorPowerAction j (φ.φ.top e)ᵀ θ x * σ (θ y) - tensorPowerAction j (φ.φ.top e)ᵀ θ y * σ (θ x))
-def DatT : Prop := ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ), Complex.I ∈ K → l.Prime →
-  Δ.Bdd l → ∀ (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j) (α : Idx n j → K), (∀ x, IsIntegral ℤ (α x : ℂ)) →
-  Moved Δ j (fun x => α x) → ∃ X : Fix Δ Cr, ∀ τ, 1 ≤ τ → ∃ n₀, ∀ (a N : ℕ) [NeZero N], N = l ^ a →
-    ∃ (L : Type) (_ : Field L) (_ : NumberField L) (Sp : Split Δ L N) (s : ℕ), 0 < s ∧
-      ∀ (C C' : Type) [Fintype C] [Fintype C'] (T : ℕ), ∀ nw ≥ n₀, ∃ (c q₀ m₀ : ℕ) (m' : ℕ → ℕ)
-        (dat : ∀ m, m₀ ≤ m → Dat X C C' Sp T τ m nw (Fin s × Fin m) fun p => p.2), ∀ q > q₀, q.Prime →
-        ∀ m m₁ d (h : m₀ ≤ m) (h₁ : m₀ ≤ m₁), m' q ≤ m₁ → m = q * m₁ → c < d → c * τ * d ≤ m₁ →
-          ∃ (r : Res L (q ^ d)) (e : Fin s × Fin m ≃ (Fin s × Fin m₁) × Fin q), Along e (fun p => p.2) (fun p => p.2) ∧
-            Nonempty (Link (dat m h) (dat m₁ h₁) e q d r c α)
-
 section
 variable {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ}
 def Lst (E : Big A Δ Cr s) (v : E.Ar.W.X) : Prop :=
@@ -83,11 +71,6 @@ def Hull (E : Big A Δ Cr s) (v : E.Ar.W.X) : Prop := ∀ Z : Set E.Ar.W.X, IsCl
   (∀ i a, ∀ x ∈ Z, E.Ar.W.op (Ca.JetFrameMatrix₂ E i a) x ∈ Z) → (∀ r k a, Cr.lv r = 0 → r ≠ Cr.sp 0 → (∀ i, E.S.M i k ≤ E.D.ν i r) →
     ∀ x ∈ Z, E.Ar.W.op (Tr E r k a) x ∈ Z) → v ∈ Z
 end
-def TwoJetCarrierStatement : Prop := AllBig fun E => (∃ O : E.Eye, O.Shallow) → ∃ v, Lst E v ∧ Hull E v
-def SpecialLinearStatement : Prop := AllBig fun {_ _ _ _ _ _ _ Cr _ _} E => WLaws E.Ar.up → (∃ O : E.Eye, O.Deep) → ∀ R₁ R₂ : Set Cr.R, R₁ ⊆ R₂ →
-  ∀ θ : E.Ar.X.reg.tower.Mat, (∀ᶠ i in (E.S.U : Filter ℕ), IsUnitMulSpecialLinearAction R₁ R₂ (θ i)) → Tower.Inv θ ∧ ∀ y ∈ E.Ar.Pl.K,
-    (∀ r ∈ R₁, ∀ r' ∈ R₂, ShFix E.Ar.Pl y r r') → E.Ar.W.op θ (E.Ar.io y) = E.Ar.io y
-
 structure Com (Δ : Cusped K n) (Cr : Carrier n j) (s : ℕ) extends Low Cr s where
   P : Pre S
   X : Fix Δ Cr
@@ -124,45 +107,10 @@ structure Both (A : Arith) (Z : Com Δ Cr s) (α : Idx n j → K) where
   link : ∀ i, Link (hi.dat i) (lo.dat i) (w.e i) (w.q i).1 (w.d i) (w.r i) (c i) α
 def Both.Ψ {A : Arith} {Z : Com Δ Cr s} {α} (Y : Both A Z α) (t : Bool) : Y.w.Op := fun i => (Y.link i).Ψ t
 end
-def AllBoth (p : ∀ {K : IntermediateField ℚ ℂ} [NumberField K] {n : ℕ} {Δ : Cusped K n} {J : Type} [Fintype J] {j : J → ℕ}
-    {Cr : Carrier n j} {s : ℕ} {A : Arith} {Z : Com Δ Cr s} {α}, Both A Z α → Prop) : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (J : Type) [Fintype J] (j : J → ℕ)
-    (Cr : Carrier n j) (s : ℕ) (A : Arith) (Z : Com Δ Cr s) α (Y : Both A Z α), p Y
-def TwoJetLawStatement : Prop := AllBoth fun {_ _ _ _ _ _ _ Cr _ _ Z _} Y => Win.Tame (Y.Ψ false) ∧
-  (∃ u, Lst Y.lo.E u ∧ Y.Q.act (Y.Ψ false) (Y.Q.red₁ (Y.lo.up.gr u)) = Y.Q.red (Y.hi.up.gr Y.v)) ∧ ∀ y ∈ Z.P.Pl.K,
-    (∀ r ∈ DistinguishedRowSet Cr, ∀ r' ∈ DistinguishedRowSet Cr, ShFix Z.P.Pl y r r') → Y.Q.act (Y.Ψ false) (Y.Q.red (Y.hi.up.io y)) = Y.Q.red (Y.hi.up.io y)
-
 section
 variable {Cr : Carrier n j} {s : ℕ} (E : Low Cr s) (Pl : Plain E.S) (u : Idx n j → ℤ)
 def ff : Pl.Y := Pl.pt (partitionVariable fun i => Setoid.ker fun ω => (Function.extend Cr.top (fun x => (u x : ZMod (E.S.N i))) 0) ⬝ᵥ ω.1) ⊞₂
   Pl.pt (atom (Cr.sp 1) 0)
 def pp : Pl.Y := Pl.pt E.D.κ ⊞₂ ff E Pl u
-open Classical in
-def newBoxColumnMatrix (ι : Cr.R ↪ Fin s) (a i : ℕ) : Matrix Cr.R (E.S.C i) (ZMod (E.S.N i)) :=
-  fun r x => if x = E.S.cl (E.D.kd (.inl (ι r))) a i then 1 else 0
-structure PlLaws : Prop where
-  mem : ff E Pl u ∈ Pl.K ∧ pp E Pl u ∈ Pl.K
-  ren : ∀ k : ∀ i, E.S.G i, (∀ i, (k i).1.b = 0 ∧ ∃ z : (ZMod (E.S.N i))ˣ, Function.extend Cr.top (fun x => (u x : ZMod _)) 0 ᵥ* (k i).1.a =
-    z • Function.extend Cr.top (fun x => (u x : ZMod _)) 0) → Pl.m k 1 (ff E Pl u) = ff E Pl u
-  sh : ∀ r r', r ≠ Cr.sp 1 → ShFix Pl (ff E Pl u) r r'
-  add : ∀ z : ℕ → ℤ, E.S.Pol (fun i (_ : Unit) => z i) →
-    Pl.m 1 (fun i => addRow (Cr.sp 1) (z i • Function.extend Cr.top u 0)) (pp E Pl u) = pp E Pl u
-  spare : ShFix Pl (pp E Pl u) (Cr.sp 1) (Cr.sp 0)
-  ip : ip (pp E Pl u) (Pl.pt (atom (Cr.sp 1) 0)) = 1
-  mean : ∀ ι : Cr.R ↪ Fin s, ∃ C : ℝ, ∀ (g : ∀ i, (Matrix Cr.R Cr.R (ZMod (E.S.N i)))ˣ) (k : ℕ),
-    nrm (boxSum (fun a => Pl.m (fun i => Aff.tr ((g i).1 * newBoxColumnMatrix E ι a i)) 1 (pp E Pl u)) k) ^ 2 ≤ 3 * k ^ 2 + C * k
-  four : ∀ r : ℕ → Cr.R, Set.InjOn r (Set.Iio 4) → nrm (boxSum (fun a => Pl.pt (atom (r a) 0)) 4) = 2
 end
-def TwoJetOrdersProperty : Prop := ∀ (n : ℕ) (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j) (s : ℕ) (E : Low Cr s) (Pl : Plain E.S)
-  (u : Idx n j → ℤ), Nontrivial (Idx n j) → (∃ w : Idx n j → ℤ, ∑ x, u x * w x = 1) → PlLaws E Pl u
-def Lined (Δ : Cusped K n) (j : J → ℕ) (l : ℕ) (u : Idx n j → ℤ) (α : Idx n j → K) : Prop :=
-  (∃ w : Idx n j → ℤ, ∑ x, u x * w x = 1) ∧ (∀ a γ, ∃ z : (ZMod (l ^ a))ˣ, Δ.conj j (l ^ a) u γ = z • fun x => (u x : ZMod (l ^ a))) ∧
-    ∃ z : ℂ, tensorPowerAction j Δ.Ωᵀ (fun x => (α x : ℂ)) = z • fun x => (u x : ℂ)
-def TwoJetOrdersConclusion : Prop := AllBoth fun {_ _ _ Δ _ _ j Cr s _ Z α} _ => ∀ u, Lined Δ j Z.l u α → (∀ i, ∃ a, Z.S.N i = Z.l ^ a) →
-  card Cr.R ≤ s → False
-def TwoJetScaleStatement : Prop := ∀ A : Arith, Degree A → ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ),
-  Complex.I ∈ K → l.Prime → Δ.Bdd l → ∀ (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j) (α : Idx n j → K) (s : ℕ),
-  (∀ x, IsIntegral ℤ (α x : ℂ)) → Moved Δ j (fun x => α x) → ∃ Z : Com Δ Cr s, Z.l = l ∧ (∀ i, ∃ a, Z.S.N i = l ^ a) ∧
-    Nonempty (Both A Z α)
-
 end PeriodBoundJetGap

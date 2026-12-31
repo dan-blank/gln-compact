@@ -119,5 +119,4 @@ theorem c4_of : ProPGrothendieck.CurveTowers.T.B.C4 := by
     exact (QuotientGroup.eq_one_iff _).2 (Subgroup.mem_sup_left ((mr s').2 ⟨ε, e1, t'⟩))
   rintro _ ⟨δ, m, rfl⟩
   simpa using ((mD δ).1 m).2 1 (one_mem _)
-theorem c4_holds : ProPGrothendieck.CurveTowers.T.B.C4 := c4_of
 end ProPGrothendieck.CurveTowers.T.B

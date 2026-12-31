@@ -1,5 +1,6 @@
 import AbelianVarieties.PadicPeriodBound.GradedLattices.CuspedLatticeOperators
-import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.PeriodBound.Scales
+import AbelianVarieties.PadicPeriodBound.HeightLimitLattices.PeriodBound.Parameters
+import AbcConjecture.Foundations.JetTheory.Lifts.PrimeCounting.PrimesInInterval
 
 open Filter Topology Matrix Fintype NumberField
 open scoped NNReal Kronecker
@@ -32,31 +33,6 @@ theorem grp (X : Type) [Fintype X] [Nonempty X] : Nonempty (Group X) :=
   haveI : NeZero (card X) := ⟨card_ne_zero⟩
   ⟨((equivFin _).trans ((ZMod.finEquiv (card X)).toEquiv.trans Multiplicative.ofAdd)).group⟩
 
-theorem exists_places_mul_mem_and_tendsto_zero [NumberField K] (hI : Complex.I ∈ K) {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ}
-    (E : Big A Δ Cr s) (H : ℕ → Subgroup (ℂ ≃ₐ[K] ℂ)) (hH : ∀ i, (H i).index ≠ 0) (γ₀ : ℂ ≃ₐ[K] ℂ)
-    (et r : ℕ → ℝ) (h3 : ∀ i, E.Ar.X.H₁ i ≤ et i ∧ (E.m i : ℝ) ≤ et i) (h4 : ∀ i, 1 ≤ r i)
-    (h5 : Tendsto (fun i => (H i).index * et i / r i) E.S.U (𝓝 0))
-    (h6 : ∀ i, (E.Ar.n i + E.Ar.X.H₁ i) * (E.Ar.X.H₁ i + Real.log (r i)) ≤ et i) :
-    ∃ O : E.Eye, O.V.s.r = r ∧ O.V.s.et = et ∧ (∀ i p, O.γ i p * γ₀ ∈ H i) ∧
-      O.V.s.NormalizedTendsto (fun i => et i * card ((E.Ar.X.reg.G i × E.Ar.X.reg.σ i) × B (E.Ar.X.reg.L i))) 0 := by
-  choose P fP σ γ p1 p2 p3 p4 p5 using fun i =>
-    places hI (E.Sp i).ι (E.Sp i).κ (E.Sp i).ι_κ (E.Sp i).ext (H i) (hH i) γ₀
-  obtain ⟨V, v1, v2, v3, v4⟩ := sight E.Ar.X.reg P σ p1 (fun i => Module.finrank ℚ K * (H i).index) et r p4
-    (fun i => by exact_mod_cast p5 i) (fun i => (h3 i).1) h4 (by
-      simpa only [mul_zero, mul_div_assoc, mul_assoc] using h5.const_mul (Module.finrank ℚ K : ℝ))
-  choose q hq using v3
-  have u : ∀ i δ, IsUnit (Aff.lin (C := E.S.C i) (Cr.θ _ (Δ.r (E.S.N i) δ))) := fun i δ =>
-    (((Group.isUnit δ).map (Δ.r (E.S.N i))).map _).map _
-  have uo : (Cr.θ ℂ Δ.Ω).det ≠ 0 := ((isUnit_iff_isUnit_det _).1 ((Δ.Y_unit _).map (Cr.θ ℂ))).ne_zero
-  have d : (hat Cr ℂ Δ.Ω).det = 1 := by
-    rw [hat, det_mul, det_diagonal, Finset.prod_update_of_mem (Finset.mem_univ _)]
-    simp [uo]
-  have ua := (isUnit_iff_isUnit_det _).2 (d ▸ isUnit_one : IsUnit (det _))
-  exact ⟨{ V := V, fine := fun i => by rw [v1, v2]; exact h6 i
-           et := fun i => by rw [v2]; exact h3 i, γ := fun i p => γ i (q i p),
-           σ_eq := fun i p x => by rw [hq]; exact p2 _ _ _, k := fun i p => (u i _).unit, k_eq := fun _ _ => rfl,
-           a := ua.unit, a_eq := rfl }, v1, v2, fun i p => p3 _ _, v4⟩
-
 theorem slow {U : Filter ℕ} (le : U ≤ atTop) (n₀ nb : ℕ → ℕ) (h : Tendsto nb U atTop) :
     ∃ t : ℕ → ℕ, Tendsto t U atTop ∧ ∀ᶠ i in U, n₀ (t i) ≤ nb i :=
   ⟨fun i => Nat.findGreatest (fun t => n₀ t ≤ nb i) i, tendsto_atTop.2 fun t => by
@@ -66,37 +42,6 @@ theorem slow {U : Filter ℕ} (le : U ≤ atTop) (n₀ nb : ℕ → ℕ) (h : Te
 def DepthConditions {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ} (E : Big A Δ Cr s) : Prop :=
   ∀ i, 1 ≤ E.τ i ∧ 1 ≤ E.m i ∧ E.Ar.X.H i = E.τ i * E.m i ∧ E.Ar.X.H₁ i ≤ E.m i ∧
     (E.Ar.n i + E.Ar.X.H₁ i) * (E.Ar.X.H₁ i + Real.log (E.τ i ^ 2 * E.m i)) ≤ E.m i
-
-theorem exists_deep_placeData [NumberField K] (hI : Complex.I ∈ K) {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ}
-    (E : Big A Δ Cr s) (h : DepthConditions E) : (∃ O : E.Eye, O.Shallow) ∧ ∀ (H : ℕ → Subgroup (ℂ ≃ₐ[K] ℂ)) (c : ℕ) γ₀,
-    (∀ i, (H i).index ≠ 0) → (∀ i, (H i).index ≤ c) → ∃ O : E.Eye, O.Deep ∧ ∀ i p, O.γ i p * γ₀ ∈ H i := by
-  have t1 : ∀ i, (1 : ℝ) ≤ E.τ i := fun i => by exact_mod_cast (h i).1
-  have m1 : ∀ i, (1 : ℝ) ≤ E.m i := fun i => by exact_mod_cast (h i).2.1
-  have tm : ∀ i, (E.m i : ℝ) ≤ E.τ i * E.m i := fun i => by nlinarith [t1 i, m1 i]
-  have tm' : ∀ i, (E.τ i * E.m i : ℝ) ≤ E.τ i ^ 2 * E.m i := fun i => by nlinarith [t1 i, m1 i, tm i]
-  have t0 := fun x : ℝ => ((tendsto_natCast_atTop_atTop (R := ℝ)).comp E.τ_top).const_div_atTop x
-  constructor
-  · obtain ⟨O, o1, -⟩ := exists_places_mul_mem_and_tendsto_zero hI E (fun _ => ⊤) (fun _ => by simp) 1 (fun i => E.m i) (fun i => E.τ i * E.m i)
-      (fun i => ⟨(h i).2.2.2.1, le_rfl⟩) (fun i => (m1 i).trans (tm i)) ((t0 1).congr fun i => by
-        have := t1 i; have := m1 i
-        simp only [Function.comp, Subgroup.index_top, Nat.cast_one]
-        field_simp) fun i => le_trans (by
-        have := E.Ar.X.reg.H₀_ge i
-        have := Real.log_le_log (by linarith [m1 i, tm i]) (tm' i)
-        exact mul_le_mul_of_nonneg_left (by linarith) (add_nonneg (Nat.cast_nonneg _) (zero_le_one.trans (E.Ar.X.reg.H₀_ge i))))
-        (h i).2.2.2.2
-    exact ⟨O, .of_forall fun i => by rw [o1]⟩
-  · intro H c γ₀ a b
-    obtain ⟨O, o1, o2, o3, o4⟩ := exists_places_mul_mem_and_tendsto_zero hI E H a γ₀ E.Ar.X.H (fun i => E.τ i ^ 2 * E.m i)
-      (fun i => ⟨E.Ar.X.le i, (tm i).trans (h i).2.2.1.ge⟩) (fun i => (m1 i).trans ((tm i).trans (tm' i)))
-      (squeeze_zero (fun i => by rw [(h i).2.2.1]; positivity) (fun i => by
-        have := t1 i; have := m1 i
-        have : ((H i).index : ℝ) ≤ c := by exact_mod_cast b i
-        rw [(h i).2.2.1]
-        calc _ = (H i).index / (E.τ i : ℝ) := by field_simp
-          _ ≤ c / (E.τ i : ℝ) := by gcongr) (t0 c))
-      fun i => (h i).2.2.2.2.trans ((tm i).trans (h i).2.2.1.ge)
-    exact ⟨O, ⟨.of_forall fun i => by rw [o1, o2]; exact ⟨le_rfl, le_rfl⟩, o4⟩, o3⟩
 
 theorem big {A : Arith} {Δ : Cusped K n} {Cr : Carrier n j} {s : ℕ} (X : Fix Δ Cr) (E : Low Cr s) (P : Pre E.S)
     (hX : ∀ τ, 1 ≤ τ → ∃ n₀, ∀ i, ∃ (L : Type) (_ : Field L) (_ : NumberField L) (Sp : Split Δ L (E.S.N i)) (q : ℕ), 0 < q ∧

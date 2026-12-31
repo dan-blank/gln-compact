@@ -112,46 +112,6 @@ theorem subst_finite {a : MvPowerSeries (Fin 1) K} (ha0 : constantCoeff a = 0)
   simp_rw [finsupp_fin_one_prod_series_pow] at this
   exact this
 
-theorem gauss_subst_sub (hr : 0 ≤ r) {a b : MvPowerSeries (Fin 1) K}
-    (ha : a ∈ tateAlgebraEqualRadius K 1 r) (hb : b ∈ tateAlgebraEqualRadius K 1 r)
-    (ha0 : constantCoeff a = 0) (hb0 : constantCoeff b = 0)
-    (ha1 : polyradiusGaussNorm (fun _ : Fin 1 => r) a ≤ 1) (hb1 : polyradiusGaussNorm (fun _ : Fin 1 => r) b ≤ 1)
-    (f : MvPowerSeries (Fin 1) K) {M : ℝ} (hM : 0 ≤ M) (hf : ∀ d, ‖coeff d f‖ ≤ M) :
-    polyradiusGaussNorm (fun _ : Fin 1 => r) (subst (fun _ : Fin 1 => a) f - subst (fun _ : Fin 1 => b) f)
-      ≤ M * polyradiusGaussNorm (fun _ : Fin 1 => r) (a - b) := by
-  unfold polyradiusGaussNorm gaussNorm
-  apply ciSup_le
-  intro e
-  beta_reduce
-  rw [finsupp_fin_one_prod_const_pow, map_sub, coeff_subst_fin_one_eq_finsum ha0, coeff_subst_fin_one_eq_finsum hb0,
-    ← finsum_sub_distrib (subst_finite ha0 f e) (subst_finite hb0 f e)]
-  have hfin : (Function.support fun d : Fin 1 →₀ ℕ =>
-      coeff d f • coeff e (a ^ d 0) - coeff d f • coeff e (b ^ d 0)).Finite :=
-    ((subst_finite ha0 f e).union (subst_finite hb0 f e)).subset
-      (Function.support_sub _ _)
-  rw [finsum_eq_sum _ hfin]
-  have hre : 0 ≤ r ^ e 0 := pow_nonneg hr _
-  have hG := oneVarGaussNorm_nonneg (r := r) (a - b)
-  rcases hre.eq_or_lt with h0 | hpos
-  · rw [← h0, mul_zero]; exact mul_nonneg hM hG
-  · have hterm : ∀ d ∈ hfin.toFinset,
-        ‖coeff d f • coeff e (a ^ d 0) - coeff d f • coeff e (b ^ d 0)‖ ≤
-          M * (polyradiusGaussNorm (fun _ : Fin 1 => r) (a - b) / r ^ e 0) := by
-      intro d _
-      rw [← smul_sub, ← map_sub, norm_smul]
-      have hc := norm_coeff_mul_pow_le_oneVarGaussNorm (sub_mem (pow_mem ha (d 0)) (pow_mem hb (d 0))) e
-      have hp := gauss_pow_sub hr ha hb ha1 hb1 (d 0)
-      have h2 : ‖coeff e (a ^ d 0 - b ^ d 0)‖ ≤
-          polyradiusGaussNorm (fun _ : Fin 1 => r) (a - b) / r ^ e 0 := by
-        rw [le_div_iff₀ hpos]; linarith
-      exact mul_le_mul (hf d) h2 (norm_nonneg _) hM
-    have hsum := IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
-      (mul_nonneg hM (div_nonneg hG hre)) hterm
-    calc _ ≤ M * (polyradiusGaussNorm (fun _ : Fin 1 => r) (a - b) / r ^ e 0) * r ^ e 0 :=
-          mul_le_mul_of_nonneg_right hsum hre
-      _ = M * polyradiusGaussNorm (fun _ : Fin 1 => r) (a - b) := by field_simp
-      _ = _ := rfl
-
 theorem gauss_subst_le (hr : 0 ≤ r) {a : MvPowerSeries (Fin 1) K}
     (ha : a ∈ tateAlgebraEqualRadius K 1 r) (ha0 : constantCoeff a = 0)
     (ha1 : polyradiusGaussNorm (fun _ : Fin 1 => r) a ≤ 1)

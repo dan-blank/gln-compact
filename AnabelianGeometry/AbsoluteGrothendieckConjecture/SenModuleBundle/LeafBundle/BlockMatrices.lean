@@ -72,9 +72,6 @@ theorem chiInv_tendsto (S : W4Base p Cp G) :
   rw [heq]
   simpa using hc.tendsto 1
 
-theorem chiInv_one (S : W4Base p Cp G) : chiInvScalar S 1 = 1 := by
-  simp [chiInvScalar]
-
 end
 
 end AbsoluteGrothendieck.SenModuleBundle.SenLeafBundle₂

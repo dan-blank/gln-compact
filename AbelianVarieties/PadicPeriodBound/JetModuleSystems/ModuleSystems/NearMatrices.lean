@@ -18,7 +18,6 @@ def vanishingOnSubmodule (M : FiniteLengthSystem.{0} R) (E : ι → Prop) : M.Su
 theorem mem_vanishingOnSubmodule {E : ι → Prop} {x} : x ∈ (vanishingOnSubmodule M E).1 ↔ ∀ a, E a → x a = 0 := by
   change act M.W _ x = 0 ↔ _
   simp [funext_iff, act_pjR]
-theorem translate_vanishingOnSubmodule (g) (E : ι → Prop) : rnR α g (vanishingOnSubmodule M E) = vanishingOnSubmodule M E := by unfold rnR; rw [vanishingOnSubmodule, Hom.app_comap, Hom.app_bot]
 variable {d : ι → ℕ} {c : ℕ} {S S' : M.Sub ι} {ρ : ι → G}
 theorem mem_gradedPiece_iff {y} : y ∈ (pcR d c S).1 ↔ ∃ x ∈ S.1, (∀ a, d a < c → x a = 0) ∧ ∀ a, y a = if d a = c then x a else 0 :=
   ⟨fun ⟨x, h, e⟩ => ⟨x, h.1, mem_vanishingOnSubmodule.1 h.2, fun a => by rw [← e, act_pjR]; congr⟩,

@@ -64,7 +64,6 @@ theorem Cub.int (h : Cub Q) (n m e e' : ℕ) (he : 2 * n ≤ p ^ (e + 1)) (he' :
       have := KE.kedlaya_natCast_dvd_padicInt_pow (p := p) e' (2 * j + 1) (by omega) (by omega); push_cast at this; exact this) R₁ hR₁
   exact ⟨_, t₀, t₁, KE.kedlaya_reduction_combination _ _ _ _ _ _ _ _ _ n h1 h2⟩
 
-theorem p_ne : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast hp.out.ne_zero
 theorem p_pos : (0 : ℝ) < p := by exact_mod_cast hp.out.pos
 
 theorem IsFn.le (h : IsFn Q ρ) (c : Cub Q) (n m e e' : ℕ) (he : 2 * n ≤ p ^ (e + 1)) (he' : 2 * m + 1 < p ^ (e' + 1))

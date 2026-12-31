@@ -45,9 +45,6 @@ variable (ch : G →* Multiplicative (ZMod p))
 @[simp] lemma zmodCharacterValue_zpow (x : G) (k : ℤ) : zmodCharacterValue ch (x ^ k) = (k : ZMod p) * zmodCharacterValue ch x := by
   simp [zmodCharacterValue, zsmul_eq_mul]
 
-@[simp] lemma zmodCharacterValue_conj (x y : G) : zmodCharacterValue ch (x * y * x⁻¹) = zmodCharacterValue ch y := by
-  simp only [zmodCharacterValue_mul, zmodCharacterValue_inv]; ring
-
 lemma zmod_intCast_natCast_val (z : ZMod p) : (((z.val : ℕ) : ℤ) : ZMod p) = z := by simp
 
 lemma exists_pairMoveRelated_value_one_zero (x : G × G) (l : List (G × G)) (hx : ¬ (zmodCharacterValue ch x.1 = 0 ∧ zmodCharacterValue ch x.2 = 0)) :

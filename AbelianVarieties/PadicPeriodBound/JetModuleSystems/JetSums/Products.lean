@@ -72,8 +72,6 @@ theorem productJetSum_single {a : ∀ j, JetWeights₂ Unit (q j).1 w} (wt : ∀
 section
 variable (wt : ∀ j, Wt ϱ (a j)) (wt' : ∀ j, Wt ϱ' (a' j)) (h : Hh q w t V)
 include wt wt'
-theorem productJetSum_add : pz 𝒮 t S (fun j => a j + a' j) V = pz 𝒮 t S a V ⊞₂ pz 𝒮 t S a' V := by
-  simp only [pz, intJetSum_add]; exact S.par_box _ _ (tight_intJetSum c wt V) (tight_intJetSum c wt' V)
 include h
 theorem inner_limitJetSum_eq (h' : Hh q w t V') : ip (pz 𝒮 t S a V) (pz 𝒮 t S a' V) = ip (pz 𝒮 t S a V') (pz 𝒮 t S a' V') :=
  by

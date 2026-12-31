@@ -37,9 +37,6 @@ theorem map_step (h : B.Stable K) (k : B.Stable K') (u p) : (B.step K K' p).map 
 
 theorem step_eq (p) : B.step K K' p = K ⊔ (K'.comap (B.act p)).map (B.act p) := by rw [map_comap_eq, inf_comm, step]
 
-theorem dim_step (l : K ≤ K') (u) : B.dim (B.step K K' u) = B.dim K + B.dim (K' ⊓ B.im u) - B.dim (K ⊓ B.im u) := by
-  rw [step, dim_sup, ← inf_assoc, inf_of_le_left l]
-
 theorem comap_le (k : B.Stable K') (u p) : K'.comap (B.act p) ≤ K'.comap (B.act (u * p)) := fun x m => by simpa using k u _ m
 
 theorem rise_le (k : B.Stable K') (t u p) : B.rise K' t p ≤ B.rise K' t (u * p) := B.dim_mono (sup_le_sup_right (comap_le k u p) _)

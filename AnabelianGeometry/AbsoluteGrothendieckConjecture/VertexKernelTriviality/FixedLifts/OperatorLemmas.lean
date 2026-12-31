@@ -18,10 +18,6 @@ theorem mulAut_pow_preserves (h : PreservesSubgroup φ N) (i : ℕ) : PreservesS
   induction i with
   | zero => rw [pow_zero]; exact mulAut_one_preserves N
   | succ i ih => rw [pow_succ]; exact mulAut_mul_preserves ih h
-theorem mulAut_zpow_preserves (h : PreservesSubgroup φ N) (i : ℤ) : PreservesSubgroup (φ ^ i) N := by
-  rcases i with i | i
-  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact mulAut_pow_preserves h i
-  · rw [zpow_negSucc]; exact mulAut_inv_preserves (mulAut_pow_preserves h _)
 theorem apply_mem_normalizer_of_preserves (h : PreservesSubgroup φ N) {m : F} (hm : m ∈ Subgroup.normalizer (N : Set F)) :
     φ m ∈ Subgroup.normalizer (N : Set F) := by
   refine Subgroup.mem_normalizer_iff.2 fun u : F => ?_
@@ -50,7 +46,6 @@ theorem operator_mul_preserves (h : PreservesSubgroup (a.κ e) N) (h' : Preserve
   rw [map_mul]; exact mulAut_mul_preserves h h'
 theorem operator_inv_preserves (h : PreservesSubgroup (a.κ e) N) : PreservesSubgroup (a.κ e⁻¹) N := by rw [map_inv]; exact mulAut_inv_preserves h
 theorem operator_pow_preserves (h : PreservesSubgroup (a.κ e) N) (i : ℕ) : PreservesSubgroup (a.κ (e ^ i)) N := by rw [map_pow]; exact mulAut_pow_preserves h i
-theorem operator_zpow_preserves (h : PreservesSubgroup (a.κ e) N) (i : ℤ) : PreservesSubgroup (a.κ (e ^ i)) N := by rw [map_zpow]; exact mulAut_zpow_preserves h i
 theorem inner_operator_preserves_of_mem_normalizer (ok : a.Ok) {f : F} (hf : f ∈ SubgroupNormaliser N) : PreservesSubgroup (a.κ (a.ι f)) N := fun u : F => by
   rw [ok.inn]; exact (Subgroup.mem_normalizer_iff.1 hf u).symm
 
@@ -62,10 +57,6 @@ theorem vertexOperator_inv_apply_apply (ok : a.Ok) (h : PreservesSubgroup (a.κ 
   rw [← ok.ev_mul M _ _ (operator_inv_preserves h) h, inv_mul_cancel, vertexOperator_one ok]
 theorem dartOperator_inv_apply_apply (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) (d : (S.X M).Dt) : a.ed M e⁻¹ (a.ed M e d) = d := by
   rw [← ok.dartAction_mul M _ _ (operator_inv_preserves h) h, inv_mul_cancel, dartOperator_one ok]
-theorem vertexOperator_apply_inv_apply (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) (v : (S.X M).V) : a.ev M e (a.ev M e⁻¹ v) = v := by
-  rw [← ok.ev_mul M _ _ h (operator_inv_preserves h), mul_inv_cancel, vertexOperator_one ok]
-theorem dartOperator_apply_inv_apply (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) (d : (S.X M).Dt) : a.ed M e (a.ed M e⁻¹ d) = d := by
-  rw [← ok.dartAction_mul M _ _ h (operator_inv_preserves h), mul_inv_cancel, dartOperator_one ok]
 theorem vertexOperator_iterate_eq_pow (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) (i : ℕ) (v : (S.X M).V) :
     (a.ev M e)^[i] v = a.ev M (e ^ i) v := by
   induction i generalizing v with
@@ -78,8 +69,6 @@ theorem dartOperator_iterate_eq_pow (ok : a.Ok) (h : PreservesSubgroup (a.κ e) 
   | succ i ih => rw [Function.iterate_succ_apply, ih, pow_succ, ok.dartAction_mul M _ _ (operator_pow_preserves h i) h]
 theorem vertexOperator_pow_fixed (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) {v : (S.X M).V} (hv : a.ev M e v = v) (i : ℕ) :
     a.ev M (e ^ i) v = v := by rw [← vertexOperator_iterate_eq_pow ok h]; exact Function.iterate_fixed hv i
-theorem dartOperator_pow_fixed (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) {d : (S.X M).Dt} (hd : a.ed M e d = d) (i : ℕ) :
-    a.ed M (e ^ i) d = d := by rw [← dartOperator_iterate_eq_pow ok h]; exact Function.iterate_fixed hd i
 theorem vertexOperator_vertexAction (ok : a.Ok) (h : PreservesSubgroup (a.κ e) M) {m : F} (hm : m ∈ SubgroupNormaliser (M : Subgroup F)) (v : (S.X M).V) :
     a.ev M e ((S.X M).av m v) = (S.X M).av (a.κ e m) (a.ev M e v) := by
   have h1 := apply_mem_normalizer_of_preserves h hm

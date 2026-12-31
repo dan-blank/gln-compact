@@ -21,10 +21,6 @@ theorem isometricAut_mem_constants (σ : isometricAutFixing (gaussFixedSubfield 
 
 theorem gaussField_C_le_FF : G.C' ≤ G.FF := fun _ h => mem_FF_of_mem_closure_union_range G (Subfield.subset_closure (Or.inl h))
 
-theorem isometricAut_fixes_gaussBaseVariable (σ : isometricAutFixing (gaussFixedSubfield G K hU)) (i : Fin (d + (g - d))) :
-    σ.1 (gaussBaseVariable G ι hg i) = gaussBaseVariable G ι hg i :=
-  σ.2.2 _ (gaussBaseVariable_mem G ι hg _ (fun k => gaussVariable_mem_gaussArithmeticForm G _ hU k) i)
-
 theorem FF_le_of_isClosed_of_theta_mem (T : Subfield G.CC) (hT : IsClosed (T : Set G.CC)) (hC : G.C' ≤ T)
     (hθ : ∀ k, G.θ k ∈ T) : G.FF ≤ T := by
   intro x hx

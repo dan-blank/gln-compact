@@ -11,11 +11,6 @@ variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f r r'
 omit [Fact l.Prime] in
 theorem p0_ad {V : Type} [AddCommGroup V] (m m' : ℕ) (a b : V) : l ^ (m + m') • (a + b) = l ^ m' • (l ^ m • a) + l ^ m • (l ^ m' • b) := by
   rw [smul_add, smul_smul, smul_smul, pow_add, mul_comm]
-theorem pow_add_smul_smul_eq {V : Type} [AddCommGroup V] [Module ℚ_[l] V] (n m : ℕ) (c : ℚ_[l]) (z : V) : l ^ (n + m) • (c • z) = ((l : ℚ_[l]) ^ n * c) • (l ^ m • z) := by
-  rw [← Nat.cast_smul_eq_nsmul ℚ_[l] (l ^ (n + m)), ← Nat.cast_smul_eq_nsmul ℚ_[l] (l ^ m), smul_smul, smul_smul]
-  congr 1
-  push_cast
-  ring
 theorem p0_gi {σ : Au l} (hσ : IsIsometryFixingField k σ) (x : S.Z) : S.V.g σ⁻¹ (S.V.g σ x) = x := by
   obtain ⟨hρ0, hρ1, -, hlC, -, -⟩ := heightTwoPeriodRing_norm_bounds P
   have hσ' : IsIsometryFixingField k σ⁻¹ := galoisSubgroup_inv_mem hσ

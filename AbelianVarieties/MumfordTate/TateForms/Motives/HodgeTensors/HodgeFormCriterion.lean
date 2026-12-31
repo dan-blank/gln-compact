@@ -41,31 +41,6 @@ theorem lmC9_ev_map {S T J : Type} [CommRing S] [CommRing T] [Fintype J] [Decida
     f (ev w v I) = ev (fun i => f (w i)) (v.map f) I := by
   simp [ev, map_sum, map_mul, map_prod, Matrix.map_apply]
 
-theorem formFixed_iff_ev {S : Type} [Field S] {k : ℕ} {R v : Matrix (Fin n) (Fin n) S}
-    {d : Fin n → S} (hv : v.det ≠ 0) (h : R * v = v * diagonal d) (u : S)
-    (w : (Fin (2 * k) → Fin n) → S) :
-    FormFixed R u w ↔ ∀ I, ev w v I ≠ 0 → ∏ s, d (I s) = u ^ k := by
-  have hL : ∀ I, ev (ev w R) v I = ev w v I * ∏ s, d (I s) := by
-    intro I; rw [lmC9_ev_mul, h, ← lmC9_ev_mul, lmC9_ev_diag]
-  have hR : ∀ I, ev (fun j => u ^ k * w j) v I = u ^ k * ev w v I := fun I =>
-    lmC9_ev_smul _ _ _ _
-  constructor
-  · intro hf I hI
-    have e : ev w R = fun j => u ^ k * w j := funext hf
-    have := hL I
-    rw [e, hR] at this
-    exact mul_left_cancel₀ hI (this.symm.trans (mul_comm _ _))
-  · intro hd j
-    have e : ev (ev w R) v = ev (fun j => u ^ k * w j) v := by
-      funext I; rw [hL, hR]
-      by_cases hI : ev w v I = 0
-      · simp [hI]
-      · rw [hd I hI, mul_comm]
-    have : ev (ev (ev w R) v) v⁻¹ j = ev (ev (fun j => u ^ k * w j) v) v⁻¹ j := by rw [e]
-    rw [lmC9_ev_mul (ev w R), lmC9_ev_mul (fun j => u ^ k * w j), Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hv),
-      lmC9_ev_one, lmC9_ev_one] at this
-    exact this
-
 theorem Eigen.conj {b : Fin n → Fin g → ℂ} {a α} (E : Eigen b a α) (τ : Qb ≃+* Qb) :
     ∃ π : Equiv.Perm (Fin n), (∀ i, τ (E.lam i) = E.lam (π i)) ∧
       ∀ (J : Type) [Fintype J] [DecidableEq J] (w : (J → Fin n) → ℚ) I,
@@ -146,93 +121,6 @@ theorem Eigen.conj {b : Fin n → Fin g → ℂ} {a α} (E : Eigen b a α) (τ :
     apply h0
     have : f (ev (fun i => (w i : Qb)) E.v I) = 0 := by rw [key, h1, mul_zero]
     exact (map_eq_zero f).1 this
-
-theorem lmC9_pow_conj {a b k : ℕ} (hab : a + b = 2 * k) :
-    (∀ z : ℂ, z ^ a * (starRingEnd ℂ z) ^ b = (Complex.normSq z : ℂ) ^ k) ↔ a = k := by
-  constructor
-  · intro h
-    by_contra hne
-    have hab' : ((a : ℝ) - b) ≠ 0 := by
-      intro h0; apply hne
-      have h2 : (a : ℝ) = b := by linarith
-      have h3 : a = b := by exact_mod_cast h2
-      omega
-    set x : ℝ := Real.pi / ((a : ℝ) - b) with hx
-    have h1 := h (Complex.exp (x * Complex.I))
-    rw [← Complex.exp_conj, ← Complex.exp_nat_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
-      at h1
-    have hn : Complex.normSq (Complex.exp (x * Complex.I)) = 1 := by
-      rw [Complex.normSq_eq_norm_sq, Complex.norm_exp_ofReal_mul_I]; norm_num
-    rw [hn] at h1
-    have h2 : (a : ℂ) * (x * Complex.I) + b * (starRingEnd ℂ (x * Complex.I))
-        = Real.pi * Complex.I := by
-      rw [map_mul, Complex.conj_ofReal, Complex.conj_I]
-      have h4 : x * ((a : ℝ) - b) = Real.pi := by rw [hx]; field_simp
-      have h5 : (x : ℂ) * ((a : ℂ) - b) = Real.pi := by exact_mod_cast h4
-      linear_combination Complex.I * h5
-    rw [h2, Complex.exp_pi_mul_I] at h1
-    norm_num at h1
-  · rintro rfl
-    have hb : b = a := by omega
-    subst hb
-    intro z
-    rw [← mul_pow, Complex.mul_conj]
-
-theorem Eigen.hodge_iff {b : Fin n → Fin g → ℂ} {a α} (E : Eigen b a α)
-    (ex : ∀ z, ∃ h, IsHodgeMatrix b z h) {k : ℕ} (w : (Fin (2 * k) → Fin n) → ℚ) :
-    w ∈ HodgeForms b k ↔ ∀ I, ev (fun i => (w i : Qb)) E.v I ≠ 0 →
-      (Finset.univ.filter fun s => I s ∈ E.Φ).card = k := by
-  classical
-  have hdet : (E.v.map ((↑) : Qb → ℂ)).det ≠ 0 := by
-    have h := RingHom.map_det (algebraMap Qb ℂ) E.v
-    rw [RingHom.mapMatrix_apply] at h
-    change _ = (E.v.map ((↑) : Qb → ℂ)).det at h
-    rw [← h]; exact (map_ne_zero _).2 E.det
-  have hev : ∀ I, ev (fun i => ((w i : ℚ) : ℂ)) (E.v.map ((↑) : Qb → ℂ)) I = 0 ↔
-      ev (fun i => ((w i : ℚ) : Qb)) E.v I = 0 := by
-    intro I
-    have h := lmC9_ev_map (algebraMap Qb ℂ) (fun i => ((w i : ℚ) : Qb)) E.v I
-    simp only [map_ratCast] at h
-    change _ = ev (fun i => ((w i : ℚ) : ℂ)) (E.v.map ((↑) : Qb → ℂ)) I at h
-    rw [← h]; exact map_eq_zero _
-  have e1 : ∀ z (h : Matrix (Fin n) (Fin n) ℝ),
-      FormFixed h (Complex.normSq z) (fun i => ((w i : ℚ) : ℝ)) ↔
-      FormFixed (h.map ((↑) : ℝ → ℂ)) (Complex.normSq z : ℂ) (fun i => ((w i : ℚ) : ℂ)) := by
-    intro z h
-    unfold FormFixed
-    refine forall_congr' fun j => ?_
-    rw [← Complex.ofReal_inj]
-    push_cast
-    simp only [Matrix.map_apply]
-  have hprod : ∀ (z : ℂ) (I : Fin (2 * k) → Fin n),
-      ∏ s, (fun i => if i ∈ E.Φ then z else (starRingEnd ℂ) z) (I s)
-        = z ^ (Finset.univ.filter fun s => I s ∈ E.Φ).card
-          * (starRingEnd ℂ z) ^ (Finset.univ.filter fun s => ¬ I s ∈ E.Φ).card := by
-    intro z I
-    simp only [Finset.prod_ite, Finset.prod_const]
-  have hcard : ∀ I : Fin (2 * k) → Fin n, (Finset.univ.filter fun s => I s ∈ E.Φ).card
-      + (Finset.univ.filter fun s => ¬ I s ∈ E.Φ).card = 2 * k := by
-    intro I
-    rw [Finset.card_filter_add_card_filter_not, Finset.card_univ, Fintype.card_fin]
-  have hz : ∀ z h, IsHodgeMatrix b z h →
-      (FormFixed h (Complex.normSq z) (fun i => ((w i : ℚ) : ℝ)) ↔
-        ∀ I, ev (fun i => ((w i : ℚ) : Qb)) E.v I ≠ 0 →
-          z ^ (Finset.univ.filter fun s => I s ∈ E.Φ).card
-            * (starRingEnd ℂ z) ^ (Finset.univ.filter fun s => ¬ I s ∈ E.Φ).card
-            = (Complex.normSq z : ℂ) ^ k) := by
-    intro z h hh
-    rw [e1, formFixed_iff_ev hdet (E.hodge z h hh)]
-    refine forall_congr' fun I => ?_
-    rw [hprod, Ne, Ne, hev]
-  simp only [HodgeForms, Set.mem_setOf_eq]
-  constructor
-  · intro hw I hI
-    refine (lmC9_pow_conj (hcard I)).1 fun z => ?_
-    obtain ⟨h, hh⟩ := ex z
-    exact (hz z h hh).1 (hw z h hh) I hI
-  · intro hw z h hh
-    refine (hz z h hh).2 fun I hI => ?_
-    exact (lmC9_pow_conj (hcard I)).2 (hw I hI) z
 
 theorem mem_of_mem_padicSpan {J : Type} [Fintype J] (l : ℕ) [Fact l.Prime]
     {W : Submodule ℚ (J → ℚ)} {w : J → ℚ} :

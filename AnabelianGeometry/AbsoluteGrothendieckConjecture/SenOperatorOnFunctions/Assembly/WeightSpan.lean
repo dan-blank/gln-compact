@@ -47,16 +47,6 @@ theorem top_s1_of (h1 : P1_Cut p) : SenOperatorBoundFirst p := by
   exact spanned_polynomial_differences p hS hF hG hL hQ H0 F ρ hC T hT V hV hVo j 2 _ (fun d hd => hd.1)
     (h1 H0 F ρ g n α β x hM hW c hc T hT V hV hVo j)
 
-theorem top_s2_of (h2 : P2_Cut p) : SenOperatorBoundSecond p := by
-  intro H0 F _ _ _ _ _ _ ρ g n α β x hM hW c hc V hV hVo j
-  have hC := senOnFunctions_setting_holds p H0 F ρ g n α β x hM hW c hc
-  obtain ⟨T, hT⟩ := hE hM.1.1 F (ac p ρ)
-  have e : {f | IsJetFunctional p V j f ∧ KillsWeightOneIdealSq p ρ V f} = BidegreeFunctionals p ρ V (TotalAndWeightOneDegreeBelow j 2) :=
-    Set.ext fun f => (hY H0 F ρ hC V hV hVo j f).2.2
-  rw [e]
-  exact spanned_polynomial_differences p hS hF hG hL hQ H0 F ρ hC T hT V hV hVo j 3 _ (fun d hd => hd.1)
-    (h2 H0 F ρ g n α β x hM hW c hc T hT V hV hVo j)
-
 theorem top_good_of (h3 : P3_Cut p) : GoodnessStatement p := by
   intro H0 F _ _ _ _ _ _ ρ g n α β x hM hW c hc V hV hVo j
   have hC := senOnFunctions_setting_holds p H0 F ρ g n α β x hM hW c hc

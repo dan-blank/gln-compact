@@ -19,15 +19,6 @@ theorem aevalAeval_eq_eval_map_aeval (u y : F) (p : K[X][X]) :
     rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, aevalAeval_C, aevalAeval_Y]
     simp
 
-theorem aevalAeval_mem_adjoin_pair (u y : F) (p : K[X][X]) : aevalAeval u y p ∈ K⟮u, y⟯ := by
-  have hu : K⟮u⟯ ≤ K⟮u, y⟯ := IntermediateField.adjoin.mono _ _ _ (by simp)
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
-  | monomial n c =>
-    rw [← C_mul_X_pow_eq_monomial, map_mul, map_pow, aevalAeval_C, aevalAeval_Y]
-    exact mul_mem (hu ((IntermediateField.mem_adjoin_simple_iff _ _).2 ⟨c, 1, by simp⟩))
-      (pow_mem (IntermediateField.subset_adjoin _ _ (by simp)) n)
-
 theorem exists_mul_aevalAeval_eq_of_mem_adjoin_pair {u y f : F} (hf : f ∈ K⟮u, y⟯) :
     ∃ p q : K[X][X], aevalAeval u y q ≠ 0 ∧ f * aevalAeval u y q = aevalAeval u y p := by
   have h : Algebra.adjoin K {u, y} ≤ (aevalAeval u y : K[X][X] →ₐ[K] F).range := Algebra.adjoin_le (by

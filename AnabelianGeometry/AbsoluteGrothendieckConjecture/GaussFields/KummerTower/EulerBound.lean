@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.KummerTower.FiniteLevelStatement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.DiscriminantBounds.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.DiscriminantBounds.MinimalPolynomialBound
 
 open Polynomial
 
@@ -291,10 +291,6 @@ theorem EulerTower_at_thm [IsUltrametricDist CC] [CompleteSpace CC]
       simp only [Finset.mem_range] at hj; simp [hj]), Finset.sum_range]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp [j.isLt]
-
-theorem EulerTower_thm : eulerExpansionTower.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact EulerTower_at_thm S
 
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 

@@ -51,10 +51,6 @@ def padicComplexPreTiltData : PreTiltData p (TiltField p) where
   eps_act σ n a ha := (smul_tiltIntegers_to_tiltField σ _).trans (by rw [tiltIntegersEpsilon_act p σ n a ha, map_pow])
   norm_eps_sub_one := norm_tiltIntegersEpsilon_sub_one p
 
-theorem preTiltDataExists_holds : PreTiltDataExists p :=
-  ⟨TiltField p, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, ⟨padicComplexPreTiltData p⟩⟩
-
 end
 
 end AbsoluteGrothendieck.SenDataFromTilt.T1

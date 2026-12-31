@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Statement
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Lemmas.Part25
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part23.Reduction.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part03.Lemmas.Part05
 
 noncomputable section
 namespace ProPGrothendieck.MonodromyTensorLemmas.E

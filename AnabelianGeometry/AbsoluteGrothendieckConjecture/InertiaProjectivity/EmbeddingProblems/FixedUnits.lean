@@ -21,9 +21,6 @@ def fixedUnitsSubgroup (N : Subgroup (padicInertiaSubgroup p)) : Subgroup (Padic
 
 variable {p}
 
-theorem cen_mem_A {N : Subgroup (padicInertiaSubgroup p)} {u : (PadicAlgebraicClosure p)ˣ} :
-    u ∈ fixedUnitsSubgroup p N ↔ (u : PadicAlgebraicClosure p) ∈ InertiaFixedElements₂ p N := Iff.rfl
-
 abbrev kerInAmbient {H : Subgroup (padicInertiaSubgroup p)} {Γ : Type} [Group Γ] (ρ : H →* Γ) :
     Subgroup (padicInertiaSubgroup p) := ρ.ker.map H.subtype
 
@@ -44,10 +41,6 @@ theorem mem_fixedField_kerInAmbient_iff {H : Subgroup (padicInertiaSubgroup p)} 
 theorem cen_mul_apply {H : Subgroup (padicInertiaSubgroup p)} (g h : H) (x : PadicAlgebraicClosure p) :
     (((g * h : H) : padicInertiaSubgroup p) : padicAbsGaloisGroup p) x =
       ((g : padicInertiaSubgroup p) : padicAbsGaloisGroup p) (((h : padicInertiaSubgroup p) : padicAbsGaloisGroup p) x) := rfl
-
-theorem cen_inv_apply {H : Subgroup (padicInertiaSubgroup p)} (g : H) (x : PadicAlgebraicClosure p) :
-    (((g⁻¹ : H) : padicInertiaSubgroup p) : padicAbsGaloisGroup p) (((g : padicInertiaSubgroup p) : padicAbsGaloisGroup p) x) = x := by
-  rw [← cen_mul_apply, inv_mul_cancel]; rfl
 
 theorem fixedField_kerInAmbient_stable {H : Subgroup (padicInertiaSubgroup p)} {Γ : Type} [Group Γ] (ρ : H →* Γ)
     (h : H) {x : PadicAlgebraicClosure p} (hx : x ∈ InertiaFixedElements₂ p (kerInAmbient ρ)) :

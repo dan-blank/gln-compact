@@ -32,27 +32,5 @@ theorem twoVertex_nodalShape_valid : (in_sh 1 in_v2).IsStableConnectedWithLeg :=
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem in_one (hEx : ProPNodalDatumRealised p) (hV : MarkedGraphOfGroups.GraphVertexProperties p) (hG : CurveSurfaceGroup.CurveGroupExists p) (hp : p ≠ 2)
-    (Γ : Subgroup (padicAbsGaloisGroup p)) (hΓ : IsOpen (Γ : Set (padicAbsGaloisGroup p))) {n r g : ℕ} (vx : GraphFlag 1 n → Fin (r + 1))
-    (hS : (in_sh r vx).IsStableConnectedWithLeg) (hg : g + r = 1) :
-    ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
-      (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (π : E →* Γ) (α β : Fin g → π.ker) (x : Fin n → π.ker),
-      Hyp p π α β x ∧ ¬ ClosedSurfaceGroups.NoStableNoncuspidalClassInExtension p π x := by
-  obtain ⟨ε, hε⟩ := (hG (Qb p) (RatFunc (Qb p)) (AlgebraicClosure (RatFunc (Qb p))) ∅).1
-  obtain ⟨δ, hδ, -⟩ := in_dat p Γ 1 n (in_sh r vx) (fun _ => 1) (fun _ _ => 0) (fun _ => rfl)
-    fun _ => ⟨continuous_const, fun _ _ => by rw [mul_zero, add_zero]⟩
-  obtain ⟨E, i1, i2, i3, i4, i5, i6, π, g', α, β, x, A, -, h1, h2, h3, -⟩ := hEx hp Γ 1 n _ δ ε hΓ hS hδ hε
-  have h4 : (∑ _v : Fin (r + 1), 0) + 1 = g' + r := h2.2.2.2.1
-  rw [Finset.sum_const_zero] at h4
-  obtain rfl : g' = g := by omega
-  exact ⟨E, i1, i2, i3, i4, i5, i6, π, α, β, x, h1, fun h =>
-    one_ne_zero ((hV hp Γ E π g' n α β x 1 A.gr ε h1 h2 h3 hε).2.2.2.2.2.1 h)⟩
-
-theorem in_node (hEx : ProPNodalDatumRealised p) (hV : MarkedGraphOfGroups.GraphVertexProperties p) (hG : CurveSurfaceGroup.CurveGroupExists p) : NodalInstance p := by
-  intro hp Γ g n hΓ h
-  obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := h
-  · exact in_one p hEx hV hG hp Γ hΓ in_v1 oneVertex_nodalShape_valid rfl
-  · exact in_one p hEx hV hG hp Γ hΓ in_v2 twoVertex_nodalShape_valid rfl
-
 end
 end AbsoluteGrothendieck.NodalDataConverse.In

@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Reduction.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part32
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.SectionOne.Part21
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.Lemmas
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.PairingFamilies.FormValues
 
@@ -8,37 +8,6 @@ namespace ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace
 open Filter Topology Multiplicative AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂ AbsoluteGrothendieck.MarkedGraphOfGroups ProPGrothendieck.CuspidalExtension ProPGrothendieck.SO ProPGrothendieck.SO.M ProPGrothendieck.SO.C ProPGrothendieck.SO.U ProPGrothendieck.SO.FiniteOrbits₃
 open ProPGrothendieck.MeasureValuedCocycles (Pf cy)
 open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
-theorem nf_of (sh : ShrinkingClaim) (pu : NoWeightTwoQuotient) (s1 : FiniteOrbits₃.S1) (gf : FiniteOrbits₃.GraphOfOrthogonalFamily) (ch : ∀ (p : ℕ) [Fact p.Prime] (K Ω : Type) [Field K] [NumberField K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω], p ≠ 2 → ∃ s, ¬ IsOfFinOrder (cy p K Ω s)) : CurveAtEachPlace.NoFiniteOrbit := by
-  intro p _ Y _ _ _ _ _ K Ω E _ _ _ _ _ _ _ _ X ι α ea eb hα lx _ z fo
-  by_contra z1
-  have : Pf Y.Q := {}
-  have c : Continuous fun z : E × Y.Q => α z.1 z.2 := (X.j.continuous.isClosedEmbedding X.inj).isInducing.continuous_iff.2 
-    (((continuous_fst.mul (X.j.continuous.comp continuous_snd)).mul continuous_fst.inv).congr fun z => (hα _ _).symm)
-  have i : MulAut.conj.range ≤ α.range := by rintro _ ⟨q, rfl⟩; exact ⟨X.j q, MulEquiv.ext fun y => X.inj (by simp [hα])⟩
-  have hm : ∀ e, HasMultiplier₂ (α e) (cy p K Ω (X.π e)) := fun e => ⟨c.comp (Continuous.prodMk_right e), fun l m a b => by
-    rw [← ea, ← eb]; exact (X.mark e _ (hα e)).2 ⟨l, a⟩ ⟨m, b⟩ (·.elim0) (·.elim0)⟩
-  obtain h | h := s1 p Y E α c i
-  · obtain ⟨s, hs⟩ := ch p K Ω Y.odd
-    obtain ⟨e, rfl⟩ := X.surj s
-    obtain ⟨n, t, n0⟩ := (((mapClusterPt_one_atTop_pow e).frequently h).and_eventually (eventually_gt_atTop 0)).exists
-    obtain ⟨l, l', cl, cl', o⟩ := ProPGrothendieck.FinitelyGeneratedFields.et_ex_one (p := p) Y.sf
-    exact hs (isOfFinOrder_iff_pow_eq_one.2 ⟨n, n0, Units.ext (by simpa [o] using ((hm _).2 l l' cl cl').symm.trans (t.2 l l' cl cl'))⟩)
-  obtain ⟨k, G, k0, -, -, -, g2, g3⟩ := gf p Y {z} ⟨z, rfl⟩ (Ne.symm z1) (by rintro _ rfl _ rfl; exact h _ _ fo fo)
-  replace g3 := g3 E α c i fun j => let ⟨m, a, u, f, w⟩ := g2 j; (eventually_conjCyc_of_finiteOrbit c m (by simpa [show a = z from u] using z1) w ((finiteOrbit_conj_iff c i f).2 (u ▸ fo))).mono fun e ⟨q, o⟩ => ⟨q, o.le (self_mem_cyc₆ _)⟩
-  obtain ⟨-, ε, cε, e1, -⟩ := exists_padicPower (proP_surfaceGroup Y) (G.c ⟨0, k0⟩) 1
-  obtain ⟨g, n⟩ := exists_not_commute_conj (g2 ⟨0, k0⟩).1.1
-  obtain ⟨V, oV, aV, -, l, l', h1, h2, n⟩ := exists_open_subgroup_independent_forms_of_not_commute n
-  obtain ⟨l, h1, n⟩ : ∃ l : Y.Q → ℤ_[p], IsZeroExtendedHom V l ∧ l (G.c ⟨0, k0⟩) ≠ 0 := by_contra fun q => n (by simp only [not_exists, not_and, not_not] at q; rw [q l h1, q l' h2, zero_mul, mul_zero])
-  refine n (Subtype.ext ((algebraMap ℚ_[p] ℂ_[p]).injective ((hc_apply_eq_zero_of_conj_eq sh pu X Y.odd lx ⟨ε, cε⟩ ⟨V, oV⟩ ⟨_, aV⟩ e1.symm (g3.mono fun e t => ?_) (fun y => algebraMap ℚ_[p] ℂ_[p] (l y))
-    ⟨(continuous_algebraMap _ _).comp (continuous_subtype_val.comp (h1.1.comp continuous_subtype_val)), fun x y => by simp [h1.2.2 _ x.2 _ y.2], ?_⟩).trans (map_zero _).symm)))
-  · obtain ⟨I, r, f, -, q⟩ := t _ (hm e)
-    obtain ⟨d, -, q⟩ := q (.inl (⟨0, k0⟩, true))
-    rw [r] at q
-    obtain ⟨g, q⟩ : ∃ g, g⁻¹ * α e (G.c ⟨0, k0⟩) * g = ε (ofAdd (cy p K Ω (X.π e) : ℤ_[p])) := ⟨_, padicPower_unique q ⟨ε, cε, e1, rfl⟩⟩
-    exact ⟨g, (hα e _).symm.trans (congrArg _ (by simp [show (⟨ε, cε⟩ : _ →ₜ* _) _ = _ from q.symm, mul_assoc]))⟩
-  rintro x ⟨_, rfl | ⟨j, -⟩, m⟩
-  · simpa [show x.1 = 1 from m] using h1.2.2 1 V.one_mem 1 V.one_mem
-  exact j.elim0
 theorem ne_of (uv : IR.UV) (fn : VirtuallySolubleAction.FiniteOrbitOfAllLayers) (ls : MembersOnDeepLayers) (la : LA) (k4 : K4) (nf : CurveAtEachPlace.NoFiniteOrbit) : CurveAtEachPlace.NoEdge₂ := by
   intro p _ Y k G k0 gd rg K Ω E _ _ _ _ _ _ _ _ X ι α ea eb hα lx lc
   have c : Continuous fun z : E × Y.Q => α z.1 z.2 := (X.j.continuous.isClosedEmbedding X.inj).isInducing.continuous_iff.2 

@@ -53,10 +53,6 @@ def integersRestrictAut {N : Type*} [Field N] (v : AddValuation N (WithTop ℝ))
     rw [hσ]
     exact hz)
 
-theorem integersRestrictAut_coe {N : Type*} [Field N] (v : AddValuation N (WithTop ℝ)) (K : Subfield N)
-    (hσ : ∀ σ : N ≃ₐ[K] N, ∀ z, v (σ z) = v z) (σ : N ≃ₐ[K] N) (z : nonnegValueSubring v) :
-    (integersRestrictAut v K hσ σ z : N) = σ z := rfl
-
 noncomputable def residueFieldInducedAut {N : Type*} [Field N] (v : AddValuation N (WithTop ℝ))
     (K : Subfield N) (hσ : ∀ σ : N ≃ₐ[K] N, ∀ z, v (σ z) = v z) (σ : N ≃ₐ[K] N) :
     addValuationResidueField v →+* addValuationResidueField v :=

@@ -102,9 +102,6 @@ def settingWithGenerator (S : gaussFieldSetting p CC) (hS : S.x ∈ S.FF0) (x' :
       · rw [Set.mem_singleton_iff.1 hz]
         exact Subfield.subset_closure (Or.inl hS) }
 
-theorem settingWithGenerator_x (S : gaussFieldSetting p CC) (hS : S.x ∈ S.FF0) (x' : CC) (hx : isAlgebraicOverSubfield S.FF0 x')
-    (h1 : ‖x'‖ ≤ 1) : (settingWithGenerator S hS x' hx h1).x = x' := rfl
-
 end AbsoluteGrothendieck.GaussFieldAbelConverse.ArithmeticForms₂
 
 end

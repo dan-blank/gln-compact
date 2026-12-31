@@ -11,8 +11,6 @@ variable {H F Γ : Type} [Group H] [Group F] [Group Γ] (ρ : H →* MulAut F) (
 
 theorem am_ext' {a b : galoisSemidirect ρ} (h1 : galoisSemidirectLeft ρ a = galoisSemidirectLeft ρ b) (h2 : galoisSemidirectRight ρ a = galoisSemidirectRight ρ b) : a = b :=
   (galoisSemidirectEquivProd ρ).injective (Prod.ext h1 h2)
-theorem am_sl_inv (a : galoisSemidirect ρ) : galoisSemidirectLeft ρ a⁻¹ = ρ (galoisSemidirectRight ρ a)⁻¹ (galoisSemidirectLeft ρ a)⁻¹ := rfl
-
 def am_n (hc : ∀ (h : σ.ker) (f : F), ρ h f = c h * f * (c h)⁻¹) : σ.ker →* galoisSemidirect ρ :=
   MonoidHom.mk' (fun h => semidirectMk ρ (c h)⁻¹ h) fun a b => am_ext' ρ (by
     change (c (a * b))⁻¹ = (c a)⁻¹ * ρ a (c b)⁻¹

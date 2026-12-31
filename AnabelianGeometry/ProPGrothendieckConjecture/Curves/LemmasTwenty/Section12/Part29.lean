@@ -16,6 +16,4 @@ theorem mx_holds₂ : LocalPoleRemovalLemma := localPoleRemovalLemma_of pt_holds
 theorem localDiscEquivariance_holds : LocalDiscEquivariance := eq_of pt_holds localKummerRootsExist_holds
 theorem hz_holds₂ : LocalZerosMoveWithClass := localZerosMoveWithClass_of pt_holds discConsequence_sh mx_holds₂ localKummerRootsExist_holds
 theorem discConsequence_n7 : N7 := n7_of pt_holds discConsequence_sh mx_holds₂ localKummerRootsExist_holds localDiscEquivariance_holds
-theorem di_holds₂ : LocalDiscAuxiliaryLemma := localDiscAuxiliaryLemma_of pt_holds discConsequence_sh mx_holds₂ localKummerRootsExist_holds localDiscEquivariance_holds hz_holds₂ discConsequence_n7
-theorem local_disc_lemmas_hold : AllLocalLayersSmooth ∧ LocalKummerFormExists ∧ LocalDiscPointsLemma ∧ LocalSheetsOfOneRadius ∧ LocalPoleRemovalLemma ∧ LocalKummerRootsExist ∧ LocalDiscEquivariance ∧ LocalZerosMoveWithClass ∧ N7 ∧ LocalDiscAuxiliaryLemma := ⟨allLocalLayersSmooth_holds, localKummerFormExists_holds, pt_holds, discConsequence_sh, mx_holds₂, localKummerRootsExist_holds, localDiscEquivariance_holds, hz_holds₂, discConsequence_n7, di_holds₂⟩
 end ProPGrothendieck.CurveTowers.T.L

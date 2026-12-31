@@ -16,10 +16,6 @@ theorem faithful_of (TP : PreTiltData p Cb) (hp2 : p ≠ 2) (hCh : existsPrimeIn
     (hP0 : hasSharpApproxModP TP (cyclotomicCharKer p)) : isFaithfulTiltAction TP :=
   faithful_of_cyclic_chain TP hp2 hCh (kummerIndexApprox_holds TP) (artinSchreierIndexApprox_holds TP) hP0
 
-def tiltDataOfChain (TP : PreTiltData p Cb) (hp2 : p ≠ 2) (hCh : existsPrimeIndexChain p)
-    (hP0 : hasSharpApproxModP TP (cyclotomicCharKer p)) : CyclotomicTiltData p Cb :=
-  tiltDataOfFaithful TP (faithful_of TP hp2 hCh hP0)
-
 theorem faithful_of_solv (TP : PreTiltData p Cb) (hp2 : p ≠ 2) (hS : existsSolvableQuotient p)
     (hP0 : hasSharpApproxModP TP (cyclotomicCharKer p)) : isFaithfulTiltAction TP :=
   faithful_of TP hp2 (chainC_of_solv hS) hP0

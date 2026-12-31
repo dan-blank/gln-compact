@@ -159,23 +159,8 @@ def rankOneLeafData (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData
   leafDataOfLaws (rankOneBase P) 0 (rankOneBase_T0 P) (formalActionOnIntegral P) (formalActionOnIntegral_actionLaws P) (baseTaylorMap P)
     (baseTaylorMap_taylorMapLaws P) K.toG
 
-theorem rankOneLeafData_r (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).r = levelRadius p := rfl
-
-theorem rankOneLeafData_actR (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).actR = formalActionOnIntegral P := rfl
-
-theorem rankOneLeafData_De_eq_baseTaylorMap (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).De = baseTaylorMap P := rfl
-
-theorem rankOneLeafData_n0 (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).n0 = 0 := rfl
-
 theorem rankOneLeafData_pp_eq_multiplicativePSeries (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
     (rankOneLeafData P K).pp = multiplicativePSeries (rankOneBase P) := rfl
-
-theorem rankOneLeafData_actA (P : discreteValuedGaloisData p Cp G) (K : rankOneKummerData P) :
-    (rankOneLeafData P K).actA = ainfAction (rankOneBase P) := rfl
 
 end
 

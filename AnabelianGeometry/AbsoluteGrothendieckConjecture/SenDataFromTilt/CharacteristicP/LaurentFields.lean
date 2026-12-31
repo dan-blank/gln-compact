@@ -112,18 +112,7 @@ theorem em_k_fix (TD : CyclotomicTiltData p Cb) (σ : baseGaloisGroup p) {x : Cb
     rw [sub_self, norm_zero]; positivity
   exact smul_teichmuller_lift_eq (toPreTiltData TD) (em_rootT hN hpN hc) hx hsw σ
 
-theorem em_k (TD : CyclotomicTiltData p Cb) : tiltTeichmullerFieldProps p TD :=
-  ⟨em_zero_mem, em_one_mem, fun _ hx _ hy => em_k_ops hx hy,
-    fun _ hx h0 => em_k_norm hx h0, fun σ _ hx => em_k_fix TD σ hx⟩
-
 variable (TD : CyclotomicTiltData p Cb)
-
-theorem em_eps_ne (n : ℕ) : TD.eps n ≠ 0 := by
-  intro h
-  have := preTiltData_norm_eps (toPreTiltData TD) n
-  change ‖TD.eps n‖ = 1 at this
-  rw [h, norm_zero] at this
-  exact zero_ne_one this
 
 theorem tiltUniformizer_succ_pow_prime (m : ℕ) : normFieldUniformizer p TD (m + 1) ^ p = normFieldUniformizer p TD m := by
   unfold normFieldUniformizer; rw [sub_pow_char, one_pow, TD.eps_pow]
@@ -329,8 +318,6 @@ def uniformizerLaurentSubring : Subring Cb where
   add_mem' := isUniformizerLaurentPoly_add
   zero_mem' := isUniformizerLaurentPoly_zero
   neg_mem' := isUniformizerLaurentPoly_neg
-
-theorem em_mem_Lsub {y : Cb} : y ∈ uniformizerLaurentSubring TD m ↔ isUniformizerLaurentPoly TD m y := Iff.rfl
 
 variable (TD m) in
 theorem em_Em_eq :

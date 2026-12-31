@@ -6,36 +6,6 @@ noncomputable section
 namespace MumfordTateTateForms.LG.LevelRing
 open E
 
-theorem jacRow_of : JacRow := by
-  intro K B _ _ _ _ _ _ r δ h1 h2 h3
-  classical
-  obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 ‹Algebra.FiniteType K B›
-  rw [aeval_unique f] at hf
-  generalize f ∘ X = u at hf
-  have vt : ∀ D : Derivation K B B, IsVerticalDerivation K D.toLinearMap.toAddMonoidHom := fun D => ⟨fun x y => D.leibniz x y, D.map_algebraMap⟩
-  let d : Fin r → B →+ B := fun k => (δ k).toLinearMap.toAddMonoidHom
-  have hd : ∀ k, IsVerticalDerivation K (d k) := fun k => vt _
-  have s1 : S1 (fun k j => d k (u j)) 1 := by
-    have : Submodule.span B (Set.range fun x i => δ i x) ≤ Submodule.span B (Set.range fun j k => d k (u j)) := by
-      refine Submodule.span_le.2 ?_
-      rintro _ ⟨x, rfl⟩
-      obtain ⟨p, rfl⟩ := hf x
-      exact (Submodule.mem_span_range_iff_exists_fun _).2 ⟨gr u p, funext fun k => (Finset.sum_apply _ _ _).trans ((hd k).gr p)⟩
-    choose b hb using fun l => (Submodule.mem_span_range_iff_exists_fun _).1 (this (x := Pi.single l 1) (h3 ▸ Submodule.mem_top))
-    exact ⟨b, fun k l => ((Finset.sum_apply _ _ _).symm.trans (congrFun (hb l) k)).trans (Pi.single_apply _ _ _)⟩
-  have hD : GeneratorDependenceCondition K u r := fun x a => by
-    have := a.cardinalMk_le_trdeg
-    rw [h1, Cardinal.mk_fintype, Fintype.card_option, Fintype.card_fin, Nat.cast_le] at this
-    omega
-  have s2 : S2 K u (fun k j => d k (u j)) 1 := (Ideal.eq_top_iff_one _).1
-    ((h2 _ fun k _ a => J2_st hf hd (hd k).hz a).resolve_left (J2_ne hf hd hD one_ne_zero s1))
-  have s3 : S3 (L := K) u 1 := J3_mem hf (((h2 _ fun k _ a => J3_st hf (hd k).hz a).resolve_left J3_ne) ▸ Submodule.mem_top)
-  refine ⟨smooth_of hf hd s1 s2 s3, eq_top_iff.2 fun D _ => ?_⟩
-  obtain ⟨b, hb⟩ := s1
-  obtain ⟨a, ha⟩ := om hf hd b hb s2 (RingHom.id B) _ (vt D).1 (vt D).2
-  refine (Submodule.mem_span_range_iff_exists_fun _).2 ⟨a, Derivation.ext fun x => Eq.trans ?_ (ha x).symm⟩
-  exact (congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := K) (A := B) (M := B)) _ _) x).trans (Finset.sum_apply _ _ _)
-
 namespace E
 variable {A κ : Type} [CommRing A] [Fintype κ] {n g : ℕ} {X : Dat A n g κ}
 

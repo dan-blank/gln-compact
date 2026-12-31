@@ -66,43 +66,4 @@ theorem exists_conj_valuationSubring_of_eq_on_fixedField [T2Space Q] (N : OpenSu
   obtain ⟨d, hd, e⟩ := exists_mem_closed_subgroup_eq_of_fixes T.lin.2 N.toSubgroup N.isClosed γ fun z hz => hc z ((tower_mem_fixedField_iff T _ z).2 hz)
   exact ⟨d, hd, fun z => by rw [e]; exact hγ z⟩
 
-theorem decomposition_trivial_of_same_restriction {O O' : Place k T.KK} (e : O.1.comap ((fx k T.af ⊤).val : fx k T.af ⊤ →+* T.KK) = O'.1.comap ((fx k T.af ⊤).val : fx k T.af ⊤ →+* T.KK))
-    (ur : ∀ d, (∀ a, T.af d a ∈ O.1 ↔ a ∈ O.1) → d = 1) (d : Q) (h : ∀ a, T.af d a ∈ O'.1 ↔ a ∈ O'.1) : d = 1 := by
-  obtain ⟨f, hf⟩ := ((ProfiniteSurfaceGroupLocal.CompactGroupGalois.compact_group_place_orbits k _ Q T.KK _ _ T.lin (base_level_is_fixed_field T)).2.2 O O').1 e
-  have := ur (f⁻¹ * d * f) fun a => by
-    rw [hf, hf a, ← RingAut.mul_apply, ← map_mul, ← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul, map_mul, RingAut.mul_apply, h]
-  rwa [mul_assoc, inv_mul_eq_one, right_eq_mul] at this
-
-theorem k0_one (N : Subgroup Q) (hN : IsOpen (N : Set Q)) (V' : Place k (fx k T.af N))
-    (V : Place k (fx k T.af ⊤)) (t : fx k T.af ⊤) (h : V'.1.comap (inclusion (tower_fixedField_top_le T N) : _ →+* fx k T.af N) = V.1)
-    (ht : IsUnif V t) (O : Place k T.KK) (hO : O.1.comap ((fx k T.af ⊤).val : _ →+* T.KK) = V.1) (ur : ∀ d, (∀ a, T.af d a ∈ O.1 ↔ a ∈ O.1) → d = 1) :
-    FunctionFieldAdelesRiemannRoch.ord V' (inclusion (tower_fixedField_top_le T N) t) = 1 ∧ IsUnif V' (inclusion (tower_fixedField_top_le T N) t) := by
-  classical
-  let _ : Algebra (fx k T.af ⊤) (fx k T.af N) := (inclusion (tower_fixedField_top_le T N)).toRingHom.toAlgebra
-  have : IsScalarTower k (fx k T.af ⊤) (fx k T.af N) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : FiniteDimensional (fx k T.af ⊤) (fx k T.af N) := (tower_finrank_level_eq_index T N hN).1
-  have hd : Module.finrank (fx k T.af ⊤) (fx k T.af N) = N.index := (tower_finrank_level_eq_index T N hN).2
-  obtain ⟨g, hT⟩ := T.curveCondition
-  obtain ⟨m, _, _, _, -⟩ := exists_genus_of_finite_extension (L := fx k T.af N) hT
-  obtain ⟨_, _, _, -⟩ := hT
-  obtain ⟨h1, h2, h3⟩ := (FunctionFieldAdelesRiemannRoch.fundamentalEquality_holds k (fx k T.af ⊤) (fx k T.af N)).2 V t ht
-  have hc := ProfiniteSurfaceGroupLocal.RiemannHurwitz₂.index_le_ncard_places_over ProfiniteSurfaceGroupLocal.CompactGroupGalois.compact_group_place_orbits (fx k T.af ⊤).val (fx k T.af N).val (inclusion (tower_fixedField_top_le T N)) T.lin (base_level_is_fixed_field T) N ⊥ hN
-    (level_is_fixed_field_of_subgroup T N) (fun _ => rfl) inferInstance bot_le V (fun O' e f hf => decomposition_trivial_of_same_restriction T (hO.trans e.symm) ur f fun a => (hf a).symm) h1
-  rw [finsum_mem_eq_finite_toFinset_sum _ h1] at h3
-  have h4 := ProfiniteSurfaceGroupLocal.RiemannHurwitz₂.eq_one_of_sum_eq_of_le_card h1.toFinset _ _ (fun a ha => h2 a (h1.mem_toFinset.1 ha)) h3
-    (by rw [hd, ← Set.ncard_eq_toFinset_card _ h1]; exact hc) V' (h1.mem_toFinset.2 h)
-  exact ⟨h4, FunctionFieldAdelesRiemannRoch.isUnif_of_ord V' h4⟩
-
-theorem k0_unif (O : Place k T.KK) (ur : ∀ d, (∀ a, T.af d a ∈ O.1 ↔ a ∈ O.1) → d = 1) (V : Place k (fx k T.af ⊤)) (t : fx k T.af ⊤)
-    (h : O.1.comap ((fx k T.af ⊤).val : _ →+* T.KK) = V.1) (ht : IsUnif V t) : IsUnif O t.1 := by
-  refine ⟨fun h0 => ht.1 (ZeroMemClass.coe_eq_zero.1 h0), (place_valuation_lt_one_iff_of_comap_eq₂ h t).2 ht.2.1, fun z hz => ?_⟩
-  obtain ⟨N, hN0⟩ : ∃ N : Subgroup Q, ∀ d, d ∈ N ↔ T.af d z = z :=
-    ⟨(MulAction.stabilizer (RingAut T.KK) z).comap T.af, fun d => by
-      rw [Subgroup.mem_comap, MulAction.mem_stabilizer_iff, RingAut.smul_def]⟩
-  have hN : IsOpen (N : Set Q) := by
-    rw [show (N : Set Q) = {d | T.af d z = z} from Set.ext hN0]
-    exact T.lin.2 z
-  have hz' : z ∈ fx k T.af N := (tower_mem_fixedField_iff T N z).2 fun d hd => (hN0 d).1 hd
-  obtain ⟨V', hV'⟩ := (level_places_extend_and_restrict T N hN).2 O
-  exact valuation_le_uniformizer_of_lt_one (tower_fixedField_top_le T N) hV' (k0_one T N hN V' V t (place_comap_inclusion_eq _ h hV') ht O h ur).2 hz' hz
 end ProPGrothendieck.CurveTowers.A.P

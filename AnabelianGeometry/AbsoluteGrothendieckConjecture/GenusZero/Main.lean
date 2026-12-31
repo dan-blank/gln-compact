@@ -100,7 +100,5 @@ theorem towerOfLevels_hypotheses_hold : W77.In p :=
       obtain ⟨L, x0, F, hL, D, h1, h2, -, h3⟩ := h.finL h.towerFormsPoints_hypotheses_hold n G S hS
       exact ⟨L, x0, F, hL, D, h1, h2, h3⟩⟩
 
-theorem genusZeroLocalTheoremSplit_holds : GenusZeroLocalTheoremSplit p := h.top h.towerFormsPoints_hypotheses_hold (h.tow h.towerOfLevels_hypotheses_hold) h.e83 h.e91 h.e92 h.red
-
 end Parts
 end AbsoluteGrothendieck.L0

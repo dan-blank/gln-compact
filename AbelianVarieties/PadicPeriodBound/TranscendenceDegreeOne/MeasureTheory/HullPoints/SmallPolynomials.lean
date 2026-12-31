@@ -46,10 +46,6 @@ theorem rename_eq_of_keeps (h : c.KeepsNames I g) (d : Dep c I R) : ∀ᶠ j in 
 theorem rename_eq_of_on_of_free (h : c.RenamingOnNames I g) (d : c.Fr I R) : ∀ᶠ j in c.UU, vm g R j = R j := let ⟨_, a, a'⟩ := fr_dep d; rename_eq_of_keeps (keeps_of_on_of_disjoint h (namesDisjoint_symm a')) a
 theorem dep_x (ξ : c.BoxesWithCopies σ) (n i) : Dep c (ξ.I i) (ξ.x V n i) := .of_forall fun j _ _ z => funext fun p => by
   simp only [BoxesWithCopies.x, iv, coord, z _ (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (Finset.mem_univ p)))]
-theorem namesDisjoint_of_ne_index (ξ : c.BoxesWithCopies σ) {i i'} (h : i ≠ i') : c.DisjointNames (ξ.I i) (ξ.I i') := .of_forall fun j => Finset.disjoint_left.2 fun a m m' => by
-  obtain ⟨p, -, rfl⟩ := Finset.mem_image.1 m
-  obtain ⟨p', -, e⟩ := Finset.mem_image.1 m'
-  exact h (congrArg Prod.fst ((ξ.e j).injective (congrArg Prod.snd e))).symm
 def sub (ξ : c.BoxesWithCopies σ) (f : ℕ ↪ ℕ) : c.BoxesWithCopies σ := ⟨ξ.m, fun j => (f.prodMap (.refl _)).trans (ξ.e j), ξ.ok⟩
 def odd : ℕ ↪ ℕ := ⟨fun i => 2 * i + 1, fun _ _ h => by simpa using h⟩
 theorem exists_with_prescribed_size (M : c.Nms V) (σ) [Fintype σ] (m : ℕ → ℕ) (h : ∀ᶠ j in c.UU, 2 ≤ m j) (I) : ∃ ξ : c.BoxesWithCopies σ, ξ.m = m ∧ ξ.Off I :=
@@ -132,7 +128,6 @@ theorem lo_x (b : Big c K) (ξ : c.BoxesWithCopies σ) {n : ℕ → ℤ} {C : �
 theorem fit_zero (N : c.PartialDegreeName V σ) : N.Fit (0 : Nam V σ') := ⟨.of_forall fun _ => ⟨∅, fun _ _ _ => rfl, by simp⟩, by
   convert lo_C (V := V) (σ := σ') (big N) 0 (z := 0) (.of_forall (by simp)) using 4
   exact (map_zero _).symm⟩
-theorem fit_add {N : c.PartialDegreeName V σ'} (h : N.Fit R) (h' : N.Fit R') : N.Fit (R + R') := ⟨fr_two h.1 h'.1 fun _ => (· + ·), lo_add (big N) h.2 h'.2⟩
 omit [Fintype V] [Fintype σ'] in
 theorem fr_ap {I} (h : c.Fr I R) (g : NameMap₂ V σ' σ) : c.Fr I (g.ap R) := fr_two h h fun j a _ => g j *ᵥ a
 end

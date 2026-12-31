@@ -27,8 +27,6 @@ def BoundedHolomorphicSubalgebra (W : Set ℂ) : Subalgebra ℂ (W →ᵇ E) whe
     refine (differentiableOn_const (c • (1 : E))).congr fun z hz => ?_
     simp [extendBounded_apply_of_mem W _ z hz]
 
-theorem mem_boundedHolomorphic_iff (W : Set ℂ) (φ : W →ᵇ E) : φ ∈ BoundedHolomorphicSubalgebra E W ↔ DifferentiableOn ℂ (ex W φ) W := Iff.rfl
-
 theorem isClosed_boundedHolomorphic [CompleteSpace E] (W : Set ℂ) (hW : IsOpen W) : IsClosed (BoundedHolomorphicSubalgebra E W : Set (W →ᵇ E)) := by
   refine isClosed_of_closure_subset fun φ hφ => ?_
   obtain ⟨x, hx, hl⟩ := mem_closure_iff_seq_limit.mp hφ

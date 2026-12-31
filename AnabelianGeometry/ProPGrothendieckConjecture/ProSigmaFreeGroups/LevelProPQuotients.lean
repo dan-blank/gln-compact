@@ -108,16 +108,4 @@ theorem aLV_holds_proSigmaFree : aLV := by
     show c u' = c s * c u * (c s)⁻¹
     rw [e, map_mul, map_mul, map_inv])
 
-theorem exists_free_level_proP_quotient (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (r : ℕ) (hr : 2 ≤ r) : ∃ (Q F : Type) (_ : Group Q) (_ : TopologicalSpace Q)
-    (_ : IsTopologicalGroup Q) (_ : CompactSpace Q) (_ : T2Space Q) (_ : TotallyDisconnectedSpace Q) (_ : Group F) (_ : TopologicalSpace F)
-    (_ : IsTopologicalGroup F) (_ : CompactSpace F) (_ : T2Space F) (_ : TotallyDisconnectedSpace F) (V : Subgroup Q) (q : V →* F),
-    IsFreeProSigmaOfRank p Set.univ Q r ∧ IsOpen (V : Set Q) ∧ V.Normal ∧ Up p V q := by
-  obtain ⟨_, E, _, _, _, _, _, _, π, α, β, x, -, hπ, -, h0, -⟩ := CurveGroupType.existsGraphMovingExtension_holds p hp2 0 (r + 1) (by omega) (by omega)
-  have : CompactSpace π.ker := isCompact_iff_compactSpace.1 (show IsClosed {x | π x = 1} from isClosed_eq hπ continuous_const).isCompact
-  have H := ProfiniteSurfaceGroupLocal.profiniteSurfaceGroupLocal_Fr _ 0 (r + 1) α β x (by omega) h0
-  rw [show 2 * 0 + (r + 1) - 1 = r by omega] at H
-  obtain ⟨e, he⟩ := H
-  obtain ⟨F, _, _, _, _, _, _, q, hq⟩ := (ProfiniteSurfaceGroupLocal.largest_proL_quotient_holds p π.ker ⊤ isOpen_univ).1
-  exact ⟨π.ker, F, _, _, inferInstance, inferInstance, inferInstance, inferInstance, _, _, inferInstance, inferInstance, inferInstance,
-    inferInstance, ⊤, q, ⟨hp2, trivial, ⟨e, hr, freeProP_univ_of_freeAll he⟩, fun _ _ _ _ => trivial⟩, isOpen_univ, inferInstance, hq⟩
 end ProPGrothendieck.ProSigmaFreeGroups

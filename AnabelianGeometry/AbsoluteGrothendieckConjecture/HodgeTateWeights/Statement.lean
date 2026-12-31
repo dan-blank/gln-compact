@@ -182,17 +182,5 @@ def CoreStatement₂ : Prop := ∀ (X : R.Ctx p) (A : R.Arith X) (C : Cv A),
 
 def CoreImpliesCurveStatement : Prop := CoreStatement₂ p → CurveSurfaceGroup.CoreStatement₂ p
 
-def LT_Cut : Prop := ∀ (X : R.Ctx p) (A : R.Arith X) (n : ℕ) (α β : Fin 0 → X.F) (x : Fin n → X.F)
-    (d : Fin n → Option (Qb p)) (π : RatFuncAbsGaloisGroup p →* X.F) (ε : ℕ → Qb p), 3 ≤ n → PuncturedLineInertia.IsLineW p A.ρ1 x d π ε →
-    MarkSys p α β x → ∃ (T : R.Pre A) (j : T.KK →ₐ[RatFunc (Qb p)] RatFuncAlgClosure p), T.E = ⊤ ∧
-      (∀ (γ : RatFuncAbsGaloisGroup p) (z : T.KK), j (T.a (π γ) z) = γ (j z)) ∧
-      ∀ z : RatFuncAlgClosure p, z ∈ Set.range j ↔ ∀ γ : RatFuncAbsGaloisGroup p, π γ = 1 → γ z = z
-def OpenSubgroupIsCurveGroup : Prop := ∀ (X : R.Ctx p) (A : R.Arith X) (n : ℕ) (α β : Fin 0 → X.F) (x : Fin n → X.F)
-    (d : Fin n → Option (Qb p)) (π : RatFuncAbsGaloisGroup p →* X.F) (ε : ℕ → Qb p) (T : R.Pre A)
-    (j : T.KK →ₐ[RatFunc (Qb p)] RatFuncAlgClosure p) (c0 c1 : Fin n) (V : Subgroup X.F), 3 ≤ n → PuncturedLineInertia.IsPi p x d π ε →
-    MarkSys p α β x → IsFreeProP p (⊤ : Subgroup X.F) → T.E = ⊤ → (∀ (γ : RatFuncAbsGaloisGroup p) (z : T.KK), j (T.a (π γ) z) = γ (j z)) →
-    (∀ z : RatFuncAlgClosure p, z ∈ Set.range j ↔ ∀ γ : RatFuncAbsGaloisGroup p, π γ = 1 → γ z = z) → d c1 = none → c0 ≠ c1 →
-    IsOpen (V : Set X.F) → (∀ t : X.F, t * x c0 * t⁻¹ ∈ V) → ∃ C : Cv A, C.V = V ∧ C.N * C.d + 1 = C.R
-
 end
 end AbsoluteGrothendieck.CurveHodgeTateWeights

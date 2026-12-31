@@ -8,8 +8,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem tsumMatrixMul_eq_rectMatrixMul {J : Type} (a b : J → J → ℂ_[p]) : tsumMatrixMul a b = rectMatrixMul a b := rfl
-
 theorem smul_one' {J : Type} (σ : baseGaloisGroup p) (a b : J) :
     σ • (infiniteIdentityMatrix : J → J → ℂ_[p]) a b = (infiniteIdentityMatrix : J → J → ℂ_[p]) a b := by
   classical

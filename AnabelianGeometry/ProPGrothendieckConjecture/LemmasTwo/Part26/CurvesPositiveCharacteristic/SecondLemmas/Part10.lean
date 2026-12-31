@@ -95,14 +95,5 @@ def placeNormValuationSubring (hu : ∀ c d : Qb p, ‖c + d‖ ≤ max ‖c‖ 
       have : 1 < U.1.valuation a := not_le.1 fun h => ha ((U.1.valuation_le_one_iff _).1 h)
       exact inv_lt_one_of_one_lt₀ this
 
-theorem u3_B_val (hu : ∀ c d : Qb p, ‖c + d‖ ≤ max ‖c‖ ‖d‖) (U : Place (Qb p) E) {a : E} (ha : a ∈ placeNormValuationSubring hu U) {c : Qb p}
-    (hc : U.1.valuation (a - algebraMap _ E c) < 1) : ‖c‖ ≤ 1 := by
-  obtain ⟨d, hd, h1⟩ := ha
-  have h2 : U.1.valuation (algebraMap _ E (c - d)) < 1 := by
-    have : algebraMap _ E (c - d) = (a - algebraMap _ E d) - (a - algebraMap _ E c) := by rw [map_sub]; ring
-    rw [this]; exact Valuation.map_sub_lt _ h1 hc
-  by_cases h : c - d = 0
-  · rw [sub_eq_zero.1 h]; exact hd
-  · rw [u3_vc U h] at h2; exact absurd h2 (lt_irrefl _)
 end
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

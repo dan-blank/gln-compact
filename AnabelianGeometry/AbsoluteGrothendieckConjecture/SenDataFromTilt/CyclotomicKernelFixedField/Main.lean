@@ -197,11 +197,6 @@ def toPreTiltData {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb
   eps_act := TD.eps_act
   norm_eps_sub_one := TD.norm_eps_sub_one
 
-theorem kerChi_fixed_mem_closure_eps_field (_hp3 : 3 ≤ p) {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-    [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] [MulSemiringAction (baseGaloisGroup p) Cb]
-    (TD : CyclotomicTiltData p Cb) : tiltFixedFieldEqClosure p TD :=
-  fun x hx ε hε => exists_mem_closure_eps_norm_sub_lt_of_fixed (toPreTiltData TD) x hx ε hε
-
 end
 
 end AbsoluteGrothendieck.SenDataFromTilt.CyclotomicKernelFixedField₂

@@ -50,13 +50,6 @@ theorem derivation_powerSeries_C_eq_zero (a : C') : d (MvPowerSeries.C a : MvPow
   rw [MvPowerSeries.c_eq_algebraMap]
   exact d.map_algebraMap a
 
-theorem act_mvPowerSeries_C {G : Type*} [Group G] [TopologicalSpace G]
-    {actC : G →* RingAut C'} {act' : G →* RingAut (MvPowerSeries (Fin g) C')}
-    (hS : isPolydiscActionSetting p actC act' d) (σ : G) (a : C') :
-    act' σ (MvPowerSeries.C a) = MvPowerSeries.C (actC σ a) := by
-  have h := hS.2.2.1 σ a 1
-  rwa [mul_one, map_one, mul_one] at h
-
 variable (B : polydiscConnectionBundle p C' g act d)
 
 theorem connection_smul_of_mem_sections {r : ℝ} (hrad : r ∈ admissibleNormRadii C' p) (a : C')
@@ -174,27 +167,6 @@ def sectionActionHom (σ : G) : bundleSectionSpace B hr →+ bundleSectionSpace 
 @[simp] theorem sectionActionHom_vec (σ : G) (w : bundleSectionSpace B hr) :
     (sectionActionHom B hr hrad σ w).vec = B.ρ σ w.vec :=
   rfl
-
-theorem sectionActionHom_bound (σ : G) : ∃ K : ℝ, ∀ w : bundleSectionSpace B hr, ‖sectionActionHom B hr hrad σ w‖ ≤ K * ‖w‖ :=
-  (B.ρ_bdd r hrad σ).imp fun _ hK w => hK w.vec w.vec_mem
-
-theorem sectionActionHom_continuous (σ : G) : Continuous (sectionActionHom B hr hrad σ) := by
-  obtain ⟨K, hK⟩ := sectionActionHom_bound B hr hrad σ
-  exact AddMonoidHomClass.continuous_of_bound _ K hK
-
-theorem sectionActionHom_smul (σ : G) {a b : C'}
-    (hab : act σ (MvPowerSeries.C a) = MvPowerSeries.C b) (w : bundleSectionSpace B hr) :
-    sectionActionHom B hr hrad σ (a • w) = b • sectionActionHom B hr hrad σ w :=
-  normedSections.ext (by
-    simp only [sectionActionHom_vec, normedSections.vec_smul]
-    rw [← Csmul_eq, B.ρ_semi r hrad σ _ (C_mem_tateAlgebraEqualRadius₇ r a) _ w.vec_mem, hab, Csmul_eq])
-
-theorem sectionActionHom_naL (σ : G) (w : bundleSectionSpace B hr) :
-    sectionActionHom B hr hrad σ (connectionContinuousLinearMap B hr hrad hd w) =
-      B.v σ • connectionContinuousLinearMap B hr hrad hd (sectionActionHom B hr hrad σ w) :=
-  normedSections.ext (by
-    simp only [sectionActionHom_vec, connectionContinuousLinearMap_vec, normedSections.vec_smul]
-    rw [B.rho_nabla r hrad σ _ w.vec_mem, Csmul_eq])
 
 end bundle
 

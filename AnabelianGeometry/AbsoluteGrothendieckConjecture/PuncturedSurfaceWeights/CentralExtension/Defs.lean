@@ -38,8 +38,6 @@ def cupExtensionSnd (e : cupExtension p l l') : ZMod p := Prod.snd (α := F) e
 theorem cupExtension_ext_iff (e e' : cupExtension p l l') : e = e' ↔ cupExtensionFst l l' e = cupExtensionFst l l' e' ∧ cupExtensionSnd l l' e = cupExtensionSnd l l' e' :=
   Prod.ext_iff
 
-theorem cupExtensionMk_fst_snd (e : cupExtension p l l') : cupExtensionMk l l' (cupExtensionFst l l' e) (cupExtensionSnd l l' e) = e := rfl
-
 instance instMulCupExtension : Mul (cupExtension p l l') :=
   ⟨fun a b => cupExtensionMk l l' (cupExtensionFst l l' a * cupExtensionFst l l' b)
     (cupExtensionSnd l l' a + cupExtensionSnd l l' b + (l : F → ZMod p) (cupExtensionFst l l' a) * (l' : F → ZMod p) (cupExtensionFst l l' b))⟩

@@ -90,8 +90,6 @@ def cyclotomicClosureSubfield : Subfield ℂ_[p] where
   neg_mem' := fun {x} hx σ hσ => (padicComplex_galois_smul_neg σ x).trans (congrArg (fun z => -z) (hx σ hσ))
   inv_mem' := fun x hx σ hσ => (AbsoluteGrothendieck.PadicGaloisTowers.TateBoundCyclotomicTower.inertia_smul_inv σ x).trans (congrArg (fun z => z⁻¹) (hx σ hσ))
 
-theorem mem_KIf {x : ℂ_[p]} : x ∈ cyclotomicClosureSubfield (p := p) ↔ x ∈ cyclotomicTowerClosure p := Iff.rfl
-
 theorem continuous_baseGaloisGroup_smul_padicComplex (σ : baseGaloisGroup p) : Continuous fun x : ℂ_[p] => σ • x :=
   AddMonoidHomClass.continuous_of_bound (galoisExtendCompletion (σ : padicAbsGaloisGroup p)) 1
     (fun x => by rw [one_mul]; exact le_of_eq (norm_padicAbsGalois_smul (σ : padicAbsGaloisGroup p) x))

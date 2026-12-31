@@ -57,19 +57,5 @@ theorem gh_lc {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (p : ℕ) [Fact 
     exact hle (hS ▸ Subfield.mem_top c)
   exact Module.Finite.of_injective (inclusion h2).toLinearMap (inclusion_injective h2)
 
-theorem gh_pow {p : ℕ} [Fact p.Prime] (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (h : ∀ z, ‖z‖ ≤ 1 → ‖σ z - z‖ < 1) (n : ℕ) :
-    ∀ z, ‖z‖ ≤ 1 → ‖(σ ^ n) z - z‖ < 1 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    intro z hz
-    have h1 : ‖σ z‖ ≤ 1 := by
-      have := IsUltrametricDist.norm_add_le_max (σ z - z) z
-      rw [sub_add_cancel] at this
-      exact this.trans (max_le (h z hz).le hz)
-    have := IsUltrametricDist.norm_add_le_max ((σ ^ n) (σ z) - σ z) (σ z - z)
-    rw [sub_add_sub_cancel] at this
-    rw [pow_succ, AlgEquiv.mul_apply]
-    exact this.trans_lt (max_lt (ih _ h1) (h z hz))
 end FinitelyGeneratedFields
 end ProPGrothendieck

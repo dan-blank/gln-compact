@@ -112,5 +112,4 @@ theorem reductionPointsAndForms_holds : ReductionPointsAndForms := by
     exact ⟨AbsoluteGrothendieck.ClassGroupPTorsion.C.exists_place.elim fun V => (t V).1, mem_riemannRochSpace_iff_forall_ord_ge.2 fun V => (t V).2⟩
   · obtain ⟨V, w⟩ := dn W pt
     exact ((key W V s w u).2 ξ m o.1).2 (mem_riemannRochSpace_iff_forall_ord_ge.1 o.2 V)
-theorem reductionPointsAndForms_of_basicStatement (_ : ReductionBasicStatement) : ReductionPointsAndForms := reductionPointsAndForms_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

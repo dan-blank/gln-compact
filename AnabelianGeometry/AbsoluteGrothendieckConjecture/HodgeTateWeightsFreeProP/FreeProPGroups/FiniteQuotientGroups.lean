@@ -85,17 +85,6 @@ abbrev truncatedSemidirectProduct (k : ℕ) : Type :=
 
 variable {p d}
 
-theorem truncatedSemidirectProduct_left_mul (k : ℕ) (a b : truncatedSemidirectProduct p d k) :
-    Multiplicative.toAdd (α := Fin d → truncatedSeriesRing p d k) (a * b).left =
-      Multiplicative.toAdd (α := Fin d → truncatedSeriesRing p d k) a.left +
-        truncatedBinomialMonomial p d k (Multiplicative.toAdd (α := Fin d → ZMod (p ^ k)) a.right) •
-          Multiplicative.toAdd (α := Fin d → truncatedSeriesRing p d k) b.left := rfl
-
-theorem truncatedSemidirectProduct_right_mul (k : ℕ) (a b : truncatedSemidirectProduct p d k) :
-    Multiplicative.toAdd (α := Fin d → ZMod (p ^ k)) (a * b).right =
-      Multiplicative.toAdd (α := Fin d → ZMod (p ^ k)) a.right +
-        Multiplicative.toAdd (α := Fin d → ZMod (p ^ k)) b.right := rfl
-
 instance truncatedSemidirectProduct_finite (k : ℕ) : Finite (truncatedSemidirectProduct p d k) :=
   Finite.of_equiv _ SemidirectProduct.equivProd.symm
 

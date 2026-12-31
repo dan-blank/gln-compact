@@ -63,31 +63,4 @@ theorem exists_finiteDimensional_cu (fn : ProPGrothendieck.SurfaceActionWeightCr
   rw [map_mul, map_mul, map_inv, (Z.inn _ _).1, a2, b, b, a3]
   simp [mul_assoc]
 
-theorem unramified_curve_of_change_of_constants : ProPGrothendieck.SurfaceActionWeightCriterion.SurfaceGroupTowerFiniteness → ProPGrothendieck.SurfaceActionWeightCriterion.ExactQuotientAction → ProPGrothendieck.SurfaceActionWeightCriterion.DecompositionLocalConj → ProPGrothendieck.SurfaceActionWeightCriterion.CurveChangeOfConstants → ProPGrothendieck.SurfaceActionWeightCriterion.PropertyOfTowerActionAtPlace := by
-  rintro fn qu lo cb p _ Y Z W K _ _ _ _ _ F D π cv pc ps pe hP hF hn V hV ⟨T, hT, hB⟩
-  obtain ⟨U, hU⟩ := hB ∅
-  obtain ⟨Z', ex, l1, l2⟩ := qu p Y Z _ (lo p Y Z W V hV).1
-  obtain ⟨U', hU'⟩ := l2.2 U
-  obtain ⟨k, hk, C⟩ := exists_finiteDimensional_cu fn Z' ex T hT U' fun e he => by
-    obtain ⟨e', a1, a2, a3, a4⟩ := hU' e trivial he
-    exact a3 ▸ a4 ▸ hU e' a1 a2
-  let c := constantsRingEquiv W.X K
-  obtain ⟨α, hα⟩ := Field.exists_primitive_element ℚ_[p] k
-  have hc : ∀ a : k, c a ∈ K⟮c α⟯ := fun a => by
-    have : ℚ_[p]⟮α⟯ ≤ (K⟮c α⟯.toSubfield.comap (c.toRingHom.comp (algebraMap k _))).toIntermediateField fun r => by
-        have : c (algebraMap ℚ_[p] k r) = algebraMap K _ (algebraMap ℚ_[p] K r) := Subtype.ext
-          ((IsScalarTower.algebraMap_apply ℚ_[p] (Qb p) W.X.Ω r).symm.trans (IsScalarTower.algebraMap_apply ℚ_[p] K W.X.Ω r))
-        show c (algebraMap ℚ_[p] k r) ∈ K⟮c α⟯
-        rw [this]
-        exact IntermediateField.algebraMap_mem _ _ := adjoin_simple_le_iff.2 (mem_adjoin_simple_self K _)
-    exact this (hα ▸ mem_top)
-  have : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ_[p] k).injective
-  have : IsAlgClosure k (Qb p) := ⟨inferInstance, inferInstance⟩
-  refine ⟨K⟮c α⟯, adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral _),
-    cb p Y.Q k _ K⟮c α⟯ _ ((c.toRingHom.comp (algebraMap k _)).codRestrict _ hc) c _ _ (fun _ => rfl) ?_ C⟩
-  rintro σ σ' d h ⟨e, a1, a2, a3⟩
-  obtain ⟨e', -, b1, b2⟩ := l1.1 e ((mem_de_iff_forall_mem_iff W).2 fun y => pe e y ▸ a1 y)
-  refine ⟨e', funext fun y => W.X.c.injective ?_, b2 ▸ conj_iff_eq_action.1 a3⟩
-  rw [b1, pr_eq_res_pi W, c_res_eq_apply_c, ← pe, ← constantsRingEquiv_coe W.X K, ← constantsRingEquiv_coe W.X K, ← a2]
-  exact congrArg _ (h y)
 end ProPGrothendieck.SurfaceActionWeightCriterion

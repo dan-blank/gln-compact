@@ -32,9 +32,6 @@ theorem mem_nb_iff_conj_mod {k} : k ∈ InnerModuloSubgroup O ↔ ∃ q, ∀ y, 
   have := in_no (Q := Y.Q)
   rw [autNhd_eq_congruenceAutSubgroup_sup_inner, Subgroup.mem_sup_of_normal_right]
   exact ⟨by rintro ⟨a, m, _, ⟨q, rfl⟩, rfl⟩; exact ⟨q, fun y => m _⟩, fun ⟨q, m⟩ => ⟨k * (MulAut.conj q)⁻¹, fun y => by simpa [mul_assoc] using m (q⁻¹ * y * q), _, ⟨q, rfl⟩, inv_mul_cancel_right _ _⟩⟩
-theorem autNhd_mono {U : Subgroup Y.Q} (l : O ≤ U) : InnerModuloSubgroup O ≤ InnerModuloSubgroup U := fun _ m => mem_nb_iff_conj_mod.2 ((mem_nb_iff_conj_mod.1 m).imp fun _ h y => l (h y))
-theorem conj_mem_autNhd (c : IsOpenCharacteristicSubgroup O) {g k : MulAut Y.Q} (cg : Continuous g) (m : k ∈ InnerModuloSubgroup O) : g * k * g⁻¹ ∈ InnerModuloSubgroup O :=
-  let ⟨q, h⟩ := mem_nb_iff_conj_mod.1 m; mem_nb_iff_conj_mod.2 ⟨g q, fun y => by simpa using c.2 g cg _ (h (g⁻¹ y))⟩
 theorem power_mem_aux {U : Subgroup Y.Q} (o : IsOpen (U : Set Y.Q)) (y) : ∃ n : ℕ, n ≠ 0 ∧ y ^ n ∈ U :=
   have := U.quotient_finite_of_isOpen o
   (U.exists_pow_mem_of_index_ne_zero U.index_ne_zero_of_finite y).imp fun _ h => ⟨h.1.ne', h.2.2⟩

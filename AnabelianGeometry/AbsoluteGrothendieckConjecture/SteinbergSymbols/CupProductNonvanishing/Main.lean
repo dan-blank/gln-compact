@@ -6,9 +6,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 local notation "𝒢" => PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p
 
-theorem intermediateField_norm_eq_norm_coe (E : IntermediateField ℚ_[p] (PadicAlgCl p)) (x : E) :
-    ‖x‖ = ‖(x : PadicAlgCl p)‖ := rfl
-
 theorem nz_isom (σ : 𝒢) (y : PadicAlgCl p) : ‖σ y‖ = ‖y‖ := by
   rw [← PadicAlgCl.spectralNorm_eq, ← PadicAlgCl.spectralNorm_eq]
   exact (spectralNorm_eq_of_equiv σ y).symm

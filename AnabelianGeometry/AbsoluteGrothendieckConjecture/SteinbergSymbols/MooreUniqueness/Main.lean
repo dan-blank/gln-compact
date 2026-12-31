@@ -58,8 +58,6 @@ theorem exists_pairing_of_steinberg_ne_zero (F : Fil p K ρ e ζ) (b : UnitsModP
     simp only [AddMonoidHom.sub_apply, AddMonoidHom.nsmul_apply, nsmul_eq_mul, ZMod.natCast_zmod_val] at this
     exact sub_eq_zero.1 this
 
-theorem nonzeroSteinbergFormStructure_holds : NonzeroSteinbergFormStructure p := fun _ _ _ _ _ _ F b hb hb0 => exists_pairing_of_steinberg_ne_zero F b hb hb0
-
 theorem moore_of (h : ExistsFiltration p) : MooreSteinbergUniqueness p := by
   intro hp2 E _ ζ hζ b hb hb0
   obtain ⟨ρ, e, F⟩ := h hp2 E ζ hζ

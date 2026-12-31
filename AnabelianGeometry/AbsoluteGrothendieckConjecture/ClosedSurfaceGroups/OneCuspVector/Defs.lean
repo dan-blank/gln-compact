@@ -75,8 +75,5 @@ def OnCuspLine (w : Fin R → PowerSeries D.K) : Prop := ∀ ψ : AddChar (Fin h
   ∃ c : D.K, ∀ r, val D.β ψ (w r) = c * val D.β ψ (restrictYZero (D.cu r))
 end PDc
 
-def oneCuspVectorKernelBound (p : ℕ) [Fact p.Prime] : Prop := ∀ (h R : ℕ) (D : PDc p h R), D.m ≤ 2 * Module.finrank D.K D.OneCuspConstantCoeffKernel ∧
-    ((∀ w ∈ D.OneCuspConstantCoeffKernel, D.OnCuspLine w) → D.m = 0)
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Pd

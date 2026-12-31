@@ -70,25 +70,4 @@ theorem exists_valuation_comap_eq (u : Valuation L ℝ≥0) :
   let ⟨_, basis⟩ := exists_isTranscendenceBasis L K
   (basis.exists_isGaussFamily u).imp fun _ ↦ And.left
 
-theorem exists_isAlgClosed_isGaussFamily {L : Type} [Field L] (u : Valuation L ℝ≥0) (ι : Type) :
-    ∃ (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (_ : Algebra L Ω) (W : Valuation Ω ℝ≥0)
-      (X : ι → Ω), W.comap
-      (algebraMap L Ω) = u ∧ W.IsGaussFamily L X ∧ IsTranscendenceBasis L X := by
-  let N := FractionRing (MvPolynomial ι L)
-  have : Algebra.IsAlgebraic (MvPolynomial ι L) N :=
-    IsLocalization.isAlgebraic _ (nonZeroDivisors _)
-  have basis := ((IsTranscendenceBasis.mvPolynomial ι L).algebraMap_comp (A := N)).algebraMap_comp
-    (A := AlgebraicClosure N)
-  obtain ⟨W, comap_eq, gauss⟩ := basis.exists_isGaussFamily u
-  exact ⟨_, _, inferInstance, _, W, _, comap_eq, gauss, basis⟩
-
-theorem _root_.Valuation.IsGaussFamily.exists_map_eq_map_algebraMap_of_isAlgebraic [IsAlgClosed L]
-    {ι Γ : Type*}
-    [LinearOrderedCommGroupWithZero Γ] {v : Valuation K Γ} {T : ι → K} (h : v.IsGaussFamily L T)
-    {z : K} (hz : IsAlgebraic (IntermediateField.adjoin L (Set.range T)) z) :
-    ∃ c : L, v z = v (algebraMap L K c) := by
-  obtain ⟨n, pos, c, hc⟩ := h.exists_pow_eq hz
-  obtain ⟨b, rfl⟩ := IsAlgClosed.exists_pow_nat_eq c pos
-  exact ⟨b, (pow_left_inj₀ zero_le zero_le pos.ne').1 (by simpa using hc)⟩
-
 end FunctionField

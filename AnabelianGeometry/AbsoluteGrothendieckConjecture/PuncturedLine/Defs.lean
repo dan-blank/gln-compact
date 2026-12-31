@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.FundamentalGroupGenerators.IntermediateStatements
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DensityOnePlaces.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.DensityOnePlaces.Defs
 
 namespace AbsoluteGrothendieck.PuncturedLineGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Polynomial
@@ -88,19 +88,6 @@ variable {k : Type} [Field k] {E : Type} [Group E] [TopologicalSpace E] (pr : E 
 def IsMarkedUnramifiedLineGroup : Prop := MpA pr ε x k y ι π ∧ Function.Surjective π ∧
   ∀ γ : Ω ≃ₐ[RatFunc k] Ω, π γ = 1 ↔ FixesMaximalUnramifiedOutside k y γ
 end Top
-
-section Lq
-variable (p : ℕ) [Fact p.Prime] {E : Type} [Group E] [TopologicalSpace E] (π0 : E →* (⊤ : Subgroup (padicAbsGaloisGroup p)))
-  {m : ℕ} (x : Fin (m + 1) → π0.ker) (y : Fin m → ℚ_[p]) {Ω : Type} [Field Ω] [Algebra ℚ_[p] Ω]
-  [Algebra (RatFunc ℚ_[p]) Ω] (ι0 : Qb p →+* Ω) (ζ : ℕ+ → Ω) (φ : (Ω ≃ₐ[RatFunc ℚ_[p]] Ω) →* E)
-def IsMarkedLineQuotient : Prop := (∀ c : ℚ_[p], ι0 (algebraMap ℚ_[p] (Qb p) c) = algebraMap ℚ_[p] Ω c) ∧
-  Continuous φ ∧ Function.Surjective φ ∧
-  (∀ (γ : Ω ≃ₐ[RatFunc ℚ_[p]] Ω) (s : Qb p), ι0 ((π0 (φ γ) : padicAbsGaloisGroup p) s) = γ (ι0 s)) ∧
-  (∀ γ : Ω ≃ₐ[RatFunc ℚ_[p]] Ω, Out ℚ_[p] y γ → φ γ = 1) ∧ Sys ζ ∧
-  (∀ c : Fin m, ∃ (ν : Ω ≃ₐ[RatFunc ℚ_[p]] Ω) (f : π0.ker), Can ℚ_[p] ζ (algebraMap ℚ_[p] Ω (y c)) ν ∧
-    φ ν = ((f * x c.castSucc * f⁻¹ : π0.ker) : E)) ∧
-  ∃ (ν : Ω ≃ₐ[RatFunc ℚ_[p]] Ω) (f : π0.ker), CanI ℚ_[p] ζ ν ∧ φ ν = ((f * x (Fin.last m) * f⁻¹ : π0.ker) : E)
-end Lq
 
 end
 end AbsoluteGrothendieck.PuncturedLineGroup

@@ -146,7 +146,4 @@ def GradingProjectionStatement : Prop := ∀ {b : Base} {R G R' G' O H : ℕ →
   {π : ∀ j, H j →* G j} {π' : ∀ j, H j →* G' j} (D : Dg S S' f f' π π'), D.Laws
 def LevelwiseModuleStatement : Prop := ∀ {b : Base} {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} {rp : ∀ j, FieldMatrixRepresentation (F j) (k j)}
   (L : StableSubobjectLattices W rp b), Nonempty (LevelwiseModuleStructure L)
-def ModuleSystemStatement : Prop := ∀ (b : Base) (R G : ℕ → Type) [∀ j, CommRing (R j)] [∀ j, Group (G j)] (M : ∀ j, FiniteLengthSystem.{0} (R j))
-  (a : ∀ j, FiniteLengthSystem.Act (G j) (M j)), (∀ j, (M j).mass = 1) → ∃ S : UltrafilterModuleSystem b R G, ∃ h : S.M = M, HEq S.a a
-
 end JetModuleSystems

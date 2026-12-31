@@ -25,29 +25,4 @@ theorem free_of_top {F : Type} [Group F] [TopologicalSpace F] (V : Subgroup F) (
     show g v = f ⟨v, Subgroup.mem_top v⟩
     simpa using this
 
-theorem exists_nontrivial_coset_representatives {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
-    (V W : Subgroup F) (hV : IsOpen (V : Set F)) :
-    ∃ (m : ℕ) (q : Fin m → F), (∀ k : Fin m, q k ∈ W ∧ q k ∉ V) ∧
-      ∀ y ∈ W, y ∉ V → ∃! k : Fin m, y * (q k)⁻¹ ∈ V := by
-  classical
-  have hfin : Finite (F ⧸ V) := Subgroup.quotient_finite_of_isOpen V hV
-  set T : Set (F ⧸ V) := {c | ∃ y ∈ W, y ∉ V ∧ ((y⁻¹ : F) : F ⧸ V) = c} with hT
-  let e : Fin (Nat.card T) ≃ T := (Finite.equivFin T).symm
-  have hq : ∀ k, ∃ y ∈ W, y ∉ V ∧ ((y⁻¹ : F) : F ⧸ V) = (e k : F ⧸ V) := fun k => (e k).2
-  choose q hqW hqV hqe using hq
-  have key : ∀ y k, y * (q k)⁻¹ ∈ V ↔ ((y⁻¹ : F) : F ⧸ V) = (e k : F ⧸ V) := by
-    intro y k
-    rw [← hqe k, QuotientGroup.eq, inv_inv]
-  refine ⟨Nat.card T, q, fun k => ⟨hqW k, hqV k⟩, fun y hyW hyV => ?_⟩
-  obtain ⟨k, hk⟩ := e.surjective ⟨_, y, hyW, hyV, rfl⟩
-  refine ⟨k, (key y k).2 (by rw [hk]), fun k' hk' => e.injective (Subtype.ext ?_)⟩
-  rw [← (key y k').1 hk', hk]
-
-theorem markedGroup_basicProperties_holds : AbsoluteGrothendieck.SenSplittingMarkedGroup.BasicProperties₂ p := by
-  intro H0 F _ _ _ _ _ _ ρ g n α β x hM hW c0 hc V W hVo hVW
-  obtain ⟨-, -, hV⟩ := AbsoluteGrothendieck.SenOperatorOnFunctions.Top.senOnFunctions_setting_holds p H0 F ρ g n α β x hM hW c0 hc
-  obtain ⟨-, R, b, -, hb, -⟩ := hV V hVo
-  obtain ⟨m, q, hq1, hq2⟩ := exists_nontrivial_coset_representatives V W hVo
-  exact ⟨R, m, fun i => (b i : V), q, hVW, free_of_top V R b hb, hq1, hq2⟩
-
 end AbsoluteGrothendieck.SenSplittingMarkedGroup.WeightOneOccurrence

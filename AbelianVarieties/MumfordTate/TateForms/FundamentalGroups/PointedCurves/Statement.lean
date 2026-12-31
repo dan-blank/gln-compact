@@ -75,13 +75,4 @@ def Tate (l : ℕ) [Fact l.Prime] (i j : ℕ) : Set (Matrix (Fin i → Fin s) (F
 
 end Curve
 
-def Head : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] (n : ℕ) (C : Curve K n) (k : ℕ),
-    Module.Finite ℤ (Lam C.Pi1 k) ∧ ∀ (s : ℕ) (b : Module.Basis (Fin s) ℤ (Lat C.Pi1 k)),
-      (∀ (l : ℕ) [Fact l.Prime] (σ : ℂ ≃ₐ[K] ℂ), ∃! R, Curve.IsGal b l σ R) ∧
-      ∀ i j : ℕ, ∃ W : Submodule ℚ (Matrix (Fin i → Fin s) (Fin j → Fin s) ℚ),
-        ∀ (l : ℕ) [Fact l.Prime], Curve.Tate b l i j =
-          SetLike.coe (Submodule.span ℚ_[l]
-            ((fun w : Matrix _ _ ℚ => w.map (Rat.cast : ℚ → ℚ_[l])) '' (W : Set _)))
-
 end MumfordTateTateForms.V

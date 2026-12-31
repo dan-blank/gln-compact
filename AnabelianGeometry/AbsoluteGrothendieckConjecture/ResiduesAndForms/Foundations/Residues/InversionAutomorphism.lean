@@ -47,8 +47,6 @@ def fin_inv : RatFunc k ≃+* RatFunc k :=
   (AlgEquiv.ofAlgHom (fin_invHom k) (fin_invHom k) (AlgHom.ext fun g => fin_invHom_invHom k g)
     (AlgHom.ext fun g => fin_invHom_invHom k g)).toRingEquiv
 
-theorem fin_inv_apply (g : RatFunc k) : fin_inv k g = fin_invHom k g := rfl
-
 theorem fin_inv_X : fin_inv k RatFunc.X = RatFunc.X⁻¹ := fin_invHom_X k
 
 theorem fin_inv_C (c : k) :

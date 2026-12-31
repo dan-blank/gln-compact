@@ -131,17 +131,6 @@ theorem as_kerEv (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : 
   obtain ⟨d, hd, e⟩ := h1
   exact (Subtype.ext e : d = a) ▸ hd
 
-theorem vertex_action_eq_of_map_eq (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g) (hN : Nodes π x G.c)
-    (hC : HasCurveVertexStabilisers C ε h) {v : Fin (G.r + 1)} {γ γ' : VertexStabiliser₂ G v} (e : π γ = π γ') (z : (C v).M) :
-    (C v).a γ z = (C v).a γ' z := by
-  have h1 : ((γ * γ'⁻¹ : VertexStabiliser₂ G v) : E) ∈ π.ker := by
-    rw [MonoidHom.mem_ker, Subgroup.coe_mul, Subgroup.coe_inv, map_mul, map_inv, e, mul_inv_cancel]
-  obtain ⟨d, hd⟩ : ∃ d : G.D v, inc G v d = γ * γ'⁻¹ :=
-    ⟨⟨⟨((γ * γ'⁻¹ : VertexStabiliser₂ G v) : E), h1⟩, as_kerEv hS hp hH hG hN (a := ⟨((γ * γ'⁻¹ : VertexStabiliser₂ G v) : E), h1⟩) (γ * γ'⁻¹).2⟩,
-      Subtype.ext (as_inc_val v _)⟩
-  have h2 : γ = inc G v d * γ' := by rw [hd, inv_mul_cancel_right]
-  exact (congrArg (fun a => (C v).a a z) h2).trans (curve_action_geometric_mul (hC v) d γ' z)
-
 theorem as_range (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g) (hN : Nodes π x G.c)
     (h1 : E1 G = ⊤) (v : Fin (G.r + 1)) : (prj π (VertexStabiliser₂ G v)).range = Γ := by
   refine le_antisymm (by rintro _ ⟨a, rfl⟩; exact (π a).2) fun s hs => ?_

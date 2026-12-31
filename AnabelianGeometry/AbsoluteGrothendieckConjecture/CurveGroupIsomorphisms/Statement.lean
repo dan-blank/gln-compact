@@ -1,6 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.NodalDataFieldStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.IntermediateStatements
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.ExtensionStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.CycleJets
 
 namespace AbsoluteGrothendieck.CurveGroupIsomorphisms
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.ClassGroupPTorsion
@@ -45,27 +45,6 @@ def IsomOverOpenSubgroupFromFields (c : Prop) : Prop := p ≠ 2 → ∀ (G1 : Su
     (∃ (ψ : M ≃+* M') (Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M'), Semi p σ ψ ∧ Ind π π' ψ Ψ φ) ∧
     ∀ (ψ ψ1 : M ≃+* M') (Ψ Ψ1 : AlgebraicClosure M ≃+* AlgebraicClosure M'), Semi p σ ψ → Ind π π' ψ Ψ φ →
       Semi p σ ψ1 → Ind π π' ψ1 Ψ1 φ → ∀ z : KernelFixedField₃ π, Ψ z = Ψ1 z
-def Isom (c : Prop) : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F]
-    (ρ1 : G1 →* MulAut F) (g n : ℕ) (x : Fin n → F)
-    (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-    [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M] (b : Fin n → Place (Qb p) M)
-    (S : Finset (Place (Qb p) M)) (π : GaM M →* F) (a : G1 →* RingAut M) (ε : ℕ → Qb p)
-    (G1' : Subgroup (padicAbsGaloisGroup p)) (F' : Type) [Group F'] [TopologicalSpace F'] [IsTopologicalGroup F'] [CompactSpace F'] [T2Space F']
-    [TotallyDisconnectedSpace F']
-    (ρ1' : G1' →* MulAut F') (g' n' : ℕ) (x' : Fin n' → F')
-    (M' : Type) [Field M'] [Algebra (RatFunc (Qb p)) M'] [FiniteDimensional (RatFunc (Qb p)) M']
-    [Algebra (Qb p) M'] [IsScalarTower (Qb p) (RatFunc (Qb p)) M'] (b' : Fin n' → Place (Qb p) M')
-    (S' : Finset (Place (Qb p) M')) (π' : GaM M' →* F') (a' : G1' →* RingAut M') (ε' : ℕ → Qb p)
-    (σ : padicAbsGaloisGroup p), IsCurveW p ρ1 x g M b S π a ε → IsCurveW p ρ1' x' g' M' b' S' π' a' ε' →
-    IsOpen (G1 : Set (padicAbsGaloisGroup p)) → (∀ τ : padicAbsGaloisGroup p, τ ∈ G1 ↔ σ * τ * σ⁻¹ ∈ G1') → (c ∨ 1 ≤ n') → 3 ≤ 2 * g + n →
-    3 ≤ 2 * g' + n' →
-    (∀ φ : F ≃* F', Continuous φ → IsOuterEquivariant p σ ρ1 ρ1' φ →
-      ∃! ψ : M ≃+* M', IsPointedCurveIso p σ a a' b b' ψ ∧
-        ∃ Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M', Ind π π' ψ Ψ φ) ∧
-    ∀ ψ : M ≃+* M', IsPointedCurveIso p σ a a' b b' ψ → ∃ φ : F ≃* F', Continuous φ ∧ IsOuterEquivariant p σ ρ1 ρ1' φ ∧
-      ∀ φ1 : F ≃* F', (∃ Ψ : AlgebraicClosure M ≃+* AlgebraicClosure M', Ind π π' ψ Ψ φ1) ↔
-        ∃ t : F', ∀ y : F, φ1 y = t * φ y * t⁻¹
 def Desc (c : Prop) : Prop := p ≠ 2 → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F]
     (ρ1 : G1 →* MulAut F) (g n : ℕ) (x : Fin n → F)
@@ -160,21 +139,6 @@ def IsomOfNoFurtherPExtension (c : Prop) : Prop := p ≠ 2 → ∀ (F : Type) [G
 abbrev Ker : Type 1 := ∀ (M : Type) [Field M] [Algebra (Qb p) M], Finset (Place (Qb p) M) → GaM M → Prop
 abbrev kA : Ker p := fun _ _ _ S γ => InAll S γ
 abbrev maxProPUnramifiedOutsideKernel : Ker p := fun _ _ _ S γ => FixesMaxProPUnramifiedOutside p S γ
-def CurveIsomEquivExtensionIsom (K : Ker p) (c : Prop) : Prop := p ≠ 2 → ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E]
-    (J : Type) (C : Cv p F E J) (ι : F →* E) (pr : E →* padicAbsGaloisGroup p) (g : ℕ)
-    (F' : Type) [Group F'] [TopologicalSpace F'] [IsTopologicalGroup F'] [CompactSpace F'] [T2Space F']
-    [TotallyDisconnectedSpace F'] (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E'] [CompactSpace E'] [T2Space E']
-    [TotallyDisconnectedSpace E']
-    (J' : Type) (C' : Cv p F' E' J') (ι' : F' →* E') (pr' : E' →* padicAbsGaloisGroup p) (g' : ℕ)
-    (σ : padicAbsGaloisGroup p), Gal C ι pr g → (∀ γ : GaM C.M, C.π γ = 1 ↔ K C.M C.S γ) → Gal C' ι' pr' g' →
-    (∀ γ : GaM C'.M, C'.π γ = 1 ↔ K C'.M C'.S γ) → (c ∨ C'.S.Nonempty) →
-    (∀ τ : padicAbsGaloisGroup p, τ ∈ pr.range ↔ σ * τ * σ⁻¹ ∈ pr'.range) →
-    (∀ Θ : E ≃* E', Continuous Θ → (∀ e : E, pr' (Θ e) = σ * pr e * σ⁻¹) →
-      ∃! ψ : C.M ≃+* C'.M, IsPointedCurveIso₂ C C' pr pr' σ ψ ∧ InducesExtensionIso C C' ψ Θ) ∧
-    ∀ ψ : C.M ≃+* C'.M, IsPointedCurveIso₂ C C' pr pr' σ ψ → ∃ Θ : E ≃* E', Continuous Θ ∧ (∀ e : E, pr' (Θ e) = σ * pr e * σ⁻¹) ∧
-      ∀ Θ1 : E ≃* E', InducesExtensionIso C C' ψ Θ1 ↔ ∃ t : F', ∀ e : E, Θ1 e = ι' t * Θ e * (ι' t)⁻¹
 def Uniq (c : Prop) : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
     (x : Fin n → π.ker) (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
@@ -195,15 +159,6 @@ def Uniq (c : Prop) : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGrou
     g = g' ∧ n = n' ∧ ∃! ψ : M ≃+* M', IsPointedCurveIso p σ a a' b b' ψ ∧ ∃ T : Fx ρ ≃+* Fx ρ',
       (∀ z : M, T (algebraMap M (Fx ρ) z) = algebraMap M' (Fx ρ') (ψ z)) ∧
       ∀ (e : E) (z : Fx ρ), T (Φ e z) = Φ' (Θ e) (T z)
-def ExK (K : Ker p) : Prop := ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-    [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M] (S : Finset (Place (Qb p) M)),
-    3 ≤ 2 * FunctionFieldAdelesRiemannRoch.gen (Qb p) M + S.card →
-    ∃ (F : Type) (_ : Group F) (_ : TopologicalSpace F) (_ : IsTopologicalGroup F) (_ : CompactSpace F)
-    (_ : T2Space F) (_ : TotallyDisconnectedSpace F) (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
-    (_ : T2Space E) (_ : TotallyDisconnectedSpace E)
-    (C : Cv p F E S) (ι : F →* E) (pr : E →* padicAbsGaloisGroup p) (j : C.M ≃ₐ[Qb p] M), Gal C ι pr (FunctionFieldAdelesRiemannRoch.gen (Qb p) M) ∧
-      (∀ γ : GaM C.M, C.π γ = 1 ↔ K C.M C.S γ) ∧ ∀ (c : S) (z : C.M), z ∈ (C.b c).1 ↔ j z ∈ (c : Place (Qb p) M).1
-
 def InO {F : Type} [Group F] [TopologicalSpace F] (U : Subgroup F) (u : F) : Prop := ∃ h : u ∈ U,
   ∀ V : Subgroup U, V.Normal → IsOpen (V : Set U) → (∃ a : ℕ, V.index = p ^ a) → (⟨u, h⟩ : U) ∈ V
 def Lev_Cut : Prop := ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
@@ -257,9 +212,6 @@ def Ram_Cut : Prop := p ≠ 2 → ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb
     (S : Finset (Place (Qb p) M)) (π : GaM M →* F), KernelHasNoUnramifiedPQuotient p S π → 3 ≤ 2 * FunctionFieldAdelesRiemannRoch.gen (Qb p) M + S.card →
     ∀ V ∈ S, ∀ O : ValuationSubring (AlgebraicClosure M), O.comap (algebraMap M (AlgebraicClosure M)) = V.1 →
       ∃ γ : GaM M, CurveSurfaceGroup.Ine V O γ ∧ π γ ≠ 1
-def NoFurtherPExtension : Prop := ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
-    [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M] (F : Type) [Group F]
-    (S : Finset (Place (Qb p) M)) (π : GaM M →* F), (∀ γ : GaM M, π γ = 1 ↔ FixesMaxProPUnramifiedOutside p S γ) → KernelHasNoUnramifiedPQuotient p S π
 def Lift (K : Ker p) : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E]

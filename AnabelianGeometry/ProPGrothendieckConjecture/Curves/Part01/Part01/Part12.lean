@@ -29,7 +29,6 @@ variable {ε} {L : IntermediateField (Qb p) F} {W V : ValuationSubring F} {W' V'
 theorem apply_mem_map_intermediateField_iff₂ : ε a ∈ L.map ε ↔ a ∈ L := ⟨fun ⟨_, m, e⟩ => ε.injective e ▸ m, fun m => ⟨a, m, rfl⟩⟩
 theorem compatibility₄ (h : ∀ a, ε a ∈ W' ↔ a ∈ W) : (W'.valuation.comap ε.toRingHom).IsEquiv W.valuation :=
   Valuation.isEquiv_iff_val_le_one.2 fun {a} => (W'.valuation_le_one_iff _).trans ((h a).trans (W.valuation_le_one_iff _).symm)
-theorem valuation_map_lt_one_iff (h : ∀ a, ε a ∈ W' ↔ a ∈ W) : W'.valuation (ε a) < 1 ↔ W.valuation a < 1 := (compatibility₄ h).lt_one_iff_lt_one
 theorem map_mem_Ch_iff : ε a ∈ ModelChart (L.map ε) (ε y) ↔ a ∈ ModelChart L y := by
   refine and_congr apply_mem_map_intermediateField_iff₂ ?_
   rw [show Subring.closure (insert (ε y) (algebraMap (Qb p) F' '' {c | ‖c‖ ≤ 1})) = (Subring.closure (insert y (algebraMap (Qb p) F '' {c | ‖c‖ ≤ 1}))).map ε.toRingHom by
@@ -48,10 +47,6 @@ theorem exists_mem_Lr_map_eq (h : ∀ a, ε a ∈ W' ↔ a ∈ W) {b : F'} (m : 
     have := div_mem c3.1 c1.1
     rwa [mul_div_cancel_right₀ _ fun e => by simp [e] at c2] at this
   exact ⟨a, ⟨y, (h y).1 y1, y3, c, map_mem_Ch_iff.1 c1, (compatibility₄ h).eq_one_iff_eq_one.1 c2, map_mem_Ch_iff.1 (map_mul ε a c ▸ c3)⟩, rfl⟩
-theorem Sz_map₂ (h : ∀ a, ε a ∈ W' ↔ a ∈ W) (k : ∀ a, ε a ∈ V' ↔ a ∈ V) (pl : IsPlaceTrivialOnConstants (Qb p) V') (s : PlaceLiesInResidueDisc L x W V) : PlaceLiesInResidueDisc (L.map ε) (ε x) W' V' := ⟨pl, fun b m => by
-  obtain ⟨a, n, rfl⟩ := exists_mem_Lr_map_eq h m
-  obtain ⟨c, c1, c2⟩ := s.2 a n
-  exact ⟨c, by rwa [← ε.commutes, ← map_sub, valuation_map_lt_one_iff k], fun o => c2 ((valuation_map_lt_one_iff h).1 o)⟩⟩
 variable (hv : ∀ a, v' (ε a) = v a)
 include hv
 theorem exists_Pt_extension (na : IsNonarchimedean v') (w : IsSpecialFibrePoint₂ p v W) : ∃ W', IsSpecialFibrePoint₂ p v' W' ∧ ∀ a, ε a ∈ W' ↔ a ∈ W := by
@@ -93,23 +88,4 @@ theorem Gd_of_Gd_map (na : IsNonarchimedean v') (h : Gd v' D' (L.map ε) (ε x))
     obtain ⟨b, b1, b2⟩ := h.2.2 W' w' _ (apply_mem_map_intermediateField_iff₂.2 m) ((k a).2 o)
     obtain ⟨b, b3, rfl⟩ := exists_mem_Lr_map_eq k b1
     exact ⟨b, b3, by rwa [← map_sub, hv] at b2⟩
-theorem Or_of_Or_map (vc : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (h : G.HasNoExactRegularForm v' D' (L.map ε)) : G.HasNoExactRegularForm v D L := fun g m o r => by
-  rw [← hv, hD]
-  refine h _ (apply_mem_map_intermediateField_iff₂.2 m) (hv g ▸ o) ⟨hD g ▸ apply_mem_map_intermediateField_iff₂.2 r.1, ?_⟩
-  rintro W' _ w ⟨⟨s, s0, rfl⟩, s1, s2⟩
-  have k : ∀ a, ε a ∈ W' ↔ a ∈ W'.comap ε.toRingHom := fun _ => .rfl
-  have u : IsParameterAt L (W'.comap ε.toRingHom) s := ⟨s0, (valuation_map_lt_one_iff k).1 s1, fun a m o => (compatibility₄ k _ _).1 (s2 _ (apply_mem_map_intermediateField_iff₂.2 m) ((valuation_map_lt_one_iff k).2 o))⟩
-  have : ε (D g / D s) ∈ W' := r.2 _ s ⟨fun a m => hv a ▸ w.1 _ m, fun a o => w.2.1 _ (hv a ▸ o), fun c o => show ε _ ∈ W' from ε.commutes c ▸ w.2.2.1 c o, by_contra fun n => ?_⟩ u
-  · rwa [map_div₀, hD, hD] at this
-  have l : v s < 1 := not_le.1 fun o => ((FinitelyGeneratedFields.valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂ _ _).1 u.2.1).elim (fun e => by norm_num [e] at o) fun e => n ⟨_, by rw [map_inv₀]; exact inv_le_one_of_one_le₀ o, e⟩
-  have q : ‖(p : Qb p)‖ < 1 := by rw [← map_natCast (algebraMap ℚ_[p] (Qb p)), norm_algebraMap']; exact Padic.norm_p_lt_one
-  have q0 : 0 < ‖(p : Qb p)‖ := norm_pos_iff.2 (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one q0 l
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (p : Qb p) (Nat.pos_of_ne_zero fun e : n = 0 => by simp [e, q.le.not_gt] at hn)
-  rw [← hc, norm_pow] at hn q
-  obtain ⟨z, e⟩ := (W'.valuation_le_iff _ _).1 (s2 (ε (algebraMap _ _ c)) (apply_mem_map_intermediateField_iff₂.2 (L.algebraMap_mem c)) (a3_lt w (by
-    rw [hv, vc]; exact lt_of_pow_lt_pow_left₀ n zero_le_one (by rwa [one_pow]))))
-  have := congrArg v' e
-  rw [map_mul, hv, vc] at this
-  exact (lt_of_pow_lt_pow_left₀ n (norm_nonneg c) hn).not_ge (this ▸ (mul_le_of_le_one_left (v'.nonneg _) (w.1 _ z.2)).trans (hv s).le)
 end ProPGrothendieck.CurveTowers.A.P

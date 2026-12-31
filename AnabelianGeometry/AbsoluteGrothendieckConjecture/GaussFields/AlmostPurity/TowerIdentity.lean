@@ -50,14 +50,6 @@ theorem dividedPolynomialRootIdentity_holds : dividedPolynomialRootIdentity := b
     · exact absurd (sub_eq_zero.mp h) hyx
     · exact h
 
-theorem dividedPolynomialGaloisIdentity_holds : dividedPolynomialGaloisIdentity := by
-  intro K N _ _ _ x _ σ
-  have hx : aeval x (minpoly K x) = 0 := minpoly.aeval K x
-  have hσ : aeval (σ x) (minpoly K x) = 0 := by
-    rw [show σ x = (σ : N →ₐ[K] N) x from rfl, aeval_algHom_apply, hx, map_zero]
-  have := dividedPolynomialRootIdentity_holds K N (minpoly K x) x (σ x) hx hσ
-  rw [this]
-
 theorem dividedPolynomialCoeffMem_holds : dividedPolynomialCoeffMem := by
   intro K N _ _ _ R F x hF hx i
   have hl : F.map (algebraMap K N) ∈ lifts R.subtype := by
@@ -72,28 +64,5 @@ theorem dividedPolynomialCoeffMem_holds : dividedPolynomialCoeffMem := by
     simp
   rw [← hq, coeff_map]
   exact ((Fr /ₘ (X - C (⟨x, hx⟩ : R))).coeff i).2
-
-theorem traceIdentityTower_holds : traceIdentityTower := by
-  intro K N _ _ _ R S d d' hS1 h1 h2
-  obtain ⟨n, a, b, hab, hid⟩ := h1
-  obtain ⟨m, a', b', hab', hid'⟩ := h2
-  refine ⟨n * m, fun j => a (finProdFinEquiv.symm j).1 * a' (finProdFinEquiv.symm j).2,
-    fun j => b (finProdFinEquiv.symm j).1 * b' (finProdFinEquiv.symm j).2, ?_, ?_⟩
-  · intro j
-    exact ⟨R.mul_mem (hab _).1 (hab' _).1, R.mul_mem (hab _).2 (hab' _).2⟩
-  · intro σ _
-    have e : ∑ j : Fin (n * m), a (finProdFinEquiv.symm j).1 * a' (finProdFinEquiv.symm j).2 *
-        σ (b (finProdFinEquiv.symm j).1 * b' (finProdFinEquiv.symm j).2) =
-        (∑ i, a i * σ (b i)) * (∑ l, a' l * σ (b' l)) := by
-      rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type, Finset.sum_mul_sum]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => ?_
-      simp only [Equiv.symm_apply_apply, map_mul]
-      ring
-    rw [e, hid σ trivial]
-    by_cases hs : S σ
-    · rw [if_pos hs, hid' σ hs]
-      split_ifs <;> simp
-    · have : σ ≠ 1 := fun h => hs (h ▸ hS1)
-      rw [if_neg hs, if_neg this, zero_mul]
 
 end AbsoluteGrothendieck.GaussFields.AlmostPurity₂

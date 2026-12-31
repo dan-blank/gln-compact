@@ -25,9 +25,6 @@ theorem padicIntVecCast_smul {R : ℕ} (t : ℤ_[p]) (a : Fin R → ℤ_[p]) :
     padicIntVecCast (t • a) = (t : ℚ_[p]) • padicIntVecCast a := by
   funext i; simp [padicIntVecCast]
 
-theorem padicIntVecCast_mk_eq {R : ℕ} (v : padicRationalSpace p R) (hv : ∀ i, ‖v i‖ ≤ 1) :
-    padicIntVecCast (fun i => (⟨v i, hv i⟩ : ℤ_[p])) = v := rfl
-
 theorem exists_smul_eq_padicIntVecCast {R : ℕ} (v : padicRationalSpace p R) :
     ∃ (t : ℚ_[p]) (w : Fin R → ℤ_[p]), t ≠ 0 ∧ t • v = padicIntVecCast w := by
   obtain ⟨N, hN⟩ := AbsoluteGrothendieck.PadicPeriodAnalysis.ComponentDecomposition.SmallCharacters.exists_norm_prime_pow_mul_le_one₂ v

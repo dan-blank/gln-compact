@@ -95,12 +95,5 @@ theorem ex_h2a (hI : InertiaChiOnH2Iff p) : ProfiniteInertiaChiOnH2Iff p := by
     obtain ⟨g1, a, b, k1, k2⟩ := ex_lev hB hW hN hQ
     exact ex_up hπ hN.1 hQ ((hI hp Γ1 E1 π1 g1 a b k1).1.2 (k2.1 h))
 
-theorem h2ConditionFromCircles_of_circle_weight (hC : CircleGivesWeightCondition p) : H2ConditionFromCircles p := by
-  intro hp Γ E _ _ _ _ _ _ π g α β
-  refine ⟨fun ⟨hB, hW, h⟩ => ⟨hB, hW, ?_, h⟩, fun ⟨hB, hW, _, h⟩ => ⟨hB, hW, h⟩⟩
-  obtain ⟨N, -, hN, EU, Γ1, E1, _, _, _, _, _, _, π1, Q, q, hQ, hc⟩ := h ⊤ isOpen_univ
-  obtain ⟨g1, a, b, k1, k2⟩ := ex_lev hB hW hN hQ
-  exact k2.2 (hC hp Γ1 E1 π1 g1 a b k1 hc).2.2.2.2.2.2.1
-
 end
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.NodalTheorems

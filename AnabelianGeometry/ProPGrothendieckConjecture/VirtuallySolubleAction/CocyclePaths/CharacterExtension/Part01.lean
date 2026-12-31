@@ -261,5 +261,4 @@ theorem TB_of_BF_of_PA_of_PS (bf : BoundedFunctionRingProperties) (pa : PathsCom
   obtain ⟨S, S0, hS⟩ := (bf p _ _ y' θ' s' q'.1 q'.2.1 q'.2.2).2.1 _ (Th_and_of_isDomain t₁ t₂)
   exact eq_coboundaries_or_eq_cocycles_of_stable hQ le h9.1 crO.1 hO ph (fun _ => f3 _) hN nN pr (fun ψ => let ⟨_, _, _, _, x, _, q⟩ := fv_holds₂ ub; i1_fd x q.2.2 ψ) r₁ r₂ (insert y₀ S) (Finset.forall_mem_insert _ _ _ |>.2 ⟨n₀, S0⟩) ⟨_, Finset.mem_insert_self _ _⟩
     fun ψ m o => hS ψ m (kb ψ (IsLocallyConstant.continuous m)) fun y w => o y (Finset.mem_insert_of_mem w)
-theorem loopsPreserveNoProperSubspace_of (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) (pa : PathsCompose) (ps : PS') : LoopsPreserveNoProperSubspace := TB_of_BF_of_PA_of_PS h.1 pa ps
 end ProPGrothendieck.VirtuallySolubleAction

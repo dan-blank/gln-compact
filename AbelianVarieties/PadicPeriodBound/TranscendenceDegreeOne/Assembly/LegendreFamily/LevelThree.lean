@@ -1,5 +1,13 @@
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Assembly.PeriodBound.Inputs
-import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Assembly.PeriodBound.SharpFromTies
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.MeanIsometricRelation
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Nearness
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.ClassSheets
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Chain
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Part01
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Part02
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.TurnedReadings
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Centres
+import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.CountGenusZero
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.FormalGeometry.NodeJets.Main
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.IndexMap.Main
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.IndexMap.Carriers
@@ -47,7 +55,4 @@ theorem cor : SpanningClassesCorollaryStatement := tie_over_field_of_components 
   deep nod parts_lemma85 hull_input_one (test_points_at_two_sides_of parts_lemma85 registerStatement_holds names_shifts_exchanges hullPoint_exists) (local_symmetry_of_regular_deep_lift registerStatement_holds deep lift) (hull_positivity_of_fixedFamiliesOfMove fixed_families_of_move) stabiliser_lift long_to_short_columns
 theorem sq : SpanningClassesAuxStatement := Si.square_statement_of_fixedFamilies fixed_families_of_move (Si.fixed_family_far_of (common_centre_of_moves node_moves_holds periodBound_input_holds.sec.2.2.1 periodBound_input_holds.sec.2.1 periodBound_input_holds.sec.2.2.2) pas ov some.2.2.2 whittakerProperty smallJetsStatement_holds ats.1 parts_lemma85 hull_input_three) parts_lemma85 hull_input_two
 theorem ties : TiesOfSpanningClasses := tiesOfSpanningClasses_of node_moves_holds spanning_node_holds (grid_jets_of_truncated_series jets (MumfordTateTateForms.LU.S.truncatedSeriesHeightBound_of_recursion MumfordTateTateForms.LU.S.truncatedSeriesRecursion_holds) periodBound_input_holds.sec.2.1) maps trf cor sq (jets_at_node_to_interval_values_of pas whittakerProperty whole_jets_laws)
-theorem sharp : MumfordTateTateForms.LG.Sharp 1 := sharp_of periodBound_input_holds 1 ties
-theorem member : MumfordTateTateForms.LG.Holds fun Φ l => Φ.Seeded l := MumfordTateTateForms.LG.Sd.legendre_membership_holds
-theorem head : MumfordTateTateForms.LG.Head := head_of sharp member
 end TranscendenceDegreeOne.Three

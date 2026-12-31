@@ -25,30 +25,6 @@ theorem mem_lev (h : T.IsFreeOnPlacesWithGenus g) (hg : 2 ≤ g) (V : Subgroup Q
   zify
   linarith
 
-theorem mem_low (h : T.IsFreeOnPlacesWithGenus g) (hg : 2 ≤ g) : T.Low g :=
-  ⟨⊤, isOpen_univ, fun V hV _ _ => ⟨_, le_rfl, mem_lev T h hg V hV⟩⟩
-
-theorem mem_fam (h : T.IsFreeOnPlacesWithGenus g) (hg : 2 ≤ g) : T.Fam g (fun V => fx k T.af V.toSubgroup) := by
-  refine ⟨fun V W hVW z hz => (tower_mem_fixedField_iff T _ z).2 fun d hd => (tower_mem_fixedField_iff T _ z).1 hz d (hVW hd), fun V => ⟨fun d z hz => ?_, fun d =>
-    ⟨fun hd => ?_, fun hd z hz => (tower_mem_fixedField_iff T _ z).1 hz d hd⟩, _, le_rfl, mem_lev T h hg _ V.isOpen⟩⟩
-  · refine (tower_mem_fixedField_iff T _ _).2 fun e he => ?_
-    have h1 := (tower_mem_fixedField_iff T _ z).1 hz _ (V.isNormal'.conj_mem' e he d)
-    conv_rhs => rw [← h1]
-    rw [← RingAut.mul_apply, ← RingAut.mul_apply, ← map_mul, ← map_mul]
-    congr 2
-    group
-  · obtain ⟨e, he, h1⟩ := ((towerGaloisCorrespondence_holds k Q T).2.1 V.toSubgroup V.isOpen).2.2 (T.af d) hd
-    rw [T.inj h1]
-    exact he
-
 omit [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-
-theorem mem_sol (h : T.IsFreeOnPlacesWithGenus g) : T.Sol g ⊤ :=
-  ⟨T, AlgHom.id k _, h, fun _ _ => rfl, top_le_iff.1 fun z _ => ⟨z, rfl⟩⟩
-
-theorem mem_ext : T.Ext (RingHom.id k) T (RingHom.id _) :=
-  ⟨fun _ => rfl, fun _ _ => rfl, top_le_iff.1 fun z _ => subset_adjoin _ _ ⟨z, rfl⟩⟩
-
-theorem tower_lift_id_one_one (B : Finset T.KK) : T.LiesOverWithActionFixing id 1 1 B := ⟨fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
 
 end ProPGrothendieck

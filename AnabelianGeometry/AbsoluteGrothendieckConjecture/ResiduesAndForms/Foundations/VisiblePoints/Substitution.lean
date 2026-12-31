@@ -209,10 +209,6 @@ def subst_e (g : Matrix (Fin (d + 1)) (Fin (d + 1)) K)
     (by rw [subst_σ_comp, Matrix.mul_nonsing_inv g (isUnit_iff_ne_zero.2 (subst_det_ne_zero g hg)),
       subst_σ_one])
 
-theorem subst_e_apply (g : Matrix (Fin (d + 1)) (Fin (d + 1)) K)
-    (hg : ∀ j l, ‖g j l - if j = l then 1 else 0‖ < 1) (P : MvPolynomial (Fin (d + 1)) K) :
-    subst_e g hg P = subst_σ g P := rfl
-
 theorem subst_pderiv (g : Matrix (Fin (d + 1)) (Fin (d + 1)) K) (l : Fin (d + 1))
     (P : MvPolynomial (Fin (d + 1)) K) :
     pderiv l (subst_σ g P) = subst_σ g (∑ j, C (g j l) * pderiv j P) := by
@@ -367,8 +363,6 @@ def subst_φ : GaussCompletion K d ≃+* GaussCompletion K d :=
         denseRange_ι (isClosed_eq ((subst_φ1_cont g hg).comp (subst_φ0_cont g hg))
           continuous_id) (fun f => ?_) x
       rw [subst_φ0_ι, subst_φ1_ι, RingEquiv.symm_apply_apply])
-
-theorem subst_φ_apply (x : GaussCompletion K d) : subst_φ g hg x = subst_φ0 g hg x := rfl
 
 theorem subst_φ0_norm (x : GaussCompletion K d) : ‖subst_φ0 g hg x‖ = ‖x‖ := by
   refine isClosed_property (p := fun x => ‖subst_φ0 g hg x‖ = ‖x‖) denseRange_ι

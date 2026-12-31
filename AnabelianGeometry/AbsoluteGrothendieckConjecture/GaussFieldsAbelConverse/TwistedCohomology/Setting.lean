@@ -150,13 +150,6 @@ theorem exists_isometry_gaussCompletion {CC K : Type} [NormedField CC] [Complete
   · rw [gaussCompletionVar, hι, hψ]
     simp [E]
 
-theorem exists_isometry_gaussCompletion_setting {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] [CompleteSpace CC]
-    {S : gaussFieldSetting p CC} {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] (d : ℕ)
-    (hg : S.g = d + 1) (k : K →+* CC) (hk : ∀ c, ‖k c‖ = ‖c‖) (hkC : ∀ c, k c ∈ S.C') :
-    ∃ ι : GaussCompletion K d →+* CC, (∀ f, ‖ι f‖ = ‖f‖) ∧ (∀ c, ι (gaussCompletionConst K d c) = k c) ∧
-      ∀ a, ι (gaussCompletionVar K d a) = S.y (Fin.cast hg.symm a) :=
-  exists_isometry_gaussCompletion d S.g hg S.C' S.y S.gauss k hk hkC
-
 end AbsoluteGrothendieck.GaussFieldAbelConverse.Ch
 
 end

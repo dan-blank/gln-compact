@@ -20,10 +20,6 @@ theorem thetaTranslate_const_smul (b : Fin (g + g) → ℝ) (c : ℂ) (F : (Fin 
     tr b (c • F) = c • tr b F := by
   funext x; simp only [tr, Pi.smul_apply, smul_eq_mul]; ring
 
-theorem norm_thetaTranslate_apply (b : Fin (g + g) → ℝ) (F : (Fin (g + g) → ℝ) → ℂ) (x : Fin (g + g) → ℝ) :
-    ‖tr b F x‖ = ‖F (x + b)‖ := by
-  simp only [tr, norm_mul, norm_circleExp₄, one_mul]
-
 theorem small_finset_prod₂ {ι : Type} (s : Finset ι) {H : ℝ} {x : ι → ℂ} (h : ∀ i ∈ s, IsSmallAlgebraicInteger H (x i)) :
     IsSmallAlgebraicInteger (H ^ s.card) (∏ i ∈ s, x i) := by
   classical

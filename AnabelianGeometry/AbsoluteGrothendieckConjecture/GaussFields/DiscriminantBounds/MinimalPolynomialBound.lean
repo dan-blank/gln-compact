@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.DiscriminantBounds.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussCompletionMoments.Derivations
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.DiscriminantBounds.GaussNorm
 
 namespace AbsoluteGrothendieck.GaussFields.H0

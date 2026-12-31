@@ -4,19 +4,6 @@ namespace AbsoluteGrothendieck.ConstantClassPlane.Line
 open AbsoluteGrothendieck.L0 Finset Filter Topology
 noncomputable section
 
-theorem diagonalSeriesHom_C {A : Type} [CommRing A] (g : PowerSeries A) : diagonalSeriesHom (PowerSeries.C g) = g := by
-  ext k
-  rw [coeff_diagonalSeriesHom, Finset.sum_eq_single (0, k)]
-  · simp [PowerSeries.coeff_C]
-  · intro q hq hne
-    rw [mem_antidiagonal_iff_add_eq] at hq
-    have h1 : q.1 ≠ 0 := by
-      intro h0
-      exact hne (Prod.ext h0 (by simp; omega))
-    simp [PowerSeries.coeff_C, h1]
-  · intro h
-    exact absurd (by simp) h
-
 section Map
 variable {K K1 : Type} [NontriviallyNormedField K] [CharZero K] [NontriviallyNormedField K1] [CharZero K1]
 
@@ -26,10 +13,6 @@ def restrictToLine₂ (φ : K →+* K1) (t : K1) : IteratedPowerSeries K →+* P
 theorem coeff_l (φ : K →+* K1) (t : K1) (f : IteratedPowerSeries K) (k : ℕ) :
     PowerSeries.coeff k (restrictToLine₂ φ t f) = ∑ q ∈ antidiagonal k, t ^ q.2 * φ (co f q.1 q.2) := by
   simp [restrictToLine₂, coeff_diagonalSeriesHom, PowerSeries.coeff_map, PowerSeries.coeff_rescale, co]
-
-theorem restrictToLine₂_C (φ : K →+* K1) (t : K1) (g : PowerSeries K) :
-    restrictToLine₂ φ t (PowerSeries.C g) = PowerSeries.rescale t (PowerSeries.map φ g) := by
-  simp [restrictToLine₂, PowerSeries.map_C, diagonalSeriesHom_C]
 
 theorem constantCoeff_restrictToLine (φ : K →+* K1) (t : K1) (f : IteratedPowerSeries K) :
     PowerSeries.constantCoeff (restrictToLine₂ φ t f) = φ (co f 0 0) := by

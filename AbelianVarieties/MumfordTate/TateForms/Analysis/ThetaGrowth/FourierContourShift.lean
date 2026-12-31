@@ -36,20 +36,6 @@ theorem bFourPhi_diff {d : ℕ} (m : Fin d → ℤ) (F : (Fin d → ℂ) → ℂ
   unfold bFourPhi
   fun_prop
 
-theorem bFourPhi_real {d : ℕ} (m : Fin d → ℤ) (F : (Fin d → ℂ) → ℂ) (B : ℝ)
-    (hB : ∀ x, (∀ i, |(x i).im| ≤ 1) → ‖F x‖ ≤ B) (x : Fin d → ℝ) :
-    ‖bFourPhi m F (rc x)‖ ≤ B := by
-  rw [bFourPhi_norm]
-  have h1 : ∀ i, (rc x i).im = 0 := fun i => by simp [rc]
-  simp only [h1, mul_zero, Finset.sum_const_zero, neg_zero, Real.exp_zero, one_mul]
-  exact hB _ fun i => by simp [h1]
-
-theorem norm_circle_character_eq_one (x : ℝ) : ‖ee x‖ = 1 := by
-  unfold ee
-  have h : (2 * (Real.pi : ℂ) * I * (x : ℂ)) = ((2 * Real.pi * x : ℝ) : ℂ) * I := by
-    push_cast; ring
-  rw [h, Complex.norm_exp_ofReal_mul_I]
-
 theorem bFour_mFourier {d : ℕ} (m : Fin d → ℤ) (x : Fin d → ℝ) :
     mFourier m (fun i => (x i : UnitAddCircle)) = ee (∑ i, (m i : ℝ) * x i) := by
   simp only [mFourier, ContinuousMap.coe_mk, fourier_coe_apply, ee]

@@ -9,11 +9,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem handle_word_wordOfLetter {g : ℕ} (m : ℕ) (i : Fin (g * 2)) : includeGenusWord m (wordOfLetter i) = wordOfLetter (ab m i) := rfl
-
-theorem handle_word_wordOfPair {g : ℕ} (m : ℕ) (i l : Fin (g * 2)) :
-    includeGenusWord m (wordOfPair i l) = wordOfPair (ab m i) (ab m l) := rfl
-
 theorem tr_ne {g m : ℕ} (c : Fin m) (j' : nonemptyWordLe (g * 2) 2) : wordOfLetter (cu g c) ≠ includeGenusWord m j' := by
   intro h
   have h1 : [cu g c] = j'.1.map (ab m) := congrArg Subtype.val h

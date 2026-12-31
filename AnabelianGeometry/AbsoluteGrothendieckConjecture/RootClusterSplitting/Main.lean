@@ -244,76 +244,9 @@ theorem root_cluster_splitting {U V : B →L[K] B} {P : K[X]} {c : K} (h : appro
   · rw [← range_sum_eq_limsupGrowthLeSubspace h hp a]
     exact isClosed_range_of_isIdempotentElem (hidem a)
 
-theorem limsupGrowthLeSubspace_eq_geometricGrowthSubspace {U V : B →L[K] B} {P : K[X]} {c : K} (h : approxPolynomialRelation U V P c) (hc : c ≠ 0)
-    (a : K) (ha : a ∈ P.roots) :
-    limsupGrowthLeSubspace U a (normRootRadius c P.natDegree) = geometricGrowthSubspace U a (normRootRadius c P.natDegree) := by
-  obtain ⟨n, f, b, hp⟩ := exists_idempotentClusterDecomposition_one h
-  obtain ⟨hi, -, hs, hcomm, -, hgr, hlow⟩ := hp
-  obtain ⟨-, hV, -, hP, -, -, hPU⟩ := h
-  have hc0 : 0 < ‖c‖ := norm_pos_iff.mpr hc
-  have hm : 0 < P.natDegree := by
-    rcases Nat.eq_zero_or_pos P.natDegree with h0 | h0
-    · exfalso
-      rw [eq_one_of_monic_natDegree_zero hP h0, roots_one] at ha
-      exact Multiset.notMem_zero a ha
-    · exact h0
-  have hr0 : 0 < normRootRadius c P.natDegree := Real.rpow_pos_of_pos hc0 _
-  have hrm : normRootRadius c P.natDegree ^ P.natDegree = ‖c‖ := by
-    rw [normRootRadius, one_div, Real.rpow_inv_natCast_pow (norm_nonneg c) hm.ne']
-  have hUf : ∀ i, Commute U (f i) := fun i => hcomm i U (Commute.refl U) (Commute.one_right U)
-  apply le_antisymm
-  · intro v hv
-    have hv1 : v = ∑ i, f i v := by rw [← ContinuousLinearMap.sum_apply, hs]; rfl
-    rw [hv1]
-    refine Submodule.sum_mem _ fun i _ => ?_
-    by_cases hfar : normRootRadius c P.natDegree < ‖a - b i‖
-    · rw [apply_eq_zero_of_mem_limsupGrowthLeSubspace (hi i) (hUf i) hr0.le hfar (hgr i) hv]
-      exact Submodule.zero_mem _
-    · have hnear : ‖a - b i‖ ≤ normRootRadius c P.natDegree := not_lt.mp hfar
-      rcases hlow hc0 i with ⟨ρ, hρ, hρgr⟩ | ⟨hfi, hall⟩
-      · apply tame_of_gr (hi i) (hUf i)
-        have hsubf : Commute (subScalarContinuousLinearMap U (b i)) (f i) :=
-          (hUf i).sub_left (Algebra.commutes (b i) (f i))
-        have h2 : hasPowerGrowthLe ((b i - a) • f i) (‖b i - a‖ * 1) :=
-          hasPowerGrowthLe_smul _ (hasPowerGrowthLe_idem (hi i))
-        have hc' : Commute (subScalarContinuousLinearMap U (b i) * f i) ((b i - a) • f i) :=
-          ((hsubf.symm.mul_right (Commute.refl (f i))).smul_left _).symm
-        have hsum := hasPowerGrowthLe_add hc' (hρgr _ hρ) h2 hr0.le (by positivity)
-        have hmax : max (normRootRadius c P.natDegree) (‖b i - a‖ * 1) = normRootRadius c P.natDegree := by
-          rw [mul_one, norm_sub_rev]; exact max_eq_left hnear
-        rw [hmax] at hsum
-        have heq : subScalarContinuousLinearMap U (b i) * f i + (b i - a) • f i = subScalarContinuousLinearMap U a * f i := by
-          rw [subScalarContinuousLinearMap_eq U a (b i), add_mul, smul_one_mul]
-        rwa [heq] at hsum
-      · rw [hfi]
-        apply tame_of_gr IsIdempotentElem.one (Commute.one_right U)
-        rw [mul_one]
-        refine hasPowerGrowthLe_sub_of_roots_near hP hm a (fun x hx => ?_) hr0 ?_
-        · calc ‖x - a‖ = ‖(x - b i) + (b i - a)‖ := by rw [sub_add_sub_cancel]
-            _ ≤ max ‖x - b i‖ ‖b i - a‖ := IsUltrametricDist.norm_add_le_max _ _
-            _ ≤ normRootRadius c P.natDegree :=
-              max_le (hall x hx) (by rw [norm_sub_rev]; exact hnear)
-        · rw [hPU, norm_smul, hrm]
-          calc ‖c‖ * ‖V‖ ≤ ‖c‖ * 1 := mul_le_mul_of_nonneg_left hV (norm_nonneg _)
-            _ = ‖c‖ := mul_one _
-  · intro v hv s hs
-    obtain ⟨C, hC⟩ := hv
-    have hC0 : 0 ≤ C := by
-      have h0 := hC 0
-      rw [pow_zero, pow_zero, mul_one] at h0
-      exact (norm_nonneg _).trans h0
-    exact ⟨C, fun n => (hC n).trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr0.le hs.le n) hC0)⟩
-
 end main
 
 theorem rootClusterSplitting_holds : rootClusterSplitting := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ h R hR => root_cluster_splitting h R hR
-
-theorem main_inv : rootClusterSummandsStable := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ h _ _ v hv =>
-  limsupGrowthLeSubspace_invariant h _ _ v hv
-
-theorem main_tame : rootClusterSummandsPowerGrowth := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ h hc a ha =>
-  limsupGrowthLeSubspace_eq_geometricGrowthSubspace h hc a ha
 
 theorem main_reps : rootClusterRepresentativesExist := by
   intro K _ _ P r hr
@@ -347,8 +280,6 @@ theorem main_reps : rootClusterRepresentativesExist := by
         · rw [h1] at hbb; exact absurd hbb (not_le.mpr (hnear b' h2))
         · rw [h2, norm_sub_rev] at hbb; exact absurd hbb (not_le.mpr (hnear b h1))
         · exact huniq b h1 b' h2 hbb
-
-theorem twoClusterExample_holds : twoClusterExample := twoClusterExample_of_diagonal_operators
 
 end
 

@@ -89,18 +89,6 @@ theorem gaussReducedDegree_eq (p : F[X]) (d : ℕ) (h1 : ‖p.coeff d‖₊ = ab
   · exact h
   · exact absurd s1 (h2 _ h).ne
 
-theorem gaussReducedDegree_C_mul (c : F) (hc : c ≠ 0) (p : F[X]) :
-    gaussReducedDegree (C c * p) = gaussReducedDegree p := by
-  by_cases hp : p = 0
-  · rw [hp, mul_zero]
-  obtain ⟨h1, h2⟩ := gaussReducedDegree_spec p hp
-  have hc' : 0 < ‖c‖₊ := nnnorm_pos.2 hc
-  apply gaussReducedDegree_eq
-  · rw [coeff_C_mul, nnnorm_mul, h1, gaussP_C_mul]
-  · intro i hi
-    rw [coeff_C_mul, nnnorm_mul, gaussP_C_mul]
-    exact mul_lt_mul_of_pos_left (h2 i hi) hc'
-
 theorem gaussReducedDegree_zero (p : F[X]) (hp : p ≠ 0) (h : gaussReducedDegree p = 0) :
     ∃ c : F, c ≠ 0 ∧ ∃ h : F[X], abGaussP h < 1 ∧ p = C c * (1 + h) := by
   obtain ⟨h1, h2⟩ := gaussReducedDegree_spec p hp

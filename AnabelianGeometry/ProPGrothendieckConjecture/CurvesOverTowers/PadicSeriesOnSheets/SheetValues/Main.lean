@@ -103,5 +103,4 @@ theorem faithfulClassesNearZero_holds : FaithfulClassesNearZero := by
   rw [(dv' i j W w').2, place_ev_pow v.1 (y0 W w').1, mul_left_comm]
   simp only [coe_Qb_eq_algebraMap, map_div₀, map_pow]
   rw [mul_div_cancel₀ _ (pow_ne_zero _ ((map_ne_zero _).2 (y0 W w').2))]
-theorem faithfulClassesNearZero_of_valuesAtPointsOverPoint (_ : ValuesAtPointsOverPoint₂) : FaithfulClassesNearZero := faithfulClassesNearZero_holds
 end ProPGrothendieck.CurvesOverTowers

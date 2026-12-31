@@ -15,7 +15,5 @@ def DemushkinSurfaceQuotientGenus : Prop := UniformWeightSurfaceGroups.SubAuxili
       ∀ l : F → ℤ_[p], IsContinuousHomKilling p V (TowerIntersection p ρ W) l → IsContinuousHomKilling p V (TowerIntersection p ρ V) l
 
 def FinalReductionOfTower : Prop := UniformWeightSurfaceGroups.SubAuxiliaryStatement p → UniformWeightSurfaceGroups.SymAuxiliaryStatement p → UniformWeightSurfaceGroups.TowerProperty p → FullTowerIsCurveTower p
-def SenWeightsExistOfParts : Prop := UniformWeightSurfaceGroups.SubAuxiliaryStatement p → UniformWeightSurfaceGroups.SymAuxiliaryStatement p → UniformWeightSurfaceGroups.TowerProperty p → ThickLeavesTheorem p → DemushkinAllQuotientsSurfaceGroups p → WeightDetermination p
-
 end
 end AbsoluteGrothendieck.UniformWeights

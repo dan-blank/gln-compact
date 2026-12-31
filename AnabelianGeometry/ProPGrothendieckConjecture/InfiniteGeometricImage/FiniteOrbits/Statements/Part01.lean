@@ -22,5 +22,4 @@ def AtomStatement₃ : Prop := ForallIntersectionMeasures fun p _ Y u x y μ => 
 def FreePairHeisenbergQuotient : Prop := ForallSurfaceGroups fun p _ Y => ∀ a b : Y.Q, ¬ Commute a b → ∀ F, F = (Subgroup.closure {a, b}).topologicalClosure → ∃ α β γ : Y.Q → ℤ_[p], ContinuousOn α F ∧ ContinuousOn β F ∧ ContinuousOn γ F ∧
   (∀ g ∈ F, ∀ h ∈ F, α (g * h) = α g + α h ∧ β (g * h) = β g + β h ∧ γ (g * h) = γ g + γ h + α g * β h) ∧ α a = 1 ∧ α b = 0 ∧ β a = 0 ∧ β b = 1 ∧ γ a = 0 ∧ γ b = 0
 def NoAtomAtOne : Prop := ForallIntersectionMeasures fun _ _ Y _ x y μ => ∀ ε > 0, ∃ N : Subgroup Y.Q, IsOpenCharacteristicSubgroup N ∧ ∀ V ≤ N, IsOpenCharacteristicSubgroup V → ‖μ (DoubleCosetsMeeting x y V)‖ < ε
-def OfS : Prop := (F0 → FewFixedPointsSmallMass) ∧ (FewFixedPointsSmallMass → CellsAreClassesStatement → AtomStatement₃) ∧ (IntersectionMeasureStatement → F0 → FewFixedPointsSmallMass → CellsAreClassesStatement → FreePairHeisenbergQuotient → NoAtomAtOne)
 end ProPGrothendieck.SO.FiniteOrbits₃

@@ -25,32 +25,6 @@ end
 variable {k L : Lin} [Tensor k] [Complete k] [Products k] [Tensor L] [Complete L] [Products L] {ι : Type} {M : Kron k ι} {j : SitedFieldEmbedding k L}
   {P X D : L.Sub Unit} {T Z : Set Site}
 
-theorem exists_avoiding {N : Mod k} (d : Definable (N.naturalOrOffSiteOperators j) D) (o : On Z P) (c : Z.Countable) (z : Disjoint Z T) (t : T ⊆ N.sites)
-    (h : ∀ θ : Op k, Lies Zᶜ θ → Keeps (up j θ) (P ⊓ D)) :
-    ∃ g : Laurent.Sym, (∀ s ∈ Z, g s = s) ∧ On Tᶜ (perm g D) ∧ P ⊓ D = P ⊓ perm g D := by
-  obtain ⟨B, sub, cB, d⟩ := definable_countable d
-  have := (cB.mono (Set.sep_subset B (Lies N.sitesᶜ))).to_subtype
-  obtain ⟨Z', z', c', l⟩ := (lies_pi.2 fun b : {b ∈ B | Lies N.sitesᶜ b} => b.2.2).exists_countable
-  obtain ⟨x, r⟩ := Set.countable_iff_exists_subset_range.1 (cB.preimage (up j).injective)
-  obtain ⟨g, f, lx⟩ := Stable.exists_copy (c.union c') (N.countable.mono t) x
-  obtain ⟨θ, u, lθ, e⟩ := OpField.swaps g _ x (c.union c') f
-  have split b (m : b ∈ B) : (∃ n, up j (x n) = b) ∨ Lies Z' b := by
-    obtain ⟨a, -, rfl⟩ | n := sub m
-    exacts [.inl ((r m).imp fun _ e => by rw [e]), .inr (l.apply ⟨b, m, n⟩)]
-  have conj : img (up j θ) D ≤ perm g D := definable_conj d fun b m => by
-    obtain ⟨n, rfl⟩ | l := split b m
-    · rw [← map_mul, e, map_mul, map_smul]
-    · rw [l.fixed fun s m => f s (.inr m)]; exact (((up j).lies_iff.2 lθ).apart l (by grind)).commute
-  have f s (m : s ∈ Z) := f s (.inl m)
-  refine ⟨g, f, definable_on (definable_copy (B := {a | Lies Tᶜ a}) d fun b m => ?_) fun _ => id, ?_⟩
-  · obtain ⟨n, rfl⟩ | l := split b m
-    · rw [← map_smul]; exact (up j).lies_iff.2 ((lx.apply n).mono (by grind))
-    · rw [l.fixed (by grind)]; exact l.mono (by grind)
-  have same := eq_of_le_of_rk_le (h θ (lθ.mono (by grind))) (by
-    rw [Stable.rk_img, Op.ker_eq_bot.2 (Op.isUnit_iff_bijective.1 (u.map (up j))).1]; simp)
-  refine eq_of_le_of_rk_le (le_inf inf_le_left (same.ge.trans ((img_mono inf_le_right).trans conj))) ?_
-  rw [← (perm g).rk_eq (P ⊓ D), Hom.map_inf, On.fixed o f]
-
 namespace Kron
 
 def Matched (M : Kron k ι) (γ : ℝ) : Prop :=

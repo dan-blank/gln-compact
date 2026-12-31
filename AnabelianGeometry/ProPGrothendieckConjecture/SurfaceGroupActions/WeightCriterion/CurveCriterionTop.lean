@@ -9,7 +9,6 @@ open scoped Pointwise Matrix
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z Z' : Ac Y} {A : Subgroup Z.E} {A' : Subgroup Z'.E}
 def germActsThrough (Z : Ac Y) (A : Subgroup Z.E) (Z' : Ac Y) (A' : Subgroup Z'.E) : Prop :=
   ∀ U : OpenSubgroup Z'.E, Z.HoldsNearOne A fun e => ∃ e' ∈ A', e' ∈ U ∧ Z'.pr e' = Z.pr e ∧ Z'.κ e' = Z.κ e
-theorem germActsThrough_of_le (h : Z.IsDominatedByAction A Z' A') : germActsThrough Z A Z' A' := h.2
 theorem near_relation_of_germActsThrough (h : germActsThrough Z A Z' A') (R : padicAbsGaloisGroup p → MulAut Y.Q → Prop) (hR : Z'.HoldsNearOne A' fun e => R (Z'.pr e) (Z'.κ e)) :
     Z.HoldsNearOne A fun e => R (Z.pr e) (Z.κ e) := by
   obtain ⟨U', hU'⟩ := hR

@@ -31,15 +31,6 @@ theorem reduction_transcendental_artinSchreier {x w : F} (hx : LiesOverGaussPoin
   have h2 : M.R i (⟨x, xm⟩ - ⟨_, cm⟩) = 0 := by
     rw [map_sub, (M.rd i).2.2.2 c cm, hc, ← reduction_coe_eq_residue, sub_self]
   exact absurd ((residue_eq_zero_iff_valuation_lt_one₃ M i _).1 h2) (not_lt.2 (hx.2 c c.2).ge)
-theorem reduction_one_add_add_smul {w : F} {c : Ω} (hc : ‖b.j c‖ < 1) (h : M.red i w ≠ 0) : M.red i (1 + w + c • w) = M.red i w + 1 := by
-  have hw : w ∈ M.V i := by
-    by_contra n
-    exact h (dif_neg n)
-  have co : c ∈ b.O := (b.ok.2.2.1 c).2 hc.le
-  have cm : algebraMap Ω F c ∈ M.V i := (algebraMap_mem_V_iff M i c).2 co
-  have e : 1 + w + c • w = ((1 + ⟨w, hw⟩ + ⟨_, cm⟩ * ⟨w, hw⟩ : M.V i) : F) := by
-    rw [Algebra.smul_def]; rfl
-  rw [e, reduction_coe_eq_residue, map_add, map_add, map_mul, (M.rd i).2.2.2 ⟨c, co⟩ cm, residue_eq_zero_of_norm_lt_one₄ b ⟨c, co⟩ hc, map_zero, zero_mul, add_zero, map_one, ← reduction_coe_eq_residue, add_comm]
 end
 theorem adjoin_pair_generators_eq_top {κ L : Type} [Field κ] [Field L] [Algebra κ L] (x w : L) (x₀ w₀ : κ⟮x, w⟯) (hx : x₀.1 = x) (hw : w₀.1 = w) : IntermediateField.adjoin κ {x₀, w₀} = ⊤ := by
   apply IntermediateField.lift_injective
@@ -80,16 +71,6 @@ theorem exists_artinSchreier_model_field (hl : l ≠ 2) (i₀ : Fin M.n) {x w : 
 variable {M} {k : FinitePadicSubfield l} {ρ : ℝ} {f r : ℕ} {R L B : Type} [NormedCommRing R] [Field L] [Algebra κ L] [NormedField B] [Algebra κ B]
   {P : PadicSections.G.LocalCurveModels.HeightTwoPeriodRing k ρ f R} {τ : Au l → ConstantPreservingAut₃ Ω F} {S : Sv P r} {a : κ} {ε : ℤˣ} {x w : F} {x₀ w₀ : L} (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) (Y : TiltedEllipticCover E B)
   {T : PicardTorsionBasis l Ω F} {U : Submodule ℚ_[l] (Fin T.w → ℚ_[l])} (ι : U →ₗ[ℚ_[l]] S.Z)
-include Y in
-theorem q5_z (hι : CoverInclusionCondition X T ι) (h : IsArtinSchreierCurve (k := κ) l x₀ w₀) (z : ConstantPreservingAut₃ Ω F) (z1 : OnK z 1) (zt : z.σ M.t = M.t) (zx : z.σ x = x) {d : Ω} (hd : ‖b.j d‖ < 1) (zw : z.σ w = 1 + w + d • w)
-    (s₀ : L →ₐ[κ] L) (sx : s₀ x₀ = x₀) (sw : s₀ w₀ = w₀ + 1) (u : PtL a L) (cu : ¬ IsNonconstantPoint a (∑ i ∈ Finset.range l, H.mp a (s₀ ^ i) u)) (v : U) (hv : ms T z v = v) :
-    modelPointHom x w x₀ w₀ X E u (ι v) = 0 := by
-  have w0 : w₀ ≠ 0 := fun h0 => h.2.2.2.2.1 (h0 ▸ isAlgebraic_zero)
-  have hφ : ∀ i e, mapsCoordinatesToReductions M x w x₀ w₀ i e → e (s₀ x₀) = M.red i (z.σ x) ∧ e (s₀ w₀) = M.red i (z.σ w) := fun i e h => ⟨by rw [sx, zx, h.1], by
-    rw [sw, zw, reduction_one_add_add_smul M i hd (by rw [← h.2]; exact (map_ne_zero e).2 w0), map_add, map_one, h.2]⟩
-  have st := modelPointHom_inertial_transport x w x₀ w₀ X E Y h.2.2.2.2.2.1 z 1 1 1 z1 (fun _ => rfl) (Wm_one_zero k) zt (Lf_one₂ Pf.hN1 E) s₀ hφ ι hι v v hv.symm
-  simp only [Units.val_one, Module.End.one_apply] at st
-  exact apply_eq_zero_of_orbit_sum_constant a (modelPointHom x w x₀ w₀ X E) (ι v) s₀ (modelPointHom_const x w x₀ w₀ X E) st u cu
 end
 theorem exists_unit_eq_boundedHomSpace_action {l : ℕ} [Fact l.Prime] {G E : Type} [Group G] [AddCommGroup E] [Module ℚ_[l] E] (C : Cy l G E) {σ : G} (hσ : σ ∈ C.I) : ∃ t : (End ℚ_[l] E)ˣ, t.1 = C.t σ :=
   ⟨⟨C.t σ, C.t σ⁻¹, by rw [← C.mul.2 _ hσ _ (inv_mem hσ), mul_inv_cancel, C.mul.1], by rw [← C.mul.2 _ (inv_mem hσ) _ hσ, inv_mul_cancel, C.mul.1]⟩, rfl⟩
@@ -100,36 +81,5 @@ theorem comp_inclusion_mem_lattice {j : CoverHom Λ.E c.S} (h : j ∈ InducedHom
   have h1 : j ∘ₗ c.ι ∈ MapSubgroupAlongEmbedding c.X Λ.E c.ι := AddSubgroup.subset_closure ⟨j, h, rfl⟩
   unfold Lc.lat
   exact Submodule.subset_span h1
-set_option maxHeartbeats 1000000 in
-theorem modelPointHom_equivariant_of_fixing (C : Cy l (Au l) Λ.E.toSv.Z) (hI : Λ.IsCompatibleCyclotomicDatum k₀ C) (hg : IntermediateField.adjoin κ {x₀, w₀} = ⊤) (u : PtL a L) (σ : Au l) (hσ : σ ∈ C.I) (s : ConstantPreservingAut₃ Ω F) (o : AutLiesOver b s σ)
-    (st : s.σ M.t = M.t) (sx : s.σ x = x) (sw : s.σ w = w) (v v' : c.U) (hv : v'.1 = ms T s v) :
-    modelPointHom x w x₀ w₀ c.X Λ.E u (c.ι v') = C.t σ (modelPointHom x w x₀ w₀ c.X Λ.E u (c.ι v)) := by
-  obtain ⟨g, hs, hj⟩ := o
-  have hi := (hI.2.2 σ).2.1.1 hσ
-  have z0 : (fun c => σ c ^ l ^ 0) = ⇑σ := by funext c; simp
-  obtain ⟨t, ht⟩ := exists_unit_eq_boundedHomSpace_action C hσ
-  have hL : Λ.E.C.LiftsCoefficientMap Λ.E.C (fun c => σ c ^ l ^ 0) Λ.ρ t.1.toAddMonoidHom := by
-    rw [z0, ht]; exact (hI.2.2 σ).2.2.2 hσ
-  have := modelPointHom_inertial_transport x w x₀ w₀ c.X Λ.E Λ.Y hg s g σ t hs hj ⟨hi.1.1, hI.1.2 σ hi.1, fun c hc => by simpa using hi.2 c hc⟩ st hL (AlgHom.id κ L)
-    (fun i e h => ⟨by rw [sx]; exact h.1, by rw [sw]; exact h.2⟩) c.ι c.ok.2.1 v v' hv u
-  rwa [pointMap_id₂, ht] at this
 end
-set_option maxHeartbeats 1000000 in
-theorem q5_of (nz : ZeroMapOnlyConstants) (as : ArtinSchreierMapConstantTrace) : Q5 := by
-  intro l _ Ω κ F _ _ _ _ b a ε k₁ τ T hl hS hA k₀ k Λ C M c z x w hI hD hT hM
-  obtain ⟨-, zx, ⟨d, hd, zw⟩, ⟨U, gU, wU⟩, hv⟩ := hT
-  obtain ⟨i₀, rfl⟩ := hM U gU
-  obtain ⟨tw, eq⟩ := reduction_transcendental_artinSchreier M i₀ gU wU (hv _ gU wU)
-  obtain ⟨L, _, _, x₀, w₀, e₀, h, p₀⟩ := exists_artinSchreier_model_field M hl i₀ tw eq
-  obtain ⟨s₀, u, sx, sw, nu, cu⟩ := as l κ L a ε x₀ w₀ hS ((Pf.hM0 l Ω F).2 κ b).2.1 h
-  refine ⟨_, comp_inclusion_mem_lattice c (modelPointHom_mem_lattice x w x₀ w₀ c.X Λ.E u), fun h0 => ?_, fun v hv => ?_, fun σ hσ s o st sx sw v v' hv => ?_⟩
-  · rw [modelPointHom_eq_sum] at h0
-    refine nz l Ω κ F b a ε k₁ τ T hl hS hA k Λ M c _ _ (modelPointPartHom_spec x w x₀ w₀ c.X Λ.E u) h0 i₀ ?_
-    unfold modelPointOnPart
-    rw [dif_pos ⟨e₀, p₀⟩]
-    exact pointMap_nonconstant a _ nu
-  · rw [LinearMap.comp_apply]
-    exact q5_z c.X Λ.E Λ.Y c.ι c.ok.2.1 h z hD.1 hD.2.2.1 zx hd zw s₀ sx sw u cu v hv
-  · rw [LinearMap.comp_apply, LinearMap.comp_apply]
-    exact modelPointHom_equivariant_of_fixing c C hI h.2.2.2.2.2.1 u σ hσ s o st sx sw v v' hv
 end ProPGrothendieck.AbsoluteGenusZero.N

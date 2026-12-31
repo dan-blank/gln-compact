@@ -116,5 +116,4 @@ theorem inertiaLongWordsVanish_holds : InertiaLongWordsVanish := by
     obtain ⟨x, u, v⟩ := mem_closure_iff_nhds.1 m _ (isCompact_univ.eventually_forall_of_forall_eventually (x₀ := e) (P := fun x y => (Z.κ e y)⁻¹ * Z.κ x y ∈ N) fun y _ =>
       (((k_con Z).comp (continuous_const.prodMk continuous_snd)).inv.mul (k_con Z)).continuousAt.eventually_mem (N.isOpen.mem_nhds (by simp)))
     exact ⟨Z.κ x, (Subgroup.closure_le (Subgroup.comap Z.κ (Subgroup.closure (GeometricInertiaUnion 𝓦 ∩ (GeometricInertiaClosure 𝓦 P).map Z.κ)))).2 (by exact fun e ⟨u, v, I, i, w⟩ => Subgroup.subset_closure ⟨⟨I, i, e, w, v, rfl⟩, e, ge i w v u, rfl⟩) v, fun y => u y trivial⟩
-theorem vu_of_lg : VirtuallySolubleAction.LogarithmsOnPolynomialFunctions → InertiaLongWordsVanish := fun _ => inertiaLongWordsVanish_holds
 end ProPGrothendieck.SO.F

@@ -8,45 +8,6 @@ section lmP16
 
 open MeasureTheory Set UnitAddTorus
 
-theorem norm_star_pi {n : ℕ} (v : Fin n → ℂ) : ‖star v‖ = ‖v‖ := by
-  apply le_antisymm
-  · exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => by
-      rw [Pi.star_apply, norm_star]; exact norm_le_pi_norm v i
-  · exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => by
-      rw [← norm_star (v i)]; exact norm_le_pi_norm (star v) i
-
-theorem star_update_eq_update_star {n k : ℕ} [DecidableEq (Fin k)] (v : Fin k → Fin n → ℂ) (i : Fin k)
-    (z : Fin n → ℂ) :
-    (fun j => star (Function.update v i z j)) = Function.update (fun j => star (v j)) i (star z) := by
-  funext j
-  exact Function.apply_update (fun _ => star) v i z j
-
-noncomputable def conjMultilinearMap {n k : ℕ} (f : ContinuousMultilinearMap ℂ (fun _ : Fin k => Fin n → ℂ) ℂ) :
-    ContinuousMultilinearMap ℂ (fun _ : Fin k => Fin n → ℂ) ℂ :=
-  MultilinearMap.mkContinuous
-    { toFun := fun v => star (f fun i => star (v i))
-      map_update_add' := fun v i x y => by
-        simp only [star_update_eq_update_star, star_add, f.map_update_add]
-      map_update_smul' := fun v i c x => by
-        simp only [star_update_eq_update_star, star_smul, f.map_update_smul, star_star] }
-    ‖f‖ fun v => by
-      show ‖star (f fun i => star (v i))‖ ≤ _
-      rw [norm_star]
-      refine (f.le_opNorm _).trans (le_of_eq ?_)
-      simp only [norm_star_pi]
-
-noncomputable def conjMultilinearSeries {n : ℕ} (p : FormalMultilinearSeries ℂ (Fin n → ℂ) ℂ) :
-    FormalMultilinearSeries ℂ (Fin n → ℂ) ℂ := fun k => conjMultilinearMap (p k)
-
-theorem radius_le_radius_conjMultilinearSeries {n : ℕ} (p : FormalMultilinearSeries ℂ (Fin n → ℂ) ℂ) :
-    p.radius ≤ (conjMultilinearSeries p).radius := by
-  refine ENNReal.le_of_forall_nnreal_lt fun r hr => ?_
-  obtain ⟨C, -, hC⟩ := p.norm_mul_pow_le_of_lt_radius hr
-  refine (conjMultilinearSeries p).le_radius_of_bound C fun k => le_trans ?_ (hC k)
-  refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-  unfold conjMultilinearSeries conjMultilinearMap
-  exact MultilinearMap.mkContinuous_norm_le _ (norm_nonneg _) _
-
 noncomputable def periodicTorusMap {n : ℕ} (F : (Fin n → ℂ) → ℂ) (hF : Continuous F)
     (hper : ∀ x (l : Fin n → ℤ), F (x + zc l) = F x) : C(UnitAddTorus (Fin n), ℂ) :=
   ⟨torusFunctionOfRepresentatives F, continuous_torusFunctionOfRepresentatives F hF hper⟩
@@ -178,80 +139,6 @@ theorem integral_unitCube_shift {n : ℕ} (Φ : (Fin n → ℂ) → ℂ) (hΦ : 
     · subst hik; simp [hk]
     · simp [hik, Pi.single_apply]
 
-theorem norm_mFourierCoeff_le_gaussian {n : ℕ} (C : ℝ) (F : (Fin n → ℂ) → ℂ) (B : ℝ) (hF : Differentiable ℂ F)
-    (hper : ∀ x (l : Fin n → ℤ), F (x + zc l) = F x)
-    (hB : ∀ x, ‖F x‖ ≤ B * Real.exp (C * ‖x‖ ^ 2)) (m : Fin n → ℤ) :
-    ‖mFourierCoeff (periodicTorusMap F hF.continuous hper) m‖ ≤
-      B * Real.exp (2 * max C 0) * Real.exp (-(1 / (max C 0 + 1)) * ∑ i, (m i : ℝ) ^ 2) := by
-  set D := max C 0 with hD
-  have hD0 : 0 ≤ D := le_max_right _ _
-  set t := 1 / (D + 1) with ht
-  have ht0 : 0 < t := by rw [ht]; exact div_pos one_pos (by linarith)
-  have htD : D * t ≤ 1 := by
-    rw [ht, mul_one_div, div_le_one (by linarith)]; linarith
-  have hB0 : 0 ≤ B := by
-    have h0 := (norm_nonneg _).trans (hB 0)
-    simpa using h0
-  set S := ∑ i, (m i : ℝ) ^ 2 with hS
-  have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => sq_nonneg _
-  rw [mFourierCoeff_periodicTorusMap, ← integral_unitCube_shift (bFourPhi (-m) F) (bFourPhi_diff _ F hF) (bFourPhi_per _ F hper)
-    (fun i => -(t * m i))]
-  have hS' : {x : Fin n → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1} = univ.pi fun _ => Ioc (0:ℝ) 1 := by
-    ext; simp
-  have hvol : (volume : Measure (Fin n → ℝ)) {x : Fin n → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1} = 1 := by
-    rw [hS']; simp [volume_pi, Measure.pi_pi, Real.volume_Ioc]
-  have key : 0 ≤ 2 * Real.pi - 2 * (D * t) - 1 := by nlinarith [Real.pi_gt_three]
-  have hpt : ∀ x ∈ {x : Fin n → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1},
-      ‖bFourPhi (-m) F (rc x + fun i => ((-(t * m i) : ℝ) : ℂ) * I)‖ ≤
-        B * Real.exp (2 * D) * Real.exp (-t * S) := by
-    intro x hx
-    simp only [Set.mem_setOf_eq] at hx
-    set v : Fin n → ℂ := rc x + fun i => ((-(t * m i) : ℝ) : ℂ) * I with hv
-    have hre : ∀ i, (v i).re = x i := by intro i; simp [hv, rc]
-    have him : ∀ i, (v i).im = -(t * m i) := by intro i; simp [hv, rc]
-    rw [bFourPhi_norm]
-    have hsum : ∑ i, (((-m) i : ℤ) : ℝ) * (v i).im = t * S := by
-      simp only [him, hS, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [Pi.neg_apply, Int.cast_neg]; ring
-    rw [hsum]
-    have hnv : ‖v‖ ^ 2 ≤ 2 + 2 * t ^ 2 * S := by
-      have hr : ‖v‖ ≤ Real.sqrt (2 + 2 * t ^ 2 * S) := by
-        refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun i => ?_
-        refine (Complex.norm_le_abs_re_add_abs_im _).trans ?_
-        rw [hre, him]
-        apply Real.le_sqrt_of_sq_le
-        have hmi : (m i : ℝ) ^ 2 ≤ S :=
-          Finset.single_le_sum (f := fun i => (m i : ℝ) ^ 2) (fun j _ => sq_nonneg _)
-            (Finset.mem_univ i)
-        have h1 : |x i| ≤ 1 := by rw [abs_of_pos (hx i).1]; exact (hx i).2
-        have h2 : |-(t * (m i : ℝ))| ^ 2 = t ^ 2 * (m i : ℝ) ^ 2 := by rw [sq_abs]; ring
-        have h3 : t ^ 2 * (m i : ℝ) ^ 2 ≤ t ^ 2 * S := mul_le_mul_of_nonneg_left hmi (sq_nonneg t)
-        nlinarith [abs_nonneg (x i), abs_nonneg (-(t * (m i : ℝ))),
-          sq_nonneg (|x i| - |-(t * (m i : ℝ))|)]
-      calc ‖v‖ ^ 2 ≤ (Real.sqrt (2 + 2 * t ^ 2 * S)) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hr 2
-        _ = 2 + 2 * t ^ 2 * S := Real.sq_sqrt (by positivity)
-    calc Real.exp (-(2 * Real.pi * (t * S))) * ‖F v‖
-        ≤ Real.exp (-(2 * Real.pi * (t * S))) * (B * Real.exp (D * (2 + 2 * t ^ 2 * S))) := by
-          refine mul_le_mul_of_nonneg_left ((hB v).trans ?_) (Real.exp_pos _).le
-          refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hB0
-          calc C * ‖v‖ ^ 2 ≤ D * ‖v‖ ^ 2 :=
-                mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
-            _ ≤ D * (2 + 2 * t ^ 2 * S) := mul_le_mul_of_nonneg_left hnv hD0
-      _ = B * Real.exp (2 * D) * Real.exp (-(2 * Real.pi * (t * S)) + 2 * D * t ^ 2 * S) := by
-          rw [show D * (2 + 2 * t ^ 2 * S) = 2 * D + 2 * D * t ^ 2 * S by ring, Real.exp_add,
-            Real.exp_add]
-          ring
-      _ ≤ B * Real.exp (2 * D) * Real.exp (-t * S) := by
-          refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_)
-            (mul_nonneg hB0 (Real.exp_pos _).le)
-          nlinarith [mul_nonneg (mul_nonneg hS0 ht0.le) key]
-  have := norm_setIntegral_le_of_norm_le_const (μ := volume)
-    (s := {x : Fin n → ℝ | ∀ i, x i ∈ Ioc (0:ℝ) 1})
-    (C := B * Real.exp (2 * D) * Real.exp (-t * S)) (by rw [hvol]; simp) hpt
-  simp only [Measure.real, hvol, ENNReal.toReal_one, mul_one] at this
-  exact this
-
 theorem hasSum_fourier_of_periodic_differentiable {n : ℕ} (F : (Fin n → ℂ) → ℂ) (hF : Differentiable ℂ F)
     (hper : ∀ x (l : Fin n → ℤ), F (x + zc l) = F x) (K c : ℝ) (hc : 0 < c)
     (hbd : ∀ m, ‖mFourierCoeff (periodicTorusMap F hF.continuous hper) m‖ ≤
@@ -337,32 +224,5 @@ theorem hasSum_fourier_of_periodic_differentiable {n : ℕ} (F : (Fin n → ℂ)
   ring
 
 end lmP16
-
-theorem gauss_four (n : ℕ) (C : ℝ) : ∃ c C' : ℝ, 0 < c ∧ 0 ≤ C' ∧ ∀ (F : (Fin n → ℂ) → ℂ) (B : ℝ), Differentiable ℂ F →
-    (∀ (l : Fin n → ℤ) x, F (x + zc l) = F x) → (∀ x, ‖F x‖ ≤ B * Real.exp (C * ‖x‖ ^ 2)) →
-    ∃ a : (Fin n → ℤ) → ℂ, (∀ m, ‖a m‖ ≤ B * Real.exp C' * Real.exp (-c * ∑ i, (m i : ℝ) ^ 2)) ∧
-      ∀ x : Fin n → ℂ, HasSum (fun m => a m * exp (2 * Real.pi * I * ∑ i, (m i : ℂ) * x i)) (F x) := by
-  have hD0 : 0 ≤ max C 0 := le_max_right _ _
-  have hc : 0 < 1 / (max C 0 + 1) := div_pos one_pos (by linarith)
-  refine ⟨1 / (max C 0 + 1), 2 * max C 0, hc, by linarith, fun F B hF hper hB => ?_⟩
-  have hper' : ∀ x (l : Fin n → ℤ), F (x + zc l) = F x := fun x l => hper l x
-  have hbd := norm_mFourierCoeff_le_gaussian C F B hF hper' hB
-  exact ⟨UnitAddTorus.mFourierCoeff (periodicTorusMap F hF.continuous hper'), hbd,
-    hasSum_fourier_of_periodic_differentiable F hF hper' (B * Real.exp (2 * max C 0)) (1 / (max C 0 + 1)) hc hbd⟩
-
-theorem analytic_conj {n : ℕ} {F : (Fin n → ℂ) → ℂ} (h : AnalyticOnNhd ℂ F Set.univ) :
-    AnalyticOnNhd ℂ (fun x => (starRingEnd ℂ) (F (star x))) Set.univ := by
-  intro x _
-  obtain ⟨p, r, hp⟩ := h (star x) trivial
-  refine ⟨conjMultilinearSeries p, r, hp.r_le.trans (radius_le_radius_conjMultilinearSeries p), hp.r_pos, fun {y} hy => ?_⟩
-  have hy' : star y ∈ Metric.eball (0 : Fin n → ℂ) r := by
-    have e : edist (star y) 0 = edist y 0 := by
-      rw [edist_dist, edist_dist, dist_zero_right, dist_zero_right, norm_star_pi]
-    rw [Metric.mem_eball] at hy ⊢
-    rwa [e]
-  have h2 := (hp.hasSum hy').star
-  show HasSum (fun k => star (p k fun _ => star y)) (starRingEnd ℂ (F (star (x + y))))
-  rw [starRingEnd_apply, star_add]
-  exact h2
 
 end MumfordTateTateForms.LG

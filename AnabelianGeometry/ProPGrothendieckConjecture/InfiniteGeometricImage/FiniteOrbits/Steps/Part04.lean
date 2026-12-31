@@ -64,5 +64,4 @@ theorem freePairHeisenbergQuotient_of_hypothesis (ci : D.InfiniteIndexClosedSubg
   lift g to F using mg
   lift h to F using mh
   simp only [← Subgroup.coe_mul, ee, aa, ab, ag, and_self]
-theorem freePairHeisenbergQuotient_holds : FreePairHeisenbergQuotient := freePairHeisenbergQuotient_of_hypothesis D.ci_holds
 end ProPGrothendieck.SO.FiniteOrbits₃

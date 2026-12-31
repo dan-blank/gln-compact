@@ -20,8 +20,6 @@ def CyclicLayersMotivic : Prop := ∀ (O : OpenSubgroup Y.Q) (ψ : O →* ℂ_[p
 end
 def ForAllMotivicCurves (R : ℕ → (_ _ _ : Prop) → Prop) : Prop := G.ForAllValuedTowersWithCoordinate fun p _ Y T v D x => ∀ (K κ E : Type) [Field K] [NumberField K] [Field κ] [Algebra K κ] [IsAlgClosure K κ] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
   N ι (j : Y.Q →* E) (π : E →* (κ ≃ₐ[K] κ)), Continuous j → Function.Injective j → Continuous π → Function.Surjective π → π.ker = j.range → IsNormalFormOfCurve T N → Lc T N ι j π → IsTowerFrame T v D x ⊤ → R p (HasGenericSimpleZeros T v D N) (CyclicLayersMotivic j π) (SurfaceActionLimitTower.IsCompleteCurveGroup₂ p π)
-def ClosedCurvesGoodOrdinary : Prop := ForAllMotivicCurves fun _ f m c => f → (c ↔ m)
-def MembersWithoutFormClause : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → ¬ ForAllMotivicCurves fun p _ _ c => p = q → ¬ c
 def HasConjugateTails {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Qb p) F] (Γ : Set (RingAut F)) (C : IntermediateField (Qb p) F) (d : RingAut F) (m n : ℕ) : Prop := ∃ r ∈ C, ∃ w ∈ C, ∃ U : ValuationSubring F,
   (∀ c : Qb p, (algebraMap _ F c ∈ U ↔ ‖c‖ ≤ 1) ∧ (‖c‖ ≤ 1 → U.valuation (r - algebraMap _ F c) = 1)) ∧ w ∈ U ∧ U.valuation (w ^ p - w - r ^ 2) < 1 ∧ d r = r ∧ U.valuation ((d ^ p ^ m) w - w - 1) < 1 ∧
   (∀ a ∈ C, a ∈ U → (d ^ p ^ m) a ∈ U ∧ ∀ A, A = Subring.closure ({r, w} ∪ algebraMap (Qb p) F '' {c | ‖c‖ ≤ 1}) → ∃ b ∈ A, ∃ b' ∈ A, U.valuation b = 1 ∧ U.valuation (a * b - b') < 1) ∧
@@ -36,6 +34,4 @@ def CharacterHasAllTails {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p}
   HasConjugateTails {τ | (∀ a ∈ N, τ a = a) ∧ ∀ q, Commute τ (T.af q)} (fx (Qb p) T.af (ψ.ker.map O.subtype)) (T.af d) m (O.index * (2 * Y.g - 2))
 def OneOrbitDistinctCharacters : Prop := G.ForAllValuedTowersWithCoordinate fun p _ Y T v D x => ∀ N, IsNormalFormOfCurve T N → IsTowerFrame T v D x ⊤ → HasGenericSimpleZeros T v D N → ∀ S : OpenSubgroup Y.Q, (∀ q, ∃ s ∈ S, s⁻¹ * q ∈ AuxiliaryGroupSubset T v) → ∃ O ≤ S, ContainsCharacterBall p (CharacterHasAllTails T N O.toSubgroup)
 def TailsGiveRigidCharacters : Prop := ForAllMotivicCurves fun _ f m c => f → m → c
-def ClosedCurveAuxiliaryStatement : Prop := ForAllMotivicCurves fun _ _ m c => c → m
-def OfM : Prop := (CurveOfCurveAtOnePlace → TowerFrameLemma → OneOrbitDistinctCharacters → LC → TailsGiveRigidCharacters) ∧ (TailsGiveRigidCharacters → ClosedCurveAuxiliaryStatement → ClosedCurvesGoodOrdinary)
 end ProPGrothendieck.CurveTowers.M

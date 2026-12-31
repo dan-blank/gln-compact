@@ -43,9 +43,6 @@ theorem ho_prim : ∃ α : HH, IntermediateField.adjoin (GaussCompletion K d) {�
 
 def ho_α : HH := Classical.choose (ho_prim (K := K) (d := d) HH)
 
-theorem ho_α_spec : IntermediateField.adjoin (GaussCompletion K d) {ho_α (K := K) (d := d) HH} = ⊤ :=
-  Classical.choose_spec (ho_prim (K := K) (d := d) HH)
-
 theorem ho_Nex : ∃ N : ℕ, ((p : ℝ)⁻¹) ^ N < 1 / (‖ho_j B HH (ho_α (K := K) (d := d) HH)‖ + 1) := by
   have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   exact exists_pow_lt_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hp1)
@@ -82,22 +79,6 @@ theorem ho_x_alg : isAlgebraicOverSubfield B.S0.FF0 (ho_x B HH) := by
   exact ⟨q, hq0, fun n => ho_H0_le B (hq n), hqx⟩
 
 def ho_S : gaussFieldSetting p CC := settingWithGenerator B.S0 B.hx0 (ho_x B HH) (ho_x_alg B HH) (ho_x_norm B HH)
-
-def baseAdjoinGenerator : Subfield CC := Subfield.closure ((ho_H0 B : Set CC) ∪ {ho_x B HH})
-
-def ho_A (U : Subgroup (padicInertiaSubgroup p)) (hU : IsOpen (U : Set (padicInertiaSubgroup p)))
-    (hK : ∀ z : ℂ_[p], z ∈ fixSet U ↔ ∃ c : K, iK c = z) : GaussFieldArithmeticForm (ho_S B HH) where
-  io := B.io
-  io_norm := B.io_norm
-  memIffMemRangeEmbedding := B.gaussEmbeddingRange
-  U := U
-  U_open := hU
-  H0 := ho_H0 B
-  H0_eq := ho_H0_eq B U hK
-  x_alg := generator_isAlgebraicOverSubfield_base B HH
-  H := baseAdjoinGenerator B HH
-  H_eq := rfl
-  H_le := Subfield.closure_mono (Set.union_subset_union_left _ (ho_H0_le B))
 
 end AbsoluteGrothendieck.GaussFieldAbelConverse.ArithmeticForms₂
 

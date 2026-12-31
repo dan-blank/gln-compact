@@ -66,28 +66,4 @@ theorem sp_of_finite_padic_tower (p : ℕ) [Fact p.Prime] (K K' : Type) [Field K
   have : IsScalarTower ℚ_[p] K K' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : FiniteDimensional ℚ_[p] K' := Module.Finite.trans K K'
   exact ⟨K', _, ‹_›, intermediateField_fg_of_finiteDimensional ⊤, ⟨RingHom.id K'⟩⟩
-theorem memie_main : GroupExtensionExample := by
-  intro p _ g h2 hg
-  obtain ⟨K, Ω, Q, _, _, _, _, _, _, _, L, _, _, _, _, a, b, h, S, hL, hS, hQ, hB⟩ := exists_quotient_stabilizer_actsBy_cyclotomicCharacter p g h2 hg
-  obtain ⟨_, _, -, hP, -⟩ := surfaceQuotientIsProfinite_holds p K Ω Q L ∅ g a b h h2 hL hS hQ
-  obtain ⟨K', L', r, hf, hL', rc, ro, hr, hS'⟩ := exists_finite_constantExtension_curve_containing hL S
-  have := hL.2.2.2.1
-  have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
-  have : IsAlgClosure L Ω := ⟨inferInstance, inferInstance⟩
-  have : IsGalois L Ω := inferInstance
-  have hr' : ∀ s x, r s x = s x := fun s x => DFunLike.congr_fun (hr s) x
-  have hK : ∀ x : Ω, IsAlgebraic K' x ↔ IsAlgebraic K x := fun x => ⟨fun h => h.restrictScalars K, fun h => h.tower_top K'⟩
-  have hG : (Ge L).comap r = Ge L' := Subgroup.ext fun s => by
-    rw [Subgroup.mem_comap, mem_Ge_iff_fixes_algebraic, mem_Ge_iff_fixes_algebraic]
-    simp only [hK, hr']
-  obtain ⟨E, _, _, _, _, j, φ, k1, k2, k3, k4, k5, k6, k7, k8, k9⟩ :=
-    exists_extensionGroup_of_quotient (Ge L) (Ge_normal₃ L) (isClosed_Ge L) h hQ.1 hQ.2.1 hQ.2.2.2 r rc ro
-  let r0 : Ge L' →* Ge L := (r.comp (Ge L').subtype).codRestrict _ fun s => hG.ge s.2
-  refine ⟨K', Ω, Q, E, _, inferInstance, _, _, ‹_›, L', ∅, _, _, ‹_›, ‹_›, ‹_›, _, _, ‹_›, ‹_›, a, b, j, φ, hL', hS,
-    exists_index_openSubgroup_eq_pow_of_proP Fact.out hP, k1, k2, k3, k4, k5, k6.trans hG, k7, fun s hs => k8 s.1 (r0 s) (hQ.2.2.1
-      (maxProPUnramifiedKernel_le_comap Fact.out hK r0 ((rc.comp continuous_subtype_val).subtype_mk _) (fun t x => hr' t.1 x) hs)) rfl,
-    sp_of_finite_padic_tower p K K', fun s c hc => ?_⟩
-  rw [← hr s]
-  exact hB (r s) (fun x hx => (hr' s x).trans (s.commutes ⟨x, hS' x hx⟩)) c (k9 s c hc)
-theorem memie_of (_ms : SubPadicHypothesesMetProperly) : GroupExtensionExample := memie_main
 end ProPGrothendieck

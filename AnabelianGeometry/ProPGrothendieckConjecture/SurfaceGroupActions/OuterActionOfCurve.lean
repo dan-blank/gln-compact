@@ -42,11 +42,6 @@ def ForAllSurfaceExtensionsOverCurve (T : ∀ (_ _ : ℕ) (Q E : Type) [Group Q]
     p ≠ 2 → Cv F D → IsProPSurfaceGroup p a b → (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → Continuous j → Function.Injective j → Continuous π → Function.Surjective π → π.ker = j.range →
     (∀ U, LiesOverPointOutsideDivisor D U → ∀ s : Ω ≃ₐ[F] Ω, (∀ y ∈ U, U.valuation (s y - y) < 1) → ∃ e, π e = s ∧ ∀ q, e * j q = j q * e) →
     T p g Q E j ((Ge F).comap π) (CurveFibrePointsDense p D j π) (∃ V, LiesOverPointOutsideDivisor D V ∧ FibreIsCompleteCurve p j π V) (∃ V, LiesOverPointOutsideDivisor D V ∧ IsHodgeTateWeightsZeroOne p j π V) (HasNoFiniteCyclicOrbit j) (ActsOnSecondHomologyByCharacter p j π a b) (HasOpenSymplecticImage p j π a b) (IsCompleteCurveGroup₂ p π)
-def DenseFibresCriterion : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ d _ _ _ _ _ c => d → c
-def OneFibreCriterion : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ _ o _ _ h _ c => h → o → c
-def WeightsNoFiniteOrbitCriterion : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ _ _ w n h _ c => h → w → n → c
 def OpenImageCriterion : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ _ _ _ _ h s c => h → s → c
-def OpenImageImpliesWeights : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ _ _ w n h s _ => h → s → w ∧ n
-def FV : Prop := ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ d o w n h _ c => c → d ∧ o ∧ w ∧ n ∧ h
 def NonInnerSurfaceExtensionExamples : Prop := ∀ q r : ℕ, q.Prime → q ≠ 2 → 2 ≤ r → ¬ ForAllSurfaceExtensionsOverCurve fun p g _ _ _ _ j G d o w n h _ _ => p = q → g = r → d → o → w → n → h → ∀ e ∈ G, ∃ u, ∀ y, e * j y * e⁻¹ = j (u * y * u⁻¹)
 end ProPGrothendieck.SurfaceActionLimitTower

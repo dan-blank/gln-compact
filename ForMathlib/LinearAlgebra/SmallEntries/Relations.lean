@@ -11,30 +11,10 @@ structure HasSmallLinearRelations : Prop where
   exists_mul_mem : ∀ m ≤ n, ∀ v : Fin m → A, (∀ i, v i ∈ V) → LinearIndependent k v →
     ∀ c : Fin m → k, -∑ i, c i • v i ∈ V → ∃ q ∈ U, q ≠ 0 ∧ ∀ i, q * c i ∈ U
 
-variable (k n V) in
-def definingConstants : Set k :=
-  {a | ∃ m ≤ n, ∃ (v : Fin m → A) (c : Fin m → k), (∀ i, v i ∈ V) ∧ LinearIndependent k v ∧
-    -∑ i, c i • v i ∈ V ∧ a ∈ range c}
-
-theorem mem_definingConstants_of_smul_mem (le : 1 ≤ n) {v : A} (hv : v ∈ V) (ne : v ≠ 0) {a : k}
-    (mem : -(a • v) ∈ V) : a ∈ definingConstants k n V :=
-  ⟨1, le, ![v], ![a], by simpa, by simpa, by simpa, 0, rfl⟩
-
 namespace HasSmallLinearRelations
-
-theorem of_definingConstants_subset (zero_mem : 0 ∈ U) (one_mem : 1 ∈ U)
-    (subset : definingConstants k n V ⊆ U) :
-    HasSmallLinearRelations n U V :=
-  ⟨zero_mem, fun m hm v hv free c hc ↦
-    ⟨1, one_mem, one_ne_zero, fun i ↦ subset ⟨m, hm, v, c, hv, free, hc, i, (one_mul _).symm⟩⟩⟩
 
 variable (rel : HasSmallLinearRelations n U V)
 include rel
-
-theorem definingConstants_subset : definingConstants k n V ⊆ image2 (· / ·) U U := by
-  rintro _ ⟨m, hm, v, c, hv, free, hc, i, rfl⟩
-  obtain ⟨q, hq, ne, multiple⟩ := rel.exists_mul_mem m hm v hv free c hc
-  exact ⟨q * c i, multiple i, q, hq, mul_div_cancel_left₀ _ ne⟩
 
 theorem mono (hU : U ⊆ U') (hV : V' ⊆ V) : HasSmallLinearRelations n U' V' :=
   ⟨hU rel.zero_mem, fun m hm v hv free c hc ↦

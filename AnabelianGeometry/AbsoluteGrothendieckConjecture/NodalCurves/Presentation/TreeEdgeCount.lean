@@ -10,9 +10,6 @@ def edgeDifferenceMap (G : CuspidalGraphOfGroups F k n) : (Fin (G.r + 1) → ℚ
   map_add' a b := funext fun e => by simp only [Pi.add_apply]; ring
   map_smul' c a := funext fun e => by simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-theorem edgeDifferenceMap_apply (G : CuspidalGraphOfGroups F k n) (m : Fin (G.r + 1) → ℚ) (e : Fin k) :
-    edgeDifferenceMap G m e = m (G.vo e) - m (G.vt e) := rfl
-
 theorem le_finrank_range_edgeDifferenceMap (G : CuspidalGraphOfGroups F k n) (hC : G.Conn p) : G.r ≤ finrank ℚ (LinearMap.range (edgeDifferenceMap G)) := by
   have h1 := LinearMap.finrank_range_add_finrank_ker (edgeDifferenceMap G)
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h1

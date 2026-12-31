@@ -51,16 +51,6 @@ theorem isPolynomialInThetaVariables_of_mem {E : Set (Fin g)} {x : G.CC} (hx : x
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.1 (MvPolynomial.support_mul P Q hn)
     simp [hP a ha k hk, hQ b hb k hk]
 
-theorem norm_coeff_le_mvPolynomialGaussNorm₅ (P : MvPolynomial (Fin g) G.C') (n : Fin g →₀ ℕ) :
-    ‖((P.coeff n : G.C') : G.CC)‖ ≤ mvPolynomialGaussNorm P := by
-  classical
-  by_cases hn : n ∈ P.support
-  · unfold mvPolynomialGaussNorm
-    exact_mod_cast Finset.le_sup (f := fun m => ‖((P.coeff m : G.C') : G.CC)‖₊) hn
-  · rw [CompatibilityTheory.MvPolynomial.notMem_support_iff.1 hn]
-    simp only [ZeroMemClass.coe_zero, norm_zero]
-    unfold mvPolynomialGaussNorm; positivity
-
 theorem tr_norm_θ (k : Fin g) : ‖G.θ k‖ = 1 := by
   classical
   have h := G.gauss (MvPolynomial.X k)

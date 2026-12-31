@@ -6,8 +6,7 @@ import ZilberPink.ModularCurves.JInvariant.Lemmas
 import ZilberPink.ModularCurves.GeneralField.LargeOrbitsConditional
 import ZilberPink.ModularCurves.GeneralField.Specialisation
 import ZilberPink.ModularCurves.GeneralField.Algebraicity
-import ZilberPink.ModularCurves.GaloisOrbits.LargeOrbitsConditional
-import ZilberPink.ModularCurves.GaloisOrbits.HeightBound
+import ZilberPink.ModularCurves.GaloisOrbits.LegendreParameter
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

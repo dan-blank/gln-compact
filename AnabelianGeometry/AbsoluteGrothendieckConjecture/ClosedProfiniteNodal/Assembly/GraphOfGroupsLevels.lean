@@ -96,15 +96,5 @@ theorem closedNodalTheoremCofinalNodes_of_intermediate {p : ℕ} [Fact p.Prime] 
     exact congrArg (· ⊔ Op p (N i)) ((onto_one_iff_eq_conjugate _ _ _).1 hd)
   exact ⟨k, _, ⟨hk, nod⟩, can⟩
 
-theorem closedNodalTheoremWithLevels_of_cofinalNodes {p : ℕ} [Fact p.Prime] (hB : ClosedGroupLevels.InertiaActionStatement₂ p) (h : ClosedNodalTheoremCofinalNodes p) : ClosedNodalTheoremWithLevels p := by
-  intro hp Γ E _ _ _ _ _ _ π g α β ⟨⟨a1, a2, a3, a4, a5⟩, a6, a7, a8⟩
-  obtain ⟨b1, b2⟩ := hB hp Γ E π g α β _ a1 a2 a3 a4 a5 a6 a7 a8
-  exact h hp Γ E π g α β b1 b2
-
-theorem closedNodalTheorem_of_withLevels {p : ℕ} [Fact p.Prime] (h : ClosedNodalTheoremWithLevels p) : ClosedNodalTheorem p := by
-  intro hp Γ E _ _ _ _ _ _ π g α β hA
-  obtain ⟨k, G, h1, -⟩ := h hp Γ E π g α β hA
-  exact ⟨k, G, h1⟩
-
 end
 end AbsoluteGrothendieck.ClosedProfiniteNodalTheorem.NodalLevelChain₂

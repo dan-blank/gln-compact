@@ -1,5 +1,4 @@
 import AbelianVarieties.MumfordTate.TateForms.Analysis.RiemannSurfaces.CocompactSurface
-import AbelianVarieties.MumfordTate.TateForms.GroupTheory.NilpotentLattices.JetOperators
 
 open Matrix Topology Filter Metric PowerSeries
 open scoped Pointwise ContDiff
@@ -61,8 +60,6 @@ variable {G Y : Type} [Group G] [TopologicalSpace Y] [MulAction G Y] {n : ℕ} (
 
 def HolAt (d : ℕ) (f : Y → ℂ) (y : Y) : Prop :=
   ∀ a, S.X a y ≠ 0 → AnalyticAt ℂ (fun w => f (S.ch y w) / S.X a (S.ch y w) ^ d) 0
-def CuspedSmoothSectionAt (d : ℕ) (f : Y → ℂ) (y : Y) : Prop :=
-  ∀ a, S.X a y ≠ 0 → ContDiffAt ℝ ∞ (fun w => f (S.ch y w) / S.X a (S.ch y w) ^ d) 0
 def nX (y : Y) : ℝ := √(‖S.X 0 y‖ ^ 2 + ‖S.X 1 y‖ ^ 2)
 def nrm (d : ℕ) (f : Y → ℂ) (y : Y) : ℝ := ‖f y‖ / S.nX y ^ d
 structure Mem (Γ : Subgroup G) (d : ℕ) (f : Y → ℂ) : Prop where
@@ -91,33 +88,6 @@ def E (Γ : Subgroup G) (d : ℕ) : Submodule ℂ (Y → ℂ) where
       exact congrArg (c * ·) (congrFun (k g hg) y)
     · simp [nrm, mul_div_assoc]
 def ex (d : ℕ) (f : Y → ℂ) : PowerSeries ℂ := tay fun w => f (S.ch S.x w) / S.X 0 (S.ch S.x w) ^ d
-def LocDvd (P : Y → ℂ) (d : ℕ) (f : Y → ℂ) (y : Y) : Prop :=
-  ∃ g, S.HolAt d g y ∧ ∀ᶠ q in 𝓝 y, f q = P q * g q
-def ev (p : MvPolynomial (Fin (n + 2)) ℂ) : Y → ℂ := fun y => MvPolynomial.eval (fun a => S.X a y) p
-structure Emb : Prop where
-  sep : ∀ y y' (c : ℂ), (∀ a, S.X a y' = c * S.X a y) → ∃ g : G, y' = g • y
-  serre : ∃ e : ℕ, ∀ d ≥ e, ∀ f ∈ S.E ⊤ d,
-    ∃ p : MvPolynomial (Fin (n + 2)) ℂ, p.IsHomogeneous d ∧ f = S.ev p
-def pp (i : Fin (S.r + 1)) : PowerSeries ℂ := S.ex S.e (S.ev (S.π i))
-structure CuspedArithmeticSeries (K : IntermediateField ℚ ℂ) : Prop where
-  rat : ∀ a, Over K.toSubfield (S.ex 1 (S.X a))
-  den : ∃ M, M ≠ 0 ∧ ∀ a, Den M (S.ex 1 (S.X a))
-  rad : ∃ ρ > 0, ∀ a (τ : ℂ ≃+* ℂ), Rad ρ (PowerSeries.map (τ : ℂ →+* ℂ) (S.ex 1 (S.X a)))
-  points_rational : ∀ i, Over K.toSubfield (S.pp i)
-  pne : coeff 0 (S.pp 0) ≠ 0
-def OverAll (L : Subfield ℂ) (d : ℕ) (f : Y → ℂ) : Prop := ∀ g : G, Over L (S.ex d (tr g f))
-def Rat (L : Subfield ℂ) (Γ : Subgroup G) : Prop :=
-  ∀ d, S.E Γ d ≤ Submodule.span ℂ {f | f ∈ S.E Γ d ∧ S.OverAll L d f}
-def IsAut {K : IntermediateField ℚ ℂ} (Γ : Subgroup G) [Γ.Normal]
-    (aut : (ℂ ≃ₐ[K] ℂ) →* MulAut (G ⧸ Γ)) : Prop :=
-  ∀ σ : ℂ ≃ₐ[K] ℂ, (∀ d, ∀ f ∈ S.E Γ d, ∃ f' ∈ S.E Γ d,
-      S.ex d f' = PowerSeries.map (σ : ℂ →+* ℂ) (S.ex d f)) ∧
-    ∀ γ γ' : G, (∀ d, ∀ f ∈ S.E Γ d, ∀ f' ∈ S.E Γ d,
-      S.ex d f' = PowerSeries.map (σ : ℂ →+* ℂ) (S.ex d f) →
-      S.ex d (tr γ' f') = PowerSeries.map (σ : ℂ →+* ℂ) (S.ex d (tr γ f))) ↔ aut σ γ = γ'
-
-def QuotientBoundedNearCusp (d : ℕ) (f : Y → ℂ) (e : ℕ) (P : Y → ℂ) : Prop :=
-  ∃ H b : ℝ, ∀ y, H < S.ht y → S.nrm d f y ≤ b * S.nrm e P y
 def pe {ι : Type} (c : ι → Y) : ι ⊕ S.σ → ℂ → Y := Sum.elim (fun i => S.ch (c i)) S.κ
 def sz {ι : Type} : ι ⊕ S.σ → ℂ → ℝ := Sum.elim (fun _ w => ‖w‖) fun _ w => -w.im
 
@@ -152,46 +122,7 @@ structure Peak where
       ∀ᶠ v in 𝓝 w, g • S.pe c k v = S.pe c k' (φ v)
 attribute [instance] Peak.fin
 
-def Slow (ϖ : Y → ℝ) (Λ t : ℝ) : Prop := ∀ s (g : G) (w w' : ℂ), 1 ≤ w.im → 1 ≤ w'.im →
-  ϖ (g • S.κ s w) ≤ Λ * Real.exp (t * √|(w - w').re|) * ϖ (g • S.κ s w')
 variable {S}
-def Peak.Osc (P : S.Peak) (ϖ : Y → ℝ) (Λ t : ℝ) : Prop :=
-  (∀ y, 0 < ϖ y) ∧ (∀ i (g : G), ∀ w ∈ closedBall (0 : ℂ) (P.r₃ (.inl i)),
-    ∀ w' ∈ closedBall (0 : ℂ) (P.r₃ (.inl i)), ϖ (g • S.ch (P.c i) w) ≤ Λ * ϖ (g • S.ch (P.c i) w')) ∧
-    S.Slow ϖ Λ t
-def Peak.loc (P : S.Peak) (m : ℕ) (k : P.ι ⊕ S.σ) (g : G) (f : Y → ℂ) : ℂ → ℂ :=
-  fun w => f (g • S.pe P.c k w) / P.s k (S.pe P.c k w) ^ m
-def Peak.CuspedDbarBound (P : S.Peak) (m : ℕ) (U : Set Y) (f : Y → ℂ) (ϖ : Y → ℝ) (M : ℝ) : Prop :=
-  ∀ k (g : G) w, S.sz k w ≤ P.r₃ k → g • S.pe P.c k w ∈ U →
-    ‖dbar (P.loc m k g f) w‖ * S.nrm 1 (P.s k) (S.pe P.c k w) ^ m ≤ M * ϖ (g • S.pe P.c k w)
-structure Peak.Prob (P : S.Peak) (m : ℕ) (Γ : Subgroup G) (ϖ : Y → ℝ) (M H : ℝ) (U : Bool → Set Y)
-    (f : Bool → Y → ℂ) : Prop where
-  nn : 0 ≤ M
-  opn : ∀ j, IsOpen (U j)
-  stab : ∀ j (g : G), ∀ y ∈ U j, g • y ∈ U j
-  cov : ∀ y, ∃ j, y ∈ U j
-  inv : ∀ j, ∀ g ∈ Γ, tr g (f j) = f j
-  sm : ∀ j, ∀ y ∈ U j, S.CuspedSmoothSectionAt m (f j) y
-  hol : ∀ y ∈ U true ∩ U false, S.HolAt m (f true - f false) y
-  db : ∀ j, P.CuspedDbarBound m (U j) (f j) ϖ M
-  hi : ∀ j, ∀ y ∈ U j, H < S.ht y → S.HolAt m (f j) y
-def Peak.Part (P : S.Peak) (m : ℕ) (Γ : Subgroup G) (ϖ : Y → ℝ) (B : ℝ) (U : Bool → Set Y)
-    (f : Bool → Y → ℂ) (ρ u : Y → ℂ) : Prop :=
-  (∀ y, S.CuspedSmoothSectionAt m u y) ∧ (∀ g ∈ Γ, tr g u = u) ∧ (∀ y, S.nrm m u y ≤ 2 ^ m * B * ϖ y) ∧
-    ∀ j k (g : G) w, S.sz k w ≤ P.r₃ k → g • S.pe P.c k w ∈ U j →
-      ‖ρ (g • S.pe P.c k w) * dbar (P.loc m k g (f j)) w - dbar (P.loc m k g u) w‖
-        * S.nrm 1 (P.s k) (S.pe P.c k w) ^ m
-        ≤ if P.H₀ < S.ht (S.pe P.c k w) then 0 else P.θ ^ m * B * ϖ (g • S.pe P.c k w)
 end Surf
-
-structure Closed {J : Type} (L : Subfield ℂ) (p : J → PowerSeries ℂ) (e₀ M₀ : ℕ)
-    (P : ℕ → ℕ → PowerSeries ℂ → Prop) : Prop where
-  old : V.Closed L P
-  root : ∀ M l d e ν u v (a b : J → PowerSeries ℂ), M₀ ∣ M → 2 ≤ l → Over L u → Over L v →
-    (∀ i, Over L (a i) ∧ Over L (b i) ∧ P M e (a i) ∧ P M e (b i)) →
-    P M (l * d) (u ^ l) → P M (l * d) (v ^ l) → P M (l * d) (u * v ^ (l - 1)) →
-    P M (l * d) (v * u ^ (l - 1)) → e + l * d = ν * e₀ → (∀ i, a i * u ^ l + b i * v ^ l = p i ^ ν) →
-    P (M * l ^ 2) d u
-  div : ∀ M l d ν q, M₀ ∣ M → 1 ≤ l → (∀ i, P M (d + ν * e₀) (q * p i ^ ν)) → P M (l * d) (q ^ l) → P M d q
 
 end MumfordTateTateForms.V.Pu

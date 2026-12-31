@@ -16,7 +16,4 @@ def AW (T : ∀ (p : ℕ) [Fact p.Prime] (K Ω E : Type) [Field K] [Field Ω] [A
 def M2 : Prop := AW fun p _ K _ _ _ _ _ L L' _ N _ _ => N = ⊤ → ∀ [Algebra ℚ_[p] K], FiniteDimensional ℚ_[p] K → Nonempty (L' →ₐ[K] L)
 def M1 : Prop := AW fun p _ K Ω _ _ _ _ L L' _ N _ _ => N = ⊤ → IsSubPadic p K →
   ∃ θ : Ω ≃ₐ[K] Ω, (∀ x, IsAlgebraic K x → θ x = x) ∧ ∀ z ∈ L', θ z ∈ L ⊔ algebraicClosure K Ω
-def M3 : Prop := AW fun p _ K Ω _ _ _ _ L L' _ N φ j => IsSubPadic p K → IsClosed (N : Set (Ge L')) → (N.map (Ge L').subtype).Normal →
-  MaxProPUnramifiedKernel L' ∅ p ≤ N → N ≤ ClosedCommutatorInCompleteCurve p ⊤ → ∃! f : L' →ₐ[K] L, ∃ θ : Ω ≃ₐ[K] Ω, (∀ x, IsAlgebraic K x → θ x = x) ∧ (∀ z : L', θ z = f z) ∧
-    ∀ s ∈ Ge L, ∀ t, (∀ x, θ (t x) = s (θ x)) → ∃ n ∈ N, j t = φ s * j n.1
 end ProPGrothendieck

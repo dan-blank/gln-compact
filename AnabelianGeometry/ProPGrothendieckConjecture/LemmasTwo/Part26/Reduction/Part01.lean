@@ -32,7 +32,6 @@ def Mb' : Prop := ∃ (w : _) (D : _) (ϱ : ℕ → Qb p) (S : _) (τ : X.P →*
   IsFixedClass c H E ∧ ‖c₀‖ ≤ 1 ∧ (p : ℝ)⁻¹ ≤ ‖c₀‖ ^ 8 ∧ RotatesByRootOfOrder X Φ (c₀ / b) 1 ∧ ClassHasFormWithBound X w D ζ H E (c₀ • ξ) ‖c₀‖ ∧ w (ξ ^ p ^ C - (S ^ (2 * X.g - 2) - 1) ^ p ^ C) < 1
 end
 def CR' : Prop := ForallTowerAutomorphismLayerData fun _ _ X ζ N Φ c H => ∀ M, AuxiliaryReductionStatement₂ X ζ N Φ c H M → ∃ H' ≤ H, Mb' X ζ N Φ c H' M
-def BR' : Prop := ForallTowerAutomorphismLayerData fun p _ X ζ N Φ c H => ∀ M u, 2 * X.g - 2 = M * p ^ u → (∀ n ≠ 0, ¬ p ∣ n → ∃ b, RotatesByRootOfOrder X Φ b n) → Mb' X ζ N Φ c H M → ∃ O ≤ H, IsBallOfFixedClasses X c O.toSubgroup (ClassWithTowersOverLayerForm X N · (O.toSubgroup.index * (2 * X.g - 2)))
 end ProPGrothendieck.MotivicMarkedExtensions.T1.B
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.M
 open Filter IntermediateField ProPGrothendieck.CurveTowers ProPGrothendieck.CurveTowers.F ProPGrothendieck.CurveTowers.G Multiplicative

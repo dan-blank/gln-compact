@@ -25,13 +25,6 @@ theorem isUnif_placeAtInfty_inv_X {O : ValuationSubring Ω} (h : AtI K O) :
   apply FunctionFieldAdelesRiemannRoch.isUnif_of_ord
   rw [FunctionFieldAdelesRiemannRoch.ord_inv, (FunctionFieldAdelesRiemannRoch.in_pole (ord_placeAtInfty_X_neg h)).1, neg_neg]
 
-theorem placeAtInfty_eq {O O' : ValuationSubring Ω} (h : AtI K O) (h' : AtI K O') :
-    pl O h.1 (comap_ne_top_of_place_at_infinity h) = pl O' h'.1 (comap_ne_top_of_place_at_infinity h') := by
-  by_contra hne
-  have := (FunctionFieldAdelesRiemannRoch.in_pole (ord_placeAtInfty_X_neg h)).2 _ (Ne.symm hne)
-  have := ord_placeAtInfty_X_neg h'
-  omega
-
 omit [CharZero K] in
 theorem constant_mem_of_comap_eq_place {O : ValuationSubring Ω} (hO : ∀ f : RatFunc (AA K Ω), algebraMap (RatFunc (AA K Ω)) Ω f ∈ O ↔
     f ∈ O.comap (algebraMap (RatFunc (AA K Ω)) Ω)) {V : AbsoluteGrothendieck.ResiduesAndForms.C.Res.Place (AA K Ω) (RatFunc (AA K Ω))}
@@ -64,20 +57,6 @@ theorem exists_place_over_infty : ∃ O : ValuationSubring Ω, AtI K O := by
   refine ⟨O, constant_mem_of_comap_eq_place hm hO, ?_⟩
   show tt K Ω ∉ O
   rw [← ge_phi_X, hm, hO, FunctionFieldAdelesRiemannRoch.mem_iff_ord]; omega
-
-theorem exists_decomposition_infty_eq_on_algebraic {O : ValuationSubring Ω} (h : AtI K O) (τ : Ω ≃ₐ[RatFunc K] Ω) :
-    ∃ δ : Ω ≃ₐ[RatFunc K] Ω, (∀ z : Ω, z ∈ O ↔ δ z ∈ O) ∧ ∀ z : Ω, IsAlgebraic K z → δ z = τ z := by
-  let O' : ValuationSubring Ω := O.comap (τ : Ω →+* Ω)
-  have hO' : ∀ z, z ∈ O' ↔ τ z ∈ O := fun z => Iff.rfl
-  have h' : AtI K O' := ⟨fun c => by rw [hO', cl_K]; exact h.1 c, by rw [hO', AlgEquiv.commutes]; exact h.2⟩
-  have heq := congrArg Subtype.val (placeAtInfty_eq h h')
-  have := ge_gal (K := K) (Ω := Ω)
-  obtain ⟨g, hg⟩ := FunctionFieldAdelesRiemannRoch.valuationSubring_conj_of_isGalois (L := RatFunc (AA K Ω)) O O' fun x => by
-    rw [← ValuationSubring.mem_comap, ← ValuationSubring.mem_comap]
-    exact Iff.of_eq (congrArg (x ∈ ·) heq)
-  refine ⟨τ * iota K Ω g, fun z => ?_, fun z hz => ?_⟩
-  · rw [AlgEquiv.mul_apply, ge_iota_apply, ← hO', ← hg]
-  · rw [AlgEquiv.mul_apply, ge_iota_geo g z hz]
 
 end
 end AbsoluteGrothendieck.LocalLinesDensityOne.In

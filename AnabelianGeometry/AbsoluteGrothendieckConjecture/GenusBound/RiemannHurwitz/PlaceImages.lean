@@ -16,9 +16,6 @@ scoped instance (priority := high) algebra_fixedField_top (T : Pre0 A) (V : Subg
 scoped instance (priority := high) module_fixedField_top (T : Pre0 A) (V : Subgroup X.F) : Module (T.M ⊤) (T.M V) :=
   (algebra_fixedField_top T V).toModule
 
-theorem coe_algebraMap_fixedField_top (T : Pre0 A) (V : Subgroup X.F) (z : T.M ⊤) :
-    ((algebraMap (T.M ⊤) (T.M V) z : T.M V) : T.KK) = z := rfl
-
 scoped instance isScalarTower_const_fixedField (T : Pre0 A) (V : Subgroup X.F) : IsScalarTower (Qb p) (T.M ⊤) (T.M V) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 

@@ -97,13 +97,4 @@ theorem exists_inertia_lift {F L : Type} [Field F] [Field L] [Algebra F L] [IsGa
 
 theorem inertiaLifting_holds : InertiaLifting := fun _ _ _ _ _ _ V M _ s hs => exists_inertia_lift V M s hs
 
-theorem exists_inertia_lift_complex_conj (V : ValuationSubring ℂ) : ∃ t : ℂ ≃ₐ[ℝ] ℂ, (∀ x ∈ V, V.valuation (t x - x) < 1) ∧
-    ∀ x ∈ (⊥ : IntermediateField ℝ ℂ), t x = Complex.conjAe x :=
-  haveI : IsAlgClosure ℝ ℂ := ⟨inferInstance, inferInstance⟩
-  haveI : IsGalois ℝ ℂ := {}
-  inertiaLifting_holds ℝ ℂ V ⊥ Complex.conjAe fun x hx _ => by
-    obtain ⟨a, rfl⟩ := IntermediateField.mem_bot.1 hx
-    rw [AlgEquiv.commutes, sub_self, map_zero]
-    exact zero_lt_one
-
 end ProPGrothendieck.SenTheoryCharts

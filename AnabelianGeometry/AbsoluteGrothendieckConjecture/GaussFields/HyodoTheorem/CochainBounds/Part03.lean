@@ -242,10 +242,6 @@ theorem H6m_at [IsUltrametricDist CC] [CharZero CC] (S : gaussFieldSetting p CC)
     _ = e := by
         rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hp0.ne', one_pow, one_mul]
 
-theorem cupSymmetryBoundAtLevelOfInputs_thm : cupSymmetryBoundAtLevelOfInputs.{u} := by
-  intro p _ CC _ _ _ _ _ S m0 hR hAU ε r κ hK k γ z hγ _ hFz hdz j l
-  exact H6m_at S m0 hR hAU ε r κ hK k γ z hγ hFz hdz j l
-
 theorem cupSymmetryBoundOfInputs_thm : cupSymmetryBoundOfInputs.{u} := by
   intro p _ CC _ _ _ _ _ S hR hAU
   obtain ⟨m0, hm0, hRm⟩ := hR

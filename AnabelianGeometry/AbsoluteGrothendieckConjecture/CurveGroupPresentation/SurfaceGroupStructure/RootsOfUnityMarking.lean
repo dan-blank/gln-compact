@@ -59,57 +59,5 @@ theorem curveGroupTypeMarked_of_quotientByCuspInertia (hG : PuncturedLineGroup.G
   obtain ⟨γ, g1, g2⟩ := n2 (Fin.castAdd n' c)
   exact ⟨γ, congrFun b3 c ▸ g1, q1 γ ▸ q.map_isConj g2⟩
 
-theorem as_nu_conj {k : Type} [Field k] [CharZero k] [IsAlgClosed k] {M : Type} [Field M] [Algebra (RatFunc k) M]
-    [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] {V : Place k M} {ε : ℕ+ → k}
-    (hε : IsCompatiblePrimitiveRootSystem₃ ε) {γ γ' : GaM M} (h : NuA ε V γ) (h' : NuA ε V γ') : IsConj γ γ' := by
-  obtain ⟨O, h1, h2⟩ := h
-  obtain ⟨O', h3, h4⟩ := h'
-  obtain ⟨g, hg⟩ := as_conj h1.1 h3.1
-  have : CharZero M := charZero_of_injective_algebraMap (algebraMap k M).injective
-  have := CurveSurfaceGroup.isGalois_of_isAlgClosure_charZero₂ M (AlgebraicClosure M)
-  refine isConj_iff.2 ⟨g, ?_⟩
-  by_contra hne
-  obtain ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
-    (isOpen_compl_singleton (x := (g * γ * g⁻¹)⁻¹ * γ')) (fun h => hne (inv_mul_eq_one.1 (Eq.symm h)))
-  refine hN ?_ rfl
-  have : Finite (GaM M ⧸ N.toSubgroup) := Subgroup.quotient_finite_of_isOpen _ N.isOpen'
-  have : DiscreteTopology (GaM M ⧸ N.toSubgroup) := QuotientGroup.discreteTopology N.isOpen'
-  let m : ℕ+ := ⟨N.toSubgroup.index, Nat.card_pos⟩
-  obtain ⟨t, ht⟩ := exists_isUnif_thm V
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap M (AlgebraicClosure M) t) m.pos
-  have key := as_pow hε h3 h4 (inertia_conj_of_valuationSubring_iff h1 h3.1 hg) (QuotientGroup.mk' N.toSubgroup)
-    ((IsLocallyConstant.iff_continuous _).2 QuotientGroup.continuous_mk) m 1 pow_card_eq_one' ht hr (by
-      obtain ⟨r, rfl⟩ := g.surjective r
-      show g (γ (g.symm (g r))) = _
-      rw [g.symm_apply_apply, h2 t m r ht (g.injective (by rw [map_pow, hr, AlgEquiv.commutes])), map_mul,
-        AlgEquiv.commutes, pow_one, ← IsScalarTower.algebraMap_apply])
-  rw [pow_one] at key
-  exact QuotientGroup.eq.1 key
-
-theorem curveGroupIffMarkedExtension_of_typeMarked (p : ℕ) [Fact p.Prime] (h2 : IsGaloisGroupUnramifiedOutside p) (hT : CurveGroupTypeMarked) (hM : BranchCycleArgument p) (hQ : PuncturedLineGroup.CurveQuotientField p)
-    (hC : PuncturedLineGroup.LocalTheoremConverse p) : MarkedExtensionIsCurveGroupIff p := by
-  intro hp Γ E _ _ _ _ _ _ π g n x h1 h2' h3 h4 h5
-  constructor
-  · rintro ⟨α, β, x', hx, h⟩
-    obtain ⟨M, _, _, _, _, _, b, S, ρ, a, ε, Φ, ⟨q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14⟩, hP⟩ :=
-      h2 hp Γ E π g n α β x' h1 h2' h3 h4 h5 h.1 h.2.1 h.2.2
-    exact ⟨M, _, _, inferInstance, _, inferInstance, b, S, ρ, a, ε, Φ, ⟨q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13,
-      fun c => (q14 c).imp fun γ hγ => ⟨hγ.1, hγ.2.trans (hx c).symm⟩⟩, hP⟩
-  · rintro ⟨M, _, _, _, _, _, b, S, ρ, a, ε, Φ, hW, hP, hF⟩
-    have := TowerChain.as_cpt p h2'
-    obtain ⟨q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14⟩ := hW
-    subst q1
-    obtain ⟨α, β, x', t1, -, t4⟩ := hT (Qb p) M π.ker n b S ρ ε (as_card p) ⟨q2, q3⟩
-      ⟨q4, q5, fun γ => ⟨hF trivial γ, q6 γ⟩⟩ q13
-    have hW' : IsQuotW p π.ker.subtype π x' _ M b S ρ a ε Φ :=
-      ⟨rfl, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, t4⟩
-    have hE : IsQuotE p π.ker.subtype π x' _ True := ⟨M, _, _, _, _, _, b, S, ρ, a, ε, Φ, hW', hP, hF⟩
-    have hm := hM Γ E π M _ n x' b S ρ a ε Φ hW'
-    obtain ⟨KK, _, _, ac, hA⟩ := hQ Γ E π _ n x' True h2' hE
-    refine ⟨α, β, x', fun c => ?_, t1, hm, (hC hp Γ E π _ n α β x' KK ac h1 h2' h3 h4 h5 t1 hm hA).2⟩
-    obtain ⟨γ, g1, g2⟩ := q14 c
-    obtain ⟨γ', g3, g4⟩ := t4 c
-    exact (g2.symm.trans (ρ.map_isConj (as_nu_conj q13 g1 g3))).trans g4
-
 end
 end AbsoluteGrothendieck.CurveGroupType.SurfaceGroupStructure

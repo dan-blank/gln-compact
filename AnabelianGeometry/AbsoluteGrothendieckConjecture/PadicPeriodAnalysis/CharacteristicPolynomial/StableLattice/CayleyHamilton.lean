@@ -11,8 +11,6 @@ variable {C' : Type*} [NontriviallyNormedField C'] [IsUltrametricDist C'] {g : �
 
 namespace gaussPointOperatorData
 
-theorem mem_ultrametricUnitBallSubring_iff {x : tateGaussField C' g ρ} : x ∈ AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g ρ) ↔ ‖x‖ ≤ 1 := Iff.rfl
-
 theorem exists_stable [CharZero C'] : ∃ (b : Fin m → (Fin n → tateGaussField C' g ρ))
     (A : Matrix (Fin m) (Fin m) (AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g ρ))),
     X.IsStable b A ∧ Submodule.span (gaussValuationSubring (C' := C') ρ) (Set.range b) = X.LL := by
@@ -66,9 +64,6 @@ theorem zero_mem_scaledLattice : X.InC c 0 := by simp [InC, X.LL.zero_mem]
 theorem add_mem_scaledLattice {v w} (hv : X.InC c v) (hw : X.InC c w) : X.InC c (v + w) := by
   unfold InC at *; rw [smul_add]; exact X.LL.add_mem hv hw
 
-theorem sub_mem_scaledLattice {v w} (hv : X.InC c v) (hw : X.InC c w) : X.InC c (v - w) := by
-  unfold InC at *; rw [smul_sub]; exact X.LL.sub_mem hv hw
-
 theorem smul_mem_scaledLattice {a : tateGaussField C' g ρ} (ha : ‖a‖ ≤ 1) {v} (hv : X.InC c v) : X.InC c (a • v) := by
   unfold InC at *
   rw [smul_comm]
@@ -88,11 +83,6 @@ theorem smul_mem_scaledLattice_of_norm_le {a : tateGaussField C' g ρ} (ha : ‖
     exact inv_mul_le_one_of_le₀ ha (norm_nonneg _)
   exact X.LL.smul_mem (⟨c⁻¹ * a, this⟩ : gaussValuationSubring (C' := C') ρ) hx
 
-theorem mem_lattice_of_InC (hc1 : ‖c‖ ≤ 1) {w} (hw : X.InC c w) : w ∈ X.LL := by
-  have : w = c • (c⁻¹ • w) := by rw [smul_smul, mul_inv_cancel₀ hc0, one_smul]
-  rw [this]
-  exact X.LL.smul_mem (⟨c, hc1⟩ : gaussValuationSubring (C' := C') ρ) hw
-
 include hc in
 theorem extendedOperator_mem_scaledLattice {w} (hw : X.InC c w) : X.InC c (X.GaussFieldExtendedOperator w) := by
   have hw' : w = c • (c⁻¹ • w) := by rw [smul_smul, mul_inv_cancel₀ hc0, one_smul]
@@ -103,12 +93,6 @@ theorem extendedOperator_mem_scaledLattice {w} (hw : X.InC c w) : X.InC c (X.Gau
   · unfold InC
     rw [smul_smul, inv_mul_cancel₀ hc0, one_smul]
     exact X.Ut_mem_lattice hw
-
-include hc in
-theorem extendedOperator_iterate_mem_scaledLattice {w} (hw : X.InC c w) (k : ℕ) : X.InC c ((X.GaussFieldExtendedOperator)^[k] w) := by
-  induction k with
-  | zero => exact hw
-  | succ k ih => rw [Function.iterate_succ_apply']; exact extendedOperator_mem_scaledLattice hc0 hc ih
 
 include hc hc1 in
 theorem extendedOperator_iterate_smul_sub_mem_scaledLattice {a : tateGaussField C' g ρ} (ha : ‖a‖ ≤ 1) {x} (hx : x ∈ X.LL) (k : ℕ) :

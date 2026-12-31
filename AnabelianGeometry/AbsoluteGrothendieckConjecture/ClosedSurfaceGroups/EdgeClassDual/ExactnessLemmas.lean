@@ -31,16 +31,5 @@ theorem zmodInclusion_dv_of_pi_eq_zero (m : ℕ) (x : ZMod (p ^ (m + 1))) (h : z
   rw [← hx, zmodPowSuccReduction, map_natCast, ZMod.natCast_eq_zero_iff] at h
   rw [zmodValDivPow, zmodInclusion_natCast, Nat.mul_div_cancel' h, hx]
 
-theorem eq_zero_of_zmodInclusion_eq_zero (m : ℕ) (y : ZMod p) (h : zmodMulPowInclusion p m y = 0) : y = 0 := by
-  have hy : ((y.val : ℕ) : ZMod p) = y := ZMod.natCast_zmod_val y
-  rw [← hy, zmodInclusion_natCast, ZMod.natCast_eq_zero_iff, pow_succ] at h
-  have h2 : p ∣ y.val := Nat.dvd_of_mul_dvd_mul_left (pow_pos (Fact.out : p.Prime).pos m) h
-  rw [← hy, ZMod.natCast_eq_zero_iff]
-  exact h2
-
-theorem pi_zmodInclusion_eq_zero (m : ℕ) (y : ZMod p) : zmodPowSuccReduction p m (zmodMulPowInclusion p m y) = 0 := by
-  have hy : ((y.val : ℕ) : ZMod p) = y := ZMod.natCast_zmod_val y
-  rw [← hy, zmodInclusion_natCast, zmodPowSuccReduction, map_natCast, ZMod.natCast_eq_zero_iff]
-  exact Dvd.intro _ rfl
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroups.EdgeClassDual

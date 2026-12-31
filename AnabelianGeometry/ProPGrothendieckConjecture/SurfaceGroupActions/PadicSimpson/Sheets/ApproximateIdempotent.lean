@@ -66,9 +66,6 @@ theorem chartPlaces_subset_placesOver_compl : c.Y ⊆ X.PP t Bᶜ := fun _ m => 
 theorem fx_insert_eq_fx_insert_tau : X.PointwiseFixingSubgroup (insert t X.ConstantField₃) = X.PointwiseFixingSubgroup (insert (c.τ 0) X.ConstantField₃) := by
   obtain ⟨z, r, r0, -, -, e⟩ := exists_affine_parameter_in_ball h
   exact fixer_insert_eq_of_affine_parameter r0 e
-theorem J_le_fx_insert_Cs : J ≤ X.PointwiseFixingSubgroup (insert t X.ConstantField₃) := fun _ m => mem_Fx_insert_Cs_iff.2 ⟨mem_Fx_iff_forall_apply_eq.1 (h.2.1 m) _ rfl, fun a => mem_Fx_iff_forall_apply_eq.1 (h.2.2.1.2.2.1 m) _ ⟨a, rfl⟩⟩
-theorem le_fixing_insert_chart_coordinate : J ≤ X.PointwiseFixingSubgroup (insert (c.τ 0) X.ConstantField₃) := fx_insert_eq_fx_insert_tau h ▸ J_le_fx_insert_Cs h
-theorem J_le_G : J ≤ c.G := fun _ m => mem_chartGroup_iff_fixes_coord.2 (mem_Fx_insert_Cs_iff.1 (le_fixing_insert_chart_coordinate h m)).1
 theorem mem_of_smul_chartPlace_eq {W : X.ValuationRings} (m : W ∈ c.Y) {s : X.Au} (hs : s ∈ X.PointwiseFixingSubgroup (insert (c.τ 0) X.ConstantField₃)) (e : s • W = W) : s ∈ J :=
   (h.2.2.1.2.2.2.2.2.2 W (chartPlaces_subset_placesOver_compl h m) s (fx_insert_eq_fx_insert_tau h ▸ hs) e).1
 theorem mem_Om_of_fixed_by_J {f : X.Ω} (k : ∀ s ∈ J, s f = f) : f ∈ c.UnramifiedElements := fun _ m s hs e => k s (mem_of_smul_chartPlace_eq h (Y0_subset_Y m) hs e)

@@ -89,39 +89,12 @@ theorem padicLog_zpow {lg : ℂ_[p] → ℂ_[p]} (h : IsPadicLogOnNormOne lg) (u
     push_cast at this ⊢
     linear_combination -this
 
-theorem sum_padicLog_intNorm_eq_sum_padicLog {lg : ℂ_[p] → ℂ_[p]} (h : IsPadicLogOnNormOne lg) (K E : Type) [Field K] [NumberField K] [Field E] [NumberField E] [Algebra K E]
-    (b : (K →+* ℂ_[p]) → ℂ_[p]) (x : 𝓞 E) (hx : IsNonzeroCoprimeIdeal p (Ideal.span {x})) : IsNonzeroCoprimeIdeal p (Ideal.span {Algebra.intNorm (𝓞 K) (𝓞 E) x}) ∧
-    ∑ σ, b σ * lg (σ (Algebra.intNorm (𝓞 K) (𝓞 E) x : 𝓞 K)) = ∑ τ : E →+* ℂ_[p], b (τ.comp (algebraMap K E)) * lg (τ x) := by
-  classical
-  rw [coprime_span_singleton_iff_norm_embedding_eq_one] at hx
-  have key : ∀ σ : K →+* ℂ_[p], σ (Algebra.intNorm (𝓞 K) (𝓞 E) x : 𝓞 K) =
-      ∏ τ ∈ Finset.univ.filter (fun τ : E →+* ℂ_[p] => τ.comp (algebraMap K E) = σ), τ x := fun σ => by
-    letI := σ.toAlgebra
-    have h1 := Algebra.norm_eq_prod_embeddings K ℂ_[p] (x : E)
-    have h2 := Algebra.algebraMap_intNorm (A := 𝓞 K) (K := K) (L := E) (B := 𝓞 E) x
-    refine (congrArg σ h2).trans (h1.trans ?_)
-    refine Finset.prod_bij (fun τ _ => τ.toRingHom) (fun τ _ => ?_) (fun τ _ τ' _ e => AlgHom.coe_ringHom_injective e) (fun τ hτ => ?_) (fun _ _ => rfl)
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      ext y; exact τ.commutes y
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hτ
-      exact ⟨⟨τ, fun y => RingHom.congr_fun hτ y⟩, Finset.mem_univ _, rfl⟩
-  refine ⟨(coprime_span_singleton_iff_norm_embedding_eq_one _).2 fun σ => by rw [key, norm_prod]; simp [hx], ?_⟩
-  rw [← Finset.sum_fiberwise (s := Finset.univ) (g := fun τ : E →+* ℂ_[p] => τ.comp (algebraMap K E))]
-  refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [key, padicLog_prod h _ _ hx, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun τ hτ => ?_
-  rw [(Finset.mem_filter.1 hτ).2]
-
 section
 variable {K : Type} [Field K] [NumberField K]
 theorem idealExtension_mul {A : Type} [CommGroup A] (d : Ideal (𝓞 K) → A) (I J : Ideal (𝓞 K)) (hI : I ≠ ⊥) (hJ : J ≠ ⊥) :
     om d (I * J) = om d I * om d J := by
   unfold om
   rw [UniqueFactorizationMonoid.normalizedFactors_mul hI hJ, Multiset.map_add, Multiset.prod_add]
-
-theorem idealExtension_top {A : Type} [CommGroup A] (d : Ideal (𝓞 K) → A) : om d ⊤ = 1 := by
-  unfold om
-  rw [← Ideal.one_eq_top, UniqueFactorizationMonoid.normalizedFactors_one]; simp
 
 omit [Fact p.Prime] in
 theorem idealExtension_congr_of_coprime {A : Type} [CommGroup A] (d d' : Ideal (𝓞 K) → A) (h : ∀ q : Ideal (𝓞 K), q.IsMaximal → (p : 𝓞 K) ∉ q → d q = d' q)
@@ -136,43 +109,6 @@ theorem idealExtension_congr_of_coprime {A : Type} [CommGroup A] (d d' : Ideal (
   rw [← hI.2]
   exact sup_le h2 ((Ideal.span_singleton_le_iff_mem _).2 hp)
 
-theorem toAdd_idealExtension_linear (c : ℂ_[p]) (d d' : Ideal (𝓞 K) → Multiplicative ℂ_[p]) (I : Ideal (𝓞 K)) :
-    (om (fun q => ofAdd (c * (d q).toAdd + (d' q).toAdd)) I).toAdd = c * (om d I).toAdd + (om d' I).toAdd := by
-  unfold om
-  induction UniqueFactorizationMonoid.normalizedFactors I using Multiset.induction_on with
-  | empty => simp
-  | cons a s ih => simp only [Multiset.map_cons, Multiset.prod_cons, toAdd_mul, ih, toAdd_ofAdd]; ring
 end
 
-private theorem ap_cont {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] (L : IntermediateField K Ω) [FiniteDimensional K L] :
-    Continuous (L.fixingSubgroup.subtype.comp L.fixingSubgroupEquiv.symm.toMonoidHom) := by
-  refine continuous_of_continuousAt_one _ ?_
-  rw [ContinuousAt, map_one]
-  intro s hs
-  obtain ⟨E, hE, hs⟩ := (krullTopology_mem_nhds_one_iff K Ω s).1 hs
-  rw [Filter.mem_map, krullTopology_mem_nhds_one_iff]
-  have : FiniteDimensional K (IntermediateField.extendScalars (le_sup_left : L ≤ L ⊔ E)) := inferInstanceAs (FiniteDimensional K ↥(L ⊔ E))
-  refine ⟨IntermediateField.extendScalars (le_sup_left : L ≤ L ⊔ E), Module.Finite.of_restrictScalars_finite K _ _, fun g hg => hs ?_⟩
-  rw [SetLike.mem_coe, IntermediateField.mem_fixingSubgroup_iff] at hg ⊢
-  exact fun x hx => hg x ((le_sup_right : E ≤ L ⊔ E) hx)
-
-theorem ap_fld (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosure ℚ Ω] (U : Subgroup (Ω ≃ₐ[ℚ] Ω)) (hU : IsOpen (U : Set (Ω ≃ₐ[ℚ] Ω))) :
-    ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : Algebra K Ω), IsGalois ℚ K ∧ IsTotallyComplex K ∧
-      (∀ g : Ω ≃ₐ[ℚ] Ω, (∀ x, g (algebraMap K Ω x) = algebraMap K Ω x) → g ∈ U) ∧ Continuous fun g : Ω ≃ₐ[K] Ω => g.restrictScalars ℚ := by
-  haveI := IsAlgClosure.isAlgClosed ℚ (K := Ω)
-  obtain ⟨i, hi⟩ := IsAlgClosed.exists_eq_mul_self (-1 : Ω)
-  have ho := hU.inter (stabilizer_isOpen_of_isIntegral (K := ℚ) i)
-  obtain ⟨L, h1, h2, h3⟩ := (krullTopology_mem_nhds_one_iff_of_normal ℚ Ω _).1 (ho.mem_nhds ⟨U.one_mem, one_smul _ i⟩)
-  have hiL : i ∈ L := by
-    rw [← InfiniteGalois.fixedField_fixingSubgroup L]
-    exact fun g => (h3 g.2).2
-  have : NumberField L := NumberField.of_module_finite ℚ L
-  refine ⟨L, inferInstance, this, inferInstance, isGalois_iff.2 ⟨inferInstance, h2⟩, ⟨fun v => ?_⟩, fun g hg => (h3 (by
-    rw [SetLike.mem_coe, IntermediateField.mem_fixingSubgroup_iff]; exact fun x hx => hg ⟨x, hx⟩)).1, ap_cont L⟩
-  rw [← InfinitePlace.not_isReal_iff_isComplex]
-  intro hv
-  have h1 : (-1 : L) = ⟨i, hiL⟩ * ⟨i, hiL⟩ := Subtype.ext hi
-  have h2 := congrArg (InfinitePlace.embedding_of_isReal hv) h1
-  rw [map_neg, map_one, map_mul] at h2
-  nlinarith [mul_self_nonneg (InfinitePlace.embedding_of_isReal hv ⟨i, hiL⟩)]
 end ProPGrothendieck.MeasureValuedCocycles

@@ -58,8 +58,6 @@ theorem dK_mem_W1 : L.dK ∈ L.W1 := (mem_W1 L _).2 fun k => by
 
 theorem W0_le_W1 : L.W0 ≤ L.W1 := (Submodule.span_singleton_le_iff_mem _ _).2 (dK_mem_W1 hL)
 
-theorem finrank_W0 : Module.finrank (LeafSeriesFractionField m CC) L.W0 = 1 := finrank_span_singleton (dK_ne_zero hL)
-
 theorem Th_W0 : ∀ ψ ∈ L.W0, L.LeafThetaConnection ψ ∈ L.W0 := fun ψ hψ => by
   obtain ⟨c, rfl⟩ := (mem_leafCoboundaries_iff L ψ).1 hψ
   rw [rowTheta_smul, theta_dK_eq_zero hL, smul_zero, add_zero]
@@ -87,9 +85,6 @@ theorem nabla_mem_W0 : ∀ ψ ∈ L.W0, L.na ψ ∈ L.W0 := fun _ hψ => nabla_m
 theorem nabla_mem_W1 : ∀ ψ ∈ L.W1, L.na ψ ∈ L.W1 := fun _ hψ => nabla_mem_of_theta_stable L _ (theta_mem_leafCocycles hL) hψ
 theorem pol_W0 (P : Polynomial CC) : ∀ ψ ∈ L.W0, L.pol P ψ ∈ L.W0 :=
   fun _ hψ => connectionPolynomial_mem_of_stable L _ (nabla_mem_W0 hL) P hψ
-theorem pol_W1 (P : Polynomial CC) : ∀ ψ ∈ L.W1, L.pol P ψ ∈ L.W1 :=
-  fun _ hψ => connectionPolynomial_mem_of_stable L _ (nabla_mem_W1 hL) P hψ
-
 theorem range_leafRelationMap_eq_top : LinearMap.range (leafRelationMap L) = ⊤ := by
   obtain ⟨r, hr⟩ := hL.d_ne
   choose u hu using hL.uni r

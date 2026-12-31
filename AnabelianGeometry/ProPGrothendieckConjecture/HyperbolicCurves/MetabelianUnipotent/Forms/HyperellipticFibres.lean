@@ -195,5 +195,4 @@ theorem s9_i6_of_forms_separate_points : AT' fun _ _ X _ A O h _ => (∀ V W : A
 theorem nonhyperellipticGenusSixCondition_holds : NonhyperellipticGenusSixCondition := by
   rintro p _ Y S _ h x sy ch X A tg nc rfl hN h6
   exact formInjectivity_statement_holds p X Y.odd Y.Q A ⟨⊤, Subgroup.normal_top⟩ tg (s9_i6_of_forms_separate_points p Y S _ h x sy ch X A tg nc hN h6)
-theorem nonhyperellipticGenusSix_of_genericZerosParallelPair (gp2 : ProPGrothendieck.HyperbolicCurves.GenericZerosParallelPair) : ProPGrothendieck.HyperbolicCurves.NonhyperellipticGenusSixCondition := (fun _ => nonhyperellipticGenusSixCondition_holds) gp2
 end ProPGrothendieck.HyperbolicCurves

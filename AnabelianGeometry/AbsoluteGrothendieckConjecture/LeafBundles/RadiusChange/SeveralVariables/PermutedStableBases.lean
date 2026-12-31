@@ -24,9 +24,6 @@ def valuationRingRenameHom : AbsoluteGrothendieck.ultrametricUnitBallSubring (ta
       rw [gaussFieldRenameEquiv_norm]
       exact x.2)
 
-theorem valuationRingRenameHom_val (x : AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g ρ)) :
-    ((valuationRingRenameHom σ ρ τ h x : AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g τ)) : tateGaussField C' g τ) = Ψ (x : tateGaussField C' g ρ) := rfl
-
 theorem charpoly_coeff_eq_map_tateGaussField (A : Matrix (Fin m) (Fin m) (AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g ρ))) (k : ℕ) :
     (((A.map (valuationRingRenameHom σ ρ τ h)).charpoly.coeff k : AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g τ)) : tateGaussField C' g τ) =
       Ψ ((A.charpoly.coeff k : AbsoluteGrothendieck.ultrametricUnitBallSubring (tateGaussField C' g ρ)) : tateGaussField C' g ρ) := by

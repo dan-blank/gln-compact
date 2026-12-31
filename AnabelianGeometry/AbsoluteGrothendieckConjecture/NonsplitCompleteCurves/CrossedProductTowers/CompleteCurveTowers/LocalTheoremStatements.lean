@@ -8,10 +8,6 @@ open AbsoluteGrothendieck.L1 (IsCurve1)
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-section Gp
-variable {G1 : Subgroup (padicAbsGaloisGroup p)} {F : Type} [Group F] [TopologicalSpace F]
-end Gp
-
 section Tw
 variable {p} {X : Base p} (A : Arith X)
 def Spn (V : Subgroup X.F) {m : ℕ} (w : Fin m → X.F → ℂ_[p]) : Prop :=
@@ -24,9 +20,6 @@ def Pts : Prop := ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V.Normal →
       (∀ j : Fin m, T.IsFormOfHom₂ V (w j) (g j)) → g ≠ 0 → ∑ j : Fin m, θ j * io (g j) = 0 →
       ∃ y ∈ Y, ∃ la : Ω, ∀ j : Fin m, io (g j) = la * y j
 end Tw
-
-def TowerProperty : Prop := ∀ (X : Base p) (A : Arith X), UniformWeights.HasHodgeTateMetabelianJets p X.ρ → NoStableMaximalProcyclicClass p X.ρ → ∃ T : Pre A, T.Tower
-def ClassPointsExist : Prop := ∀ (X : Base p) (A : Arith X), UniformWeights.HasHodgeTateMetabelianJets p X.ρ → NoStableMaximalProcyclicClass p X.ρ → Pts A
 
 end
 end AbsoluteGrothendieck.SurfaceGroupCrossedProduct.ClosedSurfaceTowers

@@ -5,8 +5,6 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem ax_main (hN : IsNormProperties p) (_ : IndependenceStatement p) (hP : FractionFieldNormCompletion) : AxDescentStatement p := ax_of hN hP
-
 theorem radiusScaling_add {m : ℕ} (a b : ℕ) (r : Fin (m + 1) → ℝ) : pr p (a + b : ℕ) r = pr p b (pr p a r) := by
   have hp0 : (p : ℝ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   funext i

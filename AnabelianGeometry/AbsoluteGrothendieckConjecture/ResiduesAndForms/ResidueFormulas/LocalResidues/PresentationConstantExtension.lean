@@ -90,11 +90,6 @@ def presentationEquivAdjoin (k : Type) [Field k] (Ω : Type) [Field Ω] [Algebra
       obtain ⟨g, hg⟩ : (z : Ω) ∈ Set.range ι := by rw [h]; exact z.2
       exact ⟨g, Subtype.ext hg⟩⟩
 
-theorem presentationEquivAdjoin_apply (k : Type) [Field k] (Ω : Type) [Field Ω] [Algebra k Ω] {n : ℕ}
-    (v : Fin n → Ω) (G : Type) [Field G] [Algebra k G] (ι : G →ₐ[k] Ω)
-    (h : Set.range ι = (IntermediateField.adjoin k (Set.range v) : Set Ω)) (g : G) :
-    ((presentationEquivAdjoin k Ω v G ι h g : IntermediateField.adjoin k (Set.range v)) : Ω) = ι g := rfl
-
 def presentationHomToExtendedAdjoin (k : Type) [Field k] (Ω : Type) [Field Ω] [Algebra k Ω]
     (k' : IntermediateField k Ω) {n : ℕ} (v : Fin n → Ω) (G : Type) [Field G] [Algebra k G]
     (ι : G →ₐ[k] Ω) (h : Set.range ι = (IntermediateField.adjoin k (Set.range v) : Set Ω)) :

@@ -31,11 +31,4 @@ def suTorus (n : ℕ) : Subgroup (Fin n → Circle) where
     simp only [Set.mem_ofPred_eq, Pi.inv_apply, Finset.prod_inv_distrib] at *
     rw [ha, inv_one]
 
-def diagSU {n : ℕ} (z : suTorus n) : specialUnitaryGroup (Fin n) ℂ :=
-  ⟨diagonal fun i => (z.1 i : ℂ), mem_specialUnitaryGroup_iff.2 ⟨(diagU z.1).2, by
-    have h : ∏ i, z.1 i = 1 := z.2
-    rw [det_diagonal]
-    have := congrArg Circle.coeHom h
-    rwa [map_prod, map_one] at this⟩⟩
-
 end Science.WeylIntegration

@@ -9,7 +9,6 @@ def FieldRow : Prop := (∀ p [Fact p.Prime], Nonempty (ℂ ≃+* ℂ_[p]) ∧ �
   (∀ (F : Subfield ℂ) x, (∀ σ : ℂ ≃+* ℂ, (∀ z ∈ F, σ z = z) → σ x = x) → x ∈ F) ∧
   (∀ (R : Type) [CommRing R] [Countable R] (φ ψ : R →+* ℂ), RingHom.ker φ = RingHom.ker ψ → ∃ σ : ℂ ≃+* ℂ, ∀ r, σ (φ r) = ψ r) ∧
   ∀ (K : IntermediateField ℚ ℂ), FiniteDimensional ℚ K → ∀ x ∈ K, ∃ M ≠ 0, ∀ b ≠ 0, M ∣ b → x ∈ IntegersAwayFrom₂ K b
-def SiegelFamilyDensity : Prop := ∀ (σ : Type) [Fintype σ] (S : Set (MP σ ℂ)) h, Irr S → ¬Van S h → Zs S ⊆ closure {x ∈ Zs S | MvPolynomial.eval x h ≠ 0}
 def ThetaNullRelationsSpannedByAlgebraic : Prop := ∀ g e (F : MP (CharacteristicVector₂ (g + g)) ℂ), F.IsHomogeneous e → (∀ Ω, Sieg Ω → MvPolynomial.eval (nul Ω) F = 0) → F ∈ Submodule.span ℂ (XC g)
 
 section
@@ -44,6 +43,4 @@ def GrowRow : Prop := ∀ K₀ n g (Φ : Raw K₀ n g) Z c l, Std Φ Z c → Bas
     let Φ' := grow Φ K₁ b d
     Std Φ' Z c ∧ Bas Φ' l ∧ (∀ f ∈ Φ.Reg, ∀ m : ℕ, ∃ f' ∈ Φ'.Reg, ∀ τ ∈ Φ'.T, f' τ = f τ / MvPolynomial.aeval (Φ.y τ) e ^ m) ∧
     (Rel Φ Φ.Reg → Rel Φ' Φ'.Reg) ∧ (Nrm Φ → Nrm Φ') ∧ ∀ p [Fact p.Prime] (io : ℂ ≃+* ℂ_[p]) w, Shp Φ io w → Shp Φ' io w
-def ZetaRow : Prop := AllB fun {K₀ _ g} _ _ _ _ => 0 < g → ee (1 / 8) ∈ K₀
-
 end MumfordTateTateForms.LG.LevelRing

@@ -5,16 +5,6 @@ later_mathlib
 
 open Metric
 
-theorem Meromorphic.exists_differentiable {f : ℂ → ℂ} (hf : Meromorphic f)
-    (nonneg : ∀ ρ, 0 ≤ meromorphicOrderAt f ρ) :
-    ∃ g, Differentiable ℂ g ∧ ∀ s, AnalyticAt ℂ f s → g s = f s := by
-  refine ⟨toMeromorphicNFOn f .univ, fun ρ => AnalyticAt.differentiableAt ?_, fun s analytic => ?_⟩
-  · rw [← (meromorphicNFOn_toMeromorphicNFOn f _ (Set.mem_univ ρ)).meromorphicOrderAt_nonneg_iff_analyticAt,
-      meromorphicOrderAt_toMeromorphicNFOn hf.meromorphicOn (Set.mem_univ ρ)]
-    exact nonneg ρ
-  · rw [toMeromorphicNFOn_eq_toMeromorphicNFAt hf.meromorphicOn (Set.mem_univ s),
-      toMeromorphicNFAt_eq_self.2 analytic.meromorphicNFAt]
-
 open Filter Topology in
 theorem MeromorphicOn.eq_of_eqOn_one_lt_re {f g : ℂ → ℂ} {U : Set ℂ} (hf : MeromorphicOn f U)
     (hg : MeromorphicOn g U) (hU : IsPreconnected U) (mem : 2 ∈ U)

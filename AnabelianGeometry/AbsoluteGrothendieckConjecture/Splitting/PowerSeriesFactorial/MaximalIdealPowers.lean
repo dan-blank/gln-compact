@@ -22,9 +22,6 @@ def coeffFiltrationIdeal (k : ℕ) : Ideal (MvPowerSeries (Fin n) ℤ_[p]) where
 
 variable {p n}
 
-theorem mem_coeffFiltrationIdeal {k : ℕ} {f : MvPowerSeries (Fin n) ℤ_[p]} :
-    f ∈ coeffFiltrationIdeal p n k ↔ ∀ e : Fin n →₀ ℕ, (p : ℤ_[p]) ^ (k - e.degree) ∣ coeff e f := Iff.rfl
-
 theorem coeffFiltrationIdeal_mul_le (a b : ℕ) : coeffFiltrationIdeal p n a * coeffFiltrationIdeal p n b ≤ coeffFiltrationIdeal p n (a + b) := by
   classical
   refine Ideal.mul_le.mpr fun f hf g hg e => ?_

@@ -25,14 +25,6 @@ def SpecStmt : Prop := ∀ {b : Base} {F k : ℕ → Type} [∀ j, Field (F j)] 
   (ψ : ∀ j, MvPolynomial (V j) ℤ →+* Matrix (ν.ι j) (ν.ι j) (k j)), Uni S e θ x →
   (∀ᶠ j in (b.U : Filter ℕ), ∀ v, (∀ y z, (θ j y z).degreeOf v ≤ e j v) ∨ ψ j (.X v) ^ e j v = 0) →
   IsQuasiIsomorphism₂ (ι := ι.mul ν) (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j)) → S.op (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j)) (S.cp 1 x) = S.cp 1 x
-def PartsDef20 : Prop := ∀ {b : Base} {F k : ℕ → Type} [∀ j, Field (F j)] [∀ j, Field (k j)] {W : ∀ j, LeveledPartitionPartyModel (F j)} {rp : ∀ j, PeriodBoundConeSystems.FieldMatrixRepresentation (F j) (k j)}
-  (L : StableSubobjectLattices W rp b) (h : L.Laws) {V : ℕ → Type} [∀ j, Fintype (V j)] [∀ j, DecidableEq (V j)] {V₀ : Type} [Fintype V₀] {ι ν : ExponentialSizeIndexSets b} (a : MonomialBoxLevel b V₀)
-  (e : ∀ j, V j → ℕ) θ (x : (L.sys h).X ι) (ψ : ∀ j, MvPolynomial (V j) ℤ →+* Matrix (ν.ι j) (ν.ι j) (LL V₀ (k j))), Uni (L.sys h) e θ x →
-  (∀ᶠ j in (b.U : Filter ℕ), ∀ v, (∀ y z, (θ j y z).degreeOf v ≤ e j v) ∨
-    (∀ p q, ψ j p q ∈ Lat _ _ _ 0) ∧ ∀ q, (ψ j (.X v) ^ e j v) q ∈ Lat _ _ _ (a.s j none)) →
-  LaurentMatrixAdmissible a (ι := ι.mul ν) (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j)) → mv (L.sys h) a (ι := ι.mul ν) (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j))
-    (wid _ a ν ((L.sys h).cp 1 x)) = wid _ a ν ((L.sys h).cp 1 x)
-
 variable {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : UniversalCover₂ Δ.x}
 namespace Cx
 variable (c : Cx A T x)
@@ -132,8 +124,6 @@ def PartsDef25 : Prop := AllC fun c _ => c.AllK fun v _ _ r e f => AffS v r e f
 def PartsDef28 : Prop := AllC fun c _ => c.Gh
 def RQStmt : Prop := AllC fun {_ n _ _ _ _ _ _} c _ => ∀ᶠ v in c.most, ∀ (σ : Type) [Fintype σ] (ρ : ∀ j, σ → Le n (c.J j)) f,
   (∀ᶠ j in c.UU, Function.Injective (ρ j)) → c.Adm f → RegQ v σ ρ f
-def PartsDef27 : Prop := AllC fun c _ => c.Cols
-
 theorem Cx.Adm.ad {c : Cx A T x} {σ : Type} [Fintype σ] {f : ℕ → σ → NameSampleSpace → ℤ} (h : c.Adm f) : c.Ad f :=
   ⟨0, by simpa [show ∀ j, c.lin j 0 = 0 from fun j => funext fun _ => by simp [lin]] using h⟩
 theorem Cx.FormFamilyCondition.sm' {c : Cx A T x} {σ : Type} [Fintype σ] {e : c.Fm σ} {f} (h : c.FormFamilyCondition e f) : c.Sm' e f := ⟨h.1.ad, by
@@ -152,7 +142,4 @@ theorem reg_of (K : PartsDef31) (H : PartsDef30) (a : PartsDef25) (q : RQStmt) :
         rw [z, vecMul_sub, vecMul_one]
         simpa using sub_mem (h α).2 (Submodule.subset_span ⟨α, rfl⟩)⟩)
       spl := a.spl }, q c κ⟩
-theorem cols_of (K : PartsDef31) (h : PartsDef27) : ColumnsStatement := fun m n k l Δ A T dg 𝒮 𝒮₁ =>
-  (K m n k l Δ A T dg 𝒮 𝒮₁).mono fun _ K x c e₁ e₂ e₃ e₄ _ => let ⟨κ⟩ := K x c e₁ e₂ e₃ e₄; h c κ
-
 end JetModuleSystems.S

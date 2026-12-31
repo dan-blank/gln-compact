@@ -99,10 +99,6 @@ theorem exists_comb_iff_extendedHom (m : IsHomomorphismBasis O φ) (f : X.F) : (
     simp only [cb, ← ha, Finset.sum_apply, Finset.sum_smul, Finset.smul_sum, Pi.smul_apply, smul_smul, smul_eq_mul, Function.comp]
     rw [Finset.sum_comm]
     simp only [mul_comm]
-theorem comb_mulVec_of_transformsBy (t : TransformsBy₂ ρ φ) (e : X.E) (c : ι → ℂ_[p]) (x : X.Q) : cb φ (bc (ρ e) *ᵥ c) x = cb φ c (X.κ e⁻¹ x) := by
-  simp only [cb, (t.2 _).2 e x, mulVec, dotProduct, map_apply, Finset.sum_smul, Finset.smul_sum, ← Algebra.smul_def, smul_smul]
-  rw [Finset.sum_comm]
-  simp only [mul_comm]
 theorem ha_of_pb : PointDualBasis → LayerCohomologyBasis := by
   refine fun pb => ⟨fun p _ X V s => exists_homomorphismBasis_transformsBy pb s, fun p _ X ι _ _ ρ φ O t m => ⟨stable_of_isHomomorphismBasis t m, (injective_iff_map_eq_zero (combinationLinearMap φ)).2 fun c => eq_zero_of_combination_eq_zero m.2.1, exists_comb_iff_extendedHom m,
     fun i u => ⟨normal_of_stable_of_isFibreMap u (stable_of_isHomomorphismBasis t m), ⟨t.1, fun e h => rep_eq_one_of_invariant t m.2.1 fun i q => ?_, ?_⟩, rep_fibre_eq_one_of_mem u t m, fun w Θ nt y => (nt.2 ι ι ρ ρ t.1 t.1).1 _ ?_⟩⟩⟩

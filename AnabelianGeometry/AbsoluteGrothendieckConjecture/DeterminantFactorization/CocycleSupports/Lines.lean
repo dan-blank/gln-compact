@@ -46,10 +46,6 @@ theorem line_disj {h n m : ℕ} {x : Fin n → Fin h → ℤ_[p]} (hS : SpansSum
     mul_zero] at e1
   exact e1
 
-theorem eq_zero_of_smul_cusp_eq_zero {h n m : ℕ} {x : Fin n → Fin h → ℤ_[p]} (hS : SpansSummandWithSumRelation p x) (hn : 3 ≤ n) {c : Fin n}
-    {j : ZMod (p ^ m)} (hj : j • vectorModPow m x c = 0) : j = 0 :=
-  smul_cusp_left_injective hS hn (by rw [hj, zero_smul])
-
 theorem levelCharacter_fin_one {m : ℕ} (z : ℂ_[p]) (a : Fin 1 → ZMod (p ^ m)) :
     levelMonomial ![z] a = z ^ (a 0).val := by
   unfold levelMonomial

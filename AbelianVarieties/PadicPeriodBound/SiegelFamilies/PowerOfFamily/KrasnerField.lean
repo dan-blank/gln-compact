@@ -55,43 +55,6 @@ theorem alg_pt (h : LG.Std Φ K₀ l) {z} (hz : z ∈ Φ.T) (hy : ∀ i, IsAlgeb
     exacts [((a_ev h hz ⊥ hy).restrictScalars ℚ).isIntegral, ((hy i).restrictScalars ℚ).isIntegral])
   exact ⟨hz, finiteDimensional_sup _ _⟩
 
-theorem trd {E N : IntermediateField ℚ ℂ} (le : E ≤ N) (h : N ≤ AuxiliaryExtensionField E) : Algebra.trdeg ℚ N = Algebra.trdeg ℚ E := by
-  let _ := (inclusion le).toRingHom.toAlgebra
-  have : IsScalarTower ℚ E N := .of_algebraMap_eq fun x => ((inclusion le).commutes x).symm
-  have : IsScalarTower E N ℂ := .of_algebraMap_eq fun x => rfl
-  have : Algebra.IsAlgebraic E N := ⟨fun x => (isAlgebraic_algebraMap_iff (algebraMap N ℂ).injective).1 (mem_algebraicClosure_iff_isAlgebraic.1 (h x.2))⟩
-  rw [← trdeg_add_eq ℚ E (A := N), trdeg_eq_zero (R := E), add_zero]
-theorem trdeg_field_eq_adjoin_coords (h : LG.Std Φ K₀ l) {z} (hz : z ∈ Φ.T) : Algebra.trdeg ℚ (Φ.fld z) = Algebra.trdeg ℚ (adjoin ℚ (Set.range (Φ.y z))) := by
-  have := h.fin
-  have y : ∀ i, IsAlgebraic (adjoin ℚ (Set.range (Φ.y z))) (Φ.y z i) := fun i => alg_mem (subset_adjoin _ _ ⟨i, rfl⟩)
-  refine trd (adjoin_le_iff.2 ?_) (sup_le (fun x hx => mem_algebraicClosure_iff_isAlgebraic.2 (alg_of _ hx)) (adjoin_le_iff.2 ?_))
-  · rintro _ ⟨i, rfl⟩; exact y_fld z i
-  · rintro _ (rfl | ⟨i, rfl⟩)
-    exacts [mem_algebraicClosure_iff_isAlgebraic.2 (a_ev h hz _ y), mem_algebraicClosure_iff_isAlgebraic.2 (y i)]
-theorem trdeg_adjoin_insert_algebraic (io : ℂ ≃+* ℂ_[p]) [FiniteDimensional ℚ K] (S : Set ℂ) {t : ℂ_[p]} (ht : IsAlgebraic (adjoin ℚ S) (io.symm t)) :
-    Algebra.trdeg ℚ (adjoin ℚ (insert t (io '' K ∪ io '' S))) = Algebra.trdeg ℚ (adjoin ℚ S) := by
-  have e := adjoin_map ℚ (insert (io.symm t) ((K : Set ℂ) ∪ S)) io.toRingHom.toRatAlgHom
-  rw [Set.image_insert_eq, Set.image_union] at e
-  have e' : io.toRingHom.toRatAlgHom (io.symm t) = t := io.apply_symm_apply t
-  rw [e'] at e
-  refine ((equivOfEq e).trdeg_eq.symm.trans (equivMap _ _).trdeg_eq.symm).trans
-    (trd (adjoin.mono _ _ _ fun x hx => .inr (.inr hx)) (adjoin_le_iff.2 ?_))
-  rintro x (rfl | hx | hx)
-  exacts [mem_algebraicClosure_iff_isAlgebraic.2 ht, mem_algebraicClosure_iff_isAlgebraic.2 (alg_of _ hx), mem_algebraicClosure_iff_isAlgebraic.2 (alg_mem (subset_adjoin _ _ hx))]
-
-theorem ex_L (E K : IntermediateField ℚ ℂ) [FiniteDimensional ℚ K] {t : ℂ} (ht : IsAlgebraic E t) :
-    ∃ L : IntermediateField E ℂ, FiniteDimensional E L ∧ t ∈ L ∧ ∀ x ∈ K, x ∈ L := by
-  let b := Module.finBasis ℚ K
-  have : Finite (insert t (Set.range fun i => (b i : ℂ)) : Set ℂ) := (Set.finite_range _).insert _
-  refine ⟨adjoin E (insert t (Set.range fun i => (b i : ℂ))), finiteDimensional_adjoin ?_, subset_adjoin _ _ (.inl rfl), fun x hx => ?_⟩
-  · rintro x (rfl | ⟨i, rfl⟩)
-    exacts [ht.isIntegral, (alg_of E (b i).2).isIntegral]
-  have := congrArg K.val (b.sum_repr ⟨x, hx⟩)
-  rw [map_sum] at this
-  refine (show _ = x from this) ▸ sum_mem fun i _ => ?_
-  rw [Algebra.smul_def, map_mul, AlgHom.commutes, eq_ratCast]
-  exact mul_mem (SubfieldClass.ratCast_mem _ _) (subset_adjoin _ _ (.inr ⟨i, rfl⟩))
-
 theorem krasner_mem_adjoin_of_norm_sub_lt {x : ℂ_[p]} (hx : IsIntegral ℚ_[p] x) : ∃ ε > (0 : ℝ), ∀ y, IsIntegral ℚ_[p] y → ‖x - y‖ < ε → x ∈ Algebra.adjoin ℚ_[p] {y} := by
   let L := algebraicClosure ℚ_[p] ℂ_[p]
   let a : L := ⟨x, mem_algebraicClosure_iff'.2 hx⟩

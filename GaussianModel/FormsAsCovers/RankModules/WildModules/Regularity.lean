@@ -100,41 +100,6 @@ theorem irregularity_le : M.IsWild j X → irregularity (up j d) ⊥ X ≤ C * (
   simp only [irregularity, excess_bot₂, rk_img]; simp only [excess_eq_rank_sub_rank_inf₂, s.rk_eq, rk_bot]
   linarith [show rk (X ⊓ (up j d).ker) ≤ _ from this]
 
-theorem irregularity_le_mul (h : M.IsWild j X) (o : On (M.sites ∪ M.spare)ᶜ Z) (le : X ≤ Z) :
-    irregularity (up j d) ⊥ X ≤ C * (M.tilt j X + γ * rk Z) := by
-  have cS := M.countable.union M.spare_countable
-  obtain ⟨p, i, rfl, lp⟩ := exists_idem_off cS o
-  obtain ⟨W, dW, cW, lW⟩ := lp.exists_countable
-  have oW : On W p.ker := Class.comap _ (Op.lies_iff.1 lW)
-  let F (Y : {Y // M.IsWild j Y}) := irregularity (up j d) ⊥ Y - C * M.tilt j Y
-  have bound Y : F Y ≤ C * γ := by linarith [Y.2.irregularity_le m l pure]
-  have bdd : BddAbove (Set.range F) := ⟨_, Set.forall_mem_range.2 bound⟩
-  have : Nonempty {Y // M.IsWild j Y} := ⟨X, h⟩
-  have key : (1 - ‖p‖) * ⨆ Y, F Y ≤ (⨆ Y, F Y) - F ⟨X, h⟩ := by
-    rw [Real.mul_iSup_of_nonneg (sub_nonneg.2 (rank_le_one p))]
-    refine ciSup_le fun ⟨Y, y⟩ => ?_
-    obtain ⟨T, c, apart, oY, -⟩ := id y
-    obtain ⟨g, f, far⟩ := exists_copy cS c cW apart
-    have oY : On Wᶜ (perm g Y) := On.mono (On.copy oY fun s m => f s (.inl m)) (by grind)
-    have e {a : Op k} (la : Lies (M.sites ∪ M.spare) a) :
-        rk (img (up j a) (X ⊔ perm g Y ⊓ p.ker)) = rk (img (up j a) X) + (1 - ‖p‖) * rk (img (up j a) Y) := by
-      have la := (up j).lies_iff.2 la
-      have lc : Lies Wᶜ (up j a) := la.mono (by grind)
-      have z : img (up j a) X ⊓ (img (up j a) (perm g Y) ⊓ p.ker) = ⊥ := bot_unique fun v m => mem_bot.2 <| funext fun _ =>
-        ((Op.mem_range_idem i).1 (keeps_of_lies o (by rwa [compl_compl]) (img_mono le m.1))).symm.trans (Op.mem_ker.1 m.2.2)
-      have := rk_sup_add_inf (img (up j a) X) (img (up j a) (perm g Y) ⊓ p.ker)
-      have og := Op.lies_iff.1 lc
-      rw [z, rk_bot, add_zero, Indep.rk_inf ⟨Wᶜ, by unfold img; in_class, by rwa [compl_compl]⟩] at this
-      rw [img_sup, Stable.img_inf lc oY (by rwa [compl_compl]), this, Op.rk_ker, ← (perm g).rk_eq (img _ Y), ← img_smul, la.fixed f, mul_comm]
-    have := le_ciSup bdd ⟨_, h.sup ((y.moved f).inf (value (fun _ _ _ _ _ _ => rk_tens) (On.mono oW dW)))⟩
-    have one := e (a := 1) (.of_fixed smul_one)
-    simp only [_root_.map_one, img_one] at one
-    generalize (⨆ Y, F Y) = s at this ⊢
-    simp only [F, irregularity, tilt, excess_bot₂, rk_bot, one, e l, e (Lies.mono M.p_mem.2 Set.subset_union_left),
-      e (Lies.mono M.q_mem.2 Set.subset_union_left)] at this ⊢
-    linarith
-  rw [Op.rk_range]; linarith [mul_le_mul_of_nonneg_left (ciSup_le bound) (norm_nonneg p)]
-
 end IsWild
 end Kron
 end FormsAsCovers.Labels

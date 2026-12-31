@@ -62,19 +62,5 @@ theorem exists_small_inertia_subgroup_kills (hΓ : IsOpen (Γ : Set (padicAbsGal
     exact inv_mul_conjNormal_mem_near_one hG O.toSubgroup hOn N hNo (fun v d hd => hT ⟨v, d, hd, rfl⟩) _ (fun v => s v σ) h1 h2
       (fun e => hGe e _ (Subgroup.mem_iInf.1 hW.2 e)) z
 
-theorem cusp_lift_eq_conj_vertex_element {D F : Type} [Group D] [TopologicalSpace D] [CompactSpace D] [Group F] [TopologicalSpace F]
-    [IsTopologicalGroup F] [T2Space F] (i : D →* F) (hi : Continuous i) (d : D) (x : F) (hx : IsConj (i d) x)
-    (V : Subgroup F) (z : F) (hz : IsLift V x z) : ∃ (f : F) (d' : D), z = f * i d' * f⁻¹ := by
-  obtain ⟨f, rfl⟩ := isConj_iff.1 hx
-  obtain ⟨t, ht⟩ := hz
-  have h1 : z ∈ Cyc (t * (f * i d * f⁻¹) * t⁻¹) := (ht ▸ CuspGroups₂.grp_self z : z ∈ _ ⊓ V).1
-  let κ : D →* F := (MulAut.conj (t * f)).toMonoidHom.comp i
-  have hc : IsClosed (κ.range : Set F) :=
-    (isCompact_range ((continuous_const.mul hi).mul continuous_const)).isClosed
-  obtain ⟨d', hd⟩ := Subgroup.topologicalClosure_minimal _ (Subgroup.zpowers_le_of_mem (H := κ.range) ⟨d, by
-    show t * f * i d * (t * f)⁻¹ = _
-    group⟩) hc h1
-  exact ⟨t * f, d', hd.symm⟩
-
 end
 end AbsoluteGrothendieck.NodalDataConverse

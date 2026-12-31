@@ -72,7 +72,5 @@ theorem maximal_tower_transport_constants {r : ℕ} (h : FreeGroupTowers.Max T r
   exact ⟨n, S', (gn_fx_transport_iff σ J hc he ⊤ n).2 a, Finset.card_pos.1 (e ▸ b.card_pos), e ▸ c, f⟩
 theorem towerHasGroupType_transport_constants {p : ℕ} [Fact p.Prime] {P : Set ℕ} (h : TowerHasGroupType p P T) : TowerHasGroupType p P T' :=
   h.imp (fun ⟨g, a, b, c, d⟩ => ⟨g, a, b, c, (ful_transport_iff σ J hc he g).2 d⟩) fun ⟨r, a, b⟩ => ⟨r, a, maximal_tower_transport_constants σ J hc he b⟩
-theorem ty_transport_iff {p : ℕ} [Fact p.Prime] {P : Set ℕ} : TowerHasGroupType p P T' ↔ TowerHasGroupType p P T :=
-  ⟨towerHasGroupType_transport_constants σ.symm J.symm (symm_algebraMap_of_semilinear_equiv σ J hc) fun d z => J.injective (by simp [he]), towerHasGroupType_transport_constants σ J hc he⟩
 end
 end ProPGrothendieck.TowerLevels₃

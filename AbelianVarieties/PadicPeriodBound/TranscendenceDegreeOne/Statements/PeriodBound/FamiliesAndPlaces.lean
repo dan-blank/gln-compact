@@ -13,11 +13,6 @@ abbrev CoverAuxTypeFamily : ℕ → Type := fun _ => GG Name
 def Lil (b : Base) (f g : ℕ → ℝ) : Prop := Tendsto (fun j => f j / g j) b.U (𝓝 0)
 abbrev cF (K : Type) [Field K] [NumberField K] : Fld := { L := fun _ => K }
 
-def UnitValuesStatement : Prop := ForAllModuleSystems fun {b R G _ _} S => ∀ (ι : ExponentialSizeIndexSets b) (σ : Type) [Fintype σ] (n n' : ℕ → ℕ) (x : S.X ι)
-  (u : ∀ j, Multiplicative (σ → ℤ) →* G j × (Matrix (ι.ι j) (ι.ι j) (R j))ˣ), Lil b (n' ·) (n · + 1) →
-  (∀ a : ℕ → σ → ℤ, (∀ j s, |a j s| ≤ n j) → S.op (fun j => (u j (.ofAdd (a j))).2.1) (S.ren (fun j => (u j (.ofAdd (a j))).1) x) = x) →
-  S.Into (fun j => {p | ∃ a : σ → ℤ, (∀ s, |a s| ≤ n' j) ∧ p = ((u j (.ofAdd a)).1, (u j (.ofAdd a)).2.1)}) x x
-
 def Tay {k S V : Type} [CommRing k] [CommRing S] (y : MvPolynomial V k →+* S) : Prop :=
   ∃ J : S →+* MvPowerSeries V S, (∀ f, MvPowerSeries.constantCoeff (J f) = f) ∧ (∀ r, J (y (.C r)) = .C (y (.C r))) ∧ ∀ v, J (y (.X v)) = .C (y (.X v)) + .X v
 section

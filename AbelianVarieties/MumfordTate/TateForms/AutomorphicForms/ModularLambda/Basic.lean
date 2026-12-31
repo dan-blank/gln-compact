@@ -54,26 +54,6 @@ theorem HasQExpansion₂.comp (a : HasQExpansion₂ N h p) (hl : ∀ w, 0 < w.im
   have := a.2 _ him
   simp only at this
   rwa [e] at this
-theorem HasQExpansion₂.inv {p : ℤ⟦X⟧} (a : HasQExpansion₂ 1 h (zs p)) (h1 : constantCoeff p = 1) (h0 : ∀ τ ∈ LambdaComplexDomain, h τ ≠ 0) :
-    ∃ p', constantCoeff p' = 1 ∧ HasQExpansion₂ 1 (fun τ => (h τ)⁻¹) (zs p') := by
-  obtain ⟨hR, hA⟩ := a
-  have hq1 : ∀ τ : ℂ, 0 < τ.im → ‖exp (π * I * τ / ((1 : ℕ) : ℂ))‖ < 1 := by
-    intro τ hτ
-    rw [Complex.norm_exp]
-    apply Real.exp_lt_one_iff.2
-    simp [Complex.mul_re]
-    nlinarith [Real.pi_pos]
-  have hfh : ∀ τ : ℂ, 0 < τ.im → ∑' j, coeff j (zs p) * exp (π * I * τ / ((1 : ℕ) : ℂ)) ^ j = h τ :=
-    fun τ hτ => (hA τ hτ).tsum_eq
-  have key := series_value_invOfUnit hR h1 (fun q q0 hq => by
-    obtain ⟨him, e⟩ := log_div_pi_mul_I_im_pos_and_exp q0 hq
-    have := hfh _ him
-    rw [e] at this
-    rw [this]
-    exact h0 _ him)
-  refine ⟨invOfUnit p 1, by simp, fun t ht => (key t ht).summable, fun τ hτ => ?_⟩
-  have := key _ (hq1 τ hτ)
-  rwa [hfh τ hτ] at this
 theorem HasQExpansion₂.der (a : HasQExpansion₂ 1 h p) : DifferentiableOn ℂ h LambdaComplexDomain ∧ HasQExpansion₂ 1 (fun τ => deriv h τ / (π * I)) (.mk fun j => j * coeff j p) := by
   let c : ℕ → ℂ := fun j => (j : ℂ) * (π * I)
   let F : ℕ → ℂ → ℂ := fun j τ => coeff j p * exp (c j * τ)
@@ -212,17 +192,6 @@ theorem Ari.const {c : ℂ} (a : IsAlgebraic ℚ c) : Ari (C c) := by
     have := Polynomial.aeval_algHom_apply (σ : ℂ →+* ℂ).toRatAlgHom c (minpoly ℚ c)
     rw [minpoly.aeval, map_zero] at this
     exact this
-theorem intSeries_arithmetic_and_conj_fixed (p : ℤ⟦X⟧) : Ari (zs p) ∧ ∀ σ, cj σ (zs p) = zs p := by
-  have e : ∀ σ : ℂ ≃+* ℂ, cj σ (zs p) = zs p := fun σ => by
-    ext j; simp [coeff_map, map_intCast]
-  refine ⟨⟨⟨1, one_ne_zero, fun j => ?_⟩, ?_⟩, e⟩
-  · simpa [coeff_map] using isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := coeff j p)
-  · exact (Set.finite_singleton (zs p)).subset (by rintro _ ⟨σ, rfl⟩; exact e σ)
-theorem At.uniq {r : ℝ} (hr : 0 < r) (a : ∀ z : ℂ, z ≠ 0 → ‖z‖ < r → At p z 0) : p = 0 := by
-  exact series_eq_zero_of_values_zero hr a
-theorem hol_zero {S : Finset ℂ} {x : Pl S} {F : UniversalCover₂ x → ℂ} (hF : Hol F) {κ : ℂ → UniversalCover₂ x} {r : ℝ} (hr : 0 < r)
-    (l : Lifts κ fun q => r * q) (a : ∀ w, 0 < w.im → F (κ w) = 0) : F = 0 := by
-  exact holomorphic_on_cover_identity_theorem hF hr l a
 theorem van (k : ℕ) (F : ℂ → ℂ) (hF : DifferentiableOn ℂ F LambdaComplexDomain) (hT : ∀ τ ∈ LambdaComplexDomain, F (τ + 1) = F τ)
     (hS : ∀ τ ∈ LambdaComplexDomain, F (-1 / τ) = τ ^ k * F τ) (l : Tendsto (fun τ : ℍ => F τ) atImInfty (𝓝 0))
     (hk : k < 12 ∨ k = 12 ∧ ∃ τ ∈ LambdaComplexDomain, F τ = 0) : ∀ τ ∈ LambdaComplexDomain, F τ = 0 := by

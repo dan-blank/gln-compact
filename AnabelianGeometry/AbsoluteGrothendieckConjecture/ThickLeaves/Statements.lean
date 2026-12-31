@@ -17,11 +17,6 @@ def ThickLeavesTheorem : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)), GalHypS p H0 F ρ → SurfSys p ⊤ g a b → InertiaProjectiveLifting.ActsOnFormByCyclotomicChar p ρ a b →
     ∀ s : ℤ → ℕ, SenWeightsSurfaceGroups.Unif p ρ s → AugmentationJetsHodgeTate p ρ → NoNeg p ρ
 def NoNegativeWeightWithLift : Prop := ∀ X : Ctx p, NoNeg p X.ρ
-def WeightsZeroAndOne : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
-    [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)), GalHypS p H0 F ρ → SurfSys p ⊤ g a b → InertiaProjectiveLifting.ActsOnFormByCyclotomicChar p ρ a b →
-    NoStableMaximalProcyclicClass p ρ → AugmentationJetsHodgeTate p ρ → OnlyWeightsZeroOne p ρ
-
 def ThickLeafModulesExist : Prop := ∀ X : Ctx p, (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∃ M : Mod X, M.V = V) ∧
     ∀ M : Mod X, M.f = M.V.index ∧ M.n = (2 * X.g - 2) * M.V.index ∧
       (∀ (w : ℤ) (c : Fin M.h → ℂ_[p]), WtF p M.act w c ↔ (fun v : M.V => form c (M.ab v)) ∈ HomsOfWeight₂ p X.ρ M.V w) ∧

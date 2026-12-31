@@ -29,62 +29,10 @@ theorem pow_relIndex_mem_and_eq_zpow_mul_of_central {Γ : Type} [Group Γ] (T : 
   have := Subgroup.normal_subgroupOf_of_le_normalizer (sup_le (Subgroup.zpowers_le.2 (Subgroup.center_le_normalizer (T : Set Γ) z)) T.le_normalizer)
   exact ⟨(T.subgroupOf _).pow_index_mem ⟨c, Subgroup.mem_sup_left (Subgroup.mem_zpowers c)⟩, fun γ m => let ⟨_, ⟨i, a⟩, t, b, d⟩ := (Subgroup.normal_mul _ T).le m; ⟨i, t, b, by rw [← d, ← a]⟩⟩
 variable {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p} {I : Subgroup Y.Q → Y.Q → Y.Q → ℤ_[p]} {U O : Subgroup Y.Q}
-theorem v1_sq (o : IsOpen (U : Set Y.Q)) : ∃ L : ℕ → Subgroup Y.Q, L 0 ≤ U ∧ (∀ n, IsOpenCharacteristicSubgroup (L n) ∧ L (n + 1) ≤ L n) ∧ ∀ W : Set Y.Q, IsOpen W → 1 ∈ W → ∃ n, (L n : Set Y.Q) ⊆ W := by
-  let M := fun n => ⨅ t : {t : Y.Q →* Equiv.Perm (Fin n) // IsLocallyConstant t}, t.1.ker
-  have m : ∀ n, IsOpen (M n : Set Y.Q) := fun n => by
-    have : Finite {t : Y.Q →* Equiv.Perm (Fin n) // IsLocallyConstant t} := .of_injective (fun t => t.1 ∘ Sum.elim Y.a Y.b) fun s t e => Subtype.ext (MonoidHom.ext
-      (SurfaceGroupOuterActions.M.mk_dense (proP_surfaceGroup Y) Y.sf (s.1.eqLocus t.1) (by convert ((s.2.comp₂ t.2 (· = ·)).isClopen_fiber True).1 using 1; ext; simp; rfl) (congrFun e)))
-    rw [Subgroup.coe_iInf]
-    exact isOpen_iInter_of_finite fun t => t.2.isOpen_fiber 1
-  choose N n1 n2 using fun (V : {V : Subgroup Y.Q // IsOpen (V : Set Y.Q)}) n => exists_Cr_subset_of_isOpen Y (V.2.inter (m n)) ⟨V.1.one_mem, one_mem _⟩
-  let L : ℕ → {V : Subgroup Y.Q // IsOpen (V : Set Y.Q)} := Nat.rec ⟨U, o⟩ fun n V => ⟨N V n, (n1 V n).1⟩
-  refine ⟨fun n => N (L n) n, fun _ a => (n2 _ _ a).1, fun n => ⟨n1 _ _, fun _ a => (n2 _ _ a).1⟩, fun W a b => ?_⟩
-  obtain ⟨V, v1, v2⟩ := exists_Cr_subset_of_isOpen Y a b
-  have := normal_of_Cr v1
-  have := V.quotient_finite_of_isOpen v1.1
-  have := QuotientGroup.discreteTopology v1.1
-  let t := ((Finite.equivFin (Y.Q ⧸ V)).permCongrHom.toMonoidHom.comp (toPermHom (Y.Q ⧸ V) _))
-  exact ⟨_, fun y w => v2 ((QuotientGroup.eq_one_iff y).1 ((injective_iff_map_eq_one t).1 ((Finite.equivFin (Y.Q ⧸ V)).permCongrHom.injective.comp toPerm_injective) _
-    (Subgroup.mem_iInf.1 (n2 _ _ w).2 ⟨t.comp (QuotientGroup.mk' V), (IsLocallyConstant.of_discrete t).comp_continuous QuotientGroup.continuous_mk⟩)))⟩
 theorem padicInt_unit_eq_one_of_isOfFinOrder_of_toZMod (p2 : p ≠ 2) {u : ℤ_[p]ˣ} (f : IsOfFinOrder u) (h : PadicInt.toZMod u.1 = 1) : u = 1 := OrbifoldSurfaceGroup.padicUnit_eq_one_of_isOfFinOrder p2 _ f (by
   rwa [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod, RingHom.mem_ker, map_sub, map_one, sub_eq_zero])
 theorem v1_cm : Continuous (PadicInt.toZMod (p := p)) := continuous_of_continuousAt_zero _ (Filter.tendsto_def.2 fun s m => Filter.mem_of_superset ((IsLocalRing.isOpen_maximalIdeal ℤ_[p]).mem_nhds (zero_mem _)) fun a o => by
   rw [Set.mem_preimage, show PadicInt.toZMod a = _ from PadicInt.ker_toZMod.ge o]; simpa using m)
-theorem hasMultiplier_one_of_isOfFinOrder (h : IsIntersectionPairingFamily I) {k : MulAut Y.Q} (c : IsFrattiniTrivial p k) (f : ∀ u, HasMultiplier₂ k u → IsOfFinOrder u) : HasMultiplier₂ k 1 := by
-  obtain ⟨u, a⟩ := exists_hasMultiplier_of_continuous h c.1
-  obtain ⟨g, x, l, s, b⟩ := exists_surface_generators_dual_basis Y (U := ⊤) isOpen_univ
-  obtain ⟨y, -, e⟩ := ((h ⊤ isOpen_univ).1 _).1 (b.1 (.inl ⟨0, zero_lt_two.trans_le s.1⟩)).1
-  have t : ∀ y z, PadicInt.toZMod (I ⊤ y (k z)) = PadicInt.toZMod (I ⊤ y z) := fun y => let q := u_ho h isOpen_univ (Subgroup.mem_top y)
-    congrFun (c.2 (PadicInt.toZMod ∘ I ⊤ y) ⟨v1_cm.comp q.1, by simp, fun u _ v _ => by simp [q.2.2 u trivial v trivial]⟩)
-  have := congrArg PadicInt.toZMod ((h ⊤ isOpen_univ).2.2.1 k u a ⟨isOpen_univ, by simp⟩ y (x (.inl ⟨0, zero_lt_two.trans_le s.1⟩)))
-  rw [t, (h ⊤ isOpen_univ).2.1, map_neg, t, ← map_neg, ← (h ⊤ isOpen_univ).2.1, e, show l _ (x _) = 1 from ((b.1 _).2.2 _).trans (if_pos rfl), mul_one, map_one] at this
-  exact padicInt_unit_eq_one_of_isOfFinOrder_of_toZMod Y.odd (f u a) this.symm ▸ a
-theorem conj_apply_eq_of_mem_closure_zpowers (ke : ExponentFiniteWithMultiplier) {k : MulAut Y.Q} (c : IsFrattiniTrivial p k) (m : HasMultiplier₂ k 1) {a q : Y.Q} (a1 : a ≠ 1) (h : k a ∈ (Subgroup.zpowers (q * a * q⁻¹)).topologicalClosure) : q⁻¹ * k a * q⁻¹⁻¹ = a := by
-  obtain ⟨e, ce, rfl, r, -⟩ := (AbsoluteGrothendieck.NodalSurfaceGroup.malnormal_main p Y.Q Y.g _ _ (proP_surfaceGroup Y) (isProPSurfaceGroup_surfaceSystem_top Y.sf)).2.2.1 a
-  obtain ⟨v, hv⟩ := r.ge (Subgroup.topologicalClosure_minimal _ (t := Subgroup.comap (conj q⁻¹).toMonoidHom (AbsoluteGrothendieck.ProcyclicUniformWeights.Cyc (e (ofAdd 1)))) (Subgroup.zpowers_le.2 (r.le ⟨ofAdd 1, by simp [mul_assoc]⟩))
-    ((Subgroup.isClosed_topologicalClosure _).preimage (hasMultiplier_conj_one q⁻¹).1) h)
-  replace c := Pp_conj_mul q⁻¹ c
-  replace m := multiplier_Hm_mul (hasMultiplier_conj_one q⁻¹) m
-  change e v = (conj q⁻¹ * k) _ at hv
-  change (conj q⁻¹ * k) _ = _
-  generalize conj q⁻¹ * k = k at *
-  obtain ⟨O, cr, n⟩ := exists_Cr_subset_of_isOpen Y isOpen_compl_singleton a1.symm
-  have := normal_of_Cr cr
-  have := QuotientGroup.discreteTopology cr.1
-  obtain ⟨_, -, w, j'⟩ := exists_pow_trivial_on_level (p := p) (Ke_of_Cr cr c.1)
-  obtain ⟨j, rfl⟩ := j' (proP_surfaceGroup Y) c
-  have pw : ∀ i : ℕ, (k ^ i) (e (ofAdd 1)) = e (ofAdd (v.toAdd ^ i)) := fun i => by
-    induction i with
-    | zero => simp
-    | succ i s => rw [pow_succ', MulAut.mul_apply, s, pow_succ]; simpa using VirtuallySolubleAction.map_ofAdd_mul_eq_of_eq (f := k.toMonoidHom.comp e) (c.1.comp ce) ce (a := 1) (b := v.toAdd) hv.symm (v.toAdd ^ i)
-  have v1 : PadicInt.toZMod v.toAdd = 1 := by_contra fun z => by
-    obtain ⟨s, hs⟩ := (show IsUnit (-1 + v.toAdd ^ p ^ j) from by_contra fun o => z (.symm (by
-      simpa [neg_add_eq_zero, ZMod.pow_card_pow] using PadicInt.ker_toZMod.ge o))).exists_left_inv
-    have := VirtuallySolubleAction.map_ofAdd_mul_eq_of_eq (f := (QuotientGroup.mk' O).comp e) (g := 1) (QuotientGroup.continuous_mk.comp ce) continuous_const (a := -1 + v.toAdd ^ p ^ j) (b := 0) ((QuotientGroup.eq_one_iff _).2 (by simpa [pw] using w (e (ofAdd 1)))) s
-    exact n ((QuotientGroup.eq_one_iff _).1 (hs ▸ this)) rfl
-  obtain ⟨u, hu⟩ : IsUnit v.toAdd := by_contra fun o => one_ne_zero (v1.symm.trans (PadicInt.ker_toZMod.ge o))
-  rw [padicInt_unit_eq_one_of_isOfFinOrder_of_toZMod Y.odd (ke p Y k _ u e m ce (fun z => a1 (DFunLike.congr_fun z _)) (hu ▸ hv.symm) (by simp)) (hu ▸ v1)] at hu
-  exact hv.symm.trans (congrArg e hu.symm)
 variable (I O) in
 def conjugateDensity (a b g : Y.Q) : ℚ_[p] := I O (a ^ O.index) ((g * b * g⁻¹) ^ O.index) / O.index ^ 2
 variable (h : IsIntersectionPairingFamily I) (cr : IsOpenCharacteristicSubgroup O) (a b g : Y.Q)

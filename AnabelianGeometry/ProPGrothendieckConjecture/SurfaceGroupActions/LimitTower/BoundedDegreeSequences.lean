@@ -94,8 +94,6 @@ def boundedSeqSubring : Subring (∀ l, (T l).KK) where
   zero_mem' := by simpa using exists_eventually_hasLevelDegreeLe_algebraMap hK U T 0
   neg_mem' {f} ha := by simpa using (hasLevelDegreeLe_add_mul hK U T (exists_eventually_hasLevelDegreeLe_algebraMap hK U T (-1)) ha).2
 
-theorem mem_boundedSeqSubring_iff (f : ∀ l, (T l).KK) : f ∈ boundedSeqSubring hK U T ↔ ∃ N D, ∀ᶠ l in U, hasLevelDegreeLe (T l) N D (f l) := Iff.rfl
-
 theorem action_mem_boundedSeqSubring (f : boundedSeqSubring hK U T) (q : Q) : (fun l => (T l).af q (f.1 l)) ∈ boundedSeqSubring hK U T := by
   obtain ⟨N, D, h⟩ := f.2
   obtain ⟨M, hM, hMN⟩ := exists_normal_openSubgroup_le N

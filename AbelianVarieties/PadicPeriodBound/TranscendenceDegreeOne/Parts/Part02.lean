@@ -30,7 +30,6 @@ def Ut.Lo (s : Ut b) (f : ℕ → ℝ) : Prop := Tendsto (fun j => f j / s.t j) 
 abbrev Ut.w (s : Ut b) (j : ℕ) : ℝ≥0 := JetModuleSystems.U.sc (s.t j)
 def Ut.fz (s : Ut b) {F Γ : Type} [Field F] (W : LeveledPartitionPartyModel F) (j : ℕ) (Y : NameSampleSpace → Γ) : W.M.F := s.w j • W.F (LeveledPartitionParty.F (Setoid.ker Y))
 def Ut.pt (s : Ut b) (S : Sys W b k) (ι : ExponentialSizeIndexSets b) (Y : Vr Γ) : S.X ι := S.par fun j _ => s.fz (W j) j (Y j)
-theorem Ut.pt_eq : s.pt S ι Y = S.par fun j _ => JetModuleSystems.U.sc (s.t j) • JetTheory.FZ (W j) (Y j) := rfl
 abbrev Dt {Γ Δ : Type} (m : ℕ) (Y : NameSampleSpace → Γ) (Y' : NameSampleSpace → Δ) : Prop := Det m (Setoid.ker Y) (Setoid.ker Y')
 theorem Ut.pos (s : Ut b) : ∀ᶠ j in 𝓤, 0 < s.t j := s.top.eventually_gt_atTop 0
 theorem Ut.w_sq (s : Ut b) (j) : (s.w j : ℝ) ^ 2 = (s.t j)⁻¹ := by simp [JetModuleSystems.U.sc, Real.sq_sqrt, s.nn j]
@@ -127,11 +126,6 @@ theorem pt_unit : s.pt S ι (fun _ _ => ()) = 0 := by
   rw [← this]; exact congrArg S.par (funext₂ fun j _ => fz_unit _ j)
 theorem pt_nrm (h : s.Sm Y) : Tendsto (fun j => Hh (Y j) / s.t j) 𝓤 (𝓝 (nrm (s.pt S ι Y) ^ 2)) := by
   rw [nrm, ← pt_unit]; exact (pt_dist h sm_unit).congr' (h.loc.mono fun j a => by simp only [fz_unit]; exact fz_nrm _ j a)
-theorem pt_nrm_unif [∀ j, Fintype (Γ j)] (u : ∀ᶠ j in 𝓤, JetTheory.Unif (Y j)) {c : ℝ}
-    (h : Tendsto (fun j => Real.log (card (Γ j)) / s.t j) 𝓤 (𝓝 c)) : s.Sm Y ∧ nrm (s.pt S ι Y) ^ 2 = c := by
-  have m : s.Sm Y := Ut.sm_card (C := c + 1) (((u.and (h.eventually (gt_mem_nhds (lt_add_one c)))).and s.pos).mono fun j ⟨a, tp⟩ =>
-    ⟨a.1.1, ((div_lt_iff₀ tp).1 a.2).le⟩)
-  exact ⟨m, tendsto_nhds_unique (pt_nrm m) (h.congr' (u.mono fun j a => by simp only [a.H]))⟩
 theorem parts_lemma123 (h : s.Sm Y) (h' : s.Sm Y') (f : ∀ᶠ j in 𝓤, FunOf (Y' j) (Y j) ∨ Indep (Y j) (Y' j)) :
     ip (s.pt S ι Y) (s.pt S ι Y') = nrm (s.pt S ι Y) ^ 2 + nrm (s.pt S ι Y') ^ 2 - nrm (s.pt S ι (pr2 Y Y')) ^ 2 := by
   have := tendsto_nhds_unique (pt_dist (S := S) (ι := ι) h h') (((((pt_nrm (S := S) (ι := ι) (h.pair h')).const_mul 2).sub
@@ -149,22 +143,12 @@ theorem pt_indep (h : s.Sm Y) (h' : s.Sm Y') (i : ∀ᶠ j in 𝓤, Indep (Y j) 
   refine ⟨z, eq_box ((sq_le_sq₀ (nrm_nonneg _) (nrm_nonneg _)).1 (by rw [nrm_box_sq, z, e]; simp)) ?_⟩
   rw [parts_lemma124 (h.pair h') (.of_forall fun _ => funOf_fst _ _), parts_lemma124 (h.pair h') (.of_forall fun _ => funOf_snd _ _), nrm_box_sq, z]; simp
 theorem ren_pt (h : s.Sm Y) (g) : S.ren g (s.pt S ι Y) = s.pt S ι (vm g Y) := (S.partition_rename g _ h.tight).trans (S.par_congr (h.vm g).tight (h.loc.mono fun j a => funext fun _ => (mv_fz _ j _ a).symm)).symm
-theorem sm_pi {σ : Type} [Fintype σ] {Γ : σ → ℕ → Type} {Y : ∀ α, Vr (Γ α)} (h : ∀ α, s.Sm (Y α)) (J : Finset σ) :
-    s.Sm fun j ω (α : J) => Y α j ω := by
-  classical
-  induction J using Finset.induction_on with
-  | empty => exact sm_unit.mono (.of_forall fun _ _ _ _ => funext fun α => absurd α.2 (Finset.notMem_empty _))
-  | insert a J _ ih => exact ((h a).pair ih).mono (.of_forall fun _ _ _ e => funext fun ⟨α, m⟩ => by
-      rcases Finset.mem_insert.1 m with rfl | m
-      exacts [congrArg Prod.fst e, congrFun (congrArg Prod.snd e) ⟨α, m⟩])
 theorem op_pt (h : s.Sm Y) {θ : Mat k κ ι} (q : IsQuasiIsomorphism₂ θ) : S.op θ (s.pt S ι Y) = s.pt S κ Y := S.par_op θ _ _ q h.tight h.tight (.of_forall fun _ _ _ _ => rfl)
 theorem cp_pt (h : s.Sm Y) {ρ : RenamingFamily ν} (e : ∀ᶠ j in 𝓤, ∀ q, FunOf (variableMap₂ (ρ j q) (Y j)) (Y' j) ∧ FunOf (Y' j) (variableMap₂ (ρ j q) (Y j))) :
     S.cp ρ (s.pt S ι Y) = s.pt S (ι.mul ν) Y' := by
   have t : Tight W (ι := ι.mul ν) _ := (h.smU fun j (a : (ι.mul ν).ι j) => ρ j a.2).tight
   exact (S.partition_copy ρ _ h.tight).trans ((S.par_congr t (h.loc.mono fun j a => funext fun _ => (mv_fz _ j _ a).symm)).symm.trans
     (S.par_congr t (e.mono fun j a => funext fun q => fz_congr _ j (a q.2))))
-theorem unif_lin {N : ℕ} [NeZero N] {R R' : Type} [Fintype R] [Fintype R'] [DecidableEq R] [DecidableEq R'] {Z : NameSampleSpace → R → ZMod N}
-    (u : JetTheory.Unif Z) {a : Matrix R' R (ZMod N)} (h : Function.Surjective a.mulVec) : JetTheory.Unif fun ω => a *ᵥ Z ω := u.comp (JetTheory.balanced_hom a.mulVecLin.toAddMonoidHom h)
 theorem unif_cell {N : ℕ} [NeZero N] {R : Type} [Fintype R] [DecidableEq R] {Z : NameSampleSpace → R → ZMod N} (u : JetTheory.Unif Z) {M : R → ℕ}
     (h : ∀ r, M r ∣ N) : JetTheory.Unif (pair (fun ω r => hi (h r) (Z ω r)) fun ω r => lo (h r) (Z ω r)) := unif_equiv u ((Equiv.piCongrRight fun r => digits (h r)).trans (Equiv.arrowProdEquivProdArrow _ _ _))
 theorem exists_fresh {Γ Δ : Type} [Fintype Γ] [Nonempty Γ] {Y : NameSampleSpace → Δ} (l : Loc Y) : ∃ E : NameSampleSpace → Γ, JetTheory.Unif E ∧ Indep E Y := JetTheory.exists_indep Γ l

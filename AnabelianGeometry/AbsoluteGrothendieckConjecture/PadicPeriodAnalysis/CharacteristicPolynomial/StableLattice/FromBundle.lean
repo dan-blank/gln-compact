@@ -62,9 +62,6 @@ variable {r : ℝ} (hr : r ∈ admissibleNormRadii C' p)
 def bundleIdempotentTate : Matrix (Fin B.n) (Fin B.n) (polyradiusTateAlgebra C' g (uniformPolyradius g r)) :=
   fun i j => ⟨B.e r i j, B.e_mem r hr i j⟩
 
-theorem bundleIdempotentTate_map : (bundleIdempotentTate B hr).map Subtype.val = B.e r := by
-  ext i j; rfl
-
 theorem tateVectorToSeries_mulVec (w : Fin B.n → polyradiusTateAlgebra C' g (uniformPolyradius g r)) :
     tateVectorToSeries ((bundleIdempotentTate B hr).mulVec w) = (B.e r).mulVec (tateVectorToSeries w) := by
   funext i

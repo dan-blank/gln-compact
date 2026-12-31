@@ -26,9 +26,6 @@ def HasVarietySource {K k E : Type} [Field K] [Field k] [Algebra K k] [Group E] 
     (e : algebraicClosure K Ω ≃ₐ[K] k) (φ : (Ω ≃ₐ[L] Ω) →* E), L = adjoin K (A : Set Ω) ∧ Algebra.trdeg K L = n ∧ Continuous φ ∧ φ.range = R ∧
     (∀ (s : Ω ≃ₐ[L] Ω) (x y : algebraicClosure K Ω), (y : Ω) = s x → e y = π (φ s) (e x)) ∧
     ∀ V : ValuationSubring Ω, (∀ c, algebraMap K Ω c ∈ V) → (A : Set Ω) ⊆ V → ∀ s : Ω ≃ₐ[L] Ω, (∀ x ∈ V, V.valuation (s x - x) < 1) → φ s = 1
-def ST : Prop := ∀ (K k E : Type) [Field K] [CharZero K] [Field k] [Algebra K k] [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [T2Space E]
-  (π : E →* (k ≃ₐ[K] k)) (R : Subgroup E) (H : Set E) (n : ℕ), H ∈ nhds (1 : E) →
-  (∀ Z ≤ R ⊓ π.ker, IsClosed (Z : Set E) → (∀ g ∈ R ⊓ π.ker, ∃ z ∈ Z, z⁻¹ * g ∈ H) → R ⊓ π.ker ≤ Z) → HasVarietySource π R (n + 2) → HasVarietySource π R (n + 1)
 def FrattiniOfOpenIsOpen : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q]
   (s : Finset Q) (D : Subgroup Q), (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → (Subgroup.closure (s : Set Q)).topologicalClosure = ⊤ →
   IsOpen (D : Set Q) → ∃ H ∈ nhds (1 : Q), ∀ Z ≤ D, IsClosed (Z : Set Q) → (∀ g ∈ D, ∃ z ∈ Z, z⁻¹ * g ∈ H) → D ≤ Z

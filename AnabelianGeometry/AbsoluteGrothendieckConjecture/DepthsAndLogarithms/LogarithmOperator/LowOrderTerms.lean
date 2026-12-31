@@ -87,7 +87,5 @@ theorem succ_le_order_flog_one_add_sub (j : ℕ) (hj : 1 ≤ j) (u : MvPowerSeri
       have h2 : e.degree < (k + 2) * j := by nlinarith
       rw [coeff_of_lt_order (lt_of_lt_of_le (by exact_mod_cast h2) h1), smul_zero]
 
-theorem lo_main : FormalLogarithmLowestTerm p := fun _ j u hj hu => ⟨succ_le_order_flog_one_add_sub p j hj u hu, lo_frob p j u hu⟩
-
 end
 end AbsoluteGrothendieck.ConfigurationProductFibres.LogarithmOperator

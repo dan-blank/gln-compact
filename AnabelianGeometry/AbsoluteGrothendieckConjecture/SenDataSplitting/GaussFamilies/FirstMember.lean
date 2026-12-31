@@ -73,8 +73,4 @@ theorem gh_A1 {n : ℕ} (K : Subfield CC) (t : Fin (n + 1) → CC) (h : isGaussF
   rw [hev, hgn, norm_mul] at hmain
   exact mul_right_cancel₀ (norm_ne_zero_iff.2 hd0) hmain
 
-theorem isGaussElementOver_zero_of_isGaussFamilyOver {n : ℕ} (K : Subfield CC) (t : Fin (n + 1) → CC) (h : isGaussFamilyOver K t) :
-    isGaussElementOver (Subfield.closure ((K : Set CC) ∪ Set.range (Fin.tail t))).topologicalClosure (t 0) :=
-  isGaussElementOver_topologicalClosure (gh_A1 K t h)
-
 end AbsoluteGrothendieck.W71.GaussFamilies

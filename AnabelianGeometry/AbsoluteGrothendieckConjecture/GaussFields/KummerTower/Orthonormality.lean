@@ -144,10 +144,6 @@ theorem rootMonomialOrthonormalAt_thm (S : gaussFieldSetting p CC) : rootMonomia
     simp only [hv0, mul_zero, Finset.sum_const_zero, norm_zero]
     exact hMz
 
-theorem rootMonomialOrthonormal_thm : rootMonomialOrthonormal.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact rootMonomialOrthonormalAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

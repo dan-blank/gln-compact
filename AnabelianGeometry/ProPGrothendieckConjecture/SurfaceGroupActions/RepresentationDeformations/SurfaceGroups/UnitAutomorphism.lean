@@ -100,36 +100,4 @@ theorem exists_meE_unit_eq_one_add_p_mul (hl : PadicCharacterCoordinates) (ml : 
       push_cast; ring⟩, by simp⟩
   exact ⟨e, by rw [he, hu.unit_spec]⟩
 end
-theorem frattiniTrivialActionExists_of_similitudesLift (hl : PadicCharacterCoordinates) (ml : SimilitudesLift) : FrattiniTrivialActionExists := by
-  intro p _ g hp hg
-  obtain ⟨Q, _, _, _, _, _, _, a, b, hP, h⟩ := exists_isProPSurfaceGroup p g hp hg
-  have he := endomorphismsEquicontinuous_of_proP hP h
-  have := continuousMul_meM_of_equicontinuous he
-  have := compactSpace_meM_of_equicontinuous he
-  have : CompactSpace (similitudesTrivialModP p a b) := isCompact_iff_compactSpace.1 (isClosed_similitudesTrivialModP p a b).isCompact
-  have c1 : Continuous fun e : similitudesTrivialModP p a b => e.1.1.1 := Units.continuous_val.comp (continuous_fst.comp continuous_subtype_val)
-  have c2 : Continuous fun e : similitudesTrivialModP p a b => e.1.2 := continuous_snd.comp continuous_subtype_val
-  have : TotallyDisconnectedSpace (similitudesTrivialModP p a b) :=
-    ⟨isTotallyDisconnected_of_image (f := fun e : similitudesTrivialModP p a b => ((meF e.1.1.1 : Q → Q), e.1.2.1))
-      ((isEmbedding_meF.continuous.comp c1).prodMk (Units.continuous_val.comp c2)).continuousOn
-      (fun e f k => Subtype.ext (Prod.ext (Units.ext (endomorphism_coe_injective (congrArg Prod.fst k))) (Units.ext (congrArg Prod.snd k))))
-      (isTotallyDisconnected_of_totallyDisconnectedSpace _)⟩
-  let χ : similitudesTrivialModP p a b →* ℤ_[p]ˣ := (MonoidHom.snd _ _).comp (similitudesTrivialModP p a b).subtype
-  refine ⟨{ Q := Q, E := similitudesTrivialModP p a b, g := g, a := a, b := b, j := ((MonoidHom.inl _ _).comp innerAutomorphismUnit).codRestrict _ (innerAutomorphismUnit_mem_similitudesTrivialModP p a b)
-            κ := meK.comp ((MonoidHom.fst _ _).comp (similitudesTrivialModP p a b).subtype), G := χ.ker, χ := χ, odd := hp, pro := hP, sf := h
-            con := ⟨(continuous_innerAutomorphismUnit.prodMk continuous_const).subtype_mk _, c2, (continuous_meF_uncurry_of_equicontinuous he).comp (c1.prodMap continuous_id)⟩
-            inn := fun e q => ⟨?_, rfl, rfl⟩, geo := ⟨inferInstance, isClosed_singleton.preimage c2, le_rfl, ?_⟩
-            h2 := fun e => e.2.1, sm := fun e => e.2.2, op := ⟨1, fun u v h1 h2 => ?_⟩ }, rfl⟩
-  · refine Subtype.ext (Prod.ext (Units.ext (endomorphism_coe_injective (funext fun x => ?_))) ?_)
-    · change meF e.1.1.1 q * x * (meF e.1.1.1 q)⁻¹ = meF e.1.1.1 (q * meF (e.1.1⁻¹).1 x * q⁻¹)
-      rw [map_mul, map_mul, endomorphism_unit_apply_inv_apply, map_inv]
-    · change 1 = e.1.2 * 1 * e.1.2⁻¹
-      simp
-  · choose e k using exists_meE_unit_eq_one_add_p_mul hl ml hP h
-    refine Infinite.of_injective (fun n : ℕ => (⟨χ (e n), e n, rfl⟩ : χ.range)) fun n m r => ?_
-    have r1 : (e n).1.2.1 = (e m).1.2.1 := congrArg (fun x : χ.range => x.1.1) r
-    rw [k, k, Nat.cast_inj, add_right_inj] at r1
-    exact Nat.eq_of_mul_eq_mul_left (Fact.out : p.Prime).pos r1
-  · obtain ⟨e, e1, e2⟩ := exists_similitude_lift hl ml hP h u v 1 (by simpa using h1) (by simpa only [pow_one] using h2)
-    exact ⟨e, e1, e2⟩
 end ProPGrothendieck.SurfaceGroupOuterActions.A

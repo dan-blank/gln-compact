@@ -16,9 +16,6 @@ noncomputable def tensorFinEquiv (F : Type) [RCLike F] (J : Type) [Fintype J] [D
   left_inv w := by funext I; simp
   right_inv v := by funext p; simp
 
-theorem tensorFinEquiv_apply (w : Ten F J n) (p) :
-    tensorFinEquiv F J n w p = w ((Fintype.equivFin (J → Fin n)).symm p) := rfl
-
 noncomputable def tensorDerivationMatrix (J : Type) [Fintype J] [DecidableEq J] (X : Mat F n) :
     Mat F (Fintype.card (J → Fin n)) :=
   LinearMap.toMatrix' ((tensorFinEquiv F J n).toLinearMap ∘ₗ tensorDerivationLinear X ∘ₗ

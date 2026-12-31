@@ -57,44 +57,4 @@ theorem continuous_multiplier {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightC
   have k : ∀ (f : Y.Q →* Multiplicative ℤ_[p]) y, Continuous f → Continuous fun e => (f (α e y)).toAdd := fun f y a => continuous_toAdd.comp (a.comp (c.comp (.prodMk_left y)))
   have cv : Continuous fun e => (u e).1 := (continuous_finsetSum Finset.univ fun i _ => ((k f (Y.a i) cf).mul (k g (Y.b i) cg)).sub ((k f (Y.b i) cf).mul (k g (Y.a i) cg))).congr fun e => ((h e).2 f g cf cg).trans (by rw [o, mul_one])
   exact Units.continuous_iff.2 ⟨cv, (cv.comp continuous_inv).congr fun e => congrArg Units.val (map_inv u e)⟩
-theorem sc_holds : NodeGivesGraph := by
-  intro p _ Y E _ _ _ _ α u S c iG hm ne n1 og st
-  have hP := C.proP_surfaceGroup Y
-  have hM := isProPSurfaceGroup_surfaceSystem_top Y.sf
-  obtain ⟨k, G, k0, gd, rg, hc⟩ := M.exists_graphOfGroups_edges_roots ne n1 og fun t a m => let ⟨e, q⟩ := iG ⟨t, rfl⟩; by simpa [q] using st e a m
-  have f : ∀ e i, ∃ i', ConjCyc (G.c i') (α e (G.c i)) := fun e i => let ⟨m, a, as, ac⟩ := (hc _).2 ⟨i, conjCyc_refl₂ _⟩
-    (hc _).1 ⟨maxCyc_map_of_continuous_inverse (α e).toMonoidHom (α e)⁻¹.toMonoidHom (hm e).1 (C.continuous_inv_mulAut_of_t2 (hm e).1) (by simp) (by simp) m, _, st e a as, map_mem_cyc_map (α e).toMonoidHom (hm e).1 ac⟩
-  refine ⟨k, G, k0, gd, rg, f, eventually_preserves_graph hP c (continuous_multiplier c hm) Y.odd gd (.of_forall fun e => ?_), fun x xs => ?_⟩
-  · obtain ⟨w, I, nb⟩ := nodal_tree_functoriality p Y.odd _ _ _ _ _ _ _ _ k k G G (α e) hP hM hM gd gd (hm e).1 (f e) fun i => (f e⁻¹ i).imp fun j o => conjCyc_symm₂ (by simpa using conjCyc_map (α e).toMonoidHom (hm e).1 o)
-    obtain ⟨l, l', cf, cg, o⟩ := FinitelyGeneratedFields.et_ex_one (p := p) Y.sf
-    have b : ProPGrothendieck.om p (α e ∘ Y.a) (α e ∘ Y.b) l l' = w * ProPGrothendieck.om p Y.a Y.b l l' := nodal_link_theorem p Y.odd _ _ _ _ k G _ w I hP hM gd (hm e).1 nb (fun z => (l z).toAdd) (fun z => (l' z).toAdd) ⟨cf.continuousOn, by simp⟩ ⟨cg.continuousOn, by simp⟩
-    rw [(hm e).2 l l' cf cg, o, mul_one, mul_one] at b
-    exact ⟨I, (·.elim0), b ▸ nb⟩
-  obtain ⟨z, z1, z2⟩ := (malnormal_main p Y.Q Y.g _ _ hP hM).1 x fun e => n1 (e ▸ xs)
-  obtain ⟨e, t, ht⟩ := (hc z).1 ⟨z1, x, xs, z2⟩
-  exact ⟨e, t⁻¹, by simpa [mul_assoc] using conj_mem_cyc_conj_of_mem₂ t⁻¹ (ht.le z2)⟩
-theorem conjugatingElement_ef_holds : FormOfEdge := by
-  intro p _ Y E _ _ _ _ α u c hm a a1 h
-  obtain ⟨I, pa⟩ := U.exists_isIntersectionPairingFamily C.intersection_numbers_exist Y
-  obtain ⟨g, n⟩ := U.exists_not_commute_conj a1
-  obtain ⟨V, oV, aV, -, l, l', h1, h2, n⟩ := U.exists_open_subgroup_independent_forms_of_not_commute n
-  obtain ⟨l, h1, n⟩ : ∃ l : Y.Q → ℤ_[p], IsZeroExtendedHom V l ∧ l a ≠ 0 := by_contra fun q => n (by simp only [not_exists, not_and, not_not] at q; rw [q l h1, q l' h2, zero_mul, mul_zero])
-  obtain ⟨O, cr, le⟩ := C.exists_Cr_subset_of_isOpen Y oV V.one_mem
-  have := C.normal_of_Cr cr
-  have := O.quotient_finite_of_isOpen cr.1
-  have m := O.pow_index_mem a
-  have as := (pa O cr.1).2.1
-  refine ⟨O, I O (a ^ O.index), cr, U.u_ho pa cr.1 m, fun z => ?_, ?_⟩
-  · obtain ⟨y, -, e⟩ := ((pa O cr.1).1 _).1 (C.Ho_indicator_of_isHom cr.1 (C.isHom_of_Ho_of_le h1 le))
-    have := congrFun e (a ^ O.index)
-    rw [as, z, Set.indicator_of_mem (show _ ∈ (O : Set Y.Q) from m), U.u_n h1 aV] at this
-    simp [O.index_ne_zero_of_finite, n] at this
-  filter_upwards [h, sc_nr (C.proP_surfaceGroup Y) c (continuous_multiplier c hm) a a (O := ⋃ z ∈ Subgroup.centralizer {a}, (· * z⁻¹) ⁻¹' O) (isOpen_biUnion fun z _ => cr.1.preimage (continuous_mul_const _))
-    fun g o => Set.mem_biUnion (x := g) (Subgroup.mem_centralizer_singleton_iff.2 (inv_mul_eq_iff_eq_mul.1 ((mul_assoc ..).symm.trans o)).symm) (by simp)] with e ⟨g, w⟩ o
-  obtain ⟨z, z1, z2⟩ := Set.mem_iUnion₂.1 (o g w)
-  replace w := padicPower_conj z w
-  rw [Subgroup.mem_centralizer_singleton_iff.1 z1, mul_inv_cancel_right] at w
-  refine funext fun y => mul_left_cancel₀ (u e).ne_zero ?_
-  rw [← (pa O cr.1).2.2.1 _ _ (hm e) (C.Ke_of_Cr cr (hm e).1), Function.comp_apply, as, as (α e _) (α e y), mul_neg, ← SurfaceGraphMultiplier.pairing_padicPow_right pa cr.1 w, ← SurfaceGraphMultiplier.pairing_conj_right_of_mem pa cr.1 z2, map_pow, ← conj_pow]
-  congr 3; group
 end ProPGrothendieck.SO.W

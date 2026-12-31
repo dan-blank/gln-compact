@@ -9,16 +9,9 @@ open IsogenyEstimate.TranscendenceArgument
 
 noncomputable section
 
-def WeierstrassPairSurjective : Prop :=
-  ∀ (L : PeriodPair) (x y : ℂ), y ^ 2 = 4 * x ^ 3 - L.g₂ * x - L.g₃ →
-    ∃ z : ℂ, z ∉ L.lattice ∧ PeriodPair.weierstrassP L z = x ∧ PeriodPair.derivWeierstrassP L z = y
-
 section Objects
 
 variable {l : ℂ} (Λ : Lat l)
-
-def productCurveIdeal : Ideal Pol :=
-  Ideal.span (Set.range fun i : Fin 4 => yv i ^ 2 - Polynomial.aeval (xv i) (Λ.fc i))
 
 def IsOffLattices (z : Fin 4 → ℂ) : Prop := ∀ i, z i ∉ (Λ.blk i).lattice
 
@@ -68,14 +61,6 @@ def cS (J : Finset (Fin 4)) : Submodule ℂ (Fin 4 → ℂ) where
 def proj {J : Finset (Fin 4)} {V : Submodule ℂ (Fin 4 → ℂ)} (h : IsCompl (cS J) V) :
     (Fin 4 → ℂ) →ₗ[ℂ] (Fin 4 → ℂ) :=
   (cS J).subtype ∘ₗ Submodule.projectionOnto (cS J) V h
-
-def derivationWord {B : Type} [CommRing B] [Algebra ℂ B] {n : ℕ} (δ : Fin n → Derivation ℂ B B)
-    (μ : Fin n →₀ ℕ) : B → B :=
-  (List.finRange n).foldr (fun j g => (⇑(δ j))^[μ j] ∘ g) id
-
-def derivationTaylorSeries₂ {B : Type} [CommRing B] [Algebra ℂ B] {n : ℕ} (δ : Fin n → Derivation ℂ B B)
-    (α : B →+* ℂ) (b : B) : MvPowerSeries (Fin n) ℂ :=
-  fun μ => (∏ j, ((μ j).factorial : ℂ))⁻¹ * α (derivationWord δ μ b)
 
 section Objects3
 

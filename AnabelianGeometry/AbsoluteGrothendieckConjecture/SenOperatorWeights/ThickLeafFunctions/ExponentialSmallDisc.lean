@@ -78,17 +78,5 @@ theorem Le_of_restr {g : PS m CC} (hg : MvPowerSeries.IsRestricted r g) : ∃ K,
   obtain ⟨K, hK⟩ := h1.bddAbove_range_of_cofinite
   exact ⟨max K 0, le_max_right _ _, hg, fun I => (hK ⟨I, rfl⟩).trans (le_max_left _ _)⟩
 
-theorem HLe_pderiv [IsUltrametricDist CC] [CharZero CC] (hr : ∀ i, 0 ≤ r i) (j : Fin (m + 1))
-    (hrj : 0 < r j) {B : ℝ} (hB : ∀ a, ‖β j a‖ ≤ B) {f : PS m CC} {K : ℝ} (hf : HLe β r f K) :
-    HLe β r (MvPowerSeries.pderiv (R := CC) j f) (max B (r j)⁻¹ * K) := by
-  obtain ⟨T, g, rfl, hg⟩ := hf
-  refine ⟨T, fun a => MvPowerSeries.C (β j (a j)) * g a + MvPowerSeries.pderiv (R := CC) j (g a), ?_, fun a ha => ?_⟩
-  · rw [map_sum]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Derivation.leibniz, pderiv_expSeries, smul_eq_mul, smul_eq_mul]; ring
-  · have hK := Le_nonneg hr (hg a ha)
-    have e1 := gaussLe_mono (gaussLe_mul hr (gaussLe_C (β j (a j))) (hg a ha)) (mul_le_mul_of_nonneg_right (hB _) hK)
-    have := gaussLe_add hr e1 (Le_pderiv hr j hrj (hg a ha))
-    rwa [div_eq_inv_mul, ← max_mul_of_nonneg _ _ hK] at this
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

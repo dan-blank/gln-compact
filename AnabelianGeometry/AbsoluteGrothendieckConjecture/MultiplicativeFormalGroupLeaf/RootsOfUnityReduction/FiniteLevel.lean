@@ -46,8 +46,4 @@ theorem Red_of_RedM (h : levelSpanReduction p) : integralSpanReduction p := by
   obtain ⟨M, hM, hpM, hbM⟩ := exists_mem_levelRootsIntegralSpan hb
   exact levelRootsIntegralSpan_le hM hpM (h M hM hpM b hbM hb1)
 
-theorem K0_discrete_of_RedM (h : levelSpanReduction p) :
-    ∀ a ∈ maxUnramified p, a ≠ 0 → ∃ n : ℤ, ‖a‖ = (p : ℝ) ^ n :=
-  discrete_exists_norm_eq_zpow_of_mem_maxUnramified₂ (Red_of_RedM h)
-
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Red

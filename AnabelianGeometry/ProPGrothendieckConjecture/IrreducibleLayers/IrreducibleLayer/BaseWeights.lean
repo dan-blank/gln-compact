@@ -1,9 +1,16 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.Statements
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Automorphisms.InertiaFixesConstants
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Cohomology.UniversalCharacter
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Cohomology.StableSubspaces
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Lemmas.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.OpenSubgroupIntegralElement
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.MarkedCurveFamilies.FamilyTower
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Cohomology.InducedAction
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SymplecticForm.Row
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Automorphisms.InnerModuloSubgroup
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.CommutingPowers.FrattiniOpen
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.Hall
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.AffineModels.Part03
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.UnipotentPart.Assembly.Average
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.UnipotentPart.Foundations.WeakContinuity
 import AnabelianGeometry.ProPGrothendieckConjecture.OrbifoldSurfaceGroups.CuspMatching.RescaledMark
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.SurfaceGroups.AbelianCoordinates
 
@@ -12,33 +19,10 @@ namespace ProPGrothendieck.IR.SingleIrreducibleLayer
 open AbsoluteGrothendieck AbsoluteGrothendieck.SecondMomentDistributions Filter Topology ProPGrothendieck.SurfaceGroupOuterActions.A ProPGrothendieck.SurfaceActionWeightCriterion ProPGrothendieck.MeasureValuedCocycles ProPGrothendieck.CuspidalExtension
 section
 variable {p : ℕ} [hp : Fact p.Prime]
-theorem index_eq_pow_of_tendsto_pow_one {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (h : ∀ x : G, Tendsto (fun n : ℕ => x ^ p ^ n) atTop (𝓝 1)) (U : OpenSubgroup G) :
-    ∃ e, U.toSubgroup.index = p ^ e := by
-  have := U.toSubgroup.quotient_finite_of_isOpen U.isOpen
-  have : U.toSubgroup.FiniteIndex := ⟨U.toSubgroup.index_ne_zero_of_finite⟩
-  have o : IsOpen (U.toSubgroup.normalCore : Set G) := Subgroup.isOpen_of_isClosed_of_finiteIndex _ (Subgroup.normalCore_isClosed _ U.isClosed)
-  have g : IsPGroup p (G ⧸ U.toSubgroup.normalCore) := fun x => by
-    obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective x
-    obtain ⟨n, m⟩ := ((h x).eventually (o.mem_nhds (one_mem _))).exists
-    exact ⟨n, (QuotientGroup.eq_one_iff _).2 m⟩
-  obtain ⟨e, he⟩ := g.exists_card_eq
-  obtain ⟨d, -, hd⟩ := (Nat.dvd_prime_pow hp.out).1 ((Subgroup.index_dvd_of_le U.toSubgroup.normalCore_le).trans (dvd_of_eq he))
-  exact ⟨d, hd⟩
 theorem torsion_padicUnits_isOfFinOrder_iff_pow_pred_eq_one (p2 : p ≠ 2) (u : ℤ_[p]ˣ) : IsOfFinOrder u ↔ u ^ (p - 1) = 1 := by
   refine ⟨fun h => OrbifoldSurfaceGroup.padicUnit_eq_one_of_isOfFinOrder p2 _ h.pow ?_, fun h => isOfFinOrder_iff_pow_eq_one.2 ⟨_, by have := hp.out.two_le; omega, h⟩⟩
   rw [← Ideal.mem_span_singleton, ← PadicInt.maximalIdeal_eq_span_p, ← PadicInt.ker_toZMod, RingHom.mem_ker, map_sub, map_one, sub_eq_zero, Units.val_pow_eq_pow_val, map_pow]
   exact ZMod.pow_card_sub_one_eq_one (u.isUnit.map _).ne_zero
-theorem irreducible_layer_of_homologically_trivial_mem {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] {G G' : Set (Q → Q)} (h : ∀ c ∈ G, ∃ s : MulAut Q, ⇑s = c ∧
-    ((∀ l : Q →* Multiplicative ℤ_[p], Continuous l → ∀ y, l (s y) = l y) → c ∈ G')) : G1 p G → G1 p G' := by
-  rintro ⟨O, cr, ph, ψ, cψ, ψ1, ir⟩
-  refine ⟨O, cr, ph, ψ, cψ, ψ1, fun W a b d => ir W a b fun k ⟨⟨c, m, e⟩, f⟩ => d k ⟨⟨c, ?_, e⟩, f⟩⟩
-  obtain ⟨s, rfl, w⟩ := h c m
-  refine w fun l o y => ?_
-  have := O.quotient_finite_of_isOpen cr.1
-  obtain ⟨r, r0, -, t⟩ := O.exists_pow_mem_of_index_ne_zero O.index_ne_zero_of_finite y
-  have := congrArg Multiplicative.toAdd (f (l.comp O.subtype) (o.comp continuous_subtype_val) ⟨_, t⟩)
-  rw [MonoidHom.comp_apply, MonoidHom.comp_apply, Subgroup.subtype_apply, e, Subgroup.subtype_apply, map_pow s, map_pow l, map_pow l, toAdd_pow, toAdd_pow] at this
-  exact Multiplicative.toAdd.injective (nsmul_right_injective r0.ne' this)
 variable (Y : ClosedProPSurfaceGroup p)
 theorem tendsto_pow_prime_pow_of_trivial_mod_frattini (c : (meM Y.Q)ˣ) (h : ∀ f : Y.Q →* Multiplicative (ZMod p), Continuous f → ∀ y, f (meK c y) = f y) (x : Y.Q) : Tendsto (fun n : ℕ => meK (c ^ p ^ n) x) atTop (𝓝 x) := by
   have : Pf Y.Q := {}
@@ -120,34 +104,5 @@ theorem exists_aut_outer_multiplier_open_proP (dt : LargeEigenvaluesLargeMultipl
     have := L5 f.ker (isClosed_singleton.preimage o) (fun x y => by simp [mul_comm (f x)]) (K u y / y) (.inl fun i => by rw [map_div, h _ (L1 i).1, div_self', toAdd_one])
     rwa [MonoidHom.mem_ker, map_div, div_eq_one] at this
   · exact em.tendsto_nhds_iff.2 (tendsto_pi_nhds.2 fun x => by simpa using lim u m x)
-theorem isOfFinOrder_and_not_of_isWeightedBase (inf : MultiplierFiniteOnGeometricGroup) {A B : Type} [Group A] [TopologicalSpace A] [Pf A] [Group B] [TopologicalSpace B] [Pf B] {K : A →* MulAut Y.Q} {J : Y.Q →* A} {ν : A →ₜ* B} {η : A →* ℤ_[p]ˣ}
-    (KJ : ∀ q, K (J q) = MulAut.conj q) (cJ : Continuous J) (c1 : Continuous fun z : A × Y.Q => K z.1 z.2) (n1 : Function.Surjective ν) (n2 : ν.toMonoidHom.ker = J.range) (cη : Continuous η)
-    (e3 : ∀ u v, MapActsOnSecondHomologyBy p Y.a Y.b (K u) v ↔ η u = v) (Γ : Subgroup B) (a : A) (bw : IsWeightedBase p Γ (ν a)) (g1 : G1 p (cs ((Γ.comap ν.toMonoidHom).map K))) :
-    (∀ u, ν u ∈ Γ → IsOfFinOrder (η u)) ∧ ¬ IsOfFinOrder (η a) := by
-  obtain ⟨B', _, _, _, W, t, ax, z, rfl, le⟩ := bw
-  have : Pf (A × B') := {}
-  let E : Subgroup (A × B') := (ν.toMonoidHom.comp (.fst _ _)).eqLocus (t.toMonoidHom.comp (.snd _ _))
-  have : Pf E := profinite_of_isClosed_subgroup E (isClosed_eq (ν.continuous.comp continuous_fst) (t.continuous.comp continuous_snd))
-  let π : E →ₜ* B' := ⟨(MonoidHom.snd _ _).comp E.subtype, continuous_snd.comp continuous_subtype_val⟩
-  have nJ : ∀ q, ν (J q) = 1 := fun q => n2.ge ⟨q, rfl⟩
-  obtain ⟨i1, i2⟩ := inf p Y E (MarkedExtensions₂.B.pb W π) ((J.prod 1).codRestrict E fun q => (nJ q).trans (map_one t).symm) (K.comp ((MonoidHom.fst _ _).comp E.subtype))
-    (MarkedExtensions₂.B.weightDataPullback_holds p B' W Y.odd ax E π z fun b => (n1 (t b)).elim fun u h => ⟨⟨(u, b), h⟩, rfl⟩) ((cJ.prodMk continuous_const).subtype_mk _)
-    (SetLike.ext fun e => ⟨fun m => by
-      obtain ⟨q, h⟩ := n2.le (show ν e.1.1 = 1 from e.2.trans ((congrArg t m).trans (map_one t)))
-      exact ⟨q, Subtype.ext (Prod.ext h m.symm)⟩, by rintro ⟨q, rfl⟩; rfl⟩) KJ (c1.comp (f := fun z : E × Y.Q => (z.1.1.1, z.2)) (by fun_prop))
-  have f : ∀ u, ν u ∈ W.G.map t.toMonoidHom → IsOfFinOrder (η u) := fun u ⟨b, m, h⟩ => i1 ⟨(u, b), h.symm⟩ m _ ((e3 u _).2 rfl)
-  refine ⟨f, fun o => ?_⟩
-  obtain ⟨e, v, h, n⟩ := i2 (irreducible_layer_of_homologically_trivial_mem (by
-    rintro _ ⟨_, ⟨u, ⟨b, m, h⟩, rfl⟩, rfl⟩
-    exact ⟨_, rfl, fun _ => ⟨_, ⟨⟨(u, b), h.symm⟩, m, rfl⟩, rfl⟩⟩) g1)
-  obtain rfl := (e3 e.1.1 v).1 h
-  let T : Subgroup A := (CommGroup.torsion _).comap η
-  have cT : IsClosed (T : Set A) := by
-    convert isClosed_eq (cη.pow (p - 1)) (continuous_const (y := 1)) using 1
-    exact Set.ext fun u => torsion_padicUnits_isOfFinOrder_iff_pow_pred_eq_one Y.odd _
-  obtain ⟨u, m, h⟩ := Subgroup.topologicalClosure_minimal _ (t := T.map ν.toMonoidHom) (sup_le (fun b m => (n1 b).imp fun u (h : ν u = b) => ⟨f u (h ▸ m), h⟩) (Subgroup.zpowers_le.2 ⟨a, o, rfl⟩))
-    (cT.isCompact.image ν.continuous).isClosed (le ⟨e.1.2, rfl⟩)
-  have : u⁻¹ * e.1.1 ∈ T := f _ (by rw [map_mul, map_inv, show ν u = ν e.1.1 from h.trans e.2.symm, inv_mul_cancel]; exact one_mem _)
-  exact n (show e.1.1 ∈ T by simpa using T.mul_mem m this)
 end
 end ProPGrothendieck.IR.SingleIrreducibleLayer

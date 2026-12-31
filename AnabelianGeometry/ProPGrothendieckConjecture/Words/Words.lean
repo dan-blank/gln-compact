@@ -41,16 +41,5 @@ def Al (R : ∀ (l : ℕ) [Fact l.Prime] (w w' : ℕ), Set (Module.End ℚ_[l] (
     R l w w' {M | ∃ g u u', X.Ga g u ∧ Y.Ga g u' ∧ On b b u M.1 ∧ On b' b' u' M.2} {M | ∃ φ, Mx φ ∧ Fam.Eq φ ∧ On b b' φ M}
 def F1 : Prop := Al fun l _ _ _ G _ => ∀ W : Submodule ℚ_[l] _, (∀ M ∈ G, W.map M.1 ≤ W) → ∃ W', (∀ M ∈ G, W'.map M.1 ≤ W') ∧ IsCompl W W'
 def F2 : Prop := Al fun l _ _ _ G C => ∀ N, (∀ M ∈ G, N ∘ₗ M.1 = M.2 ∘ₗ N) → N ∈ Submodule.span ℚ_[l] C
-def F4 : Prop := Al fun _ _ _ _ G C => (∀ M ∈ G, M.1.trace _ _ = M.2.trace _ _) → ∃ N ∈ C, Function.Bijective N
-def F3 : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosure ℚ k] (X : Fam k), ∃ S : Finset (AddSubgroup X.T), ∀ H : AddSubgroup X.T, Finite H → (∀ g u, X.Ga g u → H.map u ≤ H) →
-  ∃ H' ∈ S, ∃ φ : X.T →+ X.T, ∃ n ≠ (0 : ℕ), Finite H' ∧ (∀ g u, X.Ga g u → H'.map u ≤ H') ∧ Mx φ ∧ Fam.Eq φ ∧ ∀ x, φ x ∈ H' ↔ n • x ∈ H
-def F5 : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosure ℚ k] (A : Finset k) (l w N : ℕ) [Fact l.Prime] (X : ℕ → Fam k) (b : ∀ n, (Fin w → ℚ_[l]) →+ (X n).T), N ≠ 0 → (∀ n, Bs (b n) ∧ (X n).A = A ∧ ∀ g : RingAut k, (∀ c ∈ A, g c = c) →
-  ∃ u, (X n).Ga g u ∧ ∀ V : ValuationSubring k, V.valuation N = 1 → (∀ c ∈ V, V.valuation (g c - c) < 1) → u.comp (b n) = b n) → ∃ m n, m ≠ n ∧ ∃ φ : (X m).T →+ (X n).T, Mx φ ∧ Fam.Eq φ ∧ Function.Bijective φ
 def Fam.Ov {k : Type} [Field k] (X : Fam k) (i) (g : RingAut k) (s : RingAut (X.F i)) : Prop := (∀ c, s (algebraMap k _ c) = algebraMap k _ (g c)) ∧ ∀ z ∈ X.J i, s z = z
-def F6 : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosure ℚ k] (A : Finset k) (l w N : ℕ) [Fact l.Prime] (X : ℕ → Fam k) (i : ∀ n, Fin (X n).r), N ≠ 0 → 4 ≤ w → (∀ n, (X n).r = 1 ∧ (∃ b : (Fin w → ℚ_[l]) →+ (X n).T, Bs b) ∧
-  (∀ g : RingAut k, (∀ c ∈ A, g c = c) → ∃ s, (X n).Ov (i n) g s) ∧ ∀ V : ValuationSubring k, V.valuation (l * N) = 1 → ∃ (W : ValuationSubring ((X n).F (i n))) (κ : Type) (_ : Field κ) (Y : Fam κ) (j : Fin Y.r) (ρ : W →+* Y.F j) (b : (Fin w → ℚ_[l]) →+ Y.T),
-    W.comap (algebraMap k _) = V ∧ Y.r = 1 ∧ Bs b ∧ Function.Surjective ρ ∧ IsLocalHom ρ ∧ ρ '' {z | z.1 ∈ Set.range (algebraMap k _)} = Set.range (algebraMap κ _) ∧
-      ∀ g s, (∀ c ∈ A, g c = c) → (X n).Ov (i n) g s → (∀ c ∈ V, V.valuation (g c - c) < 1) → ∀ z ∈ W, W.valuation (s z - z) < 1) →
-  ∃ m n, m ≠ n ∧ ∃ e : (X m).F (i m) ≃ₐ[k] (X n).F (i n), ∀ g s s', (∀ c ∈ A, g c = c) → (X m).Ov (i m) g s → (X n).Ov (i n) g s' → ∀ z, e (s z) = s' (e z)
-def All : Prop := F1 ∧ F2 ∧ F3 ∧ F4
 end ProPGrothendieck.FW

@@ -1,6 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.FiberProduct
-
-namespace ProPGrothendieck.IR
-theorem levelConclusion_full : IK ∧ HyperbolicCurveExample := ⟨levelConclusion_head, hyperbolicCurveExample_of_IK levelConclusion_head⟩
-end ProPGrothendieck.IR

@@ -27,8 +27,6 @@ theorem discEuler_add (f g : padicComplexPowerSeries p h) : LogarithmicVectorFie
   simp only [← characterDiscDerivation_apply, map_add]
 theorem discEuler_sub (f g : padicComplexPowerSeries p h) : LogarithmicVectorField p N (f - g) = LogarithmicVectorField p N f - LogarithmicVectorField p N g := by
   simp only [← characterDiscDerivation_apply, map_sub]
-theorem discEuler_neg (f : padicComplexPowerSeries p h) : LogarithmicVectorField p N (-f) = -LogarithmicVectorField p N f := by
-  simp only [← characterDiscDerivation_apply, map_neg]
 theorem discEuler_sum {ι : Type} (s : Finset ι) (f : ι → padicComplexPowerSeries p h) :
     LogarithmicVectorField p N (∑ j ∈ s, f j) = ∑ j ∈ s, LogarithmicVectorField p N (f j) := by
   simp only [← characterDiscDerivation_apply, map_sum]
@@ -36,19 +34,9 @@ theorem discEuler_mul (f g : padicComplexPowerSeries p h) : LogarithmicVectorFie
   simp only [← characterDiscDerivation_apply, Derivation.leibniz, smul_eq_mul]
   ring
 theorem discEuler_C (c : ℂ_[p]) : LogarithmicVectorField p N (C c) = 0 := by simp [LogarithmicVectorField]
-theorem discEuler_zero : LogarithmicVectorField p N 0 = 0 := by simp [LogarithmicVectorField]
-theorem discEuler_one : LogarithmicVectorField p N 1 = 0 := by simpa using discEuler_C N 1
-
 theorem discEuler_eq_sum_pderiv (f : padicComplexPowerSeries p h) :
     LogarithmicVectorField p N f = ∑ i, (1 + X i) * pderiv (R := ℂ_[p]) i f * ∑ j, C (N i j) * logOneAddX₂ p j :=
   Finset.sum_congr rfl fun _ _ => mul_right_comm _ _ _
-
-theorem discEuler_zA_th (a : Fin h → ℤ_[p]) : LogarithmicVectorField p N (zA p (th p a)) =
-    (∑ j, C (∑ i, GaussFieldAbelConverse.zc p (a i) * N i j) * logOneAddX₂ p j) * zA p (th p a) := by
-  simp only [discEuler_eq_sum_pderiv, th_pderiv]
-  simp only [map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
 theorem iA_eq_zA (f : padicIntMvPowerSeries p h) : iA p f = zA p f := by
   rw [iA, AbsoluteGrothendieck.W71.Du.rankOneBaseCp_iota_eq]
@@ -92,8 +80,6 @@ theorem shift_add_of_mem_openDisc {f g : padicComplexPowerSeries p h} (hf : f �
     shift p ζ (f + g) = shift p ζ f + shift p ζ g := torsionShift_add hζ hf hg
 theorem shift_mul_of_mem_openDisc {f g : padicComplexPowerSeries p h} (hf : f ∈ openDiscConvergentSubring p h) (hg : g ∈ openDiscConvergentSubring p h) :
     shift p ζ (f * g) = shift p ζ f * shift p ζ g := torsionShift_mul hζ hf hg
-theorem shift_sub_of_mem_openDisc {f g : padicComplexPowerSeries p h} (hf : f ∈ openDiscConvergentSubring p h) (hg : g ∈ openDiscConvergentSubring p h) :
-    shift p ζ (f - g) = shift p ζ f - shift p ζ g := (openDiscShiftRingHom hζ).map_sub ⟨f, hf⟩ ⟨g, hg⟩
 theorem shift_sum_of_mem_openDisc {ι : Type} (s : Finset ι) {f : ι → padicComplexPowerSeries p h} (hf : ∀ i, f i ∈ openDiscConvergentSubring p h) :
     shift p ζ (∑ i ∈ s, f i) = ∑ i ∈ s, shift p ζ (f i) := by
   classical

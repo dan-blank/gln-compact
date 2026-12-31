@@ -64,11 +64,6 @@ theorem not_isNotEigenvector_one_of_powerNearlyFixesHoms {φ : MulAut F} {V : Su
   refine ⟨c, 0, hc, fun lam hlam => ?_⟩
   rw [map_one, isHom_map_one₂ p hlam, zero_mul]
 
-theorem powerNearlyFixesHoms_of_powerTrivialModLevel {φ : MulAut F} {V : Subgroup F} (hO : PowerTrivialModLevel p φ V) : PowerNearlyFixesHoms p φ V := by
-  obtain ⟨c, hc⟩ := hO
-  exact ⟨0 + c, (hc 0).1, fun lam hlam x hx =>
-    (hc 0).2.2 V (by rw [e_NS0 p V]) le_rfl lam hlam x hx⟩
-
 end Group
 
 theorem non_eigenvectors_open_of_powerNearlyFixesHoms (hCL : NonEigenvectorSetOpen p) : NEOpen0_Cut p := by
@@ -141,39 +136,6 @@ theorem g5_van_of_short {F : Type} [Group F] [TopologicalSpace F] [IsTopological
   refine ⟨V, O, M, hVo, hOVs, fun h1' => not_isNotEigenvector_one_of_powerNearlyFixesHoms p hOV (hO2 1 h1'), ?_, fun k hk => hM hk⟩
   intro z hz W hWo hWV hzW hprim
   exact hS F φ χ Q j hTH h1 W z hWo hzW hprim (isNotEigenvector_of_le_of_powerNearlyFixesHoms p hφ hOV hWV (hO2 z hz))
-
-theorem momentVanishingWithoutRank_of_nonEigenvectorSetOpen (hO : OrderOneCellMassBound p) (hP1 : P1_Cut p) (hS : S_Cut p) (hCL : NonEigenvectorSetOpen p) :
-    MomentVanishingWithoutRank p := by
-  intro F _ _ _ _ _ _ φ χ Q j hφ hP hχ hV hconj f hf
-  have hTH : Top2Hyp p φ χ Q j := ⟨hφ, hP, hχ, hV, hconj⟩
-  have h1 : HasOrderOneGrowthAtPrimitive p Q j := hP1 hO F Q j (fun V hVo =>
-    ⟨(hV V hVo).1, (hV V hVo).2.1, (hV V hVo).2.2.1, (hV V hVo).2.2.2.1⟩) hconj
-  exact dist_eq_zero_of_local_vanishing p Q hP (fun V hVo => (hV V hVo).1) f fun d hd =>
-    g5_van_of_short p (non_eigenvectors_open_of_powerNearlyFixesHoms p hCL) hS hTH h1 d (fun h => hd (hf d h))
-
-theorem picardReductionImplication_of_momentVanishingWithoutRank (h2 : MomentVanishingWithoutRank p) : ProcyclicMomentsTheorem p := by
-  intro F _ _ _ _ _ _ φ χ Q j hφ hP hχ hV hconj f hf
-  exact h2 F φ χ Q j hφ hP hχ (fun V hVo => ⟨(hV V hVo).1, (hV V hVo).2.1, (hV V hVo).2.2.2.1,
-    (hV V hVo).2.2.2.2.1, (hV V hVo).2.2.2.2.2.1, powerNearlyFixesHoms_of_powerTrivialModLevel p (hV V hVo).2.2.2.2.2.2⟩)
-    hconj f hf
-
-theorem familyVanishing_of_short (hO : OrderOneCellMassBound p) (hP1 : P1_Cut p) (hS : S_Cut p) (hCL : NonEigenvectorSetOpen p) :
-    AutomorphismFamilyMoments p := by
-  intro F _ _ _ _ _ _ I φ χ Q j hφ hP hχ hV hconj f hf
-  have h1 : HasOrderOneGrowthAtPrimitive p Q j := hP1 hO F Q j (fun V hVo =>
-    ⟨(hV V hVo).1, (hV V hVo).2.1, (hV V hVo).2.2.2.1, (hV V hVo).2.2.2.2.1⟩) hconj
-  apply dist_eq_zero_of_local_vanishing p Q hP (fun V hVo => (hV V hVo).1) f
-  intro d hd
-  have hdZ : ∃ a, d ∉ EigenclassElements p (φ a) := by
-    by_contra hn
-    push_neg at hn
-    exact hd (hf d hn)
-  obtain ⟨a, hdZ⟩ := hdZ
-  have hTH : Top2Hyp p (φ a) (χ a) Q j :=
-    ⟨hφ a, hP, hχ a, fun V hVo => ⟨(hV V hVo).1, (hV V hVo).2.1, (hV V hVo).2.2.2.1,
-      (hV V hVo).2.2.2.2.1, ((hV V hVo).2.2.2.2.2 a).1,
-      powerNearlyFixesHoms_of_powerTrivialModLevel p ((hV V hVo).2.2.2.2.2 a).2⟩, hconj⟩
-  exact g5_van_of_short p (non_eigenvectors_open_of_powerNearlyFixesHoms p hCL) hS hTH h1 d hdZ
 
 end
 end AbsoluteGrothendieck.ScaledProcyclicMoments.GrowthDescent

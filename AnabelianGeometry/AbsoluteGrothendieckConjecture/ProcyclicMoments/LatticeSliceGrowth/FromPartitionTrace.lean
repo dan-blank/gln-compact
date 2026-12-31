@@ -1,15 +1,13 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.LatticeSliceGrowth.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.LatticeSliceGrowth.LatticeSumSplitting
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.LatticeSliceGrowth.Cells
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProcyclicMoments.LatticeSliceGrowth.HigherOrderGrowth
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.PadicFourierExpansion.FourierExpansion
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.Statements.PrincipalUnits
 
 namespace AbsoluteGrothendieck.ScaledProcyclicMoments.LatticeSliceGrowth
 open AbsoluteGrothendieck.SecondMomentDistributions
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
-
-theorem of_pc1 (hW : WeightedBoundLemma p) (hT : AbsoluteGrothendieck.ScaledProcyclicMoments.CharacterOrbitSums.ScalarOrbitSumBound p) (h1 : SliceOrbitPartitionTrace p) : LatticePass p :=
-  latticePass_of_slice_bounds hW hT h1 lattice_sum_splitting sliceBoundHigherOrder_holds sliceBoundOrderOne_holds
 
 theorem cell_mass_eq_zero_of_partitionTrace (hT : AbsoluteGrothendieck.ScaledProcyclicMoments.CharacterOrbitSums.ScalarOrbitSumBound p) (h1 : SliceOrbitPartitionTrace p) :
     ∀ (ι : Type) [Fintype ι] (μ : Dist p (Lat p ι)) (Ψ : Module.End ℤ_[p] (Lat p ι))

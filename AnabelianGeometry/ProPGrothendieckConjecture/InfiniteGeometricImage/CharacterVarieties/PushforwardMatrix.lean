@@ -20,5 +20,4 @@ def pushforwardRingEquiv (g : (Fin h → ℤ_[p]) ≃ₗ[ℤ_[p]] (Fin h → ℤ
 theorem continuous_pushforwardRingEquiv (g : (Fin h → ℤ_[p]) ≃ₗ[ℤ_[p]] (Fin h → ℤ_[p])) : Continuous (pushforwardRingEquiv g) := up_push_cont p _
 theorem pushforwardRingEquiv_groupElement (g : (Fin h → ℤ_[p]) ≃ₗ[ℤ_[p]] (Fin h → ℤ_[p])) (a : Fin h → ℤ_[p]) : pushforwardRingEquiv g (th p a) = th p (g a) := pushforward_matrix_th _ a
 theorem uniqueFactorizationMonoid_series_ring : UniqueFactorizationMonoid (padicIntMvPowerSeries p h) := AbsoluteGrothendieck.WeightTowerSplitting.Fact.uniqueFactorizationMonoid_padicPowerSeries h
-theorem prime_natCast_series_ring : Prime (p : padicIntMvPowerSeries p h) := AbsoluteGrothendieck.WeightTowerSplitting.Fact.prime_natCast_mvPowerSeries
 end ProPGrothendieck.CharacterVariety

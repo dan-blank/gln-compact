@@ -36,7 +36,6 @@ def A4 : Prop := ForAllKummerStepData fun p _ _ _ v D x _ L ζ η _ y => η = ζ
 def IsIndependentModMaximalIdeal {p : ℕ} [Fact p.Prime] {F I : Type} [Field F] [Algebra (Qb p) F] [Fintype I] (v : AbsoluteValue F ℝ) (ξ : I → F) : Prop := ∀ (c : I → Qb p) i, ‖c i‖ ≤ v (∑ j, c j • ξ j)
 def D1 : Prop := ForAllTowerLayers fun p _ Y T v D x O L => ∀ n, n = O.index * (Y.g - 1) + 2 → (∀ ξ : Fin n → T.KK, (∀ i, ReducesToRegularForm v D L (ξ i)) → ¬ IsIndependentModMaximalIdeal (p := p) v ξ) ∧
   ∀ (a : Fin n → T.KK) (k : ℕ), (∀ i, x ^ k * a i ∈ ModelChart L x) → ∃ (c : Fin n → Qb p) (i : _), ‖c i‖ = 1 ∧ (∀ j, ‖c j‖ ≤ 1) ∧ ∃ b ∈ ModelChart L x, ∃ b' ∈ ModelChart L x⁻¹, v (∑ j, c j • a j - b - b') < 1
-def LogarithmicFormsLemma : Prop := ForAllDerivationFields fun p _ F _ _ v D L => ∀ s n (f : Fin n → F), IsSmoothWithCoordinate v D L s → D s = 1 → (∀ i, f i ∈ L) → (∀ c : Fin n → ℤ, v (∑ i, c i * (D (f i) / f i)) < 1 → ∀ i, (p : ℤ) ∣ c i) → IsIndependentModMaximalIdeal (p := p) v fun i => D (f i) / f i
 section
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (T : BranchedGaloisCover (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK)
 def HasGenusManyLogForms (O : Subgroup Y.Q) : Prop := ∃ y : Fin (O.index * (Y.g - 1) + 1) → T.KK, (∀ i, y i ^ p ∈ fx (Qb p) T.af O) ∧ IsIndependentModMaximalIdeal (p := p) v fun i => p * D (y i) / y i
@@ -44,12 +43,6 @@ def IsTowerFrame (x : T.KK) (O : Subgroup Y.Q) : Prop := Gd v D (fx _ T.af O) x 
 def AuxiliaryGroupSubset : Set Y.Q := {d | ∀ a, v a ≤ 1 → v (T.af d a - a) < 1}
 end
 def D3 : Prop := ForAllTowerLayers fun p _ Y T v _ _ O _ => (∀ d a, v (T.af d a) = v a) → Nat.card {l : O →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d : O, d.1 ∈ AuxiliaryGroupSubset T v → l d = 1} ≤ p ^ (O.index * (Y.g - 1) + 1)
-def A5 : Prop := ForAllValuedTowersWithCoordinate fun p _ Y T v D x => IsTowerFrame T v D x ⊤ → (∀ d a, v (T.af d a) = v a) ∧ ∀ O : OpenSubgroup Y.Q, AuxiliaryGroupSubset T v ⊆ O → IsTowerFrame T v D x O ∧ HasGenusManyLogForms T v D O ∧
-  Nat.card {l : O.toSubgroup →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d : O.toSubgroup, d.1 ∈ AuxiliaryGroupSubset T v → l d = 1} = p ^ (O.toSubgroup.index * (Y.g - 1) + 1)
-def A6 : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (I : Subgroup Y.Q), I.Normal → IsClosed (I : Set Y.Q) → (∀ O : OpenSubgroup Y.Q, I ≤ O →
-  Nat.card {l : O.toSubgroup →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d : O.toSubgroup, d.1 ∈ I → l d = 1} = p ^ (O.toSubgroup.index * (Y.g - 1) + 1)) →
-  ∀ S : OpenSubgroup Y.Q, S.toSubgroup ⊔ I = ⊤ → ∃ t, IsRetractionOfRank Y.g t ∧ t.ker = I ∧ t.range ≤ S
 def TowerFrameLemma : Prop := ForAllValuedTowersWithCoordinate fun _ _ Y T v D x => IsTowerFrame T v D x ⊤ → (∀ d a, v (T.af d a) = v a) ∧ (∀ O : OpenSubgroup Y.Q, AuxiliaryGroupSubset T v ⊆ O → IsTowerFrame T v D x O ∧ HasGenusManyLogForms T v D O) ∧
   ∀ S : OpenSubgroup Y.Q, (∀ q, ∃ s ∈ S, s⁻¹ * q ∈ AuxiliaryGroupSubset T v) → ∃ t : Y.Q →* Y.Q, IsRetractionOfRank Y.g t ∧ (t.ker : Set Y.Q) = AuxiliaryGroupSubset T v ∧ t.range ≤ S
-def OfG : Prop := (S0 → ResidueDiscLemma ∧ LogarithmicFormsLemma ∧ D1) ∧ (S0 → ResidueDiscLemma → A0 ∧ (A0 → A1)) ∧ (ResidueDiscLemma → A1 → A3) ∧ (S0 → UnramifiedStepLemma → ResidueDiscLemma → A1 → A3 → A4) ∧ (S0 → F.KummerNormalForm → ST → ResidueDiscLemma → A1 → A4 → D1 → D3) ∧ (S0 → F.KummerNormalForm → ST → A1 → A3 → A4 → D1 → D3 → LogarithmicFormsLemma → A5) ∧ (A5 → A6 → TowerFrameLemma)
 end ProPGrothendieck.CurveTowers.G

@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.DiscriminantBounds.DiscriminantStatement
+import Mathlib
 
 namespace AbsoluteGrothendieck.GaussFields.H0
 
@@ -43,24 +43,6 @@ theorem gaussDiv_aux (F P G : K[X]) (hP : P.Monic) (hG : G.Monic)
   refine ⟨(gaussNorm_le_one_iff_norm_coeff_le_one P).1 ?_, (gaussNorm_le_one_iff_norm_coeff_le_one G).1 ?_⟩
   · nlinarith
   · nlinarith
-
-theorem gaussLemmaMonicFactor_thm : gaussLemmaMonicFactor := by
-  intro K _ _ F P hF hP hFc hdvd
-  obtain ⟨G, hG⟩ := hdvd
-  have hGm : G.Monic := by
-    rw [hG] at hF
-    exact hP.of_mul_monic_left hF
-  obtain ⟨h1, h2⟩ := gaussDiv_aux F P G hP hGm hFc hG
-  exact ⟨h1, G, hGm, h2, hG⟩
-
-theorem discriminantElementAllLevels_thm : discriminantElementAllLevels := by
-  intro K₁ L _ _ _ _ x F hF hFc hFx
-  have hint : IsIntegral K₁ x := ⟨F, hF, by simpa [aeval_def] using hFx⟩
-  have hdvd : minpoly K₁ x ∣ F := minpoly.dvd K₁ x hFx
-  obtain ⟨_, G, _, hGc, hFG⟩ := gaussLemmaMonicFactor_thm K₁ F (minpoly K₁ x) hF (minpoly.monic hint) hFc hdvd
-  refine ⟨G, hGc, ?_⟩
-  conv_lhs => rw [hFG]
-  simp [derivative_mul, minpoly.aeval]
 
 end
 

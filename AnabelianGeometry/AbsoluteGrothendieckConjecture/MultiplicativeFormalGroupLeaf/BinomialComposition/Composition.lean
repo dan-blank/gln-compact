@@ -153,24 +153,6 @@ theorem subst_padicBinomialSeries (ι : ℤ_[p] →+* Cp) (a b : ℤ_[p]) :
     map_polyBinomialSeries_eq_padicBinomialSeries ι _ _ (a * b) (by simp; ring)] at this
   simpa only [map_evalRingHom_map_C] using this
 
-theorem map_bin7 (ι : ℤ_[p] →+* Cp) (s : Cp →+* Cp) (hs : ∀ x, s (ι x) = ι x)
-    (b : ℤ_[p]) : MvPowerSeries.map s (padicBinomialSeries₂ ι b) = padicBinomialSeries₂ ι b := by
-  ext I
-  simp [MvPowerSeries.coeff_map, coeff_padicBinomialSeries, hs]
-
-theorem map_subst_padicBinomialSeries_sub_one (ι : ℤ_[p] →+* Cp) (s : Cp →+* Cp) (hs : ∀ x, s (ι x) = ι x)
-    (b : ℤ_[p]) (f : MvPowerSeries (Fin 1) Cp) :
-    MvPowerSeries.map s (MvPowerSeries.subst (fun _ : Fin 1 => padicBinomialSeries₂ ι b - 1) f) =
-      MvPowerSeries.subst (fun _ : Fin 1 => padicBinomialSeries₂ ι b - 1) (MvPowerSeries.map s f) := by
-  rw [MvPowerSeries.map_subst (hasSubst_padicBinomialSeries_sub_one ι b)]
-  simp only [map_sub, map_one, map_bin7 ι s hs]
-
-theorem map_subst_equiv (ι : ℤ_[p] →+* Cp) (s : Cp ≃+* Cp) (hs : ∀ x, s (ι x) = ι x)
-    (b : ℤ_[p]) (f : MvPowerSeries (Fin 1) Cp) :
-    MvPowerSeries.map (s : Cp →+* Cp) (MvPowerSeries.subst (fun _ : Fin 1 => padicBinomialSeries₂ ι b - 1) f) =
-      MvPowerSeries.subst (fun _ : Fin 1 => padicBinomialSeries₂ ι b - 1) (MvPowerSeries.map (s : Cp →+* Cp) f) :=
-  map_subst_padicBinomialSeries_sub_one ι (s : Cp →+* Cp) hs b f
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Comp

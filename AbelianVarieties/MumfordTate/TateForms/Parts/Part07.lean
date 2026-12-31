@@ -197,13 +197,6 @@ lemma parts_lemma93 (ψ : S →+* Matrix ν ν k) (n : ℕ) (p : Polynomial S) :
   intro j hj
   rw [PowerSeries.coeff_trunc, if_pos (by omega), Polynomial.coeff_coe]
 
-lemma parts_lemma94 (ψ : S →+* Matrix ν ν k) (n : ℕ) :
-    partsDef47 ψ n (Polynomial.X ^ (n + 1)) = 0 := by
-  ext ⟨a, q⟩ ⟨a', q'⟩
-  rw [parts_lemma95, Polynomial.coeff_X_pow]
-  have : (a : ℕ) - a' ≠ n + 1 := by omega
-  simp [this]
-
 lemma parts_lemma98 (ψ : S →+* Matrix ν ν k) (n d : ℕ) (hd : d ≤ n) (p : Polynomial S) (c : k)
     (hc : c ≠ 0) (hpc : ψ (p.coeff d) = c • 1) (hp : ∀ j, d < j → p.coeff j = 0) :
     (n + 1 - d) * card ν ≤ (partsDef47 ψ n p).rank := by

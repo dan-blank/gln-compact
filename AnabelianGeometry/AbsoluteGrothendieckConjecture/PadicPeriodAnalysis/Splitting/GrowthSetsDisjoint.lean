@@ -154,12 +154,6 @@ theorem growth_disjoint (B : polydiscConnectionBundle p C' g act d) {r : ℝ} (h
   calc w = W.vec := rfl
     _ = 0 := by rw [hW]; rfl
 
-theorem growth_disjoint' (B : polydiscConnectionBundle p C' g act d) {r : ℝ} (hr : 0 < r)
-    (hrad : r ∈ admissibleNormRadii C' p) (hd : derivationBoundAtRadius d r) (x y : C') (hxy : (p : ℝ) < ‖x - y‖)
-    {w : Fin B.n → MvPowerSeries (Fin g) C'} (hwx : w ∈ slowGrowthSections B x r)
-    (hwy : w ∈ slowGrowthSections B y r) : w = 0 :=
-  growth_disjoint B hr hrad hd x y (Nat.cast_nonneg p) hxy hwx hwy
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.Split

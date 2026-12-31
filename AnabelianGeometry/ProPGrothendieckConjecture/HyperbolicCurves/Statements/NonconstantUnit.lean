@@ -21,6 +21,4 @@ def ForAllOuterCentralizers (T : ℕ → (_ _ _ _ : Prop) → Prop) : Prop :=
     T p (HasNonconstantProPUnit p M C) (MulAut.conj.range.relIndex N = 0)
       (∃ θ : Ω ≃ₐ[PadicAlgCl p] Ω, (∀ x, θ x ∈ M ↔ x ∈ M) ∧ ∀ u u' : Ge M, (∀ x, u.1 (θ x) = θ (u'.1 x)) → z (h u) = h u') (z ∈ MulAut.conj.range)
 def CentralizerGeometricOfUnit : Prop := ForAllOuterCentralizers fun _ u i g _ => u → i → g
-def NonconstantUnitExamples : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → (¬ ForAllMapsOverSubPadicGalois fun p u i _ r => p = q → u → i → ¬ r) ∧ (¬ ForAllMapsOverSubPadicGalois fun p u _ g _ => p = q → u → g) ∧
-  (¬ ForAllOuterCentralizers fun p u i _ n => p = q → u → i → n) ∧ ¬ ForAllOuterCentralizers fun p u _ g _ => p = q → u → g
 end ProPGrothendieck.HyperbolicCurves

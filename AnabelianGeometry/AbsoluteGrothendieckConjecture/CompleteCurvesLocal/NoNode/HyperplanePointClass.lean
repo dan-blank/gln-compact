@@ -33,18 +33,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X.toBase}
 
-theorem mem_WK_of_eqOn {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOneHoms A V) (h : ∀ v ∈ V, w v = w' v) :
-    w' ∈ SurfaceWeightOneHoms A V := by
-  obtain ⟨h1, h2, U, hU, h3⟩ := hw
-  refine ⟨h1.congr fun v hv => (h v hv).symm, fun v hv v' hv' => ?_, U, hU, fun u hu v hv => ⟨(h3 u hu v hv).1, ?_⟩⟩
-  · rw [← h v hv, ← h v' hv', ← h _ (V.mul_mem hv hv'), h2 v hv v' hv']
-  · rw [← h v hv, ← h _ (h3 u hu v hv).1, (h3 u hu v hv).2]
-
-theorem om_of_eqOn (T : Pre0 A) {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} {g : T.KK} (hw : T.IsDifferentialFormOf V w g)
-    (h : ∀ v ∈ V, w v = w' v) : T.IsDifferentialFormOf V w' g := by
-  obtain ⟨n, c, P, h1, h2, h3⟩ := hw
-  exact ⟨n, c, P, h1, fun v hv => (h v hv).symm.trans (h2 v hv), h3⟩
-
 section
 variable (hg : GaloisTheoryStatement p) (ho : DifferentialOfCharacter p) (T : FinitelyRamifiedPretower A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
 include hg ho hV
@@ -53,35 +41,6 @@ theorem mem_M_of_om_of_mem_WK {w : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOne
   haveI := (hg X A T.toPre0 V hV).1
   obtain ⟨g0, h0, -⟩ := (((ho X A T V hV).1 w hw).2 g h).2.1
   exact h0 ▸ g0.2
-
-theorem om_add_smul_of_mem_WK {w w' : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOneHoms A V) (hw' : w' ∈ SurfaceWeightOneHoms A V) {g g' : T.KK} (h : T.IsDifferentialFormOf V w g)
-    (h' : T.IsDifferentialFormOf V w' g') (s : Qb p) : (fun v => w v + algebraMap (Qb p) ℂ_[p] s * w' v) ∈ SurfaceWeightOneHoms A V ∧
-      T.IsDifferentialFormOf V (fun v => w v + algebraMap (Qb p) ℂ_[p] s * w' v) (g + algebraMap (Qb p) T.KK s * g') := by
-  haveI := (hg X A T.toPre0 V hV).1
-  exact (((ho X A T V hV).1 w hw).2 g h).2.2.2.1 w' hw' g' h' s
-
-theorem om_smul₃ {w : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOneHoms A V) {g : T.KK} (h : T.IsDifferentialFormOf V w g) (s : Qb p) :
-    (fun v => algebraMap (Qb p) ℂ_[p] s * w v) ∈ SurfaceWeightOneHoms A V ∧
-      T.IsDifferentialFormOf V (fun v => algebraMap (Qb p) ℂ_[p] s * w v) (algebraMap (Qb p) T.KK s * g) := by
-  obtain ⟨h1, h2⟩ := om_add_smul_of_mem_WK hg ho T hV hw hw h h (s - 1)
-  have e : ∀ v ∈ V, w v + algebraMap (Qb p) ℂ_[p] (s - 1) * w v = algebraMap (Qb p) ℂ_[p] s * w v := fun v _ => by
-    rw [map_sub, map_one]; ring
-  have e2 : g + algebraMap (Qb p) T.KK (s - 1) * g = algebraMap (Qb p) T.KK s * g := by rw [map_sub, map_one]; ring
-  exact ⟨mem_WK_of_eqOn h1 e, e2 ▸ om_of_eqOn _ h2 e⟩
-
-theorem om_finset_sum₂ {n : ℕ} {w : Fin (n + 1) → X.F → ℂ_[p]} {g : Fin (n + 1) → T.KK} (hw : ∀ j, w j ∈ SurfaceWeightOneHoms A V)
-    (h : ∀ j, T.IsDifferentialFormOf V (w j) (g j)) (a : Fin (n + 1) → Qb p) (S : Finset (Fin (n + 1))) :
-    (fun v => ∑ j ∈ S, algebraMap (Qb p) ℂ_[p] (a j) * w j v) ∈ SurfaceWeightOneHoms A V ∧
-      T.IsDifferentialFormOf V (fun v => ∑ j ∈ S, algebraMap (Qb p) ℂ_[p] (a j) * w j v)
-        (∑ j ∈ S, algebraMap (Qb p) T.KK (a j) * g j) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simpa using om_smul₃ hg ho T hV (hw 0) (h 0) 0
-  | insert j S hj ih =>
-    simp only [Finset.sum_insert hj]
-    obtain ⟨h1, h2⟩ := om_add_smul_of_mem_WK hg ho T hV ih.1 (hw j) ih.2 (h j) (a j)
-    exact ⟨mem_WK_of_eqOn h1 fun v _ => add_comm _ _, add_comm (∑ j ∈ S, algebraMap (Qb p) T.KK (a j) * g j) _ ▸
-      om_of_eqOn _ h2 fun v _ => add_comm _ _⟩
 
 end
 

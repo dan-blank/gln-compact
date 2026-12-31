@@ -101,10 +101,8 @@ import AnabelianGeometry.ProPGrothendieckConjecture.PartOne.Main
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1.Top
 theorem r_sq : ProPGrothendieck.MotivicMarkedExtensions.T1.CenterlessWithSurfaceGroupLayers := ProPGrothendieck.MotivicMarkedExtensions.T1.t1e_sq_holds
 theorem main_lemma67 : ProPGrothendieck.MotivicMarkedExtensions.T1.ProPQuotientCocyclesPass := ProPGrothendieck.MotivicMarkedExtensions.T1.proPQuotientCocyclesPass_holds
-theorem main_lemma42 : ProPGrothendieck.MotivicMarkedExtensions.T1.EnoughRamifiedLayers := ProPGrothendieck.MotivicMarkedExtensions.T1.E.enoughRamifiedLayers_holds
 theorem main_lemma39 : ProPGrothendieck.CurveTowers.M.LC := ProPGrothendieck.CurveTowers.L.lc_holds
 theorem r_ci : ProPGrothendieck.MotivicMarkedExtensions.T1.TailsGiveRigidCharacters₂ := ProPGrothendieck.MotivicMarkedExtensions.T1.E.ci_of r_sq main_lemma67 main_lemma39
-theorem main_lemma41 : ProPGrothendieck.MotivicMarkedExtensions.T1.RamifiedLayerConclusion := ProPGrothendieck.MotivicMarkedExtensions.T1.ramifiedLayerConclusion_holds
 theorem main_lemma24 : ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar.ReductionBasicStatement := ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar.rc_holds
 theorem r_b_st : ProPGrothendieck.MotivicMarkedExtensions.T1.B.ST := ProPGrothendieck.MotivicMarkedExtensions.T1.B.st_of main_lemma67
 theorem main_lemma95 : ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames.LayersOverTameLayer := ProPGrothendieck.MotivicMarkedExtensions.T1.GoodReductionTowerFrames.layersOverTameLayer_holds
@@ -204,8 +202,6 @@ theorem main_lemma54 : ProPGrothendieck.MotivicMarkedExtensions.T1.L.TM := (ProP
 theorem r_b_b3 : ProPGrothendieck.MotivicMarkedExtensions.T1.B.B3 := ProPGrothendieck.MotivicMarkedExtensions.T1.B.b3_of main_lemma49 r_b_lt main_lemma53 main_lemma54
 theorem r_l_d1 : ProPGrothendieck.MotivicMarkedExtensions.T1.L.D1 := (ProPGrothendieck.MotivicMarkedExtensions.T1.L.all_holds).1
 theorem main_lemma52 : ProPGrothendieck.MotivicMarkedExtensions.T1.L.CircleCoreStatement := (ProPGrothendieck.MotivicMarkedExtensions.T1.L.all_holds).2.2.2.2
-theorem main_lemma70 : ProPGrothendieck.MotivicMarkedExtensions.T1.TM := ProPGrothendieck.MotivicMarkedExtensions.T1.tower_aux_statement_holds
-theorem main_lemma71 : ProPGrothendieck.MotivicMarkedExtensions.T1.CurveGroupIsMotivic := ProPGrothendieck.MotivicMarkedExtensions.T1.curveGroupIsMotivic_holds
 theorem r_b_e2 : ProPGrothendieck.MotivicMarkedExtensions.T1.B.E2 := ProPGrothendieck.MotivicMarkedExtensions.T1.B.e2_holds
 theorem main_lemma105 : ProPGrothendieck.MotivicMarkedExtensions.T1.Z.FixedClassOrdersAtSpecialPoint := ProPGrothendieck.PlaceModelReduction.L.placeModel_all
 theorem r_z_zd : ProPGrothendieck.MotivicMarkedExtensions.T1.Z.PointsHaveParameterAndValues := ProPGrothendieck.PlaceModelReduction.L.zd_holds

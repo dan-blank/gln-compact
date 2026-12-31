@@ -27,10 +27,6 @@ theorem section12_lemma16 (V : Subgroup Q) : fx k T.af ⊤ ≤ fx k T.af V :=
   fun z hz => (section12_lemma19 T V z).2 fun d _ => (section12_lemma24 T z).1 hz d
 theorem section12_lemma23 (d : Q) (c : k) (z : T.KK) : T.af d (c • z) = c • T.af d z := by
   rw [Algebra.smul_def, map_mul, (section12_lemma19 T ⊤ _).1 (IntermediateField.algebraMap_mem _ c) d trivial, Algebra.smul_def]
-theorem section12_lemma1 (N : Subgroup Q) : ProfiniteSurfaceGroupLocal.Fix (T.af.comp N.subtype) (fx k T.af N).val := fun z =>
-  ⟨fun h => ⟨⟨z, (section12_lemma19 T N z).2 fun d hd => h ⟨d, hd⟩⟩, rfl⟩, by
-    rintro ⟨m, rfl⟩ f
-    exact (section12_lemma19 T N _).1 m.2 f f.2⟩
 theorem section12_lemma20 (d d' : Q) (z : T.KK) : T.af (d * d') z = T.af d (T.af d' z) := by rw [map_mul]; rfl
 theorem section12_lemma5 [CharZero k] : CharZero T.KK := charZero_of_injective_algebraMap (algebraMap k T.KK).injective
 variable [IsTopologicalGroup Q] [CompactSpace Q]
@@ -45,13 +41,6 @@ theorem section12_lemma3 (V : Subgroup Q) (hV : IsOpen (V : Set Q)) (τ : RingAu
   let ⟨d, a, e⟩ := exists_mem_closed_subgroup_eq_of_fixes T.lin.2 V (V.isClosed_of_isOpen hV) τ fun z o => h z ((section12_lemma19 T V z).2 o); ⟨d, a, e.symm⟩
 theorem section12_lemma18 {V : Subgroup Q} (c : IsClosed (V : Set Q)) {d} (h : ∀ z : fx k T.af V, T.af d z = z) : d ∈ V :=
   let ⟨_, a, b⟩ := exists_mem_closed_subgroup_eq_of_fixes T.lin.2 V c _ fun z o => h ⟨z, (section12_lemma19 T V z).2 o⟩; T.inj b ▸ a
-theorem galois_section12_lemma9 (V : Subgroup Q) : IsGalois (fx k T.af V) T.KK := by
-  have key : ∀ E F : IntermediateField k T.KK, E ≤ F → IsGalois E T.KK → IsGalois F T.KK := by
-    intro E F le _
-    let _ : Algebra E F := (inclusion le).toRingHom.toAlgebra
-    have : IsScalarTower E F T.KK := IsScalarTower.of_algebraMap_eq fun z => (coe_inclusion le z).symm
-    exact IsGalois.tower_top_of_isGalois E _ _
-  exact key _ _ (section12_lemma16 T V) (galois_section12_lemma8 T)
 theorem section12_lemma7 (V : Subgroup Q) (hV : IsOpen (V : Set Q)) (d : Q) (h : ∀ z ∈ fx k T.af V, T.af d z = z) : d ∈ V := by
   obtain ⟨c, hc, e⟩ := section12_lemma3 T V hV _ h
   rwa [T.inj e]
@@ -125,15 +114,6 @@ theorem section12_lemma4 (N : OpenSubgroup Q) (R R' : ValuationSubring T.KK) (h 
   obtain ⟨d, hd, e⟩ := exists_mem_closed_subgroup_eq_of_fixes T.lin.2 N.toSubgroup N.isClosed γ fun z hz => hc z ((section12_lemma19 T _ z).2 hz)
   exact ⟨d, hd, fun z => by rw [e]; exact hγ z⟩
 variable [CharZero k] [IsAlgClosed k]
-omit [CharZero k] [IsAlgClosed k] in
-theorem section12_lemma21 (N : Subgroup Q) (hN : IsOpen (N : Set Q)) :
-    (∀ V : Place k (fx k T.af N), ∃ O : Place k T.KK, O.1.comap ((fx k T.af N).val : _ →+* T.KK) = V.1) ∧
-    ∀ O : Place k T.KK, ∃ V : Place k (fx k T.af N), O.1.comap ((fx k T.af N).val : _ →+* T.KK) = V.1 := by
-  have : CompactSpace N := isCompact_iff_compactSpace.1 (N.isClosed_of_isOpen hN).isCompact
-  have hlin : ProfiniteSurfaceGroupLocal.Lin k (T.af.comp N.subtype) :=
-    ⟨fun f c => T.lin.1 f c, fun z => (T.lin.2 z).preimage continuous_subtype_val⟩
-  obtain ⟨h1, h2, -⟩ := ProfiniteSurfaceGroupLocal.CompactGroupGalois.compact_group_place_orbits k _ N T.KK _ _ hlin (section12_lemma1 T N)
-  exact ⟨h1, h2⟩
 variable {p : ℕ} [hp : Fact p.Prime] {V : Subgroup Q} (hV : IsOpen (V : Set Q)) {d : Q} (hn : d ∈ Subgroup.normalizer (V : Set Q)) (hd : d ^ p ∈ V)
 include hV hn hd
 theorem kummer_section12_lemma15 (h : d ∉ V) : ∃ ζ : k, IsPrimitiveRoot ζ p ∧ ∃ y ∈ fx k T.af V, y ≠ 0 ∧ T.af d y = ζ • y := by

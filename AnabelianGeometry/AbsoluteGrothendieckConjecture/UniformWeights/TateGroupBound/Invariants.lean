@@ -52,9 +52,6 @@ def invariantsMap₂ (ρX : Representation (ZMod p) G X) (ρY : Representation (
     (hf : ∀ y v, f (ρX y v) = ρY y (f v)) : subgroupInvariants p U ρX →ₗ[ZMod p] subgroupInvariants p U ρY :=
   f.restrict (fun v hv u hu => by rw [← hf, hv u hu])
 
-theorem Im_app (ρX : Representation (ZMod p) G X) (ρY : Representation (ZMod p) G Y) (f : X →ₗ[ZMod p] Y)
-    (hf : ∀ y v, f (ρX y v) = ρY y (f v)) (v : subgroupInvariants p U ρX) : (invariantsMap₂ ρX ρY f hf v).1 = f v.1 := rfl
-
 theorem Im_t (ρX : Representation (ZMod p) G X) (ρY : Representation (ZMod p) G Y) (f : X →ₗ[ZMod p] Y)
     (hf : ∀ y v, f (ρX y v) = ρY y (f v)) (hn : conjPreservesSubgroup U x) (v : subgroupInvariants p U ρX) :
     invariantsMap₂ ρX ρY f hf (actionOnInvariants ρX hn v) = actionOnInvariants ρY hn (invariantsMap₂ ρX ρY f hf v) :=

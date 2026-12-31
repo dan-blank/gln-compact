@@ -267,5 +267,4 @@ theorem rk_res {γ : ℤ} (hγ : IsRiemannGenus k F γ) {d : Derivation k F F} {
       obtain ⟨⟨a, -⟩, b⟩ := hS V m
       exact n ((L V).r0 _ (g V f (.inr (by rw [b]; exact (mem_iff_ord _ _).1 a))))
 theorem rk_holds : RiemannRochWithForms := fun _ _ _ _ _ _ _ _ _ dx _ _ _ hg _ hK D => (rk_res hg dx hK).elim fun _ h => h.rr hg D
-theorem rk_of : HS → RiemannRochWithForms := fun _ => rk_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1.CurvesPositiveChar

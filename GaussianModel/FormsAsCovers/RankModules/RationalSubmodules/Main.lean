@@ -101,18 +101,5 @@ theorem exists_sheaf (pos : 0 < ζ) : ∃ B : I → W.Good M, (∀ i, ∀ᶠ S i
   obtain ⟨x, o, e⟩ := h.sec s m
   exact e ▸ (y.keeps o).map j.toHom
 
-theorem nearly_regular {d : Op k}
-    (exact : ∀ B : I → W.Good M, (∀ i, ∀ᶠ S in 𝓕, S.Preserves (B i)) → irregularity (d.map j.toHom) ⊥ (space Φ B) ≤ 0) :
-    -γ ≤ K.growth j (j Y) ∧ irregularity d ⊥ Y ≤ 2 * spread J β size * (K.growth j (j Y) + γ) := by
-  refine ⟨le_of_forall_pos_le_add fun _ p => (h.exists_sheaf hl low y p).elim fun _ k => k.2.1.1.trans k.2.1.2, le_of_forall_pos_le_add fun ε p => ?_⟩
-  obtain ⟨ζ, q, lt⟩ := exists_pos_mul_lt p (2 * spread J β size)
-  obtain ⟨B, m, -, near⟩ := h.exists_sheaf hl low y q
-  have e := exact B m
-  have a := (rk_le_rk_add_excess ..).trans (add_le_add le_rfl (Stable.exc_img_img_le (d.map j.toHom) (space Φ B) (j Y)))
-  rw [show img (d.map j.toHom) (j Y) = j (img d Y) from img_map _, Emb.rk_eq] at a
-  have b := rk_le_rk_add_excess (j Y) (space Φ B)
-  simp only [irregularity, excess_bot₂, rk_bot, dist_eq_excess_add_excess, Emb.rk_eq] at e near b ⊢
-  linarith [exc_nonneg (j Y) (space Φ B)]
-
 end IsPure
 end FormsAsCovers.Labels

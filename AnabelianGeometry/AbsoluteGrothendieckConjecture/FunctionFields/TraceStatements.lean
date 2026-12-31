@@ -36,7 +36,6 @@ def IsExp (V : Place k F) (t : F) (j : V.1 →+* PowerSeries k) : Prop :=
   (∀ c : k, j ⟨algebraMap k F c, V.2.1 c⟩ = PowerSeries.C c) ∧ (∀ h : t ∈ V.1, j ⟨t, h⟩ = PowerSeries.X) ∧
     ∀ z : V.1, z ≠ 0 → (j z).order = ((ord V (z : F)).toNat : ℕ∞)
 variable (k F)
-def FirstAuxiliaryStatement : Prop := ∀ (V : Place k F) (t : F), IsUnif V t → ∃! j : V.1 →+* PowerSeries k, IsExp V t j
 def StabilityStatement : Prop := ∀ (M : Type) [Field M] [Algebra F M] [IsGalois F M] [Algebra k M] [IsScalarTower k F M]
     (N : Set ℕ) (ε : ℕ → k) (O : ValuationSubring M) (V : Place k F) (t : F),
   (∀ E : IntermediateField F M, FiniteDimensional F E → IsGalois F E → ∀ d : ℕ, d ∣ Module.finrank F E → d ∈ N) →

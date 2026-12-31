@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.InnerNilpotentPart.AdjointOperator.ClassUniqueness
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeightMultiplicities.Assembly
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeightMultiplicities.MayerVietorisTheorem
 
 namespace AbsoluteGrothendieck.InnerNilpotentPart.AdjointOperator
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.MagnusFoxCusps AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenOperatorOnFunctions AbsoluteGrothendieck.FirstOrderJetsCompleteCurves
@@ -95,9 +95,5 @@ theorem depthThreeInnerOfUniform_of_steps (hBAS : BasicProperties₂ p) (hsurfac
   have hV : IsOpenNormalOverCusps c V := ⟨h1, Subgroup.isOpen_mono h h3, h4.trans h⟩
   rw [← un V hV _ (ad_down h h1 h2 h3 hV.2.2 (hBAS B c T hT V hV) (hl V' ⟨h2, h3, h4⟩)) φ hφ, finsuppEval_mapDomain]
 
-theorem depthThreeInnerOfInertiaCondition_of_uniform (h : DepthThreeInnerOfUniform p) : DepthThreeInnerOfInertiaCondition p := by
-  intro B c T hN hT
-  obtain ⟨-, ⟨s, -, h1, -, -, hs⟩, -⟩ := SenWeightsSurfaceGroups.weightTheoremNoStableClass_holds p B.H0 B.F B.ρ B.g B.α B.β B.hyp.1 B.hyp.2.1 B.hyp.2.2 hN
-  exact h B c T ⟨s, hs, h1⟩ hT
 end
 end AbsoluteGrothendieck.InnerNilpotentPart.AdjointOperator

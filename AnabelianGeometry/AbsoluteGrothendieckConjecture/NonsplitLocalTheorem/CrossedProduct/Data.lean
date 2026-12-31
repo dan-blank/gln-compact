@@ -34,9 +34,5 @@ def rdA : AbsoluteGrothendieck.CrossedProductExtension.L0.Arith (rdX p π hπ ρ
   marked := sectionConj_marked hs x hME
   ht := sectionConj_hodgeTate hΓ hs hsc hs1 hWE
 
-theorem sectionCrossedProduct_action : (rdA π hπ ρ g n α β x hM hW hG hΓ s hsc hs hs1 hsH hsρ hME hWE).ρ1 = rdR π s := rfl
-
-theorem sectionCrossedProduct_factorSystem : (rdA π hπ ρ g n α β x hM hW hG hΓ s hsc hs hs1 hsH hsρ hME hWE).co = sectionFactorSystem π s hs := rfl
-
 end
 end AbsoluteGrothendieck.CrossedProductExtension.FactorSystem

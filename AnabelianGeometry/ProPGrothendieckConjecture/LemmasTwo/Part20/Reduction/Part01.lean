@@ -7,7 +7,6 @@ open Filter Topology ProPGrothendieck.CuspidalExtension ProPGrothendieck.IR Abso
 open AbsoluteGrothendieck.ProcyclicUniformWeights (Cyc)
 open ProPGrothendieck.MeasureValuedCocycles (Pf cy)
 open scoped MvPowerSeries.WithPiTopology
-def MotivesGiveCurveAtPlaces : Prop := ForallMarkedExtensions fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ X => LocalExtensionCondition X → ∀ ι, IsLocalCurveAction X ι (CuspGroups₄ X.S) id
 section
 variable {p : ℕ} [Fact p.Prime] {Q E R : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [Group E] [TopologicalSpace E] [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] {k : ℕ} (G : CuspidalGraphOfGroups Q k 0) (O D : Subgroup Q) (α : E →* MulAut Q)
 def LayerVertexGroups : Set (Subgroup Q) := {A | ∃ v g, A = O ⊓ (G.D v).map (MulAut.conj g).toMonoidHom}
@@ -45,5 +44,4 @@ def MembersOnDeepLayers : Prop := ForallGraphsOfCurves fun p _ Y _ _ _ _ G α =>
 def LA : Prop := SO.FiniteOrbits₃.ForallSurfaceGroupGraphs fun p _ Y _ G => ∃ N : OpenSubgroup Y.Q, ∀ O ≤ N, HomologyRankAtLeastTwo p G O.toSubgroup ∧ ∀ i, ∃ A ∈ OtherVertexGroups G O.toSubgroup (O.toSubgroup ⊓ G.D (G.vt i)), O.toSubgroup ⊓ Cyc (G.c i) ≤ A ⊓ G.D (G.vt i)
 def NoFiniteOrbit : Prop := ForallGraphsOfCurves fun _ _ _ _ _ _ _ _ α => ∀ z, SO.FiniteOrbits₃.HasFiniteCyclicOrbit α z → z = 1
 def NoEdge₂ : Prop := ForallGraphsOfCurves fun _ _ _ _ _ _ _ _ _ => False
-def GraphOfCurvesImplications : Prop := (CutAlongEdges → K1 → K2) ∧ (CutAlongEdges → K2 → K3) ∧ (CutAlongEdges → ClassNonzeroOnWall → K3 → K4) ∧ (VirtuallySolubleAction.FiniteOrbitOfAllLayers → MembersOnDeepLayers → LA → K4 → NoFiniteOrbit → NoEdge₂) ∧ (NoEdge₂ → MotivesGiveCurveAtPlaces)
 end ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace

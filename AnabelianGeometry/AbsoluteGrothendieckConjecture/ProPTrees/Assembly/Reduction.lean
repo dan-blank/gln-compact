@@ -42,10 +42,6 @@ theorem vertexGroupRankSum_holds : VertexGroupRankSum p := TreeRankCount.rank_of
 theorem nearOneKeepsStabilisers_holds : NearOneKeepsStabilisers p :=
   VertexGroupRigidity.nr_near_of p (CrossedMapsCoboundaries.move_main p) (coboundaryOnStabilisers_holds p) (coboundaryFixesVertex_holds₂ p) (fixesTwoVerticesFixesEdge_holds p) (EffectiveTreeProperty.tr_reps_main p)
 
-theorem vertexRelation_of_jumps_of_descent (hD : ConnectingMapJumps p) (hR : VertexRelation.JumpRelationDescent p) : RelationStatement p :=
-  hR (VertexRelation.jumpRelationUnitCoeffsUnique_of_connectingMapJumps p hD (crossingHomNeZero_holds p) (VertexRelationFromLevel.modPHomLiftsToPadicInt_holds p)) (VertexRelationFromLevel.root_main p) VertexRelationFromLevel.procyclicInterSubgroup_holds
-    VertexRelationFromLevel.procyclicCosetOrbitCount_holds (VertexRelationFromLevel.modPHomLiftsToPadicInt_holds p) (FreeFundamentalGroup.fr_prim_main p) (treeForOpenNormalSubgroup_holds p) (EffectiveTreeProperty.tr_reps_main p)
-
 theorem vertexGroupsMarkedByEdges_of_jumps_of_freeness (hD : ConnectingMapJumps p) (hR : RelationStatement p) (hF : FreenessStep p) : VertexGroupsMarkedByEdges p :=
   MarkedVertexGroups.vertexGroupsMarkedByEdges_of_steps p hR (TreeRankCount.cnt_main p) (vertexGroupRankSum_holds p) hD hF (FreeFundamentalGroup.fr_fd_main p) (treeForOpenNormalSubgroup_holds p)
     (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.RelatorNormalForm.a3_main p)

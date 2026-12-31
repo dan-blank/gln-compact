@@ -7,8 +7,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem genus_zero_weights_zero_one : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroStatement p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopG.genusZeroWeightsZeroOne_holds p
 
-theorem genus_zero_support_structure : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroSupportStructure p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopG.genusZeroSupportStructure_holds p
-
 theorem open_subgroup_type_with_cusps : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupTypeWithCusps p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopB.openSubgroupTypeWithCusps_of_normalForm p (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.RelatorNormalForm.a3_main p)
 
 theorem restriction_to_open_subgroup : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.RestrictionStatement p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.restrictionToOpenSubgroup_holds₃ p

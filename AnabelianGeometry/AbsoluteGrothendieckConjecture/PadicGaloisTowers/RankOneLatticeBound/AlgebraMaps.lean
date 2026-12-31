@@ -14,10 +14,6 @@ def inertiaAlgHom (σ : padicInertiaSubgroup p) : ℂ_[p] →ₐ[completedMaxUnr
 
 theorem inertiaAlgHom_apply (σ : padicInertiaSubgroup p) (x : ℂ_[p]) : inertiaAlgHom σ x = σ • x := rfl
 
-theorem inertia_smul_algebraMap (σ : padicInertiaSubgroup p) (c : completedMaxUnramified p) :
-    σ • algebraMap (completedMaxUnramified p) ℂ_[p] c = algebraMap (completedMaxUnramified p) ℂ_[p] c :=
-  completedMaxUnramified_fix σ _ c.2
-
 def inertiaEqualizerField (σ τ : padicInertiaSubgroup p) : IntermediateField (completedMaxUnramified p) ℂ_[p] :=
   (AlgHom.equalizer (inertiaAlgHom σ) (inertiaAlgHom τ)).toIntermediateField fun x hx => by
     show inertiaAlgHom σ x⁻¹ = inertiaAlgHom τ x⁻¹

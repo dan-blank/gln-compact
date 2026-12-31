@@ -63,10 +63,6 @@ namespace Mod
 variable {X : Ctx p} (M : Mod X)
 abbrev h : ℕ := M.d + 1 + M.e
 abbrev B : Type := Fin M.h → ℤ_[p]
-def IsFull : Prop :=
-  ∀ v : M.V, M.ab (v : X.F) = 0 ↔ ∀ φ ∈ HomsOfWeight₂ p X.ρ M.V 1, (∀ y : M.V, (y : X.F) ∈ Rad X.x → φ y = 0) → φ v = 0
-def IsModPowerKernel (k : ℕ) (W : Subgroup X.F) : Prop := ∀ v, v ∈ W ↔ v ∈ M.V ∧ ∀ i, (p : ℤ_[p]) ^ k ∣ M.ab v i
-def Perfect : Prop := ∀ v ∈ M.V, v ∈ Cusp X.x → M.ab v = 0 → v = 1
 def FormHasWeight₃ (k : ℤ) (c : Fin M.h → ℂ_[p]) : Prop := (fun v : M.V => form c (M.ab v)) ∈ HomsOfWeight₂ p X.ρ M.V k
 end Mod
 
@@ -191,8 +187,6 @@ end ProPGrothendieck.D.W71.Ch
 namespace ProPGrothendieck.D.W71.Ch.MarkedGroupLemmasThree
 export _root_.AbsoluteGrothendieck.W71.Ch.holomorphicClosureProperties (add mk neg zero)
 end ProPGrothendieck.D.W71.Ch.MarkedGroupLemmasThree
-namespace ProPGrothendieck.D.W71.Ch.three_le_prime_of_ctx₅
-end ProPGrothendieck.D.W71.Ch.three_le_prime_of_ctx₅
 namespace ProPGrothendieck.D.W71.MarkedGroupLemmasFour
 export _root_.AbsoluteGrothendieck.W71.Du (moduleFormMatrix dotProduct_formMatrix_mulVec_eq_bf eulerOperator_add₃ derivation_dotProduct eulerOperator_comm_invA eulerOperator_mul₃ derivationAddHom₂ actV_eq_map_mulVec powerSeriesAction_map_zc action_comm_inversion bf_eq_dotProduct_moduleFormMatrix isLocallyConstant_mk_maximalIdeal_pow)
 export _root_.AbsoluteGrothendieck.W71.Du (derivation_defect_eq_dotProduct_mulVec koszul_form_equivariant_baseChange inversionRingHom inversionHom_apply_eq_invA inversion_map_zc integralInversionRingHom continuous_integralInversion integralInversion_involutive integralInversion_th horizontal_of_equivariant_form continuous_of_isLocallyConstant_mk_pow split_exact_identities_of_unimodular_ker)
@@ -224,8 +218,6 @@ end ProPGrothendieck.D.W71.GoodOverCuspsPoints
 namespace ProPGrothendieck.D.W71.MarkedGroupLemmasEight
 export _root_.AbsoluteGrothendieck.W71.Sn (equivariant_map_commutes_with_theta function_jets_eigenvalue_of_pure_weight restrictionToSigmaHom restrictionToSigmaHom_apply thetaEigenvalueOnJets_at_one restrictionToSigmaRingHom_of_jets)
 end ProPGrothendieck.D.W71.MarkedGroupLemmasEight
-namespace ProPGrothendieck.D.W71.MarkedGroupLemmasEight.MarkedGroupLemmasNine
-end ProPGrothendieck.D.W71.MarkedGroupLemmasEight.MarkedGroupLemmasNine
 namespace ProPGrothendieck.D.W71.MarkedGroupLemmasTen
 export _root_.AbsoluteGrothendieck.W71.Ti (freeModuleSplittingOnSigma_of_leafExists)
 end ProPGrothendieck.D.W71.MarkedGroupLemmasTen
@@ -267,8 +259,6 @@ end ProPGrothendieck.D.W72.MarkedGroupLemmasEleven
 namespace ProPGrothendieck.D.W72.U
 export _root_.AbsoluteGrothendieck.W72.U (lin_comp_ringHom₂ lin_beta_comp_embedding lin_map_neg eigenvalue_count_torsionTranslate exists_gaussField_embedding_of_injection continuous_of_lin eventually_near_iff_eqv latticeCosetSetoid exists_perm_of_fibre_card_eq split_perm_twist_exp)
 end ProPGrothendieck.D.W72.U
-namespace ProPGrothendieck.D.W72.U.u_main
-end ProPGrothendieck.D.W72.U.u_main
 namespace ProPGrothendieck.D.ConstantClassPlane
 export _root_.AbsoluteGrothendieck.ConstantClassPlane (IteratedPowerSeries ex g1 g2)
 end ProPGrothendieck.D.ConstantClassPlane
@@ -1777,16 +1767,6 @@ theorem classesOfPoint_holds₃ : ClassesOfPoint p :=
 theorem w71_Pt : SectionGivesBlock₃ p :=
   GoodOverCuspsPoints.point_statement_of_eta_classes (etaExistsUnique_holds₂ p) (classesOfPoint_holds₃ p) (Ch.eigensectionInKernel_of_higgs (w71_Ex p) (discFunctionProperties_holds₃ p) (restrictionToSigmaRingHom_holds p) (classesOfPoint_holds₃ p) (restrictionEquivariance_holds p)
     (etaExistsUnique_holds₂ p) GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂ (higgsComponentsHolomorphic_holds p) (pureWeightJetsOnSigma_holds p) (w71_Cont p))
-
-end ProPGrothendieck.D.W71
-end
-
-section
-
-namespace ProPGrothendieck.D.W71
-open ProPGrothendieck.D.L0
-variable (p : ℕ) [Fact p.Prime]
-
 
 end ProPGrothendieck.D.W71
 end

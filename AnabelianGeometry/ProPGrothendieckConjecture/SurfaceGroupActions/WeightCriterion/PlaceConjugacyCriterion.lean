@@ -14,8 +14,6 @@ def algEquivMulEquivFixing : (X.Ω ≃ₐ[L] X.Ω) ≃* X.PointwiseFixingSubgrou
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
-theorem algEquivMulEquivFixing_apply (γ : X.Ω ≃ₐ[L] X.Ω) (z : X.Ω) : (algEquivMulEquivFixing X L γ).1 z = γ z := rfl
-theorem algEquivMulEquivFixing_symm_apply (s : X.PointwiseFixingSubgroup (L : Set X.Ω)) (z : X.Ω) : (algEquivMulEquivFixing X L).symm s z = s.1 z := rfl
 variable {X L}
 theorem exists_mem_transcendental_of_gn (hL : IsFunctionFieldOfGenus (Qb p) L n) : ∃ t ∈ L, Transcendental (Qb p) t := by
   obtain ⟨_, _, _, -⟩ := hL

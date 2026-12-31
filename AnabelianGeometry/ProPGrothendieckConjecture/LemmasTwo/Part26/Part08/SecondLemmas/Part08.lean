@@ -14,9 +14,6 @@ def normalizedFactorProd (x : B) (l : List (Qb p)) : B := (l.map (normalizedFact
 theorem normalizedFactorProd_nil (x : B) : normalizedFactorProd x ([] : List (Qb p)) = 1 := rfl
 theorem normalizedFactorProd_cons (x : B) (z : Qb p) (t : List (Qb p)) : normalizedFactorProd x (z :: t) = normalizedFactor x z * normalizedFactorProd x t := by
   simp [normalizedFactorProd]
-theorem normalizedFactorProd_append (x : B) (s t : List (Qb p)) : normalizedFactorProd x (s ++ t) = normalizedFactorProd x s * normalizedFactorProd x t := by
-  simp [normalizedFactorProd]
-
 theorem val_normalizedFactorProd_le_pow (h : NormalizedValueCondition p ν) {x : B} {R : ℝ} (hR : 1 ≤ R) (hx : ν x ≤ R) (l : List (Qb p)) :
     ν (normalizedFactorProd x l) ≤ R ^ l.length := by
   induction l with
@@ -39,21 +36,6 @@ theorem val_normalizedFactorProd_eq_one {x : B} (l : List (Qb p)) (hl : ∀ z �
   | nil => simp [normalizedFactorProd_nil]
   | cons z t ih =>
     rw [normalizedFactorProd_cons, map_mul, hl z (List.mem_cons_self), ih fun y hy => hl y (List.mem_cons_of_mem _ hy), mul_one]
-
-theorem val_normalizedFactorProd_le_mul_pow (h : NormalizedValueCondition p ν) {x : B} {R s : ℝ} (hR : 1 ≤ R) (hx : ν x ≤ R) (hs : 0 ≤ s) (l : List (Qb p)) {z : Qb p}
-    (hz : z ∈ l) (hzs : ν (normalizedFactor x z) ≤ s) : ν (normalizedFactorProd x l) ≤ s * R ^ l.length := by
-  have hR0 : 0 ≤ R := by linarith
-  induction l with
-  | nil => simp at hz
-  | cons y t ih =>
-    rw [normalizedFactorProd_cons, map_mul, List.length_cons, pow_succ]
-    rcases List.mem_cons.1 hz with rfl | hz'
-    · calc ν (normalizedFactor x z) * ν (normalizedFactorProd x t) ≤ s * R ^ t.length := mul_le_mul hzs (val_normalizedFactorProd_le_pow h hR hx t) (ν.nonneg _) hs
-        _ ≤ s * (R ^ t.length * R) :=
-          mul_le_mul_of_nonneg_left (le_mul_of_one_le_right (pow_nonneg hR0 _) hR) hs
-    · calc ν (normalizedFactor x y) * ν (normalizedFactorProd x t) ≤ R * (s * R ^ t.length) :=
-          mul_le_mul (val_normalizedFactor_le h hR hx y) (ih hz') (ν.nonneg _) hR0
-        _ = s * (R ^ t.length * R) := by ring
 
 end
 

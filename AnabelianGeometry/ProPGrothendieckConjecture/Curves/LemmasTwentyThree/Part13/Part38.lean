@@ -130,10 +130,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {Y : Su p} {T : BranchedGaloisCover (Qb p
   (na : IsNonarchimedean v) (cv : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (z : ∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) {O U : OpenSubgroup Y.Q} {e e' : O.toSubgroup →* Multiplicative ℤ_[p]} {N K : Subgroup Y.Q}
 variable (T y) in
 def m2S : OpenSubgroup Y.Q := ⟨(MulAction.stabilizer (RingAut T.KK) y).comap T.af, T.lin.2 y⟩
-theorem cuspidalMarkPowerSubgroup_le_of_isClosed {γ r a : ℕ} {S : CuspidalExtension.ProPSurfaceGroup p γ (r + 1) Y.Q} (c : IsClosed (K : Set Y.Q)) (h : ∀ (i : Fin r) q, cu S i.succ q ^ p ^ a ∈ K) : CuspidalMarkPowerSubgroup S a ≤ K := Subgroup.topologicalClosure_minimal _ ((Subgroup.closure_le _).2 fun x m => by
-  obtain ⟨_, ⟨i, rfl⟩, w⟩ := Group.mem_conjugatesOfSet_iff.1 m
-  obtain ⟨q, rfl⟩ := isConj_iff.1 w
-  exact conj_pow (α := Y.Q) ▸ h i q) c
 theorem m2_q (y0 : y ≠ 0) (y1 : y' ≠ 0) (c : T.KK) : c * D (y / y') / (y / y') = c * D y / y - c * D y' / y' := by rw [Derivation.leibniz_div]; simp only [smul_eq_mul]; field_simp
 include z
 theorem kummerRoot_pow_mem_and_fixed_by_ker (k : Km T ζ e n y) : y ^ p ^ n ∈ fx (Qb p) T.af O ∧ ∀ d, e d = 1 → T.af d y = y := ⟨(tower_mem_fixedField_iff T _ _).2 fun d o => by
@@ -141,12 +137,6 @@ theorem kummerRoot_pow_mem_and_fixed_by_ker (k : Km T ζ e n y) : y ^ p ^ n ∈ 
 theorem kummerRoot_div (k : Km T ζ e n y) (k' : Km T ζ e' n y') : Km T ζ (e / e') n (y / y') := ⟨div_ne_zero k.1 k'.1, fun d => by
   rw [map_div₀, k.2, k'.2, ← div_mul_cancel (e d) (e' d), toAdd_mul, xa_appr (z n).1.pow_eq_one, mul_smul, smul_div_assoc, Algebra.smul_def _ y, Algebra.smul_def _ y',
     mul_div_mul_left _ _ ((_root_.map_ne_zero _).2 (pow_ne_zero _ ((z n).1.ne_zero (pow_ne_zero _ hp.out.ne_zero))))]; rfl⟩
-theorem exists_kummerRoot_logDeriv_eq_iterate_diff [m : N.Normal] {g : Y.Q} (h : ∀ d ∈ O, g⁻¹ * d * g ∈ O) (c : ∀ a, D (T.af g a) = T.af g (D a)) (l : ClassKillsSubgroup N e) (k : Km T ζ e n y) (J : ℕ) :
-    ∃ (E : O.toSubgroup →* Multiplicative ℤ_[p]) (w : _), ClassKillsSubgroup N E ∧ Km T ζ E n w ∧ p ^ n * D w / w = (fun x => T.af g x - x)^[J] (p ^ n * D y / y) := J.rec ⟨e, y, l, k, rfl⟩ fun J ⟨E, w, l, k, q⟩ => by
-  let φ : O.toSubgroup →* O.toSubgroup := .mk' (fun d => ⟨_, h d d.2⟩) fun a b => Subtype.ext (by simp [mul_assoc])
-  have w0 := (_root_.map_ne_zero (T.af g)).2 k.1
-  refine ⟨E.comp φ / E, _, ⟨l.1, (l.2.1.comp (Continuous.subtype_mk (by fun_prop) _)).div' l.2.1, fun d o => div_eq_one.2 ((l.2.2 _ (m.conj_mem' _ o g)).trans (l.2.2 d o).symm)⟩,
-    kummerRoot_div z ⟨w0, fun d => by rw [← fieldAction_smul, MonoidHom.comp_apply, ← k.2]; simp [φ]⟩ k, by rw [m2_q w0 k.1, Function.iterate_succ_apply', ← q, c]; simp⟩
 variable (sm : IsSmoothWithCoordinate v D (fx (Qb p) T.af O) s)
 include na cv sm
 theorem abv_logDeriv_kummerRoot_sub_lead_lt (l : IsLeadApproximation T v D ζ e ξ ρ) (k : Km T ζ e n y) (h : v (p ^ n * D s) < ρ) : v (p ^ n * D y / y - ξ) < ρ := by
@@ -157,65 +147,5 @@ omit na cv in
 theorem logDeriv_kummerRoot_mem_and_abv_le (k : Km T ζ e n y) : p ^ n * D y / y ∈ fx (Qb p) T.af O ∧ v (p ^ n * D y / y) ≤ v (D s) := by
   rw [← Nat.cast_pow, ← mul_div_cancel_left₀ (_ / y) (pow_ne_zero (p ^ n) k.1), ← derivation_pow_eq_mul_logDeriv k.1]
   exact ⟨div_mem (sm.2.2.2.2 _ (kummerRoot_pow_mem_and_fixed_by_ker z k).1).1 (kummerRoot_pow_mem_and_fixed_by_ker z k).1, by simpa using kummerBound_le sm (kummerRoot_pow_mem_and_fixed_by_ker z k).1 (pow_ne_zero _ k.1) 1⟩
-theorem exists_lead_killing_sup_range_inf {t : Y.Q →* Y.Q} {g x} (rt : IsRetractionOfRank g t) (kU : t.ker ≤ U.toSubgroup) (ur : ∀ V : OpenSubgroup Y.Q, t.ker ≤ V.toSubgroup → IsSmoothWithCoordinate v D (fx (Qb p) T.af V) x) (le : O.toSubgroup ≤ U.toSubgroup) (h : t.range ⊓ U.toSubgroup ≤ O.toSubgroup)
-    (k : N ≤ t.ker) (l : ClassKillsSubgroup N e) (ld : IsLeadApproximation T v D ζ e ξ ρ) : ∃ E : O.toSubgroup →* Multiplicative ℤ_[p], ClassKillsSubgroup (N ⊔ t.range ⊓ U.toSubgroup) E ∧ IsLeadApproximation T v D ζ E ξ ρ := by
-  let φ : U.toSubgroup →* O.toSubgroup := (t.comp U.toSubgroup.subtype).codRestrict _ fun u => h ⟨⟨u, rfl⟩, by simpa using mul_mem u.2 (kU (show t (u.1⁻¹ * t u) = 1 by simp [rt.2.1]))⟩
-  have c : Continuous (e.comp φ) := l.2.1.comp ((rt.1.comp continuous_subtype_val).subtype_mk _)
-  have c' : Continuous (e / (e.comp φ).comp (Subgroup.inclusion le) :) := l.2.1.div' (c.comp (continuous_subtype_val.subtype_mk _))
-  have f1 : ∀ u : U.toSubgroup, t u = 1 → e.comp φ u = 1 := fun u o => (congrArg e (Subtype.ext o)).trans (map_one e)
-  obtain ⟨m, r⟩ := ld.2.exists
-  obtain ⟨w, r0⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z O e ld.1 m
-  refine ⟨_, ⟨sup_le l.1 h, c', fun d o => (Subgroup.mem_map_iff_mem Subtype.val_injective).1 ((sup_le (fun a b => ⟨⟨a, l.1 b⟩, div_eq_one.2 ((l.2.2 _ b).trans (f1 _ (k b)).symm), rfl⟩)
-    fun a b => ⟨⟨a, h b⟩, div_eq_one.2 (congrArg e (Subtype.ext (b.1.elim fun q i => i ▸ (rt.2.1 q).symm : a = t a))), rfl⟩ : _ ≤ (e / (e.comp φ).comp (Subgroup.inclusion le)).ker.map O.toSubgroup.subtype) o)⟩,
-    w_ex na cv z sm c' ((ld.2.and (K.eventually_pow_mul_lt ((K.absoluteValue_prime_pos_le_half cv).2.trans_lt two_inv_lt_one) (D x) ((v.nonneg _).trans_lt (r w r0)))).mono fun n a => ?_)⟩
-  obtain ⟨y, b⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z O e ld.1 n
-  obtain ⟨y', b'⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z U _ c n
-  refine ⟨_, kummerRoot_div z b ⟨b'.1, fun d => b'.2 (Subgroup.inclusion le d)⟩, ?_⟩
-  rw [m2_q b.1 b'.1, sub_right_comm]
-  exact K.absoluteValue_sub_lt_of_lt₂ na (a.1 y b) ((kummerBound_le (ur (m2S T y') fun d o => (kummerRoot_pow_mem_and_fixed_by_ker z b').2 ⟨d, kU o⟩ (f1 _ o)) ((tower_mem_fixedField_iff T _ _).2 fun _ => id) b'.1 _).trans_lt a.2)
-theorem m2_st (mi : NormLiftsInCyclicLayer) (fk : EveryKillingClassIsNorm p N ⊤) (nk : N ≤ K) (kO : K ≤ O.toSubgroup) (yK : y ∈ fx (Qb p) T.af K) (yO : y ^ p ^ n ∈ fx (Qb p) T.af O) {ω} (hω : ω = p ^ n * D y / y) (h : v ω = v (D s)) :
-    ∃ B ≤ O, ∃ g ∈ O, K ≤ B.toSubgroup ∧ (∀ d ∈ B, g⁻¹ * d * g ∈ B) ∧ (∀ a ∈ fx (Qb p) T.af B, v a ≤ 1 → (∀ c ∈ fx (Qb p) T.af O, HasSameResidue v (a ^ p ^ n) c → HasSameResidue v ((p ^ n * D a / ω) ^ p ^ n) (D c / ω)) ∧ v (p ^ n * D a / ω) ≤ 1 ∧
-      ∀ J, n ≠ 0 → J ≡ 1 [MOD p - 1] → J ≠ 0 → HasSameResidue v (((ζ n - 1) ^ J)⁻¹ • (fun x => T.af g x - x)^[J] a) (p ^ n * D a / ω)) ∧ ∀ (e : O.toSubgroup →* Multiplicative ℤ_[p]) G, ClassKillsSubgroup N e → IsLeadApproximation T v D ζ e G (v ω) → v G ≤ v ω →
-        ∃ (E : B.toSubgroup →* Multiplicative ℤ_[p]) (μ : _), ClassKillsSubgroup N E ∧ IsLeadApproximation T v D ζ (E ^ p ^ n) μ (v ω) ∧ HasSameResidue v ((μ / ω) ^ p ^ n) (G / ω) := by
-  have w0 := (v.pos sm.2.2.2.1).trans_eq h.symm
-  have y0 : y ≠ 0 := fun o => by simp [hω, o] at w0
-  have q0 := pow_ne_zero n hp.1.ne_zero
-  obtain ⟨M, ϖ, -, m1, -, m2⟩ := sm.2.1 {⟨_, yO⟩}
-  obtain ⟨j, m2⟩ := (m2 _ (m1 _ (Finset.mem_singleton_self _))).1 (pow_ne_zero _ y0)
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq (ϖ ^ j)⁻¹ (Nat.pos_of_ne_zero q0)
-  have u1 : v ((c • y) ^ p ^ n) = 1 := by rw [_root_.smul_pow, abv_smul_eq_norm_mul cv, hc, norm_inv, norm_zpow, ← m2, inv_mul_cancel₀ (v.pos (pow_ne_zero _ y0)).ne']
-  have u0 : c • y ≠ 0 := fun o => by rw [o, zero_pow q0, v.map_zero] at u1; exact zero_ne_one u1
-  have uO : (c • y) ^ p ^ n ∈ fx (Qb p) T.af O := _root_.smul_pow c y _ ▸ SMulMemClass.smul_mem _ yO
-  replace hω : ω = p ^ n * D (c • y) / (c • y) := by rw [hω, D.map_smul, mul_smul_comm, Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((_root_.map_ne_zero _).2 (left_ne_zero_of_smul u0))]
-  replace yK := SMulMemClass.smul_mem c yK
-  generalize c • y = u at u1 u0 uO hω yK
-  have rd := (((s0_holds p T.KK v D _ Y.odd na cv s sm).2 _ uO).2.1 u1.le).2 (by rw [derivation_pow_eq_mul_logDeriv u0, v.map_mul, u1, one_mul, Nat.cast_pow, ← hω, h])
-  have : CompactSpace O.toSubgroup := isCompact_iff_compactSpace.1 O.isClosed.isCompact
-  have hO : ∀ z, IsOpen {f | T.af.comp O.toSubgroup.subtype f z = z} := fun z => (T.lin.2 z).preimage continuous_subtype_val
-  have hF : ∀ z, (∀ f, T.af.comp O.toSubgroup.subtype f z = z) → z ∈ Set.range (algebraMap (fx (Qb p) T.af O) T.KK) := fun z o => ⟨⟨z, (tower_mem_fixedField_iff T _ _).2 fun d m => o ⟨d, m⟩⟩, rfl⟩
-  have := charZero_of_injective_algebraMap (algebraMap (Qb p) T.KK).injective
-  have := AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois.isGalois_of_isOpen_stabiliser hO hF
-  have ar := AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois.exists_group_element_eq_algEquiv hO hF fun f m => (tower_mem_fixedField_iff T _ _).1 m.2 _ f.2
-  have ir := X_pow_sub_C_irreducible_of_prime_pow hp.1 Y.odd n (a := (⟨_, uO⟩ : fx (Qb p) T.af O)) fun b o => (rd.2.2 _ b.2).not_gt (by rw [show b.1 ^ p = _ from congrArg Subtype.val o, sub_self, v.map_zero]; exact one_pos)
-  obtain ⟨σ, hσ⟩ := minpoly.exists_algEquiv_of_root (x := u) (Algebra.IsAlgebraic.isAlgebraic (R := fx (Qb p) T.af O) (ζ n • u)) (by
-    rw [← minpoly.eq_of_irreducible_of_monic ir (by simp [_root_.smul_pow, (z n).1.pow_eq_one]) (monic_X_pow_sub_C _ q0)]; simp)
-  obtain ⟨g, hg⟩ := ar σ
-  replace hg : T.af g u = ζ n • u := (hg u).trans hσ
-  let A := (m2S T u).toSubgroup.subgroupOf O.toSubgroup
-  have := A.quotient_finite_of_isOpen (hO u)
-  have := A.finiteIndex_of_finite_quotient
-  refine ⟨⟨A.map O.toSubgroup.subtype, O.isOpen.isOpenMap_subtype_val _ (hO u)⟩, Subgroup.map_subtype_le _, g, g.2, fun d o => ⟨⟨d, kO o⟩, (tower_mem_fixedField_iff T _ _).1 yK d o, rfl⟩, ?_, fun a m => m2_b na cv Y.odd (z n).1 sm
-    (fun a o => (tower_mem_fixedField_iff T _ _).1 o _ g.2) hg rd hω ((InfiniteGalois.fixedField_fixingSubgroup _).le ((mem_fixedField_iff _ _).2 fun δ o => (ar δ).elim fun d i => (i a).symm.trans ((tower_mem_fixedField_iff T _ _).1 m _
-      ⟨d, (i u).trans (o ⟨u, mem_adjoin_simple_self _ u⟩), rfl⟩))), fun e G l ld le => ?_⟩
-  · rintro _ ⟨d, o, rfl⟩
-    refine ⟨g⁻¹ * d * g, show T.af (g.1⁻¹ * d * g) u = u from ?_, rfl⟩
-    rw [map_mul, map_mul, RingAut.mul_apply, RingAut.mul_apply, hg, fieldAction_smul, show T.af d u = u from o, ← hg]; simp
-  obtain ⟨c, c1, mi⟩ := mi p
-  have c2 := mul_le_of_le_one_left w0.le c1.le
-  have l1 := norm_sub_one_pos_and_lt_one (pow_one p ▸ (z 1).1)
-  obtain ⟨-, -, -, E, μ, -, -, a1, a2, a3⟩ := mi p Y T v D ζ O s na cv z sm rfl N n e ω G _ _ A u ((tower_mem_fixedField_iff T _ _).2 fun d o => (tower_mem_fixedField_iff T _ _).1 yK d (nk o)) (fun V _ => fk V le_top) uO hω (fun _ => .rfl) l ld le c2 c2
-    (h ▸ mul_le_of_le_one_left w0.le ((mul_le_of_le_one_left l1.1.le c1.le).trans l1.2.le)) w0 (pow_sub_one_mul q0 _).symm
-  refine ⟨E, μ, a1, a2, by rwa [map_div₀, div_le_one w0], ?_⟩
-  rwa [div_pow, ← mul_div_mul_left G ω (pow_ne_zero (p ^ n - 1) (v.pos_iff.1 w0)), pow_sub_one_mul q0, ← sub_div, map_div₀, v.map_pow, div_lt_one (pow_pos w0 _)]
 end
 end ProPGrothendieck.CurveTowers.W

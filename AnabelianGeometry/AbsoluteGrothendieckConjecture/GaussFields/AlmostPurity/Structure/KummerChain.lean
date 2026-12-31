@@ -122,8 +122,4 @@ theorem exists_isRadicalTower_of_isPGroup {N : Type} [Field N] (p : ℕ) [hp : F
           rfl
       | j + 1 => exact hstep j (by omega)
 
-theorem pGroupKummerTowerExists_thm : pGroupKummerTowerExists := by
-  intro N _ p _ L _ _ hG hζ
-  exact exists_isRadicalTower_of_isPGroup p _ L rfl hG hζ
-
 end AbsoluteGrothendieck.GaussFields.AlmostPurity₂

@@ -124,12 +124,6 @@ theorem exists_eq_magnusCoordCombination_of_isPoly2 {V : Type} [Group V] [Topolo
   rw [e2, key]
 
 
-theorem magnusIdentityTwo_of_surfaceGeneratorsFreeBasis (hF : SurfaceGeneratorsFreeBasis p) : VanishingOnCubeIsCoordCombination p := by
-  intro H0 V _ _ _ _ _ _ ρ g m α β x e hP μ hμ f hf
-  exact exists_eq_magnusCoordCombination_of_isPoly2 p hP.2.2.1 (hF H0 V ρ g m α β x e hP) μ hμ f hf
-
-theorem magnusIdentityTwo_holds : VanishingOnCubeIsCoordCombination p := magnusIdentityTwo_of_surfaceGeneratorsFreeBasis p (AbsoluteGrothendieck.MagnusFoxCusps.ExistsTypeProjector.surface_generators_free_basis p)
-
 end
 
 end AbsoluteGrothendieck.MagnusFoxCusps.MagnusSeriesIdentities

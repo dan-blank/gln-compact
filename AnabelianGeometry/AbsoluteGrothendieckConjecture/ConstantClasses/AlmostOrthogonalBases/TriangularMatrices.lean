@@ -36,8 +36,6 @@ theorem linearCombo_sub (c c' : Fin m → Φ) : orE e (fun j => c j - c' j) = or
 theorem linearCombo_smul (k : Φ) (c : Fin m → Φ) : orE e (fun j => k * c j) = k • orE e c := by
   simp [orE, Finset.smul_sum, smul_smul]
 
-theorem linearCombo_zero : orE e (fun _ => 0) = 0 := by simp [orE]
-
 theorem linearCombo_congr {c c' : Fin m → Φ} (h : ∀ j, c j = c' j) : orE e c = orE e c' := by
   rw [show c = c' from funext h]
 

@@ -33,9 +33,6 @@ def ForallMovingPointData (T : ∀ (p : ℕ) [Fact p.Prime] (B : Type) [Group B]
 def P0 : Prop := ForallMovingPointData fun p _ _ _ _ χ X => ∀ β m, (∃ ψ, X.IsCharacterOfSlopeAndLevel ψ β m) ∧ ∀ ψ, X.IsCharacterOfSlopeAndLevel ψ β m → ¬ p ^ m ∣ β → finrank ℂ_[p] (X.KernelEigenHomomorphismSpan ψ) = 2 ∧ ∀ e, (p : ℤ_[p]) ^ m ∣ χ (X.M.π e) - 1 → ∃ T, X.LiftActsBy ψ e T
 def ScalarsOnManyMembers : Prop := ForallMovingPointData fun p _ _ _ _ _ X => ∀ n, (∃ᶠ β in atTop, ∃ᶠ m in atTop, ∃ ψ, ∃ c : ℂ_[p], X.IsCharacterOfSlopeAndLevel ψ β m ∧ X.LiftActsBy ψ (X.M.j n) (c • 1)) → X.M.j n ∈ X.K2
 def CuspMovingPairOnSlopeCharacters : Prop := ForallMovingPointData fun _ _ _ _ _ _ X => ∀ g h, X.AreCuspMovingPair g h → ∀ᶠ β in atTop, ∀ᶠ m in atTop, ∀ ψ, X.IsCharacterOfSlopeAndLevel ψ β m → X.SquaresOfActionsDoNotCommute ψ g h
-def HigherStepsStatement : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharZero K] [IsAlgClosure ℚ K] (X : MovingFourthPointWithInvolution (cy p ℚ K)) (s s' : (K ≃ₐ[ℚ] K) →ₜ* X.E) (w : Ideal (𝓞 K)) (N : ℕ), p ≠ 2 → (∀ g, X.M.π (s g) = g ∧ X.M.π (s' g) = g) →
-  w.IsMaximal → (p : 𝓞 K) ∈ w → (∀ g, g • w = w → s' g = s g) → N ≠ 0 → (∀ q : Ideal (𝓞 K), q.IsMaximal → (N : 𝓞 K) ∉ q → ∀ g ∈ q.inertia (K ≃ₐ[ℚ] K), ∀ n, Commute (s g) (X.M.j n) ∧ Commute (s' g) (X.M.j n)) →
-  (∀ g ∈ (cy p ℚ K).ker, s' g * (s g)⁻¹ ∈ X.K2) → s' = s
 section
 variable {p : ℕ} [Fact p.Prime] {Ω : Type} [Field Ω] [Algebra ℚ Ω] {t : Ω} (X : MovingFourthPointWithInvolution (cy p ℚ (algebraicClosure ℚ Ω))) (j : (Ω ≃ₐ[ℚ⟮t⟯] Ω) →* X.E)
 def cu {F : Type} [Field F] (u x : F) : Fin 4 → F := ![u, u - 1, u⁻¹, u - x]
@@ -59,9 +56,4 @@ def SectionComparisonAtPlace : Prop := ForallSectionsWithPadicPoint p fun _ _ _ 
 def AlgebraicPointRationality : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t S V _ x => IsAlgebraic ℚ x → ∀ X j S', ArisesFromFunctionField (p := p) (t := t) X j → (∀ γ, γ ∈ S' ↔ ∀ y ∈ V, γ y ∈ V) → IsNearSubgroup X j S S' (· ∈ X.K2) → ∃ q : ℚ, x = q
 def RationalPointSection : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℚ Ω] (t : Ω) [IsAlgClosed Ω] V e (q : ℚ) S', p ≠ 2 → Transcendental ℚ t → Algebra.IsAlgebraic ℚ⟮t⟯ Ω → IsPadicPlaceAtPoint (p := p) t V e q → (∀ γ, γ ∈ S' ↔ ∀ y ∈ V, γ y ∈ V) → IsAlmostUnramifiedSectionPreimage p t (S' ⊔ ThricePuncturedProPKernel p t)
 def NearSectionsComparison : Prop := ForallSectionsWithPadicPoint p fun _ _ _ t S V e _ => ∀ X j S', ArisesFromFunctionField (p := p) (t := t) X j → IsAlmostUnramifiedSectionPreimage p t S' → LocalGaloisElements t V e ⊆ S' → IsNearSubgroup X j S S' (· ∈ X.K2) → S' = S
-def FrequentSlopeSolutions : Prop := ∀ x : ℚ_[p], x ≠ 0 → x ≠ 1 → ∃ᶠ β : ℕ in atTop, ∃ z w : ℚ_[p], z * w = x ∧ β * (z + w) = β * (1 + x) + 1 - x ∧ z ≠ 1 ∧ w ≠ 1 ∧ ‖z ^ β * (z - x) * (w - 1)‖ ≠ ‖w ^ β * (w - x) * (z - 1)‖
-def OpenSubgroupToKernel : Prop := ∀ (G C : Type) [Group G] [Field C] [IsAlgClosed C] [CharZero C] (r : G →* GL (Fin 2) C) (D : Subgroup G), ∀ a ∈ D, ∀ b ∈ D, ¬ Commute (r a ^ 2) (r b ^ 2) →
-  (∀ v ≠ 0, ∃ g ∈ D, ∀ c : C, (r g).1.mulVec v ≠ c • v) → ∀ U : Subgroup G, U.Normal → ¬ U ≤ (Subgroup.center _).comap r → (∀ Y, (∀ g ∈ U, Commute Y (r g).1) → ∃ c : C, Y = c • 1) ∧
-    ∀ (r' : G →* GL (Fin 2) C) Y, (∀ g ∈ D, r' g = r g) → (∀ g, (r' g).det = (r g).det) → (∀ g ∈ U, r' g * Y = Y * r g) → ∀ g, r' g * (r g)⁻¹ ∈ Subgroup.center _
-def MovingPointImplications₂ : Prop := (P0 → ScalarsOnManyMembers ∧ CuspMovingPairOnSlopeCharacters) ∧ (HigherStepsStatement → NearSectionsComparison p) ∧ (ExistsFunctionFieldModel → RationalPointSection p) ∧ (RationalPointSection p → RationalPointsAreMembers p) ∧ (ExistsFunctionFieldModel → P0 → ScalarsOnManyMembers → CuspMovingPairOnSlopeCharacters → ExistsLocalCuspMovingPair p → SectionComparisonAtPlace p → AlgebraicPointRationality p → RationalPointSection p → NearSectionsComparison p → R1 p ∧ R2 p)
 end ProPGrothendieck.FourPuncturedLine

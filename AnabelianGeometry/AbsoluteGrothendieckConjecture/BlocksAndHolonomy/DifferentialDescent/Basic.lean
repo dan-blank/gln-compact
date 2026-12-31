@@ -99,12 +99,6 @@ theorem ringAction_one_apply_of_mul (hm : ∀ γ γ' a, τ (γ * γ') a = τ γ 
   apply (τ 1).injective
   rw [← hm, one_mul]
 
-theorem ringAction_inv_apply_apply (hm : ∀ γ γ' a, τ (γ * γ') a = τ γ (τ γ' a)) (γ : Γ) (a : k) : τ γ⁻¹ (τ γ a) = a := by
-  rw [← hm, inv_mul_cancel, ringAction_one_apply_of_mul hm]
-
-theorem tau_inv' (hm : ∀ γ γ' a, τ (γ * γ') a = τ γ (τ γ' a)) (γ : Γ) (a : k) : τ γ (τ γ⁻¹ a) = a := by
-  rw [← hm, mul_inv_cancel, ringAction_one_apply_of_mul hm]
-
 theorem vectorMap_mul (hm : ∀ γ γ' a, τ (γ * γ') a = τ γ (τ γ' a)) (γ γ' : Γ) {t : ℕ} (v : Fin t → k) :
     vectorMap (τ (γ * γ')) v = vectorMap (τ γ) (vectorMap (τ γ') v) := by
   funext i; simp [vectorMap, hm]
@@ -122,7 +116,6 @@ variable {V : Type} [AddCommGroup V] [Module k V] {Θ : V → V}
 
 theorem st_bot (h0 : Θ 0 = 0) : IsStableSubmodule₈ Θ (⊥ : Submodule k V) := fun v hv => by
   rw [Submodule.mem_bot] at hv; subst hv; rw [h0]; exact Submodule.zero_mem _
-theorem stable_top_submodule : IsStableSubmodule₈ Θ (⊤ : Submodule k V) := fun _ _ => Submodule.mem_top
 theorem stable_inf_submodule {A A' : Submodule k V} (h : IsStableSubmodule₈ Θ A) (h' : IsStableSubmodule₈ Θ A') : IsStableSubmodule₈ Θ (A ⊓ A') :=
   fun v hv => ⟨h v hv.1, h' v hv.2⟩
 theorem stable_sup_of_additive (ha : ∀ v w, Θ (v + w) = Θ v + Θ w) {A A' : Submodule k V} (h : IsStableSubmodule₈ Θ A) (h' : IsStableSubmodule₈ Θ A') :

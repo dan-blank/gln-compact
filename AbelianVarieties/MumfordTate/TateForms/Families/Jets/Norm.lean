@@ -193,8 +193,6 @@ theorem exists_mul_eq_polynomial_of_localized (h : Std Φ K l) (X : Tow Φ K N) 
     simp only [Pi.mul_apply, Pi.pow_apply, Pi.natCast_apply, map_natCast]
     ring
 
-theorem towerRing_le_jetRing (X : Tow Φ K N) : X.S ≤ TowerJetSubring X := fun _ hx => Subring.subset_closure (.inl hx)
-
 theorem exists_liesOverAndFixes_map_eq_zero (h : Std Φ K l) (X : Tow Φ K N) (z : Φ.T) (f₀ : X.S)
     (hI : ∀ r ∈ localizedPolynomialSubring Φ K, ∀ a : TowerJetSubring X, a.1 * f₀.1 = r → r z = 0) : ∃ φ, LiesOverAndFixes X z φ ∧ φ f₀ = 0 := by
   obtain ⟨φ, h0, hφ⟩ := exists_ringHom_lying_over_subring (localizedPolynomialSubring Φ K) X.S (Pi.evalRingHom (fun _ => ℂ) z) f₀ (fun x hx => isIntegral_localized_of_mem_jetRing h X (Subring.subset_closure (.inl hx)))

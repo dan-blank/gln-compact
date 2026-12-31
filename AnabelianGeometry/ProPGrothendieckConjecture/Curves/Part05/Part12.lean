@@ -48,20 +48,6 @@ theorem a5_iso (σ : F →+* F) {c : F} (c0 : c ≠ 0) (c1 : v c < 1) (sc : σ c
   have e1 : v c ^ t = v c ^ (1 : ℝ) := by rw [Real.rpow_one]; exact (congrArg (v · ^ t) sc).symm.trans (congrFun e c)
   rw [Real.rpow_right_inj (v.pos c0) c1.ne] at e1
   exact (Real.rpow_one _).symm.trans (e1 ▸ congrFun e a)
-omit hp na in
-theorem a5_log {k I : Type} [Field k] [Algebra k F] (D : Derivation k F F) (s : Finset I) (y : I → F) (c : I → ℤ) (h : ∀ i, y i ≠ 0) :
-    D (∏ i ∈ s, y i ^ c i) / ∏ i ∈ s, y i ^ c i = ∑ i ∈ s, c i * (D (y i) / y i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s n ih =>
-    have := h i
-    have : ∏ i ∈ s, y i ^ c i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (h i)
-    have := zpow_ne_zero (c i) (h i)
-    rw [Finset.prod_insert n, Finset.sum_insert n, ← ih, D.leibniz, D.leibniz_zpow, zpow_sub_one₀ (h i)]
-    simp only [smul_eq_mul, zsmul_eq_mul]
-    field_simp
-    ring
 end
 theorem a5_cnt {p : ℕ} [hp : Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (O : Subgroup Y.Q) (o : IsOpen (O : Set Y.Q)) (I : O → Prop) {h : ℕ} (eh : h = O.index * (Y.g - 1) + 1)
     (le : Nat.card {l : O →* Multiplicative (ZMod p) // Continuous l ∧ ∀ d : O, I d → l d = 1} ≤ p ^ h) (P : ℕ → Prop)

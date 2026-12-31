@@ -24,10 +24,6 @@ theorem tan_smul (i : Fin (m + 1)) (t : ℤ_[p]) (a : Fin M.h → ℤ_[p]) :
     β i (t • a) = io (GaussFieldAbelConverse.zc p t) * β i a := by
   rw [(hT.2.2 i).2.1 (t • a), (hT.2.2 i).2.1 a, Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => by simp [mul_assoc]
-theorem tangentForm_neg (i : Fin (m + 1)) (a : Fin M.h → ℤ_[p]) : β i (-a) = -β i a := by
-  simpa using tan_smul M hT i (-1) a
-theorem tangentForm_sub (i : Fin (m + 1)) (a b : Fin M.h → ℤ_[p]) : β i (a - b) = β i a - β i b := by
-  rw [sub_eq_add_neg, tangentForm_add M hT, tangentForm_neg M hT, sub_eq_add_neg]
 theorem tan_sum (i : Fin (m + 1)) {ι : Type} (s : Finset ι) (a : ι → Fin M.h → ℤ_[p]) :
     β i (∑ j ∈ s, a j) = ∑ j ∈ s, β i (a j) := by
   classical

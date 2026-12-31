@@ -12,8 +12,6 @@ def coordinateAutAction (σ : (Φ.z 0).G.De) {l : ℕ} (y : Φ.J l → Φ.C 0) :
 theorem coordinateAutAction_mul (σ τ : (Φ.z 0).G.De) {l : ℕ} (y : Φ.J l → Φ.C 0) :
     coordinateAutAction Φ (σ * τ) y = coordinateAutAction Φ σ (coordinateAutAction Φ τ y) := rfl
 
-theorem chainCount_act_one {l : ℕ} (y : Φ.J l → Φ.C 0) : coordinateAutAction Φ 1 y = y := rfl
-
 theorem coordinateAutAction_injective (σ : (Φ.z 0).G.De) {l : ℕ} (y y' : Φ.J l → Φ.C 0) (h : coordinateAutAction Φ σ y = coordinateAutAction Φ σ y') :
     y = y' := funext fun j => σ.1.injective (congrFun h j)
 

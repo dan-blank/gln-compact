@@ -49,11 +49,6 @@ def cocycleSplittingOfOneCoord.{u} : Prop :=
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (c : ℝ),
     cocycleSplittingOneCoordAt S c → HyodoCocycleSplittingAt.{u, u} S c
 
-def KummerKernelCoboundaryOfAlmostTrace.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    (∀ ε r κ, isKummerData S ε r κ → hasAlmostSurjectiveTrace S κ) → kummerKernelCoboundaryAt S
-
 def cocycleSplittingOneCoordOfInputs.{u} : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC) (m0 : ℕ) (C : ℝ),

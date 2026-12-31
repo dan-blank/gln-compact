@@ -9,19 +9,6 @@ open Filter ProPGrothendieck.CurveTowers.F ProPGrothendieck.CurveTowers.G ProPGr
 open AbsoluteGrothendieck.L0 (Qb)
 open scoped Pointwise
 
-theorem c3_tr {Q F : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] [Field F] (af : Q →* RingAut F) (hO : ∀ z, IsOpen {f | af f z = z})
-    (R : Subring F) (hR : ∀ d, ∀ a ∈ R, af d a ∈ R) (P P' : Ideal R) [P.IsPrime] [P'.IsPrime] (h : ∀ a : R, (∀ d, af d a = a) → (a ∈ P ↔ a ∈ P')) : ∃ d, ∀ a ∈ P, (⟨_, hR d a.1 a.2⟩ : R) ∈ P' := by
-  let _ := MulSemiringAction.compHom F af
-  have : IsInvariantSubring Q R := ⟨fun d a m => hR d a m⟩
-  let _ : TopologicalSpace R := ⊥
-  have : DiscreteTopology R := ⟨rfl⟩
-  have : ContinuousSMul Q R := continuousSMul_iff_stabilizer_isOpen.2 fun a => by
-    convert hO a using 1
-    exact Set.ext fun d => Subtype.ext_iff
-  have : Algebra.IsInvariant (FixedPoints.subring R Q) R Q := ⟨fun b o => ⟨⟨b, o⟩, rfl⟩⟩
-  obtain ⟨d, rfl⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := FixedPoints.subring R Q) (G := Q) P P' (Ideal.ext fun a => h a fun d => congrArg Subtype.val (a.2 d))
-  exact ⟨d, fun a m => Ideal.smul_mem_pointwise_smul d a P m⟩
-
 theorem c3_hs {K : Type} [NormedField K] [CompleteSpace K] {c r : ℕ → K} {t : K} {M : ℝ} (t1 : ‖t‖ < 1) (hc : ∀ n, ‖c n‖ ≤ M) (hr : ∀ n, ‖r n‖ ≤ M) (e : ∀ n, r n = c n + t * r (n + 1)) :
     HasSum (fun n => c n * t ^ n) (r 0) := by
   have k : ∀ n, r 0 - ∑ j ∈ Finset.range n, c j * t ^ j = r n * t ^ n := fun n => by
@@ -127,13 +114,6 @@ theorem c3_cl (K : Subfield (Qb p)) {G : Set F} (hK : ∀ c ∈ K, algebraMap _ 
     obtain ⟨c, m, g, m', rfl⟩ := i
     obtain ⟨d, n, k, n', rfl⟩ := j
     exact ⟨_, mul_mem m n, _, add_mem (mul_mem m' o) (mul_mem (Subring.subset_closure (hK c m)) n'), by rw [map_mul]; ring⟩
-omit [Algebra (Qb p) F] in
-theorem c3_fr (na : IsNonarchimedean v) (p1 : v p < 1) (h : v a ≤ 1) (k : ℕ) : v ((a - 1) ^ p ^ k - (a ^ p ^ k - 1)) < 1 := by
-  obtain ⟨c, e⟩ := exists_add_pow_prime_pow_eq hp.out (⟨a - 1, abv_sub_le_of_le_of_le na h v.map_one.le⟩ : integralElementsSubring₂ na) 1 k
-  replace e : (a - 1 + 1) ^ p ^ k = (a - 1) ^ p ^ k + 1 ^ p ^ k + p * (a - 1) * 1 * c := congrArg Subtype.val e
-  rw [sub_add_cancel] at e
-  rw [e, show ∀ x y : F, x - (x + 1 ^ p ^ k + y - 1) = -y from fun _ _ => by ring, v.map_neg, mul_one, mul_assoc, map_mul]
-  exact mul_lt_one_of_nonneg_of_lt_one_left (v.nonneg _) p1 ((integralElementsSubring₂ na).mul_mem (abv_sub_le_of_le_of_le na h v.map_one.le) c.2)
 theorem expansion_coeff_mem_finite_extension {D : Derivation (Qb p) F F} {L : IntermediateField (Qb p) F} {y s : F} (H : dsW v D L y W) (hs : s ∈ chartLocalRing L y W) (hu : IsParameterAt L W s) {e : Qb p} (e0 : e ≠ 0) (m : e • a ∈ chartLocalRing L y W) :
     ∃ (K : IntermediateField ℚ_[p] (Qb p)) (G : Set F), FiniteDimensional ℚ_[p] K ∧ a ∈ G ∧ (∀ g ∈ G, e • g ∈ chartLocalRing L y W) ∧ isClosedUnderDivisionWithRemainder s (K : Set (Qb p)) G := by
   obtain ⟨φ, r⟩ := H.ser ⟨s, hs⟩ hu

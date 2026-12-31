@@ -73,9 +73,6 @@ theorem coeff_mul_congr_of_coeff_eq {R : Type} [CommRing R] {m : Fin n →₀ �
   have hp' := Finset.HasAntidiagonal.mem_antidiagonal.1 hp
   rw [H p.1 (by rw [← hp']; exact le_self_add)]
 
-theorem mvPowerSeries_coeff_of_fun {R : Type} [CommRing R] (g : (Fin n →₀ ℕ) → R) (β : Fin n →₀ ℕ) :
-    MvPowerSeries.coeff β (g : MvPowerSeries (Fin n) R) = g β := rfl
-
 end gen
 
 theorem card_antidiagonal_le_succ_pow {n M : ℕ} {m : Fin n →₀ ℕ} (hm : ∀ i, m i ≤ M) (β : Fin n →₀ ℕ) (hβ : β ≤ m) :

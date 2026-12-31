@@ -29,9 +29,6 @@ theorem conj_mem_of_isCharacterWithKernel (h : isCharacterWithKernel₂ p U x χ
 theorem pow_prime_mem_of_indexCharacter (h : isCharacterWithKernel₂ p U x χ) : x ^ p ∈ U := by
   rw [h.2.1, character_map_pow h]; simp
 
-theorem not_mem_of_isCharacterWithKernel (h : isCharacterWithKernel₂ p U x χ) : x ∉ U := by
-  rw [h.2.1]; exact h.2.2
-
 theorem existsUnique_add_mul_eq_zero_zmod (c a : ZMod p) (ha : a ≠ 0) : ∃ j, j < p ∧ c + j * a = 0 ∧ ∀ j', j' < p → c + j' * a = 0 → j' = j := by
   refine ⟨((-c) * a⁻¹).val, ZMod.val_lt _, ?_, ?_⟩
   · rw [ZMod.natCast_zmod_val]; field_simp; ring

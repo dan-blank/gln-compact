@@ -40,7 +40,6 @@ def DeckGroupTraceStatement : Prop := ForAllTraceSettings fun f _ a b _ _ _ _ =>
 def SecondTraceAuxiliaryStatement : Prop := ForAllTraceSettings fun _ _ _ b s _ _ _ => b → s
 def ThirdTraceAuxiliaryStatement : Prop := ForAllTraceSettings fun f _ _ b _ m _ _ => f → b → m
 def FourthTraceAuxiliaryStatement : Prop := ForAllTraceSettings fun _ _ _ _ _ _ t v => t → v
-def CurveLemmasImplication : Prop := (RationalRelationsAndProjectors → UnionsOfCurves → CoefficientExtensionByZero → OpenSubgroupsDenseUnionToGroup) ∧ (UnionsOfCurves → FirstTraceAuxiliaryStatement) ∧ (OpenSubgroupsDenseUnionToGroup → OpenSubgroupsMissFiniteKernel → DeckGroupTraceStatement) ∧ (RationalRelationsAndProjectors → ThirdTraceAuxiliaryStatement)
 theorem monodromyVanishing_curveLemmasImplication (h : ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → CurveAuxiliaryStatement₂ p) (va : FirstTraceAuxiliaryStatement) (tb : DeckGroupTraceStatement) (sb : SecondTraceAuxiliaryStatement) (mb : ThirdTraceAuxiliaryStatement) (nv : FourthTraceAuxiliaryStatement) (nc : MonodromyConditionNecessary) (en : E.B.MonodromyFinalStatementVariant) : LayerEulerProductIdentity ∧ GeneralTraceTheorem := by
   have mo : ∀ {p : ℕ} [Fact p.Prime] {K κ P E : Type} [Field K] [Field κ] [Algebra K κ] [Group P] [TopologicalSpace P] [Group E] [TopologicalSpace E] {j : P →* E} {π : E →* (κ ≃ₐ[K] κ)},
       LayerTraceConditions (fun v _ _ f _ => v ∧ f) p j π → LayerTraceConditions (fun v c d f _ => (v ∨ c) ∧ (d ∨ f)) p j π := fun t U O Γ H η ϖ a b c d e => let ⟨f, S, x, y⟩ := t U O Γ H η ϖ a b c d e; ⟨f, S, x, .inl y.1, .inr y.2⟩

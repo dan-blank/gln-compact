@@ -49,28 +49,6 @@ theorem exists_valuation_eq_unif_pow₃ (V : Place k F) {t : F} (ht : IsUnif V t
   obtain ⟨n, hn⟩ := cutex_arch V t a ht.2.1 ha0
   exact exists_valuation_eq_unif_pow_of_pow_le V ht n a ha0 ha hn
 
-theorem exists_ramificationIndex_finitePlace (V : Place k F) {p : k[X]} (hp : p.Monic) (hirr : Irreducible p)
-    (hV : LiesOver V p) : ∃ e : ℕ, ∀ t : F, IsUnif V t →
-      V.1.valuation (algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) p)) =
-        V.1.valuation t ^ e := by
-  obtain ⟨t0, ht0⟩ := exists_isUnif_thm V
-  have ha0 : algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) p) ≠ 0 := by
-    exact (map_ne_zero_iff _ (algebraMap (RatFunc k) F).injective).mpr
-      (RatFunc.algebraMap_ne_zero hirr.ne_zero)
-  obtain ⟨e, he⟩ := exists_valuation_eq_unif_pow₃ V ht0 ha0 (le_of_lt hV)
-  exact ⟨e, fun t ht => by rw [he, valuation_eq_of_isUnif₂₄ V ht0 ht]⟩
-
-theorem exists_ramificationIndex_infinitePlace (V : Place k F) (hV : LiesOverInfty V) : ∃ e : ℕ, ∀ t : F, IsUnif V t →
-    V.1.valuation (algebraMap (RatFunc k) F RatFunc.X)⁻¹ = V.1.valuation t ^ e := by
-  obtain ⟨t0, ht0⟩ := exists_isUnif_thm V
-  have hX0 : algebraMap (RatFunc k) F RatFunc.X ≠ 0 := by
-    exact (map_ne_zero_iff _ (algebraMap (RatFunc k) F).injective).mpr RatFunc.X_ne_zero
-  have hle : V.1.valuation (algebraMap (RatFunc k) F RatFunc.X)⁻¹ ≤ 1 := by
-    rw [map_inv₀]
-    exact le_of_lt (inv_lt_one_of_one_lt₀ hV)
-  obtain ⟨e, he⟩ := exists_valuation_eq_unif_pow₃ V ht0 (inv_ne_zero hX0) hle
-  exact ⟨e, fun t ht => by rw [he, valuation_eq_of_isUnif₂₄ V ht0 ht]⟩
-
 end FunField
 
 end AbsoluteGrothendieck.ResiduesAndForms.C.Res

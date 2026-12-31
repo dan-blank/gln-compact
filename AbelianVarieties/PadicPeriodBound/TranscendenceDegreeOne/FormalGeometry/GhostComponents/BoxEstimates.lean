@@ -34,11 +34,6 @@ theorem pair_intCast_mem {U : Subring (S × S)} (c : ℤ) : ((c : S), (c : S)) �
 theorem det_pair_mem_subring {U : Subring (S × S)} {A A' : Matrix (Fin m) (Fin m) S} (h : ∀ i j, (A i j, A' i j) ∈ U) : (A.det, A'.det) ∈ U := by
   rw [det_apply', det_apply']
   exact pair_sum_mem _ fun σ => pair_mul_mem (pair_intCast_mem _) (pair_prod_mem _ fun i => h _ _)
-theorem aeval_pair_mem_subring [Algebra ℤ S] {U : Subring (S × S)} {σ : Type} {a b : σ → S} (h : ∀ i, (a i, b i) ∈ U) (P : MvPolynomial σ ℤ) : (P.aeval a, P.aeval b) ∈ U := by
-  induction P using MvPolynomial.induction_on with
-  | C c => simpa using pair_intCast_mem c
-  | add _ _ u v => simpa using pair_add_mem u v
-  | mul_X _ i u => simpa using pair_mul_mem u (h i)
 end
 def prd (φ : ℕ → Matrix (Fin m) (Fin m) S) : ℕ → Matrix (Fin m) (Fin m) S
   | 0 => 1

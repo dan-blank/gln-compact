@@ -42,10 +42,6 @@ def monomialHomOfCocycle {G : Type} [Group G] (j : G →* D) (co : G → X → P
     funext q
     exact hm g g' q
 
-theorem monomialHomOfCocycle_apply {G : Type} [Group G] (j : G →* D) (co : G → X → P) (h1 : ∀ q, co 1 q = 1)
-    (hm : ∀ g g' q, co (g * g') q = co g (j g' • q) * co g' q) (g : G) :
-    monomialHomOfCocycle j co h1 hm g = monomialPermMk (j g) (co g) := rfl
-
 variable {M : Type} [Group M]
 
 def monomialPermMap (π : P →* M) : monomialPermSubgroup D X P →* monomialPermSubgroup D X M where

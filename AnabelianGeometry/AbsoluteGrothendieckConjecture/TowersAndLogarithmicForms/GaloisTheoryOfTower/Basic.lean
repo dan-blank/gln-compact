@@ -54,12 +54,8 @@ theorem exists_open_forall_towerAction_eq_self (z : T.KK) : ∃ N : Subgroup X.F
   · simp only [SemidirectProduct.right_inl, OneMemClass.coe_one]
     exact U.one_mem
 
-theorem mem_fixedField_iff_towerAction_eq_self {V : Subgroup X.F} {z : T.KK} : z ∈ T.M V ↔ ∀ d ∈ T.D ⊓ V, T.a d z = z := Iff.rfl
-
 theorem mem_fixedField_of_le₃ {V V' : Subgroup X.F} (h : V' ≤ V) {z : T.KK} (hz : z ∈ T.M V) : z ∈ T.M V' :=
   fun d hd => hz d ⟨hd.1, h hd.2⟩
-
-theorem isClosed_actingSubgroup : IsClosed (T.D : Set X.F) := T.D_closed
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.GA

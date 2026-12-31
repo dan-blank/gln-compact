@@ -14,12 +14,6 @@ theorem three_le_prime₂ (X : Ctx p) : 3 ≤ p := by
   have h2 := (Fact.out : p.Prime).two_le
   omega
 
-theorem chi_mul_beta_ab_eq_beta_ab_rho (z : Pt M) {U : Subgroup (padicInertiaSubgroup p)} (hU : z.Grp U) {σ : RingAut z.G.CC} (u : X.H0)
-    (hu : (u : padicInertiaSubgroup p) ∈ U) (h : z.G.IsIsometricAutomorphismOver σ (u : padicInertiaSubgroup p)) {v : X.F} (hv : v ∈ M.V) :
-    z.G.io (chi p (u : padicInertiaSubgroup p)) * σ (z.β (M.ab v)) = z.β (M.ab (X.ρ u v)) := by
-  simp only [Pt.β, map_sum, map_mul, h.2.1, h.2.2, hU.2.2.2 u hu v hv, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by ring
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W71.Ch
 end

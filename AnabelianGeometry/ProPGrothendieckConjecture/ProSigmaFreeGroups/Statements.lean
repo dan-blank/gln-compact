@@ -1,6 +1,9 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaFreeGroups
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeGroupTowers.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.LevelProPQuotients
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.LevelCurveFamily
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.LargestProPQuotient
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaSurfaceGroups.LargestSurfaceQuotient
 
 noncomputable section
 namespace ProPGrothendieck.ProSigmaFreeGroups
@@ -9,18 +12,8 @@ open AbsoluteGrothendieck.L0 (Qb)
 def aLV : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ)
   (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
   (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (r : ℕ), FreeLevelProPQuotients p P Q F r
-def allGaloisProSigmaFreeSolutionOfFamily : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ) (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-  (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] (r : ℕ), ProSigmaFreeGroups.GaloisProSigmaFreeSolutionOfFamily p P k Q r
-def allProSigmaFreeSolutionUnique : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ) (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-  (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] (r : ℕ), ProSigmaFreeGroups.ProSigmaFreeSolutionUnique p P k Q r
 def aGK : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ)
   (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] (r : ℕ), ProSigmaFreeGroups.ProSigmaFreeQuotientCusps p P Q r
-def allProSigmaFreeFamilyExists : Prop := ∀ (p : ℕ) [Fact p.Prime] (P : Set ℕ) (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-  (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] (r : ℕ)
-  (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], ProSigmaFreeGroups.ProSigmaFreeFamilyExists p P k Q r K
-def allProSigmaFreeProperty : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-  (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (r : ℕ)
-  (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], FreeTowerSolutionExists p k F r K
 def MaximalTowerBranchPoints : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
   (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (r : ℕ) (T : BranchedGaloisCover k F),
   Fr p F r → Nonempty (k →+* Qb p) → Max T r → ∃ (n : ℕ) (S : Finset (Place k (fx k T.af ⊤))), IsFunctionFieldOfGenus k (fx k T.af ⊤) n ∧ S.Nonempty ∧ 2 * n + S.card = r + 1 ∧

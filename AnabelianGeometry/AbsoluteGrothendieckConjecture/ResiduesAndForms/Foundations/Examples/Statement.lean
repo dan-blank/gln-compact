@@ -1,9 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.AlgebraLatticeStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CharacteristicPolynomialStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.RootClusterSplittingStatement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SchwarzLemmaStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TateDecompositionStatement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.OperatorLogarithmStatement
 
 open Polynomial Filter Topology
 
@@ -107,31 +105,5 @@ def existsCocycleDescentData : Prop :=
           ∃ Q : Finset G, (∀ g : G, ∃! q, q ∈ Q ∧ q⁻¹ * g ∈ H) ∧ ∑ q ∈ Q, q • α = 1) ∧
       Continuous U ∧ (∀ σ τ, U (σ * τ) = U σ * σ • U τ) ∧ (∀ σ, ‖U σ - 1‖ ≤ ε) ∧
       0 ≤ ε ∧ C₁ * ε < 1 ∧ (∃ σ, U σ ≠ 1) ∧ ∃ (g : G) (x : M), g • x ≠ x
-
-def existsTwoLatticesData : Prop :=
-  ∃ (F : Type) (_ : NontriviallyNormedField F) (_ : IsUltrametricDist F) (_ : CompleteSpace F)
-      (ε : NNReal) (δ : F →+ F) (C : Subfield F) (U : (Fin 1 → F) →+ (Fin 1 → F))
-      (b₁ b₂ : Module.Basis (Fin 1) F (Fin 1 → F)) (A₁ A₂ : Matrix (Fin 1) (Fin 1) (ultrametricUnitBallSubring F)),
-      ε < 1 ∧
-      (∀ f g : F, δ (f * g) = δ f * g + f * δ g) ∧
-      (∀ f : F, ‖δ f‖ ≤ ε * ‖f‖) ∧
-      (∀ c ∈ C, δ c = 0) ∧
-      (∀ f : F, f ≠ 0 → ∃ c ∈ C, ‖c‖ = ‖f‖) ∧
-      (∀ (f : F) (v : Fin 1 → F), U (f • v) = δ f • v + f • U v) ∧
-      (∀ j, U (b₁ j) = ∑ i, (A₁ i j : F) • b₁ i) ∧
-      (∀ j, U (b₂ j) = ∑ i, (A₂ i j : F) • b₂ i) ∧
-      (∃ i j, 1 < ‖b₁.repr (b₂ j) i‖) ∧ δ ≠ 0 ∧ U ≠ 0 ∧ A₁ ≠ A₂
-
-def existsSchwarzCoverNoSection : Prop :=
-  ∀ (i : ℕ),
-    ∃ (P : Type) (π : P → (Fin 1 → PadicComplex 2))
-      (fib : (Fin 1 → PadicComplex 2) → Finset P) (f : P → PadicComplex 2)
-      (c : ℕ → (Fin 1 → ℕ) → PadicComplex 2)
-      (a : ℕ → (Fin 1 → PadicComplex 2) → PadicComplex 2),
-      abA4Hyp 1 2 π fib f c a ∧ (∀ k ≤ 2, ∀ α : Fin 1 → ℕ, ∑ j, α j < k * (i + 1) → c k α = 0) ∧
-      (∀ x, ‖f x‖ ≤ 1) ∧ (∃ x x', π x = π x' ∧ f x ≠ f x') ∧
-      ¬ ∃ g : (Fin 1 → ℕ) → PadicComplex 2, Tendsto (fun α => ‖g α‖) cofinite (𝓝 0) ∧
-        ∀ y : Fin 1 → PadicComplex 2, ‖y‖ ≤ 1 →
-          ∃ x ∈ fib y, HasSum (fun α => g α * ∏ j, y j ^ α j) (f x)
 
 end AbsoluteGrothendieck.ResiduesAndForms.C.NondegenerateWitnesses

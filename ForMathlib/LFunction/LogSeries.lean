@@ -32,54 +32,6 @@ noncomputable def ofLogDeriv : ℂ := exp (LSeries (fun n => a n / Real.log n) s
 
 @[simp] theorem ofLogDeriv_ne_zero : ofLogDeriv a s ≠ 0 := exp_ne_zero _
 
-theorem ofLogDeriv_add {b : ℕ → ℂ} (ha : a =O[⊤] ⇑Λ) (hb : b =O[⊤] ⇑Λ) (hs : 1 < s.re) :
-    ofLogDeriv (a + b) s = ofLogDeriv a s * ofLogDeriv b s := by
-  simp only [ofLogDeriv, ← exp_add, Pi.add_apply, add_div]
-  exact congrArg exp <| LSeries_add (LSeriesSummable_of_isBigO_vonMangoldt ha hs).div_log
-    (LSeriesSummable_of_isBigO_vonMangoldt hb hs).div_log
-
-theorem ofLogDeriv_sum {ι : Type*} (I : Finset ι) {b : ι → ℕ → ℂ} (hb : ∀ i, b i =O[⊤] ⇑Λ)
-    (hs : 1 < s.re) : ofLogDeriv (∑ i ∈ I, b i) s = ∏ i ∈ I, ofLogDeriv (b i) s := by
-  simp only [ofLogDeriv, ← exp_sum, Finset.sum_apply, Finset.sum_div]
-  rw [← LSeries_sum fun i _ => (LSeriesSummable_of_isBigO_vonMangoldt (hb i) hs).div_log,
-    Finset.sum_fn]
-
-theorem exists_norm_ofLogDeriv_le (ha : a =O[⊤] ⇑Λ) (zero : ∀ᶠ p in atTop, p.Prime → a p = 0) :
-    ∃ C, ∀ s : ℂ, 1 < s.re → ‖ofLogDeriv a s‖ ≤ C := by
-  obtain ⟨C, norm_le⟩ := isBigO_top.1 ha
-  have summable : LSeriesSummable a 1 := by
-    refine ((vonMangoldt.summable_residueClass_non_primes_div (0 : ZMod 1)).mul_left
-      C).of_norm_bounded_eventually_nat (zero.mono fun n hn => ?_)
-    by_cases prime : n.Prime
-    · simp [prime, term, hn prime]
-    · grw [term_of_ne_zero' one_ne_zero, norm_div, norm_le]
-      simp [prime, vonMangoldt.residueClass, Subsingleton.elim (n : ZMod 1) 0,
-        mul_div_assoc, abs_of_nonneg]
-  let ℓ (n : ℕ) := a n / Real.log n
-  refine ⟨Real.exp (∑' n, ‖term ℓ 1 n‖), fun s hs => ?_⟩
-  have le : ‖LSeries ℓ s‖ ≤ ∑' n, ‖term ℓ 1 n‖ :=
-    tsum_of_norm_bounded summable.div_log.norm.hasSum (norm_term_le_of_re_le_re ℓ hs.le)
-  grw [ofLogDeriv, norm_exp_le_exp_norm, le]
-
-theorem poleOrder_le_of_eq_at_primes {b : ℕ → ℂ} (ha : a =O[⊤] ⇑Λ) (hb : b =O[⊤] ⇑Λ)
-    (same : ∀ᶠ p in atTop, p.Prime → a p = b p) {f g : ℂ → ℂ} {k l : ℕ}
-    (f_eq : ∀ s : ℂ, 1 < s.re → f s = (s - 1) ^ k * ofLogDeriv a s)
-    (g_eq : ∀ s : ℂ, 1 < s.re → g s = (s - 1) ^ l * ofLogDeriv b s) (ne : f 1 ≠ 0)
-    (hf : Differentiable ℂ f := by fun_prop) (hg : Differentiable ℂ g := by fun_prop) : k ≤ l := by
-  by_contra! lt
-  obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_lt lt
-  have small : (a - b) =O[⊤] ⇑Λ := ha.sub hb
-  obtain ⟨C, le⟩ := exists_norm_ofLogDeriv_le small (same.mono (by simp +contextual))
-  have bound (s : ℂ) (hs : 1 < s.re) := calc ‖f s‖
-    _ = ‖(s - 1) ^ (e + 1) * g s * ofLogDeriv (a - b) s‖ := by
-      rw [f_eq s hs, g_eq s hs, mul_assoc, mul_assoc, ← ofLogDeriv_add hb small hs, add_sub_cancel]
-      ring_nf
-    _ ≤ ‖s - 1‖ ^ (e + 1) * ‖g s‖ * C := by grw [norm_mul, norm_mul, norm_pow, le s hs]
-  have := hg.continuous
-  simpa [ne] using
-    le_on_closure (s := {s : ℂ | 1 < s.re}) bound hf.continuous.norm.continuousOn
-      (Continuous.continuousOn (by fun_prop)) (x := 1) (by simp)
-
 theorem one_le_norm_ofLogDeriv_mul {a : ℕ → ℝ} (ha : (fun n => (a n : ℂ)) =O[⊤] ⇑Λ)
     (nonneg : ∀ n, 0 ≤ a n) {x : ℝ} (hx : 1 < x) {w : ℂ} (hw : w.re = 0) :
     letI L := ofLogDeriv (a ·)

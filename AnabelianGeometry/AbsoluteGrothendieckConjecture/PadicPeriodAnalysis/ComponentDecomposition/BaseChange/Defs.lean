@@ -57,10 +57,6 @@ theorem isFinitelySpannedOver_trans {F0 F1 F2 : Subfield Cp} (h01 : isFinitelySp
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
 
-theorem componentBound_iff_forall_componentBoundOver (S : W4Base p Cp G) :
-    gaussFieldComponentBound S ↔ (W4Norm S → S.taAreMonomialVariables → ∀ F : Subfield Cp, IsClosed (F : Set Cp) → S.F' ≤ F →
-      S.finOverF' F → ∃ CF : ℝ, componentBoundOver S F CF) := Iff.rfl
-
 theorem componentBoundLiftToTate_of_baseField (S : W4Base p Cp G) (hfin : componentBoundFiniteExtension S) (hbase : componentBoundBaseField S) :
     componentBoundLiftToTate S := by
   intro apply_eq_root_pow_mul hDC hW hmono F hFc hF'F hF

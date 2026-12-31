@@ -23,15 +23,4 @@ theorem leafBundleDecomposes_of_almostInvariantApproximation (N : leafBundle S L
   leafBundleDecomposes_of_exponentDecompositionExists N hW hD (levelConnectionProps_thm N) (six_thm N) (fibre_bijective_of_injective N (TwoInj_thm N))
     (exponentDecompositionExists_of_almostInvariant N hW hINV)
 
-def leafTheoremOfInvariance : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.sDom) (_ : S.taAreMonomialVariables) (L : LeafData S)
-    (Y : leafFunctionData S L), (∀ H : Subgroup G, IsOpen (H : Set G) → almostInvariantApproximation L H) →
-    ∀ N : leafBundle S L Y, leafBundleDecomposes N
-
-theorem leafTheoremOfInvariance_holds : leafTheoremOfInvariance :=
-  fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ hW hD _ _ _ hINV N => leafBundleDecomposes_of_almostInvariantApproximation N hW hD hINV
-
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.LeafTheorem

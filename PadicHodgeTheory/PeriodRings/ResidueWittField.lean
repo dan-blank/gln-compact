@@ -24,10 +24,6 @@ theorem exists_kap_near' (c : 𝐂) (h : ‖c‖ ≤ 1) : ∃ y ∈ kap p O K, �
   obtain ⟨y, hy, h⟩ := exists_kbar_near (p := p) c h
   exact ⟨y, mem_kap.2 (mem_kbar.1 hy), h⟩
 
-theorem exists_kap_near (x : PreTilt 𝒪 p) : ∃ y ∈ kap p O K, ‖sharp p 𝒪 𝐂 (x - y)‖ < 1 := by
-  obtain ⟨y, hy, h⟩ := exists_kap_near' (sharp p 𝒪 𝐂 x) (norm_sharp_le x)
-  exact ⟨y, hy, norm_sharp_sub_lt.2 h⟩
-
 theorem norm_kap {y : PreTilt 𝒪 p} (h : y ∈ kap p O K) (h0 : y ≠ 0) : ‖sharp p 𝒪 𝐂 y‖ = 1 :=
   norm_sharp_kbar (mem_kbar.2 (mem_kap.1 h)) h0
 
@@ -169,14 +165,6 @@ theorem isClosed_K0 : IsClosed (K0 p O K : Set 𝐁) := by
   have fix : g • x = x := closure_minimal (fun y hy => smul_K0 hg hy)
     (isClosed_eq (continuous_const_smul_tiltCompletion g) continuous_id) hx
   rw [← smul_ιb, ← e, smul_sub, fix, smul_K0 hg (hy 0)]
-
-theorem smul_mem_K0 (g : GalK K) {x : 𝐁} (h : x ∈ K0 p O K) : g • x ∈ K0 p O K := by
-  obtain ⟨k, a, ha, e⟩ := h
-  refine ⟨k, ainfGaloisAction g a, fun n => mem_kap.2 fun g' hg' => ?_, ?_⟩
-  · have := mem_kap.1 (ha n) _ ((inferInstance : (inertia O K).Normal).conj_mem' g' hg' g)
-    rw [mul_assoc, mul_smul, inv_smul_eq_iff, mul_smul] at this
-    exact this
-  · rw [← smul_ιb, ← e, smul_p_pow_mul]
 
 theorem fr_mem_K0 {x : 𝐁} (h : x ∈ K0 p O K) : fr x ∈ K0 p O K := by
   obtain ⟨k, a, ha, e⟩ := h

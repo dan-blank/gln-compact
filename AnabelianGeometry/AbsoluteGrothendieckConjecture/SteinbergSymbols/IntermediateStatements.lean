@@ -44,12 +44,6 @@ structure Pair (ρ : ℝ) (N : ℕ) (b : UnitsModPowers K p →+ UnitsModPowers 
     b (cl p (1 - A)) (cl p (1 - B)) = b (cl p (1 - A * B)) (cl p A)
   grad : ∀ (a : ℕ) (x : K), 0 < a → a < N → ¬ p ∣ a → ‖x‖ = ρ ^ a → cl p (1 - x) ∉ U p K ρ (a + 1)
 variable {K} {L : Type} [Field L]
-def Rel (b : UnitsModPowers K p →+ UnitsModPowers K p →+ ZMod p) (φ : L →+* K) (k : L → UnitsModPowers K p) : Prop :=
-  ∀ β β' : L, β ≠ β' → b (k β - cl p (φ β' - φ β)) (k β' - cl p (φ β' - φ β)) = 0
-def NonConst (φ : L →+* K) (k : L → UnitsModPowers K p) (z : K) : Prop :=
-  ∀ ε : ℝ, 0 < ε → ∃ β β' : L, ‖φ β - z‖ < ε ∧ ‖φ β' - z‖ < ε ∧ k β ≠ k β'
-def ConstAt (ρ : ℝ) (r : ℕ) (φ : L →+* K) (k : L → UnitsModPowers K p) : Prop :=
-  ∀ β β' : L, ‖φ β - φ β'‖ ≤ ρ ^ r → k β = k β'
 end loc
 
 def BaseStep₂ : Prop := p ≠ 2 → ∀ (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E]
@@ -58,25 +52,6 @@ def FiltrationPartBOfBase : Prop := ∀ (K : Type) [NormedField K] [IsUltrametri
   Base p K ρ e ζ → FilB p K ρ e
 def FiltrationPartAOfPartB : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K),
   Base p K ρ e ζ → FilB p K ρ e → FiltrationPartA p K ρ e
-def NonzeroSteinbergFormStructure : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K),
-  Fil p K ρ e ζ → ∀ b, Steinberg p b → b ≠ 0 → ∃ om, Pair p K ρ (p * e) b om
-def L31_Cut : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K) b om,
-  Fil p K ρ e ζ → Pair p K ρ (p * e) b om → ∀ (L : Type) [Field L] (φ : L →+* K) (k : L → UnitsModPowers K p),
-  DenseRange φ → Rel p b φ k → ∀ z : K, NonConst p φ k z → ∀ β : L, φ β ≠ z → k β = cl p (z - φ β)
-def SteinbergAfterChangeOfVariable : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K) b om,
-  Fil p K ρ e ζ → Pair p K ρ (p * e) b om → ∀ (L : Type) [Field L] (φ : L →+* K) (k : L → UnitsModPowers K p),
-  DenseRange φ → Rel p b φ k → ConstAt p ρ (p * e + 1) φ k → ∀ β : L, ‖φ β‖ ≤ ρ ^ (p * e) → k β = k 0
-def L32_Cut : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K) b om,
-  Fil p K ρ e ζ → Pair p K ρ (p * e) b om → ∀ (L : Type) [Field L] (φ : L →+* K) (k : L → UnitsModPowers K p),
-  DenseRange φ → Rel p b φ k → (∃ C : ℝ, ∀ β : L, C < ‖φ β‖ → k β = cl p (φ β)) →
-  ∃ z : K, NonConst p φ k z
-def L33_Cut : Prop := ∀ (K : Type) [NormedField K] [IsUltrametricDist K] (ρ : ℝ) (e : ℕ) (ζ : K) b om,
-  Fil p K ρ e ζ → Pair p K ρ (p * e) b om →
-  ∀ (L F : Type) [Field L] [Field F] [Algebra L F] [Algebra L K], DenseRange (algebraMap L K) →
-  ∀ κ : Fˣ → UnitsModPowers K p, IsPowerClassHomOverSubfield L p κ → (∀ f g : Fˣ, (f : F) + g = 1 → b (κ f) (κ g) = 0) →
-    ∃ O y, IsPlace L O y ∧ Induces p κ O y ∧ ∀ O' y', IsPlace L O' y' → Induces p κ O' y' →
-      O' = O ∧ ∀ x h h', y' ⟨x, h'⟩ = y ⟨x, h⟩
-
 structure IsKummerCharacterMod (E : IntermediateField ℚ_[p] (PadicAlgCl p)) (m : ℕ) (ζ : E)
     (A : UnitsModPowers E m →+ (E.fixingSubgroup → ZMod m)) : Prop where
   hom : ∀ x σ τ, A x (σ * τ) = A x σ + A x τ
@@ -96,15 +71,7 @@ def CupProductSteinberg : Prop := p ≠ 2 → ∀ (E : IntermediateField ℚ_[p]
   (ζ : E), IsPrimitiveRoot ζ p → ∀ u v : Eˣ, (u : E) + v = 1 → CupZero p E p ζ (cls p u) (cls p v)
 def CupProductNonzero : Prop := ∀ (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E]
   (ρ : ℝ) (e : ℕ) (ζ : E), Fil p E ρ e ζ → ∃ x y, ¬ CupZero p E p ζ x y
-def CupProductDivision : Prop := ∀ (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E]
-  (a j : ℕ) (ζ : E), 1 ≤ j → j < a → IsPrimitiveRoot ζ (p ^ a) → ∀ x u x' : Eˣ,
-  CupZero p E (p ^ a) ζ (p ^ j • cls (p ^ a) x) (cls (p ^ a) u + p ^ j • cls (p ^ a) x') →
-  CupZero p E p (ζ ^ p ^ (a - 1)) (cls p x) (cls p u)
 def ExistsFiltration : Prop := p ≠ 2 → ∀ (E : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] E]
   (ζ : E), IsPrimitiveRoot ζ p → ∃ ρ e, Fil p E ρ e ζ
 end
-def AffineFormPowerProductRational : Prop := ∀ (k Ω : Type) [Field k] [NumberField k] [Field Ω] [CharZero Ω] [IsAlgClosed Ω]
-  (ξ : (k →+* Ω) → Option Ω) (γ : Ω) (n : ℕ), γ ≠ 0 → 1 ≤ n →
-  (∀ b : k, ∃ q : ℚ, (q : Ω) = γ * ∏ σ : k →+* Ω, ((ξ σ).elim 1 fun z => z - σ b) ^ n) →
-  (∀ σ, ξ σ = none) ∨ ∃ y : k, ∀ σ, ξ σ = some (σ y)
 end AbsoluteGrothendieck.LocalSteinbergForms

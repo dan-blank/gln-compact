@@ -1,9 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part08
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part09
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part11
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part12
-
-namespace ProPGrothendieck.CurveTowers.V
-theorem cm_holds : CurveMembersStatement := cm_of v1_holds v2_holds v3_holds v4_holds
-end ProPGrothendieck.CurveTowers.V

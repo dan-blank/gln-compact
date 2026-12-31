@@ -44,14 +44,6 @@ theorem exists_flat (two : 2 ≤ b) (p : 𝔹.IsGeneric b v) : ∃ u, IsFlat (j 
 
 include loc
 
-theorem isFirm : 𝔹.IsFirm := fun b two v w p q e le a => by
-  obtain ⟨⟨u, h, eu⟩, u', h', eu'⟩ := And.intro (l.exists_flat two p) (l.exists_flat two q)
-  have one (a) : j a * j 1 = j a := by simp
-  rw [← eu (one_mem _) (one _), ← eu' (one_mem _) (one _)] at e ⊢
-  refine loc.le_of_isFlat_of_le h h' (by simpa using e) (fun x => ?_) _
-  obtain ⟨g, m, a, k⟩ := l.surj x
-  rw [eu m k, eu' m k]; exact le a
-
 theorem gap_le (two : 2 ≤ b) (p : 𝔹.IsGeneric b v) (q : 𝔹.IsGeneric b w) (s0 : 0 ≤ s) (t0 : 0 ≤ t) (le : ∀ e, s * v 1 e ≤ t * w 1 e) (a m c) :
     s * gap (v b) a m c ≤ t * gap (w b) a m c := by
   obtain ⟨⟨u, h, eu⟩, u', h', eu'⟩ := And.intro (l.exists_flat two p) (l.exists_flat two q)

@@ -26,13 +26,7 @@ theorem polyGaussNorm_pos {f : C[X]} (hf : f ≠ 0) (a : C) {ρ : ℝ} (h : 0 < 
 
 theorem polynomial_gaussNorm_zero (a : C) (ρ : ℝ) : gp (0 : C[X]) a ρ = 0 := by simp [gp]
 
-theorem polynomial_gaussNorm_one (a : C) (ρ : ℝ) : gp (1 : C[X]) a ρ = 1 := by simp [gp]
-
-theorem polyGaussNorm_C (b a : C) (ρ : ℝ) : gp (Polynomial.C b) a ρ = ‖b‖ := by simp [gp]
-
 theorem polyGaussNorm_neg (f : C[X]) (a : C) (ρ : ℝ) : gp (-f) a ρ = gp f a ρ := by simp [gp]
-
-theorem polyGaussNorm_X_sub_C (z a : C) (ρ : ℝ) : gp (X - Polynomial.C z) a ρ = max ρ ‖a - z‖ := by simp [gp]
 
 theorem polynomial_gaussNorm_mul (f g : C[X]) (a : C) (ρ : ℝ) : gp (f * g) a ρ = gp f a ρ * gp g a ρ := by
   by_cases h : f * g = 0

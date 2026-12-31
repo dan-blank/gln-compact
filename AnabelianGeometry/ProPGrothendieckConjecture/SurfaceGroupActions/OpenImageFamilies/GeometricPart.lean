@@ -57,49 +57,4 @@ theorem exists_tower_embedding_compatible_with_automorphisms {p : ℕ} [Fact p.P
   · obtain ⟨-, τ, -, -, h6, -⟩ := h1 T0 e hR s
     exact ⟨(J'.symm.trans τ).trans J', fun z => (congrArg e (J'.symm_apply_apply _)).trans (h6 _)⟩
 
-theorem towerActionOfCurve_of_fullTowerExistence : ProPGrothendieck.SurfaceActionWeightCriterion.FullTowerExistence → ProPGrothendieck.SurfaceActionWeightCriterion.TowerActionOfCurve := by
-  rintro tx p _ Y Z W K _ _ _ _ _ F D π cv pc ps pe hP hF hn ⟨Ω, _, _, _, M, θ, i, hC, ic, is, ik, ie⟩
-  obtain ⟨η⟩ := (tx p W.X).1
-  have := cv.2.2.2.1
-  have := hC.2.2.2.1
-  have : CharZero F := (algebraMap F W.X.Ω).charZero
-  have hk : π.ker = Z.j.range := by
-    rw [← W.rng.2.1]
-    ext e
-    simp only [MonoidHom.mem_ker, AlgEquiv.ext_iff, pe, AlgEquiv.one_apply]
-  obtain ⟨h, hh, h1, h2, h3⟩ := exists_geometric_surjective_hom Z.con.1 Z.con.2.1 hk ic is ik ie
-  have hq : IsStableUnramifiedProPQuotient M ∅ p h := ⟨h1, h2, h3.ge, h3 ▸ normal_map_Nu M ∅ p⟩
-  obtain ⟨ι, hι⟩ := exists_algEquiv_algebraicClosure_eq_algHom θ
-  obtain ⟨T, ε, t1, t2, t3, t4⟩ := exists_tower_embedding_compatible_with_automorphisms Y η ι.toRingEquiv hC hq h3
-  replace t2 : ∀ c, ε (algebraMap _ _ c) = θ c := fun c => (t2 c).trans (hι c)
-  have ex : ∀ e, ∃ τ : RingAut T.KK, ∀ s, i s = e → ∀ z, ε (τ z) = s (ε z) := fun e => by
-    obtain ⟨s, rfl⟩ := is e
-    obtain ⟨τ, hτ⟩ := t4 s
-    refine ⟨τ, fun s' a z => (hτ z).trans ?_⟩
-    obtain ⟨u, a1, a2⟩ := ik.le (show s⁻¹ * s' ∈ i.ker by simp [a])
-    have a3 := t3 u z
-    rw [MonoidHom.mem_ker.1 (h3.ge a1), map_one, show u.1 = s⁻¹ * s' from a2] at a3
-    have a4 := congrArg s a3
-    simpa using a4
-  choose f hf using ex
-  let Φ : Z.E →* RingAut T.KK := MonoidHom.mk' f fun d e => by
-    obtain ⟨s, rfl⟩ := is d
-    obtain ⟨t, rfl⟩ := is e
-    refine RingEquiv.ext fun z => ε.injective ?_
-    rw [hf _ (s * t) (map_mul _ _ _)]
-    show _ = ε (f (i s) (f (i t) z))
-    rw [hf _ s rfl, hf _ t rfl]
-    rfl
-  have hΦ : ∀ s z, ε (Φ (i s) z) = s (ε z) := fun s => hf _ s rfl
-  have hj : ∀ q, Φ (Z.j q) = T.af q := fun q => by
-    obtain ⟨u, rfl⟩ := h2 q
-    exact RingEquiv.ext fun z => ε.injective (by rw [hh, hΦ, t3])
-  refine ⟨T, Φ, t1, fun e => ⟨fun c => ε.injective ?_, fun d z => ?_, by simp⟩, hj, fun z => ?_, W.rng.2.1, W.rng.2.2⟩
-  · obtain ⟨s, rfl⟩ := is e
-    rw [hΦ, t2, t2, ← pe, ie]
-  · rw [← hj, ← hj, (Z.inn e d).1, ← RingAut.mul_apply, ← RingAut.mul_apply, ← map_mul, ← map_mul, inv_mul_cancel_right]
-  · have := isGalois_of_isAlgClosed_of_charZero M
-    refine (ic.isClosedMap.isQuotientMap ic is).isOpen_preimage.1 ?_
-    convert isOpen_stabilizer_algEquiv M (ε z) using 1
-    exact Set.ext fun s => ⟨fun a => (hΦ s z).symm.trans (congrArg ε a), fun a => ε.injective ((hΦ s z).trans a)⟩
 end ProPGrothendieck.SurfaceActionWeightCriterion

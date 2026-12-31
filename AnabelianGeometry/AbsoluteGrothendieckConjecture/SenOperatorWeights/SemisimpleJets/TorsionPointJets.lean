@@ -42,11 +42,6 @@ theorem torsionJet_eq_zero_iff {x : Fin R → padicComplexPowerSeries p h} : tor
   · show _ * coeff rK.2.1 (x rK.1) = 0
     rw [hx rK.1 _ (Nat.lt_succ_iff.2 (mem_multiIndicesDegreeLe_iff.1 rK.2.2)), mul_zero]
 
-theorem torsionJet_surjective : Function.Surjective (torsionJet R ζ k) := fun y =>
-  ⟨fun r => (fun I => (∏ i, ζ i ^ I i) * extendByZeroMultiIndex y r I : padicComplexPowerSeries p h), funext fun rK => by
-    show _ * (_ * extendByZeroMultiIndex y rK.1 rK.2.1) = _
-    rw [inv_mul_cancel_left₀ (prod_torsionPoint_pow_ne_zero hζ _), extendByZeroMultiIndex, dif_pos rK.2.2]⟩
-
 theorem exists_mem_span_groupElements_sub_mem_orderGe (j : ℕ) (c : padicComplexPowerSeries p h) :
     ∃ d ∈ Submodule.span ℂ_[p] (Set.range fun a : Fin h → ℤ_[p] => iwasawaShiftRingHom hζ (th p a)), c - d ∈ seriesOrderGeIdeal₂ p h j := by
   set S := Submodule.span ℂ_[p] (Set.range fun a : Fin h → ℤ_[p] => iwasawaShiftRingHom hζ (th p a)) with hS
@@ -85,22 +80,6 @@ theorem translatedVector_add₂ (x y : Fin R → padicIntMvPowerSeries p h) : tr
   funext fun _ => map_add (iwasawaShiftRingHom hζ) _ _
 theorem translatedVector_smul₂ (f : padicIntMvPowerSeries p h) (x : Fin R → padicIntMvPowerSeries p h) : translatedVector₂ hζ (f • x) = iwasawaShiftRingHom hζ f • translatedVector₂ hζ x :=
   funext fun _ => map_mul (iwasawaShiftRingHom hζ) _ _
-
-theorem torsionJet_smul_mem_of_groupElements (G : Submodule ℂ_[p] (Fin R × multiIndexDegLe h k → ℂ_[p])) (x : Fin R → padicIntMvPowerSeries p h)
-    (hx : ∀ a : Fin h → ℤ_[p], torsionJet R ζ k (translatedVector₂ hζ (th p a • x)) ∈ G) (c : padicComplexPowerSeries p h) : torsionJet R ζ k (c • translatedVector₂ hζ x) ∈ G := by
-  obtain ⟨d, hd, hc⟩ := exists_mem_span_groupElements_sub_mem_orderGe hζ (k + 1) c
-  have h0 : torsionJet R ζ k ((c - d) • translatedVector₂ hζ x) = 0 := (torsionJet_eq_zero_iff hζ k).2 fun r => Ideal.mul_mem_right _ _ hc
-  rw [sub_smul, map_sub, sub_eq_zero] at h0
-  rw [h0]
-  clear h0 hc
-  induction hd using Submodule.span_induction with
-  | mem d hd =>
-    obtain ⟨a, rfl⟩ := hd
-    rw [← translatedVector_smul₂]
-    exact hx a
-  | zero => rw [zero_smul, map_zero]; exact zero_mem _
-  | add x y _ _ hx hy => rw [add_smul, map_add]; exact add_mem hx hy
-  | smul a x _ hx => rw [smul_assoc, map_smul]; exact G.smul_mem _ hx
 
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.Jet

@@ -1,7 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.GaussPointBase.Defs
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.GaussPointBase.ResidueField
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.HodgeTateLatticeBase.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.HodgeTateLatticeBase.Construction
 
 namespace AbsoluteGrothendieck.GaussPointSenTheory.G
 
@@ -29,9 +29,6 @@ theorem continuous_gaussPoint_io : Continuous P.PadicComplexEmbeddingPart.io := 
 
 theorem injective_gaussPoint_io : Function.Injective P.PadicComplexEmbeddingPart.io := (isometry_gaussPoint_io P).injective
 
-theorem iH_isom : Isometry P.Cl.iH :=
-  AddMonoidHomClass.isometry_of_norm P.Cl.iH P.Cl.iH_norm
-
 def gaussPointHomogeneousCoords : Fin (d + 1) → P.Cl.F.Cp := Fin.cons 1 fun i => P.Cl.iH (P.Ga.ta i)
 
 def embeddedPadicComplex : Subfield P.Cl.F.Cp := P.PadicComplexEmbeddingPart.io.fieldRange
@@ -48,10 +45,6 @@ theorem embeddedPadicComplex_closed : IsClosed (embeddedPadicComplex P : Set P.C
     ext x; simp [embeddedPadicComplex]
   rw [this]
   exact (isometry_gaussPoint_io P).isClosedEmbedding.isClosed_range
-
-theorem embeddedBaseField_le_C : embeddedBaseField P ≤ embeddedPadicComplex P := by
-  rintro x ⟨y, -, rfl⟩
-  exact ⟨y, rfl⟩
 
 theorem embeddedBaseField_eq (x : completedMaxUnramified p) : P.PadicComplexEmbeddingPart.io (x : ℂ_[p]) = P.Cl.iH (P.Ga.iK x) := P.PadicComplexEmbeddingPart.embeddingCompletedMaxUnramified x
 
@@ -200,60 +193,6 @@ theorem exists_approx_of_mem_topologicalClosure {T : Subfield P.Cl.F.Cp} {x : P.
     (ε : ℝ) (hε : 0 < ε) : ∃ z ∈ T, ‖x - z‖ < ε := by
   obtain ⟨z, hz, hxz⟩ := Metric.mem_closure_iff.1 hx ε hε
   exact ⟨z, hz, by rw [← dist_eq_norm]; exact hxz⟩
-
-def baseFieldEquivImage : completedMaxUnramified p ≃+* embeddedBaseField P :=
-  RingEquiv.ofBijective ((P.PadicComplexEmbeddingPart.io.comp (completedMaxUnramified p).subtype).codRestrict (embeddedBaseField P)
-    (fun k => Subfield.mem_map.2 ⟨k, k.2, rfl⟩))
-    ⟨fun a b h => Subtype.ext (injective_gaussPoint_io P (congrArg Subtype.val h)),
-     fun ⟨_, k, hk, rfl⟩ => ⟨⟨k, hk⟩, rfl⟩⟩
-
-theorem baseFieldEquivImage_apply (k : completedMaxUnramified p) : (baseFieldEquivImage P k : P.Cl.F.Cp) = P.PadicComplexEmbeddingPart.io k := rfl
-
-def imageToGaussFieldRange : embeddedBaseField P →+* P.Ga.iK.fieldRange :=
-  (P.Ga.iK.rangeRestrictFieldEquiv : completedMaxUnramified p →+* P.Ga.iK.fieldRange).comp
-    ((baseFieldEquivImage P).symm : embeddedBaseField P →+* completedMaxUnramified p)
-
-theorem imageToGaussFieldRange_spec (k : embeddedBaseField P) : P.Cl.iH (imageToGaussFieldRange P k) = k := by
-  obtain ⟨k0, rfl⟩ := (baseFieldEquivImage P).surjective k
-  simp only [imageToGaussFieldRange, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
-    RingEquiv.symm_apply_apply]
-  rw [baseFieldEquivImage_apply, P.PadicComplexEmbeddingPart.embeddingCompletedMaxUnramified]
-  rfl
-
-theorem imageToGaussFieldRange_inj : Function.Injective (imageToGaussFieldRange P) := fun a b h => by
-  rw [← imageToGaussFieldRange_spec P a, ← imageToGaussFieldRange_spec P b, h] |> fun h' => Subtype.ext h'
-
-theorem mem_embeddedBaseField_of_isAlgebraic (x : P.Cl.F.Cp) (hx : x ∈ P.Cl.iH.fieldRange)
-    (hal : IsAlgebraic (embeddedBaseField P) x) : x ∈ embeddedBaseField P := by
-  obtain ⟨h, rfl⟩ := hx
-  obtain ⟨q, hq0, hq⟩ := hal
-  have hh : IsAlgebraic P.Ga.iK.fieldRange h := by
-    refine ⟨q.map (imageToGaussFieldRange P), (Polynomial.map_ne_zero_iff (imageToGaussFieldRange_inj P)).2 hq0, ?_⟩
-    apply (iH_isom P).injective
-    rw [map_zero, Polynomial.aeval_def, Polynomial.hom_eval₂, Polynomial.eval₂_map]
-    rw [Polynomial.aeval_def] at hq
-    have : (P.Cl.iH.comp (algebraMap P.Ga.iK.fieldRange P.Ga.H)).comp (imageToGaussFieldRange P) =
-        algebraMap (embeddedBaseField P) P.Cl.F.Cp := by
-      ext k; exact imageToGaussFieldRange_spec P k
-    rw [this]
-    exact hq
-  obtain ⟨k, rfl⟩ := (RingHom.mem_fieldRange).1 (P.reg h hh)
-  rw [← P.PadicComplexEmbeddingPart.embeddingCompletedMaxUnramified]
-  exact ⟨k, k.2, rfl⟩
-
-theorem gaussPointClosedField_le_alg : gaussPointClosedField P ≤ (Subfield.closure ((P.Cl.iH.fieldRange : Set P.Cl.F.Cp) ∪
-    {w | IsAlgebraic (embeddedBaseField P) w})).topologicalClosure := by
-  refine gaussPointClosedField_le P _ (Subfield.isClosed_topologicalClosure _) ?_ ?_
-  · rintro x ⟨z, rfl⟩
-    refine mem_topologicalClosure_of_approx P fun ε hε => ?_
-    obtain ⟨y, hy, hzy⟩ := completedMaxUnramified_dense z ε hε
-    exact ⟨P.PadicComplexEmbeddingPart.io y, Subfield.subset_closure (Or.inr (isAlgebraic_embeddedBaseField_io P hy)),
-      by rw [← map_sub, P.PadicComplexEmbeddingPart.io_norm]; exact hzy⟩
-  · intro j
-    refine Subfield.le_topologicalClosure _ (Subfield.subset_closure (Or.inl ?_))
-    refine Fin.cases ?_ (fun i => ?_) j
-    · simp only [gaussPointHomogeneousCoords, Fin.cons_zero]; exact one_mem _
-    · simp only [gaussPointHomogeneousCoords, Fin.cons_succ]; exact ⟨_, rfl⟩
 
 theorem gaussPointClosedField_le_y : gaussPointClosedField P ≤ (Subfield.closure ((embeddedPadicComplex P : Set P.Cl.F.Cp) ∪
     Set.range (gaussAffineCoord P))).topologicalClosure := by
@@ -418,19 +357,6 @@ theorem norm_sum_mul_gaussPoint_eq_iSup (a : Fin (d + 1) → P.Cl.F.Cp) (ha : �
         MvPolynomial.coeff_C, hs]
       rw [if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, zero_add]
 
-def finiteExtTotallyRamified : Prop :=
-  ∀ E : IntermediateField (embeddedBaseField P) P.Cl.F.Cp, FiniteDimensional (embeddedBaseField P) E →
-    ∃ vp ∈ E, 0 < ‖vp‖ ∧ ‖vp‖ < 1 ∧
-      (∃ π ∈ embeddedBaseField P, ‖π‖ = ‖vp‖ ^ Module.finrank (embeddedBaseField P) E) ∧
-      (∀ x ∈ embeddedBaseField P, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖vp‖ ^ ((Module.finrank (embeddedBaseField P) E : ℤ) * k)) ∧
-      (∀ z ∈ E, ∃ a : Fin (Module.finrank (embeddedBaseField P) E) → P.Cl.F.Cp, (∀ i, a i ∈ embeddedBaseField P) ∧
-        z = ∑ i, a i * vp ^ (i : ℕ))
-
-def finiteGaloisGroupsFromGroup : Prop :=
-  ∀ (L : IntermediateField (embeddedBaseField P) P.Cl.F.Cp), FiniteDimensional (embeddedBaseField P) L →
-    IsGalois (embeddedBaseField P) L →
-    ∀ e : L ≃ₐ[embeddedBaseField P] L, ∃ σ : P.Cl.F.G, ∀ y : L, σ • (y : P.Cl.F.Cp) = (e y : P.Cl.F.Cp)
-
 end Lem6
 
 section Lem7
@@ -496,331 +422,17 @@ theorem galois_exists_smul_eq_algEquiv_gaussPointClosedField (L : IntermediateFi
     Subfield.topologicalClosure_minimal _ (fun y hy => hσM y hy) (closedFixedSubfield_closed P σ)
   exact this (gaussPointClosedField_le_M P hx)
 
-def embeddedResidueFieldAlgClosed : Prop :=
-  ∀ P0 : Polynomial (embeddedBaseField P), P0.Monic → 0 < P0.natDegree →
-    (∀ i, ‖(P0.coeff i : P.Cl.F.Cp)‖ ≤ 1) →
-    ∃ x ∈ embeddedBaseField P, ‖x‖ ≤ 1 ∧ ‖Polynomial.aeval x P0‖ < 1
-
 end Lem7
-
-section Mk
-
-variable {d e : ℕ} {act : padicInertiaSubgroup p →* (padicRationalSpace p (d + 1 + e) ≃ₗ[ℚ_[p]] padicRationalSpace p (d + 1 + e))}
-  {c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])} {up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])}
-
-
-def gaussBaseOfModel (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-    (hHT : isHodgeTateDatum p d e act c up) (N : ℕ) :
-    W4Base p P.Cl.F.Cp P.Cl.F.G where
-  norm_p := by
-    rw [← map_natCast P.PadicComplexEmbeddingPart.io p, P.PadicComplexEmbeddingPart.io_norm]
-    exact (rankOneBaseCp p).norm_p
-  isom := P.Cl.isom
-  G_compact := P.Cl.compact
-  orbit_cont := P.Cl.orbit_cont
-  ι := P.PadicComplexEmbeddingPart.io.comp (rankOneBaseCp p).ι
-  ι_cont := (continuous_gaussPoint_io P).comp (rankOneBaseCp p).ι_cont
-  C := embeddedPadicComplex P
-  C_closed := embeddedPadicComplex_closed P
-  C_stable := by
-    rintro σ x ⟨y, rfl⟩
-    rw [P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant]
-    exact ⟨_, rfl⟩
-  F' := gaussPointClosedField P
-  F'_closed := Subfield.isClosed_topologicalClosure _
-  C_le_F' := fun x hx => Subfield.le_topologicalClosure _ (Subfield.subset_closure (Or.inl hx))
-  F'_stable := fun σ x hx => gaussPointClosedField_le P ((gaussPointClosedField P).comap (MulSemiringAction.toRingHom _ _ σ))
-    ((Subfield.isClosed_topologicalClosure _).preimage (gaussModel_continuous_smul P σ))
-    (fun y hy => by
-      obtain ⟨z, rfl⟩ := hy
-      show σ • P.PadicComplexEmbeddingPart.io z ∈ gaussPointClosedField P
-      rw [P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant]
-      exact Subfield.le_topologicalClosure _ (Subfield.subset_closure (Or.inl ⟨_, rfl⟩)))
-    (fun j => by
-      show σ • gaussPointHomogeneousCoords P j ∈ gaussPointClosedField P
-      rw [gaussPointHomogeneousCoords_fix]
-      exact Subfield.le_topologicalClosure _ (Subfield.subset_closure (Or.inr ⟨j, rfl⟩))) hx
-  dense_alg := fun x ε hε => by
-    obtain ⟨y, hy, hxy⟩ := P.Cl.dense_alg x ε hε
-    exact ⟨y, isAlgebraic_subfield_mono (iH_le_F P) hy, hxy⟩
-  galois := fun L hL hG e => galois_exists_smul_eq_algEquiv_gaussPointClosedField P L hL hG e
-  chi := (inertiaCyclotomicChar p).comp P.PadicComplexEmbeddingPart.res
-  chi_cont := (inertiaCyclotomicChar_cont (p := p)).comp P.PadicComplexEmbeddingPart.res_cont
-  chi_cyc := fun n ζ hζ σ => by
-    have hpn : 0 < p ^ n := pow_pos (Fact.out : p.Prime).pos n
-    have hal : IsAlgebraic (embeddedPadicComplex P) ζ :=
-      ⟨Polynomial.X ^ (p ^ n) - 1, Polynomial.X_pow_sub_C_ne_zero hpn 1, by simp [hζ]⟩
-    obtain ⟨z, rfl⟩ := (RingHom.mem_fieldRange).1 (embeddedPadicComplex_alg P hal)
-    have hz : z ^ (p ^ n) = 1 := injective_gaussPoint_io P (by rw [map_pow, map_one, hζ])
-    rw [P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant, inertiaCyclotomicChar_cyc n z hz, map_pow]
-    rfl
-  chi_eq_one_of_fixes := fun σ hσ => inertiaCyclotomicChar_triv _ (res_smul_eq_of_fix_gaussPointClosedField P σ hσ)
-  h := d + 1 + e
-  act := act.comp P.PadicComplexEmbeddingPart.res
-  act_lat := fun σ => hHT.1 (P.PadicComplexEmbeddingPart.res σ)
-  act_cont := fun a => (hHT.2.1 a).comp P.PadicComplexEmbeddingPart.res_cont
-  act_eq_self_of_fixes := fun σ hσ a => by
-    have h1 : P.PadicComplexEmbeddingPart.res σ = 1 := AbsoluteGrothendieck.MultivariableSenOperator.Base.padicInertia_eq_one_of_smul_eq _ (res_smul_eq_of_fix_gaussPointClosedField P σ hσ)
-    show act (P.PadicComplexEmbeddingPart.res σ) a = a
-    rw [h1, map_one]
-    rfl
-  d := d
-  e := e
-  c := fun j => (P.PadicComplexEmbeddingPart.io : ℂ_[p] →+ P.Cl.F.Cp).comp (c j)
-  c_cont := fun j => (continuous_gaussPoint_io P).comp (hHT.2.2.1 j)
-  c_mem := fun j a => ⟨c j a, rfl⟩
-  c_inj := fun a ha => hHT.2.2.2.2.1 a fun j => injective_gaussPoint_io P (by simpa using ha j)
-  c_equiv := fun σ j a => by
-    show P.PadicComplexEmbeddingPart.io (c j (act (P.PadicComplexEmbeddingPart.res σ) a)) = P.PadicComplexEmbeddingPart.io ((rankOneBaseCp p).ι
-      ((inertiaCyclotomicChar p (P.PadicComplexEmbeddingPart.res σ) : ℤ_[p]ˣ) : ℤ_[p])) * σ • P.PadicComplexEmbeddingPart.io (c j a)
-    rw [hHT.2.2.2.2.2.1, map_mul, P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant]
-  up := fun l => (P.PadicComplexEmbeddingPart.io : ℂ_[p] →+ P.Cl.F.Cp).comp (up l)
-  up_cont := fun l => (continuous_gaussPoint_io P).comp (hHT.2.2.2.1 l)
-  up_mem := fun l a => ⟨up l a, rfl⟩
-  up_equiv := fun σ l a => by
-    show P.PadicComplexEmbeddingPart.io (up l (act (P.PadicComplexEmbeddingPart.res σ) a)) = σ • P.PadicComplexEmbeddingPart.io (up l a)
-    rw [hHT.2.2.2.2.2.2.1, P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant]
-  ta := gaussPointHomogeneousCoords P
-  K' := embeddedBaseField P
-  K'_closed := by
-    rw [embeddedBaseField, Subfield.coe_map]
-    exact (isometry_gaussPoint_io P).isClosedEmbedding.isClosedMap _ (completedMaxUnramified_closed p)
-  K'_le_C := embeddedBaseField_le_C P
-  K'_fix := by
-    rintro σ x ⟨k, hk, rfl⟩
-    show σ • P.PadicComplexEmbeddingPart.io k = P.PadicComplexEmbeddingPart.io k
-    rw [show P.PadicComplexEmbeddingPart.io k = P.Cl.iH (P.Ga.iK ⟨k, hk⟩) from P.PadicComplexEmbeddingPart.embeddingCompletedMaxUnramified ⟨k, hk⟩]
-    exact P.Cl.fixH σ _
-  K'_discrete := by
-    obtain ⟨π, hπ, h0, h1, h2⟩ := discrete_of (AbsoluteGrothendieck.PadicGaloisTowers.Top.unramifiedDiscreteProps_holds p).K0_discrete
-    refine ⟨P.PadicComplexEmbeddingPart.io π, ⟨π, hπ, rfl⟩, by rwa [P.PadicComplexEmbeddingPart.io_norm], by rwa [P.PadicComplexEmbeddingPart.io_norm], ?_⟩
-    rintro x ⟨k, hk, rfl⟩ hx
-    obtain ⟨n, hn⟩ := h2 k hk (fun h => hx (by simp [h]))
-    exact ⟨n, by rw [P.PadicComplexEmbeddingPart.io_norm, P.PadicComplexEmbeddingPart.io_norm, hn]⟩
-  vr := 1
-  vr' := fun _ => (p : P.Cl.F.Cp) ^ N
-  varrho_mem := one_mem _
-  vr'_mem := fun _ => pow_mem (natCast_mem _ p) N
-  baseElementNeZero := one_ne_zero
-  vr'_ne := fun _ => pow_ne_zero N (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)
-  K'_res := hR
-  KPrimeExtensionsTotallyRamified := hT
-  C_alg := fun y hy => embeddedPadicComplex_alg P (isAlgebraic_subfield_mono (embeddedBaseField_le_C P) hy)
-  C_dense := by
-    rintro x ⟨z, rfl⟩ ε hε
-    obtain ⟨y, hy, hzy⟩ := completedMaxUnramified_dense z ε hε
-    exact ⟨P.PadicComplexEmbeddingPart.io y, isAlgebraic_embeddedBaseField_io P hy, by rw [← map_sub, P.PadicComplexEmbeddingPart.io_norm]; exact hzy⟩
-  C_algClosed := fun Q hQ => IsAlgClosed.exists_root Q (by
-    intro h0; rw [Polynomial.degree_eq_natDegree (Polynomial.ne_zero_of_natDegree_gt hQ)] at h0
-    exact absurd h0 (by exact_mod_cast hQ.ne'))
-  h_eq := rfl
-  ht_indep := by
-    intro lc lu hc hu hl
-    choose l0 hl0 using fun j => (RingHom.mem_fieldRange).1 (hc j)
-    choose m0 hm0 using fun l => (RingHom.mem_fieldRange).1 (hu l)
-    have key : ∀ a, ∑ j, l0 j * c j a + ∑ l, m0 l * up l a = 0 := fun a => by
-      apply injective_gaussPoint_io P
-      rw [map_zero, map_add, map_sum, map_sum]
-      simp only [map_mul, hl0, hm0]
-      exact hl a
-    obtain ⟨h1, h2⟩ := hHT.2.2.2.2.2.2.2 l0 m0 key
-    exact ⟨funext fun j => by rw [← hl0 j, h1]; simp, funext fun l => by rw [← hm0 l, h2]; simp⟩
-  galK := hG
-  m2 := 0
-  y := gaussAffineCoord P
-  y_ne := fun i h => by
-    have := norm_gauss_ta_eq_one P i
-    rw [← P.Cl.iH_norm] at this
-    change P.Cl.iH (P.Ga.ta i) = 0 at h
-    rw [h, norm_zero] at this
-    exact zero_ne_one this
-  y_z := fun i => Subfield.subset_closure (Or.inr ⟨i.succ, by simp [gaussPointHomogeneousCoords, gaussAffineCoord]⟩)
-  pointCoordAlgebraic := fun j => by
-    refine Fin.cases ?_ (fun i => ?_) j
-    · simp only [gaussPointHomogeneousCoords, Fin.cons_zero]
-      exact isAlgebraic_one
-    · have hm : gaussPointHomogeneousCoords P i.succ ∈ Subfield.closure ((embeddedBaseField P : Set P.Cl.F.Cp) ∪
-          Set.range fun i : Fin d => gaussAffineCoord P (Fin.castAdd 0 i)) :=
-        Subfield.subset_closure (Or.inr ⟨i, by simp [gaussPointHomogeneousCoords, gaussAffineCoord]⟩)
-      exact isAlgebraic_algebraMap (⟨_, hm⟩ : Subfield.closure _)
-  y_gauss := fun i => i.elim0
-  y_indep := fun n hn _ => funext fun i => hn i (by
-    show ‖P.Cl.iH (P.Ga.ta i)‖ = 1
-    rw [P.Cl.iH_norm, norm_gauss_ta_eq_one])
-  y_monomial := fun Q hQ => by
-    simp only [gaussAffineCoord_norm, one_pow, Finset.prod_const_one, mul_one]
-    exact norm_eval_gaussAffineCoord_eq_iSup P Q fun I => embeddedBaseField_le_C P (hQ I)
-  y_monomialC := fun Q hQ => by
-    simp only [gaussAffineCoord_norm, one_pow, Finset.prod_const_one, mul_one]
-    exact norm_eval_gaussAffineCoord_eq_iSup P Q hQ
-  Ph0 := P.Cl.iH.fieldRange
-  Ph0_closed := by
-    have : (P.Cl.iH.fieldRange : Set P.Cl.F.Cp) = Set.range P.Cl.iH := by ext x; simp
-    rw [this]
-    exact (iH_isom P).isClosedEmbedding.isClosed_range
-  Ph0_gen := Subfield.closure_le.2 (Set.union_subset
-    (by rintro x ⟨k, hk, rfl⟩; exact ⟨P.Ga.iK ⟨k, hk⟩, (P.PadicComplexEmbeddingPart.embeddingCompletedMaxUnramified ⟨k, hk⟩).symm⟩)
-    (by rintro x ⟨i, rfl⟩; exact ⟨_, rfl⟩))
-  Ph0_dense := by
-    rintro x ⟨h, rfl⟩ ε hε
-    obtain ⟨Q1, Q2, hQ2, hQ⟩ := P.Ga.dense h ε hε
-    have hK : ∀ k : completedMaxUnramified p, P.PadicComplexEmbeddingPart.io (k : ℂ_[p]) ∈ Subfield.closure ((embeddedBaseField P : Set P.Cl.F.Cp) ∪
-        Set.range (gaussAffineCoord P)) := fun k => Subfield.subset_closure (Or.inl ⟨k, k.2, rfl⟩)
-    have hy : ∀ i, P.Cl.iH (P.Ga.ta i) ∈ Subfield.closure ((embeddedBaseField P : Set P.Cl.F.Cp) ∪
-        Set.range (gaussAffineCoord P)) := fun i => Subfield.subset_closure (Or.inr ⟨i, rfl⟩)
-    refine ⟨P.Cl.iH (MvPolynomial.eval₂ P.Ga.iK P.Ga.ta Q1 / MvPolynomial.eval₂ P.Ga.iK P.Ga.ta Q2),
-      ?_, ?_⟩
-    · rw [map_div₀]
-      exact div_mem (iH_eval_mem_subfield P _ hK hy Q1) (iH_eval_mem_subfield P _ hK hy Q2)
-    · rw [← map_sub, P.Cl.iH_norm]
-      exact hQ
-  H' := P.Cl.iH.fieldRange
-  Hgen := ∅
-  HgenIsAlgebraic := fun x hx => absurd hx (Finset.notMem_empty x)
-  H'_eq := by rw [Finset.coe_empty, Set.union_empty, Subfield.closure_eq]
-  H'_reg := fun x hx hal => mem_embeddedBaseField_of_isAlgebraic P x hx hal
-  H'_fix := by rintro σ x ⟨y, rfl⟩; exact P.Cl.fixH σ y
-  H'_le_F' := iH_le_F P
-  F'_dense := fun x hx ε hε => exists_approx_of_mem_topologicalClosure P (gaussPointClosedField_le_alg P hx) ε hε
-  F'_fin := ⟨{1}, fun x hx => by
-    rw [Finset.coe_singleton, Set.mem_singleton_iff] at hx; rw [hx]; exact one_mem _, fun x hx =>
-    ⟨fun _ => x, fun _ _ ε hε => exists_approx_of_mem_topologicalClosure P (gaussPointClosedField_le_y P hx) ε hε, by simp⟩⟩
-  pointCoordMem := fun j => by
-    refine Fin.cases ?_ (fun i => ?_) j
-    · simp only [gaussPointHomogeneousCoords, Fin.cons_zero]; exact one_mem _
-    · simp only [gaussPointHomogeneousCoords, Fin.cons_succ]; exact ⟨_, rfl⟩
-  auxiliary_zero_case := rfl
-  tau_linearIndependent := fun a ha h0 => by
-    have h1 := norm_sum_mul_gaussPoint_eq_iSup P a fun j => embeddedBaseField_le_C P (ha j)
-    rw [h0, norm_zero] at h1
-    funext j
-    have h2 : ‖a j‖ ≤ ⨆ j, ‖a j‖ := le_ciSup (Set.finite_range fun j => ‖a j‖).bddAbove j
-    rw [← h1] at h2
-    exact norm_le_zero_iff.1 h2
-
-end Mk
 
 section Over
 
 variable {d e : ℕ} {act : padicInertiaSubgroup p →* (padicRationalSpace p (d + 1 + e) ≃ₗ[ℚ_[p]] padicRationalSpace p (d + 1 + e))}
   {c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])} {up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])}
 
-def gaussBaseLiesOver (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P) (hHT : isHodgeTateDatum p d e act c up) (N : ℕ) :
-    baseLyingOverHodgeTateDatum d e act c up (gaussBaseOfModel P hT hG hR hHT N) where
-  io := P.PadicComplexEmbeddingPart.io
-  io_norm := P.PadicComplexEmbeddingPart.io_norm
-  memIffMemRangeEmbedding := fun y => RingHom.mem_fieldRange
-  res := P.PadicComplexEmbeddingPart.res
-  res_cont := P.PadicComplexEmbeddingPart.res_cont
-  res_onto := P.PadicComplexEmbeddingPart.res_onto
-  io_equiv := P.PadicComplexEmbeddingPart.padicComplexEmbeddingEquivariant
-  chi_eq := fun σ => rfl
-  ι_eq := fun a => rfl
-  hd := rfl
-  he := rfl
-  hh := rfl
-  act_eq := fun σ a => rfl
-  c_eq := fun j a => rfl
-  up_eq := fun l a => rfl
-  smul_parameter_eq := fun σ j => gaussPointHomogeneousCoords_fix P σ j
-  De_of := fun σ hσ => fix_gaussPointClosedField_of_fix_padicComplex P σ hσ
-
-theorem norm_gaussBaseOfModel_ta (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P) (hHT : isHodgeTateDatum p d e act c up) (N : ℕ)
-    (j : Fin (d + 1)) : ‖(gaussBaseOfModel P hT hG hR hHT N).ta j‖ = 1 := gaussPointHomogeneousCoords_norm P j
-
-theorem gaussBaseOfModel_taAreMonomialVariables (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P) (hHT : isHodgeTateDatum p d e act c up) (N : ℕ) :
-    (gaussBaseOfModel P hT hG hR hHT N).taAreMonomialVariables := fun i => by
-  show gaussAffineCoord P (Fin.castAdd 0 i) = gaussPointHomogeneousCoords P i.succ
-  simp only [gaussPointHomogeneousCoords, gaussAffineCoord]
-  rfl
-
-theorem norm_gaussBaseOfModel_be (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-    (hHT : isHodgeTateDatum p d e act c up) (N : ℕ)
-    (a : padicRationalSpace p (d + 1 + e)) : ‖(gaussBaseOfModel P hT hG hR hHT N).be a‖ = ⨆ j, ‖c j a‖ := by
-  have := norm_sum_mul_gaussPoint_eq_iSup P (fun j => P.PadicComplexEmbeddingPart.io (c j a)) fun j => ⟨c j a, rfl⟩
-  simp only [P.PadicComplexEmbeddingPart.io_norm] at this
-  exact this
-
 def coordinateNormBounds (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
     (up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])) : Prop :=
   ∃ m : ℝ, 0 < m ∧ ∃ M : ℝ, 0 ≤ M ∧
     ∀ a : padicRationalSpace p (d + 1 + e), m * ‖a‖ ≤ (⨆ j, ‖c j a‖) ∧ ∀ l, ‖up l a‖ ≤ M * ‖a‖
-
-theorem exists_gaussBase_dominated (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-    (hHT : isHodgeTateDatum p d e act c up) (hB : coordinateNormBounds c up) :
-    ∃ N : ℕ, (gaussBaseOfModel P hT hG hR hHT N).sDom := by
-  obtain ⟨m, hm, M, -, hb⟩ := hB
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (M / m) hp1
-  refine ⟨N, fun a l => ?_⟩
-  have hpos : (0 : ℝ) < (p : ℝ) ^ N := pow_pos (by linarith) N
-  have hnp : ‖(p : P.Cl.F.Cp)‖ = (p : ℝ)⁻¹ := (gaussBaseOfModel P hT hG hR hHT N).norm_p
-  have e1 : ‖(gaussBaseOfModel P hT hG hR hHT N).vr' l‖ = ((p : ℝ) ^ N)⁻¹ := by
-    change ‖(p : P.Cl.F.Cp) ^ N‖ = _
-    rw [norm_pow, hnp, inv_pow]
-  have e2 : ‖(gaussBaseOfModel P hT hG hR hHT N).up l a‖ = ‖up l a‖ := P.PadicComplexEmbeddingPart.io_norm _
-  have e3 : ‖(gaussBaseOfModel P hT hG hR hHT N).vr‖ = 1 := norm_one
-  rw [e1, e2, e3, one_mul, norm_gaussBaseOfModel_be P hT hG hR hHT N a, inv_mul_le_iff₀ hpos]
-  have h2 : M ≤ (p : ℝ) ^ N * m := by
-    rw [div_lt_iff₀ hm] at hN
-    linarith
-  calc ‖up l a‖ ≤ M * ‖a‖ := (hb a).2 l
-    _ ≤ ((p : ℝ) ^ N * m) * ‖a‖ := mul_le_mul_of_nonneg_right h2 (norm_nonneg a)
-    _ = (p : ℝ) ^ N * (m * ‖a‖) := mul_assoc _ _ _
-    _ ≤ (p : ℝ) ^ N * (⨆ j, ‖c j a‖) := mul_le_mul_of_nonneg_left ((hb a).1) hpos.le
-
-theorem gaussBaseOfModel_gnorm_eq (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-    (hHT : isHodgeTateDatum p d e act c up) (N : ℕ) (hN : (gaussBaseOfModel P hT hG hR hHT N).sDom)
-    (a : padicRationalSpace p (gaussBaseOfModel P hT hG hR hHT N).h) :
-    (gaussBaseOfModel P hT hG hR hHT N).gnorm a = ‖(gaussBaseOfModel P hT hG hR hHT N).be a‖ := by
-  have hvr : ‖(gaussBaseOfModel P hT hG hR hHT N).vr‖ = 1 := norm_one
-  have h0 : (gaussBaseOfModel P hT hG hR hHT N).rad 0 * ‖(gaussBaseOfModel P hT hG hR hHT N).lin a 0‖ =
-      ‖(gaussBaseOfModel P hT hG hR hHT N).be a‖ := by
-    simp only [W4Base.rad, W4Base.lin, Fin.cons_zero]
-    rw [hvr, one_mul]
-  have key : ∀ i, (gaussBaseOfModel P hT hG hR hHT N).rad i * ‖(gaussBaseOfModel P hT hG hR hHT N).lin a i‖ ≤
-      ‖(gaussBaseOfModel P hT hG hR hHT N).be a‖ := by
-    intro i
-    refine Fin.cases h0.le (fun l => ?_) i
-    simp only [W4Base.rad, W4Base.lin, Fin.cons_succ]
-    have := hN a l
-    rwa [hvr, one_mul] at this
-  unfold W4Base.gnorm
-  refine le_antisymm (ciSup_le key) ?_
-  rw [← h0]
-  exact le_ciSup (Set.finite_range fun i => (gaussBaseOfModel P hT hG hR hHT N).rad i *
-    ‖(gaussBaseOfModel P hT hG hR hHT N).lin a i‖).bddAbove 0
-
-theorem gaussBaseOfModel_W4Norm (P : gaussFieldModel p d) (hT : finiteExtTotallyRamified P) (hG : finiteGaloisGroupsFromGroup P) (hR : embeddedResidueFieldAlgClosed P)
-    (hHT : isHodgeTateDatum p d e act c up) (hB : coordinateNormBounds c up)
-    (hNo : SupAvoidsOmegaTimesPowersOfP p d e c) (N : ℕ) (hN : (gaussBaseOfModel P hT hG hR hHT N).sDom) :
-    W4Norm (gaussBaseOfModel P hT hG hR hHT N) where
-  pos := by
-    intro a ha h0
-    rw [gaussBaseOfModel_gnorm_eq P hT hG hR hHT N hN, norm_gaussBaseOfModel_be P hT hG hR hHT N a] at h0
-    refine ha (hHT.2.2.2.2.1 a fun j => norm_le_zero_iff.1 ?_)
-    have h3 : ‖c j a‖ ≤ ⨆ j, ‖c j a‖ := le_ciSup (Set.finite_range fun j => ‖c j a‖).bddAbove j
-    rw [h0] at h3
-    exact h3
-  ne_expConvergenceRadius := by
-    intro a h
-    rw [gaussBaseOfModel_gnorm_eq P hT hG hR hHT N hN, norm_gaussBaseOfModel_be P hT hG hR hHT N a] at h
-    exact hNo a 0 (by rw [zpow_zero, mul_one]; exact h)
-  T_sub := by
-    obtain ⟨m, hm, M, -, hb⟩ := hB
-    have hp1 : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
-    obtain ⟨n0, hn0⟩ := pow_unbounded_of_one_lt (1 / m) hp1
-    refine ⟨n0, fun a ha => ?_⟩
-    have ha' : (⨆ j, ‖c j a‖) < expConvergenceRadius p := by
-      have h1 : (gaussBaseOfModel P hT hG hR hHT N).gnorm a < expConvergenceRadius p := ha
-      rwa [gaussBaseOfModel_gnorm_eq P hT hG hR hHT N hN, norm_gaussBaseOfModel_be P hT hG hR hHT N a] at h1
-    have h1 : m * ‖a‖ < 1 := ((hb a).1).trans_lt (ha'.trans_le AbsoluteGrothendieck.LeafBundles.LeafBundleExample.expConvergenceRadius_le_one₂)
-    have h2 : ‖a‖ < 1 / m := by
-      rw [lt_div_iff₀ hm]
-      linarith
-    show ∀ i, ‖a i‖ ≤ (p : ℝ) ^ n0
-    intro i
-    exact (norm_le_pi_norm a i).trans (h2.trans hn0).le
 
 end Over
 

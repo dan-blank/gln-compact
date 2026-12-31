@@ -88,16 +88,10 @@ variable {CC : Type} [NontriviallyNormedField CC] [IsUltrametricDist CC] {m : �
 def faceConvergentSubring (S : Fin (m + 1) → Prop) (ρ : Fin (m + 1) → ℝ) : Subring (PS m CC) :=
   (MvPowerSeries.IsRestricted.subring ρ).comap (kill S)
 
-theorem mem_cvS_iff {S : Fin (m + 1) → Prop} {ρ : Fin (m + 1) → ℝ} {f : PS m CC} :
-    f ∈ faceConvergentSubring S ρ ↔ Cv S ρ f := Iff.rfl
-
 theorem Cv_C₂ (S : Fin (m + 1) → Prop) (ρ : Fin (m + 1) → ℝ) (c : CC) : Cv S ρ (MvPowerSeries.C c : PS m CC) := by
   unfold Cv
   rw [kill_C₂]
   exact MvPowerSeries.isRestricted_C ρ c
-
-theorem Cv_coe_mvPolynomial (S : Fin (m + 1) → Prop) (ρ : Fin (m + 1) → ℝ) (P : MvPolynomial (Fin (m + 1)) CC) :
-    Cv S ρ (P : PS m CC) := Cv_of_isRestricted S (isRestricted_coe_mvPolynomial ρ P)
 
 theorem Cv_add₂ {S : Fin (m + 1) → Prop} {ρ : Fin (m + 1) → ℝ} {f g : PS m CC} (hf : Cv S ρ f) (hg : Cv S ρ g) :
     Cv S ρ (f + g) := (faceConvergentSubring S ρ).add_mem hf hg
@@ -139,8 +133,6 @@ theorem gaussPoint_ev_zero : x.ev 0 = 0 := by
   simp only [map_zero] at h
   exact h
 
-theorem gaussPoint_ev_ik_C (c : CC) : x.ev (ik (MvPowerSeries.C c)) = algebraMap CC Ψ c := x.ev_C c
-
 def gaussPointEvalHom : x.L →+* Ψ where
   toFun y := x.ev y
   map_one' := x.gaussPoint_ev_one
@@ -164,16 +156,6 @@ theorem gaussPoint_ev_sum {ι : Type} (s : Finset ι) (g : ι → LeafSeriesFrac
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
       x.ev_add _ (h a (by simp)) _ (x.L.sum_mem fun i hi => h i (by simp [hi])),
-      ih fun i hi => h i (by simp [hi])]
-
-theorem gaussPoint_ev_prod {ι : Type} (s : Finset ι) (g : ι → LeafSeriesFractionField m CC) (h : ∀ i ∈ s, g i ∈ x.L) :
-    x.ev (∏ i ∈ s, g i) = ∏ i ∈ s, x.ev (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using x.gaussPoint_ev_one
-  | @insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha,
-      x.ev_mul _ (h a (by simp)) _ (x.L.prod_mem fun i hi => h i (by simp [hi])),
       ih fun i hi => h i (by simp [hi])]
 
 theorem gaussPoint_ev_pow {y : LeafSeriesFractionField m CC} (hy : y ∈ x.L) (n : ℕ) : x.ev (y ^ n) = x.ev y ^ n := by

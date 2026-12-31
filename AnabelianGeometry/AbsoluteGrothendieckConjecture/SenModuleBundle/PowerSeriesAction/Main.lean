@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenModuleBundle.PowerSeriesAction.Continuity
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenModuleBundle.PowerSeriesAction.Statement
 
 namespace AbsoluteGrothendieck.SenModuleBundle.PowerSeriesAction
 
@@ -170,8 +169,6 @@ theorem isGaussBoundedSeriesAction_holds : AbsoluteGrothendieck.SenModuleBundle.
    fun _ hr σ _ hf => AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.act_tate_le Y σ (AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.pos_and_lt_one_of_mem_admissibleNormRadii hr).1
      (AbsoluteGrothendieck.PadicPeriodAnalysis.LeafBundleTheorem.pos_and_lt_one_of_mem_admissibleNormRadii hr).2 hf,
    fun _ hr _ hf ε hε => actionContinuousAtOne_of_mem Y hr hf ε hε⟩
-
-theorem seriesActionProperties_holds : seriesActionProperties Y := isGaussBoundedSeriesAction_holds Y
 
 end
 

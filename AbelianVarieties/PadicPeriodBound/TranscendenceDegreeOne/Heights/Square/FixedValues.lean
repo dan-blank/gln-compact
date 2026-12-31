@@ -191,8 +191,6 @@ theorem NodeClassWithJet.JetGridPresentation.as_iso : Iso r.as := ((moduleSystem
 def NodeClassWithJet.JetGridPresentation.mo (x : Src) (t : Mat (fun _ => K) (JetIndexSet (one c.b) r.o) (JetIndexSet (one c.b) r.o)) : c.S.X r.I → c.S.X r.I :=
   blockRenameThenAct c.S (ι := c.F₁) (ν := c.Gx.mul r.o.ix) (μ := r.a.ix) t fun j a => N.add (r.R x fun _ u => a u) j
 theorem NodeClassWithJet.JetGridPresentation.mv_iff {u : X₁ e} {η} : r.ShiftMovesValuesAtMost N x u η ↔ ∃ t z, s.IsSheetwiseShift r.o x (M := one c.b) 1 t ∧ c.bk.Val r.Ψ u z ∧ dist (r.mo N x t z) z ≤ η := Iff.rfl
-theorem NodeClassWithJet.JetGridPresentation.pieces_blockMove {t} (i : s.IsSheetwiseShift r.o x 1 t) {z y} (p : c.S.IsDirectSumOfPieces (r.as z) y) :
-    c.S.IsDirectSumOfPieces (r.as (r.mo N x t z)) fun q => c.S.op t (c.S.ren (N.add (r.R x fun j u => q j u)) (y q)) := pieces_blockRenameThenAct i.qi _ p
 theorem NodeClassWithJet.JetGridPresentation.move_eq_self_iff {t} (i : s.IsSheetwiseShift r.o x 1 t) {z y} (p : c.S.IsDirectSumOfPieces (r.as z) y) :
     r.mo N x t z = z ↔ ∀ᶠ q in JetModuleSystems.most r.a.ix, c.S.op t (c.S.ren (N.add (r.R x fun j u => q j u)) (y q)) = y q := blockRenameThenAct_eq_self_iff i.qi _ p
 theorem NodeClassWithJet.JetGridPresentation.pc {y : X₁ e} {z} (v : c.bk.Val r.Ψ y z) : ∃ u, c.S.IsDirectSumOfPieces (r.as z) u ∧ ∀ᶠ q in JetModuleSystems.most r.a.ix, c.bk.Val (r.φ q) y (u q) :=

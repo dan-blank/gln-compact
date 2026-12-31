@@ -6,7 +6,6 @@ open Matrix MvPowerSeries
 section
 variable {R ι n : Type} [CommRing R] [Fintype n]
 def IsPrimitiveVector₂ (δ : ι → R) : Prop := ∀ q, (∀ s, q ∣ δ s) → IsUnit q
-def IsPluckerVectorUpToFactor {a : ℕ} (e : Fin a → ι → R) (δ : (Fin a → ι) → R) : Prop := ∃ f ≠ 0, ∀ s, f * δ s = (of fun i j => e i (s j)).det
 def wg (ρ w : n → R) (i : n × n) : R := ρ i.1 * w i.2 - w i.1 * ρ i.2
 def en (ρ d : n → R) (b : Matrix n n R) (i : (n × n) × n × n) : R := wg ρ (fun l => wg d (b l) i.2) i.1
 def PreservesLinesSemilinearly (ρ d : n → R) (σ : R → R) (b : Matrix n n R) (u u' : R) : Prop := b *ᵥ (σ ∘ ρ) = u • ρ ∧ d ᵥ* b = u' • σ ∘ d

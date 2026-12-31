@@ -222,14 +222,6 @@ theorem D'0_ne (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) : ∃ k, D' 
     Finset.sum_ite_eq', Finset.mem_univ, if_true] at e
   exact h.2.2.2.1 y 0 e
 
-theorem weight_mul_coord_eq_div_mul_deriv (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) (k : Fin (d + 1))
-    (hk : D' 0 (u y k) ≠ 0) (i : Fin (d + 1)) :
-    M y * u y i = M y / D' 0 (u y k) * D' i (u y k) := by
-  have e := h.2.2.2.2.2.2.2.1 y i k 0
-  rw [h.2.2.1 y, mul_one] at e
-  rw [e]
-  field_simp
-
 theorem hyperplaneDerivation_h (h : isHyperplaneMomentData K d HH D' u M x) (y : Y) (k : Fin (d + 1))
     (hk : D' 0 (u y k) ≠ 0) (l : Fin d) : hyperplaneDerivation D' (u y) l (M y / D' 0 (u y k)) = 0 := by
   have hd : ∀ i, D' i (u y k) = D' 0 (u y k) * u y i := fun i => by

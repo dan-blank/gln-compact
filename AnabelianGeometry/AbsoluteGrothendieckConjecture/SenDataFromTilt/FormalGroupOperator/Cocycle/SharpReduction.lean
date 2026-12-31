@@ -58,55 +58,6 @@ theorem norm_iota_sub_toZMod_val_le (x : ℤ_[p]) :
   have := (PadicInt.norm_le_pow_iff_norm_lt_pow_add_one _ (-1)).2 (by simpa using hlt)
   simpa using this
 
-theorem norm_untiltCocycle_sub_sharp_le {Cb : Type} [NontriviallyNormedField Cb] [IsUltrametricDist Cb]
-    [CompleteSpace Cb] [CharP Cb p] [PerfectRing Cb p] [MulSemiringAction (baseGaloisGroup p) Cb]
-    (TD : CyclotomicTiltData p Cb) (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntSeries p)) (vb : Cb)
-    (h0 : 0 < ‖vb‖) (h1 : ‖vb‖ < 1) (n : ℕ) (σ : baseGaloisGroup p) (a b : Fin R × ℕ) :
-    ‖untiltCocycle p TD U vb n σ a b -
-      TD.sharp ((iterateFrobeniusEquiv Cb p (n + 2)).symm (tiltCocycle p U vb σ a b))‖ ≤
-        (p : ℝ)⁻¹ := by
-  have hp : (0 : ℝ) ≤ (p : ℝ)⁻¹ := by positivity
-  obtain ⟨hc0, hc1⟩ := sharpRadiusElement_norm_pos_and_lt_one TD vb n h0 h1
-  set e := iterateFrobeniusEquiv Cb p (n + 2) with he
-  set y := e.symm vb with hy
-  have hcn : sharpRadiusElement p TD vb n = TD.sharp y := rfl
-  have hy0 : y ≠ 0 := by
-    intro h; rw [hcn, h, tilt_sharp_zero, norm_zero] at hc0; exact lt_irrefl _ hc0
-  have hsy0 : σ • y ≠ 0 := fun h => hy0 (by simpa using congrArg (σ⁻¹ • ·) h)
-  rw [untiltCocycle_eq_cocycleActionMatrix, tiltCocycle_eq_cocycleActionMatrix, cocycleActionMatrix_apply, cocycleActionMatrix_apply]
-  set A := cocycleMatrixPadicCoeff U σ a.1 b.1 a.2 b.2 with hA
-  rw [padicIntReduction_eq_toZMod_val]
-  set m := (PadicInt.toZMod A).val with hm
-  have hE : e.symm (vb ^ a.2 * ((σ • vb) ^ b.2)⁻¹ * (m : Cb)) =
-      y ^ a.2 * ((σ • y) ^ b.2)⁻¹ * (m : Cb) := by
-    rw [map_mul, map_mul, map_pow, map_inv₀, map_pow, iterateFrobeniusEquiv_symm_smul, map_natCast]
-  rw [hE, map_mul, map_mul, map_pow, tilt_sharp_inv TD (pow_ne_zero _ hsy0), map_pow,
-    TD.sharp_equiv, ← hcn]
-  have hsc : ‖σ • sharpRadiusElement p TD vb n‖ = ‖sharpRadiusElement p TD vb n‖ := norm_smul_sharpRadiusElement TD vb n σ
-  rcases lt_or_ge a.2 b.2 with hlt | hge
-  · have hA0 : A = 0 := cocycleMatrixPadicCoeff_lt U σ a.1 b.1 hlt
-    have hm0 : m = 0 := by rw [hm, hA0, map_zero, ZMod.val_zero]
-    rw [hA0, hm0, map_zero, Nat.cast_zero, tilt_sharp_zero, mul_zero, mul_zero, sub_zero,
-      norm_zero]
-    exact hp
-  · have e1 : sharpRadiusElement p TD vb n ^ a.2 * ((σ • sharpRadiusElement p TD vb n) ^ b.2)⁻¹ * (rankOneBaseCp p).ι A -
-        sharpRadiusElement p TD vb n ^ a.2 * ((σ • sharpRadiusElement p TD vb n) ^ b.2)⁻¹ * TD.sharp (m : Cb) =
-        sharpRadiusElement p TD vb n ^ a.2 * ((σ • sharpRadiusElement p TD vb n) ^ b.2)⁻¹ *
-          ((rankOneBaseCp p).ι A - TD.sharp (m : Cb)) := by ring
-    refine (le_of_eq (congrArg (fun x => ‖x‖) e1)).trans ?_
-    rw [norm_mul, norm_mul, norm_inv, norm_pow, norm_pow, hsc]
-    have hk : ‖sharpRadiusElement p TD vb n‖ ^ a.2 * (‖sharpRadiusElement p TD vb n‖ ^ b.2)⁻¹ ≤ 1 := by
-      rw [← pow_sub₀ _ hc0.ne' hge]
-      exact pow_le_one₀ (norm_nonneg _) hc1.le
-    have hd : ‖(rankOneBaseCp p).ι A - TD.sharp (m : Cb)‖ ≤ (p : ℝ)⁻¹ := by
-      have e2 : (rankOneBaseCp p).ι A - TD.sharp (m : Cb) =
-          ((rankOneBaseCp p).ι A - (m : ℂ_[p])) + -(TD.sharp (m : Cb) - (m : ℂ_[p])) := by ring
-      rw [e2]
-      refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (norm_iota_sub_toZMod_val_le A) ?_)
-      rw [norm_neg]; exact norm_sharp_natCast_sub_le TD m
-    calc _ ≤ 1 * (p : ℝ)⁻¹ := mul_le_mul hk hd (norm_nonneg _) zero_le_one
-      _ = (p : ℝ)⁻¹ := one_mul _
-
 end
 
 end AbsoluteGrothendieck.SenDataFromTilt.FormalGroupOperator

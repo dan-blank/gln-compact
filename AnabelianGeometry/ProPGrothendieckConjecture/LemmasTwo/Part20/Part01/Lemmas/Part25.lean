@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Reduction.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Reduction.Part07
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.FiniteOrbits.PrimitiveKillsPairing
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part02.Lemmas.Part39
 

@@ -55,11 +55,7 @@ def CupProductAlgebra : Prop := ∀ (A n : Type) [CommRing A] [Fintype n] [Decid
   ∀ (G : Type) [Group G] (a b : Fin g → G) (r : G →* Matrix n n A) (D D' : G → Matrix n n A), rel a b = 1 → (∀ x y, D (x * y) = D x * r y + r x * D y) →
     (∀ x y, D' (x * y) = D' x * r y + r x * D' y) → IsTrivialActionTwoCocycle (fun x y => (D x * D' y * r (x * y)⁻¹).trace) ∧
     cup (r ∘ Sum.elim a b) (D ∘ Sum.elim a b) (D' ∘ Sum.elim a b) = cv (fun x y => (D x * D' y * r (x * y)⁻¹).trace) a b
-def SecondCohomologyAction : Prop := ForAllFrattiniTrivialActions fun p _ X => ∀ c : X.Q → X.Q → ℂ_[p], Continuous c.uncurry → IsTrivialActionTwoCocycle c → ∀ e, cv c (X.κ e ∘ X.a) (X.κ e ∘ X.b) = zC p (X.χ e) * cv c X.a X.b
 def GoodnessMinorCriterion : Prop := ForAllIntegralFamilies fun _ _ _ _ _ _ _ ρ => ∀ i, (Gd ρ i → HasTwoMinors True ρ i) ∧ (HasTwoMinors False ρ i → Gd ρ i)
-def OperatorOnTwoVariableFunctions : Prop := ForAllFrattiniTrivialActions fun _ _ X => ∀ w ν T (O : Subgroup X.Q) c (κ : Type) [Fintype κ] (u v : κ → X.F), IsNaturalTensorDerivation X.χ w ν → IsInducedOperator ν T → IsOpen (O : Set X.Q) → (∀ k, IsKilledByAugmentationPower O c (u k) ∧ IsKilledByAugmentationPower O c (v k)) →
-  (∀ f, IsKilledByAugmentationPower O c f → (∀ x y, f (x * y) = ∑ k, u k x * v k y) → ∀ x y, T f (x * y) = ∑ k, (T (u k) x * v k y + u k x * T (v k) y)) ∧
-  (w = 0 → IsTrivialActionTwoCocycle (fun x y => ∑ k, u k x * v k y) → cv (fun x y => ∑ k, (T (u k) x * v k y + u k x * T (v k) y)) X.a X.b = 0)
 def LevelCommutatorInner : Prop := ForAllFrattiniTrivialActions fun p _ X => ∀ ν T (O : Subgroup X.Q) c (w : GeometricWordSpace X), IsNaturalTensorDerivation X.χ 0 ν → CommutesWithGeometricPart ν → IsInducedOperator ν T → IsOpen (O : Set X.Q) →
   ∃ x : X.Q →₀ ℂ_[p], ∀ f, IsKilledByAugmentationPower O c f → ∀ y, ev w (T f) y - T (ev w f) y = x.sum fun q r => r * (f (q * y) - f (y * q))
 def StableLevelsAndProductFunctions : Prop := ForAllFrattiniTrivialActions fun _ _ X => ∀ O : Subgroup X.Q, IsOpen (O : Set X.Q) → ∃ N ≤ O, IsOpen (N : Set X.Q) ∧ N.Normal ∧ (∀ e, ∀ q ∈ N, X.κ e q ∈ N) ∧ (O = ⊤ → N = ⊤) ∧

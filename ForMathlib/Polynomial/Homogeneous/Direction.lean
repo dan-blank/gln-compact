@@ -13,31 +13,11 @@ namespace MvPolynomial
 
 variable {R K A ι : Type*} [CommRing R] [Field K] [CommRing A] [Algebra R A] [Algebra K A]
 
-theorem exists_totalDegree_le_and_eq_mul_of_dvd [IsDomain R] {G H : MvPolynomial ι R} {j : ℕ}
-    (dvd : G ∣ H) (degree_le : H.totalDegree ≤ j + G.totalDegree) :
-    ∃ Q : MvPolynomial ι R, Q.totalDegree ≤ j ∧ H = G * Q := by
-  obtain rfl | ne := eq_or_ne H 0
-  · exact ⟨0, by simp⟩
-  obtain ⟨Q, rfl⟩ := dvd
-  rw [totalDegree_mul_of_isDomain (left_ne_zero_of_mul ne) (right_ne_zero_of_mul ne)] at degree_le
-  exact ⟨Q, by omega, rfl⟩
-
-theorem exists_eq_smul_of_dvd_of_totalDegree_le [IsDomain R] {G H : MvPolynomial ι R} (dvd : G ∣ H)
-    (degree_le : H.totalDegree ≤ G.totalDegree) : ∃ c : R, H = c • G := by
-  obtain ⟨Q, constant : Q.totalDegree ≤ 0, rfl⟩ :=
-    exists_totalDegree_le_and_eq_mul_of_dvd dvd (degree_le.trans le_add_self)
-  exact ⟨_, by rw [totalDegree_eq_zero_iff_eq_C.1 (Nat.le_zero.1 constant), mul_comm, C_mul']⟩
-
 theorem homogeneousComponent_totalDegree_ne_zero {P : MvPolynomial ι R} (hP : P ≠ 0) :
     homogeneousComponent P.totalDegree P ≠ 0 := by
   obtain ⟨m, hm, top⟩ : ∃ m ∈ P.support, P.totalDegree = m.degree :=
     Finset.exists_mem_eq_sup _ (support_nonempty.mpr hP) _
   exact ne_zero_iff.mpr ⟨m, by simpa [coeff_homogeneousComponent, top] using hm⟩
-
-omit [Algebra R A] in
-theorem map_homogeneousComponent (φ : R →+* A) (d : ℕ) (P : MvPolynomial ι R) :
-    (homogeneousComponent d P).map φ = homogeneousComponent d (P.map φ) := by
-  simp [MvPolynomial.ext_iff, coeff_map, coeff_homogeneousComponent, apply_ite φ]
 
 noncomputable def onLine (y : ι → A) (v : ι → R) : MvPolynomial ι R →ₐ[R] Polynomial A :=
   aeval fun i ↦ .C (y i) + v i • .X
@@ -46,11 +26,6 @@ noncomputable def onLine (y : ι → A) (v : ι → R) : MvPolynomial ι R →�
 theorem onLine_X (y : ι → A) (v : ι → R) (i : ι) :
     onLine y v (X i) = .C (y i) + v i • .X :=
   aeval_X _ _
-
-theorem eval_onLine (y v : ι → R) (P : MvPolynomial ι R) (t : R) :
-    (onLine y v P).eval t = eval (y + t • v) P := by
-  rw [onLine, ← Polynomial.coe_aeval_eq_eval, comp_aeval_apply]
-  simp [Pi.add_def, mul_comm t]
 
 theorem natDegree_onLine_le (y : ι → A) (v : ι → R) (P : MvPolynomial ι R) :
     (onLine y v P).natDegree ≤ P.totalDegree := by
@@ -130,13 +105,5 @@ theorem isIntegral_of_sub_smul_mem [Nontrivial A] {P : MvPolynomial ι R} {v : �
     ⟨_, (isMonicOfDegree_smul_onLine y unit.val_inv_mul).monic,
       by simp [← Polynomial.aeval_def, AlgHom.map_smul_of_tower, value]⟩
   simpa [y] using (isIntegral_algebraMap (x := y j) (A := A)).add (integral.smul (v j))
-
-theorem IsHomogeneous.isIntegral_of_eval_ne_zero [Nontrivial A] {P : MvPolynomial (Option ι) K} {d}
-    (hP : P.IsHomogeneous d) (ne : eval (·.elim 1 0) P ≠ 0) {x : Option ι → A}
-    (root : P.aeval x = 0) {B : Subalgebra K A} (mem : ∀ i, x (some i) ∈ B) :
-    IsIntegral B (x none) := by
-  have top : IsUnit (eval (·.elim 1 0) (homogeneousComponent P.totalDegree P)) := by
-    rwa [hP.totalDegree (ne_zero_of_map ne), homogeneousComponent_eq_self hP, isUnit_iff_ne_zero]
-  exact isIntegral_of_sub_smul_mem (l := none) top root (by simpa [Option.forall]) none
 
 end MvPolynomial

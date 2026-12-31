@@ -72,22 +72,4 @@ theorem col_adj (V : Matrix (Fin R) (Fin R) A) (k : Fin R) (u : Fin R → A) :
   rw [← cramer_apply, cramer_eq_adjugate_mulVec]
   rfl
 
-theorem det_mem_subring (S : Subring A) (V : Matrix (Fin R) (Fin R) A) (h : ∀ i j, V i j ∈ S) :
-    V.det ∈ S := by
-  rw [det_apply]
-  exact sum_mem fun π _ => by
-    rw [Units.smul_def]
-    exact zsmul_mem (prod_mem fun i _ => h _ _) _
-
-theorem adjugate_mem_subring (S : Subring A) (V : Matrix (Fin R) (Fin R) A) (h : ∀ i j, V i j ∈ S)
-    (i j : Fin R) : V.adjugate i j ∈ S := by
-  rw [adjugate_apply]
-  refine det_mem_subring S _ fun a b => ?_
-  rw [updateRow_apply]
-  split_ifs
-  · rw [Pi.single_apply]
-    split_ifs
-    exacts [S.one_mem, S.zero_mem]
-  · exact h a b
-
 end AbsoluteGrothendieck.SenSplittingMarkedGroup.SenDeterminant

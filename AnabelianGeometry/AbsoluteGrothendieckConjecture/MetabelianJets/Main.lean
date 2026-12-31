@@ -10,6 +10,4 @@ theorem noNegativeWeightWithLift_holds : NoNegativeWeightWithLift p :=
     (AbsoluteGrothendieck.LeafAlmostInvariantDescent.thickLeafTheorem_holds p) (AbsoluteGrothendieck.DiscClassDeformation.classesOnLine_holds p) (AbsoluteGrothendieck.DiscClassDeformation.eigenbasisBaseChange_holds₂ p) (AbsoluteGrothendieck.DiscClassDeformation.discClass_deformation_holds p) (T0.t0_Blk p)
 
 theorem noNegativeWeightOfEigenbases_holds : AuxiliaryGroupStatement p := (OpenSubgroupModule.LocalDataAssembly₂.reductionToTorsionEigenbases_holds p (OpenSubgroupModule.hasEigenbases_of_jetsHodgeTate p) (noNegativeWeightWithLift_holds p)).2.2
-theorem noNegativeWeightOfMetabelianJets_holds : NoNegativeWeightOfMetabelianJets p := (OpenSubgroupModule.LocalDataAssembly₂.reductionToTorsionEigenbases_holds p (OpenSubgroupModule.hasEigenbases_of_jetsHodgeTate p) (noNegativeWeightWithLift_holds p)).2.1
-
 end AbsoluteGrothendieck.TM

@@ -10,7 +10,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity.Surf
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity.SurfaceGroupLift.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity.SectionConsequences.Section
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity.SectionConsequences.Independence
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.InertiaProjectivity.SectionConsequences.ClosedCase
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceWeights.Main
 
 namespace AbsoluteGrothendieck.InertiaProjectiveLifting
 variable (p : ℕ) [Fact p.Prime]

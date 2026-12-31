@@ -95,8 +95,5 @@ theorem gt_haar (hLef : LefschetzTraceEqTwo p) : existsHaarDistribution p := by
     have hpw : (ψ ^ b) 1 = ψ 1 ^ b := rfl
     rw [hψ' 1, map_one, hpw, hψ.2.1, one_pow]
 
-theorem galois_senOperatorTraceEqOne_of_lefschetzTraceEqTwo (hLef : LefschetzTraceEqTwo p) (hBT : firstMomentSubHaarOrderOne p) : GaloisSenOperatorTraceEqOne p :=
-  galois_senOperatorTraceEqOne_of_firstMomentSubHaarOrderOne p (gt_haar p hLef) hBT
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.SenOperatorTrace

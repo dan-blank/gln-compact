@@ -1,4 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part24.FrobeniusConjugationGalois
+import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part24.FrobeniusConjugationImage
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.CenterOfPlace
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.IrreducibleLayer.DiscLocalRing
 
 noncomputable section
 namespace ProPGrothendieck.MonodromyTensorLemmas.E

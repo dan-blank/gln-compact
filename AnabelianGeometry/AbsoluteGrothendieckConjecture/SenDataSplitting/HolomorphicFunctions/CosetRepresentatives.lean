@@ -25,9 +25,6 @@ def fn_T (hβ : ∀ a, β a = ∑ i, io (GaussFieldAbelConverse.zc p (a i)) * β
     show r * ‖β (-a)‖ < expConvergenceRadius p
     rw [(AbsoluteGrothendieck.W71.Ch.pointMap_padicInt_linear hβ).2.2.1, norm_neg]; exact ha
 
-theorem fn_mem_T (hβ : ∀ a, β a = ∑ i, io (GaussFieldAbelConverse.zc p (a i)) * β (Pi.single i 1)) {r : ℝ} (hr : 0 ≤ r)
-    (a : Fin h → ℤ_[p]) : a ∈ fn_T hβ r hr ↔ r * ‖β a‖ < expConvergenceRadius p := Iff.rfl
-
 theorem fn_Xi (hio : ∀ a, ‖io a‖ = ‖a‖) (hβ : ∀ a, β a = ∑ i, io (GaussFieldAbelConverse.zc p (a i)) * β (Pi.single i 1))
     {r : ℝ} (hr : 0 < r) : ∃ Ξ : Finset (Fin h → ℤ_[p]), 0 ∈ Ξ ∧
       ∀ a, ∃! ξ, ξ ∈ Ξ ∧ r * ‖β (a - ξ)‖ < expConvergenceRadius p := by

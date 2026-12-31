@@ -35,12 +35,6 @@ theorem tower_isAlgebraic_adjoin_transcendental {x : T.KK} (t : Transcendental k
 theorem exists_valuation_sub_algebraMap_lt_one₅ [IsAlgClosed k] {V : ValuationSubring T.KK} (h : IsPlaceTrivialOnConstants k V) {a} (m : a ∈ V) : ∃ c : k, V.valuation (a - algebraMap k _ c) < 1 :=
   let ⟨y, _, _⟩ := T.alg; place_exists_residue y h m
 variable [IsTopologicalGroup Q] [CompactSpace Q]
-theorem exists_primitive_element_fixedField (V : Subgroup Q) (hV : IsOpen (V : Set Q)) : ∃ z ∈ fx k T.af V, fx k T.af V = (fx k T.af ⊤)⟮z⟯.restrictScalars k := by
-  have := (section12_lemma17 T V hV).1
-  have := galois_section12_lemma8 T
-  obtain ⟨z, hz⟩ := Field.exists_primitive_element (fx k T.af ⊤) (extendScalars (section12_lemma16 T V))
-  have f : extendScalars (section12_lemma16 T V) = (fx k T.af ⊤)⟮z.1⟯ := by rw [← lift_adjoin_simple, hz, lift_top]
-  exact ⟨z, z.2, by rw [← f]; rfl⟩
 theorem sum_orbit_mem_fixedField_top (y : T.KK) : ∑ a ∈ (isLocallyConstant_orbit_map₂ T.lin.2 y).range_finite.toFinset, a ∈ fx k T.af ⊤ := (section12_lemma24 T _).2 fun d => by
   rw [map_sum]
   refine Finset.sum_equiv (T.af d).toEquiv (fun w => ?_) fun _ _ => rfl

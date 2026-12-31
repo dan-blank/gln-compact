@@ -140,15 +140,6 @@ theorem IsBlockPieces.eq (c : IsBlockPieces m y f) (c' : IsBlockPieces m y' f') 
   (op_bij (L.sys h) (B.frobenius_quasiInvertible_and_op (L.sys h)).1).1 (dist_le_zero.1 (((piecesStatement_holds _ _ _ m.ms).le _ _ _ _ 0 c c').1 (e.mono fun s e => by rw [e, dist_self])))
 theorem IsBlockPieces.box (c : IsBlockPieces m y f) (c' : IsBlockPieces m y' f') : IsBlockPieces m (y ⊞₂ y') fun s => f s ⊞₂ f' s :=
   (((L.sys h).op_iso _ (B.frobenius_quasiInvertible_and_op (L.sys h)).1).box y y').symm.subst (motive := (m.ms.IsDirectSumOfPieces · _)) ((piecesStatement_holds _ _ _ m.ms).box _ _ _ _ 0 c c').1
-theorem IsBlockPieces.isBlockPieces_rename (c : IsBlockPieces m y f) (g) : IsBlockPieces m (L.renameGlobal g y) fun s => L.renameGlobal g (f s) := by
-  have r : ∀ ι (x : L.X ι), m.ms.gr 0 (fun j _ => g j) x = L.renameGlobal g x := fun ι x => by
-    have := (L.sys h).grading_rename_compat 0 1 g 1 x fun _ _ _ _ => rfl
-    rw [Sys.gr_zero, Sys.rename_one₂ _ 1 (.of_forall fun _ => rfl)] at this
-    change L.gr _ _ x = _
-    simpa using this.symm
-  have := (piecesStatement_holds _ _ _ m.ms).gr 0 (fun j _ => g j) _ _ (fun _ _ _ _ => rfl) c
-  rw [r] at this
-  exact ((L.sys h).rename_operator_comm g _ (B.frobenius_quasiInvertible_and_op (L.sys h)).1 y).subst (motive := (m.ms.IsDirectSumOfPieces · _)) (((piecesStatement_holds _ _ _ m.ms).congr _ _ _ this).2 (.of_forall fun s => r _ _))
 theorem IsBlockPieces.mc (c : IsBlockPieces m y f) {t : PM k V ι ι} (s : a.HasLittleODegrees t) (u : IsQuasiIsomorphism₂ (mc a t)) : IsBlockPieces m (L.op (mc a t) y) fun s => L.op (am (fun j => ψs a₀ q j (s j)) t) (f s) :=
   have κ := (B.frobenius_quasiInvertible_and_op (ι := ι) (L.sys h)).1
   have d := ((κ.mul u).nr (κ_nr s)).of_mul κ.sim

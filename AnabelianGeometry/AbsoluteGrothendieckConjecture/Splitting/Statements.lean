@@ -99,11 +99,6 @@ def Twelve_Cut : Prop := ∀ (A : ChainFormData p) (act : OpenInertiaAction p A.
 
 def rkRad (A : ChainFormData p) : ℕ := Module.finrank (padicIntMvPowerSeries p A.h) A.rad
 
-def Deg_Cut : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (U M : Subgroup F) (g g' : ℕ) (a b : Fin g → U) (a' b' : Fin g' → M), p ≠ 2 →
-    ProP p F → IsOpen (U : Set F) → IsOpen (M : Set F) → M ≤ U → SurfSys p U g a b → SurfSys p M g' a' b' →
-    ∃ d : ℤ_[p], d ≠ 0 ∧ (M = U → IsUnit d) ∧
-      ∀ l l', IsHom p U l → IsHom p U l' → SecondMomentModules.om p a' b' l l' = d * SecondMomentModules.om p a b l l'
 def Quo_Cut : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
     [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup F)) (s : ℤ → ℕ), UniformWeightSurfaceGroups.Hyp p ρ g a b s →

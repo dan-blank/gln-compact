@@ -103,5 +103,4 @@ theorem fixed_tower_holds : UB' := by
   refine ⟨w, fun x => θ.injective ?_, w2.trans v2.symm⟩
   change θ (u.1 (θ.symm (θ' x))) = θ (θ.symm (θ' (w.1 x)))
   rw [← e, w1, θ.apply_symm_apply]
-theorem fixed_tower_of_lemmas (_hP : CharactersCocyclesFromValues ∧ RingLawsAndGerms ∧ FX ∧ SmallGrowthVanishing ∧ FreeLineConnected ∧ TT ∧ SL ∧ RestrictionCompositionFormRules ∧ InfiniteZerosVanishing ∧ OrderOfZeroOfForms ∧ F1 ∧ F3 ∧ FZ ∧ ExistsUnramifiedContinuousMap ∧ GaloisActionAndLayers) (_lf : LF) (_uq : InducingIsomorphismUnique) (_bc : GroupInvariantUnderConstantChange) : UB' := fixed_tower_holds
 end ProPGrothendieck.HyperbolicCurves

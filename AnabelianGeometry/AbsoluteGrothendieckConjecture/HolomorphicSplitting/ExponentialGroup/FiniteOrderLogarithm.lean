@@ -38,20 +38,4 @@ theorem exp_algHom_pi_apply {n : ℕ} (φ : (Fin n → ℂ) →ₐ[ℂ] E) (w : 
 
 end
 
-theorem finiteOrderHasLog_of_algHom : FiniteOrderHasLog := by
-  intro E _ _ _ γ e he hγ
-  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ e := ⟨_, Complex.isPrimitiveRoot_exp e he.ne'⟩
-  have hv : Function.Injective fun i : Fin e => ζ ^ (i : ℕ) :=
-    fun i j hij => Fin.ext (hζ.pow_inj i.2 j.2 hij)
-  have hp : (∏ i : Fin e, (X - C (ζ ^ (i : ℕ))) : ℂ[X]) = X ^ e - C 1 := by
-    rw [X_pow_sub_C_eq_prod hζ he (one_pow e),
-      Fin.prod_univ_eq_prod_range (fun i : ℕ => (X - C (ζ ^ i) : ℂ[X])) e]
-    simp only [mul_one]
-  obtain ⟨φ, hφ⟩ := exists_algHom_pi_of_aeval_prod_eq_zero (γ := γ) hv (by rw [hp]; simp [hγ])
-  refine ⟨φ fun i : Fin e => Complex.log (ζ ^ (i : ℕ)), ?_⟩
-  rw [exp_algHom_pi_apply, ← hφ]
-  congr 1
-  funext i
-  exact Complex.exp_log (pow_ne_zero _ (hζ.ne_zero he.ne'))
-
 end AbsoluteGrothendieck.BanachHolomorphicSplitting.ExponentialGroup

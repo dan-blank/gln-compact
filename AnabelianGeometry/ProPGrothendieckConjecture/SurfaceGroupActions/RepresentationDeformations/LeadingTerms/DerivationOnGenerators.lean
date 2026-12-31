@@ -6,13 +6,7 @@ open AbsoluteGrothendieck AbsoluteGrothendieck.SecondMomentDistributions Filter 
 attribute [local instance 100] LieRing.ofAssociativeRing
 section
 variable {K I : Type} [CommRing K] (δ : I → FreeAlgebra K I)
-def n1_D (t : FreeAlgebra K I) : FreeAlgebra K I :=
-  TrivSqZeroExt.snd (FreeAlgebra.lift K (A := DualNumber (FreeAlgebra K I)) (fun k => .inl (FreeAlgebra.ι K k) + .inr (δ k)) t)
 def n1_Is (D : FreeAlgebra K I → FreeAlgebra K I) : Prop := IsLinearMap K D ∧ (∀ a t, D (a * t) = a * D t + D a * t) ∧ ∀ k, D (FreeAlgebra.ι K k) = δ k
-theorem n1_is : n1_Is δ (n1_D δ) := by
-  have f t : TrivSqZeroExt.fst (FreeAlgebra.lift K (A := DualNumber (FreeAlgebra K I)) (fun k => .inl (FreeAlgebra.ι K k) + .inr (δ k)) t) = t :=
-    AlgHom.congr_fun (show (TrivSqZeroExt.fstHom K _ _).comp (FreeAlgebra.lift K (A := DualNumber (FreeAlgebra K I)) (fun k => .inl (FreeAlgebra.ι K k) + .inr (δ k))) = AlgHom.id K _ by ext; simp) t
-  exact ⟨⟨fun a b => by simp [n1_D], fun c a => by simp [n1_D]⟩, fun a t => by simp only [n1_D, map_mul, DualNumber.snd_mul, f], fun k => by simp [n1_D]⟩
 variable {δ} {D : FreeAlgebra K I → FreeAlgebra K I} (hD : n1_Is δ D)
 include hD in
 theorem derivation_iterate_lie_of_eq_zero {a : FreeAlgebra K I} (h : D a = 0) (m : ℕ) (t : FreeAlgebra K I) : D ((fun t => ⁅a, t⁆)^[m] t) = (fun t => ⁅a, t⁆)^[m] (D t) :=

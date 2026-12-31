@@ -5,7 +5,7 @@ open scoped BigOperators
 noncomputable section
 
 namespace AbsoluteGrothendieck.GaussFieldAbelConverse
-open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.CyclicTowerValuations AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.GaussFields.TorsorsToCurve AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Filter Topology
+open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.CyclicTowerValuations AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Filter Topology
 
 def AxFixedFieldsTwistedInvariantsAtEveryPrime : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]

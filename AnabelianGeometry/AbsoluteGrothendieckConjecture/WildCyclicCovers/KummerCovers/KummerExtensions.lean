@@ -39,32 +39,6 @@ theorem exists_ringHom_extend_of_pow_eq {F L M : Type} [Field F] [Field L] [Fiel
   rw [← h1]
   exact pb.lift_gen w h2
 
-theorem eigenvector_mem_of_sum_mem_invariant {K L ι : Type} [Field K] [AddCommGroup L] [Module K L] (T : L → L) (W : Submodule K L)
-    (hW : ∀ z ∈ W, T z ∈ W) (hadd : ∀ a b : L, T (a + b) = T a + T b) (h0 : T 0 = 0)
-    (hsm : ∀ (c : K) (a : L), T (c • a) = c • T a) (μ : ι → K) (hμ : Function.Injective μ) (s : Finset ι) :
-    ∀ v : ι → L, (∀ n : ι, T (v n) = μ n • v n) → ∑ n ∈ s, v n ∈ W → ∀ n ∈ s, v n ∈ W := by
-  classical
-  let T' : L →+ L := ⟨⟨T, h0⟩, hadd⟩
-  induction s using Finset.induction_on with
-  | empty => intro v _ _ n hn; simp at hn
-  | insert a s ha ih =>
-    intro v hv hs
-    have h1 : ∑ n ∈ s, (μ n - μ a) • v n ∈ W := by
-      have h2 := W.sub_mem (hW _ hs) (W.smul_mem (μ a) hs)
-      have h3 : T (∑ n ∈ insert a s, v n) = ∑ n ∈ insert a s, μ n • v n := by
-        rw [show T (∑ n ∈ insert a s, v n) = ∑ n ∈ insert a s, T (v n) from map_sum T' _ _]
-        exact Finset.sum_congr rfl fun n _ => hv n
-      rw [h3, Finset.smul_sum, ← Finset.sum_sub_distrib, Finset.sum_insert ha, sub_self, zero_add] at h2
-      simpa only [sub_smul] using h2
-    have h4 := ih (fun n => (μ n - μ a) • v n) (fun n => by rw [hsm, hv, smul_comm]) h1
-    have h5 : ∀ n ∈ s, v n ∈ W := fun n hn =>
-      (W.smul_mem_iff (sub_ne_zero.2 fun e => ha (by rwa [hμ e] at hn))).1 (h4 n hn)
-    intro n hn
-    rcases Finset.mem_insert.1 hn with rfl | hn
-    · rw [Finset.sum_insert ha] at hs
-      simpa using W.sub_mem hs (W.sum_mem h5)
-    · exact h5 n hn
-
 theorem irreducible_X_pow_sub_C_of_pow_eq_imp_dvd {F : Type} [Field F] {f : F} {N : ℕ} (hN : N ≠ 0)
     (h : ∀ (b : F) (d : ℕ), b ^ N = f ^ d → N ∣ d) : Irreducible (X ^ N - C f : F[X]) := by
   have hmon : (X ^ N - C f : F[X]).Monic := monic_X_pow_sub_C f hN

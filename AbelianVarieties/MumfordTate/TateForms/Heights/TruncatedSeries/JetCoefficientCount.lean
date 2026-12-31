@@ -24,9 +24,6 @@ lemma exists_houseBound {K : Type} [Field K] [NumberField K] (y : 𝓞 K) : ∃ 
   refine ⟨∑ σ, n σ, fun σ => (hn σ).le.trans (pow_le_pow_right₀ one_le_two ?_)⟩
   exact Finset.single_le_sum (f := n) (fun _ _ => Nat.zero_le _) (Finset.mem_univ σ)
 
-lemma houseBound_of_le {K : Type} [Field K] {s t : ℕ} {y : 𝓞 K} (h : HouseBound s y) (hst : s ≤ t) : HouseBound t y :=
-  fun σ => (h σ).trans (pow_le_pow_right₀ one_le_two hst)
-
 lemma aeval_scale_jet {V S : Type} [CommRing S] [Algebra ℤ (MvPolynomial V S)] (c : S) (a' : V → S) (g : MvPolynomial V ℤ) :
     aeval (fun u => (C c * X u : MvPolynomial V S)) (jt (fun u => c * a' u) g) =
       aeval (fun u => (C c * (C (a' u) + X u) : MvPolynomial V S)) g := by

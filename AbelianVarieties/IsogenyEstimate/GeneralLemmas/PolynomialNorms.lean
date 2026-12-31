@@ -80,43 +80,9 @@ theorem mvNorm_prod_le {ι : Type} (s : Finset ι) (f : ι → MvPolynomial σ �
     rw [Finset.prod_insert has, Finset.prod_insert has]
     exact (mvNorm_mul_le _ _).trans (Nat.mul_le_mul_left _ ih)
 
-theorem apply_le_sum (m : σ →₀ ℕ) (i : σ) : m i ≤ m.sum fun _ e => e := by
-  by_cases hi : i ∈ m.support
-  · exact Finset.single_le_sum (f := fun j => m j) (fun _ _ => Nat.zero_le _) hi
-  · rw [Finsupp.notMem_support_iff.mp hi]
-    exact Nat.zero_le _
-
-theorem sum_tsub_le (m n : σ →₀ ℕ) :
-    ((m - n : σ →₀ ℕ).sum fun _ e => e) ≤ m.sum fun _ e => e := by
-  classical
-  show ∑ j ∈ (m - n : σ →₀ ℕ).support, (m - n : σ →₀ ℕ) j ≤ ∑ j ∈ m.support, m j
-  calc ∑ j ∈ (m - n : σ →₀ ℕ).support, (m - n : σ →₀ ℕ) j
-      ≤ ∑ j ∈ m.support, (m - n : σ →₀ ℕ) j :=
-        Finset.sum_le_sum_of_subset Finsupp.support_tsub
-    _ ≤ ∑ j ∈ m.support, m j :=
-        Finset.sum_le_sum fun j _ => by
-          rw [Finsupp.tsub_apply]
-          exact Nat.sub_le _ _
-
 end PolynomialNormAndLatticeGenerators
 
 open MvPolynomial PolynomialNormAndLatticeGenerators
-
-theorem G4pderiv_holds : G4pderiv := by
-  intro σ i f
-  have e : pderiv i f = ∑ m ∈ f.support,
-      monomial (m - Finsupp.single i 1) (f.coeff m * (m i : ℤ)) := by
-    conv_lhs => rw [as_sum f]
-    rw [map_sum]
-    simp only [pderiv_monomial]
-  rw [e]
-  refine ⟨(mvNorm_sum_le _ _).trans ?_, ?_⟩
-  · rw [show mvNorm f = ∑ m ∈ f.support, (f.coeff m).natAbs from rfl, Finset.mul_sum]
-    refine Finset.sum_le_sum fun m hm => ?_
-    rw [mvNorm_monomial, Int.natAbs_mul, Int.natAbs_natCast, Nat.mul_comm]
-    exact Nat.mul_le_mul_right _ ((apply_le_sum m i).trans (le_totalDegree hm))
-  · refine totalDegree_finsetSum_le fun m hm => ?_
-    exact (totalDegree_monomial_le _ _).trans ((sum_tsub_le m (Finsupp.single i 1)).trans (le_totalDegree hm))
 
 theorem G4subst_holds : G4subst := by
   intro σ τ f lam

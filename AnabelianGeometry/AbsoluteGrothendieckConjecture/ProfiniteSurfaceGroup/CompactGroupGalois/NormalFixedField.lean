@@ -15,9 +15,6 @@ def fixedFieldOfSet (af : E →* RingAut KK) (S : Set E) (hk : ∀ f ∈ S, ∀ 
   algebraMap_mem' c f hf := hk f hf c
   inv_mem' a ha f hf := (map_inv₀ (af f) a).trans (by rw [ha f hf])
 
-theorem fixF_mem {af : E →* RingAut KK} {S : Set E} {hk : ∀ f ∈ S, ∀ c : k, af f (algebraMap k KK c) = algebraMap k KK c}
-    (z : KK) : z ∈ fixedFieldOfSet af S hk ↔ ∀ f ∈ S, af f z = z := Iff.rfl
-
 variable {af : E →* RingAut KK} {S : Set E} {hk : ∀ f ∈ S, ∀ c : k, af f (algebraMap k KK c) = algebraMap k KK c}
 
 theorem action_mem_fixedFieldOfSet (hS : ∀ e : E, ∀ f ∈ S, e⁻¹ * f * e ∈ S) (e : E) (z : fixedFieldOfSet af S hk) :
@@ -39,9 +36,6 @@ def fixedFieldOfSetAction (hS : ∀ e : E, ∀ f ∈ S, e⁻¹ * f * e ∈ S) : 
   toFun := restrictFixedFieldOfSet hS
   map_one' := RingEquiv.ext fun z => Subtype.ext (ringAutAction_one_apply af (z : KK))
   map_mul' a b := RingEquiv.ext fun z => Subtype.ext (ringAutAction_mul_apply₂ af a b (z : KK))
-
-theorem coe_fixedFieldOfSetAction_apply (hS : ∀ e : E, ∀ f ∈ S, e⁻¹ * f * e ∈ S) (e : E) (z : fixedFieldOfSet af S hk) :
-    ((fixedFieldOfSetAction hS e z : fixedFieldOfSet af S hk) : KK) = af e (z : KK) := rfl
 
 end
 end AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois

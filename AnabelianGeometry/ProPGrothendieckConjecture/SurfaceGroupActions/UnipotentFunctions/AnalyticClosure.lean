@@ -52,8 +52,6 @@ theorem norm_iteratedDifference_mul_le₂ {δ : ℝ} : ∀ n (l : List X.Q), l.l
 theorem hasAugmentationDecay_mul {M M' δ : ℝ} {f h : X.F} (a : HasAugmentationDecay M δ f) (b : HasAugmentationDecay M' δ h) : HasAugmentationDecay (M * M') δ (f * h) :=
   ⟨a.1.mul b.1, fun l y => norm_iteratedDifference_mul_le₂ _ l rfl M M' f h a b y⟩
 
-theorem k0_ac_iff {f : X.F} : HasGeometricDecay f ↔ f ∈ evS X := Iff.rfl
-
 theorem k0_ac_mul {f h : X.F} (a : HasGeometricDecay f) (b : HasGeometricDecay h) : HasGeometricDecay (f * h) := by
   obtain ⟨M, δ, d, a⟩ := a
   obtain ⟨M', ε, e, b⟩ := b

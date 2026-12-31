@@ -46,8 +46,6 @@ theorem iterate_sub_self_mem_and_norm_le (S : Subfield Ω) (g : Ω ≃+* Ω) (hS
 
 def ringEquivAddEnd (g : Ω ≃+* Ω) : AddMonoid.End Ω := g.toAddEquiv.toAddMonoidHom
 
-theorem ringEquivAddEnd_apply (g : Ω ≃+* Ω) (x : Ω) : ringEquivAddEnd g x = g x := rfl
-
 theorem addMonoidEnd_sum_apply {ι : Type*} (s : Finset ι) (f : ι → AddMonoid.End Ω) (x : Ω) :
     (∑ i ∈ s, f i) x = ∑ i ∈ s, f i x := by
   classical

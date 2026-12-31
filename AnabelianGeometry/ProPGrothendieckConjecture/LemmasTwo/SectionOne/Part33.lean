@@ -11,17 +11,6 @@ theorem cyclotomic_eq_of_algEquiv_apply_eq (p : ℕ) [Fact p.Prime] {K Ω : Type
     (h : ∀ y, s y = t y) : cy p k Ω s = cy p K Ω t :=
   congrArg (cyclotomicCharacter Ω p) (RingEquiv.ext h)
 
-theorem sq_inner {p : ℕ} [Fact p.Prime] {g n : ℕ} {D : Type} [Group D] [TopologicalSpace D] (T : CuspidalExtension.ProPSurfaceGroup p g n D) {σ : D → D} {u : ℤ_[p]} (h : T.HasCuspExponent σ u) (d : D) :
-    T.HasCuspExponent (fun x => d * σ x * d⁻¹) u := by
-  refine ⟨fun i => ?_, fun l m hl hm => ?_⟩
-  · obtain ⟨i', c⟩ := h.1 i
-    exact ⟨i', c.trans (isConj_iff.2 ⟨d, rfl⟩)⟩
-  · have e : ∀ l : D →ₜ* Multiplicative ℤ_[p], (l ∘ fun x => d * σ x * d⁻¹) = l ∘ σ := fun l => funext fun x => by
-      simp only [comp_apply, map_mul, map_inv]
-      exact mul_inv_cancel_comm _ _
-    rw [e, e]
-    exact h.2 l m hl hm
-
 theorem sq_gal {K Ω R : Type} [Field K] [Field Ω] [Algebra K Ω] [IsGalois K Ω] [Group R] [TopologicalSpace R] [IsTopologicalGroup R] (f : R →* (Ω ≃ₐ[K] Ω))
     (c : Continuous f) (o : IsOpen (f.range : Set (Ω ≃ₐ[K] Ω))) :
     ∃ (k : IntermediateField K Ω) (φ : R →* (Ω ≃ₐ[k] Ω)), FiniteDimensional K k ∧ Continuous φ ∧ Surjective φ ∧ ∀ e y, φ e y = f e y := by
@@ -106,79 +95,4 @@ theorem sq_ext {P E D : Type} [Group P] [TopologicalSpace P] [Pf P] [Group E] [T
   · obtain ⟨u, -, e⟩ := (mN _).1 ((m1 _).1 h)
     exact ⟨u, e.symm⟩
 
-theorem sq_holds : SubquotientClaim := by
-  intro p _ g₀ n₀ K Ω P E _ _ _ _ _ _ _ _ _ _ _ X _ _ g n D _ _ _ T O r hO hr hs H
-  obtain ⟨W, hW, oW, W1⟩ := mem_nhds_iff.1 H
-  have cA : IsClosed (X.j '' (O : Set P)ᶜ) := (hO.isClosed_compl.isCompact.image X.j.continuous).isClosed
-  obtain ⟨V, hV⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (oW.inter cA.isOpen_compl) ⟨W1, by
-    rintro ⟨q, hq, e⟩
-    exact hq ((X.inj (e.trans (map_one _).symm)) ▸ O.one_mem)⟩
-  have g1 : ∀ v ∈ V, ∃ σ, T.HasCuspExponent σ (cy p K Ω (X.π v)) ∧ ∀ u : O, ∃ w : O, X.j w = v * X.j u * v⁻¹ ∧ r w = σ (r u) := fun v hv => hW (hV hv).1
-  have h1 : ∀ q, X.j q ∈ V.toSubgroup → q ∈ O := fun q hq => by_contra fun h => (hV hq).2 ⟨q, h, rfl⟩
-  have h2 : ∀ v ∈ V.toSubgroup, ∀ u : O, ∃ w : O, X.j w = v * X.j u * v⁻¹ ∧ (r u = 1 → r w = 1) := fun v hv u => by
-    obtain ⟨σ, -, hσ⟩ := g1 v hv
-    obtain ⟨w, a, b⟩ := hσ u
-    obtain ⟨z, c, d⟩ := hσ 1
-    have z1 : z = 1 := Subtype.ext (X.inj (by simpa using c))
-    rw [z1, map_one] at d
-    exact ⟨w, a, fun e => by rw [b, e, ← d]⟩
-  obtain ⟨R, E', _, _, _, m, j', ms, ji, RO, Rd, VR, mj, mk⟩ := sq_ext X.j X.inj O r hO hr hs V.toSubgroup V.isOpen h1 h2
-  have : Pf R := profinite_openSubgroup R
-  let f : R →* (Ω ≃ₐ[K] Ω) := X.π.toMonoidHom.comp (SubgroupClass.subtype R)
-  have cf : Continuous f := X.π.continuous.comp continuous_subtype_val
-  have of : IsOpen (f.range : Set (Ω ≃ₐ[K] Ω)) := by
-    have q : IsQuotientMap X.π := X.π.continuous.isClosedMap.isQuotientMap X.π.continuous X.surj
-    have := (MonoidHom.isOpenQuotientMap_of_isQuotientMap q).isOpenMap _ R.isOpen
-    convert this using 1
-    ext s
-    constructor
-    · rintro ⟨e, rfl⟩
-      exact ⟨e, e.2, rfl⟩
-    · rintro ⟨e, he, rfl⟩
-      exact ⟨⟨e, he⟩, rfl⟩
-  obtain ⟨k, φ, fd, cφ, sφ, aφ⟩ := sq_gal f cf of
-  have jπ : ∀ q, X.π (X.j q) = 1 := fun q => (X.ex _).2 ⟨q, rfl⟩
-  let π₀ : E' →* (Ω ≃ₐ[k] Ω) := m.toMonoidHom.liftOfSurjective ms ⟨φ, fun e he => by
-    obtain ⟨u, h⟩ := mk e he
-    refine MonoidHom.mem_ker.2 (AlgEquiv.ext fun y => ?_)
-    rw [aφ]
-    change X.π e.1 y = y
-    rw [h, jπ]
-    rfl⟩
-  have a : ∀ e, π₀ (m e) = φ e := fun e => MonoidHom.liftOfRightInverse_comp_apply _ _ _ _ e
-  have qm : IsQuotientMap m := m.continuous.isClosedMap.isQuotientMap m.continuous ms
-  have cπ : Continuous π₀ := qm.continuous_iff.2 (cφ.congr fun e => (a e).symm)
-  have b : ∀ (e : R) y, π₀ (m e) y = X.π e.1 y := fun e y => by rw [a, aφ]; rfl
-  have ex : ∀ e', π₀ e' = 1 ↔ ∃ d, j' d = e' := fun e' => by
-    obtain ⟨e, rfl⟩ := ms e'
-    constructor
-    · intro h
-      obtain ⟨q, hq⟩ := (X.ex e.1).1 (AlgEquiv.ext fun y => by rw [← b, h]; rfl)
-      have qO : q ∈ O := (RO q).1 (hq ▸ e.2)
-      exact ⟨r ⟨q, qO⟩, (mj ⟨q, qO⟩ e hq.symm).symm⟩
-    · rintro ⟨d, hd⟩
-      obtain ⟨u, rfl⟩ := hs d
-      rw [← hd, ← mj u ⟨X.j u, (RO _).2 u.2⟩ rfl]
-      exact AlgEquiv.ext fun y => by rw [b, jπ]; rfl
-  have mark : ∀ e' (σ : D → D), (∀ q, j' (σ q) = e' * j' q * e'⁻¹) → T.HasCuspExponent σ (cy p k Ω (π₀ e')) := fun e' σ hσ => by
-    obtain ⟨e, rfl⟩ := ms e'
-    obtain ⟨o, v, hv, he⟩ := Rd e
-    obtain ⟨τ, hτ, hw⟩ := g1 v hv
-    have e1 : cy p k Ω (π₀ (m e)) = cy p K Ω (X.π v) := cyclotomic_eq_of_algEquiv_apply_eq p k _ _ fun y => by rw [b, he, map_mul, jπ, one_mul]
-    have e2 : σ = fun x => r o * τ x * (r o)⁻¹ := funext fun x => ji (by
-      obtain ⟨u, rfl⟩ := hs x
-      obtain ⟨w, w1, w2⟩ := hw u
-      rw [hσ, map_mul, map_mul, map_inv, ← w2, ← mj o ⟨_, (RO _).2 o.2⟩ rfl, ← mj w ⟨_, (RO _).2 w.2⟩ rfl, ← mj u ⟨_, (RO _).2 u.2⟩ rfl,
-        ← map_inv, ← map_inv, ← map_mul, ← map_mul, ← map_mul, ← map_mul]
-      refine congrArg m (Subtype.ext ?_)
-      change e.1 * X.j u * e.1⁻¹ = X.j o * X.j w * (X.j o)⁻¹
-      rw [w1, he]
-      group)
-    rw [e1, e2]
-    exact sq_inner T hτ _
-  have su : Surjective π₀ := fun s => by
-    obtain ⟨e, rfl⟩ := sφ s
-    exact ⟨m e, a e⟩
-  let X' : Mx (cy p k Ω) g n D E' := { S := T, j := j', π := ⟨π₀, cπ⟩, inj := ji, surj := su, ex := ex, mark := mark }
-  exact ⟨k, E', _, _, ‹_›, X', fd, rfl, hO, hr, hs, R, m.toMonoidHom, m.continuous, ms, RO, mj, b⟩
 end ProPGrothendieck.MotivicMarkedExtensions

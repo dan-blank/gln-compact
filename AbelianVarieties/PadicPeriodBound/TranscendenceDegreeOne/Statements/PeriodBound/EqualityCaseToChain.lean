@@ -156,14 +156,10 @@ def ForAllBases (P : ∀ {K₀ n g} {Φ : Raw K₀ n g} {K : IntermediateField �
 def AllTr (P : ∀ {K₀ n g} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K] {A l k δ} {Ax : Type} [Fintype Ax] [DecidableEq Ax]
     {c : Cx A Φ K l k δ Ax} {p} [Fact p.Prime] [Fact l.Prime] {s : Bse c p} {ϱ}, Trn s.π s.lam ϱ → s.Cut → Prop) : Prop :=
   ForAllBases fun {_ _ _ _ _ _ _ l _ _ _ _ _ _ _ _} s => ∀ [Fact l.Prime] ϱ (T : Trn s.π s.lam ϱ) χ, s.Kf → P T χ
-def AllTrGalois (P : ∀ {K₀ n g} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K] {A l k δ} {Ax : Type} [Fintype Ax] [DecidableEq Ax]
-    {c : Cx A Φ K l k δ Ax} {p} [Fact p.Prime] [Fact l.Prime] {s : Bse c p} {ϱ}, GaloisSheetClassesAndTurns s.π s.lam ϱ → s.Cut → Prop) : Prop :=
-  ForAllBases fun {_ _ _ _ _ _ _ l _ _ _ _ _ _ _ _} s => ∀ [Fact l.Prime] ϱ (T : GaloisSheetClassesAndTurns s.π s.lam ϱ) χ, s.Kf → P T χ
 def TwoObjectsStatement : Prop := ForAllBases fun s => s.h.Two
 def TieToChainAuxiliaryLemma : Prop := ForAllBases fun s => s.Kf
 def NearnessStatement : Prop := MumfordTateTateForms.LU.S.TruncationLowPolynomialProperty → ForAllBases fun s => s.Kf → s.h.Two → ∀ χ : s.Cut, χ.Nea χ.Λ'
 def ChangeOfCentresStatement : Prop := ForAllBases fun s => ∀ χ : s.Cut, χ.Nea χ.Λ' → χ.Nea χ.Λ
-def PairStatement : Prop := AllTrGalois fun {_ _ _ _ _ _ _ _ _ _ _ _ _ c _ _ _ s _} T χ => s.π.One s.e s.i s.x (c.Q₀ ^ 4) → T.One χ.Λ
 def TurnedReadingsStatement : Prop := AllTr fun T χ => T.Spt χ
 def TieToChainComparisonStatement : Prop := AllTr fun T χ => T.Spt χ → T.One χ.Λ → T.Eq χ
 def TieToChainLowerBoundStatement : Prop := AllTr fun T χ => T.Spt χ → T.Low χ
@@ -172,33 +168,13 @@ def Cx.Pt.Over (π : c.Pt p) (io : ℂ →+* ℂ_[p]) (z : Fin n → ℂ) (x : F
   ∀ᶠ j in c.UU, ∀ f, π.φ j f = Φ.val io z x (ext Φ f)
 def Bse.Pure (s : Bse c p) : Prop := ∃ (io : ℂ →+* ℂ_[p]) (z : _) (x : _) (e : TensorCoordinates₂ g δ ℤ), s.π.Over io z x ∧ s.lam = (fun j => tn fun t => (e t : c.Zn j)) ∧
   s.f = tn fun t β => Φ.val io z x (ext Φ (dy Φ β fun τ => Φ.deRhamFormOfTensor e t τ)) / (∏ i, (β i).factorial : ℕ)
-def ChainFromTieStatement : Prop := AllTrGalois fun {_ _ _ _ _ _ _ l k _ _ _ _ c _ _ _ s ϱ} T χ => s.Pure → T.Spt χ → χ.Nea χ.Λ → T.Eq χ → T.Low χ → T.ChangesOneShortColumn χ →
-  Nonempty (Chn c.g.m s.π.io s.π.r l ϱ (card χ.J) (2 * k * s.h.s2) s.η)
 def ValuesAtPointStatement : Prop := AllF fun {_ _ _} Φ K _ _ => ∀ (p : ℕ) [Fact p.Prime] (io : ℂ →+* ℂ_[p]) z x, z ∈ Φ.T → Φ.fld z ≤ K → Φ.Point io K z x →
   (∃ i, Transcendental ℚ (x i)) ∧ (∀ i, ‖x i‖ ≤ 1) ∧ (∃ k₀ : IntermediateField ℚ_[p] ℂ_[p], FiniteDimensional ℚ_[p] k₀ ∧ (∀ y ∈ K, io y ∈ k₀) ∧ ∀ i, x i ∈ k₀) ∧
   ∃ φ₀ : RegK Φ K →+* ℂ_[p], (∀ f, ‖φ₀ f‖ ≤ 1 ∧ φ₀ f = Φ.val io z x (ext Φ f) ∧ (∀ y : K, f.1 = (fun _ => (y : ℂ)) → φ₀ f = io y) ∧ ∀ i, f.1 = yy Φ i → φ₀ f = x i) ∧
     IntermediateField.adjoin ℚ (Set.range φ₀) = Φ.Kx io K z x ∧ ∀ N (X : Tow Φ K N), ∃ φ : X.S →+* ℂ_[p], ∀ f, φ f = Φ.val io z x (ext Φ f)
-def SheetTurnsStatement : Prop := ValuesAtPointStatement → ForAllBases fun {_ _ g Φ K _ _ l _ δ _ _ _ _ _ _} s => ∀ [Fact l.Prime] io z x (e : TensorCoordinates₂ g δ ℤ) (ρ : ℕ) (γ : Fin ρ → Mx g ℤ_[l]), s.π.Over io z x →
-  (∀ t, γ t ∈ Φ.Gal io K z x) → LinearIndependent ℤ_[l] (fun t => act (γ t) e) → ∃ ϱ ≥ ρ, Nonempty (GaloisSheetClassesAndTurns s.π (fun _ => tn fun t => (e t : _)) ϱ)
-def TieToChainCutStatement : Prop := MumfordTateTateForms.LU.S.TruncatedSeriesAuxProperty → MumfordTateTateForms.LU.S.TruncatedSeriesPolynomial → MumfordTateTateForms.LU.S.GeneratorAndPrimePowerElement → OrdStmt → ValuesAtPointStatement → AllF fun {_ n g} Φ K l _ => ∀ [NumberField K] (p k δ E b : ℕ) [Fact p.Prime]
-  (io : ℂ →+* ℂ_[p]) z x (e : TensorCoordinates₂ g δ ℤ) (i : Fin n) (U : Submodule (Φ.Kx io K z x) (TensorCoordinates₂ g δ (Φ.Kx io K z x))), z ∈ Φ.T → Φ.fld z ≤ K → Φ.PointDegOne io K z x → Transcendental ℚ (x i) → (∀ t, Φ.deRhamFormOfTensor e t z ∈ K) →
-  (fun s => Φ.val io z x (Φ.deRhamFormOfTensor e s)) ∈ Submodule.span ℂ_[p] ((fun w s => (w s : ℂ_[p])) '' (U : Set (TensorCoordinates₂ g δ (Φ.Kx io K z x)))) →
-  ∃ m, ∀ A (Ax : Type) [Fintype Ax] [DecidableEq Ax] (c : Cx A Φ K l k δ Ax) (s : Bse c p) (W : Fin m ↪ Ax), c.E = E → s.b = b → s.i = i → s.π.Over io z x →
-    (∀ u, W u ∉ s.W) → s.f = tn (fun t β => Φ.val io z x (ext Φ (dy Φ β fun τ => Φ.deRhamFormOfTensor e t τ)) / (∏ i, (β i).factorial : ℕ)) →
-    ∃ χ : s.Cut, card χ.J = 2 * k * Module.finrank (Φ.Kx io K z x) U
-def TieToChainScales : Prop := ∀ (K : Type) [Field K] [NumberField K] (p : ℕ) [Fact p.Prime] (x : ℂ_[p]) (a : ℕ), ‖x‖ ≤ 1 → Transcendental ℚ x → 0 < a →
-  ∃ (𝒰 : Ultrafilter ℕ) (Q κ s r : ℕ → ℕ), ↑𝒰 ≤ (atTop : Filter ℕ) ∧ Tendsto κ 𝒰 atTop ∧ (∀ j, 0 < r j) ∧ (∀ᶠ j in (𝒰 : Filter ℕ), Free x (s j) (s j ^ 4) ∧ κ j ^ a ≤ s j ∧
-    s j * (s j ^ 4 + s j) ≤ r j ∧ κ j ^ (5 * a) ≤ r j ∧ r j ≤ κ j ^ (5 * a + 1) ∧ r j ^ 6 ≤ Q j ∧ Q j ≤ κ j ^ (72 * a)) ∧
-    ∃ u > (0 : ℝ), ∀ᶠ j in (𝒰 : Filter ℕ), u * Q j / Real.log (Q j) ≤ Set.ncard {q ∈ Set.Icc (Q j) (2 * Q j) | q.Prime ∧ Nonempty (𝓞 K →+* ZMod q)}
-def SharpTieToChainLemma : Prop := ∀ a, Bound (fun Φ l K z _ e => ∀ [Fact l.Prime], Φ.PeriodBoundDef1 l K z e) a → Sharp a
 structure Eng : Prop where
   cx : TameFramesAlongScalesExist ∧ ScaleDataExist ∧ PtStmt ∧ LocalDataExist₂
   hul : AllH fun h => h.Nms ∧ h.Hul ∧ h.HullReadingLaws ∧ h.Prd ∧ h.OLaw ∧ h.Star
   bar : ValueAlongCurveStatement ∧ BranchesFirstProperty ∧ SmallJetsStatement ∧ AtomsStatement ∧ OrdStmt ∧ PeriodBoundChainProperty
   sec : MumfordTateTateForms.LU.S.TruncatedSeriesAuxProperty ∧ MumfordTateTateForms.LU.S.TruncatedSeriesPolynomial ∧ MumfordTateTateForms.LU.S.GeneratorAndPrimePowerElement ∧ MumfordTateTateForms.LU.S.TruncationLowPolynomialProperty
-structure Rows : Prop where
-  a : BlockRenamingLemma ∧ TwoObjectsStatement ∧ TieToChainAuxiliaryLemma ∧ NearnessStatement ∧ ChangeOfCentresStatement ∧ PairStatement ∧ TurnedReadingsStatement
-  b : TieToChainComparisonStatement ∧ TieToChainLowerBoundStatement ∧ ShortColumnMoveLemma ∧ ChainFromTieStatement ∧ SheetTurnsStatement ∧ TieToChainCutStatement ∧ ValuesAtPointStatement ∧ TieToChainScales
-def TieToChainAssemblyStatement : Prop := Eng → Rows → FinStmt
-
 end TranscendenceDegreeOne.E

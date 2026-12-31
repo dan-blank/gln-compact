@@ -162,15 +162,6 @@ theorem galois_primePowerScalingHom_comm (σ : Y.Γ) (k : ℕ) (f : PS m G.CC) :
   simp only [axT, primePowerScalingHom, seriesTwistRingHom_apply, coeff_seriesTwist, map_mul, map_prod, map_pow, map_natCast, RingHom.id_apply]
   ring
 
-def axF (H : Subgroup Y.Γ) : Subfield G.CC where
-  carrier := Y.RestrictionKernelFixedSet H
-  mul_mem' ha hb τ h1 h2 := by rw [smul_mul', ha τ h1 h2, hb τ h1 h2]
-  one_mem' τ _ _ := smul_one τ
-  add_mem' ha hb τ h1 h2 := by rw [smul_add, ha τ h1 h2, hb τ h1 h2]
-  zero_mem' τ _ _ := smul_zero τ
-  neg_mem' ha τ h1 h2 := by rw [smul_neg, ha τ h1 h2]
-  inv_mem' a ha τ h1 h2 := by rw [smul_inv'', ha τ h1 h2]
-
 theorem ax_F_smul {H : Subgroup Y.Γ} {σ : Y.Γ} (hσ : σ ∈ H) {c : G.CC} (hc : c ∈ Y.RestrictionKernelFixedSet H) : σ • c ∈ Y.RestrictionKernelFixedSet H := by
   intro τ h1 h2
   have := hc (σ⁻¹ * τ * σ) (H.mul_mem (H.mul_mem (H.inv_mem hσ) h1) hσ) (by simp [h2])

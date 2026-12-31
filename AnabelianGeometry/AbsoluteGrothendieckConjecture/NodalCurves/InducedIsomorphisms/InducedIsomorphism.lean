@@ -85,27 +85,5 @@ theorem as_na1 (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hS : Stab_Cut p)
       Subtype.ext (by rw [as_res_val, as_inc_val, as_inc_val, e])]
     exact a3 _
 
-theorem exists_graphIso_vertexData (hI : In p) (hIs : ExtensionIsoFromTowers₂ p) (hF : FunAuxiliaryStatement p) (hS : Stab_Cut p) (hp : p ≠ 2) (hH : Hyp p π α β x) (hG : G.Good p x g)
-    (hN : Nodes π x G.c) (hH' : Hyp p π' α' β' x') (hG' : G'.Good p x' g') (hN' : Nodes π' x' G'.c)
-    (hε : CurveSurfaceGroup.Eps p ε) (hC : HasCurveVertexStabilisers C ε h) (hC' : HasCurveVertexStabilisers C' ε h') (h1 : E1 G = ⊤) (h1' : E1 G' = ⊤)
-    (Θ : E ≃* E') (hΘ : MkIso π π' x x' Θ) : ∃ (I : CuspidalGraphOfGroups.Iso G G') (f : Fin (G.r + 1) → π'.ker), Legs I ∧
-    ∀ v : Fin (G.r + 1), IsVertexIsoData C C' h h' Θ I f v := by
-  have : CompactSpace π.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π hH.2.1
-  have : CompactSpace π'.ker := ClosedSurfaceGroups.InertiaExtension.compactSpace_ker_galois_extension p π' hH'.2.1
-  have hk : ∀ e : E, e ∈ π.ker ↔ Θ e ∈ π'.ker := fun e => by rw [MonoidHom.mem_ker, MonoidHom.mem_ker, hΘ.2.1]
-  obtain ⟨φ, hφ⟩ : ∃ φ : π.ker ≃* π'.ker, ∀ y : π.ker, (φ y : E') = Θ y := ⟨as_res Θ _ _ hk, as_res_val Θ _ _ hk⟩
-  have hφc := as_cont Θ φ hΘ.1 hφ
-  have hM : MkBy p x x' φ (1 : ℤ_[p]ˣ) := fun j => by
-    obtain ⟨f, hf⟩ := hΘ.2.2 j
-    obtain ⟨c, hc⟩ := exists_padicPower hH'.2.2.2.1 (x' j) 1
-    refine ⟨f, ?_⟩
-    have : f⁻¹ * φ (x j) * f = x' j := Subtype.ext (by
-      rw [Subgroup.coe_mul, Subgroup.coe_mul, hφ, hf, Subgroup.coe_inv]; group)
-    rw [this]
-    exact padicPower_one_self hc
-  have key := hF hp Γ E π g n α β x Γ E' π' g' α' β' x' k k' G G' Θ φ 1 hH hH' hG hN hG' hN' hΘ.1 hφ hM
-  refine key.elim fun I hI0 => hI0.2.elim fun f h0 => ⟨I, f, hI0.1, ?_⟩
-  exact as_na1 hI hIs hS hp hH hG hN hH' hG' hN' hε hC hC' h1 h1' Θ hΘ φ hφ I f h0.1 h0.2
-
 end
 end AbsoluteGrothendieck.MarkedGraphOfGroups

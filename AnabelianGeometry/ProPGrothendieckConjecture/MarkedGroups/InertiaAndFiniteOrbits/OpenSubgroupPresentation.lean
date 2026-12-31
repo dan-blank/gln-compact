@@ -58,9 +58,6 @@ theorem maxProPQuotient_proP (o : IsOpen (N : Set Q)) {q : N →* G} (h : Up p N
   have := e.toHomeomorph.compactSpace
   have := e.toHomeomorph.totallyDisconnectedSpace
   exact ⟨‹_›, ‹_›, (H G q h).1⟩
-theorem isClosed_pResidual (o : IsOpen (N : Set Q)) : IsClosed (Op p N : Set Q) := by
-  obtain ⟨⟨F, _, _, _, _, _, _, q, h⟩, H⟩ := ProfiniteSurfaceGroupLocal.largest_proL_quotient_holds p Q N o
-  exact Nq_eq_pResidual h ▸ (H F q h).2.1
 theorem maxProPQuotient_hyperbolic_type {g n : ℕ} {a b : Fin g → Q} {x : Fin n → Q} (h : IsHyperbolicProfinitePresentation a b x) (o : IsOpen (V : Set Q)) {q : V →* G} (hq : Up p V q) :
     ∃ (g₁ n₁ : ℕ) (a₁ b₁ : Fin g₁ → G) (y : Fin n₁ → G) (cb : Fin n₁ → Fin n) (tb : Fin n₁ → Q), IsHyperbolicProPPresentation p a₁ b₁ y ∧ (n₁ = 0 ↔ n = 0) ∧ ListsCuspDoubleCosets x V cb tb ∧ Img x q cb tb y ∧
       2 * g₁ + n₁ = V.index * (2 * g + n - 2) + 2 := by

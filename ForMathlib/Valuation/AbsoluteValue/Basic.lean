@@ -83,10 +83,6 @@ theorem valuation_lt_one_iff {a : K} : (v.valuationSubring hv).valuation a < 1 �
 theorem valuation_eq_one_iff {a : K} : (v.valuationSubring hv).valuation a = 1 ↔ v a = 1 := by
   simpa using valuation_eq_valuation_iff (hv := hv) (a := a) (b := 1)
 
-theorem _root_.IsNonarchimedean.abs_natCast_le_of_dvd (hv : IsNonarchimedean v) {m n : ℕ}
-    (dvd : m ∣ n) : v n ≤ v m :=
-  (v.toValuation hv).map_natCast_le_of_dvd dvd
-
 theorem _root_.IsNonarchimedean.abs_add_lt (hv : IsNonarchimedean v) {a b : K} {B : ℝ}
     (ha : v a < B) (hb : v b < B) : v (a + b) < B :=
   (hv a b).trans_lt (max_lt ha hb)
@@ -104,16 +100,6 @@ theorem _root_.IsNonarchimedean.abs_sub_lt (hv : IsNonarchimedean v) {a b : K} {
     (ha : v a < B) (hb : v b < B) : v (a - b) < B := by
   rw [sub_eq_add_neg]
   exact hv.abs_add_lt ha (by rwa [v.map_neg])
-
-theorem _root_.IsNonarchimedean.abs_sum_lt_of_forall_lt (hv : IsNonarchimedean v) {ι : Type*}
-    {s : Finset ι} {f : ι → K} {B : ℝ} (hB : 0 < B) (hf : ∀ i ∈ s, v (f i) < B) :
-    v (∑ i ∈ s, f i) < B :=
-  Finset.sum_induction f (v · < B) (fun _ _ ↦ hv.abs_add_lt) (by simpa) hf
-
-theorem _root_.IsNonarchimedean.abs_sum_le_of_forall_le (hv : IsNonarchimedean v) {ι : Type*}
-    {s : Finset ι} {f : ι → K} {B : ℝ} (hB : 0 ≤ B) (hf : ∀ i ∈ s, v (f i) ≤ B) :
-    v (∑ i ∈ s, f i) ≤ B :=
-  Finset.sum_induction f (v · ≤ B) (fun _ _ ↦ hv.abs_add_le) (by simpa) hf
 
 theorem _root_.IsNonarchimedean.absoluteValue_comp {F : Type*} [Field F] (hv : IsNonarchimedean v)
     (f : F →+* K) : IsNonarchimedean (v.comp f.injective) :=

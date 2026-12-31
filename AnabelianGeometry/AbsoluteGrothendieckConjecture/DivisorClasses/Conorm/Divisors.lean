@@ -93,11 +93,6 @@ theorem con1_nonneg (a : X.F →+* Z.F) (V : Place k X.F) (W : Place k' Z.F) : 0
   · rw [con1_over h]; exact zero_le_one.trans (one_le_ord_map_of_isUnif h (isUnif_uniformizer V))
   · rw [con1_not h]
 
-theorem finite_places_over_of_ringHom (a : X.F →+* Z.F) (V : Place k X.F) : {W : Place k' Z.F | W.1.comap a = V.1}.Finite :=
-  (ord_finite (k := k') (a (chosenUniformiser V))).subset fun W hW => by
-    have := one_le_ord_map_of_isUnif (W := W) hW (isUnif_uniformizer V)
-    rw [Function.mem_support]; omega
-
 def divisorConorm₂ (a : X.F →+* Z.F) : Dv k X.F →+ Dv k' Z.F :=
   Finsupp.liftAddHom fun V : Place k X.F => zmultiplesHom (Dv k' Z.F) (placeConorm a V)
 

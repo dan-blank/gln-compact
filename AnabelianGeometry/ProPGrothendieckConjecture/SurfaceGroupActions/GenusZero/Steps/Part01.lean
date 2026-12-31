@@ -48,5 +48,4 @@ theorem BM_of_AN_RP : LogarithmConvergenceBounds₂ → FamiliesFromGenerators�
   · simp only [Pi.add_apply, Pi.smul_apply, h.2, h'.2, smul_add, add_mul, mul_add, smul_mul_assoc, mul_smul_comm]; abel
   · refine .trans ?_ ((ln.map_add (t D) (c • t D')).trans (congrArg _ (ln.map_smul c _)))
     simp only [MarkedLineFrame.dF, a _ c _ (md D h) _ (md D' h')]; rfl
-theorem BL_of_AN_RP : LogarithmConvergenceBounds₂ → FamiliesFromGenerators₂ → FramingIndependence := fun an rp p _ X σ n _ _ _ _ ρ u M D w w' h _ => (BM_of_AN_RP an rp p X σ n ρ u M w w' D h).1
 end ProPGrothendieck.SurfaceGroupOuterActions.K

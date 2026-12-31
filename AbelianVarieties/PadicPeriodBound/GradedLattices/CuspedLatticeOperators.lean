@@ -72,12 +72,6 @@ structure Dat {Δ : Cusped K n} {Cr : Carrier n j} (X : Fix Δ Cr) (C C' : Type)
     CBdOn (X.C * (τ * m) - τ ^ 2 * m) ((Φ γ).1 * (Θ i a).map (fun x => γ (Sp.ι x)) * (Φ γ)⁻¹.1 -
       ∑ w ∈ Finset.range nw, scaledAffineActionMatrix C' N T (word Δ Cr C (X.en w)) (s w)) β
 
-def CuspedLatticeDatumStatement : Prop := ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ), Complex.I ∈ K → l.Prime →
-  Δ.Bdd l → ∀ (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j), ∃ X : Fix Δ Cr, ∀ τ, 1 ≤ τ → ∃ n₀, ∀ (a N : ℕ) [NeZero N],
-    N = l ^ a → ∃ (L : Type) (_ : Field L) (_ : NumberField L) (Sp : Split Δ L N) (q : ℕ), 0 < q ∧
-      ∀ (C C' : Type) [Fintype C] [Fintype C'] (T : ℕ), ∃ m₀, ∀ m ≥ m₀, ∀ nw ≥ n₀,
-        Nonempty (Dat X C C' Sp T τ m nw (Fin q × Fin m) fun p => p.2)
-
 structure Low (Cr : Carrier n j) (s : ℕ) : Type 1 where
   Kd : Type
   [fin : Fintype Kd]
@@ -95,10 +89,6 @@ structure Low (Cr : Carrier n j) (s : ℕ) : Type 1 where
   num : ∀ i, D.ν i (Cr.sp 0) = 1 ∧ ∀ r, (r ≠ Cr.sp 0 → D.ν i r * l ^ Cr.co r = S.N i) ∧ ∀ c ≤ Cr.lv r, l ∣ S.M i (k r c) ∧
       S.M i (k r c) * l ^ (Cr.lv r + Cr.co r) = S.N i
 attribute [instance] Low.fin
-def WordsFixKappaStatement : Prop := ∀ (K : IntermediateField ℚ ℂ) (n : ℕ) (Δ : Cusped K n) (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j)
-  (s : ℕ) (E : Low Cr s) (Pl : Plain E.S) (w) (h : E.S.IntegralAffineSequences), h = (fun i => word Δ Cr (E.S.C i) w) →
-  h ∈ E.S.BoundedTranslationShearSubgroup ∧ Pl.m (dg h) h (Pl.pt E.D.κ) = Pl.pt E.D.κ
-
 structure Big (A : Arith) (Δ : Cusped K n) (Cr : Carrier n j) (s : ℕ) extends Low Cr s where
   Ar : Arena A S
   X : Fix Δ Cr
@@ -131,39 +121,6 @@ def Eye.Deep (O : E.Eye) : Prop :=
   (∀ᶠ i in (E.S.U : Filter ℕ), E.Ar.X.H i ≤ O.V.s.et i ∧ O.V.s.r i ≤ E.τ i ^ 2 * E.m i) ∧ PeriodBoundGradedLattices.Deep O.V
 def Eye.red (O : E.Eye) (Lk : E.Ar.Lk O.V) (x : E.Ar.W.X) : Lk.Y := sub Lk O.k (E.S.gl O.a) (Lk.red x)
 variable (E)
-def Keeps (φ : E.Ar.W.X → E.Ar.W.X) : Prop := Iso φ ∧ ∀ x ∈ E.Ar.W.K, φ x ∈ E.Ar.W.K
-def OpsQ : Prop := ∀ u : Idx n j → K, ∃ φ, E.Keeps φ ∧ ∀ (O : E.Eye) (Lk : E.Ar.Lk O.V) x, O.red Lk (φ x) =
-  sub Lk 1 (fun _ => addRow (Cr.sp 1) (Function.extend Cr.top (tensorPowerAction j Δ.Ωᵀ fun x => (u x : ℂ)) 0)) (O.red Lk x)
-def Carried : Prop := (∃ O : E.Eye, O.Shallow) → ∃ u ∈ E.Ar.W.K, ∀ (O : E.Eye) (Lk : E.Ar.Lk O.V),
-  O.Deep → O.red Lk u = Arena.c Lk E.D.κ
-def conjugateFamily₃ (v : Idx n j → ℤ) {ρ : ℕ} (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)) (δ : ℕ → (ℂ ≃ₐ[K] ℂ)) : Rd.Fm E.S ρ :=
-  fun i k => Function.extend Cr.top (Δ.conj j _ v (δ i * γ k)) 0
-def Reads (v : Idx n j → ℤ) {ρ : ℕ} (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)) (lam : Fin s → Idx n j → ℤ) : Prop :=
-  (∃ O : E.Eye, O.Shallow) ∧ (∀ i δ a, ∑ x, (lam a x : ZMod (E.S.N i)) * Δ.conj j _ v δ x = 0) ∧
-  ∃ Λ : Long E.D ρ, Fits Λ E.Ar.toPre ∧ Λ.z = E.conjugateFamily₃ v γ 1 ∧ (∀ δ, Λ.Same (E.conjugateFamily₃ v γ δ)) ∧
-  ∀ k, ∃ O : E.Eye, O.Deep ∧ ∀ i p, ∃ a : Fin ρ → ZMod (E.S.N i), (fun x => (v x : ZMod (E.S.N i))) =
-    Δ.conj j _ v (O.γ i p * γ k) + ∑ k', (Λ.l * a k') • Δ.conj j _ v (O.γ i p * γ k')
 end Big
-
-def AllBig (p : ∀ {K : IntermediateField ℚ ℂ} [NumberField K] {n : ℕ} {Δ : Cusped K n} {J : Type} [Fintype J] {j : J → ℕ}
-    {Cr : Carrier n j} {s : ℕ} {A : Arith}, Big A Δ Cr s → Prop) : Prop :=
-  ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (J : Type) [Fintype J] (j : J → ℕ)
-    (Cr : Carrier n j) (s : ℕ) (A : Arith) (E : Big A Δ Cr s), p E
-def CuspedLatticeReadingStatement : Prop := AllBig fun E => ∀ V (Lk : E.Ar.Lk V), SubLaws Lk → Read E.D Lk
-def CuspedLatticeSharpStatement : Prop := AllBig fun E => ∀ V (Lk : E.Ar.Lk V) (ρ : ℕ) (Λ : Long E.D ρ), SubLaws Lk → Fits Λ E.Ar.toPre →
-  PeriodBoundGradedLattices.Sharp Λ Lk
-def LatticeOperatorsStatement : Prop := AllBig fun E => E.OpsQ
-def LatticeCarrierStatement : Prop := AllBig fun E => E.Carried
-def Rows (Δ : Cusped K n) (j : J → ℕ) (v : Idx n j → ℤ) {s t : ℕ} (u : Fin t → Idx n j → K) (lam : Fin s → Idx n j → ℤ) : Prop :=
-  let ψ := fun k => tensorPowerAction j Δ.Ωᵀ fun x => (u k x : ℂ)
-  s < t ∧ LinearIndependent ℂ ψ ∧ (fun x => (v x : ℂ)) ∈ Submodule.span ℂ (Set.range ψ) ∧
-    LinearIndependent ℂ fun a k => ∑ x, ψ k x * (lam a x : ℂ)
-def CuspedLatticeLimitStatement : Prop := AllBig fun {K _ n Δ _ _ j _ s _} E => ∀ (v : Idx n j → ℤ) (ρ t : ℕ)
-  (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)) (u : Fin t → Idx n j → K) lam, E.Reads v γ lam → Rows Δ j v u lam → ρ + s ≤ t
-def ScaleProperty : Prop := ∀ A : Arith, Degree A → ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (n : ℕ) (Δ : Cusped K n) (l : ℕ),
-  Complex.I ∈ K → l.Prime → Δ.Bdd l → ∀ (J : Type) [Fintype J] (j : J → ℕ) (Cr : Carrier n j) (v : Idx n j → ℤ) (ρ s : ℕ)
-  (γ : Fin ρ → (ℂ ≃ₐ[K] ℂ)) (lam : Fin s → Idx n j → ℤ), 0 < ρ → Δ.Indep j l v γ →
-  (∀ a δ i, ∑ x, (lam i x : ZMod (l ^ a)) * Δ.conj j _ v δ x = 0) → ∃ (ρ' : ℕ) (γ' : Fin ρ' → (ℂ ≃ₐ[K] ℂ)), ρ ≤ ρ' ∧
-    ∃ E : Big A Δ Cr s, E.Reads v γ' lam
 
 end PeriodBoundGradedLattices

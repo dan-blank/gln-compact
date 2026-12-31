@@ -11,8 +11,6 @@ variable {Γ : Subgroup (padicAbsGaloisGroup p)} {E : Type} [Group E] [Topologic
 def vertexStabilizerImage : Subgroup (padicAbsGaloisGroup p) := (prj π (VertexStabiliser₂ G v)).range
 def vertexStabilizerProj : VertexStabiliser₂ G v →* vertexStabilizerImage G v := (prj π (VertexStabiliser₂ G v)).rangeRestrict
 
-theorem vertexStabilizerProj_val (a : VertexStabiliser₂ G v) : ((vertexStabilizerProj G v a : vertexStabilizerImage G v) : padicAbsGaloisGroup p) = ((π a : Γ) : padicAbsGaloisGroup p) := rfl
-
 theorem vertexStabilizerProj_ker (a : VertexStabiliser₂ G v) : a ∈ (vertexStabilizerProj G v).ker ↔ π a = 1 := by
   rw [MonoidHom.mem_ker]
   constructor
@@ -45,12 +43,6 @@ def vertexGroupEquivKer (hv : VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map �
   left_inv d := rfl
   right_inv a := rfl
   map_mul' a b := rfl
-
-theorem vertexGroupEquivKer_val (hv : VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype) (d : G.D v) :
-    (((vertexGroupEquivKer hv d : (vertexStabilizerProj G v).ker) : VertexStabiliser₂ G v) : E) = ((d : π.ker) : E) := rfl
-
-theorem vertexGroupEquivKer_symm_val (hv : VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype) (a : (vertexStabilizerProj G v).ker) :
-    (((vertexGroupEquivKer hv).symm a : π.ker) : E) = ((a : VertexStabiliser₂ G v) : E) := rfl
 
 theorem vertexGroupEquivKer_cont (hv : VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype) : Continuous (vertexGroupEquivKer hv) :=
   ((continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ :

@@ -34,15 +34,6 @@ theorem Finset.exists_nat_sum_mul_ne_zero [CharZero R] [Fintype κ] (I : Finset 
   simpa [Finset.prod_eq_zero_iff] using exists_eval_add_natCast_ne_zero
     (Finset.prod_ne_zero_iff.2 form_ne) degree_le Nat.cast_injective.injOn 0
 
-theorem Module.Dual.exists_forall_apply_ne_zero {M : Type*} [AddCommGroup M] [Module R M]
-    [CharZero R] [Finite ι] (f : ι → Module.Dual R M) (ne : ∀ i, ∃ x, f i x ≠ 0) :
-    ∃ x, ∀ i, f i x ≠ 0 := by
-  have := Fintype.ofFinite ι
-  choose x hx using ne
-  obtain ⟨n, -, hn⟩ :=
-    Finset.univ.exists_nat_sum_mul_ne_zero (fun i j ↦ f i (x j)) fun i _ ↦ ⟨i, hx i⟩
-  exact ⟨∑ j, n j • x j, by simpa using hn⟩
-
 end Grid
 
 section Small

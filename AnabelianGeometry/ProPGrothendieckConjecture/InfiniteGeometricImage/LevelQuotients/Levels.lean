@@ -18,6 +18,4 @@ theorem rf_of_markSys_of_proP {p : ℕ} [Fact p.Prime] {R : Type} [Group R] [Top
   refine H (curve_realization_of_same_type s s' (fun U o _ => u ⟨U, o⟩) u' (IR.Rf_of_Mc_reference_curve hp (P := {p}) rfl ?_ mc))
   subst h1
   exact ⟨_, _, inferInstance, (IntermediateField.fg_top_iff.2 (IntermediateField.essFiniteType_iff.2 ⟨A, rfl⟩)), ⟨.id _⟩⟩
-theorem existsDeepLevels_holds : ExistsDeepLevels₂ := fun _ _ M => ⟨rf_of_markSys_of_proP M.Y.odd M.mk' M.pro, exists_levels_of_curve M.Y.odd (rf_of_markSys_of_proP M.Y.odd M.mk' M.pro)⟩
-theorem existsDeepLevels : ExistsDeepLevels₂ := existsDeepLevels_holds
 end ProPGrothendieck.SO.M

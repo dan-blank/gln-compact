@@ -123,8 +123,6 @@ instance : NormedAddCommGroup (renormedSpace U V C hB) :=
 
 instance : NormedSpace K (renormedSpace U V C hB) := NormedSpace.ofCore (renormedSpace_core U V C hB)
 
-theorem renormedSpace_norm_eq_powerSupNorm (x : renormedSpace U V C hB) : ‖x‖ = powerSupNorm (E := E) U V x := rfl
-
 instance : IsUltrametricDist (renormedSpace U V C hB) :=
   IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm
     (fun x y => powerSupNorm_add (E := E) hB x y)
@@ -136,8 +134,6 @@ def toRenormedEquiv : E ≃L[K] renormedSpace U V C hB :=
       exact norm_le_nrm hB (x : E))
 
 theorem toRenormedEquiv_apply (x : E) : toRenormedEquiv U V C hB x = x := rfl
-
-theorem toRenormedEquiv_symm_apply (x : renormedSpace U V C hB) : (toRenormedEquiv U V C hB).symm x = x := rfl
 
 instance [CompleteSpace E] : CompleteSpace (renormedSpace U V C hB) :=
   (completeSpace_congr (e := (toRenormedEquiv U V C hB).toLinearEquiv.toEquiv)

@@ -32,10 +32,6 @@ theorem eig_mono {ρ : H0 →* MulAut F} {V : Subgroup F} {H H' : Subgroup (padi
     {φ : V → ℂ_[p]} (h : isCyclotomicEigenHom p ρ V H k φ) (hle : H' ≤ H) : isCyclotomicEigenHom p ρ V H' k φ :=
   ⟨h.1, fun σ hσ => h.2 σ (hle hσ)⟩
 
-theorem keeps_subgroup_of_le {ρ : H0 →* MulAut F} {V : Subgroup F} {H H' : Subgroup (padicInertiaSubgroup p)}
-    (h : actionPreservesSubgroup p ρ H V) (hle : H' ≤ H) : actionPreservesSubgroup p ρ H' V :=
-  fun σ hσ => h σ (hle hσ)
-
 variable [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
 
 theorem exists_sen_eigenspace_eq_span_homsOfWeight {ρ : H0 →* MulAut F} (hG : GalHypS p H0 F ρ) (V : Subgroup F) (hV : IsOpen (V : Set F)) :

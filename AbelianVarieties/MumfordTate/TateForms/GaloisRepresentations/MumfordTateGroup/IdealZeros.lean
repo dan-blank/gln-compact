@@ -83,17 +83,6 @@ theorem familiesVanishingOn_mumfordTateMonoid_le {ξ : Mat ℝ n} {δ : ℕ}
   intro w hw
   exact this (x := fun s => w s.1 s.2) hw
 
-theorem eval_eq_zero_of_vanishing_on_mumfordTateMonoid {ξ : Mat ℝ n} {x : Mat ℂ n}
-    (hx : ∀ q ∈ MumfordTateVanishingIdeal ξ, MvPolynomial.aeval (fun s => x s.1 s.2) q = 0)
-    {p : MvPolynomial (Fin n × Fin n) ℂ}
-    (h : ∀ T ∈ MumfordTateMonoid ξ, MvPolynomial.eval (fun s => T s.1 s.2) p = 0) :
-    MvPolynomial.eval (fun s => x s.1 s.2) p = 0 := by
-  obtain ⟨w, hw⟩ := exists_tensorPolynomial_eq (p := p) le_rfl
-  have := familiesVanishingOn_mumfordTateMonoid_le (ξ := ξ) (U := familiesVanishingOn {x} _) (fun y hy => by
-    rintro _ rfl; exact (aeval_pw_eq_formFamilyValue _ y).symm.trans (hx _ hy))
-    (show w ∈ _ from fun T hT => by rw [← eval_pw_eq_formFamilyValue, hw]; exact h T hT) x rfl
-  rwa [← eval_pw_eq_formFamilyValue, hw] at this
-
 theorem aeval_mumfordTateIdeal_eq_zero_of_hodge_scaling {ξ : Mat ℝ n} (hξ : ξ * ξ = -1) : ∃ j : ℕ,
     ∀ (S : Type) [Field S] [CharZero S] (R : Mat S n) (c : S), c ≠ 0 →
       (∀ w ∈ bc S (Hdg ξ (Fin (2 * j))), ev w R = c • w) →
@@ -167,28 +156,5 @@ theorem aeval_mumfordTateIdeal_eq_zero_of_hodge_scaling {ξ : Mat ℝ n} (hξ : 
     rw [SetLike.mem_coe, RingHom.mem_ker, ← hw, aeval_pw_eq_formFamilyValue]
     exact h2
   exact fun p hp => gen ((hId p).2 hp)
-
-theorem aeval_mumfordTateIdeal_mul_eq_zero {ξ : Mat ℝ n} {x y : Mat ℂ n}
-    (hx : ∀ q ∈ MumfordTateVanishingIdeal ξ, MvPolynomial.aeval (fun s => x s.1 s.2) q = 0)
-    (hy : ∀ q ∈ MumfordTateVanishingIdeal ξ, MvPolynomial.aeval (fun s => y s.1 s.2) q = 0) :
-    ∀ q ∈ MumfordTateVanishingIdeal ξ, MvPolynomial.aeval (fun s => (x * y) s.1 s.2) q = 0 := by
-  intro q hq
-  have E : ∀ (A B : Mat ℂ n), ∃ p : MvPolynomial (Fin n × Fin n) ℂ, ∀ T : Mat ℂ n,
-      MvPolynomial.eval (fun s => T s.1 s.2) p
-        = MvPolynomial.aeval (fun s => (A * T * B) s.1 s.2) q := fun A B => by
-    refine ⟨MvPolynomial.aeval (fun s => ∑ b, (∑ a, MvPolynomial.C (A s.1 a) *
-      MvPolynomial.X (a, b)) * MvPolynomial.C (B b s.2)) q, fun T => ?_⟩
-    rw [MvPolynomial.map_aeval, MvPolynomial.aeval_eq_eval₂Hom]
-    congr 2
-    · exact Subsingleton.elim _ _
-    · funext s; simp [Matrix.mul_apply]
-  obtain ⟨p, hp⟩ := E 1 y
-  have := eval_eq_zero_of_vanishing_on_mumfordTateMonoid hx (p := p) fun T hT => by
-    obtain ⟨p', hp'⟩ := E T 1
-    have := eval_eq_zero_of_vanishing_on_mumfordTateMonoid hy (p := p') fun T' hT' => by
-      rw [hp', mul_one]; exact hq _ (mul_mem hT hT')
-    rw [hp, one_mul]
-    rwa [hp', mul_one] at this
-  rwa [hp, one_mul] at this
 
 end MumfordTateTateForms

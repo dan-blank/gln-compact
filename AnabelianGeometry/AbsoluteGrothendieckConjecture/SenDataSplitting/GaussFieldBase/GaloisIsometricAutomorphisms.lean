@@ -37,16 +37,6 @@ theorem dense_relativeAlgebraicClosure (hD : closure {s : CC | isAlgebraicOverSu
 theorem continuous_isometricAut (σ : isometricAutFixing H) : Continuous σ.1 :=
   (AddMonoidHomClass.isometry_of_norm σ.1 σ.2.1).continuous
 
-theorem isometricAutRestrict_injective (hD : closure {s : CC | isAlgebraicOverSubfield H s} = Set.univ) :
-    Function.Injective (isometricAutRestrict H) := by
-  intro σ τ h
-  have h1 : ∀ x ∈ (relativeAlgebraicClosure H : Set CC), σ.1 x = τ.1 x := fun x hx => by
-    have h2 := congrArg (fun g => ((g ⟨x, hx⟩ : relativeAlgebraicClosure H) : CC)) h
-    simpa only [isometricAutRestrict_apply] using h2
-  have h2 : (σ.1 : CC → CC) = τ.1 :=
-    Continuous.ext_on (dense_relativeAlgebraicClosure H hD) (continuous_isometricAut H σ) (continuous_isometricAut H τ) h1
-  exact Subtype.ext (RingEquiv.ext (congrFun h2))
-
 theorem norm_algEquiv_relativeAlgebraicClosure (x0 : CC) (hx : x0 ∈ H) (h1 : 1 < ‖x0‖) (hcl : IsClosed (H : Set CC))
     (e : relativeAlgebraicClosure H ≃ₐ[H] relativeAlgebraicClosure H) (z : relativeAlgebraicClosure H) : ‖((e z : relativeAlgebraicClosure H) : CC)‖ = ‖(z : CC)‖ := by
   let : NontriviallyNormedField H := AbsoluteGrothendieck.LeafBundles.TraceDecomposition.subfieldNontriviallyNormedField₂ H x0 hx h1

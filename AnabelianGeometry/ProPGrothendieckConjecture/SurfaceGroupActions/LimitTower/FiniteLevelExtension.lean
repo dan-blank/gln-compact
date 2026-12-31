@@ -104,5 +104,4 @@ theorem allFiniteLevelExtension_holds : allFiniteLevelExtension := by
   exact mem_bot.2 ⟨d, u.injective ((huc d).trans hc')⟩
 
 theorem allFiniteLevelExtension_of : allTowerSecondProperty → allFiniteLevelExtension := fun _ => allFiniteLevelExtension_holds
-theorem fin_of' (h : allTowerAction) : allTowerFiniteness := fin_of h allFiniteLevelExtension_holds
 end ProPGrothendieck.SurfaceActionLimitTower.C

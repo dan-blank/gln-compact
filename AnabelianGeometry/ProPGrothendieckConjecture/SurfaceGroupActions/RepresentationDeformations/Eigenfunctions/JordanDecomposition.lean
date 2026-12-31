@@ -151,17 +151,3 @@ theorem commute_rep_aeval_of_rigid {Θ : Fam p X.E} (r : IsRigidFamily₂ Θ) {�
   show _ = _
   conv_rhs => rw [← this, mul_assoc, bc_inv_mul_bc, mul_one]
 end ProPGrothendieck.SurfaceGroupOuterActions.C
-namespace ProPGrothendieck.SurfaceGroupOuterActions
-open AbsoluteGrothendieck Matrix Polynomial C
-theorem jordanDecomposition_holds : FamilyJordanDecomposition := fun p _ X Θ nt => by
-  choose ν h using fun (ι : Type) [Fintype ι] [DecidableEq ι] (ρ : X.E →* Matrix ι ι ℚ_[p]) => exists_jordan_decomposition (Θ ι ρ)
-  refine ⟨ν, h, ⟨fun ρ _ => ?_, fun ι κ _ _ _ _ ρ ρ' c c' => ⟨fun A e => (h ι ρ).nat (h κ ρ') ((nt.2 ι κ ρ ρ' c c').1 A e), fun r e => ?_⟩⟩, fun r ι _ _ ρ a e m => ?_⟩
-  · simpa [trace] using (isNilpotent_trace_of_isNilpotent (h _ ρ).1).eq_zero
-  · simpa using (h _ r).nat ((h ι ρ).jordanNilpotentPart_kronecker_sum (h κ ρ')) (A := 1) (by rw [(nt.2 ι κ ρ ρ' c c').2 r e, one_mul, mul_one])
-  obtain ⟨f, -, w⟩ := exists_polynomial_isFunctionalCalculus id (Θ ι ρ).charpoly_monic.ne_zero
-  have := commute_rep_aeval_of_rigid r a (Polynomial.X - f) (fun T θ c s => matrix_ext_of_generalizedEigenvectors T fun z v g => ?_) m
-  · rwa [map_sub, aeval_X, show aeval (Θ ι ρ) f = Θ ι ρ - ν ι ρ by simpa using (w _ _ (aeval_self_charpoly _)).nat (h ι ρ).fc (A := 1) (by simp), sub_sub_cancel] at this
-  have u := w _ T (c ▸ aeval_self_charpoly T)
-  rw [map_sub, aeval_X, sub_mul, mul_sub, s, sub_mulVec, sub_mulVec, add_mulVec, ← mulVec_mulVec _ (aeval T f), u _ _ (g.shift s), ← mulVec_mulVec _ _ (aeval T f), u _ _ g, mulVec_smul]
-  simp [add_smul]
-end ProPGrothendieck.SurfaceGroupOuterActions

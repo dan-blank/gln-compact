@@ -145,12 +145,6 @@ def HyodoKummerIndependenceUniform.{u} : Prop :=
       [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
       S.F.natDegree = N → ‖S.de‖ = r0 → HyodoKummerIndependenceAt S c
 
-def HyodoKummerCupIndependenceUniform.{u} : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (N : ℕ) (r0 : ℝ), ∃ c : ℝ,
-    ∀ (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC] [CompleteSpace CC]
-      [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-      S.F.natDegree = N → ‖S.de‖ = r0 → HyodoKummerCupIndependenceAt S c
-
 def cupSymmetryBound.{u} : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (CC : Type u) [NontriviallyNormedField CC] [IsUltrametricDist CC]
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC), cupSymmetryBoundAt S

@@ -113,10 +113,6 @@ theorem rootMonomialOrthonormalPolyAt_thm (S : gaussFieldSetting p CC) : rootMon
     simp only [hcoeff] at this
     exact this
 
-theorem rootMonomialOrthonormalPoly_thm : rootMonomialOrthonormalPoly.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact rootMonomialOrthonormalPolyAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

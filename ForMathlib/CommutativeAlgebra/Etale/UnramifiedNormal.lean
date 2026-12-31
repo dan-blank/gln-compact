@@ -42,23 +42,6 @@ theorem Algebra.Etale.isDomain_and_isIntegrallyClosed (R : Type*) {A : Type*} [C
   have := (faithfulSMul_iff_algebraMap_injective _ _).2 injective
   exact ⟨injective.isDomain, .of_isIntegrallyClosedIn O (O ⊗[R] F)⟩
 
-theorem Algebra.FormallyUnramified.algHom_ext_of_isLocalRing {R S A k : Type*} [CommRing R]
-    [CommRing S] [Algebra R S] [CommRing A] [IsLocalRing A] [EssFiniteType R S]
-    [FormallyUnramified R S] [Algebra R A] [CommRing k] [Nontrivial k] [Algebra R k]
-    (ρ : A →ₐ[R] k) {f g : S →ₐ[R] A} (h : ρ.comp f = ρ.comp g) : f = g := by
-  have residue_eq : ρ (TensorProduct.productMap f g (elem R S)) = 1 := by
-    have : ρ.comp (TensorProduct.productMap f g) = (ρ.comp g).comp (TensorProduct.lmul' R) := by
-      ext x
-      · simpa using congr($h x)
-      · simp
-    simpa [lmul_elem] using congr($this (elem R S))
-  have key (x : S) : g x * TensorProduct.productMap f g (elem R S) =
-      f x * TensorProduct.productMap f g (elem R S) := by
-    simpa using congr(TensorProduct.productMap f g $(one_tmul_mul_elem (R := R) x))
-  obtain unit | unit := isUnit_or_isUnit_one_sub_self (TensorProduct.productMap f g (elem R S))
-  · exact AlgHom.ext fun x ↦ (unit.mul_right_cancel (key x)).symm
-  · simpa [residue_eq] using unit.map ρ
-
 variable {R O : Type*} [CommRing R] [CommRing O] [Algebra R O]
 
 theorem Subalgebra.isLocalization_atPrime_of_le [IsLocalRing O] [Algebra.EssFiniteType R O]

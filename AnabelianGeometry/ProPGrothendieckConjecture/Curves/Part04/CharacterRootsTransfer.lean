@@ -30,43 +30,12 @@ theorem abv_pow_sub_pow_lt_one (h : v a ≤ 1) (k : v b ≤ 1) (l : v (a - b) < 
     exact g2_ad na (abv_mul_lt_one_of_le_one_of_lt_one h i) (abv_mul_lt_one_of_le_one_of_lt_one (g2_p1 k n) l)
 variable {p : ℕ} [Fact p.Prime] (vp : v p < 1)
 include vp
-set_option synthInstance.maxSize 640 in
-theorem g2_dep (h : v a ≤ 1) (k : v b ≤ 1) {n : ℤ} (l : v (b - n * a) < 1) : v (b ^ p - a ^ (p - 1) * b) < 1 := by
-  obtain ⟨r, e⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (n ^ p - n) p).1 (by simp)
-  have e' : (n : K) ^ p = n + p * r := by exact_mod_cast congrArg (Int.cast : ℤ → K) (sub_eq_iff_eq_add'.1 e)
-  have i := fun n => na.apply_intCast_le_one (n := n) (by simp) (map_one v) (map_neg_eq_map v)
-  have : b ^ p - a ^ (p - 1) * b = (b ^ p - (n * a) ^ p) + (r * a ^ p * p - a ^ (p - 1) * (b - n * a)) := by
-    rw [mul_pow, e', ← pow_sub_one_mul (Fact.out : p.Prime).ne_zero a]; ring
-  rw [this]
-  exact g2_ad na (abv_pow_sub_pow_lt_one na k (by rw [map_mul]; exact mul_le_one₀ (i _) (v.nonneg _) h) l p)
-    (abv_sub_lt_one_of_lt_one na (abv_mul_lt_one_of_le_one_of_lt_one (by rw [map_mul]; exact mul_le_one₀ (i _) (v.nonneg _) (g2_p1 h _)) vp) (abv_mul_lt_one_of_le_one_of_lt_one (g2_p1 h _) l))
 set_option synthInstance.maxSize 768 in
 theorem not_abv_intCast_lt_one_of_not_dvd {n : ℤ} (h : ¬ (p : ℤ) ∣ n) : ¬ v n < 1 := fun l => by
   obtain ⟨u, w, e⟩ := (Nat.prime_iff_prime_int.1 Fact.out).irreducible.coprime_iff_not_dvd.2 h
   have := g2_ad na (abv_mul_lt_one_of_le_one_of_lt_one (by first | simpa using ((na.apply_intCast_le_one (n := u))) | exact_mod_cast ((na.apply_intCast_le_one (n := u))) | exact fun _ _ _ _ _ => ((na.apply_intCast_le_one (n := u))) _ ‹_› _ ‹_› | exact fun _ => ((na.apply_intCast_le_one (n := u))) | (convert ((na.apply_intCast_le_one (n := u))) <;> first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim)) | with_unfolding_all exact ((na.apply_intCast_le_one (n := u))) | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim)) vp) (abv_mul_lt_one_of_le_one_of_lt_one (by first | simpa using ((na.apply_intCast_le_one (n := w))) | exact_mod_cast ((na.apply_intCast_le_one (n := w))) | exact fun _ _ _ _ _ => ((na.apply_intCast_le_one (n := w))) _ ‹_› _ ‹_› | exact fun _ => ((na.apply_intCast_le_one (n := w))) | (convert ((na.apply_intCast_le_one (n := w))) <;> first | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim)) | with_unfolding_all exact ((na.apply_intCast_le_one (n := w))) | rfl | assumption | exact Subsingleton.elim _ _ | infer_instance | fun_prop | (simp; done) | ring1 | omega | positivity | (norm_num; done) | (ext; simp; done) | (congr 1; done) | (simp_all; done) | exact Measurable.aemeasurable (by first | assumption | fun_prop | solve_by_elim)) l)
   rw [show (u : K) * p + w * n = 1 by exact_mod_cast congrArg (Int.cast : ℤ → K) e] at this
   simp at this
-set_option synthInstance.maxSize 640 in
-theorem g2_ind (h : v a = 1) (k : v b ≤ 1) (l : ∀ n : ℤ, ¬ v (b - n * a) < 1) (m n : ℤ) : v (m * a + n * b) = max (v m) (v n) := by
-  have i := fun n => na.apply_intCast_le_one (n := n) (by simp) (map_one v) (map_neg_eq_map v)
-  obtain ⟨g, m, n, c, rfl, rfl⟩ : ∃ g m' n' : ℤ, IsCoprime m' n' ∧ m = g * m' ∧ n = g * n' := by
-    obtain ⟨m', n', e, e', c⟩ := extract_gcd m n
-    exact ⟨_, m', n', (gcd_isUnit_iff _ _).1 c, e, e'⟩
-  have q : ∀ n : ℤ, (p : ℤ) ∣ n → v n < 1 := by
-    rintro _ ⟨r, rfl⟩
-    simpa [mul_comm] using abv_mul_lt_one_of_le_one_of_lt_one (i r) vp
-  have o : ¬ ((p : ℤ) ∣ m ∧ (p : ℤ) ∣ n) := fun o => (Nat.prime_iff_prime_int.1 Fact.out).not_isUnit (c.isUnit_of_dvd' o.1 o.2)
-  have e1 : max (v m) (v n) = 1 := (max_le (i _) (i _)).eq_of_not_lt fun s => o ⟨by_contra fun t => not_abv_intCast_lt_one_of_not_dvd na vp t (max_lt_iff.1 s).1, by_contra fun t => not_abv_intCast_lt_one_of_not_dvd na vp t (max_lt_iff.1 s).2⟩
-  have e2 : v (m * a + n * b) = 1 := ((na _ _).trans (max_le (by simpa [h] using i m) (by rw [map_mul]; exact mul_le_one₀ (i _) (v.nonneg _) k))).eq_of_not_lt fun s => by
-    by_cases t : (p : ℤ) ∣ n
-    · exact not_abv_intCast_lt_one_of_not_dvd na vp (fun u => o ⟨u, t⟩) (by simpa [h, mul_comm] using abv_sub_lt_one_of_lt_one na s (abv_mul_lt_one_of_le_one_of_lt_one k (q n t)))
-    obtain ⟨u, w, e⟩ := (Nat.prime_iff_prime_int.1 Fact.out).irreducible.coprime_iff_not_dvd.2 t
-    have e' : (u : K) * p + w * n = 1 := by exact_mod_cast congrArg (Int.cast : ℤ → K) e
-    refine l (-(w * m)) (lt_of_eq_of_lt (congrArg v ?_) (g2_ad na (abv_mul_lt_one_of_le_one_of_lt_one (i w) s) (abv_mul_lt_one_of_le_one_of_lt_one k (abv_mul_lt_one_of_le_one_of_lt_one (i u) vp))))
-    push_cast
-    linear_combination -b * e'
-  push_cast
-  rw [mul_assoc, mul_assoc, ← mul_add, map_mul, map_mul, map_mul, ← mul_max_of_nonneg _ _ (v.nonneg _), e1, e2]
 end
 theorem act_prod_eq_transfer_mul_prod {G A K : Type} [Group G] [CommGroup A] [Field K] (a : G →* RingAut K) (H : Subgroup G) [H.FiniteIndex] (l : H →* A) (χ : A →* K) (hχ : ∀ g x, a g (χ x) = χ x) {w : K}
     (hw : ∀ h : H, a h w = χ (l h) * w) {n : ℕ} (f : Fin n → G) (b : Function.Bijective fun i => (f i : G ⧸ H)) (g : G) : a g (∏ i, a (f i) w) = χ (MonoidHom.transfer l g) * ∏ i, a (f i) w := by

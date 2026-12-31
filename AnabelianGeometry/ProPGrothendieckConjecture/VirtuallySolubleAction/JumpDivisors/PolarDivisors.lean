@@ -86,5 +86,4 @@ theorem jl_of_pe (pe : RisingFamiliesPersist) : PolarDivisorsLayerProperty := by
     cl _ _ W' T' (fun Ψ => ⟨(u Ψ).1.2.1, le_sup_right.trans (u Ψ).1.2.2.1⟩) (fun Ψ => ⟨(t Ψ).1.2.1, le_sup_right.trans (t Ψ).1.2.2.1⟩) (g2 _ r2) (t2 _).2 c m.2⟩)
   have y : (r • fun y => Φ.1 y - 1) ∈ TwistedCoboundaries Φ.1 := smul_mem _ _ (subset_span rfl)
   simpa using add_mem (mem_coboundaries_of_comp_eq_zero_of_finiteIndex (Subgroup.inclusion h.2.1) _ ((u Φ).1.2.2.1 (mem_sup_left (sub_mem m.1 (bu y).1))) (sub_eq_zero.2 q.symm)) y
-theorem jl_of_bf_un_ul_pe_sw_yk_yi (h : BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist ∧ SplittingSymmetries ∧ YK' ∧ StableFamilyInclusion) : PolarDivisorsLayerProperty := jl_of_pe h.2.2.2.1
 end ProPGrothendieck.VirtuallySolubleAction

@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Reductions.InfiniteImage
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Reductions.CommonKernel
 
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves
@@ -39,5 +39,4 @@ def M6 : Prop := ForAllPairActions fun p _ _ _ A O h x P _ _ _ _ _ A₀ μ κ N 
 def SubnormalChainPairActionStatement : Prop := ForAllPairActions fun p _ _ Y A O h x _ _ _ _ _ _ _ _ κ N => ∀ (n : MulAut Y.Q) A₁ r i (e : Fin r → Ix h) (ζ : CharacterSpace₂ p O), Continuous n → A₁.IsComposedWith A n → EnumeratesComplementOfPair₂ i e → Tr ζ → HasBigImageAt O x i e (κ '' N) ζ →
   (∀ g ∈ N, IsTrivialOnHoms p O (κ g) → ActsByScalars p O (n * κ g * n⁻¹ * (κ g)⁻¹)) → A.HaveEqualCocycleKernels O A₁ ζ.1
 def S0c : Prop := ForAllPairActions fun _ _ X Y A _ _ _ P _ _ _ _ _ A₀ μ κ N => ∀ (A₁ : Cu X Y.Q) (φ : P →* _), Continuous φ → A₁.IsComposedWith A₀ φ → A₁.CurveMapAuxCondition → NearlyCommutesWith μ κ φ N → MulAut.conj.range.relIndex (N.map κ) = 0 → ∃ θ, A₁.Im A θ
-def SubnormalChainImplications : Prop := (PowersReducibleOfScalarOpenSubgroup → NormalSubgroupsOfBigGroup) ∧ (NormalSubgroupsOfBigGroup → IntertwinersOfPerfectCore) ∧ (PowersReducibleOfScalarOpenSubgroup → B1 → B2 → BigImageGeneric → BigImageOnGoodLayers) ∧ (NormalSubgroupsOfBigGroup → BigImageGeneric → BigImageClosedSubgroup) ∧ (NormalSubgroupsOfBigGroup → IntertwinersOfPerfectCore → M6 ∧ SubnormalChainPairActionStatement) ∧ (BigImageOnGoodLayers → BigImageClosedSubgroup → M6 → SubnormalChainPairActionStatement → S0c)
 end ProPGrothendieck.HyperbolicCurves

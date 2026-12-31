@@ -61,7 +61,5 @@ def originBoundsWeightOnePart : Prop := ∀ (h R : ℕ) (D : ConstantClassModulo
         (∀ q, ∃ v', IsHolomorphicOverRadius D.β (D.r n) v' ∧ v q = PowerSeries.X * v') → (∀ q, PowerSeries.coeff 1 (v q) = 0) →
         ∀ q, ‖PowerSeries.coeff 2 (v q)‖ * (p : ℝ) ^ n ≤ C'
 
-def kernelHalfDimensionOfFrames : Prop := invariantFrameExists₂ p → frameNormAndGramInverse p → originBoundsWeightOnePart p → kernelAtLeastHalfDimension p
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.LagrangianKernel

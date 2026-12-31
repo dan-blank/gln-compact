@@ -89,11 +89,5 @@ theorem exists_eq_toLevelFractionField_div (x : bkΦ hG) : ∃ a b : IteratedPow
   rw [e1, hx, map_div₀]
   rfl
 
-theorem levelFractionField_ringHom_ext (φ ψ : bkΦ hG →+* bkΦ hG) (he : ∀ f, D.A n D.F f → φ (toLevelFractionField hG f) = ψ (toLevelFractionField hG f)) :
-    φ = ψ := by
-  ext x
-  obtain ⟨a, b, ha, hb, -, rfl⟩ := exists_eq_toLevelFractionField_div hG x
-  rw [map_div₀, map_div₀, he a ha, he b hb]
-
 end
 end AbsoluteGrothendieck.ConstantClassPlane.BoundedBasis

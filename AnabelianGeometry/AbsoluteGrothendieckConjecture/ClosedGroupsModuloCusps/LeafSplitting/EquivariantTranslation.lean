@@ -37,7 +37,6 @@ theorem shift_actA_comm {σ : padicInertiaSubgroup p} (hσ : σ ∈ Z.B.H0) {f :
     rw [(h2 σ hσ).1 i, evZ_th_eq_of_sub_single_mem_pA h i _ (by rw [← latticeAction_single_one]; exact (h2 σ hσ).2 _)]).2 f hf
 
 def translatedLeafRestriction : openDiscConvergentSubring p Z.M.h →+* PS m Z.G.CC := (leafRestrictionRingHom Z.G.io Z.β).comp (openDiscShiftRingHom (torsion_exists_pow_prime_pow_eq_one hd))
-theorem translatedLeafRestriction_apply (f : openDiscConvergentSubring p Z.M.h) : translatedLeafRestriction hd f = onL Z.G.io Z.β (shift p ζ f) := leafRestrictionRingHom_apply _ _ _
 def iwasawaToTranslatedLeaf : padicIntMvPowerSeries p Z.M.h →+* PS m Z.G.CC := (leafRestrictionRingHom Z.G.io Z.β).comp (iwasawaShiftRingHom (torsion_exists_pow_prime_pow_eq_one hd))
 theorem iwasawaToTranslatedLeaf_apply (g : padicIntMvPowerSeries p Z.M.h) : iwasawaToTranslatedLeaf hd g = onL Z.G.io Z.β (shift p ζ (zA p g)) := leafRestrictionRingHom_apply _ _ _
 theorem onL_shift_mem_S {f : padicComplexPowerSeries p Z.M.h} (hf : f ∈ openDiscConvergentSubring p Z.M.h) : onL Z.G.io Z.β (shift p ζ f) ∈ m0_S Z :=

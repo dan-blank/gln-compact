@@ -18,8 +18,6 @@ def tw_j : F →* (galoisSemidirectRight ρ).ker where
     show (⟨a * b, 1⟩ : F ⋊[ρ] H) = ⟨a, 1⟩ * ⟨b, 1⟩
     apply SemidirectProduct.ext <;> simp
 
-theorem tw_j_coe (f : F) : ((tw_j ρ f : (galoisSemidirectRight ρ).ker) : galoisSemidirect ρ) = semidirectMk ρ f 1 := rfl
-
 def semidirectKernelEquiv : F ≃* (galoisSemidirectRight ρ).ker :=
   { tw_j ρ with
     invFun := fun q => galoisSemidirectLeft ρ q.1
@@ -32,8 +30,6 @@ def semidirectKernelEquiv : F ≃* (galoisSemidirectRight ρ).ker :=
       rfl }
 
 theorem semidirectKernelEquiv_apply (f : F) : semidirectKernelEquiv ρ f = tw_j ρ f := rfl
-theorem semidirectKernelEquiv_symm_apply (q : (galoisSemidirectRight ρ).ker) : (semidirectKernelEquiv ρ).symm q = galoisSemidirectLeft ρ q.1 := rfl
-
 theorem semidirect_conj_mk_one (γ : F ⋊[ρ] H) (f : F) :
     γ * (⟨f, 1⟩ : F ⋊[ρ] H) * γ⁻¹ = ⟨γ.left * ρ γ.right f * γ.left⁻¹, 1⟩ := by
   apply SemidirectProduct.ext

@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.VirtuallySolubleAction.Statements.PolynomialLayers
-import AnabelianGeometry.ProPGrothendieckConjecture.VirtuallySolubleAction.Statement
 
 noncomputable section
 namespace ProPGrothendieck.VirtuallySolubleAction
@@ -71,10 +70,5 @@ def NoIsotropicMovingPart : Prop := ForAllGroupsAndCharacteristicLayers (AY' fun
 def H4' : Prop := ForAllGroupsAndCharacteristicLayers (AY' fun _ _ Q _ _ G U₀ Y _ => ∃ U₁ ≤ U₀, IsOpenCharacteristicSubgroup U₁ ∧ ∀ U ≤ U₁, IsOpen (U : Set Q) → A2 G U₁ (Y U) ∧ HoldsOffThinSet fun ψ => Y U ψ ⊓ pp (Y U) ψ = TwistedCoboundaries ψ)
 def NoOrthogonalSplitting : Prop := ForAllNormalisersWithoutFiniteOrbit (AY' fun p _ Q _ _ G U₀ Y _ => ∀ (M : ∀ U : Subgroup Q, Fa p U) n, IsPersistentOfRank G U₀ M n → (∀ U ≤ U₀, IsOpen (U : Set Q) → A2 G U₀ (Y U) ∧ HoldsOffThinSet fun ψ => M U ψ ⊓ pp (M U) ψ = TwistedCoboundaries ψ) →
   M = Y ∨ HoldsOffThinSet (fun ψ => Y U₀ ψ = ContinuousTwistedCocycles ψ) → n = 0 ∨ HoldsOffThinSet fun ψ => M U₀ ψ = ContinuousTwistedCocycles ψ)
-def H6 : Prop := ForAllNormalisersWithoutFiniteOrbit fun p _ Q _ _ _ G U₀ => (∀ U ≤ U₀, IsOpen (U : Set Q) → A2 (p := p) (U := U) G U₀ ContinuousTwistedCocycles) → ∃ U ≤ U₀, IsOpenCharacteristicSubgroup U ∧ LiesInFrattiniSubgroup p U ∧ ∀ I : Fa p U, IsIdealFamily G I → HoldsOffThinSet (fun ψ => I ψ = TwistedCoboundaries ψ) ∨ HoldsOffThinSet fun ψ => I ψ = ContinuousTwistedCocycles ψ
-def H7 : Prop := ForAllGroupsAndCharacteristicLayers fun p _ _ _ _ _ G U => A2 (p := p) (U := U) G U ContinuousTwistedCocycles → LiesInFrattiniSubgroup p U → (∀ I : Fa p U, IsIdealFamily G I → HoldsOffThinSet (fun ψ => I ψ = TwistedCoboundaries ψ) ∨ HoldsOffThinSet fun ψ => I ψ = ContinuousTwistedCocycles ψ) → ∃ O ≤ U, IsOpenCharacteristicSubgroup O ∧ ActsIrreduciblyOnLayer p (cs G) O
-def IrreducibleLayersOfNotSoluble : Prop := ForAllNormalisersWithoutFiniteOrbit fun p _ Q _ _ _ G U₀ => ¬ IsVirtuallySolubleOn G {l : Q → ℂ_[p] | IsZeroExtendedHom U₀ l} → IrreducibleOnCofinalLayers p (cs G)
 def SolubleNormalSubgroupFinite : Prop := ForAllFrattiniTrivialCompactGroups fun p _ Q _ _ _ G => ∀ K ≤ G, MulAut.conj.range ≤ K → G ≤ Subgroup.normalizer (K : Set _) → IrreducibleOnCofinalLayers p (cs G) → (∀ O, IsOpenCharacteristicSubgroup O → IsVirtuallySolubleOn K {l : Q → ℂ_[p] | IsZeroExtendedHom O l}) → MulAut.conj.range.relIndex K ≠ 0
-def CurvesHaveNoFiniteOrbit : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K], p ≠ 2 → IsSubPadic p K → ForAllSurfaceGroupActions₂ p K fun _ _ f s c i => i → c → f ∧ s
-def OfF : Prop := (H2 → H3 → H4' → NoOrthogonalSplitting → H6 → H7 → IrreducibleLayersOfNotSoluble) ∧ (SolubleNormalSubgroupFinite → IrreducibleLayersCriterion → CurvesHaveNoFiniteOrbit) ∧ (FiniteOrbitOfAllLayers → IrreducibleLayersOfNotSoluble → SolubleNormalSubgroupFinite → IrreducibleLayersCriterion → CurvesHaveNoFiniteOrbit → SubPadicCurveCriterion) ∧ (IrreducibleLayersCriterion → SurfaceQuotientExamples → CurvesHaveNoFiniteOrbit → MM)
 end ProPGrothendieck.VirtuallySolubleAction

@@ -18,7 +18,6 @@ theorem lengthFourPart_holds : LengthFourPart p := De.lengthFourPart_holds₂ p
 theorem innerNilpotentAlgebraStep_holds₂ : AlgebraicStep p := PrimitiveSeriesAlgebra.innerNilpotentAlgebraStep_holds₃ p
 theorem vertexRelation_holds₂ : RelationStatement p := SenBoundCusps.vertexRelation_holds₃ p
 theorem cuspLogarithm_holds : CuspProperty p := SenBoundCusps.cuspLogarithm_holds₃ p
-theorem derivationWithEigenvectors_holds : DerivationWithEigenvectors p := St.st_str p
 theorem existsPrimitiveLevel_holds : PrimitivityStatement p := Pr.existsPrimitiveLevel_holds₂ p
 theorem covectorEigenform₂ : CovectorEigenform p := SymmetryWeightVectors.covectorEigenform_holds p
 theorem kummerSymbolOnInertiaFixedField_holds : InertiaSubgroupProperty p := SymmetryWeightVectors.symmetry_statement_holds p

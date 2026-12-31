@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.FrattiniLayerStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.CommutingPowersStatements
 
 noncomputable section
 namespace ProPGrothendieck.VirtuallySolubleAction
@@ -45,7 +45,4 @@ def NonconstantFiniteOrderAdditive : Prop := ForAllSurfaceAutomorphismSubgroups 
 def FiniteOrbitOfAllLayers : Prop := ForAllSurfaceAutomorphismSubgroups fun p _ Q _ _ _ P => ∀ x, HoldsForPowersOnAllLayers p P x → ∃ N : OpenSubgroup Q, ∀ k ∈ P, (∀ q, (k q)⁻¹ * q ∈ N) → ∃ q, k x ∈ (Subgroup.zpowers (q * x * q⁻¹)).topologicalClosure
 def RankEqHilbertFunctionDifference : Prop := ∀ (A I J R M : Type) [CommRing A] [IsDomain A] [IsNoetherianRing A] [Finite I] [Finite J] [CommRing R] (e : MvPowerSeries (I ⊕ J) A ≃+* R) [AddCommGroup M] [Module R M] [Module.Finite R M] (d : ℕ) (𝔭 : Ideal R),
   𝔭 = Ideal.span (Set.range fun i => e (X (.inl i))) → (∀ n, d ∣ Module.finrank (R ⧸ 𝔭) (↥(𝔭 ^ n • ⊤ : Submodule R M) ⧸ (𝔭 • ⊤ : Submodule R ↥(𝔭 ^ n • ⊤ : Submodule R M)))) → d ∣ Module.finrank R M
-def IndexDividesStableCocycleRank : Prop := IR.ForallSurfaceGroupAutomorphisms fun p _ Q _ _ _ _ => ∀ (O U : Subgroup Q) h (x : _ → O) (χ : _ →* SurfacePowerSeriesRing p h) (W : Submodule (SurfacePowerSeriesRing p h) (O → SurfacePowerSeriesRing p h)), IsUniversalSurfaceCharacter x χ → O ≤ U → U ≤ Subgroup.normalizer (O : Set Q) → TwistedCoboundaries χ ≤ W → W ≤ ContinuousTwistedCocycles χ →
-  (∀ q ∈ U, ∀ (σ : SurfacePowerSeriesRing p h →+* SurfacePowerSeriesRing p h) (k : O → O), Continuous σ → (∀ y, (k y : Q) = q⁻¹ * y * q ∧ σ (χ (k y)) = χ y) → ∀ c ∈ W, σ ∘ c ∘ k ∈ W) → O.relIndex U ∣ Module.finrank (SurfacePowerSeriesRing p h) W - 1
-def OfA : Prop := (FlatDecomposition → TransformUniqueRankLeOrder → CyclicCoveringFixedClasses → DescentAlongLayers → NonconstantFiniteOrderAdditive) ∧ (RankEqHilbertFunctionDifference → IndexDividesStableCocycleRank)
 end ProPGrothendieck.VirtuallySolubleAction

@@ -120,23 +120,6 @@ def CurveAuxiliaryCondition : Prop := ∃ σ, ∃ κ ∈ H, ∃ κ' ∈ H, D.M �
 theorem CurveAuxiliaryCondition.symm (h : CurveAuxiliaryCondition x x' F) : CurveAuxiliaryCondition x' x F := let ⟨σ, κ, a, κ', b, c, d, E, e, f⟩ := h; ⟨σ, κ', b, κ, a, d, c, E, e, f.symm⟩
 variable (le : P ≤ H) (hF : ∀ E ∈ F, ∀ a ∈ H, ∀ b ∈ H, E (a * b) = E a + E b)
 include le hF
-theorem all {q : ℕ} (q0 : q ≠ 0) (hq : ∀ d, d ^ q ∈ H) {I : Type} [Finite I] {D : I → egD p P H ρ} {x : ∀ i, (D i).X} (z : ∀ i, (D i).z (x i)) {i k : I} (n : i ≠ k) (h : CurveAuxiliaryCondition (x i) (x k) F) :
-    ∃ (σ : Z) (κ : I → J), (∀ u, κ u ∈ H ∧ (D u).M σ (x u) ((D u).t (x u) (κ u))) ∧ ∃ E ∈ F, E (κ i) ≠ E (κ k) := by
-  classical
-  obtain ⟨σ, κ, a, κ', b, c, d, E, e, f⟩ := h
-  have := Fintype.ofFinite I
-  choose m m0 l l1 l2 using fun u => pw le q0 hq (z u) σ
-  have : ∀ u, ∃ c, (c ∈ H ∧ (D u).M (σ ^ ∏ u, m u) (x u) ((D u).t (x u) c)) ∧ (u = i → c = κ ^ ∏ u, m u) ∧ (u = k → c = κ' ^ ∏ u, m u) := fun u => by
-    obtain rfl | g := eq_or_ne u i
-    · exact ⟨_, ⟨H.pow_mem a _, f_pow c _⟩, fun _ => rfl, (absurd · n)⟩
-    obtain rfl | g' := eq_or_ne u k
-    · exact ⟨_, ⟨H.pow_mem b _, f_pow d _⟩, (absurd · g), fun _ => rfl⟩
-    obtain ⟨o, s⟩ := Finset.dvd_prod_of_mem m (Finset.mem_univ u)
-    exact ⟨_, ⟨H.pow_mem (l1 u) o, by rw [s, pow_mul]; exact f_pow (l2 u) o⟩, (absurd · g), (absurd · g')⟩
-  choose c c1 c2 c3 using this
-  refine ⟨_, c, c1, E, e, ?_⟩
-  rw [c2 i rfl, c3 k rfl, map_pow_eq_mul_of_additive_on (hF E e) a, map_pow_eq_mul_of_additive_on (hF E e) b]
-  exact fun o => f (mul_left_cancel₀ (Nat.cast_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun u _ => m0 u)) o)
 variable (z : D.z x) (z' : D'.z x') (e : E ∈ F)
 include z z' e
 theorem l0 (a : K σ x κ) (b : K σ x' κ') (m : κ ∈ H) (m' : κ' ∈ H) {n : ℤ_[p]} (h : ∀ d ∈ P, n ∣ E d) (g : ¬ n ∣ E κ - E κ') : CurveAuxiliaryCondition x x' F := by

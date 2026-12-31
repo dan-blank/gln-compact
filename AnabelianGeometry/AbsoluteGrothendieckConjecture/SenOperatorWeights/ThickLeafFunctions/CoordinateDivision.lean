@@ -87,13 +87,6 @@ theorem eq_zero_of_NLe (hr : ∀ i, 0 < r i) {x : LeafSeriesFractionField m CC} 
   rw [eq_zero_of_HLe hr (mul_nonpos_of_nonpos_of_nonneg hK (pow_nonneg (hr 0).le a)) hg, map_zero] at e
   exact (mul_eq_zero.mp e).resolve_right (pow_ne_zero _ fractionCoord_ne_zero)
 
-theorem eq_zero_of_HLe_small (S : thickLeafComponentSetting io β r Ξ) (hG : Gen β r) {f : PS m CC}
-    (hf : ∀ ε, 0 < ε → HLe β r f ε) : f = 0 := by
-  obtain ⟨g, hg⟩ := Cmp_exists S ⟨1, hf 1 one_pos⟩
-  refine eq_zero_of_HLe S.pos le_rfl ((HLe_iff S hG hg le_rfl).mpr fun a ha => ⟨hg.2 a ha, fun I => ?_⟩)
-  exact le_of_forall_pos_le_add fun ε hε => by
-    rw [zero_add]; exact ((HLe_iff S hG hg hε.le).mp (hf ε hε) a ha).2 I
-
 theorem mem_W0_of_cross {R f : ℕ} (L : LeafModule₂ p CC m h R f) (hd : L.dK ≠ 0) {ψ : Fin R → LeafSeriesFractionField m CC}
     (hψ : ∀ i j, ψ i * L.dK j - ψ j * L.dK i = 0) : ψ ∈ L.W0 := by
   obtain ⟨k, hk⟩ := Function.ne_iff.mp hd
@@ -102,9 +95,5 @@ theorem mem_W0_of_cross {R f : ℕ} (L : LeafModule₂ p CC m h R f) (hd : L.dK 
   rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, div_eq_iff hk']
   exact (sub_eq_zero.mp (hψ i k)).symm
 
-theorem classNormLe_zero_iff_mem_coboundaries {R f : ℕ} (L : LeafModule₂ p CC m h R f) (hr : ∀ i, 0 < r i) (hd : L.dK ≠ 0)
-    {ψ : Fin R → LeafSeriesFractionField m CC} : L.Bd r ψ 0 ↔ ψ ∈ L.W0 :=
-  ⟨fun hψ => mem_W0_of_cross L hd fun i j => eq_zero_of_NLe hr le_rfl (hψ i j),
-    fun hψ => Bd_of_mem_W0 L hψ 0⟩
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

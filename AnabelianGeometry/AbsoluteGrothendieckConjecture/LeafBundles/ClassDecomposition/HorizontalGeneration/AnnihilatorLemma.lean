@@ -13,12 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     [MulSemiringAction G Cp]
     {S : W4Base p Cp G} {L : LeafData S} {Y : leafFunctionData S L}
 
-def stableTateIdealContainsOne (Y : leafFunctionData S L) (r : ℝ) : Prop :=
-  ∀ J : Set (MvPowerSeries (Fin S.g) Cp), J ⊆ tateAlgebraEqualRadius Cp S.g r →
-    (∀ a ∈ J, ∀ b ∈ J, a + b ∈ J) → (∀ f ∈ tateAlgebraEqualRadius Cp S.g r, ∀ b ∈ J, f * b ∈ J) →
-    (∀ b ∈ J, Y.ds b ∈ J) → (∃ g ∈ tateAlgebraEqualRadius Cp S.g r, 1 + Y.sF * g ∈ J) →
-    (1 : MvPowerSeries (Fin S.g) Cp) ∈ J
-
 theorem ideal_exists (N : leafBundle S L Y) {r : ℝ} (hrad : r ∈ admissibleNormRadii Cp p)
     (E : Matrix (Fin N.B.n) (Fin N.B.n) (MvPowerSeries (Fin S.g) Cp))
     (hE : ∀ i j, E i j ∈ tateAlgebraEqualRadius Cp S.g r) (hEE : E * E = E) (heE : N.B.e r * E = E)
@@ -135,19 +129,6 @@ theorem ideal_exists (N : leafBundle S L Y) {r : ℝ} (hrad : r ∈ admissibleNo
   refine ⟨J, hJR, hJadd, hJmul, hJds, ⟨g, g.2, by rw [hg']; exact haJ⟩, fun b hb v hv => ?_⟩
   obtain ⟨f, hf, hwf⟩ := (hHs _).1 (hb.2 v hv)
   exact ⟨f, hf, hwf⟩
-
-theorem annR_of_ideal (N : leafBundle S L Y)
-    (hI : ∀ r ∈ admissibleNormRadii Cp p, stableTateIdealContainsOne Y r) : annihilatorLemmaAtRadius N := by
-  intro r hrad E hE hEE heE _ hst y k hs hhs hmod w hw
-  obtain ⟨J, hJR, hJadd, hJmul, hJds, hJg, hJ⟩ :=
-    ideal_exists N hrad E hE hEE heE hst y k hs hhs hmod
-  obtain ⟨f, hf, hwf⟩ := hJ 1 (hI r hrad J hJR hJadd hJmul hJds hJg) w hw
-  rw [one_smul] at hwf
-  exact ⟨f, hf, hwf⟩
-
-theorem horizontalGeneration_of_stableTateIdealContainsOne (N : leafBundle S L Y)
-    (hI : ∀ r ∈ admissibleNormRadii Cp p, stableTateIdealContainsOne Y r) : horizontalGeneration N :=
-  horizontalGeneration_of_annihilatorLemmaAtRadius N (annR_of_ideal N hI)
 
 end
 

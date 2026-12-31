@@ -25,13 +25,6 @@ def groupWithMarkedCover (hZ : CycleJetsHodgeTate p) (hN : ModuleJetsOfCycleJets
     obtain rfl : τ = τ' := Subtype.ext h
     exact c.pr_eq τ y
 
-theorem oneCuspOpenSubgroup_of_jets (hC : CapEx_Cut p) (hS : Sub_Cut p) (hZ : CycleJetsHodgeTate p) (hN : ModuleJetsOfCycleJets p) (hG : GoodOfJetsHodgeTate p) :
-    OneCaseStatement p := by
-  intro X V hV
-  obtain ⟨B1, j, h1, h2, h3, h4, h5, h6⟩ := hS X.toBase V hV
-  obtain ⟨c, hc1, hc2⟩ := hC B1
-  exact ⟨groupWithMarkedCover hZ hN hG B1 (h6 X.htm) c hc1 hc2, j, hc1, h1, h2, h3, h4, hc2, h5⟩
-
 theorem weightOneForm_rk (M : Mod X) : 2 ≤ M.R := by
   have : Finite (X.F ⧸ M.V) := Subgroup.quotient_finite_of_isOpen _ (isOpen_and_exists_pair M).1
   have h1 : M.V.index ≠ 0 := Subgroup.index_ne_zero_of_finite

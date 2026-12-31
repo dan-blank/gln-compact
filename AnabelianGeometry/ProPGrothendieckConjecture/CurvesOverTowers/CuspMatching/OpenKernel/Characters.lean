@@ -21,44 +21,6 @@ theorem go_sh (sw : SheetWeierstrassFactorization) (p2 : p ≠ 2) (s : D.IsDiscS
   have q := ev_smul_apply_of_fixes_c w.1.1 (fun y => mem_Fx_iff_forall_apply_eq.1 ((go_geo D).1 a) _ ⟨y, rfl⟩) w.1.2.1
   rw [mem_Fx_iff_forall_apply_eq.1 (s2 a) t rfl] at q
   exact (z2 _ d (q ▸ n)).not_ge (by simpa [s3, q] using w.1.2.2)
-theorem go_lin (l1 : L1) (l2 : L2) (p2 : p ≠ 2) (s : D.IsDiscSheet₂ t V ρ b) {I : Type} [Fintype I] {e : I → X.Au → ℤ_[p]} {a w : I → ℂ_[p]} (h : ∀ i, D.HasValueAtPlace₅ t V (e i) (a i)) (z : ∀ s ∈ D.J, ∑ i, w i * zC p (e i s) = 0) : ∑ i, w i * a i = 0 := by
-  classical
-  have al := (l1 p X p2 D t V ρ b s).1.2
-  have L := l2 p X p2 D t V
-  obtain ⟨c₀, φ₀, h₀⟩ := al 0 ⟨by simp, by simp, fun W o => ⟨D.J, ⟨le_rfl, (go_geo D).2, fun _ _ _ _ m _ => m⟩, fun _ _ => mem_of_mem_nhds o⟩⟩
-  have : ∀ i, ∃ c φ, D.Lo t V (p ^ 2 * ρ) b (e i) c φ ∧ φ 1 = a i := fun i => by
-    obtain ⟨r, d, φ, u, v⟩ := h i
-    obtain ⟨c, ψ, o⟩ := al _ u.2.2.1
-    exact ⟨c, ψ, o, ((L _ _ _ _ _ u).1 _ _ _ _ o).2 ▸ v⟩
-  choose c φ u v using this
-  have k : ∀ q : I → ℚ_[p], (∀ s ∈ D.J, ∑ i, q i * e i s = 0) → ∑ i, q i • a i = 0 := fun q o => by
-    obtain ⟨m, hm⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ_[p]) q
-    choose y hy using hm
-    replace hy : ∀ i, (y i : ℚ_[p]) = m.1 * q i := hy
-    have : ∀ F : Finset I, ∃ c', D.Lo t V (p ^ 2 * ρ) b (∑ i ∈ F, y i • e i) c' (φ₀ + ∑ i ∈ F, zC p (y i) • φ i) := fun F => by
-      induction F using Finset.induction_on with
-      | empty => exact ⟨c₀, by simpa using h₀⟩
-      | insert i F n ih => exact ih.elim fun c' g => ⟨_, by rw [Finset.sum_insert n, Finset.sum_insert n, add_comm (y i • _), add_comm (zC p _ • _), ← add_assoc]; exact (L _ _ _ _ _ g).2.1 _ _ _ _ (u i)⟩
-    obtain ⟨c', g⟩ := this Finset.univ
-    rw [show ∑ i, y i • e i = 0 from funext fun s => (em (s ∈ D.J)).elim (fun n => Subtype.ext (by
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, PadicInt.coe_sum, PadicInt.coe_mul, hy, mul_assoc, ← Finset.mul_sum, o s n, mul_zero]; rfl))
-      fun n => by simp [fun i => (u i).2.2.1.2.1 s n]] at g
-    have := congrFun ((L _ _ _ _ _ g).1 _ _ _ _ h₀).2 1
-    simp only [Pi.add_apply, add_eq_left, Finset.sum_apply, Pi.smul_apply, v, smul_eq_mul, show ∀ i, zC p (y i) = zC p m.1 * algebraMap _ _ (q i) from fun i => (congrArg (algebraMap ℚ_[p] ℂ_[p]) (hy i)).trans (map_mul _ _ _),
-      mul_assoc, ← Finset.mul_sum] at this
-    simpa only [Algebra.smul_def] using (mul_eq_zero.1 this).resolve_left (by rw [← norm_eq_zero, norm_zC₂, norm_eq_zero]; exact nonZeroDivisors.coe_ne_zero m)
-  let W := Submodule.span ℚ_[p] (Set.range w)
-  have : FiniteDimensional ℚ_[p] W := .span_of_finite _ (Set.finite_range w)
-  let β := Module.finBasis ℚ_[p] W
-  let x : I → W := fun i => ⟨w i, Submodule.subset_span ⟨i, rfl⟩⟩
-  have r : ∀ i, w i = ∑ j, β.repr (x i) j • (β j).1 := fun i => (congrArg W.subtype (β.sum_repr (x i)).symm).trans (by rw [map_sum]; rfl)
-  simp only [r, Finset.sum_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_eq_zero fun j _ => ?_
-  simp only [smul_mul_assoc, ← mul_smul_comm, ← Finset.mul_sum]
-  rw [k _ fun s n => ?_, mul_zero]
-  have : ∑ i, (e i s : ℚ_[p]) • x i = 0 := Subtype.ext (by simpa [x, Algebra.smul_def, mul_comm] using (show ∑ i, w i * algebraMap ℚ_[p] ℂ_[p] (e i s) = 0 from z s n))
-  simpa [mul_comm] using congrArg (β.repr · j) this
 variable {Q : Type} [Group Q] [TopologicalSpace Q] {A : HyperbolicCurves.Cu X Q}
 theorem go_op (c : IsProPGroupOfCompletion A D) (K : OpenSubgroup Q) : ∃ H, D.IsCoveringGroup H ∧ ∀ s, s ∈ H ↔ s ∈ A.LayerAutomorphismSet K.toSubgroup := by
   have o : A.π 1 = 1 := by simpa using A.mp.mul 1 (one_mem _) 1 (one_mem _)

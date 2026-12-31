@@ -11,16 +11,9 @@ private def mk' {K : Type} [Field K] (u : (𝓞 K)ˣ) : MM K := Additive.ofMul (
 private theorem mk_surj {K : Type} [Field K] (m : MM K) : ∃ u, m = mk' u := by
   obtain ⟨u, hu⟩ := QuotientGroup.mk_surjective (Additive.toMul m)
   exact ⟨u, by simp [mk', hu]⟩
-private theorem mk_mul {K : Type} [Field K] (u v : (𝓞 K)ˣ) : mk' (u * v) = mk' u + mk' v := rfl
-private theorem mk_prod {K : Type} [Field K] (n : ℕ) (u : ℕ → (𝓞 K)ˣ) :
-    mk' (∏ i ∈ Finset.range n, u i) = ∑ i ∈ Finset.range n, mk' (u i) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Finset.prod_range_succ, Finset.sum_range_succ, mk_mul, ih]
 private def qq {K L : Type} [Field K] [Field L] (f : 𝓞 K →* 𝓞 L) : MM K →ₗ[ℤ] MM L :=
   (MonoidHom.toAdditive (QuotientGroup.map (torsion K) (torsion L) (Units.map f)
     (fun _ hx => (Units.map f).isOfFinOrder hx))).toIntLinearMap
-private theorem qq_mk_eq_mk_unitsMap {K L : Type} [Field K] [Field L] (f : 𝓞 K →* 𝓞 L) (u) : qq f (mk' u) = mk' (Units.map f u) := rfl
 private def lg0 (K : Type) [Field K] [NumberField K] : (𝓞 K)ˣ →* Multiplicative (InfinitePlace K → ℝ) where
   toFun u := Multiplicative.ofAdd fun w => w.mult * Real.log (w u)
   map_one' := by ext w; simp
@@ -52,9 +45,6 @@ private def ee (K : Type) [Field K] :
     rw [← Submodule.mem_toAddSubgroup, Submodule.torsion_int]
     exact (QuotientGroup.eq_one_iff (N := torsion K) x.toMul).symm)).trans
     ((ad (QuotientGroup.mk' (torsion K))).quotKerEquivOfSurjective (QuotientGroup.mk'_surjective (torsion K)))
-private theorem ee_mk_ofMul (K : Type) [Field K] (u : (𝓞 K)ˣ) :
-    ee K (Submodule.Quotient.mk (Additive.ofMul u)) = mk' u := rfl
-
 private theorem mul_natAbs_det_sub_one_add_sum_pow_eq (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
     [IsGalois F L] [IsTotallyComplex F] (σ : L ≃ₐ[F] L) (n r : ℕ) (hn : n = Module.finrank F L)
     (ho : orderOf σ = n) (hr : Fintype.card (InfinitePlace F) = r + 1) (s : Module.End ℤ (MM L))

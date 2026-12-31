@@ -231,5 +231,4 @@ theorem t1h_h3 : H3 := by
   have := (key w' g' P).trans (key w g P).symm
   rw [hP, map_mul, map_mul, o q qK] at this
   exact mul_left_cancel₀ (w.ne_zero q0) this
-theorem h3_holds : H3 := t1h_h3
 end ProPGrothendieck.MotivicMarkedExtensions.T1.H

@@ -27,8 +27,6 @@ def κ0 : E0 N0 κ →* MulAut (N0 : Subgroup F) where
   map_one' := MulEquiv.ext fun y => Subtype.ext (by show κ 1 _ = _; rw [map_one]; rfl)
   map_mul' := fun e e' => MulEquiv.ext fun y => Subtype.ext (by show κ (_ * _) _ = _; rw [map_mul]; rfl)
 omit [IsTopologicalGroup F] in
-theorem coe_restrictedOperator_apply (e : E0 N0 κ) (y : (N0 : Subgroup F)) : ((κ0 κ e y : (N0 : Subgroup F)) : F) = κ e y := rfl
-omit [IsTopologicalGroup F] in
 theorem up_restrictedOperator_image (e : E0 N0 κ) (X : Subgroup (N0 : Subgroup F)) : up N0 (cA (κ0 κ e) X) = cA (κ e) (up N0 X) := by
   unfold cA up
   rw [Subgroup.map_map, Subgroup.map_map]

@@ -126,41 +126,6 @@ theorem co_A_mem (hp2 : p ≠ 2) {h R : ℕ} (k : ℕ)
   · exact (tateAlgebraEqualRadius ℂ_[p] h _).sub_mem (tateAlgebraEqualRadius ℂ_[p] h _).one_mem hT
   · exact (tateAlgebraEqualRadius ℂ_[p] h _).sub_mem (tateAlgebraEqualRadius ℂ_[p] h _).zero_mem hT
 
-theorem cuspRelationsOfParts_holds : cuspRelationsOfParts p := by
-  intro hA hB hC H0 V _ _ _ _ _ _ g gen ρ e hp2 hHyp H a U hFox k Th hM hD
-  obtain ⟨rh0, s, q, π, hs, hform, -, hU⟩ := hA H0 V g gen ρ e hp2 hHyp H a U hFox
-  have hE := hB H0 V g gen ρ e hp2 hHyp H a U hFox k Th hM hD rh0 hU
-  set F := oneSubSenMatrix p (sharpRootEpsilonSubOne p hp2 k) Th with hFdef
-  set v : Fin (g * 2) → MvPowerSeries (Fin (g * 2)) ℂ_[p] := fun i => seriesToPadicComplex p (rh0 i) with hvdef
-  have hr0 := torsionRadius_pos (p := p) k
-  have hFm : ∀ i j, F i j ∈ tateAlgebraEqualRadius ℂ_[p] (g * 2) (torsionPointRadius p k) := co_A_mem p hp2 k Th hM
-  have hvm : ∀ j, v j ∈ tateAlgebraEqualRadius ℂ_[p] (g * 2) (torsionPointRadius p k) := fun j => co_toC_mem p k _
-  refine ⟨s, q k, π, v, hs, hvm, fun z hz i => hform k z hz i, fun y hy z hz => ?_⟩
-  have hz' : ∀ m, ‖z m‖ ≤ torsionPointRadius p k := fun m => torsion_norm_le_levelRadius_of_one_add_pow_eq_one p k (z m) (hz m)
-  have hEi : ∀ i, ∑ j, F i j * v j = logDerivation p (senMatrixConstTerm p Th) (v i) := fun i => congrFun hE i
-  constructor
-  · funext i
-    have h1 := (co_ev_sum p hz' Finset.univ (F i) v (hFm i) hvm).2
-    simp only [Matrix.mulVec, dotProduct, seriesMatrixEval, seriesVectorEval, Matrix.of_apply, Pi.zero_apply]
-    rw [← h1, hEi i]
-    exact (hC (g * 2) k (senMatrixConstTerm p Th) y (v i) (hvm i) hy z hz).1
-  · funext i
-    have hDv : ∀ j, directionalDerivation p y (v j) ∈ tateAlgebraEqualRadius ℂ_[p] (g * 2) (torsionPointRadius p k) :=
-      fun j => directionalDerivation_mem_tateAlgebra p hr0 y (hvm j)
-    have hDF : ∀ j, directionalDerivation p y (F i j) ∈ tateAlgebraEqualRadius ℂ_[p] (g * 2) (torsionPointRadius p k) :=
-      fun j => directionalDerivation_mem_tateAlgebra p hr0 y (hFm i j)
-    have h1 := co_ev_sum p hz' Finset.univ (F i) (fun j => directionalDerivation p y (v j)) (hFm i) hDv
-    have h2 := co_ev_sum p hz' Finset.univ (fun j => directionalDerivation p y (F i j)) v hDF hvm
-    simp only [Matrix.mulVec, dotProduct, seriesMatrixEval, seriesVectorEval, directionalDerivationVector, directionalDerivationMatrix, Matrix.of_apply,
-      Pi.add_apply, Pi.zero_apply]
-    rw [← h1.2, ← h2.2, ← evalCpPowerSeries_add p hz' h1.1 h2.1, ← Finset.sum_add_distrib]
-    have h3 : ∑ j, (F i j * directionalDerivation p y (v j) + directionalDerivation p y (F i j) * v j) =
-        directionalDerivation p y (∑ j, F i j * v j) := by
-      rw [directionalDerivation_sum]
-      exact Finset.sum_congr rfl fun j _ => (directionalDerivation_mul p y _ _).symm
-    rw [h3, hEi i]
-    exact (hC (g * 2) k (senMatrixConstTerm p Th) y (v i) (hvm i) hy z hz).2
-
 end
 
 end AbsoluteGrothendieck.SenOperatorDepthTwo.Core

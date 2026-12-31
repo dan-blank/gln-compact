@@ -10,9 +10,6 @@ def differencesGainSteps : ℕ → ℕ → (Q → R) → Prop
   | 0, k, u => ∀ y, u y ∈ G k
   | n + 1, k, u => (∀ y, u y ∈ G k) ∧ ∀ x, differencesGainSteps n (k + 1) (IteratedDifference₂ [x] u)
 variable {G}
-theorem mem_of_differencesGainSteps {n k} {u : Q → R} (h : differencesGainSteps G n k u) (y) : u y ∈ G k := by
-  cases n
-  exacts [h y, h.1 y]
 theorem differencesGainSteps_of_succ : ∀ {n k} {u : Q → R}, differencesGainSteps G (n + 1) k u → differencesGainSteps G n k u
   | 0, _, _, h => h.1
   | _ + 1, _, _, h => ⟨h.1, fun x => differencesGainSteps_of_succ (h.2 x)⟩

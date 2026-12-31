@@ -11,11 +11,6 @@ def spectralNormIntermediateFieldEq : Prop :=
     ∀ (E : IntermediateField F ℂ_[p]) [Algebra.IsAlgebraic F E] (x : E),
       spectralNorm F E x = ‖(x : ℂ_[p])‖
 
-def spectralNormEmbeddingEq : Prop :=
-  ∀ (F : Subfield ℂ_[p]), IsClosed (F : Set ℂ_[p]) →
-    ∀ (E : Type u) [Field E] [Algebra F E] [Algebra.IsAlgebraic F E] (ι : E →ₐ[F] ℂ_[p]) (x : E),
-      spectralNorm F E x = ‖ι x‖
-
 def finiteIntermediateFieldClosed : Prop :=
   ∀ (F : Subfield ℂ_[p]), IsClosed (F : Set ℂ_[p]) →
     ∀ (E : IntermediateField F ℂ_[p]) [FiniteDimensional F E], IsClosed (E : Set ℂ_[p])

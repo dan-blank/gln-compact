@@ -155,40 +155,6 @@ theorem polynomiallyBounded_of_elementary {h : S.IntegralAffineSequences} (hh : 
   | one => exact (show cx (1 : S.IntegralAffineSequences) = 1 from funext fun j => map_one _) ▸ polynomiallyBounded_one
   | mul h h' _ _ a b => exact (show cx (h * h') = cx h * cx h' from funext fun j => map_mul _ _ _) ▸ a.mul b
   | inv h _ a => exact (show cx h⁻¹ = (cx h)⁻¹ from funext fun j => map_inv _ _) ▸ a.inv
-theorem nilpotent_mem_elementary (a : ℕ → Matrix R R ℤ) (R₂ : Set R) (e : ∀ j, a j * a j = 0) (hp : S.Pol (fun j (p : R × R) => a j p.1 p.2))
-    (hs : ∀ j r r', a j r r' ≠ 0 → r ∈ R₂ ∧ r' ∉ R₂) : (fun j => Aff.nil (a j) (e j)) ∈ S.BoundedTranslationShearSubgroup := by
-  let q : (ℕ → Matrix R R ℤ) → Prop := fun a => (∀ j r r', a j r r' ≠ 0 → r ∈ R₂ ∧ r' ∉ R₂) ∧
-    ∃ h ∈ S.BoundedTranslationShearSubgroup, ∀ j, (h j).1 = ⟨1 + a j, 0⟩
-  have z : q 0 := ⟨by simp, 1, one_mem _, fun j => Aff.ext (by simp) rfl⟩
-  have : q (∑ p : R × R, fun j => single p.1 p.2 (a j p.1 p.2)) := by
-    refine Finset.sum_induction _ q ?_ z fun p _ => ?_
-    · rintro b b' ⟨s, h, hh, k⟩ ⟨s', h', hh', k'⟩
-      refine ⟨fun j r r' n => ?_, h * h', mul_mem hh hh', fun j => ?_⟩
-      · by_cases m : b j r r' = 0
-        · exact s' j r r' (by simpa [m] using n)
-        · exact s j r r' m
-      · have : b j * b' j = 0 := by
-          ext r r'
-          refine Finset.sum_eq_zero fun i _ => ?_
-          by_contra n
-          exact (s j _ _ (left_ne_zero_of_mul n)).2 (s' j _ _ (right_ne_zero_of_mul n)).1
-        rw [Pi.mul_apply, Units.val_mul, k, k']
-        exact Aff.ext (by simp [Matrix.add_mul, Matrix.mul_add, this, add_assoc]) (by simp)
-    · by_cases n : p.1 = p.2
-      · convert z using 1
-        funext j
-        have : a j p.1 p.2 = 0 := by_contra fun m => (hs j _ _ m).2 (n ▸ (hs j _ _ m).1)
-        simp [this]
-      · refine ⟨fun j r r' m => ?_, _, Subgroup.subset_closure (.inr ⟨_, _, n, fun j => a j p.1 p.2,
-          hp.imp fun c h => h.mono fun j k _ => k p, rfl⟩), fun j => rfl⟩
-        simp only [single, of_apply, ne_eq, ite_eq_right_iff, Classical.not_imp] at m
-        exact m.1.1 ▸ m.1.2 ▸ hs j _ _ m.2
-  obtain ⟨-, h, hh, k⟩ := this
-  convert hh using 1
-  funext j
-  refine Units.ext (Eq.trans ?_ (k j).symm)
-  rw [Finset.sum_apply, Fintype.sum_prod_type]
-  exact Aff.ext (congrArg (1 + ·) (matrix_eq_sum_single (a j))) rfl
 theorem tau_bd (hT : MonomialMatrixTauStatement) {c j} {h : Aff R (S.C j) ℂ} (a : S.IsBoundedAffineMap c j h) (d e) :
     ‖S.τ j h d e‖ ≤ Real.exp ((card R + c : ℕ) * S.H₀ j) := by
   have p := S.one_le_P j

@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part14
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part05.Part05
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.OpenSubgroupFixedField.Main
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.T1
@@ -98,5 +98,4 @@ theorem curveGroupIsMotivic_holds : CurveGroupIsMotivic := by
     simp
   · obtain rfl : x = 1 := Subtype.ext (Subtype.ext (by simpa using m))
     simpa using a.2.1 1 1
-theorem E.curveGroupIsMotivic_restated : CurveGroupIsMotivic := curveGroupIsMotivic_holds
 end ProPGrothendieck.MotivicMarkedExtensions.T1

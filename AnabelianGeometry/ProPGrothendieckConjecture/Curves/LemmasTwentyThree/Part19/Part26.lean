@@ -1,6 +1,8 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part13.Part38
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part04
-import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part01
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.W
@@ -13,36 +15,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {Y : Su p} {T : BranchedGaloisCover (Qb p
   (na : IsNonarchimedean v) (cv : ∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) (z : ∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) {O U : OpenSubgroup Y.Q} {e e' : O.toSubgroup →* Multiplicative ℤ_[p]} {N K : Subgroup Y.Q}
 theorem mem_mapsIntoFinitePadicExtension_iff_dvd {H : Subgroup Y.Q} {e : H →* Multiplicative ℤ_[p]} (d : H) : d.1 ∈ CurveTowers.T.B.CharacterLevelSubgroup₂ e n ↔ (p : ℤ_[p]) ^ n ∣ (e d).toAdd := (Subgroup.mem_map_iff_mem Subtype.val_injective).trans Ideal.mem_span_singleton
 variable {γ r : ℕ} {S : CuspidalExtension.ProPSurfaceGroup p γ (r + 1) Y.Q}
-theorem hasUnitResiduesAt_empty_iff : HasUnitResiduesAt S ∅ e ↔ Continuous e ∧ ∀ i q x (d : O.toSubgroup), d.1 = q * S.c i x * q⁻¹ → e d = 1 := ⟨fun h => ⟨h.1.2.1, fun i q x d o => h.1.2.2 d (subset_closure (Subgroup.subset_closure ⟨d.2, i, q, x, by simp [CuspIsIndexedIn], by simp [o]⟩))⟩, fun h => by
-  have : Kf S O.toSubgroup ∅ 0 ≤ e.ker.map O.toSubgroup.subtype := Subgroup.topologicalClosure_minimal _ ((Subgroup.closure_le _).2 fun d ⟨m, i, q, x, _, o⟩ => ⟨⟨d, m⟩, h.2 i q x _ (by simpa using o), rfl⟩)
-    (O.isClosed.isClosedMap_subtype_val _ (isClosed_eq h.1 continuous_const))
-  exact ⟨⟨this.trans (Subgroup.map_subtype_le _), h.1, fun d o => (Subgroup.mem_map_iff_mem Subtype.val_injective).1 (this o)⟩, by simp⟩⟩
-theorem cuspGenerator_pow_eq_conj (i q) (n : ℕ) : cu S i q ^ n = q * S.c i (ofAdd n) * q⁻¹ := by rw [cu, conj_pow, ← map_pow, ← ofAdd_nsmul, nsmul_one]
-theorem conj_cusp_mem_of_isClosed (c : IsClosed (K : Set Y.Q)) {i q} (h : cu S i q ∈ K) (x) : q * S.c i x * q⁻¹ ∈ K := MotivicMarkedExtensions.padicLine_mem_closed_of_generator_mem (S.c i) (K.comap (MulAut.conj q).toMonoidHom) (c.preimage (show Continuous fun x => q * x * q⁻¹ by fun_prop)) h x
-theorem markPower_sup_normalClosure_closure_le {a : ℕ} (c : IsClosed (K : Set Y.Q)) (h : ∀ (i : Fin r) q, cu S i.succ q ^ p ^ a ∈ K) (k : ∀ q, cu S 0 q ^ p ∈ K) : (CuspidalMarkPowerSubgroup S a ⊔ Subgroup.normalClosure {cu S 0 1 ^ p}).topologicalClosure ≤ K :=
-  Subgroup.topologicalClosure_minimal _ (sup_le (cuspidalMarkPowerSubgroup_le_of_isClosed c h) ((Subgroup.closure_le _).2 fun x m => by
-    obtain ⟨_, rfl, w⟩ := Group.mem_conjugatesOfSet_iff.1 m
-    obtain ⟨q, rfl⟩ := isConj_iff.1 w
-    simpa [cu] using k q)) c
-theorem kills_markPower_closure_of_hasUnitResiduesAt {a : ℕ} (h : (CuspidalMarkPowerSubgroup S a ⊔ Subgroup.normalClosure {cu S 0 1 ^ p}).topologicalClosure ≤ O.toSubgroup) (l : HasUnitResiduesAt S ∅ e) : ClassKillsSubgroup (CuspidalMarkPowerSubgroup S a ⊔ Subgroup.normalClosure {cu S 0 1 ^ p}).topologicalClosure e := by
-  replace l := hasUnitResiduesAt_empty_iff.1 l
-  refine ⟨h, l.1, fun d o => (Subgroup.mem_map_iff_mem Subtype.val_injective).1 (markPower_sup_normalClosure_closure_le (K := e.ker.map O.toSubgroup.subtype) (O.isClosed.isClosedMap_subtype_val _ (isClosed_eq l.1 continuous_const))
-    (fun i q => ⟨⟨_, h (subset_closure (Subgroup.mem_sup_left (subset_closure ?_)))⟩, l.2 _ q _ _ (cuspGenerator_pow_eq_conj _ q _), rfl⟩) (fun q => ⟨⟨_, h (subset_closure (Subgroup.mem_sup_right ?_))⟩, l.2 _ q _ _ (cuspGenerator_pow_eq_conj _ q _), rfl⟩) o)⟩
-  · rw [cu, conj_pow]; exact Subgroup.Normal.conj_mem inferInstance _ (Subgroup.subset_normalClosure (Set.mem_range_self i)) q
-  simpa [cu] using Subgroup.Normal.conj_mem (H := Subgroup.normalClosure {cu S 0 1 ^ p}) inferInstance _ (Subgroup.subset_normalClosure rfl) q
 theorem isNorm_mod_prime_of_isNorm {H B : Subgroup Y.Q} {e : H →* Multiplicative ℤ_[p]} {l : B →* Multiplicative ℤ_[p]} (h : NormCongruentModulo e l 0) : NormCongruentModulo e l p := let ⟨a, b, c⟩ := h; ⟨a, b, fun d => (dvd_zero _).trans (c d)⟩
-theorem isNorm_div_pow_relIndex {H B : Subgroup Y.Q} {e : H →* Multiplicative ℤ_[p]} {l : B →* Multiplicative ℤ_[p]} (h : NormCongruentModulo e l 0) (le : B ≤ H) (f : H →* Multiplicative ℤ_[p]) : NormCongruentModulo (e / f ^ B.relIndex H) (l / f.comp (Subgroup.inclusion le)) p := by
-  classical
-  obtain ⟨_, _, h⟩ := h
-  refine ⟨le, ‹_›, fun d => (dvd_zero _).trans (sub_eq_zero.2 (congrArg toAdd ?_)).symm.dvd⟩
-  have := Fintype.ofFinite (Quotient (MulAction.orbitRel (Subgroup.zpowers d) (H ⧸ B.subgroupOf H)))
-  rw [MonoidHom.div_apply, MonoidHom.pow_apply, ← toAdd.injective (sub_eq_zero.1 (zero_dvd_iff.1 (h d))), MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, Subgroup.relIndex,
-    (B.subgroupOf H).index_eq_sum_minimalPeriod d, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_div_distrib]
-  exact Finset.prod_congr rfl fun q _ => congrArg (_ / ·) (show f (_ * d ^ _ * _) = _ by simp)
-theorem exists_div_comp_eq_one_on_range {t : Y.Q →* Y.Q} {g} (rt : IsRetractionOfRank g t) (kU : t.ker ≤ U.toSubgroup) (le : O.toSubgroup ≤ U.toSubgroup) (h : t.range ⊓ U.toSubgroup ≤ O.toSubgroup) (c : Continuous e) :
-    ∃ f : U.toSubgroup →* Multiplicative ℤ_[p], ClassKillsSubgroup t.ker f ∧ ∀ d : O.toSubgroup, d.1 ∈ t.range → (e / f.comp (Subgroup.inclusion le)) d = 1 := by
-  let φ : U.toSubgroup →* O.toSubgroup := (t.comp U.toSubgroup.subtype).codRestrict _ fun u => h ⟨⟨u, rfl⟩, by simpa using mul_mem u.2 (kU (show t (u.1⁻¹ * t u) = 1 by simp [rt.2.1]))⟩
-  exact ⟨e.comp φ, ⟨kU, c.comp ((rt.1.comp continuous_subtype_val).subtype_mk _), fun u o => (congrArg e (show φ u = 1 from Subtype.ext o)).trans (map_one e)⟩, fun a b => div_eq_one.2 (congrArg e (Subtype.ext (b.elim fun q i => i ▸ (rt.2.1 q).symm : a.1 = t a)))⟩
 include z
 theorem prime_pow_dvd_sub_of_kummerRoot_action (k : Km T ζ e n y) (d : O.toSubgroup) {j : ℕ} (l : j ≤ 1) (h : T.af d y = ζ n ^ j • y) : (p : ℤ_[p]) ^ n ∣ (e d).toAdd - j := (eq_or_ne n 0).elim (fun o => by simp [o]) fun o =>
   (z n).1.pow_inj (PadicInt.appr_lt _ _) (l.trans_lt (one_lt_pow₀ hp.1.one_lt o)) (smul_left_injective _ k.1 ((k.2 d).symm.trans h)) ▸ Ideal.mem_span_singleton.1 (PadicInt.appr_spec n _)
@@ -50,17 +23,6 @@ theorem mem_mapsIntoFinitePadicExtension_iff_fixes_root (k : Km T ζ e n y) (d :
   rw [k.2, pow_appr_eq_pow_of_toZModPow_eq (a := 0) (z n).1.pow_eq_one (((PadicInt.ker_toZModPow n).ge (Ideal.mem_span_singleton.2 o)).trans Nat.cast_zero.symm), pow_zero, one_smul], fun o => by simpa using prime_pow_dvd_sub_of_kummerRoot_action z k d zero_le_one (by simpa)⟩
 variable (sm : IsSmoothWithCoordinate v D (fx (Qb p) T.af O) s)
 include na cv sm
-theorem lead_div_comp_inclusion {x} (ur : ∀ V : OpenSubgroup Y.Q, N ≤ V.toSubgroup → IsSmoothWithCoordinate v D (fx (Qb p) T.af V) x) (le : O.toSubgroup ≤ U.toSubgroup) {f : U.toSubgroup →* Multiplicative ℤ_[p]} (l : ClassKillsSubgroup N f) (ld : IsLeadApproximation T v D ζ e ξ ρ) :
-    IsLeadApproximation T v D ζ (e / f.comp (Subgroup.inclusion le)) ξ ρ := by
-  have c := l.2.1
-  obtain ⟨m, r⟩ := ld.2.exists
-  obtain ⟨w, r0⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z O e ld.1 m
-  refine w_ex na cv z sm (ld.1.div' (c.comp (continuous_subtype_val.subtype_mk _))) ((ld.2.and (K.eventually_pow_mul_lt ((K.absoluteValue_prime_pos_le_half cv).2.trans_lt two_inv_lt_one) (D x) ((v.nonneg _).trans_lt (r w r0)))).mono fun n a => ?_)
-  obtain ⟨y, b⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z O e ld.1 n
-  obtain ⟨y', b'⟩ := CurveTowers.U.exists_km_of_continuous_openSubgroup (T := T) z U _ c n
-  refine ⟨_, kummerRoot_div z b ⟨b'.1, fun d => b'.2 (Subgroup.inclusion le d)⟩, ?_⟩
-  rw [m2_q b.1 b'.1, sub_right_comm]
-  exact K.absoluteValue_sub_lt_of_lt₂ na (a.1 y b) ((kummerBound_le (ur (m2S T y') fun d o => (kummerRoot_pow_mem_and_fixed_by_ker z b').2 ⟨d, l.1 o⟩ (l.2.2 _ o)) ((tower_mem_fixedField_iff T _ _).2 fun _ => id) b'.1 _).trans_lt a.2)
 theorem exists_lead_hasSameResidue_in_layer (fn : NormFormsOnRadicialLayer) (k : Km T ζ e n y) {ω} (hω : ω = p ^ n * D y / y) (h : v ω = v (D s)) : ∃ (_ : IsOpen (CurveTowers.T.B.CharacterLevelSubgroup₂ e n : Set Y.Q)) (g : O.toSubgroup), g.1 ∈ DistinguishedElements T v ∧ (p : ℤ_[p]) ^ n ∣ (e g).toAdd - 1 ∧
     (∀ a ∈ fx (Qb p) T.af (CurveTowers.T.B.CharacterLevelSubgroup₂ e n), v a ≤ 1 → (∀ c ∈ fx (Qb p) T.af O, HasSameResidue v (a ^ p ^ n) c → HasSameResidue v ((p ^ n * D a / ω) ^ p ^ n) (D c / ω)) ∧ v (p ^ n * D a / ω) ≤ 1 ∧
       ∀ J, n ≠ 0 → J ≡ 1 [MOD p - 1] → J ≠ 0 → HasSameResidue v (((ζ n - 1) ^ J)⁻¹ • (fun x => T.af g x - x)^[J] a) (p ^ n * D a / ω)) ∧ ∀ (f : O.toSubgroup →* Multiplicative ℤ_[p]) G (E : CurveTowers.T.B.CharacterLevelSubgroup₂ e n →* Multiplicative ℤ_[p]), Continuous E → NormCongruentModulo f E p →

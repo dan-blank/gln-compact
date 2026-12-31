@@ -57,11 +57,6 @@ theorem mul_mem_normalizingSectionSet (hM : MarkSys p α β x)
     rw [coe_kerConj]
     group
 
-theorem one_mem_normalizingSectionSet (hl : IsHom p ⊤ l) : (1 : E) ∈ normalizingSectionSet pr x l c c2 := by
-  refine ⟨⟨x c, AbsoluteGrothendieck.CuspedSurfaceGroupWeights.CuspGroups₂.grp_self _, by group⟩, ⟨1, 1⟩, ⟨?_, ⟨x c2, AbsoluteGrothendieck.CuspedSurfaceGroupWeights.CuspGroups₂.grp_self _, by group⟩⟩, ?_⟩
-  · exact AbsoluteGrothendieck.SecondMomentDistributions.MM.isHom_map_one₂ p hl
-  · simp
-
 theorem normalizingSectionSet_surjOn (hsurj : Function.Surjective pr)
     (hmk : ∀ c : Fin n, ∃ e : Multiplicative ℤ_[p] →* pr.ker, Continuous e ∧ e (Multiplicative.ofAdd 1) = x c ∧
       ∀ γ : E, ∃ t : pr.ker, γ * x c * γ⁻¹ =

@@ -138,67 +138,6 @@ theorem exists_invariant [HasTrivialRadical K L] (f : Dual K W) (hf : ∀ (x : L
       simp [this, pow_succ', hfc f hf])) rfl
   exact ⟨w, hw, fun x => congr(($(hw' x) : W))⟩
 
-theorem whitehead [HasTrivialRadical K L] (D : LieDerivation K L W) : ∃ w : W, ∀ x, D x = ⁅x, w⁆ := by
-  let ρ : L →ₗ⁅K⁆ End K (W × K) :=
-    { toFun x := LinearMap.inl K W K ∘ₗ (toEnd K L W x).coprod (LinearMap.toSpanSingleton K W (D x))
-      map_add' x y := by ext <;> simp
-      map_smul' c x := by ext <;> simp
-      map_lie' := by intro x y; ext <;> simp [Ring.lie_def] }
-  let := LieRingModule.compLieHom (W × K) ρ
-  have := LieModule.compLieHom (W × K) ρ
-  obtain ⟨⟨w, t⟩, ht, hw⟩ := exists_invariant (L := L) (LinearMap.snd K W K) (fun _ _ => rfl)
-    (DFunLike.ne_iff.2 ⟨(0, 1), by simp⟩)
-  refine ⟨-t⁻¹ • w, fun x => ?_⟩
-  have : ⁅x, w⁆ + t • D x = 0 := congr($(hw x).1)
-  rw [lie_smul, eq_neg_of_add_eq_zero_left this]
-  simp [smul_smul, inv_mul_cancel₀ (show t ≠ 0 from ht)]
-
-omit [FiniteDimensional K L] in
-private theorem isNilpotent_of_isAlgClosed [IsAlgClosed K] (R : LieIdeal K L) [IsSolvable R] {z : L}
-    (hz : z ∈ ⁅(⊤ : LieIdeal K L), R⁆) : IsNilpotent (toEnd K L W z) := by
-  induction hn : finrank K W using Nat.strong_induction_on generalizing W with | _ n ih
-  cases subsingleton_or_nontrivial W
-  · exact ⟨0, Subsingleton.elim _ _⟩
-  obtain ⟨χ, hχ⟩ := exists_nontrivial_weightSpace_of_isSolvable K R W
-  let N : LieSubmodule K L W := weightSpaceOfIsLieTower K W χ
-  have : Nontrivial N := hχ
-  have hN {w} (hw : w ∈ N) (y : L) (hy : y ∈ R) : ⁅y, w⁆ = χ ⟨y, hy⟩ • w :=
-    (mem_weightSpace _ _).1 hw ⟨y, hy⟩
-  have kill {w} (hw : w ∈ N) : ⁅z, w⁆ = 0 := by
-    clear ih
-    rw [← LieSubmodule.mem_toSubmodule, LieSubmodule.lieIdeal_oper_eq_linear_span'] at hz
-    induction hz using Submodule.span_induction with
-    | zero => simp
-    | add a b _ _ p q => rw [add_lie, p, q, add_zero]
-    | smul c a _ p => rw [smul_lie, p, smul_zero]
-    | mem a ha =>
-      obtain ⟨a, -, b, hb, rfl⟩ := ha
-      rw [lie_lie, hN hw b hb, hN (N.lie_mem hw) b hb, lie_smul, sub_self]
-  obtain ⟨k, hk⟩ := ih _ (by
-    have := N.toSubmodule.finrank_quotient_add_finrank
-    have : 0 < finrank K N.toSubmodule := finrank_pos (M := N)
-    change finrank K (W ⧸ N.toSubmodule) < n
-    omega) (W := W ⧸ N) rfl
-  refine ⟨k + 1, LinearMap.ext fun w => ?_⟩
-  rw [pow_succ', End.mul_apply]
-  refine kill ((LieSubmodule.Quotient.mk_eq_zero' (N := N)).1 ?_)
-  have := congr($hk (LieSubmodule.Quotient.mk' N w))
-  rwa [toEnd_pow_apply_map] at this
-
-omit [FiniteDimensional K L] in
-theorem isNilpotent_of_mem_lie (R : LieIdeal K L) [IsSolvable R] {z : L}
-    (hz : z ∈ ⁅(⊤ : LieIdeal K L), R⁆) : IsNilpotent (toEnd K L W z) := by
-  let A := AlgebraicClosure K
-  have : IsSolvable (R.baseChange A) := by
-    obtain ⟨k, hk⟩ := IsSolvable.solvable K R
-    rw [LieIdeal.derivedSeries_eq_bot_iff] at hk
-    exact .mk (k := k) ((LieIdeal.derivedSeries_eq_bot_iff _ k).2 (by simp [hk]))
-  have h := isNilpotent_of_isAlgClosed (W := A ⊗[K] W) (R.baseChange A) (z := 1 ⊗ₜ z) (by
-    rw [← LieSubmodule.baseChange_top, ← LieSubmodule.lie_baseChange]
-    exact LieSubmodule.tmul_mem_baseChange_of_mem 1 hz)
-  rwa [toEnd_baseChange, show (toEnd K L W z).baseChange A = End.baseChangeHom K A W (toEnd K L W z) from rfl,
-    IsNilpotent.map_iff (f := End.baseChangeHom K A W) (LinearMap.baseChangeHom_injective K W A)] at h
-
 end Module
 
 end Science.PhysicalSymmetry.Malcev

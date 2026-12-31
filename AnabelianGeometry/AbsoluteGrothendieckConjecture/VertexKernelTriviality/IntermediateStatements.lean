@@ -35,9 +35,6 @@ end
 
 variable (p : ℕ) [Fact p.Prime]
 
-def CoprimeAction : Prop := ∀ (Q : Type) [Group Q] [Finite Q] (R K1 K2 : Subgroup Q) (y : Q) (a : ℕ), y ^ p ^ a = 1 →
-  y ∈ R → K1 ≤ R → K2 ≤ R → (∀ s ∈ R, ∀ t ∈ R, s * t * s⁻¹ * t⁻¹ ∈ K1 ⊓ K2) → Nat.Coprime p (Nat.card K1) →
-  Nat.Coprime p (Nat.card K2) → CommutatorWithElement K1 y = CommutatorWithElement K2 y
 def Lift_Cut : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F]
     [T2Space F] [TotallyDisconnectedSpace F] (g n : ℕ) (x : Fin n → F) (N2 N1 H : OpenSubgroup F)
     (X : LevelGraphWithLegs (N2 : Subgroup F) n) (y : F) (a : ℕ), X.IsAdmissibleLevelGraph p x g → Nle N2 H → Nle N1 H → N2 ≤ N1 →

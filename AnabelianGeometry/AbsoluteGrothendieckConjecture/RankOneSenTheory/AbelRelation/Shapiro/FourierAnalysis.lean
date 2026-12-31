@@ -36,9 +36,6 @@ theorem rootOfUnityChar_pow_val (x y : ZMod (p ^ n)) :
   unfold rootOfUnityChar
   rw [ZMod.val_mul, rootOfUnity_pow_mod_prime_pow hζ, pow_mul]
 
-theorem rootOfUnityChar_neg_mul (x : ZMod (p ^ n)) : rootOfUnityChar ζ (-x) * rootOfUnityChar ζ x = 1 := by
-  rw [← rootOfUnityChar_add hζ, neg_add_cancel, rootOfUnityChar_zero hζ]
-
 theorem rootOfUnityChar_sum {ι : Type*} (s : Finset ι) (f : ι → ZMod (p ^ n)) :
     rootOfUnityChar ζ (∑ i ∈ s, f i) = ∏ i ∈ s, rootOfUnityChar ζ (f i) := by
   classical
@@ -137,12 +134,6 @@ theorem discreteFourierCoeff_inv (V : (Fin h → ZMod (p ^ n)) → ℂ_[p]) (k :
   simp only [← Finset.mul_sum, sum_rootOfUnityChar_dotProduct hζ, sub_eq_zero, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq Finset.univ k, if_pos (Finset.mem_univ _), mul_comm (V k),
     ← mul_assoc, inv_mul_cancel₀ (natCast_prime_pow_pow_ne_zero hζ h), one_mul]
-
-theorem discreteFourierCoeff_ext {V W : (Fin h → ZMod (p ^ n)) → ℂ_[p]}
-    (hVW : ∀ a, discreteFourierCoeff ζ V a = discreteFourierCoeff ζ W a) : V = W := by
-  funext k
-  rw [discreteFourierCoeff_inv hζ V k, discreteFourierCoeff_inv hζ W k]
-  simp only [hVW]
 
 end
 

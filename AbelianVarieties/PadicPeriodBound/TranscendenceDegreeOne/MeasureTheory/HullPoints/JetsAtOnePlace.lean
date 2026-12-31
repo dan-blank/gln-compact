@@ -95,8 +95,6 @@ theorem kill {E : ℕ → Hwq v ι σ} {M : ℕ} (u : JetFamilyCondition fun j s
 def HasLogEntropyBound (c : Rc A 𝕂 k ℛ 𝒞) (C : ℝ) (Y : ∀ j, NameSampleSpace → Γ' j) : Prop := (∀ j, Loc (Y j)) ∧ ∀ᶠ j in c.UU, JetTheory.H (Y j) ≤ C * c.lg j
 variable {C : ℝ}
 theorem HasLogEntropyBound.t (h : c.HasLogEntropyBound C Y) (p : c.Pl) : Tight p.W (ι := ι) fun j _ => U.sc (c.lg j) • FZ (p.W j) (Y j) := (pt_low (H := 0) h.1 h.2).1 p
-theorem HasLogEntropyBound.CB (h : c.HasLogEntropyBound C Y) (f : ∀ j s, FunOf (Y j) (Z j s)) : (c.pl v).pt ι Y ∈ PlacePointSet v Z :=
-  ⟨_, h.t _, .of_forall fun _ => (fix_cone _).smul _ (fix_mono (fix_FZ (h.1 _)) (f _ _)), rfl⟩
 variable (I : c.WindowInRange v)
 include I
 theorem tight_jetPoint_family : Tight (fun j => A.res (v j).p) (ι := ι) fun j s => zq v j D (V j s) := tight_jointHat _ I.sc _ _ _ _

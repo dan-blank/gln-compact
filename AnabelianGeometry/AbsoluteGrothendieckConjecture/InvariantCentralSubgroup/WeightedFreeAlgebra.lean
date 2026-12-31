@@ -17,8 +17,6 @@ theorem freeWord_of (y : Y) : word l (FreeMonoid.of y) = FreeAlgebra.ι (ZMod l)
 theorem weightedDeg_mul (w w' : FreeMonoid Y) : deg wt (w * w') = deg wt w + deg wt w' := by
   simp [deg, FreeMonoid.toList_mul]
 
-theorem weightedDeg_one : deg wt (1 : FreeMonoid Y) = 0 := rfl
-
 theorem weightedDeg_of (y : Y) : deg wt (FreeMonoid.of y) = wt y := by
   simp [deg, FreeMonoid.toList_of]
 
@@ -69,9 +67,6 @@ theorem mul_mem_weightedHomogeneous {m n : ℕ} {s t : T l Y} (hs : s ∈ Homoge
   rintro _ ⟨w, hw, rfl⟩ _ ⟨w', hw', rfl⟩
   rw [← freeWord_mul]
   exact word_mem_homogeneous l wt (by rw [weightedDeg_mul, hw, hw'])
-
-theorem weightedHomogeneous_mul_le (m n : ℕ) : HomogeneousSubmodule₂ l wt m * HomogeneousSubmodule₂ l wt n ≤ HomogeneousSubmodule₂ l wt (m + n) :=
-  Submodule.mul_le.2 fun _ hs _ ht => mul_mem_weightedHomogeneous l wt hs ht
 
 theorem mul_mem_orderFiltration₂ {m n : ℕ} {s t : T l Y} (hs : s ∈ J l wt m) (ht : t ∈ J l wt n) :
     s * t ∈ J l wt (m + n) := by
@@ -126,8 +121,6 @@ theorem mem_tensorFiltration_zero (t : T l Y ⊗[ZMod l] T l Y) : t ∈ J2 l wt 
   | zero => exact zero_mem _
   | tmul a b => exact (tmul_mem_tensorFiltration l wt (mem_orderFiltration_zero l wt a) (mem_orderFiltration_zero l wt b) :)
   | add a b ha hb => exact add_mem ha hb
-
-theorem tensorFiltration_zero : J2 l wt 0 = ⊤ := eq_top_iff.2 fun t _ => mem_tensorFiltration_zero l wt t
 
 theorem generator_mem_homogeneous (y : Y) : FreeAlgebra.ι (ZMod l) y ∈ HomogeneousSubmodule₂ l wt (wt y) := by
   rw [← freeWord_of]; exact word_mem_homogeneous l wt (weightedDeg_of wt y)
@@ -204,13 +197,6 @@ theorem sub_weightedDegreeProj_mem_succ {n : ℕ} {t : T l Y} (ht : t ∈ J l wt
 theorem weightedDegreeProj_eq_zero_iff {n : ℕ} {t : T l Y} (ht : t ∈ J l wt n) :
     weightedDegreeProj l wt n t = 0 ↔ t ∈ J l wt (n + 1) :=
   ⟨fun h => by simpa [h] using sub_weightedDegreeProj_mem_succ l wt ht, weightedDegreeProj_eq_zero_of_mem_succ l wt⟩
-
-theorem eq_zero_of_homogeneous_of_orderFiltration_succ {n : ℕ} {t : T l Y} (h1 : t ∈ HomogeneousSubmodule₂ l wt n) (h2 : t ∈ J l wt (n + 1)) :
-    t = 0 := by
-  rw [← weightedDegreeProj_of_mem_homogeneous l wt h1, weightedDegreeProj_eq_zero_of_mem_succ l wt h2]
-
-theorem homogeneous_inf_orderFiltration_succ (n : ℕ) : HomogeneousSubmodule₂ l wt n ⊓ J l wt (n + 1) = ⊥ :=
-  eq_bot_iff.2 fun _ ht => eq_zero_of_homogeneous_of_orderFiltration_succ l wt ht.1 ht.2
 
 theorem sub_sum_weightedDegreeProj_mem (t : T l Y) (n : ℕ) :
     t - ∑ k ∈ Finset.range n, weightedDegreeProj l wt k t ∈ J l wt n := by

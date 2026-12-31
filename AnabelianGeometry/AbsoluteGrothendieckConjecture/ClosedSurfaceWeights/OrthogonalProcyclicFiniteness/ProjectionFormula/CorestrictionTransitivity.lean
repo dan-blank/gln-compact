@@ -87,12 +87,5 @@ theorem homCorestriction_trans_aux {U V W : Subgroup F} (hWV : W ≤ V) (hVU : V
 
 end Grp
 
-theorem corestrictionTransitive_holds : corestrictionTransitive p := by
-  intro F _ _ _ _ _ _ U V W _ hV hW hWV hVU m hm x hx
-  obtain ⟨_⟩ := nonempty_fintype_quotient_subgroupOf (U := U) hV
-  obtain ⟨_⟩ := nonempty_fintype_quotient_subgroupOf (U := V) hW
-  obtain ⟨_⟩ := nonempty_fintype_quotient_subgroupOf (U := U) hW
-  exact homCorestriction_trans_aux p hWV hVU hm ⟨x, hx⟩
-
 end
 end AbsoluteGrothendieck.ProcyclicUniformWeights.OrthogonalProcyclicFiniteness₂

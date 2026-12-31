@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Birational.RankOneValuationStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.CurveOverAlgebraicNumbers
+import AnabelianGeometry.ProPGrothendieckConjecture.Birational.FractionMapStatements
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.BigImage.GaloisTowers.Basic
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.SubPadicFields.AlgebraicNumbersDense
 
@@ -49,60 +50,4 @@ theorem gt_of_surjective {n : ℕ} {L M : Type} [Field L] [Field M] (φ : L →+
   exact HyperbolicCurves.gt_of_fg_extension n L M h (fg_top _ _)
 
 variable {k : Type} [Field k] [Algebra ℚ_[p] k] [IsAlgClosure ℚ_[p] k]
-theorem eq_one_of_fixes_algebraic (g : k ≃ₐ[ℚ_[p]] k) (h : FixesAlgebraicNumbers g) : g = 1 := by
-  have : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ_[p] k).injective
-  have : IsAlgClosed k := IsAlgClosure.isAlgClosed ℚ_[p]
-  let K := fixedField (Subgroup.zpowers g)
-  have c : IsAlgClosed K := by
-    by_contra c
-    obtain ⟨f, f0, f1⟩ := (HyperbolicCurves.nonclosedMissesAlgebraic_holds p K c).2 inferInstance
-    refine f1 (.of_splits_map (algebraMap K k) (IsAlgClosed.splits _) fun a ha => ⟨⟨a, fun u => ?_⟩, rfl⟩)
-    have e : (f.map (Int.castRingHom K)).map (algebraMap K k) = f.map (algebraMap ℤ k) := by rw [Polynomial.map_map]; rfl
-    rw [e] at ha
-    have : g ∈ MulAction.stabilizer _ a := h a ⟨f, by rintro rfl; simp at f0, by simpa using (mem_aroots.1 ha).2⟩
-    exact Subgroup.zpowers_le.2 this u.2
-  ext a
-  obtain ⟨b, rfl⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K)).2 a
-  exact b.2 ⟨g, Subgroup.mem_zpowers g⟩
-
-theorem fixedField_gt : ∀ (n : ℕ) (B : Subgroup (k ≃ₐ[ℚ_[p]] k)), IsSubnormalUpToFiniteIndex n B → ∀ M : Subfield k, (∀ z, z ∈ M ↔ IsAlgebraic ℤ z ∧ ∀ g ∈ B, g z = z) → HyperbolicCurves.IsGaloisTowerOverSubPadic p n M
-  | 0, B, h, M, hM => by
-    have : IsGalois ℚ_[p] k := {}
-    obtain rfl : B = ⊤ := h
-    exact ⟨(⊥ : IntermediateField ℚ_[p] k), _, _, fg_top _ _, ⟨M.subtype.codRestrict _ fun z =>
-      (InfiniteGalois.mem_bot_iff_fixed _).2 fun g => ((hM z).1 z.2).2 g trivial⟩⟩
-  | n + 1, B, ⟨_, A, le, h, s⟩, M, hM => by
-    have : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ_[p] k).injective
-    have : IsAlgClosed k := IsAlgClosure.isAlgClosed ℚ_[p]
-    obtain ⟨F, hF⟩ : ∃ F : Subfield k, ∀ z, z ∈ F ↔ IsAlgebraic ℤ z ∧ ∀ g ∈ A, g z = z :=
-      ⟨(algebraicClosure ℚ k).toSubfield ⊓ (fixedField A).toSubfield, fun z => and_congr
-        (mem_algebraicClosure_iff.trans (IsFractionRing.isAlgebraic_iff ℤ ℚ k).symm) (mem_fixedField_iff _ _)⟩
-    have t := fixedField_gt n A s F hF
-    have : Algebra.IsAlgebraic ℤ F := ⟨fun z => (isAlgebraic_algebraMap_iff (algebraMap F k).injective).1 ((hF z).1 z.2).1⟩
-    let Ω := algebraicClosure F k
-    have hΩ : ∀ z, z ∈ Ω ↔ IsAlgebraic ℤ z := fun z => mem_algebraicClosure_iff.trans
-      ⟨fun a => a.restrictScalars ℤ, fun a => a.extendScalars (algebraMap ℤ F).injective_int⟩
-    have : IsGalois F Ω := {}
-    let r0 : A →* k ≃ₐ[F] k := MonoidHom.mk' (fun g => ⟨g.1.toRingEquiv, map_mul _, map_add _, fun z => ((hF z).1 z.2).2 _ g.2⟩) fun _ _ => rfl
-    let r := (AlgEquiv.restrictNormalHom Ω).comp r0
-    have hr : ∀ g z, r g z = z ↔ g.1 z = z := fun g z => by
-      rw [Subtype.ext_iff]; exact Eq.congr_left (AlgEquiv.restrictNormalHom_apply Ω (r0 g) z)
-    have st := isGalois_fixedField_map_of_normal r (B.subgroupOf A) (eq_bot_iff.2 fun z hz =>
-      ⟨⟨z, (hF _).2 ⟨(hΩ _).1 z.2, fun g hg => (hr ⟨g, hg⟩ z).1 (hz ⟨_, _, rfl⟩)⟩⟩, rfl⟩)
-    set L := fixedField ((B.subgroupOf A).map r)
-    refine gt_of_surjective (((algebraMap Ω k).comp (algebraMap L Ω)).codRestrict M fun z =>
-      (hM _).2 ⟨(hΩ _).1 z.1.2, fun g hg => (hr ⟨g, le hg⟩ z).1 (z.2 ⟨_, _, hg, rfl⟩)⟩) (fun z => ⟨⟨⟨z, (hΩ _).2 ((hM z).1 z.2).1⟩, ?_⟩, rfl⟩) ?_
-    · rintro ⟨_, g, hg, rfl⟩
-      exact (hr g _).2 (((hM z).1 z.2).2 _ hg)
-    · rcases h with h | h
-      · have := st.1 h
-        exact ⟨L, _, _, inferInstance, HyperbolicCurves.gt_of_fg_extension n F L t (fg_top _ _)⟩
-      · exact ⟨F, _, _, st.2 h, t⟩
-
-theorem auxiliary_statement_holds₅ : FaithfulOnAlgebraicNumbersTower := by
-  intro p _ k _ _ _ n B s b
-  have : CharZero k := charZero_of_injective_algebraMap (algebraMap ℚ_[p] k).injective
-  refine ⟨eq_one_of_fixes_algebraic, fun M hM => ⟨fixedField_gt n B s M hM, fun c => b (eq_bot_iff.2 fun g hg => eq_one_of_fixes_algebraic g fun z hz => ?_)⟩⟩
-  obtain ⟨y, rfl⟩ := HyperbolicCurves.mem_range_of_not_missesAlgebraicNumber (fun ⟨_, _, h⟩ => h (IsAlgClosed.splits _)) M.subtype ((IsFractionRing.isAlgebraic_iff ℤ ℚ k).1 hz)
-  exact ((hM y).1 y.2).2 g hg
 end ProPGrothendieck.Birational₂

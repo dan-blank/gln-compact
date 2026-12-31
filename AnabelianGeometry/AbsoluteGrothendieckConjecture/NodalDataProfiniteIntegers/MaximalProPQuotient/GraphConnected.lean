@@ -30,14 +30,5 @@ theorem presentation_graph_connected : Con_Cut := by
     exact absurd this (by decide)
   exact ⟨hOk, NodalDataConverse.one_le_vertex_valence hOk⟩
 
-theorem loop_element_not_mem_vertex_group {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] {k n : ℕ} (G : CuspidalGraphOfGroups F k n)
-    (hP : PresAll G) (e : Fin k) (h : G.vo e = G.vt e) : G.t e ∉ G.D (G.vt e) := by
-  intro ht
-  obtain ⟨a, ⟨-, -, h1, h2⟩, -⟩ := hP (Multiplicative (ZMod 2)) (fun _ => 1) (fun _ => Multiplicative.ofAdd 1)
-    (fun v => IsLocallyConstant.const 1) fun e => by simp
-  have h3 := (h1 _ ⟨_, ht⟩).symm.trans (h2 e)
-  rw [h, mul_left_inj, mul_right_inj] at h3
-  exact absurd (show (1 : Multiplicative (ZMod 2)) = Multiplicative.ofAdd 1 from h3) (by decide)
-
 end
 end AbsoluteGrothendieck.NodalCurveGraphOfGroups

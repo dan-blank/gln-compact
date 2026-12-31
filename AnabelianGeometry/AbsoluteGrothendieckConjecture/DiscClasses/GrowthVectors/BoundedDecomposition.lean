@@ -48,10 +48,6 @@ theorem th_Dec_smul (H : growthVectorHypotheses L r μ) {Γ : Finset CC} {y : CC
   rw [mul_div_cancel_right₀ _ (pow_ne_zero B H.hr0.ne')] at this
   exact th_Dec_one H hy' hy (mul_nonneg hK' hK) this
 
-theorem th_Dec_mono (H : growthVectorHypotheses L r μ) {Γ : Finset CC} {ψ : Fin R → LeafSeriesFractionField m CC} {K K' : ℝ}
-    (h1 : th_Dec L r μ Γ ψ K) (hK : K ≤ K') : th_Dec L r μ Γ ψ K' :=
-  h1.imp fun _ h => ⟨h.1, fun γ' hγ' => growthVectorBound_mono H (h.2 γ' hγ') hK⟩
-
 theorem th_Acts (H : growthVectorHypotheses L r μ) {Γ : Finset CC} {C : ℝ} (hC : 0 ≤ C)
     (hD : ∀ ψ ∈ L.W1, ∀ K : ℝ, 0 ≤ K → L.Bd r ψ K → th_Dec L r μ Γ ψ (C * K)) : L.Acts r Γ μ := by
   refine ⟨C, fun P B ψ K hP h1 hψ => ?_⟩

@@ -40,18 +40,6 @@ theorem specialize_add (a : Fin m → ℕ∞) (f g : PS m CC) : sp a (f + g) = s
 theorem specialize_euler (a : Fin m → ℕ∞) (w : Fin (m + 1) → ℤ) (f : PS m CC) : sp a (WeightedEulerOperator w f) = WeightedEulerOperator w (sp a f) := by
   rw [specialize_eq_twist, specialize_eq_twist, twist_seriesEuler_comm]
 
-theorem specializationFactors_fix (γ : CC →+* CC) (a : Fin m → ℕ∞) (i : Fin (m + 1)) : γ (specializationFactors a i) = specializationFactors a i := by
-  refine Fin.cases ?_ (fun i => ?_) i
-  · simp [specializationFactors]
-  · simp only [specializationFactors, Fin.cons_succ]; split_ifs <;> simp
-
-theorem specialize_twist (a : Fin m → ℕ∞) (γ : CC →+* CC) (u : Fin (m + 1) → CC) (f : PS m CC) :
-    sp a (tw γ u f) = tw γ u (sp a f) := by
-  rw [specialize_eq_twist, specialize_eq_twist]
-  ext I
-  simp only [coeff_seriesTwist, RingHom.id_apply, map_mul, map_prod, map_pow, specializationFactors_fix]
-  ring
-
 theorem specialize_eq_rescale (a : Fin m → ℕ∞) (g : PS m CC) : sp a g = MvPowerSeries.rescale (specializationFactors a) g := by
   rw [specialize_eq_twist]
   ext I

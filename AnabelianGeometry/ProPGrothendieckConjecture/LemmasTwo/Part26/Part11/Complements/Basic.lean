@@ -46,13 +46,6 @@ theorem layerCohomologyFromCurves_of_motivic [IsAlgClosed κ] (x : IsGaloisExten
 section
 variable {K' : Type} [Field K'] [Algebra K' κ] {R : OpenSubgroup E} {j' : P →* R} {π' : R →* (κ ≃ₐ[K'] κ)} (hj : ∀ y, (j' y).1 = j y) (hπ : ∀ e y, π' e y = π e y)
 include hj hπ
-omit [Pf P] in
-theorem layerCohomologyFromCurves_open_part (h : LayerCohomologyFromCurves p j π) : LayerCohomologyFromCurves p j' π' := fun O => by
-  obtain ⟨Δ, F, _, _, _, _, _, _, f, r, C, σ, a, ρ, S, cf, of, rS, m1, m2⟩ := h O
-  refine ⟨R.toSubgroup.comap f, F, _, _, SO.V.profinite_of_isClosed₃ (R.isClosed.preimage cf), _, _, ‹_›, f.subgroupComap _, r, C, σ.comp (Subgroup.subtype _), (a ·), (ρ ·), S, (cf.comp continuous_subtype_val).subtype_mk _, ?_, rS,
-    fun i => ⟨(m1 i).1, fun z m => ⟨((m1 i).2 z m).1.preimage continuous_subtype_val, fun e e' => ((m1 i).2 z m).2 e e'⟩⟩, fun e => ⟨(funext (hπ _)).symm ▸ (m2 e).1, fun y => ((m2 e).2 y).imp fun z w => ⟨Subtype.ext ((hj _).trans (w.1.trans (by rw [← hj]; rfl))), w.2⟩⟩⟩
-  convert of.preimage (continuous_subtype_val (p := (· ∈ R))) using 1
-  exact Set.ext fun e => ⟨fun ⟨d, w⟩ => ⟨d, congrArg Subtype.val w⟩, fun ⟨d, w⟩ => ⟨⟨d, show f d ∈ R from w ▸ e.2⟩, Subtype.ext w⟩⟩
 theorem isMotivicExtension_open_part (x : IsGaloisExtensionByGroup j π) (h : IsMotivicExtension p j π) : IsMotivicExtension p j' π' := fun O ψ Γ' H' η' lc pw a1 a2 a3 h0 top => by
   obtain ⟨k, ke, kc⟩ := k_act x
   obtain ⟨Γ, H, η, b1, b2, b3⟩ := exists_character_eigenspace_representation x.2.1 k (fun e => kc.comp (.prodMk_right e)) ke O ψ
@@ -74,18 +67,6 @@ theorem m_bij (O : OpenSubgroup Q) : ∃ Φ : additiveMapsSubmodule p (∅ : Set
   lq_bij (G := O.comap t tc) (G' := O) (t.subgroupComap O.toSubgroup) ((tc.comp continuous_subtype_val).subtype_mk _) (fun y => (ts y).elim fun u a => ⟨⟨u, show t u ∈ O from a ▸ y.2⟩, Subtype.ext a⟩) (S := ∅) (S' := ∅) nofun nofun
     (fun _ a x e => apply_eq_zero_of_mem_proP_kernel _ (fun x hx => show t x ∈ O from (tk x).2 hx ▸ one_mem _) a x ((tk _).1 (congrArg Subtype.val e))) rfl rfl
 include mc ms hm hπ
-theorem layerCohomologyFromCurves_proP_quotient (h : LayerCohomologyFromCurves p j π) : LayerCohomologyFromCurves p j' π' := fun O => by
-  obtain ⟨Δ, F, _, _, _, _, _, _, f, r, C, σ, a, ρ, S, cf, of, rS, m1, m2⟩ := h (O.comap t tc)
-  obtain ⟨Φ, hΦ⟩ := m_bij tc ts tk O
-  let S' := Φ.symm.toLinearMap ∘ₗ S.codRestrict _ fun v => rS.le ⟨v, rfl⟩
-  have e1 : ∀ v (x : O.comap t tc), (S' v).1 ⟨t x, x.2⟩ = S v x := fun v x => (hΦ _ x).symm.trans (congrArg (·.1 x) (Φ.apply_symm_apply _))
-  refine ⟨Δ, F, _, _, ‹_›, _, _, ‹_›, φ.comp f, r, C, σ, a, ρ, Submodule.subtype _ ∘ₗ S', mc.comp cf, MonoidHom.range_comp φ f ▸ isOpenMap_of_isOpen_range₄ mc (by simp [ms.range_eq]) _ of, subset_antisymm (by rintro _ ⟨v, rfl⟩; exact (S' v).2) fun l m => ?_, m1,
-    fun e => ⟨(hπ (f e)).symm ▸ (m2 e).1, fun ⟨y, u⟩ => ?_⟩⟩
-  · obtain ⟨v, w⟩ := rS.ge (Φ ⟨l, m⟩).2
-    exact ⟨v, congrArg Subtype.val (show S' v = ⟨l, m⟩ from Φ.symm_apply_eq.2 (Subtype.ext w))⟩
-  obtain ⟨y, rfl⟩ := ts y
-  obtain ⟨z, w, k⟩ := (m2 e).2 ⟨y, u⟩
-  exact ⟨⟨t z, z.2⟩, by simpa [hm] using congrArg φ w, fun v => (e1 _ z).trans ((k v).trans (e1 v ⟨y, u⟩).symm)⟩
 omit [Pf E'] in
 set_option maxHeartbeats 800000 in
 theorem motivic_proP_quotient_of_isMotivicExtension (x : IsGaloisExtensionByGroup j π) (x' : IsGaloisExtensionByGroup j' π') (pr : ∀ O : OpenSubgroup Q, ∃ e, O.toSubgroup.index = p ^ e) (h : IsMotivicExtension p j π) : MotivesOverCompactGroup p j' π' := fun O ψ' Γ' H' η' lc a1 a2 a3 h0 top => by
@@ -138,25 +119,4 @@ theorem motivic_proP_quotient_of_isMotivicExtension (x : IsGaloisExtensionByGrou
   obtain ⟨z, a, b⟩ := w (e ▸ W.toSubgroup.pow_index_mem (t y))
   exact (map_pow ψ' _ _).symm.trans ((congrArg ψ' (Subtype.ext b.symm)).trans a)
 omit tc ts tk mc ms hm hπ
-theorem unramifiedConsequence_of_unramified_almost_everywhere (ua : CurveUnramifiedAlmostEverywhere) : SecondUnramifiedConsequence := by
-  intro q _ g K κ P E _ _ _ _ _ _ _ _ _ _ _ j π _ _ q2 x _ _ m O
-  classical
-  have := IsAlgClosure.isAlgClosed K (K := κ)
-  obtain ⟨Δ, F, _, _, _, _, _, _, f, r, C, σ, α, ρ, S, cf, of, rS, h1, h2⟩ := m O
-  choose t c hu using fun i => ua q K κ F (C i) q2 (h1 i).1
-  have o : ∀ i, ∀ z ∈ C i, ∀ᶠ e in 𝓝 1, σ e i = i ∧ α e i z = z := fun i z m => ((h1 i).2 z m).1.mem_nhds ⟨by simp, by simpa [eq_comm] using ((h1 i).2 z m).2 1 1⟩
-  have ev : ∀ᶠ e in 𝓝 (1 : Δ), ∀ i, σ e i = i ∧ ∀ z ∈ t i, α e i z = z :=
-    eventually_all.2 fun i => ((o i 0 (zero_mem _)).and ((t i).eventually_all.2 fun z _ => o i z z.2)).mono fun e h => ⟨h.1.1, fun z m => (h.2 z m).2⟩
-  obtain ⟨W, w⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (U := interior _) isOpen_interior (mem_interior_iff_mem_nhds.2 (f.map_one ▸ (isOpenMap_of_isOpen_range₄ cf of).image_mem_nhds ev))
-  refine ⟨Finset.univ.biUnion c, W.toOpenSubgroup, fun e he A hc hi l hl y z k => ?_⟩
-  obtain ⟨n, hn, rfl⟩ := interior_subset (w he)
-  have r1 : ∀ v, ρ n v = v := fun v => funext fun i => Subtype.ext (funext fun w => by
-    have sy := (h2 n).1 i
-    rw [(hn i).1] at sy
-    let u : Ge (C i) := ⟨.ofRingEquiv (f := ((α n i).trans w.1.toRingEquiv).trans (α n i).symm) fun z => (α n i).symm_apply_eq.2 (w.1.commutes ⟨_, (sy.2.1 _).2 z.2⟩), algEquiv_mem_geometric_group _⟩
-    have f' : ∀ z, w.1 (α n i z) = α n i (u.1 z) := fun z => ((α n i).apply_symm_apply _).symm
-    exact (sy.2.2 v u w f').trans (hu i A (α n i) _ (fun _ h => hc (by simpa using ⟨i, h⟩)) hi sy.1 (fun z h => (hn i).2 z h) _ (mem_hasTopPowerWeightCofinally_of_mem_span (v i).2) u w f').symm)
-  obtain ⟨v, rfl⟩ := rS.ge hl
-  obtain ⟨z', k', e⟩ := (h2 n).2 y
-  rw [← e, r1, Subtype.ext (x.2.1 (k.trans k'.symm))]
 end ProPGrothendieck.MotivicMarkedExtensions.T1.K.M

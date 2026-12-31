@@ -40,14 +40,6 @@ theorem padicComplex_norm_aeval_int_le_one₂ {p : ℕ} [Fact p.Prime] (x : ℂ_
   rw [zsmul_eq_mul, norm_mul, norm_pow]
   exact mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one ℂ_[p] _) (by positivity) (pow_le_one₀ (norm_nonneg _) hx)
 
-theorem mvPolynomialPUnitEquiv_aeval_X (Q : Polynomial ℤ) :
-    mvPolynomialPUnitEquiv (Polynomial.aeval (MvPolynomial.X PUnit.unit : MvPolynomial PUnit.{1} ℤ) Q) = Q := by
-  change mvPolynomialPUnitEquiv.toAlgHom _ = Q
-  rw [← Polynomial.aeval_algHom_apply mvPolynomialPUnitEquiv.toAlgHom]
-  have : mvPolynomialPUnitEquiv.toAlgHom (MvPolynomial.X PUnit.unit) = Polynomial.X := by
-    exact MvPolynomial.eval₂_X _ _ _
-  rw [this, Polynomial.aeval_X_left_apply]
-
 theorem mvPolynomialPUnitEquiv_sum_X_mul_rename {m : ℕ} (P B : Fin m → Polynomial ℤ) :
     mvPolynomialPUnitEquiv (MvPolynomial.aeval (Sum.elim (fun i => mvPolynomialPUnitEquiv.symm (P i)) (fun _ => MvPolynomial.X PUnit.unit))
       (∑ i, MvPolynomial.X (Sum.inl i) * MvPolynomial.rename (fun _ : PUnit.{1} => (Sum.inr PUnit.unit : Fin m ⊕ PUnit.{1}))

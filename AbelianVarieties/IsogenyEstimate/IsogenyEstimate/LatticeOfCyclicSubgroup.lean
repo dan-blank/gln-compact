@@ -1,4 +1,3 @@
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimateStatement
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfPoint
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap
 import AbelianVarieties.IsogenyEstimate.Assembly.TorsionGaloisInvarianceOfAdditivity

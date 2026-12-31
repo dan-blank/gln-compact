@@ -23,9 +23,6 @@ variable {L : LeafModule₂ p CC 1 h R f} {r : Fin 2 → ℝ} {Q : Rg L.β r b} 
 def localLatticeSubspace (E : la_Env L r Q O O' red) (c : EigenbasisCoordinates L wt) : Submodule Q.k (Fin n → LeafSeriesFractionField 1 CC) :=
   (integralRowSpace L O E.D.alg).map (c.co.restrictScalars Q.k)
 
-theorem mem_integralRowSpace (E : la_Env L r Q O O' red) (ψ : Fin R → LeafSeriesFractionField 1 CC) :
-    ψ ∈ integralRowSpace L O E.D.alg ↔ ψ ∈ L.W1 ∧ ∀ i, ψ i ∈ O := Iff.rfl
-
 theorem mem_localLattice_iff (E : la_Env L r Q O O' red) (c : EigenbasisCoordinates L wt) (g : Fin n → LeafSeriesFractionField 1 CC) :
     g ∈ localLatticeSubspace E c ↔ ∃ ψ ∈ L.W1, (∀ i, ψ i ∈ O) ∧ c.co ψ = g := by
   constructor

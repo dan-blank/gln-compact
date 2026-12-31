@@ -102,9 +102,6 @@ theorem lagrangianKernel_of_inv_bk_line (p : ℕ) [Fact p.Prime] (hI : invariant
   have : Subsingleton D.Kx := ⟨fun a b => by rw [hz a, hz b]⟩
   exact Module.finrank_zero_of_subsingleton
 
-theorem halfDimension_holds (p : ℕ) [Fact p.Prime] : kernelHalfDimensionOfFrames p := fun hI hB hL h R D =>
-  ⟨(lagrangianKernel_of_inv_bk_line p hI hB hL h R D).1.le, (lagrangianKernel_of_inv_bk_line p hI hB hL h R D).2⟩
-
 theorem lagrangianKernel_of_almostOrthonormalBasis (p : ℕ) [Fact p.Prime] (h1 : Gfx_Cut) (h2 : TateAlgebraModuleAlmostOrthonormalBasisLattice) (hI : invariantFrameExists₂ p) (hB : frameNormAndGramInverse p) :
     kernelIsLagrangian p := lagrangianKernel_of_inv_bk_line p hI hB (originBounds_of_almostOrthonormalBasis p h1 h2)
 

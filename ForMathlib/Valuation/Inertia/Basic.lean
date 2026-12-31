@@ -50,15 +50,8 @@ def inertia (O : ValuationSubring Ω) (G : Type*) [Group G] [MulSemiringAction G
 
 variable {σ : G}
 
-theorem smul_mem_iff_of_mem_inertia (hσ : σ ∈ O.inertia G) {x : Ω} : σ • x ∈ O ↔ x ∈ O :=
-  smul_mem_iff_of_valuation_smul_sub_lt_one hσ
-
 variable (O) in
 def IsFrobenius (p : ℕ) (σ : Ω ≃+* Ω) : Prop := ∀ a ∈ O, O.valuation (σ a - a ^ p) < 1
-
-theorem IsFrobenius.map_mem_iff {p : ℕ} [NeZero p] {σ : Ω ≃+* Ω} (hσ : O.IsFrobenius p σ) (a : Ω) :
-    σ a ∈ O ↔ a ∈ O :=
-  map_mem_iff_of_valuation_sub_pow_lt_one (φ := σ.toRingHom) (ψ := .id Ω) (NeZero.ne p) hσ a
 
 theorem IsFrobenius.mul {p : ℕ} {σ ρ : Ω ≃+* Ω} (hσ : O.IsFrobenius p σ)
     (hρ : ρ ∈ O.inertia (Ω ≃+* Ω)) : O.IsFrobenius p (σ * ρ) := fun a ha ↦ by
@@ -66,26 +59,5 @@ theorem IsFrobenius.mul {p : ℕ} {σ ρ : Ω ≃+* Ω} (hσ : O.IsFrobenius p �
     O.valuation.map_pow_sub_pow_lt (hρ a ha) ((O.valuation_le_one_iff a).2 ha) p
   simpa using O.valuation.map_add_lt
     (hσ _ ((O.smul_mem_iff_of_valuation_smul_sub_lt_one hρ).2 ha)) (power.trans_eq (one_pow p))
-
-theorem valuation_map_eq_of_forall_map_mem [MulArchimedean O.ValueGroup] {p : ℕ} [NeZero (p : Ω)]
-    (lt : O.valuation (p : Ω) < 1) {σ : Ω →+* Ω} (maps : ∀ a ∈ O, σ a ∈ O) (a : Ω) :
-    O.valuation (σ a) = O.valuation a := by
-  obtain ⟨w, equiv⟩ := O.valuation.exists_isEquiv_real
-  have mem_iff {a} : a ∈ O ↔ w a ≤ 1 :=
-    (equiv.le_one_iff_le_one.trans (O.valuation_le_one_iff a)).symm
-  have pos : 0 < w p := w.pos_iff.2 (NeZero.ne _)
-  have le (a) : w (σ a) ≤ w a := by
-    by_contra! larger
-    obtain ⟨n, small : (w a / w (σ a)) ^ n < w p⟩ :=
-      exists_pow_lt_of_lt_one pos ((div_lt_one larger.pos).2 larger)
-    rw [div_pow, div_lt_iff₀' (pow_pos larger.pos n)] at small
-    obtain ⟨m, above, below⟩ : ∃ m : ℤ, w a ^ n < w p ^ m ∧ w p ^ m < w (σ a) ^ n :=
-      exists_zpow_btwn_of_lt_mul small (pow_pos larger.pos n) pos (equiv.lt_one_iff_lt_one.2 lt)
-    have integral : a ^ n / p ^ m ∈ O := by
-      simpa [mem_iff, div_le_one, zpow_pos pos] using above.le
-    exact below.not_ge (by simpa [mem_iff, div_le_one, zpow_pos pos] using maps _ integral)
-  obtain rfl | ne := eq_or_ne a 0
-  · simp
-  · exact equiv.eq_iff.1 ((le a).antisymm (by simpa [inv_le_inv₀, zero_lt_iff, ne] using le a⁻¹))
 
 end ValuationSubring

@@ -121,27 +121,4 @@ theorem exists_idempotent_character_part {D : Type} [Group D] [TopologicalSpace 
     obtain ⟨v, rfl⟩ := fs x
     have : T ⟨l, m⟩ = 0 := by simpa [z] using rg.ge ⟨_, rfl⟩
     exact congrFun (congrArg (·.1) (congrFun this 0)) v
-open Multiplicative ProPGrothendieck.CuspidalExtension in
-theorem conj_mem_sUnion_inertia {r : ℕ} {B P : Type} [Group B] [TopologicalSpace B] [Group P] [TopologicalSpace P] [MeasureValuedCocycles.Pf P] [T2Space E] {χ : B →* ℤ_[p]ˣ} (X : Mx χ 0 r P E)
-    (e : E) (x y : P) (h : X.j y = e * X.j x * e⁻¹) (m : x ∈ ⋃₀ CuspidalInertiaGroups X.S) : y ∈ ⋃₀ CuspidalInertiaGroups X.S := by
-  have ex : ∀ q, ∃ y, X.j y = e * X.j q * e⁻¹ := fun q => (X.ex _).1 (by simp [(X.ex _).2 ⟨q, rfl⟩])
-  choose σ hσ using ex
-  obtain ⟨_, rfl | ⟨i, q, rfl⟩, m⟩ := m
-  · exact ⟨_, Or.inl rfl, X.inj (by simp [h, show x = 1 from m])⟩
-  obtain ⟨t, rfl⟩ := m
-  obtain ⟨i', k⟩ := (X.mark e σ hσ).1 i
-  obtain ⟨s, k⟩ := isConj_iff.1 k
-  have c := fun i => (X.S.c i).continuous
-  have d := X.j.continuous
-  have w : ∀ t : ℤ_[p], e * X.j (X.S.c i (ofAdd t)) * e⁻¹ = X.j (s * X.S.c i' (ofAdd (χ (X.π e) * t)) * s⁻¹) := fun t => by
-    refine PadicInt.denseRange_natCast.induction_on t (isClosed_eq ((continuous_const.mul (d.comp ((c i).comp continuous_ofAdd))).mul continuous_const) (d.comp (by
-      have := (c i').comp (continuous_ofAdd.comp (continuous_const_mul (χ (X.π e) : ℤ_[p])))
-      exact (continuous_const.mul this).mul continuous_const))) fun n => ?_
-    rw [mul_comm _ (n : ℤ_[p]), ← nsmul_eq_mul, ← nsmul_one, ofAdd_nsmul, ofAdd_nsmul, map_pow, map_pow, map_pow, ← conj_pow, ← conj_pow, k, map_pow, hσ]
-  refine ⟨_, Or.inr ⟨i', σ q * s, rfl⟩, ofAdd (χ (X.π e) * toAdd t), X.inj ?_⟩
-  have := w (toAdd t)
-  rw [ofAdd_toAdd] at this
-  show X.j (σ q * s * _ * (σ q * s)⁻¹) = _
-  rw [mul_inv_rev, mul_assoc, mul_assoc, map_mul, ← mul_assoc s, ← mul_assoc (s * _), map_mul, ← this, h, map_inv, hσ]
-  simp [mul_assoc]
 end ProPGrothendieck.AbsoluteGenusZero

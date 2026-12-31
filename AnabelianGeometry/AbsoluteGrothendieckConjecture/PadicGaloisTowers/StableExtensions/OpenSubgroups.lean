@@ -13,8 +13,6 @@ variable {p : ℕ} [Fact p.Prime]
 def inertiaAlgEndomorphism (σ : padicInertiaSubgroup p) : ℂ_[p] →ₐ[completedMaxUnramified p] ℂ_[p] :=
   { galoisExtendCompletion (σ : padicAbsGaloisGroup p) with commutes' := fun k => completedMaxUnramified_fix σ k k.2 }
 
-theorem inertiaAlgEndomorphism_apply (σ : padicInertiaSubgroup p) (x : ℂ_[p]) : inertiaAlgEndomorphism σ x = σ • x := rfl
-
 def unramifiedClosureCompositum (L₀ : IntermediateField ℚ_[p] (PadicAlgCl p)) [FiniteDimensional ℚ_[p] L₀] :
     IntermediateField (completedMaxUnramified p) ℂ_[p] :=
   IntermediateField.adjoin (completedMaxUnramified p)

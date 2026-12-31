@@ -28,8 +28,6 @@ theorem convergent_sum {ι : Type} (s : Finset ι) (f : ι → IteratedPowerSeri
     D.IsConvergentOverSubfield n (∑ i ∈ s, f i) := mem_convergentSeriesSubring.1 ((convergentSeriesSubring D n).sum_mem fun i hi => mem_convergentSeriesSubring.2 (hf i hi))
 theorem convergent_prod {ι : Type} (s : Finset ι) (f : ι → IteratedPowerSeries D.K) (hf : ∀ i ∈ s, D.IsConvergentOverSubfield n (f i)) :
     D.IsConvergentOverSubfield n (∏ i ∈ s, f i) := mem_convergentSeriesSubring.1 ((convergentSeriesSubring D n).prod_mem fun i hi => mem_convergentSeriesSubring.2 (hf i hi))
-theorem convergent_pow {f : IteratedPowerSeries D.K} (hf : D.IsConvergentOverSubfield n f) (k : ℕ) : D.IsConvergentOverSubfield n (f ^ k) := mem_convergentSeriesSubring.1 ((convergentSeriesSubring D n).pow_mem (mem_convergentSeriesSubring.2 hf) k)
-
 variable (hG : spectralNormMultiplicative D n)
 
 def convergentFractionSubfield : Subfield (bkΦ hG) where
@@ -56,9 +54,6 @@ def convergentFractionSubfield : Subfield (bkΦ hG) where
     by_cases ha0 : a = 0
     · exact ⟨0, 1, convergent_zero₂, convergent_one, one_ne_zero, by rw [ha0, toLevelFractionField_zero, zero_div, inv_zero, zero_div]⟩
     · exact ⟨b, a, hb, ha, ha0, by rw [inv_div]⟩
-
-theorem mem_convergentFractionSubfield {x : bkΦ hG} : x ∈ convergentFractionSubfield hG ↔ ∃ a b, D.IsConvergentOverSubfield n a ∧ D.IsConvergentOverSubfield n b ∧ b ≠ 0 ∧ x = toLevelFractionField hG a / toLevelFractionField hG b :=
-  Iff.rfl
 
 theorem toLevelFractionField_mem_convergentFractionSubfield {f : IteratedPowerSeries D.K} (hf : D.IsConvergentOverSubfield n f) : toLevelFractionField hG f ∈ convergentFractionSubfield hG :=
   ⟨f, 1, hf, convergent_one, one_ne_zero, by rw [toFractionField_one, div_one]⟩

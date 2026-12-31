@@ -14,5 +14,4 @@ def ChartBasisAndOperators : Prop := ForAllCharts₂ fun p _ X c => ∀ n S (ρ 
     M.IsAdmissibleChartRing T k (p ^ k) ∧ M.IsAdmissibleChartRing (T ∪ X.ConstantField₃) k 0 ∧ ∀ (J : Subgroup c'.G) (i : J →* X.Au), J = (X.PointwiseFixingSubgroup T).subgroupOf c'.G → (∀ s, i s = s.1.1) → ∃ d θ Θ,
       IsDecompletedCocycle p (fun (s : J) (x : Matrix (Fin n) (Fin n) M.A) => x.map (s • ·)) (c'.κ ∘ i) (X.χ.comp i) (p ^ k) (fun s => (ρ (i s)).map (M.k ∘ zC p)) d θ Θ ∧
       ∀ a b, ‖(d.1 - 1) a b‖ ≤ δ ∧ ‖θ a b‖ ≤ p ^ k * δ ∧ ‖Θ a b‖ ≤ p ^ k * δ
-def CanonicalOperatorImplications : Prop := (PadicExponential → Decompletion₂ → OperatorsCanonical) ∧ (PlaceValuesAndConjugacy → KummerTowerGroup → TateSenCompletion → TateSenMatrices → AbhyankarTameRoots → ChartRingLevels → UnramifiedContinuity → ChartBasisAndOperators) ∧ (PadicExponential → LA → PlaceValuesAndConjugacy → KummerTowerGroup → CompletedChartRingExists → KummerCocyclesCoboundary → ChartBasisAndOperators → SenOperatorsOnChart)
 end ProPGrothendieck.SenTheoryCharts

@@ -34,5 +34,4 @@ def FrobeniusElementsStatement : Prop := ∀ (k K Ω : Type) [Field k] [Finite k
   ∀ (s : Ω ≃ₐ[K] Ω) q, 1 < q → IsFrobeniusOffSet S s q → (∃ n, q = ringChar k ^ n) ∧ (∀ y : Ω, IsOfFinOrder y → s y = y ^ q) ∧ (∀ t : Ω ≃ₐ[K] Ω, IsFrobeniusOffSet S (t * s * t⁻¹) q) ∧ (∀ n, IsFrobeniusOffSet S (s ^ n) (q ^ n)) ∧
     IsOpen ((G ⊔ Subgroup.zpowers s).topologicalClosure : Set (Ω ≃ₐ[K] Ω))
 def AllWeightsForIrreducibleSheaves : Prop := ForAllFunctionFieldQuotients fun _ _ _ _ _ _ W => WeightsForIrreducibleSheaves W
-def OfK : Prop := (BU → CompactMatrixGroupFiniteEntryField → WeightReductionToIrreducible) ∧ (CompactMatrixGroupFiniteEntryField → OpenSubgroupsAreCurveGroups → FrobeniusElementsStatement → WeightsOnCurveExactConstants → AllWeightsForIrreducibleSheaves) ∧ (WeightReductionToIrreducible → AllWeightsForIrreducibleSheaves → WK)
 end ProPGrothendieck.MarkedExtensions₂.B

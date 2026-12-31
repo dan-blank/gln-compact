@@ -22,5 +22,4 @@ def TargetLatticeFillsBound : Prop := ForallModelCharts fun l _ Ω _ _ _ _ _ _ b
   (n : A → ℕ) (m : ℕ) (ι : (∀ x, V x) →ₗ[ℚ_[l]] Fin m → S.Z), (∀ x, HasRationalLatticeLogarithms (V := V x) Λ.E (X' x) (ι' x) (g x) (n x)) → (∃ n u u' N, IsRationalDualBasisFamily (n := n) M k τ a u u' N) → Injective ι →
     (∀ v i, lg0 S (ι v i) = 0 ∧ S.V.π (ι v i) = ((ε : ℤ) * l) ^ Λ.f • ι v i ∧ ∀ σ, IsIsometryFixingField k σ → ι (fun x => g x σ (v x)) i = S.V.g σ (ι v i)) → (∀ z : Fin m → S.Z, (∀ i γ, Λ.P.θ (S.V.lg γ (z i)) = 0) → (HoldsOnOpenSubgroup₂ fun σ => S.V.g σ ∘ z - z ∈ ι.range) → z ∈ ι.range) →
       ∃ j : Fin (4 * ∑ x, n x) → Fin m → InducedHomLattice X Λ.E, LinearIndependent ℚ_[l] fun q => ∑ i, (j q i).1 ∘ₗ .proj i ∘ₗ ι
-def OfF : Prop := (PointsWithGivenLogarithm → MovedPartInLargerChart) ∧ (TorsionRankAndQuaternionAction → P0 → PullbacksCommuteWithFrobenius → SecondAuxCondition₂ → TargetLatticeFillsBound)
 end ProPGrothendieck.ProPGrothendieckLemmas

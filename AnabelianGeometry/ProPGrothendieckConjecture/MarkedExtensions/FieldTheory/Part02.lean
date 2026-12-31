@@ -4,93 +4,12 @@ import AnabelianGeometry.ProPGrothendieckConjecture.CurvesBelowTowers.FieldsBelo
 noncomputable section
 namespace ProPGrothendieck.MarkedExtensions₂
 open Multiplicative WithZero Module Submodule
-open MvPolynomial in
-theorem is_holds : PointsWithoutTangentVector := by
-  intro k B J _ _ _ σ _ P
-  classical
-  have ex : ∀ (l : Dual k B) (P : MvPolynomial σ B), ∃ Q : MvPolynomial σ k, ∀ z, Q.eval z = l (P.eval (algebraMap k B ∘ z)) ∧ ∀ i, (Q.pderiv i).eval z = l ((P.pderiv i).eval (algebraMap k B ∘ z)) := fun l P => by
-    induction P using MvPolynomial.induction_on with
-    | C b => exact ⟨C (l b), by simp⟩
-    | add a b u v => obtain ⟨a', u⟩ := u; obtain ⟨b', v⟩ := v; exact ⟨a' + b', fun z => by simp [u z, v z]⟩
-    | mul_X a i u =>
-      obtain ⟨a', u⟩ := u
-      refine ⟨a' * X i, fun z => ⟨by simp [u z, mul_comm _ (algebraMap k B _), ← Algebra.smul_def, mul_comm], fun j => ?_⟩⟩
-      by_cases e : i = j <;> simp [u z, e, ← Algebra.smul_def]
-  choose Q q using ex
-  let N := Ideal.span (Set.range fun z : Dual k B × J => Q z.1 (P z.2))
-  generalize hS : {z : σ → k | _} = S
-  have vn : ∀ z ∈ S, ∀ f ∈ N, eval z f = 0 := fun z h f m => Ideal.span_le (I := RingHom.ker (eval z)).2 (by rintro _ ⟨⟨l, j⟩, rfl⟩; exact (q l _ z).1.trans (by rw [(hS.ge h).1, map_zero])) m
-  have key : ∀ z ∈ S, ∃ r : MvPolynomial σ k, eval z r = 1 ∧ ∀ y ∈ S, y ≠ z → eval y r = 0 := fun z h => by
-    let M : Ideal (MvPolynomial σ k) := Ideal.span (Set.range fun i => X i - C (z i))
-    have xm : ∀ i, X i - C (z i) ∈ M := fun i => Ideal.subset_span ⟨i, rfl⟩
-    let T : (σ → k) →ₗ[k] MvPolynomial σ k := Fintype.linearCombination k fun i => X i - C (z i)
-    have tm : ∀ w, T w ∈ M := fun w => sum_mem fun i _ => M.smul_of_tower_mem _ (xm i)
-    have ty : ∀ f, f - C (eval z f) - T (fun i => eval z (pderiv i f)) ∈ M * M := fun f => by
-      induction f using MvPolynomial.induction_on with
-      | C b => simp [show (fun _ => 0 : σ → k) = 0 from rfl]
-      | add a b u v => convert add_mem u v using 1; simp only [map_add, ← Pi.add_def]; ring
-      | mul_X a i u =>
-        convert add_mem (Ideal.mul_mem_right (X i) _ u) (Ideal.mul_mem_mul (tm fun j => eval z (pderiv j a)) (xm i)) using 1
-        rw [show (fun j => eval z (pderiv j (a * X i))) = Pi.single i (eval z a) + z i • fun j => eval z (pderiv j a) from funext fun j => by
-          by_cases e : i = j <;> simp [e, eq_comm (a := j)], map_add, map_smul]
-        simp only [T, Fintype.linearCombination_apply_single, smul_eq_C_mul, map_mul, eval_X]; ring
-    have : ((N ⊔ M * M).restrictScalars k).comap T = ⊤ := by
-      by_contra c
-      obtain ⟨f, f0, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (Ne.lt_top c)
-      have := (hS.ge h).2 (fun i => f fun j => if i = j then 1 else 0) fun j => (forall_dual_apply_eq_zero_iff k _).1 fun l => by
-        have m : Q l (P j) ∈ N := Ideal.subset_span ⟨(l, j), rfl⟩
-        have := hf (x := fun i => eval z (pderiv i (Q l (P j)))) (show T _ ∈ N ⊔ M * M by simpa [vn z h _ m] using sub_mem (mem_sup_left (T := M * M) m) (mem_sup_right (ty (Q l (P j)))))
-        rw [LinearMap.mem_ker, LinearMap.pi_apply_eq_sum_univ] at this
-        simpa [(q l _ z).2, mul_comm] using this
-      exact f0 (LinearMap.ext fun w => by rw [LinearMap.pi_apply_eq_sum_univ]; simp [show ∀ i, f _ = 0 from congrFun this])
-    obtain ⟨r, r1, r2⟩ := exists_sub_one_mem_and_smul_le_of_fg_of_le_sup (I := M) (N := N) (IsNoetherian.noetherian M) le_rfl (Ideal.span_le.2 (by
-      rintro _ ⟨i, rfl⟩; simpa [T] using show T _ ∈ N ⊔ M * M from this.ge (mem_top (x := Pi.single i 1))))
-    refine ⟨r, ?_, fun y a b => ?_⟩
-    · simpa [sub_eq_zero] using Ideal.span_le (I := RingHom.ker (eval z)).2 (by rintro _ ⟨i, rfl⟩; simp) r1
-    · obtain ⟨i, e⟩ := Function.ne_iff.1 b
-      simpa [sub_eq_zero, e] using vn y a _ (r2 (smul_mem_pointwise_smul _ r M (xm i)))
-  choose! r r1 r2 using key
-  obtain ⟨T, t1, t2⟩ := (fg_span_iff_fg_span_finset_subset _).1 (IsNoetherian.noetherian (Ideal.span (r '' S)))
-  choose s s1 s2 using fun t : T => t1 t.2
-  refine (Set.finite_range s).subset fun z h => by_contra fun c => one_ne_zero ((r1 z h).symm.trans ?_)
-  exact Ideal.span_le (I := RingHom.ker (eval z)).2 (fun t m => (congrArg (eval z) (s2 ⟨t, m⟩).symm).trans (r2 _ (s1 _) z h fun e => c ⟨_, e.symm⟩)) (t2.le (subset_span ⟨z, h, rfl⟩))
 open IntermediateField in
 theorem finiteDimensional_adjoin_of_trdeg_eq_one {k L : Type} [Field k] [Field L] [Algebra k L] (fg : (⊤ : IntermediateField k L).FG) (h : Algebra.trdeg k L = 1) {t : L} (ht : Transcendental k t) : FiniteDimensional k⟮t⟯ L := by
   have := isAlgebraic_of_trdeg_eq_one_of_trdeg_ne_zero h k⟮t⟯ (trdeg_ne_zero_iff.2 ⟨⟨AdjoinSimple.gen k t, fun h => ht (IntermediateField.isAlgebraic_iff.1 h)⟩⟩)
   have := fg_top_iff.1 fg
   have := Algebra.EssFiniteType.of_comp k k⟮t⟯ L
   exact Algebra.finite_of_essFiniteType_of_isAlgebraic
-open IntermediateField Polynomial algebraAdjoinAdjoin in
-theorem field_statement_holds : ValuationRingHomStatement := by
-  intro k L K _ _ _ _ _ O r h0 hs h1 fg td
-  choose c c1 c2 using h1
-  choose y hy using hs
-  let ι : k →+* O := (algebraMap k L).codRestrict O fun x => c1 x ▸ (c x).2
-  have ri : ∀ x, r (ι x) = algebraMap k K x := fun x => by rw [← c2]; exact congrArg r (Subtype.ext (c1 x).symm)
-  obtain ⟨x, hx⟩ : ∃ x, x ∉ O := not_forall.1 fun h => h0 (eq_top_iff.2 fun x _ => h x)
-  let π : O := ⟨_, (O.mem_or_inv_mem x).resolve_left hx⟩
-  have p0 : π ≠ 0 := fun e => hx (inv_eq_zero.1 (congrArg Subtype.val e) ▸ zero_mem O)
-  have p1 : r π = 0 := (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective r fun x => ⟨_, hy x⟩)).ge fun u => hx (by
-    obtain ⟨z, e⟩ := u.exists_right_inv
-    exact (inv_inv x ▸ eq_inv_of_mul_eq_one_right (congrArg Subtype.val e) :) ▸ z.2)
-  have ev : ∀ f : k[X], (f.eval₂ ι π).1 = aeval π.1 f := fun f => hom_eval₂ f ι O.subtype π
-  have key : ∀ s : Finset K, (LinearIndependent k fun i : s => i.1) → ∀ f : s → k[X], ∑ i, aeval π.1 (f i) * y i = 0 → ∀ i, f i = 0 := fun s h f e i => by
-    have e : ∑ i, (f i).eval₂ ι π * y i = 0 := O.subtype_injective (by simpa [ev] using e)
-    ext n
-    induction n using Nat.strong_induction_on generalizing f i with | _ n ih =>
-    have z : ∀ i, (f i).coeff 0 = 0 := Fintype.linearIndependent_iff.1 h _ (by simpa [hom_eval₂, p1, hy, ri, Algebra.smul_def] using congrArg r e)
-    rcases n with _ | n
-    · exact z i
-    choose g hg using fun i => X_dvd_iff.2 (z i)
-    have e' : ∑ i, (g i).eval₂ ι π * y i = 0 := by simpa [hg, mul_assoc, ← Finset.mul_sum, p0] using e
-    rw [hg, coeff_X_mul]
-    exact ih n n.lt_succ_self g (by simpa [ev] using congrArg O.subtype e') i e'
-  have := finiteDimensional_adjoin_of_trdeg_eq_one fg td (t := π.1) (transcendental_iff.2 fun f e => key {1} (linearIndependent_unique_iff.2 (by simp)) (fun _ => f) (by simp [e]) default)
-  refine Module.rank_lt_aleph0_iff.1 ((rank_le (n := finrank k⟮π.1⟯ L) fun s h => ?_).trans_lt (Cardinal.natCast_lt_aleph0))
-  have : LinearIndependent (Algebra.adjoin k {π.1}) fun i : s => (y i).1 := Fintype.linearIndependent_iff.2 fun g e i => by
-    choose f hf using fun i => (Algebra.adjoin_singleton_eq_range_aeval k π.1).le (g i).2
-    exact Subtype.ext ((hf i).symm.trans ((congrArg _ (key s h f (by simpa [show ∀ i, aeval _ (f i) = _ from hf, Subalgebra.smul_def] using e) i)).trans (map_zero _)))
-  simpa using ((LinearIndependent.iff_fractionRing _ k⟮π.1⟯).1 this).fintype_card_le_finrank
 theorem r2_holds : R2 := by
   intro k L I _ _ _ _ v ⟨⟨P⟩, c1, c2, _, c3, c, c4⟩
   classical

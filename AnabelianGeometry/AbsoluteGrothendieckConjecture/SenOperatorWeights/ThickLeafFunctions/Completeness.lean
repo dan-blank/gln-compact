@@ -74,19 +74,5 @@ theorem HLe_of_hasSum (S : thickLeafComponentSetting io β r Ξ) {ι : Type} (F 
   obtain ⟨G', -, -, h1, h2, -⟩ := HLe_tsum S F b hb0 hF hb hB hbB
   rwa [show G = G' from MvPowerSeries.ext fun I => (hG I).unique (h2 I)]
 
-theorem Hl_complete (S : thickLeafComponentSetting io β r Ξ) (f : ℕ → PS m CC) (b : ℕ → ℝ) (hb0 : ∀ n, 0 ≤ b n)
-    (hf : ∀ n, HLe β r (f (n + 1) - f n) (b n)) (hb : Tendsto b atTop (𝓝 0)) :
-    ∃ G : PS m CC, ∀ n B, (∀ k, n ≤ k → b k ≤ B) → HLe β r (G - f n) B := by
-  obtain ⟨B0, hB0⟩ := hb.bddAbove_range
-  obtain ⟨G, -, -, -, hG, -⟩ := HLe_tsum S (fun n => f (n + 1) - f n) b hb0 hf
-    (by rwa [Nat.cofinite_eq_atTop]) ((hb0 0).trans (hB0 ⟨0, rfl⟩)) fun d => hB0 ⟨d, rfl⟩
-  refine ⟨G + f 0, fun n B hB => ?_⟩
-  refine HLe_of_hasSum S (fun k => f (k + n + 1) - f (k + n)) (fun k => b (k + n)) (fun k => hb0 _)
-    (fun k => hf _) (by rw [Nat.cofinite_eq_atTop]; exact (tendsto_add_atTop_iff_nat n).mpr hb)
-    ((hb0 n).trans (hB n le_rfl)) (fun k => hB _ (Nat.le_add_left n k)) fun I => ?_
-  have := (hasSum_nat_add_iff' n).mpr (hG I)
-  rw [← map_sum, Finset.sum_range_sub, ← map_sub] at this
-  rw [show G + f 0 - f n = G - (f n - f 0) by ring]
-  exact this
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

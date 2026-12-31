@@ -16,9 +16,6 @@ theorem spectralNorm_sub_le_max (x y : L) :
   rw [sub_eq_add_neg, ← spectralNorm_neg (K := K) (Algebra.IsAlgebraic.isAlgebraic y)]
   exact isNonarchimedean_spectralNorm x (-y)
 
-theorem spectralNorm_sub_comm (x y : L) : spectralNorm K L (x - y) = spectralNorm K L (y - x) := by
-  rw [← neg_sub, spectralNorm_neg (K := K) (Algebra.IsAlgebraic.isAlgebraic _)]
-
 theorem res_lift {k : Type} [Field k] [IsAlgClosed k] (ι : k →+* K) (hι : ∀ a : k, ‖ι a‖ ≤ 1)
     (hR : ResOnto ι) (β : L) (hβ : spectralNorm K L β ≤ 1) :
     ∃ c : K, spectralNorm K L (β - algebraMap K L c) < 1 := by

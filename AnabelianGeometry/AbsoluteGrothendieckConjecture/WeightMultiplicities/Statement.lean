@@ -38,18 +38,6 @@ def MayerVietorisWeights : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) 
         TwistOn p ρ (D v) H1 h f ρ1 ∧ MarkedGaloisHypotheses p H1 (D v) ρ1 (α' v) (β' v) (y v) ∧ (gv v = 0 ∨ OnlyWeightsZeroOne p ρ1)) →
       OnlyWeightsZeroOne p ρ
 
-def NonzeroWeightsAtLeastThreeCusps : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    GaloisEigenclassElements p ρ ⊆ Cusp x → 3 ≤ n → ∀ (m : ℕ) (ζ : ℂ_[p]), IsPrimitiveRoot ζ (p ^ m) → ∀ k : ℤ, k ≠ 0 →
-    ∃ ν : Fin n → ZMod (p ^ m) → ℤ, (∀ c, ν c 0 = 0) ∧
-      ∀ (ψ : (⊤ : Subgroup F) →* ℂ_[p]ˣ) (τ : Fin n → ZMod (p ^ m)) (M : Subgroup F),
-        IsOpen (M : Set F) → M.Normal → (∀ v : (⊤ : Subgroup F), (v : F) ∈ M → ψ v = 1) →
-        (∀ c, (ψ ⟨x c, Subgroup.mem_top _⟩ : ℂ_[p]) = ζ ^ (τ c).val) →
-        ∀ Th Th1, ThSpec p ρ M Th → ThSpec p ρ ⊤ Th1 →
-          (p : ℤ) ^ m * Module.finrank ℂ_[p] (Module.End.eigenspace Th (k : ℂ_[p]) ⊓ Iso p M ⊤ ψ :
-            Submodule ℂ_[p] (ContinuousPadicComplexHoms p M)) = (p : ℤ) ^ m * mult p (⊤ : Subgroup F) Th1 k + ∑ c, ν c (τ c)
-
 def NondegenerateOneRelatorIsSurfaceGroup : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (d : ℕ) (v : Fin d → (⊤ : Subgroup F)) (r : F)
     (ε₁ : Fin d → F → ZMod p) (ε₂ : Fin d → Fin d → F → ZMod p), ProP p F → FreeSys p ⊤ d v → 2 ≤ d →

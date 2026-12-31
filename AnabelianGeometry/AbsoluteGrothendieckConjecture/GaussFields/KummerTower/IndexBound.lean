@@ -172,10 +172,6 @@ theorem kummerImageIndexBoundAt_thm [IsUltrametricDist CC] [CompleteSpace CC] [C
   · rw [AddSubgroup.index]
     exact hcard
 
-theorem kummerImageIndexBound_thm : kummerImageIndexBound.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact kummerImageIndexBoundAt_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

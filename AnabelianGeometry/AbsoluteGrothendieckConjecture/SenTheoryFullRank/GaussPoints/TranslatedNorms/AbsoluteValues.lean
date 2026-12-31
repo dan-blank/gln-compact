@@ -111,10 +111,6 @@ def fractionRingAbsoluteValue : AbsoluteValue (FractionRing R) ℝ where
     (max_le_add_of_nonneg (fractionRingExtendFun_nonneg f0 fz fm x) (fractionRingExtendFun_nonneg f0 fz fm y))
 
 include fa in
-theorem fractionRingAbsoluteValue_apply₂ (x : FractionRing R) :
-    fractionRingAbsoluteValue f0 fz fm fa x = fractionRingExtendFun f x := rfl
-
-include fa in
 theorem fractionRingAbsoluteValue_alg (a : R) :
     fractionRingAbsoluteValue f0 fz fm fa (algebraMap R (FractionRing R) a) = f a :=
   fractionRingExtendFun_alg f0 fz fm a

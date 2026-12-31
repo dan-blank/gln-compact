@@ -9,17 +9,9 @@ def IsSubnormalUpToFiniteIndex {G : Type} [Group G] [TopologicalSpace G] : ℕ �
 def Ba (l : ℕ) [Fact l.Prime] (k : Type) [Field k] : Prop := Nonempty (k ≃+* ℚ) ∨ Nonempty (k ≃+* ℚ_[l])
 def ConjugateKummerClassSpan (l : ℕ) [Fact l.Prime] {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω] (f : (Ω ≃ₐ[F] Ω) → Ω → ℚ_[l]) {M : IntermediateField F Ω} (a : M) (B : Subgroup (Ω ≃ₐ[F] Ω)) : Submodule ℚ_[l] ((M ≃ₐ[F] M) → ℚ_[l]) :=
   Submodule.span _ {v | ∃ g ∈ B, g ∈ M.fixingSubgroup ∧ FixesPowerRootsOfUnity l g ∧ v = fun σ => f g (σ a)}
-def K0a : Prop := ∀ (l : ℕ) [Fact l.Prime] (k M : Type) [Field k] [Field M] [Algebra k M] [FiniteDimensional k M] [IsGalois k M], Ba l k → (∃ n, ∀ z : M, ¬ IsPrimitiveRoot z (l ^ n)) ∧
-  ∃ a : M, a ≠ 0 ∧ ∀ e, ∃ n, ∀ (c : (M ≃ₐ[k] M) → ℕ) (y : M), (∏ σ, σ a ^ c σ) ^ l ^ e = y ^ l ^ n → ∀ σ, l ∣ c σ
 def ForAllFiniteSubextensions (T : ∀ (l : ℕ) [Fact l.Prime] (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω], ((Ω ≃ₐ[F] Ω) → Ω → ℚ_[l]) → IntermediateField F Ω → Prop) : Prop :=
   ForAllKummerCharacters fun l _ F Ω _ _ _ f => ∀ (M : IntermediateField F Ω) [FiniteDimensional F M] [IsGalois F M], T l F Ω f M
 def K0 : Prop := ForAllFiniteSubextensions fun l _ F _ _ _ _ f M => Ba l F → ∃ a : M, a ≠ 0 ∧ ConjugateKummerClassSpan l f a ⊤ = ⊤
-def SubnormalKummerSpanBound : Prop := ForAllFiniteSubextensions fun l _ F _ _ _ _ f M => ∀ (a : M) n B, a ≠ 0 → ConjugateKummerClassSpan l f a ⊤ = ⊤ → IsSubnormalUpToFiniteIndex n B → ∀ s ∈ B, s ∉ M.fixingSubgroup → Nat.card (M ≃ₐ[F] M) ≤ 2 * Module.finrank ℚ_[l] (ConjugateKummerClassSpan l f a B) ∧
-  ∃ g ∈ B, g ∈ M.fixingSubgroup ∧ FixesPowerRootsOfUnity l g ∧ ∃ σ : M ≃ₐ[F] M, f (s * g * s⁻¹) (σ a) ≠ f g (σ a)
-def FinitelyGeneratedKummerSpan : Prop := ForAllFiniteSubextensions fun l _ F Ω _ _ _ f M => ∀ (a : M) (T : Finset (Ω ≃ₐ[F] Ω)) B, B = (Subgroup.closure (T : Set (Ω ≃ₐ[F] Ω))).topologicalClosure → Module.finrank ℚ_[l] (ConjugateKummerClassSpan l f a B) ≤ T.card * M.fixingSubgroup.relIndex B
-def FinitelyGeneratedSubnormalStatement : Prop := ForAllPrimesAndFieldExtensions fun l _ F Ω _ _ _ => Ba l F → ∀ n (T : Finset (Ω ≃ₐ[F] Ω)) B, B = (Subgroup.closure (T : Set (Ω ≃ₐ[F] Ω))).topologicalClosure → IsSubnormalUpToFiniteIndex n B → B = ⊥ ∨ B.index ≠ 0 ∧ IsEmpty (F ≃+* ℚ)
-def K2 : Prop := ForAllPrimesAndFieldExtensions fun l _ F Ω _ _ _ => Ba l F → ∀ n (B : Subgroup (Ω ≃ₐ[F] Ω)), IsSubnormalUpToFiniteIndex n B → B ≠ ⊥ → Infinite B ∧
-  ∃ (C : Subgroup (Ω ≃ₐ[F] Ω)) (V : OpenNormalSubgroup (Ω ≃ₐ[F] Ω)), C ≤ B ∧ IsClosed (C : Set (Ω ≃ₐ[F] Ω)) ∧ (∀ g ∈ C, ∃ n, g ^ l ^ n ∈ V) ∧ ∃ g ∈ C, ∃ h ∈ C, g * h * g⁻¹ * h⁻¹ ∉ V
 def TowerGivesGroupChain : Prop := ∀ (k L Ω : Type) [Field k] [CharZero k] [Field L] [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω] (n : ℕ), IsGaloisOrFiniteTower k n L →
   ∃ (_ : Algebra k L) (_ : Algebra k Ω) (_ : IsScalarTower k L Ω), Algebra.IsAlgebraic k L ∧ IsSubnormalUpToFiniteIndex (n + 1) (IsScalarTower.toAlgHom k L Ω).fieldRange.fixingSubgroup
 section
@@ -40,9 +32,7 @@ def TameInertiaConjugation : Prop := ForAllPrimesAndFieldExtensions fun _ _ F Ω
 def ValuationPreservingExtension : Prop := ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (E : Subfield Ω) [Algebra.IsAlgebraic E Ω] (V : ValuationSubring Ω) (σ : Ω ≃+* Ω), (∀ x, σ x ∈ E ↔ x ∈ E) → (∀ x ∈ E, σ x ∈ V ↔ x ∈ V) →
   ∃ τ : Ω ≃+* Ω, PreservesValuationSubring₂ V τ ∧ ∀ x ∈ E, τ x = σ x
 def DecompositionGroupOpenImage : Prop := AV fun X U V _ _ => X.HasOpenImageInClosureGroup U (V.decompositionSubgroup X.F) ∧ X.HasOpenImageInClosureGroup ∅ (V.decompositionSubgroup X.F)
-def ProLInertiaElementsExist : Prop := AV fun X _ V j t => ∀ l : ℕ, l.Prime → ∃ y : Fin j → X.G, (∀ i, IsInertiaElement₃ V (y i) ∧ IsProLElement₂ l (y i) ∧ ¬ IterateFixesPowerRoots l (y i) (t i) ∧ ∀ k ≠ i, ∀ n b, b ^ l ^ n = t k → y i b = b) ∧ ∀ a ≠ 0, (∀ i, IterateFixesPowerRoots l (y i) a) ↔ V.valuation a = 1
 def ValuationRefinementAndExistence : Prop := (AV fun X U V _ _ => ∀ U' ⊆ U, ∃ (W : _) (j : ℕ) (t : Fin j → X.Ω), W ≤ V ∧ X.IsTranscendenceBasisValuation U' W t) ∧ ∀ (X : Fd) x, Transcendental X.L x → ∃ U V, X.IsTranscendenceBasisValuation U V ![x]
 def ExistsValuationGroupData : Prop := AV fun X _ V j _ => ∀ (l n : ℕ) [Fact l.Prime], X.HasTowerConstantField l n → ∃ (S : _) (y : Fin j → X.G), Fr l (V.decompositionSubgroup X.F) S y ∧ ¬ S ≤ Ge X.F ∧ ∀ a ≠ 0, (∀ i, IterateFixesPowerRoots l (y i) a) ↔ V.valuation a = 1
 def Z0 : Prop := ∀ (X : Fd) (c : X.Ω ≃+* X.Ω) (S : Finset X.Ω), (∀ g ∈ Ge X.F, (∀ x ∈ S, g x = x) → ∀ x, c (g x) = g (c x)) → c = 1
-def OfB : Prop := (K0a → K0) ∧ (KummerCharacterExists₂ → K0 → SubnormalKummerSpanBound → (FinitelyGeneratedKummerSpan → FinitelyGeneratedSubnormalStatement) ∧ K2) ∧ (TowerGivesGroupChain → FinitelyGeneratedSubnormalStatement → FinitelyGeneratedGaloisTower ∧ (K2 → NormalSubgroupsOfOpenImage)) ∧ (ValuationIndependenceStatement → ResidueFieldValueGroupDimension) ∧ (ValuationIndependenceStatement → ResidueFieldValueGroupDimension → ValuationPreservingExtension → DecompositionGroupOpenImage ∧ (RootFixingSubgroupProperties → ProLInertiaElementsExist)) ∧ (ResidueFieldValueGroupDimension → ValuationRefinementAndExistence) ∧ (NormalSubgroupsOfOpenImage → TameInertiaConjugation → DecompositionGroupOpenImage → ProLInertiaElementsExist → ExistsValuationGroupData) ∧ (RootFixingSubgroupProperties → KummerCharacterExists₂ → ResidueFieldValueGroupDimension → ProLInertiaElementsExist → ValuationRefinementAndExistence → Z0)
 end ProPGrothendieck.Birational₂

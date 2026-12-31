@@ -93,15 +93,4 @@ theorem Eye.near (E : Eye m σ et r) (i : Complex.I ∈ σ.range) {V : ℕ → T
   have q := E.act_red (θ := fun j => atM (ψ j) (θ j)) a (.of_up ((h.and k).mono fun j h => h.1.2.2.1 ▸ h.2.2.1))
   have q' := E.act_red (θ := fun j => atM (ψ j) (θ' j)) a' (.of_up ((h.and k).mono fun j h => h.1.2.2.2 ▸ h.2.2.2))
   exact ⟨ψ, _, _, k.mono fun _ k => k.1, fun _ => ⟨rfl, rfl⟩, q, q'⟩
-theorem Eye.cor (E : Eye m σ et r) (i : Complex.I ∈ σ.range) {V : ℕ → Type} [∀ j, Fintype (V j)] [∀ j, DecidableEq (V j)] (e : ∀ j, V j → ℕ)
-    (Ψ : ∀ j, PolynomialModuleStructure (V j) ℂ (ν.ι j)) (ψ' : ∀ j, PolynomialModuleStructure (V j) K (ν'.ι j)) (θ : Mat (fun j => MvPolynomial (V j) K) κ ι) (θ' : Mat (fun j => MvPolynomial (V j) K) κ ι')
-    {t : ComplexMatrixFamily (κ.mul ν) (ι.mul ν)} {t' : ComplexMatrixFamily (κ.mul ν) (ι'.mul ν)} {s : Mat (fun _ => K) (κ.mul ν') (ι.mul ν')} {s' : Mat (fun _ => K) (κ.mul ν') (ι'.mul ν')}
-    (h : ∀ᶠ j in (b.U : Filter ℕ), Over σ (Ψ j) ∧ (∀ a' v, (∀ a, (θ j a' a).degreeOf v ≤ e j v) ∧ ∀ a, (θ' j a' a).degreeOf v ≤ e j v) ∧
-      t j = atM (Ψ j) ((θ j).map (MvPolynomial.map σ)) ∧ t' j = atM (Ψ j) ((θ' j).map (MvPolynomial.map σ)) ∧ s j = atM (ψ' j) (θ j) ∧ s' j = atM (ψ' j) (θ' j))
-    (g : m.ms.IsGeneralForDegrees e ψ') (a : Tame et t) (a' : Tame et t') : IsQuasiIsomorphism₂ s ∧ IsQuasiIsomorphism₂ s' ∧ ∀ x y,
-      dist (E.act t (E.red (W.S.cp 1 x))) (E.act t' (E.red (W.S.cp 1 y))) ≤ dist (W.S.op s (W.S.cp 1 x)) (W.S.op s' (W.S.cp 1 y)) := by
-  obtain ⟨ψ, _, _, -, k, ⟨q, z⟩, q', z'⟩ := E.near i Ψ θ θ' 1 (h.mono fun j h => ⟨h.1, by simp, h.2.2.1, h.2.2.2.1⟩) a a'
-  obtain ⟨u, u', l⟩ := (module_systems_all_laws_hold _ _ _ m.ms).gen e ψ ψ' θ θ' _ _ s s' (h.mono fun j h => ⟨h.2.1, (k j).1, (k j).2, h.2.2.2.2⟩) g q q'
-  exact ⟨u, u', fun x y => by rw [z, z']; exact (((E.red_lip _).1.dist_le_mul _ _).trans_eq (one_mul _)).trans (l x y)⟩
-
 end TranscendenceDegreeOne.E

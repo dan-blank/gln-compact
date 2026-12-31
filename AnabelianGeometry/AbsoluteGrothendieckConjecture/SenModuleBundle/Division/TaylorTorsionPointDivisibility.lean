@@ -41,10 +41,6 @@ def taylorRestrictionRingHom (Y : leafFunctionData S L) (hT : taylorExpansionRin
       rw [Y.jt_add n hn _ x.2 _ y.2, (hT χ hχ).1]
       rfl)
 
-theorem taylorRestrictionRingHom_apply (Y : leafFunctionData S L) (hT : taylorExpansionRingHom S L Y) (n : ℕ) (hn : L.n0 ≤ n)
-    (χ : AddChar (padicRationalSpace p S.h) Cp) (hχ : ∀ t ∈ S.T, χ t = 1) (x : tateAlgebraEqualRadius Cp S.g (Y.rho n)) :
-    taylorRestrictionRingHom Y hT n hn χ hχ x = taylorExpansionAtChar S χ (Y.jt n x) := rfl
-
 def matrixLiftToSubring {A : Type*} [Ring A] (Rs : Subring A) {m : ℕ} (M : Matrix (Fin m) (Fin m) A)
     (h : ∀ i j, M i j ∈ Rs) : Matrix (Fin m) (Fin m) Rs :=
   fun i j => ⟨M i j, h i j⟩

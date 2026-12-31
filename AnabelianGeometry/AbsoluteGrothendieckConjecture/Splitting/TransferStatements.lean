@@ -41,13 +41,9 @@ theorem w96_Pt : Pt_Cut p := Pt.pt_Pt p
 theorem relation_mem_after_localisation : R1_Cut p := R1.localisedRelation_of_pointWeights p (w96_Pt p)
 theorem w96_Det1 : TraceFormAndProjector p := Det1.traceFormAndProjector_of_factorial_of_koszul p (w96_Fact p) (koszul_lemma_holds p)
 theorem w96_Ext : Ext_Cut p := Ext.ex_Ext p (w96_Pt p)
-theorem w96_Deg : Deg_Cut p := fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hP hU hM hMU hS hS' =>
-  Sub.exists_ne_zero_cupForm_multiplier p hP hU hM hMU hS hS'
 theorem w96_Quo : Quo_Cut p := SplittingTower₂.tw_quo p
 theorem floorSatisfiesDuality_holds : FloorSatisfiesDuality p := Real.floorSatisfiesDuality_holds₂
 theorem weights_at_torsion_points_hold : TorsionPointWeightsExist p := TorsionPointWeights.torsionPointWeights_of_tower_of_duality p (open_subgroup_inherits_hypotheses p) (towerProperty_holds₇ p) (floorSatisfiesDuality_holds p)
 theorem w96_Shp : Shp_Cut p := CharacterSplitting.sh_Shp (floorSatisfiesDuality_holds p)
-theorem w96_Tr : Tr_Cut p := SplittingAssembly.as_tr
-
 end
 end AbsoluteGrothendieck.WeightTowerSplitting

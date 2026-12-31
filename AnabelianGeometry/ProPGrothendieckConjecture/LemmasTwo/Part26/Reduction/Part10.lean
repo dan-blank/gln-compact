@@ -18,5 +18,4 @@ def FreeQuotientInertiaStatement : Prop := T1.ForallSurfaceTower fun p _ X => �
       ∀ (d : O'.toSubgroup) m, (p : ℤ_[p]) ^ ((Module.finrank ℤ_[p] Λ - 1) * j) ∣ (e d).toAdd - E ⟨d, m⟩
 def DerivationSlowGrowth : Prop := T1.ForallSurfaceTower fun p _ X => ∀ w y (O : OpenSubgroup X.P) (Λ : Submodule ℤ_[p] (O.toSubgroup → ℤ_[p])), LiesOverDiscBoundary p w y → Λ ≤ GoodReductionTowerFrames.HomClassModule p → 3 ≤ Module.finrank ℤ_[p] Λ → ∀ ε > (0 : ℝ), ∀ᶠ j in atTop, ∀ U, ClassesDivisibleByPow Λ j U →
   ∀ a ∈ fx (Qb p) X.T.af U, w (p ^ ((Module.finrank ℤ_[p] Λ - 1) * j) * X.D a) ≤ ε * w a
-def OfI : Prop := (B.ST → LayerPairingIndexMultiple ∧ (LayerPairingIndexMultiple → T1.G.TamePartOfMap → T1.G.ComplementsStatement₂ → T1.G.IsotropicLatticesFromFreeQuotients → FreeQuotientInertiaStatement)) ∧ (H.InertiaFieldSmooth → DerivationSlowGrowth ∧ (FreeQuotientInertiaStatement → DerivationSlowGrowth → DivisionMakesLatticeIsotropic))
 end ProPGrothendieck.MotivicMarkedExtensions.T1.M

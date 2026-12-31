@@ -230,13 +230,4 @@ theorem E1b_holds : E1b := by
     fun j' hj => ⟨lead_shear j j' hj c H, pderiv_shear j j' hj c H⟩⟩
 
 
-namespace ShearsAndZeroSets
-
-variable {n : ℕ}
-
-noncomputable def wz (j : Fin n) : Fin n → MvPolynomial (Fin n) ℤ :=
-  fun i => if i < j then X i else if i = j then 1 else 0
-
-end ShearsAndZeroSets
-
 end IsogenyEstimate.E

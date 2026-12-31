@@ -40,28 +40,5 @@ theorem hc_rep (hP : ProP p F) (hS : Surf p (⊤ : Subgroup F)) {V : Subgroup F}
     (fun j => gen (.inl j)) fun j => gen (.inr j)
   exact (this ▸ Subgroup.mem_top v : v ∈ f.eqLocus f')
 
-theorem hc_sat (hP : ProP p F) (hS : Surf p (⊤ : Subgroup F)) {V : Subgroup F} (hV : IsOpen (V : Set F))
-    (φ : V → ℂ_[p]) (hφ : φ ∈ Submodule.span ℂ_[p] (HomsOfWeight₂ p ρ V 1)) (D : ℝ) (hD : ∀ v, ‖φ v‖ ≤ D) :
-    ∃ (r : ℕ) (l : Fin r → F → ℤ_[p]) (d : Fin r → ℂ_[p]), (∀ j, AbH p ρ V (l j) ∧ ‖d j‖ ≤ D) ∧
-      ∀ v : V, φ v = ∑ j, d j * padicIntToComplexPadic p (l j v) := by
-  obtain ⟨h, a, π, hπ, rep⟩ := hc_rep hP hS hV
-  have sub : Submodule.span ℂ_[p] (HomsOfWeight₂ p ρ V 1) ≤ ContinuousPadicComplexHoms p V := Submodule.span_le.2 fun ψ ⟨_, _, _, h⟩ => h.1
-  obtain ⟨r, c, e, h1, h2⟩ := hi_lin h {y | ∃ ψ ∈ Submodule.span ℂ_[p] (HomsOfWeight₂ p ρ V 1), y = fun i => ψ (a i)}
-  refine ⟨r, fun j x => ∑ i, c j i * π i x, fun j => ∑ i, padicIntToComplexPadic p (e j i) * φ (a i), fun j => ⟨⟨⟨?_, ?_⟩, ?_⟩, ?_⟩,
-    fun v => ?_⟩
-  · exact continuousOn_finsetSum _ fun i _ => continuousOn_const.mul (hπ i).1
-  · intro x hx y hy
-    simp only [(hπ _).2 x hx y hy, mul_add, Finset.sum_add_distrib]
-  · intro v hv
-    refine h1 (fun i => π i v) ?_ j
-    rintro _ ⟨ψ, hψ, rfl⟩
-    rw [← rep ψ (sub hψ) v]
-    exact (Submodule.span_le (p := LinearMap.ker (LinearMap.proj (R := ℂ_[p]) (φ := fun _ : V => ℂ_[p]) v))).2
-      (fun ψ hψ => hv ψ hψ) hψ
-  · refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg ((norm_nonneg _).trans (hD 1)) fun i _ => ?_
-    rw [norm_mul, AbsoluteGrothendieck.SenOperatorOnFunctions.FunctionNormBounds.norm_padicIntToComplexPadic]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (PadicInt.norm_le_one _)).trans (hD _)
-  · rw [rep φ (sub hφ) v, h2 _ ⟨φ, hφ, rfl⟩]
-    exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.Hi

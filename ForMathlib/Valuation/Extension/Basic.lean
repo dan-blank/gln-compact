@@ -40,12 +40,6 @@ theorem valuation_top_eq_one_iff {x : K} : (⊤ : ValuationSubring K).valuation 
   rw [isUnit_iff_ne_zero]
   exact Subtype.ext_iff.not
 
-theorem comap_ne_top_of_isAlgebraic {F : Type*} [Field F] [Algebra F K] [Algebra.IsAlgebraic F K]
-    {O : ValuationSubring K} (hO : O ≠ ⊤) : O.comap (algebraMap F K) ≠ ⊤ := by
-  refine fun top ↦ hO (top_unique fun a _ ↦ ?_)
-  have hF (c : F) : algebraMap F K c ∈ O := mem_comap.1 (top.ge (mem_top c))
-  exact mem_of_isAlgebraic hF (Algebra.IsAlgebraic.isAlgebraic a)
-
 theorem isEquiv_valuation_comap (f : L →+* K) :
     (O.comap f).valuation.IsEquiv (O.valuation.comap f) :=
   Valuation.isEquiv_iff_val_le_one.mpr (by simp [valuation_le_one_iff])
@@ -53,18 +47,6 @@ theorem isEquiv_valuation_comap (f : L →+* K) :
 theorem valuation_comap_lt_one_iff (f : L →+* K) {z : L} :
     (O.comap f).valuation z < 1 ↔ O.valuation (f z) < 1 :=
   (O.isEquiv_valuation_comap f).lt_one_iff_lt_one
-
-theorem charZero_residueField_of_ratCast_mem [CharZero K] (hO : ∀ q : ℚ, (q : K) ∈ O) :
-    CharZero (IsLocalRing.ResidueField O) :=
-  let φ := (IsLocalRing.residue O).comp ((Rat.castHom K).codRestrict O hO)
-  (RingHom.charZero_iff φ.injective).1 inferInstance
-
-theorem ratCast_mem [CharZero (IsLocalRing.ResidueField O)] (q : ℚ) : (q : K) ∈ O := by
-  have den_unit : IsUnit (q.den : O) := (IsLocalRing.residue_ne_zero_iff_isUnit _).1 (by simp)
-  have valuation_den : O.valuation (q.den : K) = 1 := by
-    simpa using (O.valuation_eq_one_iff _).1 den_unit
-  rw [← O.valuation_le_one_iff, Rat.cast_def, map_div₀, valuation_den, div_one]
-  exact (O.valuation_le_one_iff _).2 (intCast_mem O q.num)
 
 open IsLocalRing Polynomial
 

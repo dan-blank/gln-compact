@@ -66,30 +66,9 @@ theorem integral_rankAt (f : A ⟶ B) : ∫ a, rankAt σ a f = 2 * mrank σ f :=
   rw [mrank]
   linarith [key (tri_cone f), key t]
 
-theorem mrank_nonneg (f : A ⟶ B) : 0 ≤ mrank σ f := by rw [mrank]; linarith [σ.isNorm.le₃ (tri_cone f).isExt]
-
-theorem mrank_le (f : A ⟶ B) : mrank σ f ≤ σ.mass A := by rw [mrank]; linarith [σ.isNorm.le_add (tri_cone f).isExt]
-
 theorem mrank_comp_le_left (f : A ⟶ B) (g : B ⟶ C) : mrank σ (f ≫ g) ≤ mrank σ f := by
   have := integral_mono (integrable_rankAt σ (f ≫ g)) (integrable_rankAt σ f) fun a => by
     dsimp only; rw [rankAt, rankAt, Functor.map_comp]; exact rank_comp_le_left (C := σ.Heart a) ..
   linarith [integral_rankAt σ f, integral_rankAt σ (f ≫ g)]
-
-theorem mrank_comp_le_right (f : A ⟶ B) (g : B ⟶ C) : mrank σ (f ≫ g) ≤ mrank σ g := by
-  have := integral_mono (integrable_rankAt σ (f ≫ g)) (integrable_rankAt σ g) fun a => by
-    dsimp only; rw [rankAt, rankAt, Functor.map_comp]; exact rank_comp_le_right (C := σ.Heart a) ..
-  linarith [integral_rankAt σ g, integral_rankAt σ (f ≫ g)]
-
-theorem mrank_comp_le_of_tri {f : A ⟶ B} {g : B ⟶ C} (t : IsTri f g) (u : W ⟶ B) (v : B ⟶ Y) :
-    mrank σ (u ≫ v) ≤ mrank σ (u ≫ g) + mrank σ (f ≫ v) := by
-  obtain ⟨h, m⟩ := t
-  have := integral_mono (integrable_rankAt σ (u ≫ v)) ((integrable_rankAt σ (u ≫ g)).add (integrable_rankAt σ (f ≫ v))) fun a => by
-    have key {H : Type _} [Category H] [Abelian H] [SemiLength H] (F : D ⥤ H) [F.IsHomological] :
-        rank (F.map (u ≫ v)) ≤ rank (F.map (u ≫ g)) + rank (F.map (f ≫ v)) := by
-      simp only [F.map_comp]; exact rank_comp_le_of_exact (F.map_distinguished_exact _ m) _ _
-    exact key (cohomology σ.toSlicing a)
-  rw [integral_add' (integrable_rankAt ..) (integrable_rankAt ..)] at this
-  simp only [integral_rankAt] at this
-  linarith
 
 end FormsAsCovers.Bound.Layers

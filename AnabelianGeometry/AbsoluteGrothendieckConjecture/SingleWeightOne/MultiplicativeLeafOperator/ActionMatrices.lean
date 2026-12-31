@@ -12,11 +12,6 @@ section Gen
 
 variable {K : Type} [CommRing K] {h : ℕ}
 
-theorem multiIndexTotalDegree_eq_degree₂ (L : Fin h →₀ ℕ) : multiIndexTotalDegree L = L.degree := by
-  unfold multiIndexTotalDegree
-  rw [Finsupp.degree_apply]
-  rfl
-
 theorem coeff_prod_lt {m : ℕ} (F : MvPowerSeries (Fin h) K) (g : Fin m → MvPowerSeries (Fin h) K)
     (hg : ∀ k, constantCoeff (g k) = 0) {L : Fin h →₀ ℕ} {M : Fin m →₀ ℕ} (hLM : L.degree < M.degree) :
     coeff L (F * ∏ k, g k ^ M k) = 0 := by

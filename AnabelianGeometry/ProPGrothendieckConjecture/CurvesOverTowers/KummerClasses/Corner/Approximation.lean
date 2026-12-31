@@ -165,5 +165,4 @@ theorem kummerCorner_main (l1 : L1) : LocalExpansionComparison := by
   have := mul_le_mul_of_nonneg_right G (show 0 ≤ p * η by positivity)
   rw [nr] at this
   linear_combination this - ‖cr X t 1 (fun s => zC p (e s)) W - i α‖ * ‖r₀‖ * η2
-theorem localExpansionComparison_of_sheetSeries (_ : LevelsRanksParameters ∧ EulerRankExistsUnique ∧ SheetFunctionsSeriesZerosUnits ∧ SheetWeierstrassFactorization ∧ KummerExponentsExist ∧ KummerClosedFieldProperty ∧ WildInertiaAndTameGroup ∧ HenselSimpleZeros) (l1 : L1) (_ : L2) : LocalExpansionComparison := kummerCorner_main l1
 end ProPGrothendieck.CurvesOverTowers

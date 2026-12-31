@@ -20,11 +20,6 @@ theorem entriesNormLe_add {c : ℝ} {A B : Matrix (Fin n) (Fin n) ℚ_[p]} (hA :
     (hB : entriesNormLe₂ c B) : entriesNormLe₂ c (A + B) := fun i j => by
   rw [Matrix.add_apply]; exact (norm_add_le_max _ _).trans (max_le (hA i j) (hB i j))
 
-theorem entriesNormLe_sub {c : ℝ} {A B : Matrix (Fin n) (Fin n) ℚ_[p]} (hA : entriesNormLe₂ c A)
-    (hB : entriesNormLe₂ c B) : entriesNormLe₂ c (A - B) := fun i j => by
-  rw [Matrix.sub_apply, sub_eq_add_neg]
-  exact (norm_add_le_max _ _).trans (max_le (hA i j) (by rw [norm_neg]; exact hB i j))
-
 theorem entriesNormLe_smul {c : ℝ} (a : ℚ_[p]) {A : Matrix (Fin n) (Fin n) ℚ_[p]} (hA : entriesNormLe₂ c A) :
     entriesNormLe₂ (‖a‖ * c) (a • A) := fun i j => by
   rw [Matrix.smul_apply, smul_eq_mul, norm_mul]

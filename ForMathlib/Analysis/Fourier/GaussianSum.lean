@@ -1,6 +1,6 @@
 import ForMathlib.Analysis.SumBounds
-import ForMathlib.LinearAlgebra.PositiveForm.Adjoint
-import ForMathlib.LinearAlgebra.PositiveForm.Determinant
+import ForMathlib.Elimination.Specialization.TranscendenceBasis
+import ForMathlib.LinearAlgebra.Denominator.Projector
 later_mathlib
 
 open Matrix Real
@@ -39,18 +39,3 @@ theorem Matrix.integral_comp_mulVec {𝕜 : Type*} [RCLike 𝕜] {P : Matrix ι 
   calc _ = ∫ v, f v ∂volume.map (toLin' P) :=
         (integral_map (by fun_prop) hf.aestronglyMeasurable).symm
     _ = _ := by simp [Real.map_matrix_volume_pi_eq_smul_volume_pi det_ne]
-
-open scoped MatrixOrder in
-theorem Matrix.PosDef.integral_gaussian {Q : Matrix ι ι ℝ} (hQ : Q.PosDef) :
-    ∫ u : ι → ℝ, rexp (-π * (u ⬝ᵥ Q *ᵥ u)) = (√Q.det)⁻¹ := by
-  obtain ⟨P, rfl : Q = Pᵀ * P⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 hQ.posSemidef.nonneg
-  have det_ne : P.det ≠ 0 := by simpa using hQ.det_pos
-  calc _ = ∫ u, ∏ i, rexp (-π * (P *ᵥ u) i ^ 2) := by
-        simp [← mulVec_mulVec, dotProduct_mulVec _ Pᵀ, vecMul_transpose, ← Real.exp_sum, sq,
-          ← Finset.mul_sum, dotProduct.eq_1 (P *ᵥ _)]
-    _ = |P.det⁻¹| • ∫ v : ι → ℝ, ∏ i, rexp (-π * v i ^ 2) :=
-        integral_comp_mulVec det_ne (f := fun v ↦ ∏ i, rexp (-π * v i ^ 2)) (by fun_prop)
-    _ = _ := by
-        rw [integral_fintype_prod_volume_eq_pow fun t : ℝ ↦ rexp (-π * t ^ 2),
-          _root_.integral_gaussian]
-        simp [pi_ne_zero, Real.sqrt_mul_self_eq_abs]

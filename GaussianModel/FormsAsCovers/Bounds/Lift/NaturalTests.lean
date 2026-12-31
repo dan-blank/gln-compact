@@ -50,12 +50,5 @@ variable (σ : ∀ C, Stability (𝔸.Mod (e C).R))
 def rank {P : Type 1} [Category.{0} P] [Preadditive P] (V : View P) {b} {M N : GrMod 𝒜 P} (f : M ⟶ N) (m : T.Deep b (M.map V.F))
     (n : T.Deep b (N.map V.F)) : ℝ := V.c * liftRank (σ V.C) T.Dom (T.t _) (complexMap e m.good n.good ((GrMod.mapCoefficientsFunctor 𝒜 V.F).map f))
 
-def LiftsAgree (η : ℝ) : Prop := ∀ ⦃P : Type 1⦄ ⦃I : Type⦄ [Category.{0} P] [Preadditive P] [HasFiniteBiproducts P] ⦃l : Filter I⦄ ⦃V W : I → View P⦄,
-  Alike l V W → ∀ ⦃b⦄ (M : Fin 3 → GrMod 𝒜 P) (f : M 0 ⟶ M 1) (g : M 1 ⟶ M 2) (m : ∀ i k, T.Deep b ((M k).map (V i).F))
-    (m' : ∀ i k, T'.Deep b ((M k).map (W i).F)), ∀ ε > 0, ∀ᶠ i in l,
-      |T.rank e σ (V i) f (m i 0) (m i 1) - T.rank e σ (V i) (f ≫ g) (m i 0) (m i 2) -
-        (T'.rank e σ (W i) f (m' i 0) (m' i 1) - T'.rank e σ (W i) (f ≫ g) (m' i 0) (m' i 2))| ≤
-          η * ((W i).c * ‖Descent.cone (complexMap e (m' i 1).good (m' i 2).good ((GrMod.mapCoefficientsFunctor 𝒜 (W i).F).map g))‖) + ε
-
 end Test
 end FormsAsCovers.Bound.Lift

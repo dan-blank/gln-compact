@@ -10,12 +10,6 @@ variable (C' : Type*) [NontriviallyNormedField C'] [IsUltrametricDist C'] (g : �
 
 abbrev FormalPowerSeriesRing := MvPowerSeries (Fin g) C'
 
-def polyradiusPow {g : ℕ} (rh : Fin g → ℝ) (I : Fin g →₀ ℕ) : ℝ := I.prod (rh · ^ ·)
-
-def isTateSeries {C' : Type*} [NontriviallyNormedField C'] {g : ℕ} (rh : Fin g → ℝ)
-    (f : MvPowerSeries (Fin g) C') : Prop :=
-  MvPowerSeries.IsRestricted rh f
-
 def polyradiusTateAlgebra (rh : Fin g → ℝ) : Subring (FormalPowerSeriesRing C' g) :=
   MvPowerSeries.IsRestricted.subring rh
 

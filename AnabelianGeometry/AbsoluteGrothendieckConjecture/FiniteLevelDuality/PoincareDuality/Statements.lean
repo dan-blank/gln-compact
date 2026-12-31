@@ -76,8 +76,5 @@ def crossedHomNormLift : Prop :=
     (∀ g, ∀ y ∈ U₁, η (g * y * g⁻¹) = η y) →
     ∃ c, Crossed p U c ∧ ∀ y ∈ U, ∀ t : Φ ⧸ U, (c y).coeff t = η y
 
-theorem aug_eq_groupAlgebraAugmentation {Φ : Type} [Group Φ] (U : Subgroup Φ) [U.Normal] :
-    aug p U = groupAlgebraAugmentation p (Φ ⧸ U) := rfl
-
 end
 end AbsoluteGrothendieck.DualityKoszulLatticeNorm

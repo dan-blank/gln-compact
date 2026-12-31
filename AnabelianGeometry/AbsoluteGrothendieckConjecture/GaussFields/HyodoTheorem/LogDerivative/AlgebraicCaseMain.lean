@@ -60,10 +60,6 @@ theorem kummerLogDerivAlgebraicUnitAt_of_hasAinfModXiSqData [CharZero CC] (S : g
   field_simp
   ring
 
-theorem kummerLogDerivAlgebraicUnit_of_pkg (hpkg : ainfModXiSqDataExists.{u}) : kummerLogDerivAlgebraicUnit.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact kummerLogDerivAlgebraicUnitAt_of_hasAinfModXiSqData S (fun ε hε => hpkg p CC S ε hε)
-
 end AbsoluteGrothendieck.GaussFields.HyodoTheorem
 
 end

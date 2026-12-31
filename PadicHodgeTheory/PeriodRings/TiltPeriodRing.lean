@@ -509,20 +509,6 @@ theorem smul_teichmullerLog (g : G) {η : PreTilt R p} (h : ‖sharp p R C (η -
   simp only [Function.comp_apply, smul_mul', this, smul_sub, smul_pow', smul_one, smul_ιb,
     map_teichmuller, MulSemiringAction.toRingHom_apply]
 
-theorem smul_cyclotomicPeriod (g : G) : ∃ c : ℚ_[p], c ≠ 0 ∧ g • tB p R C = padicToTiltCompletion p R C c * tB p R C := by
-  obtain ⟨-, -, -, -, -, hfil, -⟩ := (exists_cyclotomicPeriod_associated p R C).choose_spec
-  have h : Eig 1 1 (g • tB p R C) := by
-    have := congrArg (fun x : B => g • x) (eigenvector_cyclotomicPeriod (p := p) (R := R) (C := C) 1)
-    have hp : g • (p : B) = p := map_natCast (MulSemiringAction.toRingHom G B g) p
-    simpa [Eig, fr_smul, hp] using this
-  obtain ⟨y, hy, e⟩ := h.exists_eq_cyclotomicPeriod_mul one_pos fun i hi => by
-    rw [Nat.lt_one_iff.1 hi, Function.iterate_zero_apply, toDeRham_smul₂]
-    exact deRhamPlusAction_mem_fil g (hfil ▸ Ideal.mem_span_singleton_self _)
-  obtain ⟨c, rfl⟩ := (exists_padicToTiltCompletion p R C).choose_spec.2.2.2 y (by simpa [Eig] using hy)
-  refine ⟨c, fun h0 => period_tB_ne_zero (p := p) (R := R) (C := C) ((smul_eq_zero_iff_eq g).1 ?_), e.trans (mul_comm _ _)⟩
-  rw [e, h0, map_zero, mul_zero]
-
-
 variable (p R C) in
 def ev (i : ℕ) : B →+* C := (thetaP p R C).comp ((jB p R C).comp (fr ^ i))
 

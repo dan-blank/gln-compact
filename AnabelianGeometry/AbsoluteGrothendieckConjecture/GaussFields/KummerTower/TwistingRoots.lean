@@ -241,10 +241,6 @@ theorem T_at_thm [IsUltrametricDist CC] [CompleteSpace CC] [CharZero CC]
   · intro i n h
     exact hΦr (i, n)
 
-theorem rootTwistingAutExists_holds : rootTwistingAutExists.{u} := by
-  intro p _ CC _ _ _ _ _ S
-  exact T_at_thm S
-
 end AbsoluteGrothendieck.GaussFields.KummerTowerAverages
 
 end

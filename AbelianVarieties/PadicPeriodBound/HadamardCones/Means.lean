@@ -20,7 +20,6 @@ theorem orb_le (h : x ∈ A) (s : ∀ σ ∈ E.S, ∀ y ∈ A, σ y ∈ A) : E.o
   | refl => exact h
   | step a _ ih => exact s _ a _ ih
 theorem cconv (E : IsometryFamily X) : IsClosedConvexNonempty E.Fix := ⟨E.fix_closed, E.cone_fixedSet.geodesically_convex, 0, E.cone_fixedSet.zero⟩
-theorem mem_orb (E : IsometryFamily X) (x : X) : x ∈ E.orb x := IsometryFamily.Orb.refl
 theorem norm_eq_and_inner_fixed_eq_of_mem_orbit (h : y ∈ E.orb x) : nrm y = nrm x ∧ ∀ m ∈ E.Fix, ip y m = ip x m :=
   orb_le (A := {y | nrm y = nrm x ∧ ∀ m ∈ E.Fix, ip y m = ip x m}) ⟨rfl, fun _ _ => rfl⟩
     (fun σ a y b => ⟨((E.iso σ a).nrm_eq y).trans b.1, fun m c => by rw [← b.2 m c, ← (E.iso σ a).cone_inner_map_map y m, c σ a]⟩) h
@@ -34,8 +33,6 @@ theorem norm_mean_le_and_inner_mean_eq_sq (E : IsometryFamily X) (x : X) : nrm (
 theorem inner_le_inner_average (h : y ∈ E.Fix) (x : X) : ip x y ≤ ip (E.av x) y := (ip_proj_variance₂ E.cconv E.cone_fixedSet.2.1 x).2 y h
 theorem mean_eq_of_norm_mean_le (h : y ∈ E.Fix) (a : nrm y ^ 2 ≤ ip x y) (b : nrm (E.av x) ≤ nrm y) : E.av x = y := (eq_of_le (a.trans ((inner_le_inner_average h x).trans_eq (coneInner_comm _ _))) b).symm
 theorem mean_eq_of_inner_fixed_le (h : y ∈ E.Fix) (a : nrm y ^ 2 ≤ ip x y) (b : ∀ m ∈ E.Fix, ip x m ≤ ip y m) : E.av x = y := eq_of_sq (by linarith [inner_le_inner_average h x, b _ (E.average_mem_fix x), (E.norm_mean_le_and_inner_mean_eq_sq x).2, coneInner_comm y (E.av x)])
-theorem average_smul₃ (a : ℝ≥0) (x : X) : E.av (a • x) = a • E.av x := mean_eq_of_inner_fixed_le (E.cone_fixedSet.smul a (E.average_mem_fix x)) (by rw [coneInner_smul_smul, (E.norm_mean_le_and_inner_mean_eq_sq x).2, nrm_smul]; exact le_of_eq (by ring)) fun m h => by
-  rw [coneInner_smul_left, coneInner_smul_left]; exact mul_le_mul_of_nonneg_left (inner_le_inner_average h x) a.2
 theorem average_mem_of_closedConvex (h : IsClosedConvex K) (l : E.orb x ⊆ K) : E.av x ∈ K := by
   obtain ⟨u, f, n, i⟩ := least (fun σ : E.S => σ.1) (fun _ => univ) x fun σ z => ((E.iso _ σ.2).nrm_eq z).le
   rw [mean_eq_of_inner_fixed_le (fun σ a => f ⟨σ, a⟩ trivial) (n.trans_eq (coneInner_comm _ _)) fun m c => i _ (closedConvex_setOf_le_inner₂ m _) (le_refl (ip x m)) fun σ z a _ => by
@@ -44,10 +41,6 @@ theorem average_mem_of_closedConvex (h : IsClosedConvex K) (l : E.orb x ⊆ K) :
     (fun σ z a _ K b c => (a _ (b.pre (K := univ) ⟨isClosed_univ, fun _ _ _ _ _ _ => trivial⟩ (E.iso _ σ.2).1.lipschitz
       fun x _ y _ => (E.iso _ σ.2).dist_eq x y) fun y m => ⟨trivial, c (IsometryFamily.Orb.step σ.2 m)⟩).2) K h l
 theorem mean_eq_of_mem_orbit (h : y ∈ E.orb x) : E.av y = E.av x := mean_eq_of_inner_fixed_le (E.average_mem_fix x) (by rw [(norm_eq_and_inner_fixed_eq_of_mem_orbit h).2 _ (E.average_mem_fix x), (E.norm_mean_le_and_inner_mean_eq_sq x).2]) fun m c => ((norm_eq_and_inner_fixed_eq_of_mem_orbit h).2 m c).trans_le (inner_le_inner_average c x)
-theorem le_norm_mean_sq_of_le_inner_orbit {a : ℝ} (h : ∀ y ∈ E.orb x, ∀ y' ∈ E.orb x, a ≤ ip y y') : a ≤ nrm (E.av x) ^ 2 := by
-  rw [← coneInner_self]
-  exact average_mem_of_closedConvex (closedConvex_setOf_le_inner₂ (E.av x) a) fun y b => by
-    rw [mem_setOf_eq, coneInner_comm]; exact average_mem_of_closedConvex (closedConvex_setOf_le_inner₂ y a) fun z c => h z c y b
 theorem norm_average_le₂ {s : ℕ → X} {m C : ℝ} (hm : 0 ≤ m) (o : ∀ i, s i ∈ E.orb x)
     (h : ∀ n : ℕ, nrm (boxSum s n) ^ 2 ≤ n ^ 2 * m ^ 2 + C * n) : nrm (E.av x) ≤ m := by
   have := mean_lim (p := E.av x) (c := nrm (E.av x) ^ 2) hm (fun i => by rw [coneInner_comm, (norm_eq_and_inner_fixed_eq_of_mem_orbit (o i)).2 _ (E.average_mem_fix x), (E.norm_mean_le_and_inner_mean_eq_sq x).2]) h

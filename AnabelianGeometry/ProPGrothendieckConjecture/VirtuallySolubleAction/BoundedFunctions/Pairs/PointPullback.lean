@@ -255,5 +255,4 @@ theorem p2_main (bf : BoundedFunctionRingProperties) (yk : YK') (pe : RisingFami
     fun χ _ c ⟨t, k⟩ => ?_
   have := (y2 _ (cc c₀ c) (by rw [ψ₀.coprod_comp_inl]; exact φ3 _ trivial c₀ n₀) (by rwa [ψ₀.coprod_comp_inr]) (by rwa [e₀, one_mul, ψ₀.coprod_comp_inr])).2 ts fun S s m => (k S s m).elim id (uS S (.inl s))
   rwa [pullbackSplitting, e₀, one_mul, ψ₀.coprod_comp_inr, ψ₀.coprod_comp_inl] at this
-theorem p2_of (bf : BoundedFunctionRingProperties) (_ : SpansStabiliseUniformly) (_ : CommonConstituentsAreRare) (yk : YK') (pe : RisingFamiliesPersist) (ru : RU') : P2 := p2_main bf yk pe ru
 end ProPGrothendieck.VirtuallySolubleAction

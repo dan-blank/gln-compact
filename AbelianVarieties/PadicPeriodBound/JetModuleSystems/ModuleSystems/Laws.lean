@@ -227,6 +227,4 @@ theorem laws (bd : ∀ {ι κ ν : ExponentialSizeIndexSets b} (θ : ∀ j, ν.�
     exact le_trans ((le_gradedPiece le_rfl fun _ _ => mem_vanishingOnSubmodule.2 fun _ n => (n rfl).elim).trans ((S.a j).one _ _).ge)
       (le_grR (d := fun _ => 0) (ρ := fun _ => 1) (Classical.arbitrary _)))).trans_eq (ultraproductMap_class _ _ _ _).symm) x).symm
 end UltrafilterModuleSystem
-theorem moduleSystemStatement_holds : ModuleSystemStatement := fun b _ _ _ _ _ a m => ⟨.of b a m, rfl, .rfl⟩
-
 end JetModuleSystems

@@ -120,7 +120,6 @@ variable {L : StableSubobjectLattices W rp b} (m : LevelwiseModuleStructure L)
 theorem LevelwiseModuleStructure.qi (θ : Mat k κ ι) : m.ms.AsymptoticMatrixCondition θ = PeriodBoundConeSystems.IsQuasiIsomorphism₂ θ := rfl
 theorem LevelwiseModuleStructure.nr (θ θ' : Mat k κ ι) : m.ms.AreNearMatrices θ θ' = PeriodBoundConeSystems.IsNearMatrix θ θ' := rfl
 theorem LevelwiseModuleStructure.op (θ : Mat k κ ι) : m.ms.op θ = L.op θ := rfl
-theorem LevelwiseModuleStructure.moduleSystem_limitGroupAction (g) : m.ms.ren (ι := ι) g = L.renameGlobal g := rfl
 theorem LevelwiseModuleStructure.cp (ρ : RenamingFamily ν) : m.ms.cp (ι := ι) ρ = L.cp ρ := rfl
 theorem LevelwiseModuleStructure.gr (d) (ρ : RenamingFamily ι) : m.ms.gr d ρ = L.gr d ρ := rfl
 end

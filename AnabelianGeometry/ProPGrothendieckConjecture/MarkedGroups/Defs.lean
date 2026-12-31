@@ -28,11 +28,6 @@ def ForallMarkedProPExtension (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (T :
     (∀ m : Ideal (integralClosure R Ω), m.IsMaximal → ∀ s : Ω ≃ₐ[F] Ω, (∀ y z : integralClosure R Ω, z.1 = s y → z - y ∈ m) → ∃ e, π e = s ∧ ∀ q, e * j q = j q * e) →
     (∀ c, Continuous (u c) ∧ u c (.ofAdd 1) = x c ∧ ∀ e, ∃ q, e * j (x c) * e⁻¹ = j (q * u c (.ofAdd (cyclotomicCharacter Ω p (π e).toRingEquiv : ℤ_[p]ˣ)) * q⁻¹)) →
     T Ω Q E F R j π g n (Algebra.trdeg K F) (NoFiniteOrbitOffMarks x j) (MovesEnough p a b x {k | ∃ e, π e ∈ Ge F ∧ ∀ y, j (k y) = e * j y * e⁻¹}) (SurfaceActionLimitTower.IsHyperbolicCurveArithmeticGroup p {p} (In x) j π)
-def ForallMarkedExtensionOverPadicField (T : ℕ → ℕ → ℕ → Cardinal → (_ _ _ _ : Prop) → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K], p ≠ 2 →
-  ForallMarkedProPExtension p K fun Ω _ _ _ _ _ _ _ _ _ R j π g n d f s c => T p g n d (∃ m : Ideal (integralClosure R Ω), m.IsMaximal ∧ SurfaceActionLimitTower.HasHodgeTateWeightsZeroOne p j π m) f s c
-def CurveOfWeightsNoFiniteOrbit : Prop := ForallMarkedExtensionOverPadicField fun _ _ _ _ w f _ c => w → f → c
-def MotionGivesWeightsNoFiniteOrbit : Prop := ForallMarkedExtensionOverPadicField fun _ _ _ _ w f s _ => s → w ∧ f
 def AllTypesOverSubPadicField : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K], p ≠ 2 → IsSubPadic p K → ForallMarkedProPExtension p K fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s c => s → c
-def ExistsMemberOneMark : Prop := ∀ q r d : ℕ, q.Prime → q ≠ 2 → 2 ≤ r → 1 ≤ d → ¬ ForallMarkedExtensionOverPadicField fun p g n t w f _ _ => p = q → g = r → n = 0 → t = d → w → ¬ f
 def ExistsMemberAllMovingTypes : Prop := ∀ (p : ℕ) [Fact p.Prime] (r k d : ℕ), p ≠ 2 → (r = 0 → 3 ≤ k) → 1 ≤ d → ¬ ForallMarkedProPExtension p ℚ_[p] fun _ _ _ _ _ _ _ _ _ _ _ _ _ g n t _ s _ => g = r → n = k → t = d → ¬ s
 end ProPGrothendieck.MarkedSurfaceGroups

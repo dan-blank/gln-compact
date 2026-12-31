@@ -18,7 +18,6 @@ def Kx [IsTopologicalGroup Q] {U : Subgroup Q} {I : Type} (x : I → U) (n : I �
 variable (T : BranchedGaloisCover (Qb p) Q) {J : Type} (v : J → AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK) (ζ : ℕ → Qb p) (r : J → ℝ)
 def KillingClassForms (K N U : Subgroup Q) (c : ℝ) : Set T.KK := {ξ | ∃ (O : OpenSubgroup Q) (e : O.toSubgroup →* Multiplicative ℤ_[p]), N ≤ O ∧ O.toSubgroup ≤ U ∧ ClassKillsSubgroup K e ∧ ∀ j, v j ξ ≤ r j ∧ IsLeadApproximation T (v j) D ζ e ξ (c * r j)}
 end
-def KillingClassNormLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (U : OpenSubgroup Y.Q) r (x : Fin (r + 2) → U.toSubgroup) n, A.IsFreeProPOn₂ p x → EveryKillingClassIsNorm p (Kx x n) U.toSubgroup
 def AV (R : ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q), AbsoluteValue T.KK ℝ → Derivation (Qb p) T.KK T.KK → (ℕ → Qb p) → Subgroup Y.Q → T.KK → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Y : Su p) (T : BranchedGaloisCover (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) D (ζ : ℕ → Qb p) (U : OpenSubgroup Y.Q) s, IsNonarchimedean v → (∀ c : Qb p, v (algebraMap _ _ c) = ‖c‖) →
     (∀ m, IsPrimitiveRoot (ζ m) (p ^ m) ∧ ζ (m + 1) ^ p = ζ m) → IsSmoothWithCoordinate v D (fx _ T.af U) s → R p Y T v D ζ U.toSubgroup s
@@ -39,9 +38,4 @@ def G2 : Prop := ∀ (q : ℕ), ∀ c₀ < (1 : ℝ), ∃ c < (1 : ℝ), ForAllT
   ∃ μ ∈ KillingClassForms T v D ζ r N N U c, ∀ j, v j (μ ^ p - ξ ^ (p - 1) * ξ') ≤ (c * r j) ^ p
 def RootsOfClassForms : Prop := ∀ (q a : ℕ), ∀ c₀ < (1 : ℝ), ∃ c < (1 : ℝ), ForAllTowersWithRadii fun p _ _ T _ v D ζ r N U _ => p = q → (∀ j, v j p ≤ c) ∧ ∀ n (ξ : Fin n → Fin (p ^ a) → T.KK), (∀ i k, ξ i k ∈ KillingClassForms T v D ζ r N N U c₀) →
   ∃ μ ∈ KillingClassForms T v D ζ r N N U c, ∀ j, v j (μ ^ p ^ a - ∑ i, ∏ k, ξ i k) ≤ (c * r j) ^ p ^ a
-def M2 : Prop := ∀ (q a : ℕ), ∀ c₀ < (1 : ℝ), ∃ c < (1 : ℝ), ForAllTowersWithRadii fun p _ _ T _ v D ζ r N U s => p = q → ∀ (e : U →* Multiplicative ℤ_[p]) ξ ξ', ∀ y ∈ fx (Qb p) T.af N, y ^ p ^ a ∈ fx (Qb p) T.af U → ξ = p ^ a * D y / y → ClassKillsSubgroup N e →
-  (∀ j, v j (D (s j)) ≤ r j ∧ IsLeadApproximation T (v j) D ζ e ξ' (c₀ * r j)) → ∃ μ ∈ KillingClassForms T v D ζ r N N U c, ∀ j, v j (μ ^ p ^ a - ξ ^ (p ^ a - 1) * ξ') ≤ (c * r j) ^ p ^ a
-def TowerTracesLemma : Prop := AV fun p _ Y T v D ζ U _ => ∀ (K N : Subgroup Y.Q) (V : OpenSubgroup Y.Q) n (w : Fin n → AbsoluteValue T.KK ℝ) r c, ∀ σ ∈ U, (K.subgroupOf U).Normal → (N.subgroupOf U).Normal → K ≤ N → V.toSubgroup ≤ U → σ ^ n ∈ N → (∀ i, σ ^ i ∈ V → n ∣ i) → n ≠ 0 →
-  (∀ i a, w i a = v (T.af (σ ^ i.1) a)) → ∀ ξ ∈ KillingClassForms T w D ζ (fun _ => r) K N V c, ∑ i : Fin n, T.af (σ ^ i.1) ξ ∈ KillingClassForms (p := p) T (fun _ : Unit => v) D ζ (fun _ => r) K (N ⊔ Subgroup.zpowers σ) U c
-def OfK : Prop := (SL → SmoothLayersFormModPower) ∧ (SmoothLayersFormModPower → SmallSizesGiveTotalInertia ∧ FormDivisionLemma ∧ TowerAuxiliaryStatement ∧ TowerTracesLemma ∧ (MeanOfTwoForms → M2 ∧ (FormDivisionLemma → G2))) ∧ (TowerAuxiliaryStatement → G2 → RootsOfClassForms)
 end ProPGrothendieck.CurveTowers.T.K

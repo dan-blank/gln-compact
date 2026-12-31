@@ -185,10 +185,4 @@ theorem nodalCurveReduction_holds : EigenspacesIsotropicComplement := by
   have h10 := Submodule.finrank_mono h8
   omega
 
-theorem exists_invariant_isotropic_sup_eq_top_rat : ∃ (γ : Module.End ℚ (Ix 1 → ℚ)) (U W : Submodule ℚ (Ix 1 → ℚ)),
-    (1 : ℕ) ≠ 0 ∧ γ ^ 1 = 1 ∧ (1 : ℚ) ^ 1 = 1 ∧ (∀ a b, sy (γ a) (γ b) = sy a b) ∧ U ⊔ W = ⊤ ∧
-      U.map γ ≤ U ∧ W.map γ ≤ W ∧ (∀ a ∈ W, ∀ b ∈ W, sy a b = 0) :=
-  ⟨1, ⊤, ⊥, one_ne_zero, pow_one 1, pow_one 1, fun a b => rfl, sup_bot_eq ⊤, le_top, by simp,
-    fun a ha b _ => by rw [(Submodule.mem_bot ℚ).mp ha]; simp [sy]⟩
-
 end ProPGrothendieck.SurfaceActionWeightCriterion

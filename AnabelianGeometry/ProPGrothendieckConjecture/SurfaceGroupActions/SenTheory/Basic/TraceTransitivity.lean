@@ -32,9 +32,6 @@ theorem relativeGroupTrace_eq_finset_sum (Q : Finset G) (h1 : ∀ q ∈ Q, q ∈
   rw [relativeGroupTrace_eq_sum (r := fun q : Q => q.1) ⟨fun q => h1 _ q.2, fun s hs => ?_⟩ hx, Finset.sum_coe_sort Q (· • x)]
   obtain ⟨q, hq, hu⟩ := h2 s hs
   exact ⟨⟨q, hq.1⟩, hq.2, fun q' h => Subtype.ext (hu _ ⟨q'.2, h⟩)⟩
-theorem finiteIndex_of_isCosetRepSystem {ι : Type} [Finite ι] {r : ι → G} (hr : isCosetRepSystem H N r) : (N.subgroupOf H).FiniteIndex :=
-  have := Finite.of_surjective _ (isCosetRepSystem_bijective hr).2
-  Subgroup.finiteIndex_of_finite_quotient
 theorem group_smul_finsum {ι : Type} (g : G) (f : ι → E) : g • ∑ᶠ i, f i = ∑ᶠ i, g • f i :=
   (DistribMulAction.toAddEquiv E g).map_finsum f
 theorem isCosetRepSystem_comp {G' : Type} [Group G'] (i : G' →* G) {H' N' : Subgroup G'} (h1 : ∀ s ∈ H', i s ∈ H) (h2 : ∀ s ∈ H', i s ∈ N ↔ s ∈ N') (h3 : ∀ s ∈ H, ∃ j ∈ H', (i j)⁻¹ * s ∈ N)
@@ -56,25 +53,8 @@ theorem relativeGroupTrace_map_comap {G' E' : Type} [Group G'] [Ring E'] [MulSem
   exact finsum_congr fun q => (e _ q.out.2).symm
 theorem relativeGroupTrace_restrict {J K : Subgroup G} (h1 : J ≤ H) (h2 : ∀ s ∈ J, s ∈ N ↔ s ∈ K) (h3 : ∀ s ∈ H, ∃ j ∈ J, j⁻¹ * s ∈ N) (hx : ∀ s ∈ H ⊓ N, s • x = x) : relativeGroupTrace H N x = relativeGroupTrace J K x :=
   relativeGroupTrace_eq_finsum (isCosetRepSystem_comp (MonoidHom.id G) h1 h2 h3 (isCosetRepSystem_out J K)) hx
-theorem relativeGroupTrace_congr {K : Subgroup G} (h : ∀ s ∈ H, s ∈ N ↔ s ∈ K) (x : E) : relativeGroupTrace H N x = relativeGroupTrace H K x := by
-  have : N.subgroupOf H = K.subgroupOf H := Subgroup.ext fun s => h s s.2
-  unfold relativeGroupTrace; rw [this]
-theorem T1_congr {K : Subgroup G} (h : ∀ s ∈ H, s ∈ N ↔ s ∈ K) (hx : T1 H N x) : T1 H K x :=
-  ⟨fun s hs => hx.1 s ⟨hs.1, (h s hs.1).2 hs.2⟩, (relativeGroupTrace_congr h x).symm.trans hx.2⟩
 theorem traceOne_restrict {J : Subgroup G} (h1 : J ≤ H) (h3 : ∀ s ∈ H, ∃ j ∈ J, j⁻¹ * s ∈ N) (hx : T1 H N x) : T1 J N x :=
   ⟨fun s hs => hx.1 s ⟨h1 hs.1, hs.2⟩, (relativeGroupTrace_restrict h1 (fun _ _ => Iff.rfl) h3 hx.1).symm.trans hx.2⟩
-theorem traceOne_extend {J : Subgroup G} (h1 : J ≤ H) (h3 : ∀ s ∈ H, ∃ j ∈ J, j⁻¹ * s ∈ N) (hx : ∀ s ∈ H ⊓ N, s • x = x) (h : T1 J N x) : T1 H N x :=
-  ⟨hx, (relativeGroupTrace_restrict h1 (fun _ _ => Iff.rfl) h3 hx).trans h.2⟩
-theorem relativeGroupTrace_conj (g : G) {H' N' : Subgroup G} (h1 : ∀ s, s ∈ H ↔ g * s * g⁻¹ ∈ H') (h2 : ∀ s ∈ H, g * s * g⁻¹ ∈ N' ↔ s ∈ N) (hx : ∀ s ∈ H ⊓ N, s • x = x) :
-    (∀ s ∈ H' ⊓ N', s • g • x = g • x) ∧ relativeGroupTrace H' N' (g • x) = g • relativeGroupTrace H N x := by
-  have h3 : ∀ s ∈ H', g⁻¹ * s * g ∈ H := fun s hs => (h1 _).2 (by simpa [mul_assoc] using hs)
-  have h4 : ∀ s ∈ H' ⊓ N', s • g • x = g • x := fun s hs => by
-    have := hx (g⁻¹ * s * g) ⟨h3 s hs.1, (h2 _ (h3 s hs.1)).1 (by simpa [mul_assoc] using hs.2)⟩
-    rwa [mul_smul, mul_smul, inv_smul_eq_iff] at this
-  refine ⟨h4, relativeGroupTrace_map (MulAut.conj g).toMonoidHom (fun s hs => (h1 s).1 hs) h2 (fun s hs => ⟨_, h3 s hs, by simp [mul_assoc]⟩)
-    (DistribMulAction.toAddEquiv E g).toAddMonoidHom (DistribMulAction.toAddEquiv E g).injective (fun s _ => by simp [mul_smul]) h4⟩
-theorem T1_conj (g : G) {H' N' : Subgroup G} (h1 : ∀ s, s ∈ H ↔ g * s * g⁻¹ ∈ H') (h2 : ∀ s ∈ H, g * s * g⁻¹ ∈ N' ↔ s ∈ N) (hx : T1 H N x) : T1 H' N' (g • x) :=
-  ⟨(relativeGroupTrace_conj g h1 h2 hx.1).1, (relativeGroupTrace_conj g h1 h2 hx.1).2.trans (by rw [(traceOne_iff_fixed_and_trace_eq_one.1 hx).2, smul_one])⟩
 theorem smul_relativeGroupTrace (hx : ∀ s ∈ H ⊓ N, s • x = x) {t : G} (ht : t ∈ H) : t • relativeGroupTrace H N x = relativeGroupTrace H N x := by
   have hr : isCosetRepSystem H N fun q : H ⧸ N.subgroupOf H => t * (q.out : G) := ⟨fun q => mul_mem ht q.out.2, fun s hs => by
     simpa [mul_assoc] using (isCosetRepSystem_out H N).2 _ (mul_mem (inv_mem ht) hs)⟩
@@ -99,9 +79,6 @@ section
 variable [(N.subgroupOf H).FiniteIndex]
 omit [(N.subgroupOf H).FiniteIndex] in
 theorem relativeGroupTrace_eq_sum_quotient (x : E) [Fintype (H ⧸ N.subgroupOf H)] : relativeGroupTrace H N x = ∑ q : H ⧸ N.subgroupOf H, (q.out : G) • x := finsum_eq_sum_of_fintype _
-theorem relativeGroupTrace_add (x y : E) : relativeGroupTrace H N (x + y) = relativeGroupTrace H N x + relativeGroupTrace H N y := by
-  have := Fintype.ofFinite (H ⧸ N.subgroupOf H)
-  simp only [relativeGroupTrace_eq_sum_quotient, smul_add, Finset.sum_add_distrib]
 theorem relativeGroupTrace_sub (x y : E) : relativeGroupTrace H N (x - y) = relativeGroupTrace H N x - relativeGroupTrace H N y := by
   have := Fintype.ofFinite (H ⧸ N.subgroupOf H)
   simp only [relativeGroupTrace_eq_sum_quotient, smul_sub, Finset.sum_sub_distrib]
@@ -109,13 +86,6 @@ theorem relativeGroupTrace_mul_left {a : E} (ha : ∀ s ∈ H, s • a = a) (x :
   have := Fintype.ofFinite (H ⧸ N.subgroupOf H)
   simp only [relativeGroupTrace_eq_sum_quotient, Finset.mul_sum, smul_mul']
   exact Finset.sum_congr rfl fun q _ => by rw [ha _ q.out.2]
-theorem relativeGroupTrace_mul_right {a : E} (ha : ∀ s ∈ H, s • a = a) (x : E) : relativeGroupTrace H N (x * a) = relativeGroupTrace H N x * a := by
-  have := Fintype.ofFinite (H ⧸ N.subgroupOf H)
-  simp only [relativeGroupTrace_eq_sum_quotient, Finset.sum_mul, smul_mul']
-  exact Finset.sum_congr rfl fun q _ => by rw [ha _ q.out.2]
-theorem relativeGroupTrace_of_fixed {a : E} (ha : ∀ s ∈ H, s • a = a) : relativeGroupTrace H N a = N.relIndex H * a := by
-  have := Fintype.ofFinite (H ⧸ N.subgroupOf H)
-  rw [relativeGroupTrace_eq_sum_quotient, Finset.sum_congr rfl fun q _ => ha _ q.out.2, Finset.sum_const, nsmul_eq_mul, Subgroup.relIndex, Subgroup.index, Nat.card_eq_fintype_card, Finset.card_univ]
 theorem relativeGroupTrace_trans {K : Subgroup G} (hK : H ⊓ N ≤ K) (hx : ∀ s ∈ H ⊓ N, s • x = x) : relativeGroupTrace H K (relativeGroupTrace (H ⊓ K) N x) = relativeGroupTrace H N x := by
   have r1 := isCosetRepSystem_out H K
   have r2 := isCosetRepSystem_out (H ⊓ K) N

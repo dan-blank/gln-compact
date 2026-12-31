@@ -69,13 +69,6 @@ theorem reducedAugMonomial_big {h ν N : ℕ} (L : Fin h →₀ ℕ) (hL : ∃ i
 def seriesToGroupAlgebraModPow (h ν N : ℕ) (f : padicIntMvPowerSeries p h) : AddMonoidAlgebra (ZMod (p ^ N)) (LatticeModPrimePow p h ν) :=
   ∑ L ∈ exponentBoxLt h (p ^ ν * N), (PadicInt.toZModPow N (coeff L f)) • reducedAugMonomial h ν N L
 
-theorem seriesToGroupAlgebraModPow_congr {h ν N : ℕ} {f g : padicIntMvPowerSeries p h}
-    (hfg : ∀ L ∈ exponentBoxLt h (p ^ ν * N),
-      PadicInt.toZModPow N (coeff L f) = PadicInt.toZModPow N (coeff L g)) :
-    seriesToGroupAlgebraModPow (p := p) h ν N f = seriesToGroupAlgebraModPow h ν N g := by
-  unfold seriesToGroupAlgebraModPow
-  exact Finset.sum_congr rfl fun L hL => by rw [hfg L hL]
-
 theorem seriesToGroupAlgebraModPow_add {h ν N : ℕ} (f g : padicIntMvPowerSeries p h) :
     seriesToGroupAlgebraModPow (p := p) h ν N (f + g) = seriesToGroupAlgebraModPow h ν N f + seriesToGroupAlgebraModPow h ν N g := by
   unfold seriesToGroupAlgebraModPow

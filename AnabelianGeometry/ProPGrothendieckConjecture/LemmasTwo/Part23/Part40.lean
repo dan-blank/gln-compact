@@ -1,6 +1,17 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part09
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Towers.ExtensionKernel
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.Levels.BaseChange
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.FixedField
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.EqualGenusRamification
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.LevelGenus
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.LevelActionKernel
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.CurveTower
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.QuotientTower
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.TwistedConstants
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.ExtensionAndLimit
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.OuterActionStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.HyperbolicCurveStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.NormalSubgroupDescentDefs
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.WeightCriterion.SignPullback
+import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.ConstantExtensionStabilizers.Main
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.CurveTowers.OpenKernel
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.ArithmeticGroup
 
@@ -114,24 +125,4 @@ theorem tt_tw (hp : p ≠ 2) (rc : Continuous r) (kc : ∀ x, Continuous fun e =
     exact (a y).symm
   · rw [← show h (c s u) = κ x' (h u) from b u, h0, t2, t2, h0, c1]
     simp
-theorem tt_holds : TT := by
-  rintro p _ Q E _ _ _ _ _ _ j κ r ⟨hp, -, cj, ij, rc, ro, rj, hκ, -⟩ 𝓙 ⟨kj, U, G⟩ N hN
-  have em := (cj.isClosedEmbedding ij).isInducing
-  have kc : ∀ e, Continuous (κ e) := fun e => em.continuous_iff.2 (((continuous_const.mul cj).mul continuous_const).congr fun x => (hκ e x).symm)
-  obtain ⟨T, ty, rfl, ov⟩ := tt_tw hp rc (fun x => em.continuous_iff.2 (((continuous_id.mul continuous_const).mul continuous_inv).congr fun e => (hκ e x).symm)) U G
-  have le := lv_of_f0 curveTower_F0 p _ Q hp ⟨.id _⟩ {p} T ty
-  obtain ⟨N₀, h0⟩ := le.1
-  obtain ⟨V, v1, v2, v3⟩ := mem_nhds_iff.1 hN
-  obtain ⟨N₁, h1⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one v2 v3
-  obtain ⟨O, -, o1, o2⟩ := exists_characteristic_openNormal_central_le (tg_top_and_center_trivial_of_ty ty).1 (tg_top_and_center_trivial_of_ty ty).2 (N₀ ⊓ N₁)
-  obtain ⟨l, rfl⟩ := h0 O (o1.trans inf_le_left)
-  have ko : TowerLevels₃.IsStableUnderAction κ l.O := fun e => o2 _ (kc e)
-  obtain ⟨T1, i, u, fu⟩ := le.2 l
-  obtain ⟨Φ, _, w⟩ := IR.extensionKernelTowerStatement_holds p (PadicAlgCl p) Q hp ⟨.id _⟩ ℚ_[p] E j r κ ⟨ℚ_[p], _, _, IntermediateField.fg_of_noetherian ⊤, ⟨RingHom.id _⟩⟩
-    ⟨cj, ij, rc, ro, by rintro _ ⟨q, rfl⟩; exact DFunLike.congr_fun rj q, hκ⟩ _ (fun _ => l) (fun _ => T1) kj fun _ => ⟨ko, le_rfl, fu, fun B => by
-      obtain ⟨W, w1, w2, w3⟩ := mem_nhds_iff.1 (ov (B.map ⟨i, i.injective⟩))
-      obtain ⟨Z, z⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one w2 w3
-      exact ⟨Z.toOpenSubgroup, fun e m => (w1 (z m)).elim fun τ o => tt_dn l u kc kj ko B o⟩⟩
-  exact ⟨l, T1, Φ 0, fun x m => v1 (h1 ((o1.trans inf_le_right) m)), ko, (gu_of_rk curveTower_RK p _ Q hp ⟨.id _⟩ _ T ⟨.id _⟩ le l).1, (w 0).1, (w 0).2.1⟩
-theorem tt_of : TT := tt_holds
 end ProPGrothendieck.MotivicMarkedExtensions.W

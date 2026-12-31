@@ -20,7 +20,6 @@ theorem isInUnitTateAlgebra_one : IsInUnitTateAlgebra (1 : MvPowerSeries σ K) :
 theorem isInUnitTateAlgebra_C (c : K) : IsInUnitTateAlgebra (C c : MvPowerSeries σ K) := restrictedSeries_C c
 theorem isInUnitTateAlgebra_X (i : σ) : IsInUnitTateAlgebra (X i : MvPowerSeries σ K) := restrictedSeries_X i
 theorem isInUnitTateAlgebra_monomial (I : σ →₀ ℕ) (c : K) : IsInUnitTateAlgebra (monomial I c : MvPowerSeries σ K) := restrictedSeries_monomial I c
-theorem isInUnitTateAlgebra_coe (P : MvPolynomial σ K) : IsInUnitTateAlgebra (P : MvPowerSeries σ K) := restrictedSeries_coe_mvPolynomial P
 theorem IsInUnitTateAlgebra.add {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) : IsInUnitTateAlgebra (f + h) := restrictedSeries_add hf hh
 theorem IsInUnitTateAlgebra.neg {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) : IsInUnitTateAlgebra (-f) := restrictedSeries_neg hf
 theorem IsInUnitTateAlgebra.sub {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) : IsInUnitTateAlgebra (f - h) := restrictedSeries_sub hf hh
@@ -33,16 +32,12 @@ theorem gaussNorm_nonneg₂ (f : MvPowerSeries σ K) : 0 ≤ gn f := unitGaussNo
 theorem norm_coeff_le_gaussNorm {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (I : σ →₀ ℕ) : ‖coeff I f‖ ≤ gn f := norm_coeff_le_unitGaussNorm hf I
 theorem gaussNorm_le_of_norm_coeff_le {f : MvPowerSeries σ K} {b : ℝ} (hb : 0 ≤ b) (h : ∀ I : σ →₀ ℕ, ‖coeff I f‖ ≤ b) :
     gn f ≤ b := unitGaussNorm_le_of_norm_coeff_le hb h
-theorem gaussNorm_lt_of_norm_coeff_lt {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) {b : ℝ} (h : ∀ I : σ →₀ ℕ, ‖coeff I f‖ < b) :
-    gn f < b := unitGaussNorm_lt_of_norm_coeff_lt hf h
 theorem gaussNorm_attained {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) : ∃ I : σ →₀ ℕ, ‖coeff I f‖ = gn f := exists_norm_coeff_eq_unitGaussNorm hf
 theorem hasIntegralCoeffs_iff_gaussNorm_le_one {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) : HasIntegralCoeffs₃ f ↔ gn f ≤ 1 := integralSeries_iff_unitGaussNorm_le_one hf
-theorem eq_zero_of_gaussNorm_eq_zero₂ {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (h : gn f = 0) : f = 0 := eq_zero_of_unitGaussNorm_eq_zero hf h
 theorem gaussNorm_zero₂ : gn (0 : MvPowerSeries σ K) = 0 := unitGaussNorm_zero
 theorem gaussNorm_one : gn (1 : MvPowerSeries σ K) = 1 := unitGaussNorm_one
 theorem gaussNorm_C₂ (c : K) : gn (C c : MvPowerSeries σ K) = ‖c‖ := unitGaussNorm_C c
 theorem gaussNorm_X (i : σ) : gn (X i : MvPowerSeries σ K) = 1 := unitGaussNorm_X i
-theorem gaussNorm_neg₂ (f : MvPowerSeries σ K) : gn (-f) = gn f := unitGaussNorm_neg f
 theorem gaussNorm_add_le_max₂ {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) :
     gn (f + h) ≤ max (gn f) (gn h) := unitGaussNorm_add_le_max hf hh
 theorem gaussNorm_sub_le_max {f h : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hh : IsInUnitTateAlgebra h) :
@@ -60,8 +55,6 @@ theorem gaussNorm_pow₂ [Fintype σ] {f : MvPowerSeries σ K} (hf : IsInUnitTat
   | zero => simp [unitGaussNorm_one]
   | succ n ih => rw [pow_succ, pow_succ, unitGaussNorm_mul (restrictedSeries_pow hf n) hf, ih]
 theorem tateAlgebra_norm_eq_gaussNorm (f : TA K σ) : ‖f‖ = gn f.val := rfl
-theorem tateAlgebra_normMulClass₂ [Fintype σ] : NormMulClass (TA K σ) := tateAlgebra_normMulClass
-
 theorem exists_inv [CompleteSpace K] {u : MvPowerSeries σ K} (hu : IsInUnitTateAlgebra u) (h1 : gn (u - 1) < 1) :
     ∃ v : MvPowerSeries σ K, IsInUnitTateAlgebra v ∧ u * v = 1 ∧ gn (v - 1) = gn (u - 1) := exists_restricted_inv_of_unitGaussNorm_sub_one_lt hu h1
 
@@ -82,7 +75,6 @@ theorem exists_red (hp : ‖(p : K)‖ < 1) : Nonempty (Red p K) := nonempty_res
 variable {r : Red p K}
 
 theorem Red.res_zero (r : Red p K) : r.res 0 = 0 := residueMap_zero r
-theorem Red.res_neg (r : Red p K) {x : K} (hx : ‖x‖ ≤ 1) : r.res (-x) = -r.res x := residueMap_neg r hx
 theorem exists_isRed (r : Red p K) {f : MvPowerSeries σ K} (hf : IsInUnitTateAlgebra f) (hi : HasIntegralCoeffs₃ f) :
     ∃ P : MvPolynomial σ r.k, IsRed r f P := exists_isReduction_of_integral r hf hi
 theorem IsRed.unique {f : MvPowerSeries σ K} {P Q : MvPolynomial σ r.k} (h : IsRed r f P)

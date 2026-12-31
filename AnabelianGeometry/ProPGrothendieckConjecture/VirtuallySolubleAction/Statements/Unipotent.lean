@@ -25,5 +25,4 @@ def ForAllUnipotentAutomorphisms (T : ∀ (p : ℕ) [Fact p.Prime] (Q A : Type) 
   AT' fun p _ Q A _ _ _ _ ι J X => ∀ (k : MulAut Q) (l : Q → ℤ_[p]), Continuous k → (∀ f : Q → ZMod p, IsZeroExtendedHom ⊤ f → f ∘ k = f) → IsZeroExtendedHom ⊤ l → IsUnit (l (X (ofAdd 1))) → T p Q A ι J X k
 def TangentOfKeepsLine : Prop := ForAllUnipotentAutomorphisms fun _ _ _ _ _ _ _ _ ι _ X k => PowerKeepsLine X k → IsTangentToCone ι X k
 def TangentIntegration₂ : Prop := ForAllUnipotentAutomorphisms fun p _ _ A _ _ _ _ ι J X k => IsTangentToCone ι X k → ∃ (b : ℤ_[p]ˣ) (m : ℕ) (n : A), n - p ^ m ∈ J ∧ n * ι (k (X (ofAdd 1))) = ι (X (ofAdd b.1)) * n
-def OfN : Prop := TruncatedGroupRingExists → ConjugateOfRationallyConjugate → TangentOfKeepsLine → TangentIntegration₂ → FiniteOrbitOfAllLayers
 end ProPGrothendieck.VirtuallySolubleAction

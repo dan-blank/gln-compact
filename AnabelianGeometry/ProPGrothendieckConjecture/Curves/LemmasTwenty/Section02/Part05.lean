@@ -9,18 +9,6 @@ open AbsoluteGrothendieck.L0 (Qb)
 theorem relIndex_eq_of_le_of_forall_exists_mul_inv_mem {Q : Type} [Group Q] {H I U : Subgroup Q} (h : I ≤ U) (k : ∀ u ∈ U, ∃ d ∈ I, u * d⁻¹ ∈ H) : H.relIndex I = H.relIndex U :=
   Nat.card_eq_of_bijective (Subgroup.quotientSubgroupOfEmbeddingOfLE H h) ⟨Function.Embedding.injective _, fun q => QuotientGroup.induction_on q fun u => (k _ (inv_mem u.2)).elim fun d o =>
     ⟨QuotientGroup.mk ⟨d⁻¹, inv_mem o.1⟩, (Subgroup.quotientSubgroupOfEmbeddingOfLE_apply_mk H h _).trans (QuotientGroup.eq.2 (Subgroup.mem_subgroupOf.2 o.2)).symm⟩⟩
-section
-variable {Q I : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] {U : OpenSubgroup Q} (x : I → U.toSubgroup) {n n' : I → ℕ}
-theorem Kx_le_of_dvd (h : ∀ i, n' i ∣ n i) : Kx x n ≤ Kx x n' := closure_mono (Subgroup.map_mono (Subgroup.normalClosure_le_normal (by
-  rintro _ ⟨i, rfl⟩
-  obtain ⟨c, e⟩ := h i
-  simp only [e, pow_mul]
-  exact pow_mem (Subgroup.subset_normalClosure (Set.mem_range_self (f := fun i => x i ^ n' i) i)) c)))
-theorem Kl_Kx_of_pow_eq_one {p : ℕ} [Fact p.Prime] {τ : U.toSubgroup →* Multiplicative ℤ_[p]} (c : Continuous τ) (h : ∀ i, τ (x i ^ n i) = 1) : ClassKillsSubgroup (Kx x n) τ := by
-  have : Kx x n ≤ τ.ker.map U.toSubgroup.subtype := Subgroup.topologicalClosure_minimal _ (Subgroup.map_mono (Subgroup.normalClosure_le_normal (by rintro _ ⟨i, rfl⟩; exact h i)))
-    (U.isClosed.isClosedMap_subtype_val _ (isClosed_singleton.preimage c))
-  exact ⟨lt_le x n, c, fun d m => by obtain ⟨y, o, e⟩ := this m; exact Subtype.ext e ▸ o⟩
-end
 variable {p : ℕ} [hp : Fact p.Prime]
 theorem abv_sub_one_le_of_abv_pow_pow_sub_one_le {F : Type} [Field F] {v : AbsoluteValue F ℝ} (na : IsNonarchimedean v) {y : F} {k : ℕ} {ρ : ℝ} (r0 : 0 ≤ ρ) (r1 : ρ ^ p ^ k ≤ 1) (vp : v p ≤ ρ ^ p ^ k) (h : v (y ^ p ^ k - 1) ≤ ρ ^ p ^ k) : v (y - 1) ≤ ρ := by
   have n0 := pow_ne_zero k hp.out.ne_zero

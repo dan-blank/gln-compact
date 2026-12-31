@@ -94,5 +94,4 @@ theorem prescribedProduct_holds : ProductSliceStatement := by
     obtain ⟨Ψ, s, c, e⟩ := fx _ c1
     have ti := Finset.ne_of_mem_erase m
     exact ⟨adjustToPrescribedProduct Ψ T t _, (mS _).2 ((Finset.prod_congr rfl fun j k => coordinate_adjustToPrescribedProduct_of_ne fun e : j = t => n (Finset.mem_erase.2 ⟨ti, e ▸ k⟩)).trans ((mS _).1 s)), continuous_adjustToPrescribedProduct c c2, (coordinate_adjustToPrescribedProduct_of_ne ti.symm).trans e, prod_coordinate_adjustToPrescribedProduct (Finset.mem_of_mem_erase m)⟩
-theorem prescribedProduct_of_base_properties (_ : SectionsFoxVectorsFibres ∧ PrimitivesFromValuesAndPairing ∧ SaturatedFamilies₂ ∧ DeepGroupProperties ∧ BoundedFunctionRingProperties ∧ SpansStabiliseUniformly ∧ CommonConstituentsAreRare ∧ RisingFamiliesPersist) : ProductSliceStatement := prescribedProduct_holds
 end ProPGrothendieck.VirtuallySolubleAction

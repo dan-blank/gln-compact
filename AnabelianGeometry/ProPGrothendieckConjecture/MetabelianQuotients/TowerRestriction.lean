@@ -5,20 +5,6 @@ namespace ProPGrothendieck.MetabelianQuotients
 open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal IntermediateField
 open AbsoluteGrothendieck.L0 (Qb chi)
 
-theorem closure_commutator_le_map_subtype {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] {D : Subgroup Q} (hD : IsClosed (D : Set Q))
-    {H : Subgroup Q} {K : Subgroup D} (h : H ≤ K.map D.subtype) :
-    ⁅H, H⁆.topologicalClosure ≤ (⁅K, K⁆.topologicalClosure).map D.subtype := by
-  refine Subgroup.topologicalClosure_minimal _ ?_ (hD.isClosedMap_subtype_val _ (⁅K, K⁆ : Subgroup D).isClosed_topologicalClosure)
-  refine (Subgroup.commutator_mono h h).trans ?_
-  rw [← Subgroup.map_commutator]
-  exact Subgroup.map_mono (Subgroup.le_topologicalClosure _)
-
-theorem mem_secondDerived_top_of_le {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] {D : Subgroup Q} (hD : IsClosed (D : Set Q))
-    {H : Subgroup Q} (h : H ≤ D) (d : D) (hd : d.1 ∈ D2 H) : d ∈ D2 (⊤ : Subgroup D) := by
-  have h0 : H ≤ (⊤ : Subgroup D).map D.subtype := fun x hx => ⟨⟨x, h hx⟩, trivial, rfl⟩
-  obtain ⟨e, he, h1⟩ := closure_commutator_le_map_subtype hD (closure_commutator_le_map_subtype hD h0) hd
-  exact (Subtype.ext h1 : e = d) ▸ he
-
 section
 variable {k G : Type} [Field k] [CharZero k] [IsAlgClosed k] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]
@@ -35,30 +21,6 @@ def towerRestrict (T : BranchedGaloisCover k G) (V : Subgroup G) (hV : IsOpen (V
     (fun _ _ => rfl) (fun y => ⟨fun _ v hv => by rw [show v = 1 from hv]; simp, fun _ => ⟨y, rfl⟩⟩) hV continuous_id
 
 variable {V : Subgroup G} (hV : IsOpen (V : Set G))
-
-theorem Met_towerRestrict_top (p : ℕ) [Fact p.Prime] {T : BranchedGaloisCover k G} {N : Subgroup G} (h : IsMetabelianTower p T N) (hN : N ≤ V) :
-    IsMetabelianTower p (towerRestrict T V hV) ⊤ := by
-  obtain ⟨Q, _, _, _, _, _, _, g, a, b, q, U, i, hS, hU, hc, hs, hk, he, hr⟩ := h
-  have hD : IsOpen (V.comap q : Set Q) := hV.preimage hc
-  have hD' := (V.comap q).isClosed_of_isOpen hD
-  have : CompactSpace (V.comap q) := isCompact_iff_compactSpace.1 hD'.isCompact
-  obtain ⟨h, a', b', U', e, -, hS', hU', hE⟩ := exists_fullTower_restrict_openSubgroup inF hS U hU _ hD
-  let q' : V.comap q →* V := (q.comp (V.comap q).subtype).codRestrict V fun d => d.2
-  have hq : ∀ d, d ∈ q'.ker ↔ d.1 ∈ q.ker := fun d => Subtype.ext_iff
-  let i' : T.KK →ₐ[k] U'.KK := e.symm.toAlgHom.comp i
-  have hi : ∀ z, e (i' z) = i z := fun z => e.apply_symm_apply _
-  refine ⟨V.comap q, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, h, a', b', q', U',
-    i', hS', hU', (hc.comp continuous_subtype_val).subtype_mk _, fun v => ?_, fun d hd => ?_, fun v z => e.injective ?_, fun y => ?_⟩
-  · obtain ⟨d, hd⟩ := hs v.1
-    exact ⟨⟨d, show q d ∈ V from hd ▸ v.2⟩, Subtype.ext hd⟩
-  · rw [Subgroup.comap_top]
-    exact mem_secondDerived_top_of_le hD' (Subgroup.comap_mono hN) d (hk ((hq d).1 hd))
-  · exact (hi _).trans ((he v.1 z).trans ((congrArg _ (hi z).symm).trans (hE v _).symm))
-  · have h1 : y ∈ Set.range i' ↔ e y ∈ Set.range i :=
-      ⟨fun ⟨z, hz⟩ => ⟨z, hz ▸ (hi z).symm⟩, fun ⟨z, hz⟩ => ⟨z, e.injective ((hi z).trans hz)⟩⟩
-    refine h1.trans ((hr _).trans ⟨fun H v hv => e.injective ((hE v y).trans (H _ ((hq v).1 hv))), fun H v hv => ?_⟩)
-    have hv' : v ∈ V.comap q := show q v ∈ V from (show q v = 1 from hv) ▸ V.one_mem
-    exact (hE ⟨v, hv'⟩ y).symm.trans (congrArg e (H _ ((hq ⟨v, hv'⟩).2 hv)))
 
 include hV in
 theorem exists_finset_mulAut_restricts_to_open_subgroup (T : BranchedGaloisCover k G) : ∃ B0 : Finset T.KK, ∀ σ τ κ B, B0 ⊆ B → T.LiesOverWithActionFixing σ τ κ B → ∃ μ : MulAut V, ∀ v, (μ v).1 = κ v := by

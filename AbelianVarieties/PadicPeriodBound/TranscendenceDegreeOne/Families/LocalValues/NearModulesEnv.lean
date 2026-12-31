@@ -123,7 +123,6 @@ theorem LiesInNearModuleValues.two (h : LiesInNearModuleValues w χ F P) (h' : L
   ⟨U ∪ T', c.union c', fun f a => a.elim (d f) (d' f), fun α n => sup_le
     ((e α fun f a => n f (.inl a)).trans (Sub.map_mono _ ((w.D.r j _).monotone (Sub.map_mono _ le_sup_left))))
     ((e' α fun f a => n f (.inr a)).trans (Sub.map_mono _ ((w.D.r j _).monotone (Sub.map_mono _ le_sup_right))))⟩
-theorem LiesInNearModuleValues.le (h : LiesInNearModuleValues w χ F P) (l : P' ≤ P) : LiesInNearModuleValues w χ F P' := let ⟨U, c, d, e⟩ := h; ⟨U, c, d, fun α n => l.trans (e α n)⟩
 variable (w χ) in
 abbrev ReducedImageSubmodule (θ : Matrix ι σ S) (x : (m.ms.M j).Sub σ) : (w.S.M j).Sub (ι × ν) := (cpS ν (w.D.r j _ x)).map ((via χ θ).map (o.rd j))
 theorem nearModule_condition_of_has {θ : Matrix ι σ S} {x} (h : F.Has θ x) (i : o.PadicMatrixCondition j (via χ θ)) : LiesInNearModuleValues w χ F (ReducedImageSubmodule w χ θ x) :=

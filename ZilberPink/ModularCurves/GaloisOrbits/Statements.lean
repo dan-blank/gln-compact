@@ -4,16 +4,12 @@ import ZilberPink.ModularCurves.LocalBranches.Statements
 import ZilberPink.ModularCurves.JInvariant.Statements
 import ZilberPink.ModularCurves.GeneralField.Statements
 import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimateStatement
 import AbelianVarieties.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Defs
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Statements
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.MaximalIdeal
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Lattice
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.CountInduction
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.ZeroEstimate.Statements
+import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.Statements
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.ComplexBound
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeBounds
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.AuxiliaryFunction.IntegerPolynomialLift
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfPoint
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Part01
@@ -22,18 +18,14 @@ import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.Existence
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.WeierstrassParametrisation
 import AbelianVarieties.IsogenyEstimate.LegendreCurve.FieldMapOnPoints
 import AbelianVarieties.IsogenyEstimate.Assembly.VeluMap
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.RootHeightsReduction
-import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.Uniformisation.ScaledLattice
 import AbelianVarieties.IsogenyEstimate.Elimination.Shears
 import AbelianVarieties.IsogenyEstimate.Multiplicity.Statements
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.IteratedDerivationBound
-import AbelianVarieties.IsogenyEstimate.Elimination.DescendingInduction
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Derivations
 import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
-import AbelianVarieties.IsogenyEstimate.LegendreCurve.UnitSubgroup
-import AbelianVarieties.IsogenyEstimate.GeneralLemmas.JInvariant
 import AbelianVarieties.IsogenyEstimate.Velu.VeluHeight
-import AbelianVarieties.IsogenyEstimate.Lifting.Lift
+import AbelianVarieties.IsogenyEstimate.Velu.Part02
+import AbelianVarieties.IsogenyEstimate.GeneralLemmas.DerivationExtension
+import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import AbelianVarieties.IsogenyEstimate.Multiplicity.DeterminantNonvanishing
 
 set_option autoImplicit false
@@ -57,18 +49,11 @@ theorem legendrePointMap_some₂ (σ : ℂ →+* ℂ) (l x y : ℂ) (h : (Isogen
       legendrePointMap₃ σ l (.some x y h) = .some (σ x) (σ y) h' :=
   (Classical.choose_spec (IsogenyEstimate.C.legendre_fieldMap_injective_addHom ℂ ℂ σ l)).2 x y h
 
-def mapFix (σ : ℂ →+* ℂ) (l : ℂ) (h : σ l = l) (P : (IsogenyEstimate.Leg l).toAffine.Point) :
-    (IsogenyEstimate.Leg l).toAffine.Point :=
-  cast (congrArg (fun m : ℂ => (IsogenyEstimate.Leg m).toAffine.Point) h) (legendrePointMap₃ σ l P)
-
 def psiL (L : PeriodPair) (l z : ℂ) : (IsogenyEstimate.Leg l).toAffine.Point :=
   IsogenyEstimate.TranscendenceArgument.U.weierstrassParametrisation L (IsogenyEstimate.a2 l) (IsogenyEstimate.Leg l) z
 
 def IsLatticeAdjoin (L L' : PeriodPair) (w : ℂ) : Prop :=
   ∀ z : ℂ, z ∈ L'.lattice ↔ ∃ k : ℤ, z - (k : ℂ) * w ∈ L.lattice
-
-def X1 (A : ℝ) (B d : ℕ) : ℝ :=
-  6 * IsogenyEstimate.isogenyEstimateConstant ^ 2 * (2 * IsogenyEstimate.kIE * (IsogenyEstimate.IsogenyBoundConstant A B (6 * d) : ℝ) ^ (IsogenyEstimate.k1 + 2)) ^ (2 * IsogenyEstimate.kIE)
 
 def G1a : Prop :=
   ∀ (σ : ℂ →+* ℂ) (l : ℂ) (L Ls : PeriodPair),
@@ -82,31 +67,11 @@ def G1a : Prop :=
 def G1b : Prop :=
   ∀ (σ : ℂ →+* ℂ) (N : ℕ) (x y : ℂ), ModRel N x y → ModRel N (σ x) (σ y)
 
-def G1c : Prop :=
-  ∀ (l : ℂ) (L : PeriodPair), IsAlgebraic ℚ l → IsogenyEstimate.TranscendenceArgument.shiftedWeierstrassCubic L (IsogenyEstimate.a2 l) = IsogenyEstimate.f l →
-    ∀ (w : ℂ) (N : ℕ), 0 < N → (N : ℂ) * w ∈ L.lattice → ∀ L' : PeriodPair, IsLatticeAdjoin L L' w →
-      IsAlgebraic ℚ L'.g₂ ∧ IsAlgebraic ℚ L'.g₃
-
-def G1 : Prop := G1a ∧ G1b ∧ G1c
-
-def G2 : Prop :=
-  ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ l : F, (l : ℂ) ≠ 0 → (l : ℂ) ≠ 1 →
-    ∀ (T : (IsogenyEstimate.Leg (l : ℂ)).toAffine.Point) (N : ℕ), 1 ≤ N → addOrderOf T = N →
-      (∀ (σ : ℂ →+* ℂ) (hF : ∀ z ∈ F, σ z = z),
-          mapFix σ (l : ℂ) (hF (l : ℂ) l.2) T ∈ AddSubgroup.zmultiples T) →
-        IsogenyEstimate.StableCyclic (IsogenyEstimate.Leg l) N
-
 def LegendreParameterDegree : Prop :=
   ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F → ∀ x ∈ F,
     ∃ l : ℂ, l ≠ 0 ∧ l ≠ 1 ∧ (IsogenyEstimate.Leg l).c₄ ^ 3 / (IsogenyEstimate.Leg l).Δ = x ∧
       ∃ F' : IntermediateField ℚ ℂ, F ≤ F' ∧ l ∈ F' ∧ FiniteDimensional ℚ F' ∧
         Module.finrank ℚ F' ≤ 6 * Module.finrank ℚ F
-
-def G3 : Prop :=
-  ∀ (A : ℝ) (B : ℕ), 1 ≤ A → IsogenyEstimate.AbcPoly A B →
-    ∀ F : IntermediateField ℚ ℂ, FiniteDimensional ℚ F →
-      ∀ (x y : ℂ) (N : ℕ), x ∈ F → y ∈ F → ¬ IsCMValue x → ModRel N x y →
-        (N : ℝ) ≤ X1 A B (Module.finrank ℚ F)
 
 end
 

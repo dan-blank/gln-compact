@@ -68,7 +68,6 @@ theorem vanishingOrderOperations_holds : VanishingOrderOperations := fun p hp h 
       rw [Finsupp.sum_add_index' (by simp) fun _ _ _ => add_mul .., ← q v l, ← q' v l]; rfl⟩⟩⟩, o.sm.imp fun c o n => (exists_level_points_card_norm_sum_le p h n).elim fun S s => by
     simpa [groupElement_zero, ← s.1, finsum_mem_finset_eq_sum] using o n 0 S s.1, fun h' L π c q => o.imp fun c' o n => (o n).elim fun a b => (exists_finsupp_norm_le_sum_eq a.support L a (nonneg_of_finsupp_norm_le b.1) b.1).imp fun s t => ⟨t.1, fun v l => by
       beta_reduce; rw [t.2, b.2 _ ⟨l.1.comp c, fun y => by simpa [q] using l.2 _⟩]; simp [q, Finsupp.sum]⟩⟩⟩
-theorem genusWeight_f (o : IsOfOrderOnPoints k e) (b c) : IsOfOrderOnPoints k fun v => e v * (v (th p b) - c) := o.mul (k' := 0) ⟨max 1 ‖c‖, fun n => (exists_finsupp_norm_le_sum_eq univ ![b, 0] ![1, -c] (by positivity) (by simp)).imp fun s t => ⟨t.1, fun v _ => by simp [t.2, groupElement_zero, sub_eq_add_neg]⟩⟩
 theorem exists_index_mul_pow_le (B : Submodule ℤ_[p] (Fin h → ℤ_[p])) : ∃ c, ∀ n, (B.toAddSubgroup ⊔ primePowMultiples p _ n).index * p ^ (finrank ℤ_[p] B * n) ≤ c * p ^ (h * n) := by
   obtain ⟨m, o⟩ := eventually_atTop.1 (index_mul_pow_eq_relIndex_mul_pow_key (p := p) (L := B))
   refine ⟨_ + ∑ n ∈ range m, (B.toAddSubgroup ⊔ primePowMultiples p _ n).index * p ^ (finrank ℤ_[p] B * n), fun n => (le_or_gt m n).elim (fun l => ((Nat.mul_le_mul_left _ (Nat.pow_le_pow_right hp.1.pos ((mul_comm ..).trans_le (Nat.mul_le_mul_left _ (Submodule.finrank_mono le_saturatedHull))))).trans_eq (o n l)).trans
@@ -77,41 +76,6 @@ theorem exists_index_mul_pow_le (B : Submodule ℤ_[p] (Fin h → ℤ_[p])) : �
 theorem proTwoSectionsEllipticCurve_holds₅ : PointsOfFlatLemma := fun p _ h => ⟨fun n => (exists_level_points_card_norm_sum_le p h n).elim fun S s => by simp [← s.1, s.2.1], fun w => (exists_index_mul_pow_le w.1).imp fun c o n => {ev | IsPointOfLevel ev n ∧ IsTorsionPointOnFlat w.2 w.1 ev}.eq_empty_or_nonempty.elim (fun z => by rw [z]; simp) fun ⟨v, l, f⟩ => by
   obtain ⟨-, -, S, a, b, -⟩ := exists_level_points_on_flat l w.1 rfl
   exact .trans (Nat.mul_le_mul_right _ ((Set.ncard_le_ncard (t := S) fun u m => (a u).2 ⟨m.1, m.2.1, fun b r => (m.2.2 b r).trans (f.2 b r).symm⟩).trans_eq (by simpa))) (o n)⟩
-theorem eq_zero_of_support_in_flat_of_lt_finrank (o : IsOfOrderOnPoints k e) {B} (s : ∀ v, Tq v → e v ≠ 0 → IsTorsionPointOnFlat ev B v) (t : Tq ev) (r : k < finrank ℤ_[p] B) : e ev = 0 := by_contra fun z => by
-  obtain ⟨c, o⟩ := o.sm
-  obtain ⟨d, u⟩ := exists_index_mul_pow_le B
-  have p1 : (1 : ℝ) < p := Nat.one_lt_cast.2 hp.1.one_lt
-  obtain ⟨n, a, l⟩ := ((((tendsto_pow_atTop_atTop_of_one_lt p1).const_mul_atTop (norm_pos_iff.2 z)).eventually_gt_atTop (c * d)).and (eventually_ge_atTop t.choose)).exists
-  replace l := level_mono_of_le t.choose_spec l
-  obtain ⟨S, s1, -⟩ := exists_level_points_card_norm_sum_le p h n
-  replace u := u n
-  generalize q : B.toAddSubgroup ⊔ primePowMultiples p _ n = N at u
-  obtain ⟨i, j, -⟩ := exists_level_points_on_flat l B q.symm
-  have := N.toSubgroup.fintypeOfIndexNeZero i
-  have g : N.index * e ev = ∑ x : _ ⧸ N.toSubgroup, ev (th p (-x.out.toAdd)) * ∑ v ∈ S, e v * v (th p x.out.toAdd) := by
-    have iv a : ev (th p (-a)) * ev (th p a) = 1 := by rw [← map_mul, ← groupElement_add, neg_add_cancel, groupElement_zero, map_one]
-    simp only [mul_sum, mul_left_comm _ (e _)]
-    rw [sum_comm, sum_eq_single_of_mem ev ((s1 _).2 l) fun v m n' => (em (e v = 0)).elim (by simp +contextual) fun y => ?_]
-    · simp [iv, ← Nat.card_eq_fintype_card]; exact .inl rfl
-    let f := QuotientGroup.lift N.toSubgroup ((ev.toMonoidHom.comp ((ktH p h).comp invMonoidHom)) * v.toMonoidHom.comp (ktH p h)) fun x o => (congrArg _ (j v ((s1 v).1 m) (s v ⟨n, (s1 v).1 m⟩ y) x o)).trans (iv x)
-    rw [← mul_sum]
-    exact mul_eq_zero_of_right _ ((sum_congr rfl fun x _ => congrArg f x.out_eq).trans (sum_hom_units_eq_zero f fun w => n' (point_ext_groupLike ((s1 v).1 m).1 l.1 fun a => mul_left_cancel₀ (left_ne_zero_of_mul_eq_one (iv a)) ((DFunLike.congr_fun w (QuotientGroup.mk (ofAdd a))).trans (iv a).symm))))
-  have c0 := (mul_nonneg (norm_nonneg _) (by positivity)).trans (o n 0 S s1)
-  have b : ‖(N.index : ℂ_[p])‖ * ‖e ev‖ * p ^ (h * n) ≤ c * p ^ (k * n) := by
-    rw [← norm_mul, g, ← le_div_iff₀ (by positivity)]
-    exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun x _ => (norm_mul ..).trans_le ((mul_le_of_le_one_left (norm_nonneg _) (norm_le_one_of_continuous_ringHom l.1 _)).trans ((le_div_iff₀ (by positivity)).2 (o n _ S s1)))
-  have u' : (N.index : ℝ) * (p ^ (k * n) * p ^ n) ≤ d * p ^ (h * n) := by exact_mod_cast (Nat.mul_le_mul_left _ ((pow_add ..).symm.trans_le (Nat.pow_le_pow_right hp.1.pos ((Nat.succ_mul ..).symm.trans_le (Nat.mul_le_mul_right n r))))).trans u
-  refine a.not_ge (le_of_mul_le_mul_right ?_ (show (0 : ℝ) < p ^ (k * n) * p ^ (h * n) by positivity))
-  linear_combination mul_le_mul b u' (by positivity) c0 + (‖e ev‖ * p ^ n * (p ^ (k * n) * p ^ (h * n))) * one_le_norm_natCast_mul₂ (p := p) i
-theorem or_holds : VanishingOrderProperty := fun p _ h k e S ev o s t r => by
-  have A (S : Finset (FlatType₂ p h)) : ∀ e, IsOfOrderOnPoints k e → (∀ v, Tq v → e v ≠ 0 → ∃ w ∈ S, IsTorsionPointOnFlat w.2 w.1 v) → (∀ w ∈ S, k < finrank ℤ_[p] w.1) → ∀ v, Tq v → e v = 0 := S.induction_on (by simp +contextual) fun w S _ i e o s r v t => by_contra fun z => by
-    have q u (t : Tq u) (z : e u ≠ 0) b (m : b ∈ w.1) : u (th p b) = w.2 (th p b) := sub_eq_zero.1 ((mul_eq_zero.1 (i _ (genusWeight_f o b _) (fun v t z => (s v t (left_ne_zero_of_mul z)).elim fun x y => ⟨x, mem_of_mem_insert_of_ne y.1 fun q =>
-      right_ne_zero_of_mul z (sub_eq_zero.2 ((q ▸ y.2.2) b m)), y.2⟩) (fun x y => r x (mem_insert_of_mem y)) u t)).resolve_left z)
-    exact z (eq_zero_of_support_in_flat_of_lt_finrank o (fun u a b => ⟨a, fun c m => (q u a b c m).trans (q v t z c m).symm⟩) t (r w (mem_insert_self ..)))
-  have B (T : Finset (FlatType₂ p h)) : ∀ e, IsOfOrderOnPoints k e → (∀ v, Tq v → e v ≠ 0 → ∃ w ∈ S, (w ∈ T ∨ IsTorsionPointOnFlat w.2 w.1 ev) ∧ IsTorsionPointOnFlat w.2 w.1 v) → e ev = 0 := T.induction_on (fun e o s => A (S.filter fun w => IsTorsionPointOnFlat w.2 w.1 ev) e o (by simpa [and_assoc] using s) (by simpa using r) ev t) fun w T _ i e o s =>
-    (em (IsTorsionPointOnFlat w.2 w.1 ev)).elim (fun f => i e o fun v a b => (s v a b).imp fun x y => ⟨y.1, y.2.1.elim (fun m => (mem_insert.1 m).elim (fun q => .inr (q ▸ f)) .inl) .inr, y.2.2⟩) fun f => by_contra fun z => f ⟨t, fun b m => sub_eq_zero.1
-      ((mul_eq_zero.1 (i _ (genusWeight_f o b _) fun v a c => (s v a (left_ne_zero_of_mul c)).imp fun x y => ⟨y.1, y.2.1.imp_left (mem_of_mem_insert_of_ne · fun q => right_ne_zero_of_mul c (sub_eq_zero.2 ((q ▸ y.2.2.2) b m))), y.2.2⟩)).resolve_left z)⟩
-  exact B S e o fun v a b => (s v a b).imp fun x y => ⟨y.1, .inl y.1, y.2⟩
 theorem padicDiscLemma_holds : PadicDiscLemma := fun p hp h u lg U H => by
   obtain ⟨φ, cφ, e⟩ := exists_continuous_algHom_th (p := p) (h := h) (p • .id)
   replace e : ∀ a, φ (th p a) = th p a ^ p := fun a => (e a).trans (groupElement_nsmul a p)

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSenTheory.AbelRelation.Examples.Cocycles
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSenTheory.AbelRelation.Shapiro.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSenTheory.TwoTateTwists.Instances.CoboundaryData
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SingleWeightOne.Jets.Defs
 
 namespace AbsoluteGrothendieck.AbelRelationTateTwists.AbIn
@@ -152,77 +153,6 @@ theorem map_sub_self_mem_maximalIdeal_pow {h : ℕ} (Φ : padicIntMvPowerSeries 
   have e : Φ f - f = (Φ T - T) + (Φ (f - T) - (f - T)) := by rw [map_sub]; ring
   rw [e]
   exact Ideal.add_mem _ hTS (Ideal.sub_mem _ (hmmk _ hR) hR)
-
-theorem tateTwistSubst_X (σ : padicInertiaSubgroup p) (i : Fin (1 + 1 + 0)) :
-    latticeActionSubst p (cyclotomicTwistAction₂ p) σ (X i) = onePlusXPadicPow p i (inertiaCyclotomicCharVal p σ) - 1 := by
-  have h1 := galois_subst_binomialPower_eq_mul_chi σ i 1
-  rw [one_mul, AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly.padicBinomialPow_one] at h1
-  have hadd : latticeActionSubst p (cyclotomicTwistAction₂ p) σ (1 + X i) = 1 + latticeActionSubst p (cyclotomicTwistAction₂ p) σ (X i) := by
-    rw [tateTwistSubst_eq_galoisSubst, tateTwistSubst_eq_galoisSubst, AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst_ringHom, map_add, map_one]
-  rw [hadd] at h1
-  rw [← h1]
-  ring
-
-theorem tateTwistSubst_one_apply (f : padicIntMvPowerSeries p (1 + 1 + 0)) : latticeActionSubst p (cyclotomicTwistAction₂ p) 1 f = f := by
-  have hP : AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubstSeries p tateTwistMatrix 1 = X := funext fun i => by
-    have e := tateTwistSubst_X (p := p) 1 i
-    rw [tateTwistSubst_eq_galoisSubst] at e
-    unfold AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst at e
-    rw [subst_X (AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubstSeries_hasSubst _ _)] at e
-    rw [e, cyclotomicChar_inertia_one, AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly.padicBinomialPow_one]
-    ring
-  rw [tateTwistSubst_eq_galoisSubst]
-  unfold AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst
-  rw [hP, subst_self]
-  rfl
-
-theorem tateTwistSubst_sub_mem_maximalIdeal_pow (k : ℕ) (σ : padicInertiaSubgroup p) (hσ : (p : ℤ_[p]) ^ k ∣ inertiaCyclotomicCharVal p σ - 1)
-    (f : padicIntMvPowerSeries p (1 + 1 + 0)) : latticeActionSubst p (cyclotomicTwistAction₂ p) σ f - f ∈ padicSeriesMaximalIdeal p (1 + 1 + 0) ^ k := by
-  set Φ : padicIntMvPowerSeries p (1 + 1 + 0) →+* padicIntMvPowerSeries p (1 + 1 + 0) :=
-    (substAlgHom (R := ℤ_[p]) (AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubstSeries_hasSubst tateTwistMatrix σ)).toRingHom with hΦd
-  have hΦ : ∀ g, Φ g = latticeActionSubst p (cyclotomicTwistAction₂ p) σ g := fun g => by
-    rw [tateTwistSubst_eq_galoisSubst, AbsoluteGrothendieck.MultivariableSenOperator.MultiplicativeLeafOperator.galoisSubst_ringHom]
-    rfl
-  have key := map_sub_self_mem_maximalIdeal_pow Φ k (fun c => by rw [hΦ, actionSubst_C])
-    (fun i => by
-      rw [hΦ, tateTwistSubst_X]
-      have := AbsoluteGrothendieck.AbelRelationTateTwists.U.binomialPower_sub_one_mem_pow_succ (p := p) i 0 (inertiaCyclotomicCharVal p σ)
-      rwa [pow_zero, one_mul, zero_add, pow_one] at this)
-    (fun i => by
-      rw [hΦ, tateTwistSubst_X]
-      have e : onePlusXPadicPow p i (inertiaCyclotomicCharVal p σ) - 1 - X i =
-          (1 + X i) * (onePlusXPadicPow p i (inertiaCyclotomicCharVal p σ - 1) - 1) := by
-        rw [← AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly.padicBinomialPow_one, mul_sub, ← AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly.padicBinomialPow_add, add_sub_cancel,
-          AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly.padicBinomialPow_one]
-        ring
-      rw [e]
-      exact Ideal.mul_mem_left _ _ (binomialPower_sub_one_mem_pow_of_dvd i k hσ)) f
-  rwa [hΦ] at key
-
-theorem isRankOneCocycle_unitCoboundaryCocycle (u : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) :
-    isRankOneCocycle p (cyclotomicTwistAction₂ p) ⊤ (unitCoboundaryCocycle p (cyclotomicTwistAction₂ p) u) := by
-  refine ⟨isOpen_univ, ?_, fun σ _ τ _ => ?_, fun k => ?_⟩
-  · unfold unitCoboundaryCocycle
-    rw [tateTwistSubst_one_apply]
-    exact u.mul_inv
-  · unfold unitCoboundaryCocycle
-    rw [tateTwistSubst_mul_apply, tateTwistSubst_map_mul]
-    have hinv : latticeActionSubst p (cyclotomicTwistAction₂ p) σ (u : padicIntMvPowerSeries p (1 + 1 + 0)) *
-        latticeActionSubst p (cyclotomicTwistAction₂ p) σ ((u⁻¹ : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) : padicIntMvPowerSeries p (1 + 1 + 0)) = 1 := by
-      rw [← tateTwistSubst_map_mul, u.mul_inv, tateTwistSubst_map_one]
-    linear_combination (-(latticeActionSubst p (cyclotomicTwistAction₂ p) σ (latticeActionSubst p (cyclotomicTwistAction₂ p) τ (u : padicIntMvPowerSeries p (1 + 1 + 0))) *
-      ((u⁻¹ : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) : padicIntMvPowerSeries p (1 + 1 + 0)))) * hinv
-  · have hc : Continuous fun σ : padicInertiaSubgroup p => ((inertiaCyclotomicChar p σ : ℤ_[p]ˣ) : ℤ_[p]) - 1 :=
-      (inertiaCyclotomicChar_cont (p := p)).sub continuous_const
-    filter_upwards [eventually_pow_dvd_nhds_one hc (by simp) k] with σ hσ _
-    unfold unitCoboundaryCocycle
-    have e : latticeActionSubst p (cyclotomicTwistAction₂ p) σ (u : padicIntMvPowerSeries p (1 + 1 + 0)) *
-        ((u⁻¹ : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) : padicIntMvPowerSeries p (1 + 1 + 0)) - 1 =
-        (latticeActionSubst p (cyclotomicTwistAction₂ p) σ (u : padicIntMvPowerSeries p (1 + 1 + 0)) - u) *
-          ((u⁻¹ : (padicIntMvPowerSeries p (1 + 1 + 0))ˣ) : padicIntMvPowerSeries p (1 + 1 + 0)) := by
-      rw [sub_mul, u.mul_inv]
-    rw [e]
-    exact Ideal.mul_mem_right _ _ (tateTwistSubst_sub_mem_maximalIdeal_pow k σ hσ _)
 
 end
 

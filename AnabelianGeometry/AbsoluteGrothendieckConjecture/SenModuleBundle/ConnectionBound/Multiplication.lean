@@ -1,7 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.Invariants.SupNorm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.ComponentDecomposition.Translation.QuotientNorm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PadicPeriodAnalysis.TateAlgebra.Main
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenModuleBundle.ConnectionBound.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenModuleBundle.Statement
 
 namespace AbsoluteGrothendieck.SenModuleBundle.Bd
 
@@ -139,24 +139,6 @@ theorem X_zero_mem_OP_top₂ : (X 0 : S.PS) ∈ S.PolydiscTateAlgebra ⊤ :=
 theorem gauss_X0 : S.gauss (X 0) = ‖S.vr‖ :=
   ((tateGaussNormBasic_thm (C' := Cp) (g := S.g) S.rad (aedeca_rad_pos S)).2.2.2 0).trans
     (by simp [W4Base.rad])
-
-theorem mulFunctionNormLowerBound_holds : mulFunctionNormLowerBound S := fun hW n _ hφ _ hx =>
-  snorm_ge S hW hφ (A_le_R0 S n hx)
-
-theorem mulVariableNormEq_holds : mulVariableNormEq S := by
-  intro hW n x hx
-  have hx0 := A_le_R0 S n hx
-  have hm : S.mono 0 (X 0) ∈ tateRepresentableSubring S :=
-    A_le_R0 S 0 (Subring.subset_closure ⟨0, zero_mem _, X 0, X_zero_mem_OP_top₂ S, rfl⟩)
-  refine le_antisymm ?_ ?_
-  · have hq : S.qnorm (S.mono 0 (X 0)) ≤ ‖S.vr‖ := by
-      have := tate_qnorm_sum_mono_le S {0} (fun _ => X 0) (fun _ _ => X_zero_mem_OP_top₂ S)
-        (norm_nonneg S.vr) (fun _ _ => (gauss_X0 S).le)
-      simpa using this
-    exact (snorm_mul_le S hm hx0).trans (mul_le_mul_of_nonneg_right
-      ((tate_snorm_le_qnorm S _).trans hq) (snorm_nonneg S x))
-  · have := snorm_ge S hW (X_zero_mem_OP_top₂ S) hx0
-    rwa [gauss_X0] at this
 
 end
 

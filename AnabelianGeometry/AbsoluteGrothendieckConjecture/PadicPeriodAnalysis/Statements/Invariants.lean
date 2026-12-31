@@ -53,13 +53,6 @@ def almostInvariantApproximation {S : W4Base p Cp G} (D : LeafData S) (H : Subgr
         ‖coeff I ((D.actR σ f : MvPowerSeries (Fin S.g) Cp) - (f : MvPowerSeries (Fin S.g) Cp))‖ ≤ ε * ‖κ‖) →
       ∀ I : Fin S.g →₀ ℕ, I ≠ 0 → ‖coeff I (f : MvPowerSeries (Fin S.g) Cp)‖ ≤ ε' * ‖κ‖
 
-def almostInvariantTheoremMonomial : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (Cp : Type) [NontriviallyNormedField Cp]
-    [IsUltrametricDist Cp] [CompleteSpace Cp] [IsAlgClosed Cp] [CharZero Cp]
-    (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [MulSemiringAction G Cp] (S : W4Base p Cp G) (_ : W4Norm S) (_ : S.taAreMonomialVariables) (D : LeafData S),
-    openSubgroupLatticeActionStatement S → ∀ H : Subgroup G, IsOpen (H : Set G) → almostInvariantApproximation D H
-
 end
 
 end AbsoluteGrothendieck.PadicPeriodAnalysis.Stmt

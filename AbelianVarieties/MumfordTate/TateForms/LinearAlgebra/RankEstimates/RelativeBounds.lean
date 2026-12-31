@@ -81,17 +81,6 @@ lemma vecNormSq_mulVec_le_frobenius (M : Matrix κ ι ℂ) (w : ι → ℂ) :
   refine Finset.sum_le_sum fun a _ => ?_
   exact cauchy_schwarz_vecNormSq (M a) w
 
-lemma vecNormSq_mulVec_le_of_relBound_zero {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ} (a : Rel 0 h t s) (v : ι → ℂ) :
-    n2 (t *ᵥ v) ≤ Real.exp (2 * h) * n2 (s *ᵥ v) := by
-  obtain ⟨V, hV, hv⟩ := a
-  have hT : V = ⊤ := by
-    apply Submodule.eq_top_of_finrank_eq
-    have h1 := finrank_submodule_le_card_real V
-    rw [Module.finrank_fintype_fun_eq_card]
-    have : (Module.finrank ℂ V : ℝ) = card ι := by linarith
-    exact_mod_cast this
-  exact hv v (by rw [hT]; exact Submodule.mem_top)
-
 lemma relBound_zero_of_forall_vecNormSq_le {t : Matrix κ ι ℂ} {s : Matrix μ ι ℂ}
     (H : ∀ v, n2 (t *ᵥ v) ≤ Real.exp (2 * h) * n2 (s *ᵥ v)) : Rel 0 h t s :=
   ⟨⊤, by simp [finrank_top, Module.finrank_fintype_fun_eq_card], fun v _ => H v⟩
@@ -406,86 +395,9 @@ theorem up_of_entries [Nonempty ι] [Nonempty κ] {t : Matrix κ ι ℂ} (a : �
         apply mul_le_mul_of_nonneg_right _ hn
         nlinarith
 
-theorem entries_of_up {t : Matrix κ ι ℂ} (a : Up 0 h t) (x y) : ‖t x y‖ ≤ Real.exp h := by
-  have H := vecNormSq_mulVec_le_of_relBound_zero a (Pi.single y 1)
-  rw [Matrix.one_mulVec, Matrix.mulVec_single_one] at H
-  have h1 : n2 (Pi.single y (1 : ℂ) : ι → ℂ) = 1 := by
-    unfold n2
-    rw [Fintype.sum_eq_single y (fun b hb => by simp [Pi.single_apply, hb])]
-    simp
-  rw [h1, mul_one] at H
-  have h2 : ‖t x y‖ ^ 2 ≤ n2 (t.col y) := by
-    unfold n2
-    exact Finset.single_le_sum (f := fun a => ‖t.col y a‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ x)
-  have h3 : Real.exp (2 * h) = Real.exp h ^ 2 := by rw [sq, ← Real.exp_add, two_mul]
-  exact (sq_le_sq₀ (norm_nonneg _) (Real.exp_pos h).le).1 (by rw [← h3]; linarith)
-
-theorem up_transpose [DecidableEq κ] {t : Matrix κ ι ℂ} (a : Up 0 h t) : Up 0 h tᵀ := by
-  apply relBound_zero_of_forall_vecNormSq_le
-  intro w
-  rw [Matrix.one_mulVec]
-  set y := tᵀ *ᵥ w with hy
-  set u : ι → ℂ := fun i => starRingEnd ℂ (y i) with hu
-  have hnu : n2 u = n2 y := by
-    unfold n2; refine Finset.sum_congr rfl fun i _ => ?_; simp [hu, Complex.norm_conj]
-  have key : (∑ x, w x * (t *ᵥ u) x) = ((n2 y : ℝ) : ℂ) := by
-    have e1 : (∑ x, w x * (t *ᵥ u) x) = w ⬝ᵥ (t *ᵥ u) := rfl
-    rw [e1, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, ← hy]
-    simp only [dotProduct, hu, n2, Complex.mul_conj']
-    push_cast
-    ring
-  have hcs := cauchy_schwarz_vecNormSq w (t *ᵥ u)
-  rw [key, Complex.norm_real, Real.norm_eq_abs, sq_abs] at hcs
-  have ht := vecNormSq_mulVec_le_of_relBound_zero a u
-  rw [Matrix.one_mulVec, hnu] at ht
-  have hS := vecNormSq_nonneg y
-  have hw := vecNormSq_nonneg w
-  have h2 : n2 y ^ 2 ≤ n2 w * (Real.exp (2 * h) * n2 y) :=
-    hcs.trans (mul_le_mul_of_nonneg_left ht hw)
-  rcases hS.eq_or_lt with h0 | hpos
-  · rw [← h0]; exact mul_nonneg (Real.exp_pos _).le hw
-  · nlinarith
-
 theorem upper_and_lower_bound_indexMatrix {e : ι → κ} (a : Function.Injective e) : Up 0 0 (mx ℂ e) ∧ Lo 0 0 (mx ℂ e) := by
   constructor
   · exact relBound_zero_of_forall_vecNormSq_le fun v => by rw [Matrix.one_mulVec, vecNormSq_indexMatrix_mulVec a]; simp
   · exact relBound_zero_of_forall_vecNormSq_le fun v => by rw [Matrix.one_mulVec, vecNormSq_indexMatrix_mulVec a]; simp
-
-theorem lo_of_inj {t : Matrix κ ι ℂ} : ∃ h, Lo (card ι - t.rank) h t := by
-  classical
-  obtain ⟨V, hV⟩ := Submodule.exists_isCompl (LinearMap.ker t.mulVecLin)
-  let f : V →ₗ[ℂ] (κ → ℂ) := t.mulVecLin.comp V.subtype
-  have hf : LinearMap.ker f = ⊥ := by
-    rw [LinearMap.ker_eq_bot']
-    intro x hx
-    have h2 : (x : ι → ℂ) ∈ LinearMap.ker t.mulVecLin ⊓ V := Submodule.mem_inf.2 ⟨hx, x.2⟩
-    rw [hV.inf_eq_bot, Submodule.mem_bot] at h2
-    exact Subtype.ext h2
-  obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective f hf
-  let L : (κ → ℂ) →ₗ[ℂ] (ι → ℂ) := V.subtype.comp g
-  set K := ∑ a, ∑ b, ‖LinearMap.toMatrix' L a b‖ ^ 2 with hK
-  have hK0 : 0 ≤ K := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by positivity
-  refine ⟨Real.log (K + 1) / 2, V, ?_, fun v hv => ?_⟩
-  · have h1 := Submodule.finrank_add_eq_of_isCompl hV
-    rw [Module.finrank_fintype_fun_eq_card] at h1
-    have h2 := rank_add_finrank_ker_eq_card t
-    have : (card ι : ℝ) ≤ Module.finrank ℂ V + ((card ι : ℝ) - t.rank) := by
-      have : Module.finrank ℂ V = t.rank := by omega
-      rw [this]; linarith
-    exact this
-  · have hv' : LinearMap.toMatrix' L *ᵥ (t *ᵥ v) = v := by
-      have e1 := LinearMap.congr_fun (Matrix.toLin'_toMatrix' L) (t *ᵥ v)
-      rw [Matrix.toLin'_apply] at e1
-      rw [e1]
-      have := LinearMap.congr_fun hg ⟨v, hv⟩
-      simpa [L, f] using congrArg Subtype.val this
-    rw [Matrix.one_mulVec]
-    have hE : Real.exp (2 * (Real.log (K + 1) / 2)) = K + 1 := by
-      rw [show 2 * (Real.log (K + 1) / 2) = Real.log (K + 1) by ring, Real.exp_log (by linarith)]
-    rw [hE]
-    have hn := vecNormSq_nonneg (t *ᵥ v)
-    calc n2 v = n2 (LinearMap.toMatrix' L *ᵥ (t *ᵥ v)) := by rw [hv']
-      _ ≤ K * n2 (t *ᵥ v) := vecNormSq_mulVec_le_frobenius _ _
-      _ ≤ (K + 1) * n2 (t *ᵥ v) := by nlinarith
 
 end MumfordTateTateForms.N

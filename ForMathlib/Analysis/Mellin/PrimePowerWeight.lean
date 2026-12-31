@@ -114,14 +114,6 @@ theorem trapezoidTransform_ne_zero (hz : 0 < z.re) : trapezoidTransform q z ≠ 
 theorem autocorrelationTransform_ne_zero (hz : z.re ∈ Ioo 0 1) : autocorrelationTransform q z ≠ 0 :=
   mul_ne_zero (trapezoidTransform_ne_zero hq hz.1) (trapezoidTransform_ne_zero hq (by simp [hz.2]))
 
-theorem re_autocorrelationTransform_pos (hz : z.re = 1 / 2) :
-    0 < (autocorrelationTransform q z).re := by
-  have reflect : 1 - z = conj z := by apply Complex.ext <;> norm_num [hz]
-  have conj_eq : trapezoidTransform q (conj z) = conj (trapezoidTransform q z) := by
-    simp [trapezoidTransform, windowTransform, ← integral_conj, ← exp_conj, map_ofNat]
-  simpa [autocorrelationTransform, reflect, conj_eq, mul_conj] using
-    trapezoidTransform_ne_zero hq (z := z) (by simp [hz])
-
 open scoped Convolution
 
 theorem integral_trapezoid (z : ℂ) : letI f (x : ℝ) := trapezoid q x.exp * exp (z * x)

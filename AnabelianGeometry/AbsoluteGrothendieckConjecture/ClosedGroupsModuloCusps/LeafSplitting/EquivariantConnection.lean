@@ -47,22 +47,6 @@ theorem twistedLeafAction_mem_W0 {x : Fin Z.M.R → LeafSeriesFractionField m Z.
   rw [twistedLeafAction_smul, twistedLeafAction_boundary]
   exact Submodule.smul_mem _ _ (dK_mem_W0 _)
 
-theorem twistedLeafAction_mem_W1 {x : Fin Z.M.R → LeafSeriesFractionField m Z.G.CC} (hx : x ∈ (Lc Z lam ζ 0).W1) : twistedLeafAction hd σ x ∈ (Lc Z lam ζ 0).W1 := by
-  rw [mem_W1_iff_rho_mulVec_eq_zero hd] at hx ⊢
-  have h := (fractionFieldLevelZeroData hd 0).ρ_V (Z.τK σ : LeafSeriesFractionField m Z.G.CC →+* LeafSeriesFractionField m Z.G.CC) (map_inverse_mul_map_cocycle_eq_one hd σ)
-    ((map_ne_zero_iff _ (Z.τK σ).injective).mpr (fractionFieldLevelZeroData_D_ne_zero hd 0)) (fun k => by
-      obtain ⟨c, hc⟩ := exists_leafActionMatrix_cusp_eq_mul hd σ k
-      refine ⟨m0_φ Z 0 c, fun r => ?_⟩
-      have := congrArg (m0_φ Z 0) (hc r)
-      simp only [map_sum, map_mul, ← m0_τK_φ] at this
-      exact this)
-    (Y := Matrix.of fun r (_ : Unit) => Z.τK σ (x r)) (by
-      ext1 k u
-      have := congrArg (Z.τK σ) (congrFun hx k)
-      simpa [mulVec, dotProduct, mul_apply] using this)
-  funext k
-  exact congrFun (congrFun h k) ()
-
 theorem leafActionMatrix_mul_map_leafConnectionMatrix : leafActionMatrix₂ hd σ * (leafConnectionMatrix hd).map (m0_τ Z σ) = (leafActionMatrix₂ hd σ).map (WeightedEulerOperator Z.B.wt) + leafConnectionMatrix hd * leafActionMatrix₂ hd σ := by
   have hH : ∀ i j, Z.M.T i j ∈ openDiscConvergentSubring p Z.M.h := fun i j s hs => Z.M.T_hol s hs i j
   have hA : ∀ i j, semilinearSeriesAction₂ p Z.M.act (Z.Y.res σ) (Z.M.T i j) ∈ openDiscConvergentSubring p Z.M.h := fun i j =>

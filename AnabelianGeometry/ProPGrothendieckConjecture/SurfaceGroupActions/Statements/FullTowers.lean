@@ -114,6 +114,4 @@ def ForAllFormFamilies (S : ∀ {X C : Type}, Set X → Set X → Set X → (X �
 def SmoothCase : Prop := ForAllFormFamilies p k Q a b fun s _ o t _ c => ¬ (t '' (s ∩ o)).Countable → c
 def NodalCase : Prop := ForAllFormFamilies p k Q a b fun _ n o t f _ => ¬ (t '' (n ∩ o)).Countable → ¬ f
 def CurveGroupOfSmoothOrNodal : Prop := ForAllFormFamilies p k Q a b fun s n o _ f c => o ⊆ s ∪ n → f → c
-def FullTowerForms : Prop := IsOddProPSurfaceGroup p a b → ∀ (T : BranchedGaloisCover k Q) (G : ℕ → Type) [∀ l, Group (G l)] [∀ l, Fintype (G l)] (r : ∀ l, Q →* G l), T.IsFreeOnPlacesWithGenus g → KernelsFormBasis r → ∃ (h : ℕ → ℕ) (ρ : _) (F : _), AreFormsOfSmoothTower (k := k) (h := h) r ρ F g ∧
-  ∀ l, 2 ≤ h l ∧ IsFormWithoutRadical (4 * h l - 4) (F l)
 end ProPGrothendieck.SurfaceActionLimitTower.C

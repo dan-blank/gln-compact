@@ -21,11 +21,6 @@ def logDerivationsExist : Prop :=
     [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
     ∃ D : Fin S.g → CC → CC, isLogDerivations S D
 
-def logDerivationsExistOfMemBase : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [CharZero CC] [IsAlgClosed CC] (S : gaussFieldSetting p CC),
-    S.x ∈ S.FF0 → ∃ D : Fin S.g → CC → CC, isLogDerivations S D
-
 end AbsoluteGrothendieck.GaussFields.LogDerivativeLimits
 
 end

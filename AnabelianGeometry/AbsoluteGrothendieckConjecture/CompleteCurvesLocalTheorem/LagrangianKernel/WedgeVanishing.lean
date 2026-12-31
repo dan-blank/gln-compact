@@ -79,17 +79,6 @@ theorem exists_cube_eq_self_wedgeOperator_origin : ∃ P : Matrix (Fin (R * R)) 
   ext i j
   simp only [map_apply, RingHom.comp_apply, RingHom.id_apply, restrictYZero, ← coeff_zero_eq_constantCoeff_apply, coeff_map]
 
-theorem eigP_eq_zero_of_coeff_le_two_eq_zero {x : D.K} {ε : Fin (R * R) → IteratedPowerSeries D.K} (hε : IsThetaEigenvector (shiftedWedgeOperator D) x ε)
-    (h0 : ∀ t ≤ 2, ∀ q, coeff t (ε q) = 0) : ε = 0 := by
-  obtain ⟨P, h1, h2, -⟩ := exists_cube_eq_self_wedgeOperator_origin D
-  exact eigensection_eq_zero_of_vanish_mod_cube _ _ h2 h1 (C x) ε hε h0
-
-theorem line_eigensection_eq_zero_of_coeff_le_two {x : D.K} {ε : Fin (R * R) → D.K⟦X⟧}
-    (hε : ∀ q, ThetaConnection ((shiftedWedgeOperator D).map restrictYZero) ε q = (1 + C x * X) * ε q)
-    (h0 : ∀ t ≤ 2, ∀ q, coeff t (ε q) = 0) : ε = 0 := by
-  obtain ⟨P, h1, -, h2⟩ := exists_cube_eq_self_wedgeOperator_origin D
-  exact eigensection_eq_zero_of_vanish_mod_cube _ _ h2 h1 x ε hε h0
-
 theorem ck_ne_zero (σ : D.Γ) : D.ck σ ≠ 0 := fun h0 => by simpa [h0] using D.toPB.norm_ck_eq_one σ
 
 theorem wedge_cu_action (σ : D.Γ) (v : Fin R → IteratedPowerSeries D.K) : wg D.cu (D.U σ *ᵥ fun r => D.a2 σ (v r)) =

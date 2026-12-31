@@ -41,10 +41,6 @@ def DepthFourStatement : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ → ∀ c, AtCusp p ρ (x c) →
     Spd p ρ {f | Continuous f ∧ f 1 = 0 ∧ ∀ l : List F, l.length = 4 → dif l f = 0}
-def SenOperatorBoundSecond : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ → ∀ c, AtCusp p ρ (x c) → ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ j,
-    Spd p ρ {f | IsJetFunctional p V j f ∧ KillsWeightOneIdealSq p ρ V f}
 def GoodnessStatement : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x → OnlyWeightsZeroOne p ρ → ∀ c, AtCusp p ρ (x c) → ∀ V : Subgroup F, V.Normal → IsOpen (V : Set F) → ∀ j,

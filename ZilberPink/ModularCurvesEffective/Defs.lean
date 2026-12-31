@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.ModularCurvesEffective.Statement
-import ZilberPink.ModularCurves.Analysis.Statements
 import ZilberPink.ModularCurves.LocalCount.Statements
 import ZilberPink.ModularCurves.Counting.Statements
 import ZilberPink.ModularCurves.GeneralField.ReductionStatements

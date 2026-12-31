@@ -23,8 +23,6 @@ namespace AbsoluteGrothendieck.CurveSurfaceGroup
 theorem w86_Big : Big_Cut := large_constant_extension_holds
 theorem w86_Lay : Lay_Cut := layer_statement_holds
 theorem w86_Inn : Inn_Cut := innerAutomorphisms_holds
-theorem alternatingMatrixSymplecticBasis_holds : AlternatingMatrixSymplecticBasis := mk_symp
-
 variable (p : ℕ) [Fact p.Prime]
 
 theorem curveGroup_hypotheses_hold : In p := ⟨PuncturedLineInertia.riemannRochSpaceReduction_holds₂ p, PuncturedLineInertia.freeness_holds₅ p, PuncturedLineInertia.proPPadicPowers_holds₂ p, PuncturedLineInertia.HodgeTateDescent.puncturedLineGroup_langFixedVectorBasis⟩
@@ -46,12 +44,8 @@ theorem weightsZeroOrOne_holds : WeightsZeroOrOne p := weights_zero_or_one p
 theorem w86_B : as_B p := ⟨curveGroupExists_holds p, inertia_image_finite_pGroup_holds p, cuspCharacterValues_holds p, curveGroup_freeness_holds p, cupProductNondegenerate_holds p, markingTheorem_holds₄ p, capping_quotient_holds p, padic_cusp_character_values_holds p,
   w86_Lay, w86_Sec p, w86_Rho p, surfaceGroup_marking_holds p, w86_Inn, w86_Quo p, weightsZeroOrOne_holds p⟩
 theorem curveGroupTypeLe_holds : CurveGroupTypeLe p := curveGroupTypeLe_of_markingTheorem (curveGroupExists_holds p) (cuspCharacterValues_holds p) (curveGroup_freeness_holds p) (cupProductNondegenerate_holds p) (markingTheorem_holds₄ p)
-theorem curveGroupWithCuspSection_holds : CurveGroupWithCuspSection p := as_curveEx (curveGroup_hypotheses_hold p) (w86_B p)
 theorem rankFormula_of_coreStatement (h : CoreStatement₂ p) : RankFormula p := as_rank (w86_B p) h
 theorem curveGroupMarkedType_of_coreStatement₂ (h : CoreStatement₂ p) : CurveGroupMarkedType p := curveGroupMarkedType_of_coreStatement (w86_B p) h
 theorem homologyHodgeTateWeightsLeOne_of_coreStatement (h : CoreStatement₂ p) : HomologyHodgeTateWeightsLeOne p := as_le (w86_B p) h
 theorem localTheoremConverse_of_coreStatement (h : CoreStatement₂ p) : CurveGroupLocalTheoremConverse p := as_conv (curveGroup_hypotheses_hold p) (w86_B p) h
-theorem existsGraphMovingExtension_of_coreStatement (h : CoreStatement₂ p) : ExistsMarkedExtensionInstance p := as_inst (curveGroup_hypotheses_hold p) (w86_B p) h
-theorem localTheoremIff_of_coreStatement (h : CoreStatement₂ p) (hL : W83.LocalTheoremOpenSubgroup p) : LocalTheoremIff p := as_iff (curveGroup_hypotheses_hold p) (w86_B p) h hL
-
 end AbsoluteGrothendieck.CurveSurfaceGroup

@@ -6,9 +6,6 @@ noncomputable section
 
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
-theorem op_e2 (e : Fin 2 →₀ ℕ) : e = Finsupp.single 0 (e 0) + Finsupp.single 1 (e 1) := by
-  ext k; fin_cases k <;> simp
-
 theorem op_coeff_rescale2 (a : Fin 2 → K) (G : MvPowerSeries (Fin 2) K) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (MvPowerSeries.rescale a G) = a 0 ^ e 0 * a 1 ^ e 1 * MvPowerSeries.coeff e G := by
   rw [MvPowerSeries.coeff_rescale, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_two]

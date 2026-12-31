@@ -9,8 +9,6 @@ variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A)
 def relativeFixedField₂ {V V' : Subgroup X.F} (h : V' ≤ V) : IntermediateField (T.M V) T.KK :=
   Subfield.toIntermediateField (T.M V').toSubfield fun x => tower_fixed_field_antitone T h x.2
 
-theorem mem_relativeFixedField_iff {V V' : Subgroup X.F} (h : V' ≤ V) (z : T.KK) : z ∈ relativeFixedField₂ T h ↔ z ∈ T.M V' := Iff.rfl
-
 theorem toTowerGaloisGroup_mem_fixingSubgroup_iff {V V' : Subgroup X.F} (h : V' ≤ V) (hV' : IsOpen (V' : Set X.F)) (d : ↥(T.D ⊓ V)) :
     toTowerGaloisGroup T V d ∈ (relativeFixedField₂ T h).fixingSubgroup ↔ (d : X.F) ∈ V' := by
   rw [IntermediateField.mem_fixingSubgroup_iff]

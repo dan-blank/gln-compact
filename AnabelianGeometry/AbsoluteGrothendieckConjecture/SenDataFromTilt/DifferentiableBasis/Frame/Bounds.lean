@@ -11,9 +11,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 def toCzeroMatrixRing {J : Type} (Y : J → J → ℂ_[p]) (hY : isNullColMatrix Y) : nullColMatrix ℂ_[p] J := ⟨Y, hY⟩
 
-theorem toCzeroMatrixRing_val {J : Type} (Y : J → J → ℂ_[p]) (hY : isNullColMatrix Y) :
-    (toCzeroMatrixRing Y hY).1 = Y := rfl
-
 theorem baseGaloisGroup_smul_padic_coe (σ : baseGaloisGroup p) (q : ℚ_[p]) : σ • ((q : ℚ_[p]) : ℂ_[p]) = (q : ℂ_[p]) :=
   completedMaxUnramified_fix σ _ (algebraMap_mem_completedMaxUnramified q)
 

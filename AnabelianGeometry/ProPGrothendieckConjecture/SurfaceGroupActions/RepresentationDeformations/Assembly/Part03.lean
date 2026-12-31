@@ -20,9 +20,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.Commutation
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ZeroWeight
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ClassTwoFunctions
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.Jets
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.Eigenfunctions.ExtensionByZero
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.RepresentationDeformations.UniformAction.Uniformity
 
 namespace ProPGrothendieck.SurfaceGroupOuterActions
 open C
@@ -32,8 +30,4 @@ theorem inertiaRepresentationBound_holds : InertiaRepresentationBound := lp_hold
 theorem ob_of_an_of_go : LogarithmConvergenceBounds → UnboundedOrbitRank → LargeOrbitsLoewyLength := fun an go => largeOrbitsLoewyLength_of_orbit_bounds o1_holds (o2_of an go)
 theorem uu_of_an_of_se_of_lo_of_ob : LogarithmConvergenceBounds → SenTheoryOnInertia → InertiaRepresentationBound → LargeOrbitsLoewyLength → PowerTraceOfRigid := fun _ _ _ ob => powerTraceOfRigid_of_layerTraceBound ob layerCohomology_holds averaging_holds₂ (senTraceDuality_of_layerCohomology layerCohomology_holds) (layerTraceBound_of_padicSimpsonCocycles lp_holds.1 hs_holds basisDualToPoints_holds layerCohomology_holds)
 theorem iw_holds : IntegralEigenvaluesOfRigid := integralEigenvaluesOfRigid_of_layerCohomology (A.actionBySymplecticSimilitudes_of_characterCoordinates A.padicCharacterCoordinates_holds) layerCohomology_holds averaging_holds₂
-theorem repDeformation_g1 : LogarithmConvergenceBounds → InducedOperatorExists → SenTheoryOnInertia → G1 := fun an op se => g1_of an op (stableFunctionSpaceDescent_of_senEigenvectors an se (senEigenvectors_of_senTheoryOnInertia se)) (cm_of an layerCohomology_holds) (integralWeightsOnJets_of_inducedOperatorExists an op layerCohomology_holds (cm_of an layerCohomology_holds))
-theorem jj_of_an_of_op_of_se : LogarithmConvergenceBounds → InducedOperatorExists → SenTheoryOnInertia → UniformWeightsOfMetabelian := fun an op se =>
-  jj_of_an_of_op_of_sf_of_cm_of_zw_of_jn an op (stableFunctionSpaceDescent_of_senEigenvectors an se (senEigenvectors_of_senTheoryOnInertia se)) (cm_of an layerCohomology_holds) (integralWeightsOnJets_of_inducedOperatorExists an op layerCohomology_holds (cm_of an layerCohomology_holds)) (leftMulVanishesOnNonzeroWeights_of_layerCohomology an op layerCohomology_holds (cm_of an layerCohomology_holds))
-theorem uf_of_an_of_op_of_se : LogarithmConvergenceBounds → InducedOperatorExists → SenTheoryOnInertia → UniformSenWeights := fun _ _ se => uniformSenWeights_of_senEigenvectors layerCohomology_holds invariantHomomorphismsExtend_holds averaging_holds₂ (senEigenvectors_of_senTheoryOnInertia se)
 end ProPGrothendieck.SurfaceGroupOuterActions

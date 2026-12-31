@@ -43,8 +43,6 @@ theorem mul_off {E : ι → Prop} {M M' : Matrix κ ι ℝ} (h : ∀ a b, ¬E b 
 
 def cut (E : ι → Prop) (S : A.M.Sub ι) : A.M.Sub ι := kerQ (prj E) S ⊔ S.map (prj E)
 variable {E : ι → Prop} {S : A.M.Sub ι}
-theorem cut_mono {S' : A.M.Sub ι} (h : S ≤ S') : cut E S ≤ cut E S' :=
-  sup_le_sup (inf_le_inf_right _ h) (Sub.map_mono _ h)
 theorem cut_word (h : A.Word S) : A.Word (cut E S) := Word.sup (word_kerQ4 _ h) (Word.map _ h)
 theorem cut_inf : kerQ (prj E) S ⊓ S.map (prj E) = ⊥ := bot_unique (by
   rintro _ ⟨⟨-, a⟩, y, -, rfl⟩
@@ -130,9 +128,6 @@ variable {E : ℕ → ι → Prop}
 theorem cuts_ind {p : A.M.Sub ι → Prop} (h : ∀ i S, p S → p (cut (E i) S)) : ∀ k S, p S → p (cuts E k S)
   | 0, _, a => a
   | k + 1, S, a => cuts_ind h k _ (h k S a)
-theorem cuts_mono : ∀ k {S S' : A.M.Sub ι}, S ≤ S' → cuts E k S ≤ cuts E k S'
-  | 0, _, _, a => a
-  | k + 1, _, _, a => cuts_mono k (cut_mono a)
 theorem length_cuts (k) : lg (cuts E k S) = lg S :=
   cuts_ind (p := fun U => lg U = lg S) (fun _ _ a => length_cut₂.trans a) k S rfl
 theorem cuts_word (k) (h : A.Word S) : A.Word (cuts E k S) := cuts_ind (p := fun U => A.Word U) (fun _ _ => cut_word) k S h

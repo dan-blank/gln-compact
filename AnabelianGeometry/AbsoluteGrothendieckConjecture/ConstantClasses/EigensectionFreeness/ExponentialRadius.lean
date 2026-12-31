@@ -54,20 +54,6 @@ theorem expConvergenceRadius_pow (k : ℕ) : expConvergenceRadius p ^ k = (p : �
   congr 1
   ring
 
-theorem fr_fact_ge (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹) (k : ℕ) : expConvergenceRadius p ^ k ≤ ‖((k.factorial : ℕ) : K)‖ := by
-  have hp : p.Prime := Fact.out
-  have hp1 : (1 : ℝ) < p := by exact_mod_cast hp.one_lt
-  rw [norm_natCast_eq_rpow_neg_padicValNat hpK (Nat.factorial_ne_zero k), expConvergenceRadius_pow]
-  apply Real.rpow_le_rpow_of_exponent_le hp1.le
-  have hleg := sub_one_mul_padicValNat_factorial (p := p) k
-  have h1 : (p - 1) * padicValNat p k.factorial ≤ k := by rw [hleg]; exact Nat.sub_le _ _
-  have h2 : ((p : ℝ) - 1) * (padicValNat p k.factorial : ℝ) ≤ k := by
-    have := (Nat.cast_le (α := ℝ)).2 h1
-    rwa [Nat.cast_mul, Nat.cast_sub hp.one_le, Nat.cast_one] at this
-  have h3 : (0 : ℝ) < (p : ℝ) - 1 := by linarith
-  rw [neg_le_neg_iff, le_div_iff₀ h3]
-  linarith
-
 theorem fr_val_fact_pow (j : ℕ) : (p - 1) * padicValNat p (p ^ j).factorial = p ^ j - 1 := by
   induction j with
   | zero => simp
@@ -93,17 +79,6 @@ theorem fr_fact_pow (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹) (j : ℕ) :
   have h3 : (0 : ℝ) < (p : ℝ) - 1 := by linarith
   rw [neg_inj, eq_div_iff h3.ne', ← h2]
   ring
-
-theorem fr_exp_conv (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹) {b : K} {t : ℝ} (ht : 0 ≤ t) (h : ‖b‖ * t < expConvergenceRadius p) :
-    Tendsto (fun i : ℕ => ‖b ^ i / (i.factorial : K)‖ * t ^ i) atTop (𝓝 0) := by
-  have hom := expConvergenceRadius_pos₅ (p := p)
-  have hq0 : 0 ≤ ‖b‖ * t / expConvergenceRadius p := by positivity
-  have hq1 : ‖b‖ * t / expConvergenceRadius p < 1 := by rwa [div_lt_one hom]
-  refine squeeze_zero (fun i => by positivity) (fun i => ?_) (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1)
-  have hf := fr_fact_ge (K := K) hpK i
-  have hpos : 0 < expConvergenceRadius p ^ i := pow_pos hom i
-  rw [norm_div, norm_pow, div_pow, div_mul_eq_mul_div, mul_pow, ← mul_pow]
-  exact div_le_div_of_nonneg_left (by positivity) hpos hf
 
 theorem fr_exp_div (hpK : ‖(p : K)‖ = (p : ℝ)⁻¹) {b : K} {t : ℝ} (ht : 0 ≤ t)
     (h : Tendsto (fun i : ℕ => ‖b ^ i / (i.factorial : K)‖ * t ^ i) atTop (𝓝 0)) : ‖b‖ * t < expConvergenceRadius p := by

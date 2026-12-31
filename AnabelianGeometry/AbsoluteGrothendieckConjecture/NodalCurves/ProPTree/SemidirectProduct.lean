@@ -41,9 +41,6 @@ theorem pt_mul_left (g h : pt_P p Q) (x : Q) :
 theorem pt_inv_left (g : pt_P p Q) (x : Q) :
     Multiplicative.toAdd g⁻¹.left x = - Multiplicative.toAdd g.left (x * g.right⁻¹) := rfl
 
-theorem pt_inl_left (a : pt_M p Q) (x : Q) :
-    Multiplicative.toAdd (inl a : pt_P p Q).left x = Multiplicative.toAdd a x := rfl
-
 theorem pt_inr_left (q : Q) (x : Q) : Multiplicative.toAdd (inr q : pt_P p Q).left x = 0 := rfl
 
 variable (p Q)

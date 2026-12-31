@@ -8,49 +8,21 @@ open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGr
 open AbsoluteGrothendieck.L0 (Qb)
 open AbsoluteGrothendieck.NodalSurfaceGroup (ActsOnSecondHomologyBy)
 namespace CurvesBelowTowersStatements
-def AllGenusBasicProperties : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k], ProPGrothendieck.GenusBasicProperties k
 def AllTowerGaloisCorrespondence : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.TowerGaloisCorrespondence k Q
-def AllSurfaceGroupsTorsionFree : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceGroupTorsionFree₂ p Q a b
-def AllSurfaceTowerKummerProperty : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerKummerProperty p k Q a b
-def AllFullTowerSolutionEqTop : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.FullTowerSolutionEqTop k Q
-def AllTowerConstantExtensionExists : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (k' : Type) [Field k'] [CharZero k'] [IsAlgClosed k']
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.TowerConstantExtensionExists k k' Q
 def AllLinearDisjointnessGluing : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (k' : Type) [Field k'] [CharZero k'] [IsAlgClosed k']
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.LinearDisjointnessGluing k k' Q
-def AllSolutionAscendsConstantExtension : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (k' : Type) [Field k'] [CharZero k'] [IsAlgClosed k']
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.SolutionAscendsConstantExtension k k' Q
-def AllSolutionDescendsConstantExtension : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (k' : Type) [Field k'] [CharZero k'] [IsAlgClosed k']
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.SolutionDescendsConstantExtension k k' Q
 def AllSolutionsMoveAlongTwist : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.SolutionsMoveAlongTwist k Q
 def AllPadicInertiaDescription : Prop := ∀ (p : ℕ) [Fact p.Prime], ProPGrothendieck.PadicInertiaDescription p
-def AllCyclotomicActionOnSurfaceTower : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.CyclotomicActionOnSurfaceTower p Q a b
 def AllSurfaceTowerSolutionStable : Prop := ∀ (p : ℕ) [Fact p.Prime]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerSolutionStable p Q a b
-def AllPadicSurfaceTowerHasSolution : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.PadicSurfaceTowerHasSolution p Q a b
 def AllSurfaceTowerSolutionUnique : Prop := ∀ (p : ℕ) [Fact p.Prime]
     (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
     (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerSolutionUnique p k Q a b
-def AllSurfaceTowerUniqueMorphism : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerUniqueMorphism p Q a b
 def AllStabilityUnderConstantExtension : Prop := ∀ (p : ℕ) [Fact p.Prime]
     (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
@@ -64,16 +36,6 @@ def AllDescentToCountableConstants : Prop := ∀ (p : ℕ) [Fact p.Prime]
 def AllConstantsEmbedInPadicClosure : Prop := ∀ (p : ℕ) [Fact p.Prime]
     (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], ProPGrothendieck.ConstantsEmbedInPadicClosure p k K
-def AllSubPadicSurfaceTowerHasSolution : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q))
-    (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], ProPGrothendieck.SubPadicSurfaceTowerHasSolution p k Q a b K
-def AllSurfaceTowerTheorem : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q))
-    (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k], ProPGrothendieck.SurfaceTowerTheorem p k Q a b K
 def AllPrimesProPKernelProperty : Prop := ∀ (p : ℕ) [Fact p.Prime], ProPGrothendieck.ProPKernelProperty p
 def CountableConstantsDescent : Prop := ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k] (A : Set k), A.Countable →
   ∃ (K0 : Subfield K) (k0 : Subfield k) (_ : IsAlgClosed k0) (_ : Algebra K0 k0), Algebra.IsAlgebraic K0 k0 ∧ Countable K0 ∧ A ⊆ k0 ∧

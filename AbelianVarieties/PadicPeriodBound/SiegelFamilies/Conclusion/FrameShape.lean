@@ -11,8 +11,6 @@ namespace Z
 variable {g : ℕ}
 
 abbrev rt (M : Matrix (Fin g) (Fin (g + g)) ℂ) : Mat ℂ g := M.submatrix id (Fin.natAdd g)
-abbrev lf (M : Matrix (Fin g) (Fin (g + g)) ℂ) : Mat ℂ g := M.submatrix id (Fin.castAdd g)
-
 theorem frame_shape {Z : Mat ℂ g} {O : Mat ℂ (g + g)} (h : Frame Z O) (s : Sieg Z) :
     (rt (top O)).det ≠ 0 ∧ (rt (bot O) * (rt (top O))⁻¹).IsSymm ∧ top O = rt (top O) * NormalizedPeriodMatrix Z ∧
       bot O = rt (bot O) * (rt (top O))⁻¹ * top O + (rt (top O))⁻¹ᵀ * bot (O₀ Z) := by

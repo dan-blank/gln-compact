@@ -14,21 +14,6 @@ def narrowSpan (fresh scal : ℝ → Set B) (a η : ℝ) : AddSubgroup B :=
 
 def IsNarrow (fresh scal : ℝ → Set B) : Prop := ∀ ⦃a η x⦄, 0 < η → x ∈ fresh a → x ∈ narrowSpan fresh scal a η
 
-theorem isNarrow_of_step (one : 1 ∈ scal 0) (mul : ∀ {a b y z}, y ∈ scal a → z ∈ scal b → y * z ∈ scal (a + b)) {q : ℝ} (hq : q ∈ Set.Ico 0 1)
-    (step : ∀ {a x}, 0 < a → x ∈ fresh a → x ∈ AddSubgroup.closure {x | ∃ z ∈ scal (a - q * a), ∃ n ∈ fresh (q * a), z * n = x}) :
-    IsNarrow fresh scal := fun a η x pos m => by
-  obtain ⟨n, l⟩ := (((tendsto_pow_atTop_nhds_zero_of_lt_one hq.1 hq.2).mul_const a).eventually_le_const (by simpa using pos)).exists
-  have base {a x} (l : a ≤ η) (m : x ∈ fresh a) : x ∈ narrowSpan fresh scal a η :=
-    AddSubgroup.subset_closure ⟨a, le_rfl, l, 1, by simpa, x, m, one_mul x⟩
-  induction n generalizing a x with
-  | zero => exact base (by simpa using l) m
-  | succ n ih =>
-    refine (le_or_gt a η).elim (base · m) fun p => (AddSubgroup.closure_le _).2 ?_ (step (pos.trans p) m)
-    rintro _ ⟨z, s, y, f, rfl⟩
-    refine (AddSubgroup.closure_le ((narrowSpan ..).comap (.mulLeft z))).2 ?_ (ih _ _ f (by rwa [← mul_assoc]))
-    rintro _ ⟨c, u, v, z', s', y, f, rfl⟩
-    exact AddSubgroup.subset_closure ⟨c, by nlinarith [hq.2], v, _, by simpa using mul s s', y, f, mul_assoc z z' y⟩
-
 variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
   [IsTriangulated D] {σ : Stability D} {r : ℕ} {P : Perfect D r} {M : D}
 

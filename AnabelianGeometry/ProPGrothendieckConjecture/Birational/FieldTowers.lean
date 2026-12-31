@@ -24,10 +24,6 @@ def HaveTowerConstantFields (p : ℕ) [Fact p.Prime] (n : ℕ) (X Y : Fd) : Prop
   (IsGaloisOrFiniteTower ℚ n X.L ∧ IsGaloisOrFiniteTower ℚ n Y.L ∨ IsGaloisOrFiniteTower ℚ_[p] n X.L ∧ IsGaloisOrFiniteTower ℚ_[p] n Y.L ∧ ¬ IsGaloisOrFiniteTower ℚ_[p] 0 X.L ∧ ¬ IsGaloisOrFiniteTower ℚ_[p] 0 Y.L)
 def BirationalGrothendieckOverTowers (n : ℕ) : Prop := ∀ (p : ℕ) [Fact p.Prime] (X Y : Fd) (α : X.G ≃ₜ* Y.G), p ≠ 2 → HaveTowerConstantFields p n X Y → IsInducedByUniqueFieldIso α
 def DK : Prop := ∀ (p n : ℕ) [Fact p.Prime] (X Y : Fd) (α : X.G ≃ₜ* Y.G), HaveTowerConstantFields p n X Y → PreservesGeometricSubgroup α ∧ X.d = Y.d
-def FinitelyGeneratedGaloisTower : Prop := ∀ (p n : ℕ) [Fact p.Prime] (L Ω : Type) [Field L] [Field Ω] [Algebra L Ω] [IsAlgClosure L Ω] (T : Finset (Ω ≃ₐ[L] Ω)),
-  (Subgroup.closure (T : Set (Ω ≃ₐ[L] Ω))).topologicalClosure = ⊤ → ¬ IsAlgClosed L → ¬ IsGaloisOrFiniteTower ℚ n L ∧ (IsGaloisOrFiniteTower ℚ_[p] n L → IsGaloisOrFiniteTower ℚ_[p] 0 L)
 def B1 : Prop := ∀ (p q : ℕ) [Fact p.Prime] [Fact q.Prime] (X Y : Fd) (α : X.G ≃ₜ* Y.G), p ≠ 2 → q ≠ 2 → HyperbolicCurves.IsGaloisOverSubPadic p X.L → HyperbolicCurves.IsGaloisOverSubPadic q Y.L → HyperbolicCurves.MissesAlgebraicNumber X.L → HyperbolicCurves.MissesAlgebraicNumber Y.L →
   X.d = 1 → Y.d = 1 → PreservesGeometricSubgroup α → IsInducedByUniqueFieldIso α
-def TowerExamplesInEveryDimension : Prop := ∀ (p d : ℕ) [Fact p.Prime], ∃ X Y : Fd, HaveTowerConstantFields p 1 X X ∧ HaveTowerConstantFields p 1 Y Y ∧ IsGaloisOrFiniteTower ℚ 1 X.L ∧ IsGaloisOrFiniteTower ℚ_[p] 1 Y.L ∧ X.d = d + 1 ∧ Y.d = d + 1 ∧ HyperbolicCurves.IsGaloisOverSubPadic p X.L ∧ HyperbolicCurves.MissesAlgebraicNumber X.L ∧
-  ∀ n, (∃ z : X.L, IsPrimitiveRoot z (p ^ n)) ∧ ∃ z : Y.L, IsPrimitiveRoot z (p ^ n)
 end ProPGrothendieck.Birational₂

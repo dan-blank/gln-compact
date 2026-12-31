@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.MagnusExpansion.JetStatement
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.DepthTwo.CuspRelations.DenseSubgroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.FreeProPGroups.FreeBases
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.FreeProPGroups.FoxMatrices
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.SenMatrix.TorsionPointEvaluation
@@ -7,7 +6,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSenTheory.AbelRel
 
 namespace AbsoluteGrothendieck.SenOperatorDepthTwo.Top
 
-open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.AbelRelationTateTwists.AbelRelation₅ AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo AbsoluteGrothendieck.SenOperatorDepthTwo.Core
+open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.AbelRelationTateTwists.AbelRelation₅ AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo
   MvPowerSeries
 
 noncomputable section
@@ -175,52 +174,6 @@ theorem coeff_single_foxDerivative_eq_magnus (v : V) (k l : Fin d) :
   exact sub_eq_zero.1 e1
 
 end Fox
-
-theorem eq_foxMatrix_of_mem {H0 : Subgroup (padicInertiaSubgroup p)} {V : Type} [Group V] [TopologicalSpace V]
-    [IsTopologicalGroup V] [CompactSpace V] [T2Space V] [TotallyDisconnectedSpace V] {g : ℕ}
-    {gen : Fin g × Fin 2 → V} {ρ : H0 →* MulAut V} {e : Multiplicative ℤ_[p] →* V}
-    (hHyp : oneCuspSurfaceHypotheses p H0 V g gen ρ e) {H : Subgroup (padicInertiaSubgroup p)}
-    {a : padicInertiaSubgroup p → Matrix (Fin (g * 2)) (Fin (g * 2)) ℤ_[p]}
-    {U : padicInertiaSubgroup p → Matrix (Fin (g * 2)) (Fin (g * 2)) (padicIntMvPowerSeries p (g * 2))}
-    (hFox : basisFoxMatrixData p H0 gen ρ H a U) (hg : IsFreeProPBasis p (⊤ : Subgroup V) (g * 2) (surfaceBasisTop gen))
-    (hK : actionPreservesSubgroup p ρ H (⊤ : Subgroup V)) :
-    ∀ σ, σ ∈ H → ∀ i j, U σ i j = foxMatrix hg hK σ i j := by
-  obtain ⟨-, -, hpro, -, -, -, -, -, -, -⟩ := hHyp
-  obtain ⟨-, hHH0, -, -, hF5⟩ := hFox
-  have hV : IsOpen ((⊤ : Subgroup V) : Set V) := by
-    rw [Subgroup.coe_top]
-    exact isOpen_univ
-  have hA1 := free_basis_exists_homs p V (⊤ : Subgroup V) (g * 2) (surfaceBasisTop gen) hV hg
-  intro σ hσ i j
-  refine sub_eq_zero.1 (torsionIdentityTheorem_holds (p := p) (g * 2) _ fun n z hz => ?_)
-  have hzn : ∀ k, ‖z k‖ < 1 := norm_lt_one_of_isTorsionPointOfLevel hz
-  rw [← torsionPointEvalRingHom_apply hz, ← evalPadicIntSeries_eq_torsionEvalRingHom hz, ← seriesEvalRingHom_apply p z hzn, map_sub,
-    seriesEvalRingHom_apply, seriesEvalRingHom_apply, sub_eq_zero]
-  have : NeZero (p ^ n) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
-  have hP : IsPGroup p (rootsOfUnity (p ^ n) ℂ_[p]) := fun x =>
-    ⟨n, Subtype.ext ((mem_rootsOfUnity _ _).1 x.2)⟩
-  set u : Fin (g * 2) → rootsOfUnity (p ^ n) ℂ_[p] := fun k =>
-    ⟨Units.ofPowEqOne (1 + z k) (p ^ n) (hz k) (NeZero.ne _),
-      (mem_rootsOfUnity _ _).2 (Units.pow_ofPowEqOne _ _)⟩ with hu
-  obtain ⟨f, ⟨hflc, hfg⟩, -⟩ := hg _ hP u
-  set ψ : (⊤ : Subgroup V) →* ℂ_[p]ˣ := (rootsOfUnity (p ^ n) ℂ_[p]).subtype.comp f with hψ
-  have hψc : IsPPowerOrderChar p (⊤ : Subgroup V) ψ :=
-    ⟨by rw [hψ, MonoidHom.coe_comp]; exact hflc.comp _, n, fun v => (mem_rootsOfUnity _ _).1 (f v).2⟩
-  have hψz : (fun k => (ψ (surfaceBasisTop gen k) : ℂ_[p]) - 1) = z := by
-    funext k
-    simp [hψ, hfg, hu]
-  obtain ⟨φ, ⟨hφZ, hφg⟩, -⟩ := hA1.2.2 ψ hψc (Pi.single i 1)
-  have h5 := hF5 ⟨σ, hHH0 hσ⟩ hσ ψ hψc φ hφZ j
-  have hev := crossedHom_eq_sum_evalPadicIntSeries p hpro hV hg (padicFoxDerivative hg) (binomialAbelianization hg) (padicFoxDerivative_crossed hg)
-    (padicFoxDerivative_gen hg) (binomialAbelianization_gen hg) (fun k l => padicFoxDerivative_lc hg k l) (binomialAbelianization_lc hg) ψ hψc φ hφZ
-    (restrictedAutomorphism hK ⟨σ, hHH0 hσ⟩ hσ (surfaceBasisTop gen j))
-  have e1 : φ (restrictedAutomorphism hK ⟨σ, hHH0 hσ⟩ hσ (surfaceBasisTop gen j)) =
-      φ ⟨ρ ⟨σ, hHH0 hσ⟩ (surfaceBasisTop gen j : V), Subgroup.mem_top _⟩ := rfl
-  rw [e1, h5, hψz] at hev
-  simp only [hφg, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true] at hev
-  rw [foxMatrix_apply' hg hK σ (hHH0 hσ) hσ]
-  exact hev
 
 end
 

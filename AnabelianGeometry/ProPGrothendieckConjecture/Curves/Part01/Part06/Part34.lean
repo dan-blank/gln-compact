@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part04.CharacterRootsTransfer
 
 namespace ProPGrothendieck.CurveTowers.A.P
@@ -22,12 +22,4 @@ theorem exists_smaller_ball_toAdd_ne_zero {V : Type} [Group V] [TopologicalSpace
     obtain ⟨k₂, u, w⟩ := ((eventually_ge_atTop k₁).and (eventually_not_pow_dvd_of_ne_zero n₂)).exists
     refine ⟨l₂, k₂, c₂, fun e d => (b e fun y => by simpa using ((pow_dvd_pow _ u).trans (d y)).add (d₂ y)).imp_right fun r => Finset.forall_mem_insert .. |>.2 ⟨fun o => w ?_, r⟩⟩
     simpa [o] using d a
-theorem characterBallWithTails_of_tailsAtZeros (di : ProPGrothendieck.CurveTowers.A.P.OrdinaryDiscAuxiliaryLemma) (tl : ProPGrothendieck.CurveTowers.A.P.OrdinaryTailsAtZeros) : ProPGrothendieck.CurveTowers.A.P.CharacterBallWithTails := by
-  intro p _ Y T v D x a1 a2 a3 a4 a5 ζ O gd va z N l c oz hc
-  obtain ⟨l₀, k, c₀, h⟩ := di p Y T v D x a1 a2 a3 a4 a5 ζ O gd va z N l oz
-  obtain ⟨l₁, k₁, c₁, b⟩ := exists_smaller_ball_toAdd_ne_zero c hc l₀ k c₀
-  refine ⟨l₁, k₁, c₁, fun e ce d => ((tl p Y T v D x a1 a2 a3 a4 a5 ζ O gd va z N e (h e ce (b e d).1)).and ((eventually_all_finset c).2 fun a m => eventually_not_pow_dvd_of_ne_zero ((b e d).2 a m))).mono fun m t => ?_⟩
-  have r := (z m).1.map_of_injective (algebraMap (PadicAlgCl p) ℂ_[p]).injective
-  exact ⟨_, (g2c r.pow_eq_one).comp e, r, fun _ => rfl, t.1 _ _ r fun _ => rfl, fun a i o => t.2 a i (by
-    simpa [Nat.eq_zero_of_dvd_of_lt ((r.pow_eq_one_iff_dvd _).1 o) (PadicInt.appr_lt _ m), Ideal.mem_span_singleton] using PadicInt.appr_spec m (e a).toAdd)⟩
 end ProPGrothendieck.CurveTowers.A.P

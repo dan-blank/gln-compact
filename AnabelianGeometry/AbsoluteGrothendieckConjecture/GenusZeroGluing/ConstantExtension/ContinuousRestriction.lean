@@ -48,12 +48,6 @@ theorem continuous_closureRestrictHom (hι : IsEmbeddingOverBase k ι) (hι' : I
     fun i => hσ' i
   exact LinearMap.congr_fun h ⟨x, hx⟩
 
-theorem closureRestrictHom_action_on_constants (hι : IsEmbeddingOverBase k ι) (hι' : IsEmbeddingOverBase K ι') (u : K) {v : K} (hv : v ≠ 0) {E : Type} [Group E]
-    (pr : E →* AbsGaloisGroup₂ k) (π : (Ω ≃ₐ[RatFunc k] Ω) →* E)
-    (hπ : ∀ (γ : Ω ≃ₐ[RatFunc k] Ω) (s : Kb k), ι (pr (π γ) s) = γ (ι s)) (γ : Ω' ≃ₐ[RatFunc K] Ω') (s : Kb k) :
-    ι' (pr (π (closureRestrictHom hι hι' u hv γ)) s) = γ (ι' s) := by
-  rw [← closureEmbedding_embedding hι hι' u hv, hπ, closureEmbedding_closureRestrictHom, closureEmbedding_embedding]
-
 end
 end
 end AbsoluteGrothendieck.GenusZeroProLGluing

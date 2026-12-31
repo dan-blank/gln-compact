@@ -26,18 +26,6 @@ theorem s5_fin (s : D →+ T) (fi : {x : D | q • x = 0}.Finite) (pr : ∀ x : 
     have := Nat.le_of_mul_le_mul_left (i.trans_le ((Nat.mul_le_mul k j).trans_eq (mul_comm e a))) n
     omega
   exact key _ _ _ _ _ _ h1 a1 a2 a3 z3 Nat.card_pos
-theorem s5_div {R : ℕ} (q0 : 0 < q) (c : ∀ k, {x : D | q ^ k • x = 0}.ncard = q ^ (k * R)) (pr : ∀ x : D, ∃ k, q ^ k • x = 0) (x : D) : ∃ y, q • y = x := by
-  obtain ⟨k, hk⟩ := pr x
-  replace c : ∀ k, Nat.card (f2_t (q ^ k) D) = q ^ (k * R) := fun k => (Nat.card_coe_set_eq _).trans (c k)
-  have h := f2_cnt (nsmulAddMonoidHom q) (f2_t (q ^ (k + 1)) D)
-  rw [show f2_t (q ^ (k + 1)) D ⊓ (nsmulAddMonoidHom q).ker = f2_t (q ^ 1) D from le_antisymm (fun x hx => f2_m.2 (by rw [pow_one]; exact hx.2)) fun x hx =>
-    ⟨f2_mono (by omega) (f2_m.1 hx), by simpa [f2_m] using hx⟩, c, c, add_mul k, pow_add, mul_comm (q ^ (k * R))] at h
-  replace h : Nat.card (f2_t (q ^ k) D) ≤ Nat.card ((f2_t (q ^ (k + 1)) D).map (nsmulAddMonoidHom q)) := ((c k).trans (Nat.eq_of_mul_eq_mul_left (pow_pos q0 _) h)).le
-  have : Finite (f2_t (q ^ k) D) := Nat.finite_of_card_ne_zero (c k ▸ (pow_pos q0 _).ne')
-  obtain ⟨y, -, e⟩ := (AddSubgroup.eq_of_le_of_card_ge (H := (f2_t (q ^ (k + 1)) D).map (nsmulAddMonoidHom q)) (K := f2_t (q ^ k) D) (by
-    rintro _ ⟨x, hx, rfl⟩
-    exact (mul_nsmul' x _ _).symm.trans (pow_succ q k ▸ hx)) h).ge hk
-  exact ⟨y, e⟩
 theorem s5_int {O : Module.End ℤ D} {σ : Module.End ℤ T} (s : D →+ T) (h : ∀ x, s (O x) = σ (s x)) (f : ℤ[X]) (x : D) : s (aeval O f x) = aeval σ f (s x) := by
   induction f using Polynomial.induction_on generalizing x with
   | C a => simp
@@ -68,42 +56,6 @@ theorem s5_per {n : ℕ} (n0 : n ≠ 0) {u : T → T} (i : Function.Injective u)
   rwa [Int.toNat_of_nonneg (Int.emod_nonneg x n1.ne'), Int.emod_add_mul_ediv] at this
 variable {O : Module.End ℤ D} (hq : q.Prime) (nd : ¬ q ∣ N) (on : O ^ N = 1) (pr : ∀ x : D, ∃ k, q ^ k • x = 0) (dv : ∀ x : D, ∃ y, q • y = x)
 include hq nd on pr dv
-theorem exists_nsmul_eq_of_aeval_cyclotomic_eq_zero (x : D) (hx : aeval O (cyclotomic N ℤ) x = 0) : ∃ y, aeval O (cyclotomic N ℤ) y = 0 ∧ q • y = x := by
-  obtain ⟨k, hk⟩ := pr x
-  obtain ⟨y, rfl⟩ := dv x
-  obtain ⟨e, he⟩ := s5_e hq nd k
-  exact ⟨_, (he D O y).1 on, (map_nsmul _ _ _).symm.trans ((he D O _).2 hk hx)⟩
-theorem s5_ker (f2 : F2) {σ : Module.End ℤ T} {k : ℕ} (s : D →+ Fin k → T) (si : ∀ i x, s (O x) i = σ (s x i)) (h : Fin k → T) (an : ∀ i, HasCyclotomicAnnihilator q N σ (h i))
-    (su : ∀ t : Fin k → T, q • t = 0 → (∀ i, ∃ f : ℤ[X], t i = aeval σ f (h i)) → ∃ y, s y = t) (c : {x : D | q • x = 0 ∧ aeval O (cyclotomic N ℤ) x = 0}.ncard = q ^ (k * N.totient)) :
-    {x : D | aeval O (cyclotomic N ℤ) x = 0 ∧ s x = 0}.Finite := by
-  have := Fact.mk hq
-  let F := (aeval O (cyclotomic N ℤ)).toAddMonoidHom.ker
-  have c' : {x : F | q • x = 0}.ncard = q ^ (k * N.totient) := by
-    rw [← c, ← Set.ncard_image_of_injective _ Subtype.val_injective]
-    exact congrArg _ (Set.ext fun x => ⟨fun ⟨y, a, b⟩ => b ▸ ⟨congrArg Subtype.val a, y.2⟩, fun o => ⟨⟨x, o.2⟩, Subtype.ext o.1, rfl⟩⟩)
-  have fi := Set.finite_of_ncard_ne_zero (c' ▸ (pow_pos hq.pos _).ne')
-  have pr' : ∀ x : F, ∃ k, q ^ k • x = 0 := fun x => (pr x.1).imp fun _ => Subtype.ext
-  have fr : Finite {t ∈ (s.comp F.subtype).range | q • t = 0} := s5_fin _ fi pr'
-  have : Set.Finite ((s.comp F.subtype).ker : Set F) := f2 q F _ (s.comp F.subtype) hq ⟨fun x => let ⟨y, a, b⟩ := exists_nsmul_eq_of_aeval_cyclotomic_eq_zero hq nd on pr dv x.1 x.2; ⟨⟨y, a⟩, Subtype.ext b⟩, fi⟩ pr' (by
-    choose L hL using polynomial_reduction_mod_surjective (q := q)
-    let t : (Fin k → degreeLT (ZMod q) N.totient) → Fin k → T := fun c i => aeval σ (L (c i)) (h i)
-    have t1 : ∀ c, q • t c = 0 := fun c => funext fun i => by
-      have : q • h i = 0 := by simpa using (an i q).2 (by simp)
-      exact (map_nsmul _ _ _).symm.trans (by rw [this, map_zero]; rfl)
-    have t2 : ∀ c, t c ∈ (s.comp F.subtype).range := fun c => by
-      obtain ⟨y, e⟩ := su _ (t1 c) fun i => ⟨_, rfl⟩
-      obtain ⟨e', he⟩ := s5_e hq nd 1
-      refine ⟨⟨_, (he D O y).1 on⟩, funext fun i => (s5_int ((Pi.evalAddMonoidHom _ i).comp s) (si i) e' y).trans ?_⟩
-      show aeval σ e' (s y i) = _
-      rw [e]
-      refine (he T σ _).2 (by rw [pow_one]; exact congrFun (t1 c) i) ?_
-      rw [← f3_mul, mul_comm, f3_mul, (an i _).2 (by rw [map_cyclotomic]), map_zero]
-    refine c'.trans_le (le_trans (le_of_eq ?_) (Nat.card_le_card_of_injective (β := {t ∈ (s.comp F.subtype).range | q • t = 0}) (fun c => ⟨t c, t2 c, t1 c⟩) fun a b e => funext fun i => ?_))
-    · rw [Nat.card_fun, Nat.card_congr (degreeLTEquiv (ZMod q) _).toEquiv, Nat.card_fun, Nat.card_zmod, Nat.card_fin, Nat.card_fin, ← pow_mul, mul_comm]
-    · have d := (an i (L (a i) - L (b i))).1 (by rw [map_sub, LinearMap.sub_apply, sub_eq_zero]; exact congrFun (congrArg Subtype.val e) i)
-      rw [show (L (a i) - L (b i)).map (Int.castRingHom (ZMod q)) = (a i - b i).1 from (map_sub (f3_r q) _ _).trans (by rw [hL, hL]; rfl)] at d
-      exact sub_eq_zero.1 (Subtype.ext (eq_zero_of_dvd_of_degree_lt d (by rw [degree_cyclotomic]; exact mem_degreeLT.1 (a i - b i).2))))
-  exact (this.image Subtype.val).subset fun x o => ⟨⟨x, o.1⟩, o.2, rfl⟩
 end
 theorem s5_ext {G M : Type} [Group G] [AddCommGroup M] (U H : Subgroup G) (x : G → M) (ad : ∀ s ∈ U, ∀ s' ∈ U, x (s * s') = x s + x s') (w : G) (q : ℕ) (qx : q • x = 0)
     (nm : ∀ a : ℤ, ∀ s ∈ U, (w ^ a)⁻¹ * s * w ^ a ∈ U ∧ x ((w ^ a)⁻¹ * s * w ^ a) = x s) (rt : ∀ a : ℤ, w ^ (a * q) ∈ U → w ^ a ∈ U) (ge : ∀ s ∈ H, ∃ a : ℤ, (w ^ (a * q))⁻¹ * s ∈ U) :

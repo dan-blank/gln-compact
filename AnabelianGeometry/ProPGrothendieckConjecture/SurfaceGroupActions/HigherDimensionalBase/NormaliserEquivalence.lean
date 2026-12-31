@@ -17,9 +17,4 @@ theorem normaliser_condition_iff : SurfaceActionWeightCriterion.AA fun _ _ _ Z A
   refine ⟨k, hk, Ω, a, b, c, M, θ, h, c1, c2, c3, c4, fun s σ d u ⟨e, he, a1, a2⟩ => c5 s σ d u ?_⟩
   obtain ⟨e', -, b1, b2⟩ := l1.1 e he
   exact ⟨e', b1 ▸ a1, b2 ▸ a2⟩
-theorem hasNoFiniteCyclicOrbit_iff_normaliser_condition_top {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (Z : Ac Y) : HasNoFiniteCyclicOrbit Z.j ↔ Z.HasNoStableCyclicClass ⊤ := by
-  refine forall₂_congr fun x _ => ?_
-  have k : ∀ e (H : Subgroup Y.Q), e * Z.j x * e⁻¹ ∈ H.map Z.j ↔ Z.κ e x ∈ H := fun e H => by
-    rw [← (Z.inn e x).1, Subgroup.mem_map_iff_mem Z.con.2.1]
-  simp only [k, Ac.HoldsNearOne, Cyc, Subgroup.mem_top, true_imp_iff, not_exists, not_forall, exists_prop]
 end ProPGrothendieck.SurfaceActionLimitTower.M

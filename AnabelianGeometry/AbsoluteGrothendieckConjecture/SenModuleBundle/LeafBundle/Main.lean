@@ -19,6 +19,4 @@ theorem senModuleBundleExists_holds : senModuleBundleExists := by
 
 theorem senModule_leafTheorem : senModuleLeafTheorem := senModule_leafTheorem_of_bundle senModuleBundleExists_holds
 
-theorem senModuleLeafTheoremCp_holds : senModuleLeafTheoremCp := LCp_of senModuleBundleExists_holds
-
 end AbsoluteGrothendieck.SenModuleBundle.SenLeafBundle₂

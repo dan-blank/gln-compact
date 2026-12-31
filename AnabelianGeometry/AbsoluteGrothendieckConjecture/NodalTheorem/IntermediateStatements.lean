@@ -86,9 +86,6 @@ def Lim_Cut : Prop := ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Gr
     [TotallyDisconnectedSpace E] (π : E →* Γ) (k n : ℕ) (S : Sk k n)
     (x : Fin n → π.ker) (L : ℕ → Lev π S), Continuous π → (∀ i : ℕ, (L i).IsGroupData x ∧ (L i).IsFieldData ∧ (L i).IsQuotientLevel (L (i + 1))) →
     (∀ f : π.ker, (∀ i : ℕ, f ∈ (L i).R) → f = 1) → ∃ L1 : Lev π S, L1.R = ⊥ ∧ L1.IsGroupData x ∧ L1.IsFieldData
-def Sys_Cut : Prop := TypeTheorem p → ∀ (D : Type) [Group D] [TopologicalSpace D] [IsTopologicalGroup D] [CompactSpace D] [T2Space D]
-    [TotallyDisconnectedSpace D] (g m : ℕ) (y : Fin m → D)
-    (KK : Type) [Field KK] [Algebra (Qb p) KK] (af : D →* RingAut KK), IsGaloisTowerRamifiedAtCusps (Qb p) af ⊥ y g → Mal ⊥ y → Sys g y
 def E1_Cut : Prop := ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (k n : ℕ) (G : CuspidalGraphOfGroups π.ker k n), Continuous π →
     (∀ v : Fin (G.r + 1), IsClosed (G.D v : Set π.ker) ∧ 1 ≤ G.nv v) → NoInclusionsBetweenVertexGroups G.D →

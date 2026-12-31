@@ -21,8 +21,6 @@ theorem subringInvertingQ_mono {V W : Subring Y.A} (k : V ≤ W) : SubringInvert
 theorem uni {α : Type} [Fintype α] {V : α → Subring Y.A} {x : α → Y.A} (h : ∀ a, x a ∈ SubringInvertingQ (V a)) : ∃ M : ℕ, ∀ a, q ^ M * x a ∈ V a := by
   choose N hN using h
   exact ⟨∑ a, N a, fun a => up (hN a) (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ a))⟩
-theorem prime_pow_mul_primeInv_pow_mul (m : ℕ) (x : Y.A) : q ^ m * (iq Y ^ m * x) = x := by rw [← mul_assoc, ← mul_pow, mul_comm _ (iq Y), primeInv_mul_prime, one_pow, one_mul]
-
 variable [Fintype κ] (h : Y.Ok)
 include h
 theorem characterization_by_components {s i} (hi : i ∈ s) {x} : x ∈ Y.PQ s ↔ x ∈ SubringInvertingQ (P Y s) := exists_congr fun _ => P0_one h hi

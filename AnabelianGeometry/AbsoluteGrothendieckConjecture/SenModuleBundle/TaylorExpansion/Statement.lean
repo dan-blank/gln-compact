@@ -11,11 +11,6 @@ variable {p : ℕ} [Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp]
 
-def taylorIndepOfRepresentative (S : W4Base p Cp G) : Prop :=
-  ∀ χ : AddChar (padicRationalSpace p S.h) Cp, (∀ t ∈ S.T, χ t = 1) →
-    ∀ y : AddMonoidAlgebra S.PS (padicRationalSpace p S.h),
-      taylorExpansionAtChar S χ (Ideal.Quotient.mk (Ideal.span S.rel) y) = taylorExpansionOfRep S χ y
-
 def CharactersSeparateLatticeModT (S : W4Base p Cp G) (L : LeafData S) : Prop :=
   ∀ n, L.n0 ≤ n → ∀ a ∈ S.lat n, ∀ b ∈ S.lat n, a - b ∉ S.T →
     ∃ χ : AddChar (padicRationalSpace p S.h) Cp, (∀ t ∈ S.T, χ t = 1) ∧ χ a ≠ χ b

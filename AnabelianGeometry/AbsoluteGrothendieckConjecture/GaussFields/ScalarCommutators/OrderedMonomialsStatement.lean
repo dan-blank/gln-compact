@@ -14,14 +14,4 @@ def orderedMonomialMulFormula : Prop :=
     (∀ i l, l < i → V i * V l = w ^ (ψ i l).val * (V l * V i)) →
     ∀ a b : Fin h → ZMod q, orderedMonomial V a * orderedMonomial V b = w ^ (lowerTriangularBilinForm ψ a b).val * orderedMonomial V (a + b)
 
-def orderedMonomialCocycleFormula : Prop :=
-  ∀ (h q : ℕ) (R G : Type) [Monoid R] [Group G] (V : Fin h → R) (w : R)
-    (ψ : Fin h → Fin h → ZMod q) (P : G → Fin h → ZMod q) (S : G →* R),
-    0 < q → w ^ q = 1 → (∀ x : R, w * x = x * w) → (∀ i, V i ^ q = 1) →
-    (∀ i l, l < i → V i * V l = w ^ (ψ i l).val * (V l * V i)) →
-    (∀ σ τ : G, P (σ * τ) = P σ + P τ) →
-    (∀ (σ : G) (i : Fin h), S σ * V i = V i * S σ) →
-    ∀ σ τ : G, (orderedMonomial V (P σ) * S σ) * (orderedMonomial V (P τ) * S τ) =
-      w ^ (lowerTriangularBilinForm ψ (P σ) (P τ)).val * (orderedMonomial V (P (σ * τ)) * S (σ * τ))
-
 end AbsoluteGrothendieck.GaussFields.ScalarCommutators

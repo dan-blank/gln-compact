@@ -1,1 +1,1 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.ReductionModP.DistributionReduction
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SecondMomentCircles.ReductionModP.MergingCoordinates

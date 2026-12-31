@@ -136,19 +136,6 @@ def NodeAboveLevel : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup
     (α β : Fin g → π.ker) (x : Fin n → π.ker), IsClosedSurfaceWeightExtension p π α β x →
     ∀ (N N' : Subgroup π.ker) [Fact (HasFiniteProcyclicOrbit π N')], IsOpen (N' : Set π.ker) → N' ≤ N → N ≤ nz N' →
       NoK π x N N' → HasFiniteProcyclicOrbit π N
-open Classical in
-def GenusFormulaStatement : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
-    (α β : Fin g → π.ker) (x : Fin n → π.ker), IsClosedSurfaceWeightExtension p π α β x →
-    ∀ (N N' : Subgroup π.ker) [Fact (HasFiniteProcyclicOrbit π N)] [Fact (HasFiniteProcyclicOrbit π N')], IsOpen (N' : Set π.ker) → N' ≤ N → N ≤ nz N' →
-      ∀ (a b : ℕ) (V : Fin a → Subgroup π.ker) (C : Fin b → Subgroup π.ker) (γ m : Fin a → ℕ) (O : Fin a → Subgroup π.ker)
-        (z : ∀ i : Fin a, Fin (m i) → (N ⊓ nz (V i) : Subgroup π.ker)) (X : ∀ i : Fin a, Fin (m i) → Subgroup π.ker),
-        IsConjugacyRepresentatives (LevelVertices₂ π x N') N V → IsConjugacyRepresentatives (LevelEdges₂ π x N') N C → (∀ i : Fin a, LsF π x N' (V i) (N ⊓ nz (V i)) (O i) (z i) (X i)) →
-        (∀ i : Fin a, HasCharacterRank p (Op p N') (N ⊓ nz (V i)) (2 * γ i + m i - 1)) →
-        ∑ i : Fin a, m i + (Finset.univ.filter fun j : Fin b => Inv π x N N' (C j)).card = 2 * b ∧
-        ∑ i : Fin a, (2 * γ i + m i) =
-          N.index * (2 * g + n - 2) + 2 * a + (Finset.univ.filter fun j : Fin b => Inv π x N N' (C j)).card ∧
-        ∀ i : Fin a, Im p N (V i) ∉ LevelVertices₂ π x N → γ i = 0
 def InertiaActionStatement₂ : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ) (α β : Fin g → π.ker) (x : Fin 0 → π.ker),
     IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π → 2 ≤ g → ProfiniteSurfaceGroupLocal.PreAll α β x → CrossedProductExtension.KernelHomologyHodgeTateZeroOne p π →

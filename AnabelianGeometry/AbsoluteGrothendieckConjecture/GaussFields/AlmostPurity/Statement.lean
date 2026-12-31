@@ -14,12 +14,6 @@ def dividedPolynomialRootIdentity : Prop :=
     ∑ i ∈ Finset.range F.natDegree, (dividedPolynomial F x).coeff i * y ^ i =
       if y = x then (F.map (algebraMap K N)).derivative.eval x else 0
 
-def dividedPolynomialGaloisIdentity : Prop :=
-  ∀ (K N : Type) [Field K] [Field N] [Algebra K N] (x : N), IsIntegral K x →
-    ∀ σ : N ≃ₐ[K] N,
-      ∑ i ∈ Finset.range (minpoly K x).natDegree, (dividedPolynomial (minpoly K x) x).coeff i * σ x ^ i =
-        if σ x = x then ((minpoly K x).map (algebraMap K N)).derivative.eval x else 0
-
 def dividedPolynomialCoeffMem : Prop :=
   ∀ (K N : Type) [Field K] [CommRing N] [Algebra K N] (R : Subring N) (F : K[X]) (x : N),
     (∀ i, algebraMap K N (F.coeff i) ∈ R) → x ∈ R → ∀ i, (dividedPolynomial F x).coeff i ∈ R
@@ -28,13 +22,6 @@ def hasTraceIdentity {K N : Type*} [Field K] [Field N] [Algebra K N] (R : Set N)
     (D S : (N ≃ₐ[K] N) → Prop) (d : N) : Prop :=
   ∃ (n : ℕ) (a b : Fin n → N), (∀ i, a i ∈ R ∧ b i ∈ R) ∧
     ∀ σ, D σ → ∑ i, a i * σ (b i) = if S σ then d else 0
-
-def traceIdentityTower : Prop :=
-  ∀ (K N : Type) [Field K] [Field N] [Algebra K N] (R : Subring N)
-    (S : (N ≃ₐ[K] N) → Prop) (d d' : N), S 1 →
-    hasTraceIdentity (K := K) (R : Set N) (fun _ => True) S d →
-    hasTraceIdentity (K := K) (R : Set N) S (fun σ => σ = 1) d' →
-    hasTraceIdentity (K := K) (R : Set N) (fun _ => True) (fun σ => σ = 1) (d * d')
 
 def isRootClosedConstantSet {N : Type*} [Field N] (p : ℕ) (v : AddValuation N (WithTop ℝ)) (C : Set N) :
     Prop :=

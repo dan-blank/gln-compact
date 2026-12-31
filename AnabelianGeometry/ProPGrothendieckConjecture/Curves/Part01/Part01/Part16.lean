@@ -142,40 +142,4 @@ theorem cusp_pow_not_mem_Kn_and_conj_unique (rc : ClassesWithTwoPoles) {r : ℕ}
   · rw [(he i q _ rfl).1 g] at m2
     exact ⟨g.1, toAdd.injective (by simpa using m2.symm)⟩
   · simp [(he i q ⟨_, uc i q⟩ rfl).2 g fun m => o2 m.2] at m2
-theorem markedLayerLemma_of_transfer (rc : ClassesWithTwoPoles) : P.MarkedLayerLemma := by
-  rintro p _ Y Y' T v D x r S π T' ι ⟨-, -, -, -, V, hV, cl⟩ ⟨pc, -, fr, ie⟩ le σ cm c j hc
-  replace cm : ∀ d a, σ (T'.af d a) = T'.af d (σ a) := fun d => DFunLike.congr_fun (cm d).eq
-  have n0 : ∀ j, π (S.c 0 (ofAdd 1)) ^ p ^ j ≠ 1 := fun j o => (cusp_pow_not_mem_Kn_and_conj_unique rc S 1).1 j (le ((map_pow π _ _).trans o))
-  have k0 := ((hV 0).2.1 _).2 ⟨ofAdd 1, rfl⟩
-  have v0 := (place_iff_algebraMap_mem_and_ne_top _).1 (hV 0).1
-  have pl : IsPlaceTrivialOnConstants (Qb p) ((V 0).comap ι.toRingHom) := (place_iff_algebraMap_mem_and_ne_top _).2 ⟨fun c => show ι _ ∈ V 0 from (ι.commutes c).symm ▸ v0.1 c, fun o => by
-    obtain ⟨U, hU⟩ := (level_places_extend_and_restrict T ⊤ isOpen_univ).2 ⟨_, v0⟩
-    refine U.2.2 (hU ▸ top_unique fun z _ => ?_)
-    obtain ⟨w, e⟩ := fr.ge (tower_fixedField_top_le T _ z.2)
-    exact show z.1 ∈ V 0 from e ▸ o.ge trivial⟩
-  obtain ⟨W, hW⟩ := PadicSimpsonCocycles.exists_valuationSubring_extension (ι.toRingHom.comp σ.toRingHom) ((V 0).comap ι.toRingHom)
-  replace hW : ∀ a, ι (σ a) ∈ W ↔ ι a ∈ V 0 := SetLike.ext_iff.1 hW
-  have pW : IsPlaceTrivialOnConstants (Qb p) W := (place_iff_algebraMap_mem_and_ne_top _).2 ⟨fun c => by
-      obtain ⟨b, e⟩ := exists_map_algebraMap_eq_algebraMap T' (τ := σ.symm) (s := 1) (fun d a => σ.symm_apply_eq.2 (by simp [cm])) c
-      rw [← ι.commutes, σ.symm_apply_eq.1 e, hW, ι.commutes]
-      exact v0.1 b, fun o => pl.1 (top_unique fun z _ => (hW z).1 (o.ge trivial))⟩
-  let _ : Algebra (fx (Qb p) T.af ⊤) (fx (Qb p) T.af π.ker) := (inclusion (tower_fixedField_top_le T _)).toRingHom.toAlgebra
-  have : IsScalarTower (fx (Qb p) T.af ⊤) (fx (Qb p) T.af π.ker) T.KK := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have := tower_isGalois_fixedField_top T
-  have : IsGalois (fx (Qb p) T.af π.ker) T.KK := IsGalois.tower_top_of_isGalois (fx (Qb p) T.af ⊤) _ _
-  obtain ⟨γ, hγ⟩ := FinitelyGeneratedFields.exists_algEquiv_conj_valuationSubring_of_comap_eq₂ (F := fx (Qb p) T.af π.ker) W (W.comap (T.af (S.c 0 (ofAdd 1))).toRingHom) (SetLike.ext fun z => by
-    obtain ⟨w, e⟩ := fr.ge z.2
-    obtain ⟨w, rfl⟩ := σ.surjective w
-    change z.1 ∈ W ↔ T.af _ z.1 ∈ W
-    rw [← show ι _ = _ from e, ← ie, ← cm, hW, hW, ie, k0])
-  obtain ⟨n, nk, e⟩ := exists_mem_closed_subgroup_eq_of_fixes T.lin.2 π.ker (isClosed_eq pc continuous_const) γ.toRingEquiv fun z hz => γ.commutes ⟨z, (tower_mem_fixedField_iff T _ z).2 hz⟩
-  have kW : Kv (T.af (S.c 0 (ofAdd 1) * n)) W := fun z => by rw [gal_mul, e]; exact hγ z
-  have pn : π (S.c 0 (ofAdd 1) * n) = π (S.c 0 (ofAdd 1)) := by rw [map_mul, show π n = 1 from nk, mul_one]
-  obtain ⟨i, q, hq⟩ := cl W _ pW (fun o => n0 0 (by rw [← pn, o]; simp)) kW
-  obtain ⟨t, ht⟩ := ((hV i).2.1 (q⁻¹ * (S.c 0 (ofAdd 1) * n) * q)).1 fun z => by rw [← hq, ← hq, ← gal_mul, ← mul_assoc, mul_inv_cancel_left, gal_mul, kW]
-  obtain ⟨rfl, rfl⟩ := (cusp_pow_not_mem_Kn_and_conj_unique rc S q).2 n (le nk) i t (by rw [ht]; group)
-  obtain ⟨a, b⟩ := rootOfUnity_fixed_of_commute_inertia T' (τ := T'.af (π q)⁻¹ * σ) (s := π q) (fun d a => by rw [RingAut.mul_apply, RingAut.mul_apply, cm, ← gal_mul, ← gal_mul]; congr 2; group) pl
-    (fun a => show ι (T'.af (π q)⁻¹ (σ a)) ∈ V 0 ↔ ι a ∈ V 0 by rw [← map_inv, ie, ← hq, ← gal_mul, mul_inv_cancel, map_one, RingAut.one_apply, hW]) (d := π (S.c 0 (ofAdd 1)))
-    (fun a => show ι _ ∈ V 0 ↔ ι a ∈ V 0 by rw [ie, k0]) (by nth_rw 1 [ht]; rw [map_mul, map_mul, pn, map_inv]; group) (n0 j) hc
-  exact (T'.af (π q)⁻¹).injective (a.trans (b _).symm)
 end ProPGrothendieck.CurveTowers.A.P

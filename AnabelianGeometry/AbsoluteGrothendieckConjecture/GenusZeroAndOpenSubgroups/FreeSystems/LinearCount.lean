@@ -36,9 +36,6 @@ def basis_ev {X ι : Type} (H : Submodule (ZMod p) (X → ZMod p)) (a : ι → X
     H →ₗ[ZMod p] (ι → ZMod p) :=
   (LinearMap.funLeft (ZMod p) (ZMod p) a).domRestrict H
 
-theorem basis_ev_apply {X ι : Type} (H : Submodule (ZMod p) (X → ZMod p)) (a : ι → X) (l : H) (j : ι) :
-    basis_ev p H a l j = (l : X → ZMod p) (a j) := rfl
-
 theorem basis_ev_inj {X ι : Type} (H : Submodule (ZMod p) (X → ZMod p)) (a : ι → X)
     (h0 : ∀ l ∈ H, (∀ j, l (a j) = 0) → l = 0) : Function.Injective (basis_ev p H a) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']

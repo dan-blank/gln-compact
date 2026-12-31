@@ -50,13 +50,6 @@ def normFieldLevel (TD : CyclotomicTiltData p Cb) (m : ℕ) : Set Cb := closure 
 
 def tiltKerChiFixed : Set Cb := {x | isFixedBySubgroup p (cyclotomicCharKer p) x}
 
-def tiltTeichmullerFieldProps (_TD : CyclotomicTiltData p Cb) : Prop :=
-  (0 : Cb) ∈ tiltTeichmullerField p ∧ (1 : Cb) ∈ tiltTeichmullerField p ∧
-  (∀ x ∈ (tiltTeichmullerField p : Set Cb), ∀ y ∈ (tiltTeichmullerField p : Set Cb), x + y ∈ tiltTeichmullerField p ∧ x * y ∈ tiltTeichmullerField p ∧
-    -x ∈ tiltTeichmullerField p ∧ x⁻¹ ∈ tiltTeichmullerField p) ∧
-  (∀ x ∈ (tiltTeichmullerField p : Set Cb), x ≠ (0 : Cb) → ‖x‖ = 1) ∧
-  ∀ (σ : baseGaloisGroup p), ∀ x ∈ (tiltTeichmullerField p : Set Cb), σ • x = (x : Cb)
-
 def normFieldLevelProps (TD : CyclotomicTiltData p Cb) : Prop :=
   ∀ m : ℕ, 1 ≤ m →
     (0 : Cb) ∈ normFieldLevel p TD m ∧ (1 : Cb) ∈ normFieldLevel p TD m ∧

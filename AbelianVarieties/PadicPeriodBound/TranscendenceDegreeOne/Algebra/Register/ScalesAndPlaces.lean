@@ -59,8 +59,6 @@ theorem J_τ (i : ℕ) : IsSmallAgainst c.UU (fun j => (2 ^ c.J j) ^ i) c.τ := 
   exact le_trans (by exact_mod_cast h.le) p.2.2.2.2.1
 theorem J_τ' (i : ℕ) : IsSmallAgainst c.UU (c.J · ^ i) c.τ := (c.J_τ i).mono (.of_forall fun _ => Nat.pow_le_pow_left Nat.lt_two_pow_self.le _) (.of_forall fun _ => le_rfl)
 theorem D₁_top : Tendsto c.D₁ c.UU atTop := (IsSmallAgainst.pow c.τ_top c.C_pos).top
-theorem D₁_a₀ {i : ℕ} (h : i < 2 * c.C) : IsSmallAgainst c.UU (fun j => c.τ j ^ i * c.D₁ j) c.a₀ := by
-  simpa only [pow_add] using! IsSmallAgainst.pow c.τ_top (show i + c.C < 3 * c.C by omega)
 def LevelNaturalBound (j : ℕ) : ℕ := c.Q j / c.τ j ^ 3
 theorem littleO_mul_tau_cube {f : ℕ → ℕ} (h : IsSmallAgainst c.UU (fun j => f j * c.τ j ^ 3) c.Q) : IsSmallAgainst c.UU f c.LevelNaturalBound :=
   .div (by simpa only [add_mul, one_mul] using h.add (c.τ_Q 3)) (c.τ_pos.mono fun _ p => pow_pos p _)
@@ -98,7 +96,6 @@ theorem bd_eq (H : ℕ → ℕ) : ∀ᶠ j in c.UU, c.hb H j = (max (c.τ j ^ (2
 theorem isClosed_boundCone (H ι) : IsClosed (c.BoundedElements₂ H ι) := c.g.toGlobalLocalConeSystem.closed _ _
 theorem isCone_boundCone (H ι) : IsClosedUnderAddSmul (c.BoundedElements₂ H ι) := c.g.toGlobalLocalConeSystem.cn _ _ (c.heightBound_admissible H)
 variable {c} {w : Win c.F} {H H' X : ℕ → ℕ} {𝒰 : ℕ → Finset Nat.Primes}
-theorem D_pos : ∀ᶠ j in c.UU, 0 < c.LevelNaturalBound j := c.D_top.eventually_gt_atTop 0
 theorem D₁_pos : ∀ᶠ j in c.UU, 0 < c.D₁ j := c.D₁_top.eventually_gt_atTop 0
 theorem D_Q' : IsSmallAgainst c.UU c.LevelNaturalBound c.Q := by simpa using c.D_Q three_pos
 theorem WindowInRange.bd (h : c.WindowInRange w) : ∀ᶠ j in c.UU, (c.Q j ≤ (w j).p.1 ∧ (w j).p.1 ≤ 2 * c.Q j) ∧ True := (h.and c.prQ.choose_spec).mono fun _ a => ⟨a.2.1 _ a.1, trivial⟩

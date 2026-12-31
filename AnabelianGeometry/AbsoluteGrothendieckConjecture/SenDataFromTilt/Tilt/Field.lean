@@ -44,9 +44,6 @@ theorem untiltHom_zero : untiltHom p 0 = 0 := by
 theorem untiltHom_ne_zero {x : TiltIntegers p} (hx : x ≠ 0) : untiltHom p x ≠ 0 :=
   preTilt_coe_untilt_ne_zero hx
 
-theorem untiltHom_eq_zero {x : TiltIntegers p} : untiltHom p x = 0 ↔ x = 0 :=
-  ⟨fun h => by_contra fun hx => untiltHom_ne_zero hx h, fun h => by rw [h, untiltHom_zero]⟩
-
 theorem unitBallSubring_mk_eq_zero_iff_norm_le (w : unitBallSubring ℂ_[p]) :
     Ideal.Quotient.mk (span {(p : unitBallSubring ℂ_[p])}) w = 0 ↔ ‖(w : ℂ_[p])‖ ≤ ‖(p : ℂ_[p])‖ := by
   rw [Ideal.Quotient.eq_zero_iff_mem, ← pow_one (span {(p : unitBallSubring ℂ_[p])}),

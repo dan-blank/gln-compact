@@ -15,8 +15,6 @@ def seriesOfLengthGe (d : ℕ) : Submodule ℂ_[p] (W0 R 4 → ℂ_[p]) where
   zero_mem' := fun _ _ => rfl
   smul_mem' := fun c x hx w hw => by simp [show x w = 0 from hx w hw]
 
-theorem mem_seriesOfLengthGe {d : ℕ} {y : W0 R 4 → ℂ_[p]} : y ∈ seriesOfLengthGe p d ↔ Low p d y := Iff.rfl
-
 theorem gr_low_five {d : ℕ} (hd : 5 ≤ d) {y : W0 R 4 → ℂ_[p]} (hy : Low p d y) : y = 0 := by
   funext w; exact hy w (by have := w.2; omega)
 
@@ -25,9 +23,6 @@ def gr_E : Set (W0 R 4 → ℂ_[p]) := {z | ∃ e, IsLowWeightEigenvectorModLeng
 def eigenvectorProducts : ℕ → Set (W0 R 4 → ℂ_[p])
   | 0 => {truncOne}
   | n + 1 => Set.image2 truncMul (gr_E p Θ) (eigenvectorProducts n)
-
-theorem eigenvectorProducts_zero : eigenvectorProducts p Θ 0 = {truncOne} := rfl
-theorem eigenvectorProducts_succ (n : ℕ) : eigenvectorProducts p Θ (n + 1) = Set.image2 truncMul (gr_E p Θ) (eigenvectorProducts p Θ n) := rfl
 
 theorem low_of_mem_eigenvectorProducts (n : ℕ) : ∀ x ∈ eigenvectorProducts p Θ n, Low p n x := by
   induction n with

@@ -40,28 +40,6 @@ variable [CharZero C]
 theorem a_nil {x : Matrix n n C} (h : ∀ i, (x ^ (i + 1)).trace = 0) : IsNilpotent x :=
   isNilpotent_toLin'_iff x |>.1 (VirtuallySolubleAction.isNilpotent_of_trace_pow_succ_eq_zero fun i => by rw [← toLin'_pow, trace_toLin'_eq, h])
 variable {ρ a}
-theorem matrixCoeff_le_pow_of_trace_eq {ρ' : Γ →* Matrix k k C} {σ : Γ →* Matrix m m C} (t : ∀ e, (ρ' e).trace = (ρ e).trace) (s : span C (Set.range σ) = ⊤) (h : MatrixEntrySpan σ ≤ MatrixEntrySpan ρ ^ a) : MatrixEntrySpan σ ≤ MatrixEntrySpan ρ' ^ a := by
-  replace t e : (kp ρ' a e).trace = (kp ρ a e).trace := (Fintype.sum_pow _ a).symm.trans ((congrArg (· ^ a) (t e)).trans (Fintype.sum_pow _ a))
-  rw [← ce_kp_eq_ce_pow] at h ⊢
-  generalize kp ρ a = ρ, kp ρ' a = ρ' at t h
-  let A := MonoidAlgebra.lift C _ Γ ρ
-  let A' := MonoidAlgebra.lift C _ Γ ρ'
-  let B := MonoidAlgebra.lift C _ Γ σ
-  let φ : Dual C (MonoidAlgebra C Γ) →ₗ[C] Γ → C := .pi fun e => LinearMap.applyₗ (.single e 1)
-  have φ0 f g (o : φ f = φ g) : f = g := MonoidAlgebra.lhom_ext' fun e => LinearMap.ext_ring (congrFun o e)
-  have q {k : Type} [Fintype k] [DecidableEq k] (ρ : Γ →* Matrix k k C) : MatrixEntrySpan ρ = (span C (Set.range fun x : k × k => entryLinearMap C C x.1 x.2 ∘ₗ (MonoidAlgebra.lift C _ Γ ρ).toLinearMap)).map φ := by
-    rw [map_span, ← Set.range_comp]; exact congrArg (span C <| Set.range ·) (funext fun x => funext fun e => by simp [φ])
-  rw [q, q] at h ⊢
-  refine Submodule.map_mono (span_le.2 (Set.range_subset_iff.2 fun i => mem_span_of_iInf_ker_le_ker fun x o => congrFun₂ (?_ : B x = 0) i.1 i.2))
-  replace o : A' x = 0 := Matrix.ext fun i j => (mem_iInf _).1 o (i, j)
-  refine ext_iff_trace_mul_right.2 fun y => ?_
-  obtain ⟨y, rfl⟩ : y ∈ B.toLinearMap.range := (span_le (p := B.toLinearMap.range)).2 (Set.range_subset_iff.2 fun e => ⟨.single e 1, by simp [B]⟩) (s.ge trivial)
-  obtain ⟨N, z⟩ := a_nil (x := A (x * y)) fun i => by
-    have := LinearMap.congr_fun (φ0 (traceLinearMap _ C C ∘ₗ A'.toLinearMap) (traceLinearMap _ C C ∘ₗ A.toLinearMap) (funext fun e => by simp [φ, A, A', t])) ((x * y) ^ (i + 1))
-    simpa [o] using this.symm
-  rw [zero_mul, trace_zero]
-  refine (isNilpotent_trace_of_isNilpotent ⟨N, Matrix.ext fun i j => ?_⟩).eq_zero
-  simpa using (span_le (p := (LinearMap.applyₗ ((x * y) ^ N)).ker)).2 (Set.range_subset_iff.2 fun i => congrFun₂ ((map_pow A _ N).trans z) i.1 i.2) ((map_le_map_iff_of_injective φ0 ..).1 h (subset_span ⟨(i, j), rfl⟩))
 end
 section
 variable {C V : Type} [Field C] [AddCommGroup V] [Module C V]

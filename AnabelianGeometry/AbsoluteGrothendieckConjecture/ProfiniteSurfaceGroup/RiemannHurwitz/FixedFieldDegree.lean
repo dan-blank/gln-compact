@@ -41,8 +41,6 @@ def subgroupFixedFieldAction (hN : N0.Normal) : G →* RingAut (subgroupFixedFie
   map_one' := RingEquiv.ext fun z => Subtype.ext (by show af 1 z = z; rw [map_one]; rfl)
   map_mul' a b := RingEquiv.ext fun z => Subtype.ext (by show af (a * b) z = af a (af b z); rw [map_mul]; rfl)
 
-theorem coe_subgroupFixedFieldAction_apply (hN : N0.Normal) (f : G) (z : subgroupFixedField af hk N0) : ((subgroupFixedFieldAction hk hN f z : subgroupFixedField af hk N0) : KK) = af f z := rfl
-
 end
 
 end AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.RiemannHurwitz₂

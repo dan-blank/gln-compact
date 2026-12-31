@@ -62,13 +62,6 @@ def ProfiniteActionLemma1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (G X : Type) [G
   (∀ (x : G) (t : X), t ∉ Z → x • t = t → IsOfFinOrder (χ x)) →
   ¬ IsOfFinOrder (χ x₀) → IsMeasureOnAdaptedFunctions (fun x : N => (x.1 • ·)) Z m → (∀ k (φ : LocallyConstant X _) ψ, IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → IsScaledPullback ((χ x₀ : ℤ_[p]) ^ e) (x₀ • ·) φ ψ → m k φ = m k ψ) →
   ∀ k (φ : LocallyConstant X _), IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → m k φ = 0
-def CompactSpaceProfiniteGroupLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (G X : Type) [Group G] [TopologicalSpace G] [Pf G] [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] [MulAction G X] [ContinuousSMul G X] (χ : G →* ℤ_[p]ˣ)
-  (N : Subgroup G) (Z : Set X) (e : ℕ) (W : Type) (J : W → Subgroup G) (w₀ : W) (m : G → TestFunctionFunctional p X), ArithmeticCharacterCondition χ J → N.Normal → IsClosed (N : Set G) → N ≤ χ.ker → IsClosed Z → (∀ (x : G), ∀ t ∈ Z, x • t ∈ Z) →
-  (∀ (x : G) (t : X), t ∉ Z → x • t = t → IsOfFinOrder (χ x)) →
-  (∀ x, IsMeasureOnAdaptedFunctions (fun x : N => (x.1 • ·)) Z (m x)) → (∀ k (φ : LocallyConstant X _), IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → IsLocallyConstant fun x => m x k φ) →
-  (∀ x y k (φ : LocallyConstant X _) ψ, IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → IsScaledPullback ((χ x : ℤ_[p]) ^ e) (x • ·) φ ψ → m (x * y) k φ = m x k φ + m y k ψ) →
-  (∀ w, ∃ a, IsMeasureOnAdaptedFunctions (fun x : N => (x.1 • ·)) Z a ∧ ∀ x ∈ J w, ∀ k (φ : LocallyConstant X _) ψ, IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → IsScaledPullback ((χ x : ℤ_[p]) ^ e) (x • ·) φ ψ → m x k φ = a k φ - a k ψ) →
-  (∀ x ∈ J w₀, ∀ k (φ : LocallyConstant X _), IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → m x k φ = 0) → ∀ x k (φ : LocallyConstant X _), IsInvariantVanishingOn (fun x : N => (x.1 • ·)) Z φ → m x k φ = 0
 def ObstructionMeasureOnOrbits : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (F : Type) [Group F] [TopologicalSpace F] [Pf F] (S : ProPSurfaceGroup p g n F) (j : ℕ), 2 < 2 * g + n →
   ∃ μ : Subgroup F → (F → TestFunctionFunctional p (Fin (j + 1) → F)) → TestFunctionFunctional p (Fin (j + 1) → F), (∀ U : Subgroup F, IsOpen (U : Set F) → U.Normal →
     (∀ o, Zce o → IsCoboundaryOnCusps S o → IsMeasureOnAdaptedFunctions (fun x : F => (MulAut.conj x ∘ ·)) (SubgroupOrCuspTuples S U _) (μ U o)) ∧ ∀ k (φ : LocallyConstant _ (ZMod (p ^ k))), IsInvariantVanishingOn (fun x : F => (MulAut.conj x ∘ ·)) (SubgroupOrCuspTuples S U _) φ →
@@ -81,9 +74,4 @@ def ObstructionMeasureOnOrbits : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ
 def FixedClassVanishing : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (F : Type) [Group F] [TopologicalSpace F] [Pf F] (S : ProPSurfaceGroup p g n F) (j : ℕ) (G : Type) [Group G] [TopologicalSpace G] [Pf G]
   (χ : G →* ℤ_[p]ˣ) (ac : G →* MulAut F) (N : Subgroup G) (x : G) (o o' : F → TestFunctionFunctional p (Fin (j + 1) → F)), 2 < 2 * g + n → IsCompactMarkedAutGroup S χ ac N →
   ¬ IsOfFinOrder (χ x) → Zce o → IsScaledTransportOf (ac x) (χ x) o o' → IsMeasureCoboundary₂ (o - o') → IsMeasureCoboundary₂ o
-def MarkedAutomorphismMainLemma : Prop := ∀ (p : ℕ) [Fact p.Prime] (g n : ℕ) (F : Type) [Group F] [TopologicalSpace F] [Pf F] (S : ProPSurfaceGroup p g n F) (j : ℕ) (G W : Type) [Group G] [TopologicalSpace G] [Pf G]
-  (χ : G →* ℤ_[p]ˣ) (ac : G →* MulAut F) (N : Subgroup G) (J : W → Subgroup G) (w₀ : W) (o : G → F → TestFunctionFunctional p (Fin (j + 1) → F)), 2 < 2 * g + n → ArithmeticCharacterCondition χ J → IsCompactMarkedAutGroup S χ ac N →
-  (∀ w, N ≤ J w) → (∀ x, Zce (o x)) → (∀ f k φ, IsLocallyConstant fun x => o x f k φ) →
-  (∀ x y, IsScaledTransportOf (ac x) (χ x) (o y) (o (x * y) - o x)) → (∀ w, ∃ δ, Zce δ ∧ ∀ x ∈ J w, ∃ δ', IsScaledTransportOf (ac x) (χ x) δ δ' ∧ IsMeasureCoboundary₂ (o x - (δ - δ'))) →
-  (∀ x ∈ J w₀, IsMeasureCoboundary₂ (o x)) → ∀ x, IsMeasureCoboundary₂ (o x)
 end ProPGrothendieck.CuspidalExtension

@@ -75,34 +75,11 @@ theorem ho_ι_mem (f : GaussCompletion K d) : B.ι f ∈ B.S0.FF0 := by
   rw [B.S0.FF0_eq]
   exact h
 
-theorem gaussCompletion_embedding_mem_FF (f : GaussCompletion K d) : B.ι f ∈ B.S0.FF := coe_FF0_subset_FF B.S0 (ho_ι_mem B f)
-
 def ho_H0 : Subfield CC := B.ι.fieldRange
 
 theorem ho_H0_le : (ho_H0 B : Set CC) ⊆ B.S0.FF0 := by
   rintro z ⟨f, rfl⟩
   exact ho_ι_mem B f
-
-theorem ho_H0_eq (U : Subgroup (padicInertiaSubgroup p)) (hK : ∀ z : ℂ_[p], z ∈ fixSet U ↔ ∃ c : K, iK c = z) :
-    (ho_H0 B : Set CC) =
-      closure (Subfield.closure (B.io '' fixSet U ∪ Set.range B.S0.y) : Set CC) := by
-  set T := Subfield.closure (B.io '' fixSet U ∪ Set.range B.S0.y) with hT
-  apply subset_antisymm
-  · rintro z ⟨f, rfl⟩
-    exact ho_ι_closure B T (fun c => Subfield.subset_closure (Or.inl ⟨iK c, (hK _).2 ⟨c, rfl⟩, rfl⟩))
-      (fun i => Subfield.subset_closure (Or.inr ⟨i, rfl⟩)) f
-  · have hTle : T ≤ ho_H0 B := by
-      rw [hT, Subfield.closure_le]
-      rintro z (⟨w, hw, rfl⟩ | ⟨i, rfl⟩)
-      · obtain ⟨c, rfl⟩ := (hK w).1 hw
-        exact ⟨gaussCompletionConst K d c, B.ι_κ c⟩
-      · refine ⟨gaussCompletionVar K d (Fin.cast B.hg i), ?_⟩
-        rw [B.ι_θ]
-        simp
-    have hcl : IsClosed (ho_H0 B : Set CC) := by
-      rw [ho_H0, RingHom.coe_fieldRange]
-      exact (AddMonoidHomClass.isometry_of_norm _ B.ι_norm).isClosedEmbedding.isClosed_range
-    exact closure_minimal hTle hcl
 
 end AbsoluteGrothendieck.GaussFieldAbelConverse.ArithmeticForms₂
 

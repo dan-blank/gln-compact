@@ -27,8 +27,6 @@ def IsTrans (l : ℚ_[p]) (J : M2 ℚ_[p]) : Prop :=
 def Transport : Prop := ∀ (p : ℕ) [Fact p.Prime] (l : ℚ_[p]), 5 ≤ p → ‖l + 1‖ < 1 → Transcendental ℚ l →
   ∃ J, IsTrans l J ∧ J.det = 1 ∧ Two l (J * !![1, 0; 0, -1] * J.adjugate)
 def FrobDisc : Prop := ∀ (p : ℕ) [Fact p.Prime] (l : ℚ_[p]), p % 4 = 1 → ‖l + 1‖ < 1 → Transcendental ℚ l → FrobAt l
-def FrobAll : Prop := ∀ (p : ℕ) [Fact p.Prime] (l : ℚ_[p]), 5 ≤ p → ‖l‖ = 1 → ‖l - 1‖ = 1 → Transcendental ℚ l → FrobAt l
-
 def Head : Prop := Transport ∧ FrobDisc
 
 end MumfordTateTateForms.GP

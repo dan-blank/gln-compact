@@ -100,12 +100,5 @@ theorem exists_continuous_padic_hom_of_freeSystem {F : Type} [Group F] [Topologi
       (padicPowSubgroup_antitone p _ _ (le_max_right _ _))⟩)
     (eq_one_of_forall_mem_padicPowSubgroup p) (K_basis p) (fun k => ofAdd (v k))
 
-theorem continuous_padic_hom_ext_of_freeSystem {F : Type} [Group F] [TopologicalSpace F] {h : ℕ}
-    (x : Fin h → (⊤ : Subgroup F)) (hx : FreeSys p ⊤ h x) (l₁ l₂ : F →* Multiplicative ℤ_[p])
-    (h₁ : Continuous l₁) (h₂ : Continuous l₂) (he : ∀ k, l₁ (x k) = l₂ (x k)) : l₁ = l₂ := by
-  have : ∀ k, Finite (Multiplicative ℤ_[p] ⧸ padicPowSubgroup p k) := fun k => (K_quot p k).1
-  exact continuous_hom_ext_of_freeSystem p x hx (padicPowSubgroup p) (fun k => (K_quot p k).2) (isOpen_padicPowSubgroup p) (eq_one_of_forall_mem_padicPowSubgroup p)
-    l₁ l₂ h₁ h₂ he
-
 end
 end AbsoluteGrothendieck.OpenSubgroupsFreeSurfaceProP.PowerAutomorphism

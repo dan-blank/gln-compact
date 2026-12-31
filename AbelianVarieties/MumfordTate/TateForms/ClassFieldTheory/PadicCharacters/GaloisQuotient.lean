@@ -19,9 +19,6 @@ noncomputable def intermediateFixingSubgroup (F F₁ : IntermediateField ℚ ℂ
 noncomputable def algEquivOfFixingRingEquiv (σ : ℂ ≃+* ℂ) (h : ∀ z ∈ F, σ z = z) : ℂ ≃ₐ[F] ℂ :=
   AlgEquiv.ofRingEquiv (f := σ) (fun a => h a a.2)
 
-theorem algEquivOfFixingRingEquiv_apply (σ : ℂ ≃+* ℂ) (h : ∀ z ∈ F, σ z = z) (x : ℂ) :
-    algEquivOfFixingRingEquiv σ h x = σ x := rfl
-
 theorem exists_integral_fixed_imp_fixes_field (F₂ : IntermediateField ℚ ℂ) [FiniteDimensional ℚ F₂] :
     ∃ θ : ℂ, IsIntegral ℚ θ ∧ ∀ σ : ℂ ≃+* ℂ, σ θ = θ → ∀ z ∈ F₂, σ z = z := by
   obtain ⟨α, hα⟩ := Field.exists_primitive_element ℚ F₂
@@ -166,9 +163,6 @@ noncomputable instance algebra_of_intermediateField_le {F₁ L : IntermediateFie
 
 instance isScalarTower_of_intermediateField_le {F₁ L : IntermediateField ℚ ℂ} [Fact (F₁ ≤ L)] : IsScalarTower ℚ F₁ L :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
-
-theorem coe_algebraMap_of_intermediateField_le {F₁ L : IntermediateField ℚ ℂ} [Fact (F₁ ≤ L)] (z : F₁) :
-    ((algebraMap F₁ L z : L) : ℂ) = z := rfl
 
 section Gal
 

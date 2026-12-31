@@ -50,18 +50,6 @@ theorem hats [Fintype σ] [DecidableEq σ] {β : σ → ℕ} [∀ α, NeZero (β
   choose E₀ u₀ _ e using fun α => Vars.exists_res (hm α) (u.1 α) (Vars.indep_const (u.1 α).1)
   obtain ⟨E, a, b, c⟩ := joint u.2 hZ (V := fun α => JetTheory.rs m (iv (X α))) (fun α _ _ e => by simp only [JetTheory.rs, iv, e]) u₀
   exact ⟨E, a, b, fun α => (c α).trans (le_trans (le_of_eq (by simp [JetTheory.rs, iv])) (e α))⟩
-theorem digits [Fintype σ] [DecidableEq σ] {β m k : σ → ℕ} [∀ α, NeZero (β α)] [∀ α, NeZero (m α)] [∀ α, NeZero (k α)] {X : ∀ α, NameSampleSpace → ZMod (β α)}
-    {Z : NameSampleSpace → Δ} (hX : JetTheory.Unif fun ω α => X α ω) (hZ : Indep (fun ω α => X α ω) Z) (hk : ∀ α, β α / m α = k α) :
-    ∃ E : ∀ α, NameSampleSpace → ZMod (m α) × ZMod (k α), JetTheory.Unif (fun ω α => E α ω) ∧ Indep (fun ω α => E α ω) Z ∧
-      ∀ α, pr (fun ω => E α ω ≠ (((X α ω).val : ZMod _), (((X α ω).val / m α : ℕ) : ZMod _))) ≤ m α / β α := by
-  have u := unif_pi_iff.1 hX
-  choose E₀ K₀ u₀ _ e using fun α => Vars.exists_digits (hk α) (u.1 α) (Vars.indep_const (u.1 α).1)
-  obtain ⟨E, a, b, c⟩ := joint u.2 hZ (V := fun α ω => (((X α ω).val : ZMod (m α)), (((X α ω).val / m α : ℕ) : ZMod (k α))))
-    (fun α _ _ e => by simp only [e]) u₀
-  refine ⟨E, a, b, fun α => (c α).trans (le_trans (Vars.prob_mono₄ fun ω => mt fun h => ?_) (e α))⟩
-  have h : (X α ω).val = (E₀ α ω).val + m α * (K₀ α ω).val := by exact_mod_cast h
-  rw [h, Nat.add_mul_div_left _ _ (NeZero.pos _), Nat.div_eq_of_lt (ZMod.val_lt _)]
-  simp
 theorem shear_on [Fintype Γ] {E : NameSampleSpace → Γ} {Z : NameSampleSpace → Δ} {I : Finset Name} (hE : JetTheory.Unif E) (h : Indep E Z) (dE : DependsOn E (I : Set Name))
     (dZ : DependsOn Z (I : Set Name)) (e : Δ → Γ ≃ Γ) : ∃ g : Ren, Renaming g.1 I ∧ variableMap₂ g E = (fun ω => e (Z ω) (E ω)) ∧ variableMap₂ g Z = Z := by
   have s := h.shear hE e

@@ -19,10 +19,5 @@ def NodalExtensionExistsOfDatum : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicA
     ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
       (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (π : E →* Γ) (g : ℕ) (α β : Fin g → π.ker)
       (A : Grd π.ker S) (C : Cvs A.gr), IsClosedSurfaceGroupExtension₂ p π α β ∧ LeglessNodalConclusion p π g A.gr ∧ E1 A.gr = ⊤ ∧ Real A C ε δ
-def ClosedProfiniteNodalExists : Prop := p ≠ 2 → ∀ Γ : Subgroup (padicAbsGaloisGroup p), IsOpen (Γ : Set (padicAbsGaloisGroup p)) →
-    ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
-      (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (π : E →* Γ) (α β : Fin 2 → π.ker) (G : CuspidalGraphOfGroups π.ker 3 0),
-      IsClosedSurfaceExtensionInertiaOnH2 p π α β ∧ LeglessNodalConclusion p π 2 G ∧ Can p π (nl π.ker) G
-
 end
 end AbsoluteGrothendieck.ClosedProfiniteNodalTheorem

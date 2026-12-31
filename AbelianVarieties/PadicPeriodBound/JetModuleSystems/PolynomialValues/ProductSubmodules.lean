@@ -110,11 +110,6 @@ theorem bd_hom {ψ : μ → PolynomialModuleStructure V k ν} {Ψ : PolynomialMo
   by_cases u : q = q' <;> simp [h, mx, blockDiagonal_apply, u, eq_comm]
 theorem as_le {P : M.Sub (ι × ν × μ)} : P.map (mx k fun a => ((a.1, a.2.1), a.2.2)) ≤ Sub.pi fun q => P.map (oneKronecker ι (mx k fun a => (a, q))ᵀ) :=
   map_le_pi fun q => (congrArg (Sub.map · _) (by ext ⟨i, a⟩ ⟨i', a', q'⟩; by_cases u : i = i' <;> simp [mx, u, eq_comm])).le
-theorem gr_pi {S : μ → M.Sub σ} {d : μ → ℕ} : gradedTranslateSubmodule α (fun a => d a.2) (fun _ => 1) (Sub.pi S) ≤ Sub.pi S := iSup_le fun a => (α.one _ _).trans_le fun z hz => by
-  obtain ⟨y, hy, -, h⟩ := mem_gradedPiece_iff.1 hz
-  refine Sub.mem_pi.2 fun m => ?_
-  by_cases u : d m = d a.2 <;> simp only [h, u, if_true, if_false]
-  exacts [Sub.mem_pi.1 hy m, Submodule.zero_mem _]
 end Vl
 
 end JetModuleSystems

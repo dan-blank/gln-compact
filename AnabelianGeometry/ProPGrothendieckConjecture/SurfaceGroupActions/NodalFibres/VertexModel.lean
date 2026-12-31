@@ -43,20 +43,6 @@ theorem inertia_iff_smul_eq_of_fixes_constants {X : ClosedCurveField p} {V : X.V
 section
 variable {Y : ClosedProPSurfaceGroup p} (S : NodalCurveWithGroup p Y.Q Y.g)
 def vertexGroupMap (w : Fin (S.r + 1)) : S.X.PointwiseFixingSubgroup (S.M w) →* Y.Q := MonoidHom.mk' (fun s => S.π w s) fun a b => S.mul w _ a.2 _ b.2
-theorem mark_inertia_iff_mem_cyclic (b : Fin S.k × Bool) (r : S.X.PointwiseFixingSubgroup (S.M (S.vx b))) (q : Y.Q) :
-    (∃ s : S.X.PointwiseFixingSubgroup (S.M (S.vx b)), s.1 • r.1 • S.P b = r.1 • S.P b ∧ vertexGroupMap S _ s = q) ↔ q ∈ Cyc (vertexGroupMap S _ r * S.y b (.ofAdd 1) * (vertexGroupMap S _ r)⁻¹) := by
-  have i := (NodalCurveReduction.ine p Y.Q Y.g S b Y.pro).2
-  have yc := (S.marking₂ b).2.1
-  constructor
-  · rintro ⟨s, a, rfl⟩
-    obtain ⟨z, hz⟩ := (i (vertexGroupMap S _ (r⁻¹ * s * r))).1 ⟨_, (r⁻¹ * s * r).2, by simp [mul_smul, a], rfl⟩
-    have := MarkedGraphOfGroups.power_mem_aux (MarkedGraphOfGroups.padicPower_conj (vertexGroupMap S _ r) (p := p) (u := z.toAdd) ⟨S.y b, yc, rfl, hz⟩)
-    simpa [mul_assoc] using this
-  · intro h
-    obtain ⟨u, hu⟩ := MarkedGraphOfGroups.exists_padicPower_of_mem_cyc (sg_tp_generators Y).2.1 h
-    obtain rfl := MarkedGraphOfGroups.padicPower_unique hu (MarkedGraphOfGroups.padicPower_conj (vertexGroupMap S _ r) ⟨S.y b, yc, rfl, rfl⟩)
-    obtain ⟨s, m, a, e⟩ := (i _).2 ⟨.ofAdd u, rfl⟩
-    exact ⟨r * ⟨s, m⟩ * r⁻¹, by simp [mul_smul, a], by rw [map_mul, map_mul, map_inv, ← e]; rfl⟩
 theorem exists_pl_not_mk (w : Fin (S.r + 1)) : ∃ V, IsPlaceTrivialOnConstants ℚ_[p] V ∧ ¬ S.IsMarkedPlaceAtVertex w V := by
   obtain ⟨z, hz⟩ := S.fin.1.exists_notMem
   obtain ⟨V, a⟩ := PP_singleton_nonempty S.tr z
@@ -99,7 +85,4 @@ theorem isOpen_geometric_subgroup_iff [IsGalois M X.Ω] (N : Subgroup (ProPGroth
   · rintro ⟨T, f, h⟩
     exact N.isOpen_of_mem_nhds (g := 1) (Filter.mem_of_superset (((isOpen_setOf_fixes_of_finite f).preimage continuous_subtype_val).mem_nhds fun _ _ => rfl) h)
 end
-def V1 : Prop := SurfaceActionWeightCriterion.AA fun p _ _ Z A => ∀ S w, Z.IsVertexArithmeticGroupNearOne A S → ∃ (k : IntermediateField ℚ_[p] (Qb p)) (M : IntermediateField k S.X.Ω), FiniteDimensional ℚ_[p] k ∧ Cv M ∅ ∧
-  adjoin (Qb p) (M : Set S.X.Ω) = S.M w ∧ ∀ s ∈ S.X.PointwiseFixingSubgroup M, (∀ V, S.IsMarkedPlaceAtVertex w V → S.IsMarkedPlaceAtVertex w (s • V)) ∧ ∃ e ∈ A, Z.pr e = S.X.res s ∧ ∀ γ ∈ S.X.PointwiseFixingSubgroup (S.M w), S.π w (s * γ * s⁻¹) = Z.κ e (S.π w γ)
-theorem vertexCurve_V0 (h : V1) : V0 := fun p _ Y Z A l S w a => let ⟨k, M, b⟩ := h p Y Z A l S w a; ⟨k, inferInstance, inferInstance, M, b⟩
 end ProPGrothendieck.NodalFibres

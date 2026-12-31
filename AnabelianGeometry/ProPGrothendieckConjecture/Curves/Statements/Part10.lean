@@ -33,5 +33,4 @@ def RamificationAuxiliaryStatement : Prop := ForAllPolynomialConfigurations fun 
 def C2 : Prop := ForAllPolynomialConfigurations fun p _ K E ϖ Z b d μ β _ Ψ R m => ∀ c i M γ a t S₁ Ψ₁ R₁ a₁ t₁, ∀ β₀ ∈ K, m S₁ Ψ₁ R₁ → Bd p E b d c i 0 M μ γ → HasRootOfUnityLeadingTerms K ϖ c M γ a Ψ t → HasRootOfUnityLeadingTerms K ϖ c M γ a₁ Ψ₁ t₁ → ValuationAtLeast₂ (β / β₀ ^ p ^ i - 1) γ →
   ∀ w ∈ R, ∀ w' ∈ R, ∀ z ∈ R₁, ∀ z' ∈ R₁, K⟮z⟯ = K⟮w⟯ → w' ≠ w → z' ≠ z → HasValuationEq (t 1 * (w' - w) - t₁ 1 * (z' - z)) (μ / (p ^ b - 1)) → ∀ Y, Y ^ p - Y = a.eval w' - a.eval w - a₁.eval z' + a₁.eval z →
     ∃ σ ∈ Z, (∀ x ∈ R ∪ R₁, σ x = x) ∧ ‖σ Y - Y‖ = 1
-def ModelRootsLemma : Prop := (R1 → R2) ∧ (R1 → R2 → LoneTermRamifies → RamificationAuxiliaryStatement ∧ C2)
 end ProPGrothendieck.CurveTowers.R

@@ -21,12 +21,6 @@ theorem logDerivLimitTheoremOfKummerData_of (hUse : almostSurjectiveTraceAll) (h
       hAxF p CC S,
       kummerLogDerivApprox_thm p CC S⟩ hd
 
-theorem logDerivLimitTheoremOfKummerData_of_isom (hI : rootFieldAutIsometric) (hOO : axLemmaTowerLimitAll) : logDerivLimitTheoremOfKummerData :=
-  logDerivLimitTheoremOfKummerData_of
-    (fun p _ CC _ _ _ _ _ S ε r κ hK => Use_of_Isom hI p CC S ε r κ hK)
-    hOO
-    (fun p _ CC _ _ _ _ _ S => axLemmaBaseField_holds S)
-
 theorem logDerivLimitTheoremOfKummerData_thm : logDerivLimitTheoremOfKummerData :=
   logDerivLimitTheoremOfKummerData_of almostSurjectiveTraceAll_holds
     (fun p _ CC _ _ _ _ _ S ε r κ hK => axLemmaTowerLimit_of_isKummerData S ε r κ hK)

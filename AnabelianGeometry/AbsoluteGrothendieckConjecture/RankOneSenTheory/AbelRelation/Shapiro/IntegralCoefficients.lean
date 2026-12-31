@@ -1,5 +1,4 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.RankOneSenTheory.AbelRelation.Shapiro.FourierAnalysis
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TaylorSeries.LogDerivatives
 
 noncomputable section
 
@@ -10,11 +9,6 @@ open AbsoluteGrothendieck.HodgeTateRankTwoLattice.Gd AbsoluteGrothendieck.Polydi
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.MultivariableSenOperator.J AbsoluteGrothendieck.MultivariableSenOperator.WeightOneAssembly MvPowerSeries Filter Topology
 
 variable {p : ℕ} [Fact p.Prime]
-
-theorem torsionPointEvalRingHom_C {h n : ℕ} {z : Fin h → ℂ_[p]} (hz : isTorsionPointOfLevel p n z) (c : ℤ_[p]) :
-    torsionPointEvalRingHom z hz (C c) = (rankOneBaseCp p).ι c := by
-  show constantCoeff (taylorRingHom z (norm_lt_one_of_isTorsionPointOfLevel hz) (C c)) = _
-  rw [taylorRingHom_apply, log_T_C, constantCoeff_C]
 
 theorem range_closed : IsClosed (Set.range (rankOneBaseCp p).ι) :=
   ((AddMonoidHomClass.isometry_of_norm (rankOneBaseCp p).ι

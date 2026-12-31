@@ -1,5 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenGroupSplitting.OpenAction
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.Jets.EigenvectorStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.Jets.Defs
 
 namespace AbsoluteGrothendieck.SenSplittingMarkedGroup.O
 

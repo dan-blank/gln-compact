@@ -108,9 +108,6 @@ def Rel_Cut : Prop := ∀ (X : Ctx p) (V : Subgroup X.F), IsOpen (V : Set X.F) �
 
 def ExOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Ab_Cut p → Rel_Cut p → T0.ThickLeafModulesExist p
 def LocOf_Cut : Prop := Jet_Cut p → KoszulAnyGenusOfSemisimpleJets p → KoszulWeightMultiplicityOfSemisimpleJets p → Ab_Cut p → Rel_Cut p → EigenbasisWeightCount p
-def TwOf_Cut : Prop := SenMatrixExists₂ p → Fun_Cut p → Sec_Cut p → Rel_Cut p → TwistedConjugationAction p
 def ShOf_Cut : Prop := Fun_Cut p → Rel_Cut p → EigenbasisWeightCount p → ClassesStatement p → SeparatedSubgroupShrinking p
-def LocalBasisOfNoNegativeWeight : Prop := NoNegativeWeightWithLift p → ThickLeavesTheorem p
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule

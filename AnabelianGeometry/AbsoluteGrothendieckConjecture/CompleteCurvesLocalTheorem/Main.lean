@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.TowersAndPoints
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.Statement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalSurfaceGroups.SmoothCurveNoNode
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.SenOperator
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.PairSymmetries.StepExistence
@@ -52,23 +53,10 @@ theorem completeCurveLocalTheorem₂_HI : OldEtaComponentsGrowthBound p := Q.Poi
   (AbsoluteGrothendieck.L0.l0_parts p).towerOfLevels_hypotheses_hold.x2
 theorem completeCurveLocalTheorem₂_One : OneCuspConstantClasses.One_Cut p := OneCuspConstantClasses.oneCusp_of_constantClassHypotheses
   ⟨h.cl, h.cu, h.dict, h.uex, h.upper_classesOfPoint, h.gr, h.lg, completeCurveLocalTheorem₂_Form p, completeCurveLocalTheorem₂_Om h, completeCurveLocalTheorem₂_Org p, completeCurveLocalTheorem₂_Jets h⟩ (completeCurves_lagrangianKernel_holds p)
-theorem constantClassDimensionBound_holds₂ : ConstantClassDimensionBound p :=
-  OneCuspConstantClasses.constantClassDimensionBound_of_oneCusp h.ex h.cl h.one (completeCurveLocalTheorem₂_Pair h) (completeCurveLocalTheorem₂_TR h) (completeCurveLocalTheorem₂_TRK h) (completeCurveLocalTheorem₂_One h)
 theorem completeCurveLocalTheorem₂_NC : FamilyContainsLevel p :=
   OneCuspConstantClasses.familyContainsLevel_of_oneCusp h.ex h.cl h.one (completeCurveLocalTheorem₂_Pair h) (completeCurveLocalTheorem₂_TR h) (completeCurveLocalTheorem₂_TRK h) h.step (completeCurveLocalTheorem₂_One h)
 theorem completeCurveLocalTheorem₂_Inp : Q.ClassHypotheses₂ p :=
   { ex := h.ex, cl := h.cl, cu := h.cu, iso := h.iso, stepEx := completeCurveLocalTheorem₂_StepEx h, step := h.step, nc := completeCurveLocalTheorem₂_NC h
     tr := completeCurveLocalTheorem₂_TR h, pair := completeCurveLocalTheorem₂_Pair h, hi := completeCurveLocalTheorem₂_HI h, uex := h.uex, upper_classesOfPoint := h.upper_classesOfPoint, gr := h.gr, uu := h.uu
     dict := h.dict, kernelClassesInvariant₂ := h.kernelClassesInvariantGenusZero, b0 := senOperatorHypotheses_holds p }
-theorem towerExists_holds : CompleteCurveTowerExists p := fun X A hN => Q.surface_towerProperty (completeCurveLocalTheorem₂_Inp h) X A (uf_of_noStableProcyclicClass X hN) hN
-theorem classPointsExist_holds₃ : CompleteCurveClassPointsExist p := fun X A hN =>
-  E.TowerPointsAtClasses₂.pt_main h.ex h.cl
-    (fun X A M z hz hF => ⟨(Q.surface_algebraicFormsSpan (completeCurveLocalTheorem₂_Inp h) X A M z hz).1,
-      fun u hu => (Q.surface_algebraicFormsSpan (completeCurveLocalTheorem₂_Inp h) X A M z hz).2 u hu (Or.inl hF)⟩)
-    (fun X A T M z g B U io h1 h2 h3 h4 h5 h6 h7 => by
-      obtain ⟨x, q, a, b, c, -⟩ := Q.surface_hyperplanePointGivesClass (completeCurveLocalTheorem₂_Inp h) X A T M z g B U io h1 h2 h3 h4 h5 h6 h7
-      exact ⟨x, q, a, b, c⟩) X A (uf_of_noStableProcyclicClass X hN)
-theorem localTheoremCompleteCurves_holds : LocalTheoremCompleteCurvesFromWeights p := localTheoremCompleteCurves_of_towers_points p (towerExists_holds h) (classPointsExist_holds₃ h)
-theorem localTheoremEquivalence_holds₂ : ClosedTheoremAsEquivalence p := localTheoremEquivalence_of_localTheorem p (localTheoremCompleteCurves_holds h)
-
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂

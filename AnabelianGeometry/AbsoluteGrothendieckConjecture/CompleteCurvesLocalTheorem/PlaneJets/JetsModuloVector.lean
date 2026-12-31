@@ -23,8 +23,6 @@ def jetVanishingModulo (k : ℕ) (c : Fin R → IteratedPowerSeries K) : Submodu
 
 theorem mem_jetVanishingModulo_of_Deg {c u : Fin R → IteratedPowerSeries K} (h : ∀ r, Deg k (u r)) : u ∈ jetVanishingModulo k c := ⟨0, fun r => by simpa using h r⟩
 
-theorem self_mem_jetVanishingModulo (c : Fin R → IteratedPowerSeries K) : c ∈ jetVanishingModulo k c := ⟨1, fun r => by simpa using degreeVanishing_of_zero⟩
-
 theorem smul_mem_jetVanishingModulo_of_Deg {c : Fin R → IteratedPowerSeries K} {f : IteratedPowerSeries K} (h : Deg k f) (u : Fin R → IteratedPowerSeries K) : f • u ∈ jetVanishingModulo k c :=
   mem_jetVanishingModulo_of_Deg fun r => by rw [Pi.smul_apply, smul_eq_mul, mul_comm]; exact degreeVanishing_mul_of_right _ h
 

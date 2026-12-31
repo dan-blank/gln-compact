@@ -24,12 +24,6 @@ theorem logLinearForm_smul {h : ℕ} (b : ℂ_[p]) (x : Fin h → ℂ_[p]) :
 theorem logLinearForm_zero {h : ℕ} : logLinearForm p (0 : Fin h → ℂ_[p]) = 0 := by
   simp [logLinearForm]
 
-theorem logLinearForm_sub {h : ℕ} (x y : Fin h → ℂ_[p]) :
-    logLinearForm p (x - y) = logLinearForm p x - logLinearForm p y := by
-  have := logLinearForm_add (p := p) (x - y) y
-  rw [sub_add_cancel] at this
-  rw [this, add_sub_cancel_right]
-
 theorem logLinearForm_single {h : ℕ} (i : Fin h) :
     logLinearForm p (Pi.single i 1) = logOneAddXPadicComplex p i := by
   unfold logLinearForm

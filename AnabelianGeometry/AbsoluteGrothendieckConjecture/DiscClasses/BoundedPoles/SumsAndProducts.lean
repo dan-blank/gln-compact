@@ -24,14 +24,9 @@ theorem one_mem_holomorphic (hR : Rg β r) : (1 : PS m CC) ∈ HolomorphicFuncti
 theorem add_memLocalization (hR : Rg β r) (hx : MemLocalizationAwayS β r x) (hy : MemLocalizationAwayS β r y) : MemLocalizationAwayS β r (x + y) := by
   obtain ⟨K, hx⟩ := hx; obtain ⟨K', hy⟩ := hy
   exact ⟨_, NLe_add (additiveBoundedGenericRadii_radius_nonneg hR) hx hy⟩
-theorem sub_memLocalization (hR : Rg β r) (hx : MemLocalizationAwayS β r x) (hy : MemLocalizationAwayS β r y) : MemLocalizationAwayS β r (x - y) := by
-  rw [sub_eq_add_neg]; exact add_memLocalization hR hx (memLocalization_neg hy)
 theorem mul_memLocalization (hR : Rg β r) (hx : MemLocalizationAwayS β r x) (hy : MemLocalizationAwayS β r y) : MemLocalizationAwayS β r (x * y) := by
   obtain ⟨K, hx⟩ := hx; obtain ⟨K', hy⟩ := hy
   exact ⟨_, NLe_mul (additiveBoundedGenericRadii_radius_nonneg hR) hR.add hx hy⟩
-theorem sum_memLocalization {ι : Type} (hR : Rg β r) (s : Finset ι) (F : ι → LeafSeriesFractionField m CC) (hF : ∀ k ∈ s, MemLocalizationAwayS β r (F k)) :
-    MemLocalizationAwayS β r (∑ k ∈ s, F k) :=
-  Finset.sum_induction F (MemLocalizationAwayS β r) (fun _ _ => add_memLocalization hR) memLocalization_zero hF
 theorem localizedNormLe_s_zpow (hR : Rg β r) (k : ℤ) : NLe β r (sK m CC ^ k) (r 0 ^ k) := by
   have h1 : HLe β r (1 : PS m CC) 1 := by simpa using HLe_C (r := r) (additiveBoundedGenericRadii_form_zero hR) (1 : CC)
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg k
@@ -67,45 +62,26 @@ theorem memPowerMulHolomorphic_of_le (hR : Rg β r) (hx : MemPowerMulHolomorphic
 
 theorem memLocalizedIdealPower_add (hR : Rg β r) (hx : MemLocalizedIdealPower β r x i) (hy : MemLocalizedIdealPower β r y i) : MemLocalizedIdealPower β r (x + y) i :=
   ⟨add_memLocalization hR hx.1 hy.1, fun a => ord_add_of_ord (hx.2 a) (hy.2 a)⟩
-theorem memLocalizedIdealPower_sub (hR : Rg β r) (hx : MemLocalizedIdealPower β r x i) (hy : MemLocalizedIdealPower β r y i) : MemLocalizedIdealPower β r (x - y) i :=
-  ⟨sub_memLocalization hR hx.1 hy.1, fun a => ord_sub_of_ord (hx.2 a) (hy.2 a)⟩
 theorem memLocalizedIdealPower_mul_left (hR : Rg β r) (hx : MemLocalizationAwayS β r x) (hy : MemLocalizedIdealPower β r y i) : MemLocalizedIdealPower β r (x * y) i := by
   refine ⟨mul_memLocalization hR hx hy.1, fun a => ?_⟩
   obtain ⟨b, hb⟩ := exists_order_of_memLocalization hx
   simpa using ord_mul_add (hb i) (hy.2 (a - b))
-theorem memLocalizedIdealPower_sum {ι : Type} (hR : Rg β r) (s : Finset ι) (F : ι → LeafSeriesFractionField m CC) (hF : ∀ k ∈ s, MemLocalizedIdealPower β r (F k) i) :
-    MemLocalizedIdealPower β r (∑ k ∈ s, F k) i :=
-  Finset.sum_induction F (fun z => MemLocalizedIdealPower β r z i) (fun _ _ => memLocalizedIdealPower_add hR) memLocalizedIdealPower_zero hF
-
-theorem GO_imp_memLocalization (hR : Rg β r) (hx : MemPowerMulHolomorphicModIdeal β r x a i) : MemLocalizationAwayS β r x := by
-  obtain ⟨z, hz, hx⟩ := hx
-  simpa using add_memLocalization hR (HO_imp_memLocalization hR hx) hz.1
 theorem memPowerMulHolomorphicModIdeal_add (hR : Rg β r) (hx : MemPowerMulHolomorphicModIdeal β r x a i) (hy : MemPowerMulHolomorphicModIdeal β r y a i) : MemPowerMulHolomorphicModIdeal β r (x + y) a i := by
   obtain ⟨z, hz, hx⟩ := hx; obtain ⟨z', hz', hy⟩ := hy
   exact ⟨z + z', memLocalizedIdealPower_add hR hz hz', by have := memPowerMulHolomorphic_add hR hx hy; rwa [← add_sub_add_comm] at this⟩
-theorem memPowerMulHolomorphicModIdeal_sub (hR : Rg β r) (hx : MemPowerMulHolomorphicModIdeal β r x a i) (hy : MemPowerMulHolomorphicModIdeal β r y a i) : MemPowerMulHolomorphicModIdeal β r (x - y) a i := by
-  rw [sub_eq_add_neg]; exact memPowerMulHolomorphicModIdeal_add hR hx (memPowerMulHolomorphicModIdeal_neg hy)
 theorem memPowerMulHolomorphicModIdeal_sum {ι : Type} (hR : Rg β r) (s : Finset ι) (F : ι → LeafSeriesFractionField m CC) (hF : ∀ k ∈ s, MemPowerMulHolomorphicModIdeal β r (F k) a i) :
     MemPowerMulHolomorphicModIdeal β r (∑ k ∈ s, F k) a i :=
   Finset.sum_induction F (fun z => MemPowerMulHolomorphicModIdeal β r z a i) (fun _ _ => memPowerMulHolomorphicModIdeal_add hR) (memPowerMulHolomorphicModIdeal_of_memPowerMulHolomorphic memPowerMulHolomorphic_zero i) hF
-theorem memPowerMulHolomorphicModIdeal_of_order_le (hR : Rg β r) (hx : MemPowerMulHolomorphicModIdeal β r x a i) (hb : b ≤ a) : MemPowerMulHolomorphicModIdeal β r x b i :=
-  hx.imp fun _ hz => ⟨hz.1, memPowerMulHolomorphic_of_le hR hz.2 hb⟩
 theorem memPowerMulHolomorphicModIdeal_mul_left (hR : Rg β r) (hx : MemPowerMulHolomorphic β r x a) (hy : MemPowerMulHolomorphicModIdeal β r y b i) : MemPowerMulHolomorphicModIdeal β r (x * y) (a + b) i := by
   obtain ⟨z, hz, hy⟩ := hy
   exact ⟨x * z, memLocalizedIdealPower_mul_left hR (HO_imp_memLocalization hR hx) hz, by rw [← mul_sub]; exact memPowerMulHolomorphic_mul hR hx hy⟩
 
-theorem memLocalization_of_NLeT (hR : Rg β r) (hx : NormLeModIdealPower β r i x K) : MemLocalizationAwayS β r x := by
-  obtain ⟨z, hz, hx⟩ := hx
-  simpa using add_memLocalization hR ⟨_, hx⟩ hz.1
 theorem NLeT_add (hR : Rg β r) (hx : NormLeModIdealPower β r i x K) (hy : NormLeModIdealPower β r i y K) : NormLeModIdealPower β r i (x + y) K := by
   obtain ⟨z, hz, hx⟩ := hx; obtain ⟨z', hz', hy⟩ := hy
   exact ⟨z + z', memLocalizedIdealPower_add hR hz hz', by
     have := NLe_add (additiveBoundedGenericRadii_radius_nonneg hR) hx hy; rwa [← add_sub_add_comm, max_self] at this⟩
 theorem NLeT_sub (hR : Rg β r) (hx : NormLeModIdealPower β r i x K) (hy : NormLeModIdealPower β r i y K) : NormLeModIdealPower β r i (x - y) K := by
   rw [sub_eq_add_neg]; exact NLeT_add hR hx (NLeT_neg hy)
-theorem NLeT_sum {ι : Type} (hR : Rg β r) (s : Finset ι) (F : ι → LeafSeriesFractionField m CC)
-    (hF : ∀ k ∈ s, NormLeModIdealPower β r i (F k) K) : NormLeModIdealPower β r i (∑ k ∈ s, F k) K :=
-  Finset.sum_induction F (fun z => NormLeModIdealPower β r i z K) (fun _ _ => NLeT_add hR) (normLeModIdeal_of_memLocalizedIdealPower memLocalizedIdealPower_zero K) hF
 theorem NLeT_mul (hR : Rg β r) (hx : NLe β r x K) (hy : NormLeModIdealPower β r i y K') : NormLeModIdealPower β r i (x * y) (K * K') := by
   obtain ⟨z, hz, hy⟩ := hy
   exact ⟨x * z, memLocalizedIdealPower_mul_left hR ⟨_, hx⟩ hz, by rw [← mul_sub]; exact NLe_mul (additiveBoundedGenericRadii_radius_nonneg hR) hR.add hx hy⟩

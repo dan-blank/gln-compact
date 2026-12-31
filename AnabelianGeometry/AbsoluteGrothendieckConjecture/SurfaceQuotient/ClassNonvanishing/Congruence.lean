@@ -16,12 +16,6 @@ theorem cl_conj_mem {R : Subgroup G} (hR : R.Normal) {r : G} (hr : r ∈ R) (g :
     g⁻¹ * r * g ∈ R := by
   simpa using hR.conj_mem r hr g⁻¹
 
-theorem cl_cor_congr {R A C : Subgroup G} (hR : R.Normal) {β β' : G → M}
-    (h : ∀ r ∈ R, β r = β' r) {r : G} (hr : r ∈ R) : cor A C β r = cor A C β' r := by
-  unfold cor
-  congr 1
-  funext q
-  exact h _ (cl_conj_mem hR hr _)
 end
 
 theorem cl_one_congr (p : ℕ) [Fact p.Prime] {Φ : Type} [Group Φ] [TopologicalSpace Φ]

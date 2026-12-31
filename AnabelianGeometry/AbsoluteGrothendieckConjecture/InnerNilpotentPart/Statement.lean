@@ -35,13 +35,5 @@ def O3 {B : ClosedSurfaceGroupGalois.L0.Base p} (c : ClosedSurfaceGroupGalois.L0
         (ClosedNormalSubgroupData.N : Subgroup c.F) ≤ V' → ∀ φ ∈ HomsKillingCusps p V, pv p (l V') (fun v : V' => φ ⟨v, h v.2⟩) = pv p (l V) φ
 def DepthThreeInnerOfUniform : Prop := ∀ (B : ClosedSurfaceGroupGalois.L0.Base p) (c : ClosedSurfaceGroupGalois.L0.Cap p B) (T : Module.End ℂ_[p] (c.F → ℂ_[p])),
     UniformSymmetricWeights p B → IsSen p (ac p c.ρ) T → O3 p c T
-def DepthThreeInnerOfInertiaCondition : Prop := ∀ (B : ClosedSurfaceGroupGalois.L0.Base p) (c : ClosedSurfaceGroupGalois.L0.Cap p B) (T : Module.End ℂ_[p] (c.F → ℂ_[p])),
-    NoStableMaximalProcyclicClass p B.ρ → IsSen p (ac p c.ρ) T → O3 p c T
-def ClosedGroupPolynomialsFinite : Prop := ∀ (B : ClosedSurfaceGroupGalois.L0.Base p) (V : Subgroup B.F), IsOpen (V : Set B.F) → ∀ j : ℕ,
-    ∀ f ∈ Pol p V j, f ∈ Fn p (ac p B.ρ)
-def DepthThreeInnerClosedGroup : Prop := ∀ (B : ClosedSurfaceGroupGalois.L0.Base p) (T : Module.End ℂ_[p] (B.F → ℂ_[p])), UniformSymmetricWeights p B → IsSen p (ac p B.ρ) T →
-    ∀ V : Subgroup B.F, V.Normal → IsOpen (V : Set B.F) → ∃ l : B.F →₀ ℂ_[p], (∀ y ∈ l.support, y ∈ V) ∧
-      (∀ κ ∈ SenOperatorTraceBound.HomsOfWeight₂ p B.ρ V 1, ∀ κ' : B.F → ℂ_[p], (∀ v : V, κ' v = κ v) → pv p l κ' = 0) ∧
-      ∀ f ∈ Pol p V 3, ∀ w ∈ V, PP (T - adjointDualOperator p l) 3 f w = 0
 end
 end AbsoluteGrothendieck.InnerNilpotentPart

@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.InertiaAction.Statements.Irreducibility
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.InertiaAction.Statements.OpenSubgroupRepresentation
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.InertiaAction.Statements.CharactersOfOrderP
 
 noncomputable section
 namespace ProPGrothendieck.IR.LogKillsPowerClasses
@@ -20,7 +21,4 @@ structure LayerPushforwardData (p : ℕ) [Fact p.Prime] (V W N J : Type) [Group 
 def LayerPushforwardData.IsGeneralCharacter {p : ℕ} [Fact p.Prime] {V W N J : Type} [Group V] [TopologicalSpace V] [Group W] [TopologicalSpace W] [Group N] [Fintype J] (Z : LayerPushforwardData p V W N J) (ψ : W →* ℂ_[p]) : Prop :=
   Continuous ψ ∧ ψ ≠ 1 ∧ 2 ≤ Module.finrank ℂ_[p] (TwistedFirstCohomology ψ) ∧ (∀ S, TwistedCoboundaries ψ ≤ S → S ≤ ContinuousTwistedCocycles ψ → (∀ k ∈ (Z.b ·) '' (Z.M : Set N), ∀ c ∈ S, c ∘ k ∈ S) → S = TwistedCoboundaries ψ ∨ S = ContinuousTwistedCocycles ψ) ∧
     ∀ j, (ψ (Z.φ (Z.y j)) = 1 → Z.φ (Z.y j) = 1) ∧ ∀ i, Z.φ (Z.y i) = 1 → Z.φ (Z.y j) = 1 → ψ ∘ Z.γ i = ψ ∘ Z.γ j → i = j
-def IC : Prop := ForallFreeLayer fun p _ _ _ _ G O _ x χ => ∀ (W N J : Type) [Group W] [TopologicalSpace W] [IsTopologicalGroup W] [Group N] [Fintype J] (Z : LayerPushforwardData p O W N J) ψ ψ', (∀ u, ⇑(Z.a u) ∈ HomologyTrivialStabilizer₂ p G O) → ψ * ψ' = 1 →
-  Z.IsGeneralCharacter ψ → Z.IsGeneralCharacter ψ' → (∃ m ∈ ContinuousTwistedCocycles (ψ.comp Z.φ), ∃ v, Z.φ v = 1 ∧ m v ≠ 0) → FreeGramDetNeZero G x χ
-def OfI : Prop := (FX → FreeFoxMatrixStatement → FreeFoxMatrixProducts → F3 → DualModulesReduction → IC) ∧ (UV → FX → FreeFoxMatrixProducts → FreeIrreducibleIffGram → TA → LayerFreeFaithfulOnHomology → U0 → ClassWithResidueExists → IC → I1)
 end ProPGrothendieck.IR.LogKillsPowerClasses

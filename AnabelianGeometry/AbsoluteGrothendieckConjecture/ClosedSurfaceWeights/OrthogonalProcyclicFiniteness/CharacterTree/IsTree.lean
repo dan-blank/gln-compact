@@ -40,9 +40,6 @@ def vertexEval (y y' : Fin k → ZMod p) (a : affineFunctionSpace p c) : locally
   isLocallyConstant :=
     (IsLocallyConstant.iff_continuous _).2 ((continuous_apply a).comp continuous_subtype_val)
 
-theorem tr_ev_apply (y y' : Fin k → ZMod p) (a : affineFunctionSpace p c) (v : characterVertex p hd hμ y y') :
-    vertexEval p hd hμ y y' a v = v.1 a := rfl
-
 end
 
 theorem charactersFormTree_holds : charactersFormTree p := by

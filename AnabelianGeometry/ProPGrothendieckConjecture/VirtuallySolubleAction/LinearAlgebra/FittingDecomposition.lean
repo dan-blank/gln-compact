@@ -60,5 +60,4 @@ theorem w2_holds : W2 := by
     have := add_mem (pw (st c) m _ (v3 c)) h
     rw [← map_add, sub_add_cancel, Module.End.pow_apply] at this
     exact ⟨m, (k c _).1 this⟩
-theorem w2_of : W2 := w2_holds
 end ProPGrothendieck.VirtuallySolubleAction

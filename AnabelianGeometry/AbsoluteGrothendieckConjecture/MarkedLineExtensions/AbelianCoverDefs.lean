@@ -116,32 +116,7 @@ structure Cov : Prop where
   cuspCondition₂ : ∀ (b : Fin n') (u : Uab pr M), (u : E) = tb b * x (cb b) ^ (M : ℕ) * (tb b)⁻¹ → q u = y1 b
   existsUniqueIndex : ∀ (c : Fin (m + 3)), ∀ f ∈ pr.ker, ∃! b : Fin n', cb b = c ∧
     ∃ u ∈ Uab pr M, ∃ z ∈ ClosedCyclicSubgroup₂ (x c), f = u * tb b * z
-def CoverQuotientKernel : Subgroup E := q.ker.map (Uab pr M).subtype
-def Kap (κ : Gam pr p ι →* MulAut F1) : Prop := ∀ (g : Gam pr p ι) (u u' : Uab pr M),
-  (u' : E) = (g : E × padicAbsGaloisGroup p).1 * u * (g : E × padicAbsGaloisGroup p).1⁻¹ → q u' = κ g (q u)
-def CharactersOccurInWeightOne : Prop := ∀ l : E → ZMod M, Tri pr x M l → ∃ w : F1 → ℂ_[p], w ≠ 0 ∧ Continuous w ∧
-  (∀ v v' : F1, w (v * v') = w v + w v') ∧
-  (∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ ∀ τ : G1, (τ : padicAbsGaloisGroup p) ∈ U → ∀ v : F1,
-    w (ρ1 τ v) = chi p τ * (τ : padicAbsGaloisGroup p) • w v) ∧
-  (∀ b : Fin n', w (y1 b) = 0) ∧ ∀ f ∈ pr.ker, ∀ u u' : Uab pr M, (u' : E) = f * u * f⁻¹ →
-    w (q u') = algebraMap (Qb p) ℂ_[p] (ι (ε M)) ^ (l f).val * w (q u)
 end Gl
-
-section Top
-variable {k : Type} [Field k] [NumberField k] {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  (pr : E →* AbsGaloisGroup₂ k) (ε : ℕ+ → Kb k) {m : ℕ} (x : Fin (m + 3) → E)
-def IsLocalAbelianCoverAtPlace (v : HeightOneSpectrum (𝓞 k)) (p : ℕ) [Fact p.Prime] [Algebra k ℚ_[p]] : Prop :=
-  p ≠ 2 ∧ Imm v ℚ_[p] Padic.mulValuation ∧ Ideal.absNorm v.asIdeal = p ∧
-  ∃ (M : ℕ+) (ι : Kb k →+* Qb p) (F1 : Type) (_ : Group F1) (_ : TopologicalSpace F1) (_ : IsTopologicalGroup F1)
-    (_ : CompactSpace F1) (_ : T2Space F1) (_ : TotallyDisconnectedSpace F1) (q : Uab pr M →* F1)
-    (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (ρ1 : G1 →* MulAut F1) (ρ : H0 →* MulAut F1)
-    (s : G1 →* E) (g n' : ℕ) (α β : Fin g → F1) (y1 : Fin n' → F1) (cb : Fin n' → Fin (m + 3)) (tb : Fin n' → E)
-    (c0 : Fin n'), (M : ℕ) + 1 = p ∧
-    (∀ c : k, ι (algebraMap k (Kb k) c) = algebraMap ℚ_[p] (Qb p) (algebraMap k ℚ_[p] c)) ∧
-    Cov pr x p ι M q ρ1 s y1 cb tb ∧ 2 * g + n' ≤ (Uab pr M).relIndex pr.ker * (m + 1) + 2 ∧
-    MarkedGaloisHypotheses p H0 F1 ρ α β y1 ∧ OnlyWeightsZeroOne p ρ ∧ Ext p ρ1 ρ y1 ∧ HasHodgeTateHomology ρ1 ∧ AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p ρ (y1 c0) ∧ NoStableNoncuspidalProcyclic p ρ1 y1 ∧
-    CharactersOccurInWeightOne pr ε x p ι M q ρ1 y1
-end Top
 
 end
 end AbsoluteGrothendieck.LocalLinesDensityOne

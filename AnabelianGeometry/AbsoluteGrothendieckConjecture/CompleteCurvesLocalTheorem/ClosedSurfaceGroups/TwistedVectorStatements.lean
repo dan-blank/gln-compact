@@ -22,12 +22,6 @@ def SurfaceWeightOneVector : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)
         ∀ (l : F → ℤ_[p]) (φ : ContinuousPadicComplexHoms p V'), DeterminantFactorization.AbH p ρ V l → (∀ u : V', (φ : V' → ℂ_[p]) u = padicIntToComplexPadic p (l u)) →
           ‖Y φ‖ ≤ (p : ℝ) ^ (2 * (k : ℝ) + c) * C / (V'.relIndex S : ℝ)
 
-def ConstantTracePrimitivesFree : Prop := 3 ≤ p → ∀ (d e R : ℕ) act c up U T, Bare p d e R act c up U T → ∀ w : ℂ_[p],
-    (∀ ζ : Fin (d + 1 + e) → ℂ_[p], IsPrimePowerTorsionPoint p ζ → evZ p ζ T.trace = w) →
-    ∀ (G : GaussField₂ p (d + 1)) (β : (Fin (d + 1 + e) → ℤ_[p]) → G.CC), β = beta p G.io G.θ c →
-    ∃ gg : Fin (d + 1) → PowerSeries G.CC, PointsSpecialisationsForms.IsEulerPrimitiveFamily G (onS G.io β T.trace) gg ∧ ∀ k, Hol β (gg k) ∧
-      ∀ ψ : AddChar (Fin (d + 1 + e) → ℤ_[p]) G.CC, Tors β ψ → val β ψ (gg k) = 0
-
 def TwV {d e R q : ℕ} (act : OpenInertiaAction p (d + 1 + e)) (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
     (U : padicInertiaSubgroup p → Matrix (Fin R) (Fin R) (padicIntMvPowerSeries p (d + 1 + e))) (H : Subgroup (padicInertiaSubgroup p))
     (W : Fin q → Fin R → padicIntMvPowerSeries p (d + 1 + e)) (a : Fin q → Fin (d + 1) → ℂ_[p]) : Prop :=
@@ -42,31 +36,6 @@ def Inv2 {S : Type} [CommRing S] {R m q : ℕ} (E : Matrix (Fin R) (Fin m) S) (W
     (La : Matrix (Fin m) (Fin R) S) (La' : Matrix (Fin q) (Fin R) S) (g : S) : Prop :=
   g ≠ 0 ∧ La * E = g • (1 : Matrix (Fin m) (Fin m) S) ∧ La * W = 0 ∧ La' * E = 0 ∧
     La' * W = g • (1 : Matrix (Fin q) (Fin q) S)
-def IsFlatModTwistedVectors {d e R m q : ℕ} (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
-    (T : Matrix (Fin R) (Fin R) (padicComplexPowerSeries p (d + 1 + e))) (t : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e))
-    (u : Fin e → padicComplexPowerSeries p (d + 1 + e)) (E : Matrix (Fin R) (Fin m) (padicIntMvPowerSeries p (d + 1 + e)))
-    (W : Matrix (Fin R) (Fin q) (padicIntMvPowerSeries p (d + 1 + e))) (La : Matrix (Fin m) (Fin R) (padicIntMvPowerSeries p (d + 1 + e)))
-    (La' : Matrix (Fin q) (Fin R) (padicIntMvPowerSeries p (d + 1 + e))) (g : padicIntMvPowerSeries p (d + 1 + e))
-    (C : Fin (d + 1) → Matrix (Fin m) (Fin m) (padicComplexPowerSeries p (d + 1 + e)))
-    (C' : Fin e → Matrix (Fin m) (Fin m) (padicComplexPowerSeries p (d + 1 + e))) : Prop :=
-  0 < m ∧ Inv2 E W La La' g ∧ (∀ j r r', Bd p (C j r r')) ∧
-  (∀ ΘE, ΘE = (E.map (iA p)).map (senDerivation₂ p d e c t) + T * E.map (iA p) →
-    La.map (iA p) * ΘE = ∑ j, t j • C j + ∑ l, u l • C' l ∧
-    iA p g • ΘE = E.map (iA p) * (La.map (iA p) * ΘE) + W.map (iA p) * (La'.map (iA p) * ΘE)) ∧
-  ∀ j k, iA p g • (C j).map (auxiliaryDerivationDatum p (c k)) - auxiliaryDerivationDatum p (c k) (iA p g) • C j -
-    (iA p g • (C k).map (auxiliaryDerivationDatum p (c j)) - auxiliaryDerivationDatum p (c j) (iA p g) • C k) + (C k * C j - C j * C k) = 0
-
-def FlatnessModTwistedVectors : Prop := 3 ≤ p → ∀ (d e R : ℕ) act c up U T, Bare p d e R act c up U T →
-    ∀ (H : Subgroup (padicInertiaSubgroup p)) (δ : Fin R → Fin (d + 1 + e) → ℤ_[p]) (q : ℕ)
-      (W : Fin q → Fin R → padicIntMvPowerSeries p (d + 1 + e)) (a : Fin q → Fin (d + 1) → ℂ_[p]), IsOpen (H : Set (padicInertiaSubgroup p)) →
-    (∀ σ ∈ H, ∀ m, dZ p δ (auxiliaryActionDatum p act U σ m) = openActionSubst p act σ (dZ p δ m)) → TwV p act c U H W a →
-    (∀ i, dZ p δ (W i) = 0) → ∀ m0 : Fin R → padicIntMvPowerSeries p (d + 1 + e),
-    LinearIndependent (padicIntMvPowerSeries p (d + 1 + e)) (Fin.cons m0 W : Fin (q + 1) → Fin R → padicIntMvPowerSeries p (d + 1 + e)) →
-    dZ p δ m0 = 0 → IsWeightZeroModTwistedValues p T W m0 → ∀ t u, isLogHodgeTateDecomposition p d e c up t u →
-    ∃ (m : ℕ) (E : Matrix (Fin R) (Fin m) (padicIntMvPowerSeries p (d + 1 + e))) (La : Matrix (Fin m) (Fin R) _)
-      (La' : Matrix (Fin q) (Fin R) _) (g : _) (C : _) (C' : _),
-      (∀ j, dZ p δ (fun r => E r j) = 0) ∧ IsFlatModTwistedVectors p c T t u E (Matrix.of W).transpose La La' g C C'
-
 def IsSubconnectionModEigensections {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h R m q : ℕ} (β : (Fin h → ℤ_[p]) → CC)
     (T : Matrix (Fin R) (Fin R) (PowerSeries CC)) (E : Matrix (Fin R) (Fin m) (PowerSeries CC))
     (W : Matrix (Fin R) (Fin q) (PowerSeries CC)) (La : Matrix (Fin m) (Fin R) (PowerSeries CC))
@@ -105,21 +74,6 @@ def MinorLogDerivIndependent : Prop := ∀ (g0 h R m q : ℕ) (G : GaussField₂
           val β ψ g ≠ 0 → ∃ a : G.CC, a ≠ 0 ∧ a ^ p ^ n ∈ L ∧
             (∀ (σ : isometricAutFixing L) b, σ.1 x = x + β b → σ.1 a = ψ b ^ μ * a) ∧
             D k (a ^ p ^ n) = (p : G.CC) ^ n * γ * a ^ p ^ n
-
-def WeightZeroCycleConstantClassFree : Prop := 3 ≤ p → ∀ (d e R : ℕ) act c up U T, Bare p d e R act c up U T →
-    ∀ (H : Subgroup (padicInertiaSubgroup p)) (δ : Fin R → Fin (d + 1 + e) → ℤ_[p]) (q : ℕ)
-      (W : Fin q → Fin R → padicIntMvPowerSeries p (d + 1 + e)) (a : Fin q → Fin (d + 1) → ℂ_[p]), IsOpen (H : Set (padicInertiaSubgroup p)) →
-    (∀ σ ∈ H, ∀ m, dZ p δ (auxiliaryActionDatum p act U σ m) = openActionSubst p act σ (dZ p δ m)) → TwV p act c U H W a →
-    (∀ i, dZ p δ (W i) = 0) → ∀ m0 : Fin R → padicIntMvPowerSeries p (d + 1 + e),
-    LinearIndependent (padicIntMvPowerSeries p (d + 1 + e)) (Fin.cons m0 W : Fin (q + 1) → Fin R → padicIntMvPowerSeries p (d + 1 + e)) →
-    dZ p δ m0 = 0 → IsWeightZeroModTwistedValues p T W m0 →
-    ∀ (G : GaussField₂ p (d + 1)) (β : (Fin (d + 1 + e) → ℤ_[p]) → G.CC), β = beta p G.io G.θ c → Function.Injective β →
-    (∀ x, KK β (T.map (onS G.io β)) δ x ≠ ⊥ → G.IsContinuousHomOnOpenSubgroup (G.PP β x) ∧
-      ∃ (L : Subfield G.CC) (x0 : G.CC) (F : Polynomial G.CC), GaussFieldAbelConverse.GenOver G.FF L x0 F ∧
-        ∀ σ : G.De, (∀ a ∈ L, σ.1 a = a) → Eqv β x (σ.1 x)) →
-    ∃ x, ∃ v ∈ KK β (T.map (onS G.io β)) δ x, G.hy (G.PP β x) = 0 ∧
-      ∀ (g : PowerSeries G.CC) (f : Fin q → PowerSeries G.CC),
-        g • v = ∑ i, f i • (fun r => onZ G.io β (W i r)) → g = 0
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

@@ -110,20 +110,6 @@ theorem De'_eq_taylor :
   ringHom_ext_iteratedMulGroupLaw _ _ (fun a => by rw [De'_C, AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De.mulTaylorMap_C])
     De'_X_eq_T taylor_X_eq_T
 
-theorem coeff_mulTaylorMap_eq_seriesHasseDeriv (f : MvPowerSeries (Fin 1) R) (m : ℕ) :
-    coeff (Finsupp.single 0 m) (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De.mulTaylorMap R f) = oneAddXSeries ^ m * seriesHasseDeriv m f := by
-  rw [← De'_eq_taylor, De'_coeff_single]
-
-theorem taylor_coeff_bound {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
-    (m : ℕ) {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) {f : MvPowerSeries (Fin 1) K}
-    (hf : f ∈ AbsoluteGrothendieck.PadicPeriodAnalysis.Defs.tateAlgebraEqualRadius K 1 r) :
-    coeff (Finsupp.single 0 m) (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De.mulTaylorMap K f) ∈ AbsoluteGrothendieck.PadicPeriodAnalysis.Defs.tateAlgebraEqualRadius K 1 r ∧
-      AbsoluteGrothendieck.PadicPeriodAnalysis.Defs.polyradiusGaussNorm (fun _ : Fin 1 => r)
-          (coeff (Finsupp.single 0 m) (AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.De.mulTaylorMap K f)) ≤
-        (r ^ m)⁻¹ * AbsoluteGrothendieck.PadicPeriodAnalysis.Defs.polyradiusGaussNorm (fun _ : Fin 1 => r) f := by
-  rw [← De'_eq_taylor]
-  exact De'_coeff_bound m hr hr1 hf
-
 end
 
 end AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Cauchy
