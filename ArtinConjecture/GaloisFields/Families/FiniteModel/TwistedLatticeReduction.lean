@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.UniformLevel
-import ArtinConjecture.GaloisFields.Families.FiniteModel.ReductionOfComplexes
+import ArtinConjecture.GaloisFields.Families.ComplexIndependence.MatrixHomotopy
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 open CategoryTheory ArtinGalois.Fam TensorProduct

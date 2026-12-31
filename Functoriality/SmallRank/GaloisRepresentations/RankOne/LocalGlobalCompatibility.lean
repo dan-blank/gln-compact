@@ -156,20 +156,6 @@ theorem wdOf_par (ι : Ql l ≃+* ℂ) (x : Pt) (μ h) : ((wdOf ι x μ h).map �
   · simp [WeilDeligneRep₂.map, wdOf]
   · rfl
 theorem gen_r1 (ν : G → (Ol l)ˣ) (g) : (gen (r1 ν) g).val 0 0 = ((ν g : Ol l) : Ql l) := by simp [gen, TensorProductLifting.dg]
-theorem wd_ne (ι : Ql l ≃+* ℂ) (x : Pt) (hl : (l : Zb) ∉ x.P) {μ : x.Kˣ →* ℂˣ} (h : Continuous μ) {r : G → Mat 1 (Ql l)}
-    (e : ∀ w : x.W, ι (r w 0 0) = μ (weilReciprocityMap x w)) {ρ : Rep 1 (Ql l)} (hρ : IsRepQ x.D ρ) : wdPar x ι r = parameterOfQuasicharacter x μ := by
-  obtain ⟨F, t, a, b, -⟩ := GaloisRepresentationBasics.wd_spec hl hρ
-  rw [Wf.wd_par ι hl (V := wdOf ι x μ h) ⟨F, t, a, b, fun _ _ _ w _ => ?_⟩, wdOf_par]
-  ext i j
-  rw [Subsingleton.elim i 0, Subsingleton.elim j 0, show (wdOf ι x μ h).N = 0 from rfl, smul_zero, IsNilpotent.exp_zero,
-    mul_one, wdOf_val, ← e]; simp
-theorem parT_hecke_cusp_eq_parQ (S : SupercuspidalCorrespondenceExists) {k : Fld} [NumberField k] (χ : Hecke k) (P hP) :
-    FC.normalizedTwistParameter ⟨k, inferInstance, Hecke.cusp χ⟩ P hP = parameterOfQuasicharacter (ptk k P hP) (χ.loc _) := by
-  rw [← Hecke.par_cusp LocalCoefficients.locF_holds (LocalCoefficients.ht S) (ptk k P hP) χ, FC.normalizedTwistParameter, Cusp.par]
-  congr 1
-  simp only [AutomorphicComparison.Rp.tw, FC.loc]
-  congr 1
-  ext; simp; rfl
 end LocalCoefficients.Gal
 end
 end
@@ -380,126 +366,8 @@ theorem pure (x : Pt) {μ : x.Kˣ →* ℂˣ} (c : Continuous μ) {r : ℝ}
 variable {k : Fld} [NumberField k] {ι : Ql l ≃+* ℂ} {ψ : Hecke k} {ν : G → (Ol l)ˣ}
 theorem wt_uniq {a a'} (h : ψ.cusp.Wt a) (h' : ψ.cusp.Wt a') (τ) : a τ 0 = a' τ 0 := by
   simpa using (h τ).2.symm.trans (h' τ).2
-theorem unr_of {v} {J} (hJ : ∀ u ∈ CompletionUnits v, GeneralLinearGroup.scalar (Fin 1) u ∈ J) (h : Fixes (ψ.cusp.loc v) J) :
-    ∀ u ∈ CompletionUnits v, ψ.loc v u = 1 := fun u hu => by
-  obtain ⟨y, y0, h⟩ := h
-  have := h _ (hJ u hu)
-  rw [(LocalCoefficients.locF_holds _ 1 ψ.cusp v).2.2.2.2.2.1 ψ ψ.isChar.isCentralCharacter_of_isChar u] at this
-  exact Units.ext ((smul_left_injective ℂ y0 (this.trans (one_smul _ _).symm)))
-theorem isGal0 (S : SupercuspidalCorrespondenceExists) {a} (w : ψ.cusp.Wt a) (h : IsRChar ι ψ (fun τ => a τ 0) ν) (B : HasLocalBlocksAboveEll ι k fun τ => a τ 0) :
-    IsGal0 ⟨k, inferInstance, ψ.cusp⟩ l ι (r1 ν) := by
-  have rp : IsRep (Gal k) (r1 ν) := isRep_rankOne_iff_isWeilCharacter.2 h.ch
-  refine ⟨rp, fun V _ => ?_, fun P hP hl => ?_, ?_, fun a' w' P hP hl => ?_, fun P hP hl f => ?_⟩
-  · rcases (isSimpleModule_iff_finrank_eq_one (R := Ql l) (M := Fin 1 → Ql l)).2 (by simp) |>.eq_bot_or_eq_top V
-      with rfl | rfl
-    exacts [⟨⊤, by simp, isCompl_bot_top⟩, ⟨⊥, by simp, isCompl_top_bot⟩]
-  · rw [parT_hecke_cusp_eq_parQ S]
-    exact wd_ne ι _ hl (ψ.loc_cont _) (fun w => by rw [gen_r1]; exact h.rc.2 P hP hl w)
-      (isRep_genericFibre (rp.mono inf_le_right))
-  · obtain ⟨r, hr⟩ := ((LocalCoefficients.habs k).2 ψ).1
-    obtain ⟨τ⟩ : Nonempty (k →+* ℂ) := inferInstance
-    refine ⟨a τ 0 + a (ComplexEmbedding.conjugate τ) 0, fun P hP _ b hb => ?_⟩
-    · rw [alg_abs ψ (alg_of_wt w) hr τ]
-      rw [parT_hecke_cusp_eq_parQ S] at hb
-      rw [pure (ptk k P hP) (ψ.loc_cont _) (r := r) (fun w => by
-        erw [Hecke.loc_apply, hr, La.abs_W LocalCoefficients.wlf.rc, ← Real.rpow_intCast, ← Real.rpow_mul (by positivity)]) b hb]
-      ring
-  · convert (at_l h B P hP hl).1 using 2 with j
-    simp [htOf, wt_uniq w' w]
-  · rw [parT_hecke_cusp_eq_parQ S]
-    obtain ⟨-, b, c⟩ := at_l h B P hP hl
-    have := c (unr_of (J := Iw _ 1) (fun u hu => Subgroup.subset_closure ⟨Subgroup.subset_closure ⟨fun i j => ?_, fun i j => ?_⟩,
-      fun a b e => (e.ne (Subsingleton.elim _ _)).elim⟩) f)
-    · exact ⟨b, this.1, fun _ => this.2⟩
-    · simpa [Subsingleton.elim i j] using nle.2 (mem_completionUnits_iff_valued.1 hu).le
-    · simpa [Subsingleton.elim i j] using nle.2 (mem_completionUnits_iff_valued.1 (inv_mem hu)).le
-theorem rc_of (S : SupercuspidalCorrespondenceExists) {ρ} (h : IsLatticeInAttachedGaloisRep ⟨k, inferInstance, ψ.cusp⟩ l ι ρ) : IsGaloisCharacterOfHecke ι ψ fun g => (gen ρ g).val 0 0 := by
-  have q := isRep_genericFibre h.1
-  refine ⟨⟨fun a ha b hb => by simp [q.1 a ha b hb, Matrix.mul_apply], by simp [q.1.one],
-    (continuous_apply_apply 0 0).comp_continuousOn q.2⟩, fun P hP hl w => ?_⟩
-  have e := h.2.2 P hP hl
-  rw [parT_hecke_cusp_eq_parQ S, ← wdOf_par ι _ _ (ψ.loc_cont _)] at e
-  have a := (GaloisRepresentationBasics.wd_spec (x := ptk k P hP) hl (isRep_genericFibre (h.1.mono inf_le_right))).awd
-  have e := congrFun (((LocalCoefficients.wlf.par.chP _ _ _).symm.trans (congrArg (chP _) e)).trans (LocalCoefficients.wlf.par.chP _ _ _)) w
-  rw [ch, ch, subgroupExtendByZero_of_mem₂ _ w.2, subgroupExtendByZero_of_mem₂ _ w.2] at e
-  have n : (wd k P fun g => (gen ρ g).val).N = 0 := by
-    obtain ⟨m, hm⟩ := (wd k P fun g => (gen ρ g).val).nil
-    ext i j
-    have := congrArg Matrix.det hm
-    rw [Matrix.det_pow, det_fin_one, det_fin_one] at this
-    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
-    exact pow_eq_zero_iff'.1 this |>.1
-  beta_reduce
-  rw [GaloisRepresentationBasics.eq_N0 a n w]
-  simp [WeilDeligneRep₂.map, wdOf, trace_fin_one] at e
-  exact e
-theorem weilDeligne_compatibility_at_ell (S : SupercuspidalCorrespondenceExists) {a} (w : ψ.cusp.Wt a) (B : HasLocalBlocksAboveEll ι k fun τ => a τ 0) {ρ}
-    (h : IsLatticeInAttachedGaloisRep ⟨k, inferInstance, ψ.cusp⟩ l ι ρ) (P hP) (hl : (l : Zb) ∈ P) :
-    WDl ι (ptk k P hP) ρ (FC.normalizedTwistParameter ⟨k, inferInstance, ψ.cusp⟩ P hP) := by
-  obtain ⟨ν, n⟩ := rChar _ _ (alg_of_wt w) ι
-  obtain ⟨V, v1, v2⟩ := (at_l n B P hP hl).2.1
-  rw [parT_hecke_cusp_eq_parQ S]
-  refine ⟨V, ⟨⟨inferInstance, hP, hl, h.1.mono inf_le_right⟩, fun j hj => ?_⟩, v2⟩
-  refine (PadicHodge.local_properties_restrict_iso (PadicHodge.local_admissibility_laws l) (X := 1) (v1.2 j hj).1.1 le_rfl fun g a => ?_).2.2.2.2 _ _ (v1.2 j hj)
-  ext s t
-  rw [Subsingleton.elim s 0, Subsingleton.elim t 0, one_mul, inv_one, mul_one]
-  exact (rc_uniq (rc_of S h) n.rc _ a.2).trans (gen_r1 _ _).symm
 section
 variable {K : Type} [Field K] [NumberField K]
-theorem ext_fin {η η' : Hecke K} (h : ∀ v, η.loc v = η'.loc v) : η = η' := by
-  let θ : IdeleGroup₃ K →* ℂˣ := η.χ / η'.χ
-  have c : Continuous θ := η.cont.div' η'.cont
-  have f : ∀ y, θ (1, y) = 1 := fun y => by
-    have := prod_formula c ∅ (a := (1, y)) (map_one θ) fun v _ => by
-      rw [← R.eq_of_isLocalIdeleAtFinitePlace (a := localIdeleEmbedding₂ v _) ⟨rfl, ev_update_self _ 1 _, fun w hw => ev_update_ne hw 1 _⟩ (localIdele_spec v _)]
-      simp [θ, ← Hecke.loc_apply, h]
-    simpa using this
-  have := hom_ext (f := fun g : GA K (Fin 1) => θ (adelicDet g)) (f' := fun _ => 1) (fun a b => by simp [adelicDet_mul])
-    (by simp) (c.comp continuous_adelicDet) continuous_const (fun γ => by
-      have : θ (adelicDet (rationalToAdelicGL₄ K _ γ)) = 1 := by rw [adelicDet_rational]; simp [θ, η.triv, η'.triv]
-      rw [show adelicDet (rationalToAdelicGL₄ K _ γ) = adelicDet ((rationalToAdelicGL₄ K _ γ).1, 1) * (1, (adelicDet (rationalToAdelicGL₄ K _ γ)).2) from
-        Prod.ext (mul_one _).symm (by simp [adelicDet]), map_mul, f, mul_one] at this
-      exact this) fun y => by
-      rw [← f (GeneralLinearGroup.det y)]; congr 1; exact Prod.ext (by simp [adelicDet]; exact ⟨rfl, rfl⟩) rfl
-  refine Hecke.ext' fun x => congrArg Units.val (div_eq_one.1 ?_)
-  simpa [adelicDet_adelicScalar_fin_one, θ] using congrFun this (scA x)
-theorem character_eq_of_span_iso {K : Fld} [NumberField K] {c c' : GA K (Fin 1) →* ℂˣ} {π π' : Cusp K (Fin 1)} (h : CuspRepIso π π')
-    (e : π.1 = Submodule.span ℂ {fun g => (c g : ℂ)}) (e' : π'.1 = Submodule.span ℂ {fun g => (c' g : ℂ)}) (g) :
-    c g = c' g := by
-  obtain ⟨E, hE⟩ := h
-  let φ : π.1 := ⟨fun g => c g, e ▸ Submodule.subset_span rfl⟩
-  have := hE g φ ((c g : ℂ) • φ) (funext fun x => by simp [φ, SymplecticTransfer.rt, mul_comm])
-  obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.1 (e'.le (E φ).2)
-  have s0 : s ≠ 0 := by
-    rintro rfl
-    have : φ = 0 := E.map_eq_zero_iff.1 (Subtype.ext (hs.symm.trans (zero_smul _ _)))
-    simpa [φ] using congrFun (congrArg Subtype.val this) 1
-  rw [map_smul, Submodule.coe_smul, ← hs] at this
-  have := congrFun this 1
-  exact Units.ext (by simpa [SymplecticTransfer.rt, s0, mul_comm] using this)
-def dA (f : IdeleGroup₃ K →* ℂˣ) : GA K (Fin 1) →* ℂˣ := MonoidHom.mk' (fun g => f (adelicDet g)) fun a b => by simp [adelicDet_mul]
-theorem dual_tw (η χ' : Hecke K) : (η.cusp.dual.tw χ').1 = Submodule.span ℂ {fun g => (dA (χ'.χ / η.χ) g : ℂ)} := by
-  rw [Cusp.tw_val, Cusp.dual_val]
-  show Submodule.map _ (Submodule.map _ (Submodule.span _ _)) = _
-  rw [Submodule.map_span, Submodule.map_span, Set.image_singleton, Set.image_singleton]
-  congr 2; funext g
-  simp [mulFn, adelicDet_adelicOuterInvolution, dA, div_eq_mul_inv]
-theorem cusp_conj_eq_span (η : Hecke K) (σ : K ≃+* K) :
-    (η.cusp.cj σ).1 = Submodule.span ℂ {fun g => (dA (η.χ.comp (ideleConjHom σ)) g : ℂ)} := by
-  rw [(isConj_iff _).1 (η.cusp.isConj_cusp_conj _)]
-  show Submodule.map _ (Submodule.span _ _) = _
-  rw [Submodule.map_span, Set.image_singleton]
-  congr 2; funext g
-  simp only [LinearMap.funLeft_apply, adelicDet_adelicTransport]; rfl
-theorem cjI_jI_of_over {σ : K ≃+* K} {v v'} (h : Over σ v v') {F : FinitePlaceCompletion v →+* FinitePlaceCompletion v'} (hF : Ex σ.toRingHom F) (b) :
-    cjI σ (localIdeleEmbedding₂ v b) = localIdeleEmbedding₂ v' (un F b) := by
-  obtain rfl := h.eq
-  obtain rfl : F = (completionTransportEquiv σ v').toRingHom := hF.uniq ⟨continuous_completionTransportEquiv _, completionTransportEquiv_toV _⟩
-  refine Prod.ext (Prod.ext rfl (funext fun w => map_one _)) (Units.ext (ext_ev fun w => ?_))
-  change completionTransportEquiv σ w (ev _ (upd _ 1 b.val)) = ev w (upd _ 1 _)
-  by_cases e : w = v'
-  · subst e; rw [ev_update_self, ev_update_self]; rfl
-  · rw [ev_update_ne e, ev_update_ne fun a => e ((plE σ).injective a)]; simp
 theorem archimedeanComponentAt_eq_embeddingComponent (τ) (x : IdeleGroup₃ K) : archimedeanComponentAt τ x = embeddingComponent x τ := by
   unfold archimedeanComponentAt
   rcases emb_tri τ with ⟨w, rfl⟩ | ⟨w, rfl⟩ | ⟨w, rfl⟩
@@ -508,23 +376,6 @@ theorem archimedeanComponentAt_eq_embeddingComponent (τ) (x : IdeleGroup₃ K) 
   · rw [embeddingComponent_complex_conj, show conjugation₂ w.1.embedding = ComplexEmbedding.conjugate w.1.embedding from rfl,
       dif_neg (by simpa using InfinitePlace.not_isReal_iff_isComplex.2 w.2)]
     ext; simp [unitsConj_val, (emb_ne w).symm]
-theorem alg_apply_iE_real {η : Hecke K} {a} (h : Alg η a) (φ) (t : ℝ) (t0 : (t : ℂ) ≠ 0) : (η.χ (iE φ (Units.mk0 (t : ℂ) t0)) : ℂ) =
-    (t : ℂ) ^ (-(a φ + a (ComplexEmbedding.conjugate φ))) := by
-  rw [h _ (by unfold iE embeddingCases; split_ifs <;> rfl) fun w => ?_]
-  · simp only [archimedeanComponentAt_eq_embeddingComponent, embeddingComponent_iE, mul_zpow, Finset.prod_mul_distrib, neg_add, zpow_add₀ t0]
-    simp [unitsConj_val, show conjugation₂ φ = ComplexEmbedding.conjugate φ from rfl]
-  · have := congrArg Units.val ((embeddingComponent_real _ w).symm.trans (embeddingComponent_iE φ _ (Units.mk0 (t : ℂ) t0)))
-    rw [coe_uR] at this
-    have c : w.1.embedding = conjugation₂ φ ↔ w.1.embedding = φ := by
-      constructor <;> intro e
-      · rw [← embeddingConj_real w, e]; ext; simp [conjugation₂]
-      · rw [← e, embeddingConj_real]
-    simp only [c] at this
-    split_ifs at this
-    · have : ((iE φ (Units.mk0 (t : ℂ) t0)).1.1 w : ℝ) = t * t := Complex.ofReal_injective (this.trans (by simp [unitsConj_val]))
-      exact this ▸ mul_self_pos.2 (by simpa using t0)
-    · have : ((iE φ (Units.mk0 (t : ℂ) t0)).1.1 w : ℝ) = 1 := Complex.ofReal_injective (this.trans (by simp))
-      exact this ▸ one_pos
 end
 end LocalCoefficients.Gal
 end
@@ -537,128 +388,11 @@ noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime] {F k : Fld} [NumberField F] [NumberField k] {ι : Ql l ≃+* ℂ} {ψ χ' : Hecke k}
   {χ : Hecke F} {ν : G → (Ol l)ˣ}
-theorem norm_eq₂' (le : F ≤ k) (h : IsNormPullback χ χ') : letI := (incl le).toAlgebra; χ' = χ.nm k := by
-  let _ := (incl le).toAlgebra
-  refine ext_fin fun w => MonoidHom.ext fun b => ?_
-  obtain ⟨P, hP, ho⟩ := exists_over k w
-  obtain rfl : w = (ptk k P hP).v := HeightOneSpectrum.ext ho.symm
-  have l' : (ptk F P hP).IsLocalExtension (ptk k P hP) := ⟨le, rfl⟩
-  have o : (ptk k P hP).v ∈ placesOver₃ (K := F) k (ptk F P hP).v := (mem_placesOver_iff₃ (K := F) (L := k)).2 (WeilDeligneTheory.F.liesOver_inclusion_of_le l')
-  obtain ⟨f, hf⟩ := exists_completion_hom_of_mem_plOv o
-  rw [χ.hecke_norm_local o]
-  refine h P hP _ b ?_
-  rw [localNorm_eq₂ (x := ptk F P hP) (y := ptk k P hP) le hf, localNorm_eq hf]; rfl
-theorem isRC_of_isNm (le : F ≤ k) (h : IsNormPullback χ χ') {μ} (r : IsGaloisCharacterOfHecke ι χ μ) : IsGaloisCharacterOfHecke ι χ' μ :=
-  ⟨⟨fun a ha b hb => r.1.1 a (gal_anti le ha) b (gal_anti le hb), r.1.2.1, r.1.2.2.mono (gal_anti le)⟩,
-    fun P hP hl w' => by
-      have l' : (ptk F P hP).IsLocalExtension (ptk k P hP) := ⟨le, rfl⟩
-      have mm := (weil.sub _ _ l').1.le w'.2
-      exact (r.2 P hP hl ⟨w', mm.1⟩).trans
-        (congrArg Units.val (h P hP _ _ (LocalCoefficients.wlf.rc.norm _ _ l' ⟨w', mm.1⟩ w' rfl))).symm⟩
-def cI (k : Fld) [NumberField k] : IdeleGroup₃ k →* IdeleGroup₃ k := if _h : IsCMField k then ideleConjHom (cc0 k) else MonoidHom.id _
-theorem chi_eq (h : CuspRepIso (FC.cc ⟨k, inferInstance, ψ.cusp⟩) (ψ.cusp.dual.tw χ')) (x) :
-    χ'.χ x = ψ.χ x * ψ.χ (cI k x) := by
-  have := character_eq_of_span_iso (c := dA (ψ.χ.comp (cI k))) h (by
-    unfold FC.cc cI
-    split_ifs
-    · exact cusp_conj_eq_span _ _
-    · rfl) (dual_tw ψ χ') (scA x)
-  simp only [dA, MonoidHom.mk'_apply, adelicDet_adelicScalar_fin_one] at this
-  exact (div_eq_iff_eq_mul'.1 this.symm)
-theorem rc_conj (p : Plus F k) (n : TensorProductLifting.IsCh (Gal k) ν) (r : IsGaloisCharacterOfHecke ι ψ fun g => ((ν g : Ol l) : Ql l)) {c} (hc : IsCx c)
-    (e : ∀ x, χ'.χ x = ψ.χ x * ψ.χ (cI k x)) :
-    IsGaloisCharacterOfHecke ι χ' fun g => ((ν g : Ol l) : Ql l) * ((ν (c * g * c) : Ol l) : Ql l) := by
-  have c2 := La.complexConjugation_sq hc
-  refine ⟨⟨fun a ha b hb => ?_, by simpa [c2] using congrArg₂ (· * ·) r.1.2.1 r.1.2.1,
-    r.1.2.2.mul (r.1.2.2.comp (f := fun g => c * g * c) (by fun_prop) fun g hg => La.P.conj_mul_conj_mem_gal p hc hg)⟩,
-    fun P hP hl w => ?_⟩
-  · have : c * (a * b) * c = c * a * c * (c * b * c) := by
-      rw [show c * a * c * (c * b * c) = c * a * (c * c) * b * c by group, c2]; group
-    simp only [this, n.1 a ha b hb, n.1 _ (La.P.conj_mul_conj_mem_gal p hc ha) _ (La.P.conj_mul_conj_mem_gal p hc hb)]
-    push_cast; ring
-  rw [map_mul, Hecke.loc_apply, e, Units.val_mul, ← Hecke.loc_apply, r.2 P hP hl w]
-  congr 1
-  unfold cI
-  split_ifs with cm
-  · have hP' := max_smul hP c
-    obtain ⟨E, t⟩ := exists_localTransport (x := ptk k P hP) (x' := ptk k (c • P) hP') (s := c) (σ := cc0 k) (La.cc_eq (k := k) hc) rfl
-    obtain ⟨w', w1, w2⟩ := t.rc ClassFieldsTheory.classFieldTheory_of_reciprocity w
-    rw [inv_eq_of_mul_eq_one_right c2] at w1
-    rw [← w1, r.2 _ hP' (fun m => hl (by
-      have := Ideal.mem_pointwise_smul_iff_inv_smul_mem.1 m
-      rwa [show c⁻¹ • (l : Zb) = l from map_natCast (MulSemiringAction.toRingHom G Zb c⁻¹) l] at this)) w', w2, Hecke.loc_apply]
-    exact congrArg (fun x => (ψ.χ x : ℂ)) (cjI_jI_of_over (fun a => by rw [← t.ov]; rfl) t.ex _).symm
-  · have m := (complexConj_mem_gal_and_sq (p.2.1.resolve_right cm) hc).1
-    have mw := ((weil.le (ptk k P hP)).2 w.2).2
-    rw [n.1 _ (mul_mem m mw) _ m, n.1 _ m _ mw, mul_right_comm, ← n.1 _ m _ m, c2]
-    have o : ((ν 1 : Ol l) : Ql l) = 1 := r.1.2.1
-    push_cast
-    rw [o, one_mul, r.2 P hP hl w, Hecke.loc_apply]; rfl
 theorem tot (p : Plus F k) (φ : F →+* ℂ) : (InfinitePlace.mk φ).IsReal := by
   obtain ⟨φ', h⟩ := La.ext_emb φ
   exact InfinitePlace.isReal_mk_iff.2 (RingHom.ext fun a => by
     simpa [h] using ((p.2.2 a).1 a.2).2 φ')
-theorem alg_chi (p : Plus F k) (h : IsNormPullback χ χ') {a} (al : Alg ψ a) (e : ∀ x, χ'.χ x = ψ.χ x * ψ.χ (cI k x)) :
-    ∃ m : ℤ, Alg χ fun _ => m := by
-  obtain ⟨r, hr⟩ := ((LocalCoefficients.habs k).2 ψ).1
-  obtain ⟨τ⟩ : Nonempty (k →+* ℂ) := inferInstance
-  have c : ∀ φ, a φ + a (ComplexEmbedding.conjugate φ) = a τ + a (ComplexEmbedding.conjugate τ) := fun φ => by
-    exact_mod_cast (alg_abs ψ al hr φ).trans (alg_abs ψ al hr τ).symm
-  refine ⟨a τ + a (ComplexEmbedding.conjugate τ), alg_of_loc (fun v y hy => ?_) fun w => ?_⟩
-  · let _ := (incl (La.P.le p)).toAlgebra
-    obtain ⟨φ', h'⟩ := La.ext_emb v.1.embedding
-    let φ := φ'.comp (algebraMap k Qb)
-    have t0 : ((√y : ℝ) : ℂ) ≠ 0 := by simpa using (Real.sqrt_pos.2 hy).ne'
-    have := e (iE φ (Units.mk0 _ t0))
-    rw [norm_eq₂' (La.P.le p) h] at this
-    change χ.χ (nmI F _) = _ at this
-    have f : cI k (iE φ (Units.mk0 _ t0)) = iE φ (Units.mk0 _ t0) := by
-      unfold cI
-      split_ifs with cm
-      · refine Prod.ext (Prod.ext (Subsingleton.elim _ _) (funext fun w => (ideleConj_complexConj_complex _ w).trans ?_)) ?_
-        · rw [← embeddingComponent_complex, embeddingComponent_iE]; ext; split_ifs <;> simp [unitsConj_val]
-        · have : (iE φ (Units.mk0 _ t0)).2 = 1 := by unfold iE embeddingCases; split_ifs <;> rfl
-          exact (congrArg (Units.map _) this).trans ((map_one _).trans this.symm)
-      · rfl
-    rw [relativeIdeleNorm_embeddingInclusion, show φ.comp (algebraMap F k) = v.1.embedding from RingHom.ext h', iE, embeddingCases_real, f] at this
-    rw [show y = Units.map Complex.normSq.toMonoidHom (Units.mk0 _ t0) from Units.ext (by simp [hy.le]), re_eq, this,
-      Units.val_mul, alg_apply_iE_real al, c, ← mul_zpow]
-    simp
-  · exact (InfinitePlace.not_isReal_iff_isComplex.2 w.2 (by simpa using tot p w.1.embedding)).elim
-theorem todd {a} (al : Alg ψ a) (n : IsRChar ι ψ a ν) (p : IsPolarizedPair₂ ⟨k, inferInstance, ψ.cusp⟩ F χ) :
-    ∃ μ, IsGaloisCharacterOfHecke ι χ μ ∧ IsTotallyOddPolarized k (gen (r1 ν)) fun g => eps l g ^ (1 - ((1 : ℕ) : ℤ)) * μ g := by
-  obtain ⟨⟨p, -, χ', nm, i⟩, q⟩ := p
-  have e := chi_eq i
-  obtain ⟨m, am⟩ := alg_chi p nm al e
-  obtain ⟨μ, h⟩ := rChar _ _ am ι
-  refine ⟨_, h.rc, fun c hc => ⟨.inl rfl, fun cm => ?_, 1, by simp, by simp, fun g hg => ?_⟩⟩
-  · obtain ⟨q1, b, q2⟩ := q cm
-    obtain ⟨φ, hφ⟩ := hc
-    have := h.re ⟨_, tot p (φ.comp (algebraMap F Qb))⟩ c ⟨φ, rfl, hφ⟩
-    have m2 := alg_abs χ am (r := (2 * b : ℤ)) (fun x => by rw [q2, Real.rpow_intCast]) (φ.comp (algebraMap F Qb))
-    have m3 : m + m = -2 * (2 * b) := by exact_mod_cast m2
-    rw [q1, Even.neg_one_zpow ⟨-b, by omega⟩] at this
-    have : ((μ c : Ol l) : Ql l) = -1 := ι.injective (by simpa using this)
-    simp [this]
-  · ext s t
-    have := rc_uniq (rc_conj p n.ch n.rc hc e) (isRC_of_isNm (La.P.le p) nm h.rc) g hg
-    simpa [Subsingleton.elim s 0, Subsingleton.elim t 0, Matrix.mul_apply, gen_r1] using this
-def RankOneLocalBlocksAboveEll (C : FC 1 → Prop) : Prop := ∀ (π : FC 1) a (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ), C π → π.π.Wt a →
-  HasLocalBlocksAboveEll ι π.k fun τ => a τ 0
 variable {C : FC 1 → Prop}
-theorem bl (S : SupercuspidalCorrespondenceExists) (L : RankOneLocalBlocksAboveEll C) : PolarizedGaloisRepFamily 1 C := fun π F _ χ l _ ι c _ r p => by
-  obtain ⟨k, fd, π⟩ := π
-  have : NumberField k := { to_finiteDimensional := fd }
-  obtain ⟨ψ, rfl⟩ := exists_hecke π
-  obtain ⟨a, w⟩ := r
-  obtain ⟨ν, n⟩ := rChar _ _ (alg_of_wt w) ι
-  obtain ⟨μ, m1, m2⟩ := todd (alg_of_wt w) n p
-  exact ⟨_, μ, m1, isGal0 S w n (L _ a l ι c w), m2⟩
-theorem ba (S : SupercuspidalCorrespondenceExists) (L : RankOneLocalBlocksAboveEll C) : PolarizedGaloisRepRankFamily 1 C := fun π F _ χ l _ ι a ρ c _ w _ _ r P hP hl => by
-  obtain ⟨k, fd, π⟩ := π
-  have : NumberField k := { to_finiteDimensional := fd }
-  obtain ⟨ψ, rfl⟩ := exists_hecke π
-  exact weilDeligne_compatibility_at_ell S w (L _ a l ι c w) r P hP hl
 theorem par_of_tr (π : FC 1) (t : TRe π) (r : π.π.IsRegularAlgebraic) : HasParallelWeight π := by
   obtain ⟨k, fd, π⟩ := π
   have : NumberField k := { to_finiteDimensional := fd }

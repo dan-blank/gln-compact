@@ -68,19 +68,13 @@ def Ord (φ : W.Fam K) (d : ℕ) : Prop := ∀ᶠ S : Finset (Pl K) in atTop, �
   Tendsto (fun s : ℝ => ((s : ℂ) - 1) ^ d * L s) (𝓝[>] 1) (𝓝 c)
 
 def IsTemperedAt (ρ : W.Cusp K) (v : Pl K) : Prop := IsTemperedParameter₂ (W.par ρ v)
-def TemperedAlmostEverywhere (ρ : W.Cusp K) : Prop := ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, IsTemperedAt ρ (.inl v)
 def IsRegularAlgebraicOddRank (τ : W.Cusp K) : Prop := ∀ v, ∃ M : Multiset ℤ, M.Nodup ∧ realPlaceExponents (W.par τ) v = M.map (↑)
 def SD (τ : W.Cusp K) : Prop := W.dual τ = τ
 def HasTrivialCentralCharacter (τ : W.Cusp K) : Prop := ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, (sat (W.par τ (.inl v))).prod = 1
 def IsSupercuspidalAt₃ (τ : W.Cusp K) (u : TotallyRealFieldFinitePlace K) : Prop :=
   ∃ a, W.par τ (.inl u) = {(a, 0)} ∧ (W.loc K (.inl u)).len a = 1
-def InRegularSelfDualClass (m : ℕ) (τ : W.Cusp K) : Prop :=
-  W.rank τ = m ∧ IsRegularAlgebraicOddRank τ ∧ SD τ ∧ HasTrivialCentralCharacter τ ∧ ∃ u, Dv u 2 ∧ IsSupercuspidalAt₃ τ u
 def Aut {ι : PrimeWithPadicComplexIso} (r : MatrixGaloisRep ι K) : Prop :=
   ∃ ρ : W.Cusp K, Odd (W.rank ρ) ∧ IsRegularAlgebraicOddRank ρ ∧ SD ρ ∧ (W.gal ι ρ).Iso r
-def WeaklyMatchesAtPlace (φ : W.Fam K) (S : W.IsobaricSumRealShifts K) (v : TotallyRealFieldFinitePlace K) : Prop :=
-  sup (isobaricParameter S (.inl v)) = sup (φ (.inl v)) ∧ (Unr (φ (.inl v)) → isobaricParameter S (.inl v) = φ (.inl v)) ∧
-  (Unitary S → isobaricParameter S (.inl v) = φ (.inl v))
 end AutomorphicData
 
 def Spread {n : ℕ} (L : ℕ) (lam : Fin n → ℕ) : Prop := StrictAnti lam ∧ (∀ i, 0 < lam i) ∧

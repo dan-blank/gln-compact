@@ -12,9 +12,4 @@ def Bd (k c : ℕ) : AddSubgroup (BdRPlus p) := (U k 0).comap (.mulLeft ((p : Bd
 
 def ex {R : Type} [CommRing R] (ι : Qp p →+* R) (t : R) (k : ℕ) (a : Qp p) : R := ∑ i ∈ .range k, ι (a ^ i / i !) * t ^ i
 
-structure IsFontaineElement (t : BdRPlus p) : Prop where
-  assoc : Associated (xiBdRPlus p) t
-  σ : ∀ g, σDp g t = fD p (epsL g) * t
-  root : ∀ {ζ l}, ζ ^ p ^ l = 1 → ∃ a : ℚ, IsRoot ζ a ∧ ∀ k, fD p ζ * ex (fD p) t (k + 1) a ∈ Bd (k + 1) 0
-
 end ArtinSoluble.C.Deep

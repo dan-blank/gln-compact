@@ -1,10 +1,8 @@
 import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Main
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.SixExponentials
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.WhittakerBounds
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.MaximumModulus
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.ContinuationBounds
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.ZetaTranslates
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.ProductHaarIntegral
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.Comparison
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.CharacterConvolution
@@ -12,7 +10,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.EulerFactorInduction
 import Functoriality.SmallRank.Assembly.SolubleTransfers.SerreConjecture
 import Functoriality.SmallRank.Assembly.Ramanujan.Main
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
-import Functoriality.SmallRank.Curves.MoretBailly.CongruentUnits
 section
 open Filter NumberField
 set_option backward.isDefEq.respectTransparency false

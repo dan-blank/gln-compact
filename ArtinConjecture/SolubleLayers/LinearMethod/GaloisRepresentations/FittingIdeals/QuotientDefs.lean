@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
-import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdealRelations
 noncomputable section
 namespace ArtinSoluble.L.Rep
 variable {p : ℕ} {K : Subgroup (𝔾 p)} {C ι ν : Type} [CommRing C] [Fintype ι] [DecidableEq ι] [Fintype ν] [DecidableEq ν]

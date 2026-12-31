@@ -123,16 +123,5 @@ theorem HasGraph.charP (h : HasGraph A (A.rescale q)) (one : 1 < q) : ∃ p n : 
   obtain ⟨p, n, hp, c, e, -⟩ := g.frobenius one
   exact ⟨p, n, hp, c, e⟩
 
-theorem Iso.frobenius (g : Iso A (A.rescale q)) (one : 1 < q) :
-    ∃ p n : ℕ, CharP A.Point p ∧ q = p ^ n ∧ ∀ z w : A.Point, (g.Takes z.step fun c => w.step (c / q)) ↔ z ^ p ^ n = w := by
-  have hq := one_pos.trans one
-  have := A.isLine_rescale hq
-  obtain ⟨L, l, t⟩ := g.exists_graph
-  obtain ⟨p, n, -, c, e, b⟩ := l.frobenius one
-  obtain ⟨f, hf⟩ := Isom.exists_equiv l
-  refine ⟨p, n, c, e, fun z w => (t z (w.rescale hq)).trans ⟨fun x => ?_, fun x => x ▸ b z⟩⟩
-  have := f.injective (((hf ((z ^ p ^ n).rescale hq) z).1 (b z)).trans ((hf ..).1 x).symm)
-  exact Point.ext (funext fun c => by simpa [Point.rescale, hq.ne'] using congrArg (·.step (c * q)) this)
-
 end Flags
 end GaussianFoundations.Lines

@@ -86,24 +86,6 @@ open Classical in
 def Base.c {𝓕 : Frames F S0 n} {b0 b1 ς κ : ℝ} (𝒟 : Base 𝓕 b0 b1 ς κ) (r : Fin n → F)
     (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=
   if r = 0 then 0 else representativeCoefficient 𝒟.Rep 𝒟.wre 𝒟.wS 1 (𝒟.sA.W (𝒟.lift 𝓕.X)) 1 1 ς 1 r g u
-open Classical in
-structure Weil (ψ : Psi F S0) (C : Cover F n) (γ0 : ℂ) where
-  𝒮 : Type
-  act : C.G → 𝒮 → 𝒮
-  act_one : ∀ Φ, act 1 Φ = Φ
-  act_mul : ∀ x y Φ, act (x * y) Φ = act x (act y Φ)
-  ev : 𝒮 → (Fin n → F) → ℂ
-  gen : ∀ z Φ y, C.pr z = 1 → ev (act z Φ) y = C.ε z * ev Φ y
-  ev_n : ∀ b Φ x, b.IsSymm → ev (act (C.nt b) Φ) x = ψ.f (qf b x) * ev Φ x
-  ev_m : ∀ (a : GL (Fin n) F) Φ x, ev (act (C.mt a) Φ) x =
-    (C.γψ a.val.det)⁻¹ * (finiteAbsAway S0 a.val.det ^ (1 / 2 : ℝ) : ℝ) * ev Φ (x ᵥ* a.val)
-  ev_w : ∀ Φ (r' : Fin n → F) (N : 𝓞 F) y, PrimeTo S0 N →
-    (∀ x, ev Φ x ≠ 0 → ∀ i, (x i - r' i) / (N : F) ∈ SIntegerRing F S0) →
-    ev (act C.wt Φ) y = γ0 * (((absR S0 (N : F) ^ n)⁻¹ : ℝ) * hatInt fun z : Fin n → SIntegerRing F S0 =>
-      ev Φ (fun i => r' i + (N : F) * z i) * ψ.f ((fun i => r' i + (N : F) * z i) ⬝ᵥ y))
-  ind : (Fin n → F) → 𝓞 F → 𝒮
-  ev_ind : ∀ r' N y, PrimeTo S0 N →
-    ev (ind r' N) y = if ∀ i, (y i - r' i) / (N : F) ∈ SIntegerRing F S0 then 1 else 0
 def leviWhittakerSum (Rep : (Fin n → F) → Set (GL (Fin n) F)) (wre : InfinitePlace F → Mat n ℝ → ℂ)
     (wS : (v : S0) → Mat n (Fv F v) → ℂ) (k : ℝ → ℂ) (W : GL (Fin n) F → ℂ) (r : Fin n → F)
     (γ : GL (Fin n) F) (g : SAdicSymplecticGroup F S0 n) (u : ℝ) : ℂ :=

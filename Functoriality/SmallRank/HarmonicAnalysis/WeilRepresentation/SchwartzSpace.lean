@@ -19,12 +19,6 @@ theorem exp_bd {f : V → ℂ} (hf : f.HasTemperateGrowth) (m : ℕ) : ∃ (k : 
     (fun i _ => (norm_iteratedFDeriv_complex_exp i _).le) (D := (1 + C) * (1 + ‖x‖) ^ k) fun i h1 h2 => (h i h2 x).trans
       (le_trans (by gcongr; linarith) (le_self_pow₀ (by nlinarith) (by omega)))).trans_eq ?_
   rw [mul_pow, pow_mul]; ring
-theorem hasTemperateGrowth_exp_mul_I₂ {f : V → ℝ} (hf : f.HasTemperateGrowth) : (fun x => Complex.exp (f x * Complex.I)).HasTemperateGrowth := by
-  have t : (fun x => (f x : ℂ) * Complex.I).HasTemperateGrowth :=
-    (Function.Complex.hasTemperateGrowth_ofReal.comp hf).mul (.const _)
-  refine ⟨(Complex.contDiff_exp (𝕜 := ℝ)).comp t.1, fun m => ?_⟩
-  obtain ⟨k, C, -, h⟩ := exp_bd t m
-  exact ⟨k, C, fun x => by simpa [Function.comp_def] using h x⟩
 variable {n : ℕ}
 theorem hasTemperateGrowth_apply (i : Fin n) : (fun x : Fin n → ℝ => x i).HasTemperateGrowth :=
   (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) i).hasTemperateGrowth

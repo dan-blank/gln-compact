@@ -30,7 +30,6 @@ theorem mem_range {m : ρ.obj T a} : m ∈ (ρ.map φ a).range ↔ ∀ k, m.1 k 
   ⟨fun ⟨s, e⟩ k => ⟨s.1 k, e ▸ rfl⟩, fun h => ⟨ρ.proj S a (h · |>.choose), by rw [map_proj]; exact (congrArg _ (funext (h · |>.choose_spec))).trans (ρ.proj_val m)⟩⟩
 
 theorem injective (h : Injective (φ (ρ.deg a))) : Injective (ρ.map φ a) := fun _ _ e => Subtype.ext (h.comp_left (congrArg Subtype.val e))
-theorem surjective (h : Surjective (φ (ρ.deg a))) : Surjective (ρ.map φ a) := fun _ => ρ.mem_range.2 fun _ => h _
 theorem exact (h : Exact (φ (ρ.deg a)) (ψ _)) : Exact (ρ.map φ a) (ρ.map ψ a) := fun _ =>
   Subtype.ext_iff.trans (funext_iff.trans ((forall_congr' fun _ => h _).trans ρ.mem_range.symm))
 end Rep

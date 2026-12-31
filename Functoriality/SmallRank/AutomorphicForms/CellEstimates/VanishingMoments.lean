@@ -730,22 +730,6 @@ noncomputable section
 namespace CellEstimates
 variable {F : Type} [Field F] [NumberField F] {S : Finset (FinitePrime F)} {n : ℕ}
 
-structure Fam (D : 𝓞 F) (c : (Fin n → F) → ℂ) (i₀ K : ℕ) (Λ E Bt X η₀ : ℝ)
-    (Θ : Finset (AddChar (Fin n → SIntegerRing₂ S) ℂ)) (G : AddChar (Fin n → SIntegerRing₂ S) ℂ → Rn S n → ℂ) : Prop where
-  smooth : ∀ θ ∈ Θ, ∀ x₂, ContDiff ℝ K fun x₁ => G θ (x₁, x₂)
-  approx : ∀ ζ : Fin n → SIntegerRing₂ S, emb S (fun i => (ζ i : F) / D) ∈ box S n i₀ Λ →
-    ‖c (fun i => (ζ i : F) / D) - ∑ θ ∈ Θ, θ ζ * G θ (emb S fun i => (ζ i : F) / D)‖ ≤ E
-  deriv : ∃ B : AddChar (Fin n → SIntegerRing₂ S) ℂ → ℝ, (∀ θ ∈ Θ, ∀ k ≤ K, ∀ x ∈ box S n i₀ Λ,
-    ‖iteratedFDeriv ℝ k (fun x₁ => G θ (x₁, x.2)) x.1‖ ≤ B θ) ∧ ∑ θ ∈ Θ, B θ ≤ Bt
-  cnd : ∀ θ ∈ Θ, cond θ ≠ ⊥ ∧ (Ideal.absNorm (cond θ) : ℝ) ≤ X
-  inv : ∀ θ ∈ Θ, ∀ x₁, ∀ x₂ ∈ Omega S n i₀, ∀ x₂' ∈ Omega S n i₀,
-    (∀ i v, ‖x₂ i v - x₂' i v‖ ≤ η₀) → G θ (x₁, x₂) = G θ (x₁, x₂')
-
-def archEmbeddingDiv (S : Finset (FinitePrime F)) (n : ℕ) (D : 𝓞 F) : (Fin n → SIntegerRing₂ S) →+ Arch F n where
-  toFun ζ := (emb S fun i => (ζ i : F) / D).1
-  map_zero' := by ext i σ; simp [emb]
-  map_add' x y := by ext i σ; simp [emb, add_div]
-
 theorem norm_char {θ : AddChar (Fin n → SIntegerRing₂ S) ℂ} (h : cond θ ≠ ⊥) (x : Fin n → SIntegerRing₂ S) :
     ‖θ x‖ = 1 := Complex.norm_eq_one_of_pow_eq_one (pow_absNorm_cond θ x)
       fun h0 => h (Ideal.absNorm_eq_zero_iff.1 h0)
@@ -789,42 +773,6 @@ theorem absv_gen_le {a : 𝓞 F} {η₀ : ℝ} (h0 : 0 ≤ η₀) (v : FinitePri
     exact (mul_le_of_le_one_right (finitePlaceAbs₂_nonneg _ _) (finitePlaceAbs₂_int_le_one _ _)).trans ha
   · simpa [gen, Pi.single_eq_of_ne hi, finitePlaceAbs₂_zero] using h0
 
-theorem Fam.shift {D : 𝓞 F} {c : (Fin n → F) → ℂ} {i₀ K : ℕ} {Λ E Bt X η₀ : ℝ}
-    {Θ : Finset (AddChar (Fin n → SIntegerRing₂ S) ℂ)} {G : AddChar (Fin n → SIntegerRing₂ S) ℂ → Rn S n → ℂ}
-    (hF : Fam D c i₀ K Λ E Bt X η₀ Θ G) (hD : PrimeTo S D) (hη1 : η₀ ≤ 1) (ζ l : Fin n → SIntegerRing₂ S)
-    (hζ : (emb S fun i => (ζ i : F) / D).2 ∈ Omega S n i₀)
-    (hl : ∀ i, ∀ v ∈ S, finitePlaceAbs₂ v (l i : F) ≤ η₀)
-    (hΛ : ‖(emb S fun i => (ζ i : F) / D).1 + archEmbeddingDiv S n D l‖ ≤ Λ) :
-    ‖c (fun i => ((ζ + l) i : F) / D) - ∑ θ ∈ Θ, θ (ζ + l) *
-      G θ ((emb S fun i => (ζ i : F) / D).1 + archEmbeddingDiv S n D l, (emb S fun i => (ζ i : F) / D).2)‖ ≤ E := by
-  have h1 : (emb S fun i => ((ζ + l) i : F) / D).1 =
-      (emb S fun i => (ζ i : F) / D).1 + archEmbeddingDiv S n D l := (archEmbeddingDiv S n D).map_add ζ l
-  have h0 : ∀ i (v : S), finitePlaceAbs₂ v.1 (((ζ + l) i : F) / D - (ζ i : F) / D) ≤ η₀ := by
-    intro i v
-    rw [← sub_div, finitePlaceAbs₂_div, hD.absValue_eq_one_of_primeTo v.2, div_one]
-    simpa using hl i v.1 v.2
-  have h3 : ∀ i (v : S), ‖(emb S fun i => ((ζ + l) i : F) / D).2 i v -
-      (emb S fun i => (ζ i : F) / D).2 i v‖ ≤ η₀ := by
-    intro i v
-    have := h0 i v
-    rw [finitePlaceAbs_eq_norm_embedding, map_sub] at this
-    exact this
-  have h4 : (emb S fun i => ((ζ + l) i : F) / D).2 ∈ Omega S n i₀ := by
-    intro i v
-    have h5 : finitePlaceAbs₂ v.1 ((ζ i : F) / D) ≤ (Ideal.absNorm v.1.asIdeal : ℝ) ^ i₀ := by
-      rw [finitePlaceAbs_eq_norm_embedding]; exact hζ i v
-    have h6 : finitePlaceAbs₂ v.1 (((ζ + l) i : F) / D) ≤ (Ideal.absNorm v.1.asIdeal : ℝ) ^ i₀ := by
-      rw [← sub_add_cancel (((ζ + l) i : F) / D) ((ζ i : F) / D)]
-      refine (finitePlaceAbs₂_add_le _ _ _).trans (max_le ((h0 i v).trans (hη1.trans ?_)) h5)
-      exact one_le_pow₀ (by exact_mod_cast (HeightOneSpectrum.one_lt_absNorm v.1).le)
-    rw [finitePlaceAbs_eq_norm_embedding] at h6
-    exact h6
-  have h7 := hF.approx (ζ + l) ⟨by rw [h1]; exact hΛ, h4⟩
-  have h8 : ∀ θ ∈ Θ, θ (ζ + l) * G θ (emb S fun i => ((ζ + l) i : F) / D) = θ (ζ + l) *
-      G θ ((emb S fun i => (ζ i : F) / D).1 + archEmbeddingDiv S n D l, (emb S fun i => (ζ i : F) / D).2) :=
-    fun θ hθ => by rw [← h1, ← hF.inv θ hθ _ _ h4 _ hζ h3]
-  rwa [Finset.sum_congr rfl h8] at h7
-
 end CellEstimates
 end
 end
@@ -860,34 +808,6 @@ theorem ceil_sq_mul_div_pow_four_le_and_sq_div_ceil_le {s Y c₂ ch : ℝ} {n₀
       _ = _ := by field_simp
   · calc _ ≤ c₂ ^ 2 * s / s ^ 2 := by rw [mul_pow]; gcongr
       _ = _ := by field_simp
-
-theorem Fam.mono {D : 𝓞 F} {c : (Fin n → F) → ℂ} {i₀ K : ℕ} {Λ E E' Bt Bt' X η₀ : ℝ}
-    {Θ : Finset (AddChar (Fin n → SIntegerRing₂ S) ℂ)} {G : AddChar (Fin n → SIntegerRing₂ S) ℂ → Rn S n → ℂ}
-    (h : Fam D c i₀ K Λ E Bt X η₀ Θ G) (hE : E ≤ E') (hB : Bt ≤ Bt') :
-    Fam D c i₀ K Λ E' Bt' X η₀ Θ G :=
-  ⟨h.smooth, fun ζ hζ => (h.approx ζ hζ).trans hE,
-    h.deriv.imp fun _ hB' => ⟨hB'.1, hB'.2.trans hB⟩, h.cnd, h.inv⟩
-
-open Classical in
-theorem Fam.split {D : 𝓞 F} {c : (Fin n → F) → ℂ} {i₀ K : ℕ} {Λ E Bt X η₀ : ℝ}
-    {Θ : Finset (AddChar (Fin n → SIntegerRing₂ S) ℂ)} {G : AddChar (Fin n → SIntegerRing₂ S) ℂ → Rn S n → ℂ}
-    (h : Fam D c i₀ K Λ E Bt X η₀ Θ G) (ζ : Fin n → SIntegerRing₂ S)
-    (hζ : emb S (fun i => (ζ i : F) / D) ∈ box S n i₀ Λ) :
-    ‖c (fun i => (ζ i : F) / D) - if 1 ∈ Θ then G 1 (emb S fun i => (ζ i : F) / D) else 0‖ ≤
-      E + ∑ θ ∈ Θ.erase 1, ‖G θ (emb S fun i => (ζ i : F) / D)‖ := by
-  have h1 := h.approx ζ hζ
-  set x := emb S fun i => (ζ i : F) / D
-  have h2 : ∑ θ ∈ Θ, θ ζ * G θ x = (if 1 ∈ Θ then G 1 x else 0) + ∑ θ ∈ Θ.erase 1, θ ζ * G θ x := by
-    split_ifs with h3
-    · rw [← Finset.add_sum_erase _ _ h3]; simp
-    · rw [Finset.erase_eq_of_notMem h3, zero_add]
-  have h3 : ‖∑ θ ∈ Θ.erase 1, θ ζ * G θ x‖ ≤ ∑ θ ∈ Θ.erase 1, ‖G θ x‖ :=
-    (norm_sum_le _ _).trans (Finset.sum_le_sum fun θ hθ => by
-      rw [norm_mul, norm_char (h.cnd θ (Finset.mem_of_mem_erase hθ)).1, one_mul])
-  rw [h2, ← sub_sub] at h1
-  have := norm_le_norm_add_norm_sub' (c (fun i => (ζ i : F) / D) - if 1 ∈ Θ then G 1 x else 0)
-    (∑ θ ∈ Θ.erase 1, θ ζ * G θ x)
-  linarith
 
 end CellEstimates
 end

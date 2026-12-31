@@ -52,30 +52,6 @@ theorem cl_pi (a : M'.B) : ∃ d : M.B, s.π a = (p : ℤ_[p]) ^ s.k • d := by
   choose d hd using ((s.hV w).1 hw).2
   exact ⟨d, (s.hπ w hw).symm.trans (funext hd)⟩
 
-theorem cluster_of_eqv₃ (hI : ClassesOfPoint p) {μ C : ℝ} (hF : s.Fine μ C) {x w : z'.G.CC} {κ : z.G.CC} (hx : z'.Cl x)
-    (hw : z'.Cl w) (he : Eqv z'.β x w) (h : s.Clu x κ) : s.Clu w κ := by
-  obtain ⟨a, rfl⟩ := he
-  obtain ⟨κ0, b, n0, rfl⟩ := h
-  obtain ⟨κ1, n1, d1⟩ := hF.2.2.2.1 x hx
-  obtain ⟨κ2, n2, d2⟩ := hF.2.2.2.1 _ hw
-  have d0 : ‖x - s.φ κ0‖ ≤ μ := (n0.2 κ1 n1.1).trans d1
-  have c0 : z.Cl (κ0 + z.β (s.π a)) := by
-    unfold Pt.Cl
-    rw [(((hI X M z).2.2.2.2.2.2.1 κ0).2.2.2.1 _ ⟨s.π a, rfl⟩).1]
-    exact n0.1
-  have d3 : ‖κ2 - (κ0 + z.β (s.π a))‖ ≤ μ := by
-    rw [← s.φ_norm, map_sub, map_add]
-    have : s.φ κ2 - (s.φ κ0 + s.φ (z.β (s.π a))) =
-        -(x + z'.β a - s.φ κ2) + ((x - s.φ κ0) + (z'.β a - s.φ (z.β (s.π a)))) := by ring
-    rw [this]
-    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (by rwa [norm_neg]) ?_)
-    exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le d0 (cl_step_beta s hF.1.le hF.2.2.1 a))
-  obtain ⟨c, hc⟩ := hF.2.1 _ _ n2.1 c0 d3
-  obtain ⟨d, hd⟩ := cl_pi s a
-  refine ⟨κ2, c + b - d, n2, ?_⟩
-  rw [smul_sub, smul_add, cl_beta_sub, cl_beta_add, ← hd]
-  linear_combination hc
-
 theorem cl_q_conj {v : X.F} (hv : v ∈ M.V) (y : Sym M M) (hy : y.Conj v) (a : M.B) : y.q a = a := by
   obtain ⟨w, hw, rfl⟩ := exists_mem_ab_eq₃ M a
   rw [← y.hq w hw, hy.2 w hw, ab_conj_of_mem₂ M hv hw]

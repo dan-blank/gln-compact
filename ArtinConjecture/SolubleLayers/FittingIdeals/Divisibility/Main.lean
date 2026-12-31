@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.BlockMinors
-import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.MatrixRestriction
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.PresentedModule
 import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.ArithmeticReduction
 import ArtinConjecture.SolubleLayers.FittingIdeals.Bundles.Main
 import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.PrimitiveMeasures

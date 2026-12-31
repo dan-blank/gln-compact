@@ -42,8 +42,6 @@ structure IsGal0 (π : FC n) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (r :
 def PolarizedGaloisRepExistenceWtDivFour : Prop := ∀ (n : ℕ) (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι,
   0 < n → π.π.IsRegularAlgebraic → IsPolarizedPair₂ π F χ → ∃ ρ ν, IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
     IsTotallyOddPolarized π.k (gen ρ) fun g => eps l g ^ (1 - (n : ℤ)) * ν g
-def IsShinRegular {K : Type} [Field K] (a : (K →+* ℂ) → Fin n → ℤ) : Prop := Odd n ∨
-  (Even n ∧ ∃ τ, ∃ i j : Fin n, Even i.val ∧ j.val = i.val + 1 ∧ a τ j < a τ i)
 def PA (F : Fld) (π : FC n) (ι : Ql l ≃+* ℂ) (ρ : Rep n (Ol l)) (μ : G → Ql l) : Prop :=
   ∃ (_ : NumberField F) (χ : Hecke F) (ν : G → Ql l), π.π.IsRegularAlgebraic ∧ IsPolarizedPair₂ π F χ ∧ IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
     ∀ g ∈ Gal F, μ g = eps l g ^ (1 - (n : ℤ)) * ν g

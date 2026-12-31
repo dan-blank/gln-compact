@@ -115,16 +115,6 @@ theorem mul_left (h : Small t ε a) (k : Deep s c) (l : θ ≤ s + t := by linar
 theorem mul_right (h : Small t ε a) (k : Deep s c) (l : θ ≤ t + s := by linarith) : Small θ ε (a * c) :=
   let ⟨b, d, r⟩ := h; ⟨b * c, (d.mul k l).of_eq (sub_mul ..), (rank_mul_le_left ..).trans r⟩
 
-theorem exists_off (h : Small θ ε a) (c : S.Countable) (o : a.On Sᶜ) : ∃ b : Bop K, b.On Sᶜ ∧ Deep θ (a - b) ∧ b.rank ≤ ε := by
-  obtain ⟨b, d, r⟩ := h
-  obtain ⟨g, f, k⟩ := exists_perm_off c (fun _ : Unit => a) (fun _ => o) fun _ : Unit => b
-  exact ⟨_, k (), (d.perm g).of_eq (by rw [smul_sub, f ()]), by simpa⟩
-
-theorem tensor (h : Small t ε a) (k : Deep s c) (n : S.Countable) (o : a.On Sᶜ) (p : c.On S) (l : θ ≤ t + s := by linarith) :
-    Small θ (ε * c.rank) (a * c) :=
-  let ⟨b, q, d, r⟩ := h.exists_off n o
-  ⟨b * c, (d.mul k l).of_eq (sub_mul ..), q.rank_mul p disjoint_compl_left ▸ mul_le_mul_of_nonneg_right r c.rank_nonneg⟩
-
 end Small
 
 end SteinbergRankThree.Bop

@@ -1,4 +1,8 @@
-import AbelianVarieties.EllipticCurves.ReductionOfIsogenies
+import AbelianVarieties.EllipticCurves.IsogenyPointCount
+import AbelianVarieties.EllipticCurves.TorsionPoints
+import AbelianVarieties.EllipticCurves.LocalPolynomial
+import AbelianVarieties.EllipticCurves.MaximalUnramifiedSubfield
+import AbelianVarieties.EllipticCurves.ReductionHomomorphism
 import ForMathlib.Compatibility.MemLp
 
 namespace Map

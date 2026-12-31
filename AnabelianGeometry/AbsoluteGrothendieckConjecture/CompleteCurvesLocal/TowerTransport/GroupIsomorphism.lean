@@ -388,9 +388,6 @@ theorem transportCharacterRel_mem (hr : transportCharacterRel σ φ V V' w w') (
 theorem transportCharacterRel_val (hr : transportCharacterRel σ φ V V' w w') (v : X'.F) : w' v = chi p σ * σ • w (φ.symm v) := by
   rw [← (hr _).2, MulEquiv.apply_symm_apply]
 
-theorem transportCharacterRel_symm (hr : transportCharacterRel σ φ V V' w w') : transportCharacterRel σ⁻¹ φ.symm V' V w' w := fun v =>
-  ⟨(transportCharacterRel_mem hr v).symm, by rw [transportCharacterRel_val hr v, chi_inv_mul_inv_smul_chi_mul_smul]⟩
-
 theorem transportCharacterRel_open (h : towerTransportData A A' σ φ) (hr : transportCharacterRel σ φ V V' w w') (hV : IsOpen (V : Set X.F)) :
     IsOpen (V' : Set X'.F) := by
   have e : (V' : Set X'.F) = φ.symm ⁻¹' (V : Set X.F) := Set.ext (transportCharacterRel_mem hr)

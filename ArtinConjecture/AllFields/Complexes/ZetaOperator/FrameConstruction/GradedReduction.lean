@@ -73,8 +73,6 @@ theorem comp (hg : Rep b c k G g) (hf : Rep a b n F f) : Rep a c (n + k) (G ∘[
   fun i j h x => (hg _ j (by omega) _).trans (congrArg g (hf i _ rfl x))
 
 theorem cast (h : Rep a b n F f) (k : ℤ) (e : n = k := by omega) : Rep a b k F f := e ▸ h
-theorem congr (h : Rep a b n F f) (e : ∀ x, f x = f' x) : Rep a b n F f' := funext e ▸ h
-
 theorem sub (h : Rep a b n F f) (h' : Rep a b n F' f') : Rep a b n (F - F') fun x => f x - f' x := fun i j e x => by simp [h i j e, h' i j e]
 theorem zsmul (h : Rep a b n F f) (k : ℤ) : Rep a b n (k • F) fun x => k • f x := fun i j e x => (map_zsmul (b.ρ j) k _).trans (congrArg _ (h i j e x))
 theorem smul (h : Rep a b n F f) (k : A) : Rep a b n (k • F) fun x => φ k • f x := fun i j e x => by simp [h i j e]

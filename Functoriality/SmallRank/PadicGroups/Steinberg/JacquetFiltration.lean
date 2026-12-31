@@ -91,24 +91,8 @@ namespace LocalCoefficients.SteinbergJacquetFiltration
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.SquareIntegrableExponents AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Red
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ}
-def m0 (n : ℕ) : Fin n → ℤ := fun a => -(a : ℤ)
-def mp (n : ℕ) : Fin n → ℤ := fun a => (a : ℤ)
 abbrev GG (v : Pl F) (n : ℕ) := GL (Fin n) (Fv F v)
-abbrev InducedTrivialRep (v : Pl F) (n : ℕ) := leviInductionSpace ((glD v (Fin n)).L (m0 n)).subtype ((glD v (Fin n)).U (m0 n))
-  (1 : Representation ℂ ((glD v (Fin n)).L (m0 n)) ℂ)
-abbrev XX (v : Pl F) (n : ℕ) : Representation ℂ (GG v n) (InducedTrivialRep v n) := leviInducedRepresentation _ _ _
-abbrev UnipotentCoinvariantKernel₃ (v : Pl F) (n : ℕ) := cv (XX v n) (unipotentRadicalGL (mp n) (Fv F v))
 theorem exh (μ : Fin n → ℤ) : IsExhaustedByCompactSubgroups (unipotentRadicalGL μ (Fv F v)) := (glD v (Fin n)).exh (μ := μ) trivial
-def al (v : Pl F) (s : Equiv.Perm (Fin n)) (x : Fin n → ℤ) : ℂ :=
-  ((qv v ^ ((S (m0 n) (x ∘ s.symm) : ℝ) / 2 - (S (mp n) x : ℝ) / 2) : ℝ) : ℂ)
-def x0 (n : ℕ) : Fin n → ℤ := fun a => (n : ℤ) ^ (a : ℕ)
-structure Dat (v : Pl F) (n N : ℕ) (A : ℕ → Submodule ℂ (InducedTrivialRep v n)) (s : Fin N → Equiv.Perm (Fin n))
-    (Φ : Fin N → InducedTrivialRep v n →ₗ[ℂ] ℂ) : Prop where
-  c : WhittakerFunctionals.Cells (weightParabolicGL v (m0 n)) (weightParabolicGL v (mp n)) fun j => permGL _ (s j)
-  sup : ∀ i f, f ∈ A i ↔ ∀ g, f.1 g ≠ 0 → g ∈ WhittakerFunctionals.OO (weightParabolicGL v (m0 n)) (weightParabolicGL v (mp n)) (fun j => permGL _ (s j)) i
-  st : ∀ i, ∀ q ∈ weightParabolicGL v (mp n), ∀ f ∈ A i, XX v n q f ∈ A i
-  eig : ∀ x (i : Fin N), ∀ f ∈ A (i + 1), Φ i (XX v n (tG v x) f) = al v (s i) x • Φ i f
-  fl : Fl (XX v n (tG v (x0 n))) (UnipotentCoinvariantKernel₃ v n) N A Φ fun i => al v (s i) (x0 n)
 theorem FlagStepOccurs.mono {V : Type} [AddCommGroup V] [Module ℂ V] {N} {A : ℕ → Submodule ℂ V} {Φ : Fin N → V →ₗ[ℂ] ℂ} {Y Y' i}
     (h : FlagStepOccurs A Φ Y i) (le : Y ≤ Y') : FlagStepOccurs A Φ Y' i := let ⟨f, a, b⟩ := h; ⟨f, le a, b⟩
 end LocalCoefficients.SteinbergJacquetFiltration

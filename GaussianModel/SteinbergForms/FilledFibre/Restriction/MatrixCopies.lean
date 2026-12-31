@@ -1,4 +1,4 @@
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.FrameLimits
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Values
 import GaussianModel.SteinbergForms.FilledFibre.Forms.Matrices
 
 noncomputable section

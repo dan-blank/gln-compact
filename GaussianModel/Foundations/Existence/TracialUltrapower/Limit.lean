@@ -68,7 +68,6 @@ theorem eq_iff (h : u.Lim a x) (k : u.Lim b y) : x = y ↔ Tendsto (fun n => ‖
 theorem eq (h : u.Lim a x) (k : u.Lim b y) (e : ∀ᶠ n in U, a n = b n) : x = y :=
   (h.eq_iff k).2 (tendsto_const_nhds.congr' (e.mono fun n e => by simp [e]))
 
-theorem unique (h : u.Lim a x) (k : u.Lim a y) : x = y := h.eq k (by simp)
 theorem congr (h : u.Lim a x) (e : ∀ n, a n = b n) : u.Lim b x := funext e ▸ h
 theorem isSelfAdjoint (h : u.Lim a x) (e : ∀ᶠ n in U, IsSelfAdjoint (a n)) : IsSelfAdjoint x := h.star.eq h e
 theorem commute (h : u.Lim a x) (k : u.Lim b y) (e : ∀ᶠ n in U, Commute (a n) (b n)) : Commute x y := (h.mul k).eq (k.mul h) e

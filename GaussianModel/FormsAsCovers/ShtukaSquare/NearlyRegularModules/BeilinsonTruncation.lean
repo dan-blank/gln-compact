@@ -69,9 +69,6 @@ def IsTrunc (L : (lines r).Mod R) : Prop := ∃ V, IsExt L.obj ((𝔸.U R).obj X
 variable (s X) in
 def trunc : (lines r).Mod R := @Classical.epsilon _ ⟨0⟩ (IsTrunc s X)
 
-variable (s X) in
-def irreg : ℝ := high (s.lines R) (trunc s X)
-
 theorem isTrunc (t : Descent.Tame s X) : IsTrunc s X (trunc s X) :=
   have ⟨L, V, _, _, t, le, ge, _⟩ := exists_sections s t.neg t.fin
   Classical.epsilon_spec (p := IsTrunc s X) ⟨L, V, t.isExt, le, ge⟩

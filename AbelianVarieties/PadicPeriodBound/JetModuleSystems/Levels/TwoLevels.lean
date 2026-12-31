@@ -20,8 +20,6 @@ variable {c}
 variable (c)
 def φ (p : ℕ) : PolynomialFractionsAmbient m n := if h : c.Cr < p ∧ p.Prime then (c.crys p h.1 h.2).φ c.C else 1
 variable {c} (v : Win c.F)
-abbrev l₀ := c.lv (fun j => pw v (2 * k - 1) j * c.D j) (fun j => pw v (2 * k - 1) j * (c.τ j * c.D j)) 1
-abbrev hi := c.aD (pw v (2 * k)) 1
 end Cx
 
 end JetModuleSystems.S

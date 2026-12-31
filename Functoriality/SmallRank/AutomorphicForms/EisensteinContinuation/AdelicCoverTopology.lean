@@ -269,7 +269,6 @@ variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl
   {ψ : GlobalAddCharacter F S0} {C : SemilocalMetaplecticCovers ψ n} {M : Mps ψ n} {m : SymplecticMeasureData F S0 n} {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ}
   {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
 variable [NeZero n] {σ : GA F S0 n → AdelicMetaplecticGroup C M}
-theorem npos (g : GA F S0 n) : 0 < quotientNormSp g := one_pos.trans_le (one_le_quotientNormSp g)
 theorem gen_lt {h : AdelicMetaplecticGroup C M → ℂ} (hh : Gen h) (k : AdelicMetaplecticGroup C M) : Gen fun w => h (k * w) := fun z x hz => by
   dsimp only
   rw [← mul_assoc, ker_comm hz, mul_assoc, hh z _ hz]

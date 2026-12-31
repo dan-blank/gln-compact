@@ -3,7 +3,6 @@ import GaussianModel.RankTwo.Automorphic.Covers.LocalFactors.PrimePowerMeasures
 import GaussianModel.RankTwo.Automorphic.Covers.Curve.VerticalShifts
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.ExplicitFormula.QuadraticInduction
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Statement.RegularForms
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.LocalTermsDetermine
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.InvariantMean
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.Motives.Defs
 

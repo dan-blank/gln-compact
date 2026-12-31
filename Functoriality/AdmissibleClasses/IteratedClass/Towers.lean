@@ -16,19 +16,4 @@ inductive CyclicAlternatingTower : Fld → Fld → Prop
       CyclicAlternatingTower k k' → d.Prime → CyclicAlternatingTower k k''
   | alt (k k' K L : Fld) [NumberField k'] [NumberField K] [NumberField L] (X : E.A5 k' K L) : CyclicAlternatingTower k k' → CyclicAlternatingTower k L
 def Tr (k K : Fld) [NumberField k] [NumberField K] : Prop := AIx k K ∧ BCx k K
-section
-variable {k K M : Fld} [NumberField k] [NumberField K] [NumberField M]
-theorem Tr.trans (a : k ≤ K) (b : K ≤ M) (x : Tr k K) (y : Tr K M) : Tr k M := by
-  refine ⟨fun B u => ?_, fun A u => ?_⟩
-  · obtain ⟨B₁, u₁, e₁⟩ := y.1 B u
-    obtain ⟨B₂, u₂, e₂⟩ := x.1 B₁ u₁
-    refine ⟨B₂, u₂, ?_⟩
-    rw [e₂, e₁]
-    exact ((SolubleTowers.N.syA k K a (rank B) 0 (wS B) 0).2.2.2 M b).1 (SolubleTowers.M.ws M B B).1
-  · obtain ⟨A₁, u₁, e₁⟩ := x.2 A u
-    obtain ⟨A₂, u₂, e₂⟩ := y.2 A₁ u₁
-    refine ⟨A₂, u₂, ?_⟩
-    rw [e₂, e₁]
-    exact ((SolubleTowers.N.syA k K a 0 0 (wS A) 0).2.2.2 M b).2
-end
 end AdmissibleClasses.Q

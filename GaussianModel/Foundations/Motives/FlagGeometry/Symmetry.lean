@@ -38,9 +38,6 @@ variable {y}
 
 theorem in_neutral_aut : (τ • y).In (fun X => Neutral X) ↔ y.In fun X => Neutral X := by simp only [← height_eq_zero, height_aut]
 
-theorem Simple.aut (h : y.Simple) (τ : Aut L) : (τ • y).Simple :=
-  ⟨h.scores.imp fun _ k => k.map _, fun t => eheight_ne_top.1 (by simpa using eheight_ne_top.2 (h.bdl t))⟩
-
 protected theorem Simple.perm (h : y.Simple) (g) : (y.map (.ofEmb (perm g))).Simple := ⟨h.scores.imp fun _ k => k.map _, by simpa using h.bdl⟩
 
 theorem In.aut {P : Class L} {τ : Aut L} (h : y.In fun X => P X) (k : P (Aut.graph τ)) : (τ • y).In fun X => P X := fun t => P.relImage k (h t)

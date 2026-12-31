@@ -31,9 +31,6 @@ theorem mul (h : Within S γ) (k : Within S δ) : Within S (γ * δ) := ⟨fun x
 
 theorem inv (h : Within S γ) : Within S γ⁻¹ := ⟨fun x p n => by simpa using (h.1 (γ.symm x) p n).symm, fun x z => γ.symm_apply_eq.2 (h.2 x z).symm⟩
 
-theorem conj (h : Within S γ) (g : Perm Site) : Within (g '' S) (permute (along g) * γ * (permute (along g))⁻¹) :=
-  ⟨fun x p n => (h.1 _ _ (by simpa using n)).trans (by simp), fun x z => (congrArg (permute (along g)) (h.2 ((permute (along g)).symm x) fun p m => z (along g p) ⟨_, m, rfl⟩)).trans (by simp)⟩
-
 theorem mul_apply (h : Within S γ) (k : Within Sᶜ δ) (x) : γ (δ x) = γ x + (δ x - x) := by
   rw [← h.2 (δ x - x) fun p m => by simp [k.1 x p (not_not.2 m)]]; simp
 

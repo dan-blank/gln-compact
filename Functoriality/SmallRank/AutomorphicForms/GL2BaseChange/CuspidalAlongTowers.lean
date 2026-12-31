@@ -21,7 +21,8 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.LocalFactors
 import Functoriality.SmallRank.PadicGroups.IwahoriSegments.Segments
 import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.SegmentParameters
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CentralCharacter
-import Functoriality.SmallRank.Curves.MoretBailly.CongruentUnits
+import Functoriality.SmallRank.Curves.DiagonalCurves.CharacterCounting
+import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ChebotarevDegreeOne
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.ComplexParameters
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.SupportCounting
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main

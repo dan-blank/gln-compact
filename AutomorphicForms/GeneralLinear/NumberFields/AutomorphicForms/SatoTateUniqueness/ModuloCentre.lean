@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTateUniqueness.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.LanglandsGroup.UniquenessStatement
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.SatoTate.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.LanglandsGroup.Uniqueness
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 

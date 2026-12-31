@@ -52,13 +52,6 @@ def system (i : 𝒳.ι) : (𝒳.var A).System (𝒳.target i).Var where
 
 @[irreducible] def formula (i : 𝒳.ι) : Formula (𝒳.map i) := Classical.arbitrary _
 
-def twist {N : Type} [AddCommMonoid N] : (𝒳.ι → N) →+ N where
-  toFun a := ∑ i, (𝒳.formula i).deg • a i
-  map_zero' := by simp
-  map_add' := by simp [Finset.sum_add_distrib]
-
-def subst : 𝒳.Poly A →ₐ[A] MvPolynomial X.Var A := aeval fun s => MvPolynomial.map (Int.castRingHom A) ((𝒳.formula s.1).val s.2)
-
 def Over {K : Type} [Field K] (v : 𝒳.Var → K) (x : X.Var → K) : Prop := v ∈ 𝒳.points K ∧ x ≠ 0 ∧
   ∀ p : MvPolynomial (𝒳.Var ⊕ X.Var) ℤ, (∀ (y : X.points Qbar) (t : 𝒳.ι → Qbar) (c : Qbar),
     aeval (Sum.elim (fun s : 𝒳.Var => t s.1 * (𝒳.map s.1 y).1.rep s.2) (c • y.1.rep)) p = 0) → aeval (Sum.elim v x) p = 0

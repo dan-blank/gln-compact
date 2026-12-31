@@ -78,46 +78,4 @@ structure Stages extends RegularFormGerms n K 𝒰 X Λ where
 
 attribute [instance] Stages.fintype Stages.isMean
 
-structure IsSlow (𝒰 : Ultrafilter I) (l : Filter (I → ℕ)) : Prop where
-  neBot : l.NeBot
-  countableInter : CountableInterFilter l
-  tendsto : ∀ᶠ m in l, Tendsto m 𝒰 atTop
-  diag {P : ℕ → I → Prop} : (∀ k, ∀ᶠ i in 𝒰, P k i) → ∀ᶠ m in l, ∀ᶠ i in 𝒰, P (m i) i
-
-def RegularFormGerms.Integral (Z : RegularFormGerms n K 𝒰 X Λ) (v : Λ) (D : Divisor n) (a : I → X → Bop K) : Prop :=
-  a ∈ Z.regular D ∧ ∃ W, ∀ x ∈ Z.pts W, ∀ t < -Z.weight v x D, ∀ᶠ i in 𝒰, Deep t (a i (x i))
-
-def Stages.Makes (Z : Stages n K 𝒰 X Λ) (v w : Λ) (φ : I → X → X) (W : Finset (Wall n)) (A : Set (I → X))
-    (Good : (D E : Divisor n) → (θ ε : ℝ) → Set Site → (I → Bop K) → (I → X → Bop K) → Prop) : Prop :=
-  ∀ ⦃α ρ : Type⦄ [Finite α] [Finite ρ] {D E : α → Divisor n} {θ : α → ℝ} {y : α → I → Bop K} {P Q : ρ → Divisor n} {p q : ρ → I → Bop K}
-    {c : ρ → I → X → Bop K} {ε : ℝ} {S : Set Site}, 0 < ε → (∀ j, 0 < θ j) → S.Countable → (∀ j, (D j).support ⊆ W) → (∀ j, (E j).support ⊆ W) →
-    (∀ j, Limited 𝒰 (y j) ∧ Tendsto (fun i => Z.copies i * (y j i).len (-Z.height v (D j))) 𝒰 (𝓝 0)) →
-    (∀ r, (P r).support ⊆ W ∧ (Q r).support ⊆ W ∧ Limited 𝒰 (p r) ∧ Limited 𝒰 (q r) ∧ (∃ S ⊆ Z.sitesᶜ, S.Countable ∧ ∀ i x, (c r i x).On S) ∧
-      Z.clear W (c r) ∧ Z.Acts (Z.pts W) (c r) (fun _ => P r) (fun _ => Q r) (p r) (q r)) →
-    ∃ Φ : Divisor n → (I → Bop K) →+ I → X → Bop K,
-      (∀ r, ∀ x ∈ A, ∀ t, ∀ δ > 0, ∀ᶠ i in 𝒰, Small t δ (c r i (φ i (x i)) * Φ (P r) (p r) i (x i) - Φ (Q r) (q r) i (x i))) ∧ ∀ j,
-        let u := Z.lift v (D j) * y j
-        Good (D j) (E j) (θ j) ε S u (Φ (D j) u) ∧ ∀ᶠ i in 𝒰, Z.copies i * (Z.read v (D j) (D j) i * u i).len (θ j - Z.height v (D j)) ≤
-          Z.unit * volume (D j) * (Z.mass w i fun l => (Φ (D j) u i (Z.pt w i l)).len (θ j - Z.height v (D j))) + ε
-
-structure Stages.Twigs (Z : Stages n K 𝒰 X Λ) where
-  Frac : Λ → Divisor n → (I → X → Bop K) → Prop
-  mem {v D a} : Frac v D a → a ∈ Z.regular D
-  deep {v D a} : Frac v D a → ∃ W, ∀ x ∈ Z.pts W, ∀ t < -Z.weight v x D, ∀ᶠ i in 𝒰, Deep t (a i (x i))
-  slow : Filter (I → ℕ)
-  isSlow : IsSlow 𝒰 slow
-  perm {v D a} {g : Equiv.Perm Site} : Frac v D a → (∀ s ∈ Z.sites, g s = s) → Frac v D (g • a)
-  diag {v D E} {ε : ℕ → ℝ} {a : ℕ → I → X → Bop K} : Tendsto ε atTop (𝓝 0) → (∀ k, Frac v (D + ε k • E) (a k)) →
-    ∀ᶠ m in slow, Z.Integral v D fun i => a (m i) i
-  diag_std [NeZero n] {v D} {ε : ℕ → ℝ} {a : ℕ → I → X → Bop K} : Tendsto ε atTop (𝓝 0) → (∀ k, Frac v (D + ε k • Divisor.std n 1) (a k)) →
-    ∀ᶠ m in slow, Frac v D fun i => a (m i) i
-  Alike : Λ → Λ → (I → X → X) → Prop
-  walls : Finset (Wall n)
-  make (v) {W} : walls ⊆ W → Z.Makes v v (fun _ => id) W (Z.pts W) fun D E θ ε S u a => Frac v D a ∧
-    ∃ (N : ℕ) (r : Fin N → I → X → Bop K), (∀ l, Z.Integral v E (r l) ∧ ∀ i, Off S (r l i)) ∧ ∀ᶠ i in 𝒰,
-      Z.unit * volume E * (Z.mass v i fun l => (a i (Z.pt v i l)).len (θ - Z.height v D)) ≤ Z.copies i * len (Finset.univ.sup fun l =>
-        (Stage.mix (Z.block v (D + E) i) (r l i ∘ Z.pt v i) * (Z.read v D (D + E) i * u i)).lattice) (ball (θ - Z.height v (D + E))) + ε
-  moved {v w φ W} : Alike v w φ → walls ⊆ W → Z.Makes v w φ W (.range fun (l : ∀ i, Z.Idx w i) i => Z.pt w i (l i)) fun D _ _ _ _ _ a =>
-    (∃ S ⊆ Z.sitesᶜ, S.Countable ∧ ∀ i x, (a i x).On S) ∧ ∀ t < -Z.height v D, ∀ᶠ i in 𝒰, ∀ l, Deep t (a i (Z.pt w i l))
-
 end SteinbergForms.Filling

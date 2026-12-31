@@ -68,8 +68,6 @@ theorem leg_null (m : x ∈ small 𝒰 ℂ_[ℓ]) : Null 𝒰 fun s => (y s).leg
   filter_upwards [h.ne, k, null_iff.1 m _ (mul_pos o p), (tendsto_const_nhds.nnrpow t (.inr q)).eventually_lt_const ((NNReal.lt_rpow_inv_iff q).1 l)] with s n k m l
   exact (((Roots.leg_le_gauss _ n).trans ((Roots.gauss_le_iff n c).2 (by grw [← k, m]))).trans (mul_le_of_le_one_right' (Roots.norm_lt_one _).le)).trans_lt l
 
-omit h in
-theorem const {y : Roots ℂ_[ℓ]} (h : y ≠ 0) : Tame 𝒰 fun _ => y := ⟨⟨_, fun _ => le_rfl⟩, fun k => h (Roots.height_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds k))⟩
 end Tame
 
 namespace Shtuka

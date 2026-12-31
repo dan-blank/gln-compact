@@ -54,7 +54,5 @@ def ResBd : Prop := Ana → ForallTwistData fun k _ _ _ _ _ _ _ _ T gc => ∀ R 
 
 def TestMeansOfCoefficients : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest2 ∧ MeanTest
 def XMeanTest2 : Prop := ArtinGalois.SliceCentralCharacter.Coef → MeanTest2
-def XContPsi : Prop := ContPsi
 def MaximumPrincipleInput : Prop := MultivariableMaximumPrinciple
-def J : Prop := XMeanTest2 → XContPsi → MaximumPrincipleInput → TestPolynomialLengthBound → ResExp → TestPolynomialLowRankTerms
 end ArtinGalois.AutomorphicHeckeAnalysis.Pl

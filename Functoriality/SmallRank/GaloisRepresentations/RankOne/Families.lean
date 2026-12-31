@@ -9,10 +9,6 @@ def PolarizedGaloisRepFamily (n : ℕ) (C : FC n → Prop) : Prop :=
   ∀ (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι, C π →
   0 < n → π.π.IsRegularAlgebraic → IsPolarizedPair₂ π F χ → ∃ ρ ν, IsGaloisCharacterOfHecke ι χ ν ∧ IsGal0 π l ι ρ ∧
     IsTotallyOddPolarized π.k (gen ρ) fun g => eps l g ^ (1 - (n : ℤ)) * ν g
-def PolarizedGaloisRepRankFamily (n : ℕ) (C : FC n → Prop) : Prop :=
-  ∀ (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) (l : ℕ) [Fact l.Prime] ι a ρ, C π →
-  0 < n → π.π.Wt a → IsConjugateDualPair π F χ → IsShinRegular a → IsLatticeInAttachedGaloisRep π l ι ρ →
-  ∀ P hP, (l : Zb) ∈ P → WDl ι (π.pt P hP) ρ (π.normalizedTwistParameter P hP)
 def TRe {n : ℕ} (π : FC n) : Prop := IsTotallyReal π.k
 def HasParallelWeight {n : ℕ} (π : FC n) : Prop := ∃ a : Fin n → ℤ, π.π.Wt fun _ => a
 def Alg {k : Type} [Field k] [NumberField k] (χ : Hecke k) (a : (k →+* ℂ) → ℤ) : Prop :=

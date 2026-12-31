@@ -59,7 +59,6 @@ theorem has_pull : Has (N'.pull g) F f ↔ Has N' F (g ∘ₗ f) := .rfl
 
 namespace Has
 theorem mono (l : N ≤ P) (h : Has N F f) : Has P F f := Colon.mono l h
-theorem sup (h : Has N F f) (k : Has N G f) : Has N (F ⊔ G) f := Colon.sup h k
 theorem add (h : Has N F f) (k : Has N F f') : Has N F (f + f') := Colon.add h k
 theorem neg (h : Has N F f) : Has N F (-f) := by simpa [Has, Colon] using h
 theorem sub (h : Has N F f) (k : Has N F f') : Has N F (f - f') := sub_eq_add_neg f f' ▸ h.add k.neg
@@ -67,8 +66,6 @@ theorem of_mem (h : piece X f ∈ N) : Has N X f := has_iff.2 ⟨ι, ‹_›, X,
 theorem push (h : Has N F f) (g : V →ₗ[Tame] V') : Has (N.push g) F (g ∘ₗ f) := has_pull.1 (h.mono (Submodule.le_comap_map ..))
 
 theorem zero (h : ∀ u ∈ vectors (sat F), f u = 0) : Has N F f := of_mem (by simp [piece_congr (f' := 0) h])
-theorem congr (h : Has N F f) (e : ∀ u ∈ vectors (sat F), f u = f' u) : Has N F f' := by simpa using h.sub (zero (f := f - f') (by simpa [sub_eq_zero]))
-
 theorem sum {α : Type} {s : Finset α} {f : α → _} (h : ∀ a ∈ s, Has N F (f a)) : Has N F (∑ a ∈ s, f a) := Finset.sum_induction _ _ (fun _ _ => add) (zero (by simp)) h
 
 end Has

@@ -1,4 +1,4 @@
-import ArtinConjecture.AllFields.Lifts.Twists.Defs
+import ArtinConjecture.AllFields.GaloisPoints.LocalGenerators
 import ArtinConjecture.AllFields.Monodromy.AmpleMonotone
 import ArtinConjecture.AllFields.Lifts.Tori.LocalTorsion
 namespace ArtinAllFields.GaloisLifts.EnlargementTwists.Aux

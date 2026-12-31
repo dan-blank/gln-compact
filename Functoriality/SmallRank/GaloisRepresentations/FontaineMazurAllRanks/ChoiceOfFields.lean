@@ -3,7 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurAllRanks.Cyclo
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromyAllRanks.TraceIdentity
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurRegularWeights.ChoiceOfFields
 import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.ChoiceOfFieldsNoncongruent
-import Functoriality.SmallRank.GaloisRepresentations.DeterminantClasses.TracesInFiniteField
 section
 
 open scoped Matrix Pointwise Classical

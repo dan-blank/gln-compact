@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.Conclusions
+import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.GaloisHypotheses
 section
 open Filter
 namespace SymmetricPowerDeduction
@@ -159,45 +159,6 @@ theorem stable_sat (hq : 0 < l.q) {φ : l.Par} (h : Unr φ)
     Complex.cpow_neg]; simp
 end Laws
 end Loc
-end SymmetricPowerDeduction
-end
-section
-open Filter
-namespace SymmetricPowerDeduction
-open Loc AutomorphicData
-variable (W : AutomorphicData)
-
-structure IfNice : Prop where
-  nice_zero : ∀ K, Nice (0 : W.Fam K)
-  nice_add : ∀ {K} {φ ψ : W.Fam K}, Nice φ → Nice ψ → Nice (φ + ψ)
-  nice_shift : ∀ {K} {φ : W.Fam K} (x : ℝ), Nice φ → Nice (shiftFamily x φ)
-  nice_ind : ∀ {F K : TotallyRealSubfield} (h : F ≤ K) {φ : W.Fam K} (N : ℕ), (∀ w, parameterDim (φ w) = N) →
-    (∀ᶠ w : TotallyRealFieldFinitePlace K in cofinite, Unr (φ (.inl w))) → Nice φ → Nice (InduceFamily h φ)
-  meroFuncEq_zero : ∀ K, HasMeromorphicFunctionalEq (0 : W.Fam K)
-  meroFuncEq_add : ∀ {K} {φ ψ : W.Fam K}, HasMeromorphicFunctionalEq φ → HasMeromorphicFunctionalEq ψ → HasMeromorphicFunctionalEq (φ + ψ)
-  meroFuncEq_shift : ∀ {K} {φ : W.Fam K} (x : ℝ), HasMeromorphicFunctionalEq φ → HasMeromorphicFunctionalEq (shiftFamily x φ)
-  meroFuncEq_ind : ∀ {F K : TotallyRealSubfield} (h : F ≤ K) {φ : W.Fam K} (N : ℕ), (∀ w, parameterDim (φ w) = N) →
-    (∀ᶠ w : TotallyRealFieldFinitePlace K in cofinite, Unr (φ (.inl w))) → HasMeromorphicFunctionalEq φ → HasMeromorphicFunctionalEq (InduceFamily h φ)
-  lam_fin : ∀ {K} {φ ψ : W.Fam K} {f g : ℂ → ℂ}, Differentiable ℂ f → Differentiable ℂ g →
-    IsLam φ 1 f → IsLam ψ 1 g → (∀ v : TotallyRealFieldFinitePlace K, φ (.inl v) = ψ (.inl v)) →
-    ∀ s, f s * ∏ v : TotallyRealFieldInfinitePlace K, ParameterLFactorInv (φ (.inr v)) s = g s * ∏ v : TotallyRealFieldInfinitePlace K, ParameterLFactorInv (ψ (.inr v)) s
-  lam_mul : ∀ {K} {φ ψ : W.Fam K} {f g k : ℂ → ℂ}, Differentiable ℂ f → Differentiable ℂ g →
-    Differentiable ℂ k → IsLam φ 1 f → IsLam ψ 1 g → IsLam (φ + ψ) 1 k → ∀ s, k s = f s * g s
-
-structure IfReal : Prop where
-  ps_add : ∀ {K} (φ ψ : W.Fam K) v, realPlaceExponents (φ + ψ) v = realPlaceExponents φ v + realPlaceExponents ψ v
-  ps_shift : ∀ {K} (φ : W.Fam K) (x : ℝ) v, realPlaceExponents (shiftFamily x φ) v = (realPlaceExponents φ v).map (· + (x : ℂ))
-  psTensor : ∀ {K} (φ ψ : W.Fam K) v,
-    realPlaceExponents (tensorFamily₂ φ ψ) v = (realPlaceExponents φ v).bind fun p => (realPlaceExponents ψ v).map (p + ·)
-  card_ps : ∀ {K} (φ : W.Fam K) v, (realPlaceExponents φ v).card = parameterDim (φ (.inr v))
-  ps_stable : ∀ {K} (ρ : W.Cusp K) v,
-    (realPlaceExponents (W.par ρ) v).map (fun p => -starRingEnd ℂ p) = realPlaceExponents (W.par ρ) v
-  inG : ∀ {K n lam v₀}, (2 * n + 1).Prime → Dv v₀ 2 → (∀ v, Spread 1 (lam v)) →
-    ∀ τ ∈ W.T K n lam v₀, InRegularSelfDualClass (2 * n + 1) τ ∧ ∀ v, realPlaceExponents (W.par τ) v = symmetricWeights (lam v)
-  temp : ∀ {K m} {τ : W.Cusp K}, Odd m → InRegularSelfDualClass m τ → ∀ v, IsTemperedAt τ v
-
-def CuspidalBaseChangeExists₂ : Prop := ∀ {F K : TotallyRealSubfield} (h : F ≤ K) (m : ℕ) (τ : W.Cusp F), m.Prime → Odd m → InRegularSelfDualClass m τ →
-  ∃ τ' : W.Cusp K, W.par τ' = RestrictFamily h (W.par τ)
 end SymmetricPowerDeduction
 end
 section

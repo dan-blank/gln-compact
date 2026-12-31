@@ -183,13 +183,6 @@ theorem PS.pp {v} (h : PS v) : PP v := by
 
 theorem PP.zero : PP fun _ => 0 := ⟨Empty, ∅, fun _ => 0, fun _ => 0, by simp, by simp⟩
 
-theorem PP.smul {v} (h : PP v) {c : ℝ} (hc : 0 ≤ c) : PP fun k => (c : ℂ) * v k := by
-  obtain ⟨ι, s, r, Z, a, b⟩ := h
-  refine ⟨ι, s, fun i => c * r i, Z, fun i hi => ⟨mul_nonneg hc (a i hi).1, (a i hi).2⟩, fun k => ?_⟩
-  show (c : ℂ) * v k = _
-  rw [b, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun i _ => by push_cast; ring
-
 theorem PS.smul {v} (h : PS v) {c : ℝ} (hc : 0 < c) : PS fun k => (c : ℂ) * v k := by
   obtain ⟨ι, s, r, Z, a, b, i, hi, r0, z0⟩ := h
   refine ⟨ι, s, fun i => c * r i, Z, fun i hi => ⟨mul_nonneg hc.le (a i hi).1, (a i hi).2⟩, fun k => ?_,

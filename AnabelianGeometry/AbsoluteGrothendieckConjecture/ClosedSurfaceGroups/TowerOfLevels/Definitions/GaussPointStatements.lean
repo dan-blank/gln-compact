@@ -20,10 +20,6 @@ def SectionGivesBlock : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (L : Subf
       ∃ x, z.Cl x ∧ z.eta x = - z.G.hy (fun δ => M.ab (cc δ.1)) ∧ ∀ σ : isometricAutFixing A.H,
         z.G.io (chi p ((res σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p)) * σ.1 x - x = - z.β (M.ab (cc σ.1)))
 
-def NoUniversalUnramifiedNorm : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M), M.IsFull → z.Level → ∀ y : X.F,
-    (∀ (k : ℕ) (W : Subgroup X.F), M.IsModPowerKernel k W → ∃ hy : y ∈ W, ∀ φ ∈ HomsOfWeight₂ p X.ρ W 1, φ ⟨y, hy⟩ = 0) →
-    ∀ (k : ℕ) (W : Subgroup X.F), M.IsModPowerKernel k W → ∀ l, IsHom p W l → l y = 0
-
 def CofinalityStatement : Prop := ∀ (X : Ctx p) (M : ℕ → Mod X) (k : ℕ → ℕ),
     (∀ j, (M j).IsFull ∧ (∃ z : Pt (M j), z.Level) ∧ 1 ≤ k j ∧ (M j).IsModPowerKernel (k j) (M (j + 1)).V) →
     ∀ W : Subgroup X.F, IsOpen (W : Set X.F) → ∃ j, (M j).V ≤ W

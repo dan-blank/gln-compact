@@ -31,16 +31,6 @@ theorem exists_inverse {r : ℤ} {H : E[X]} (s : H.Splits) (h : ∀ z, H.IsRoot 
 
 end Quadratic
 
-theorem Fractions.exists_deep (h : Tendsto r σ.𝒰 atTop) : ∃ M, Density ℓ r M 0 ∧ ∀ B C : ℝ, ∀ᶠ i in σ.𝒰, Real.exp (B * σ.N i) / ℓ ^ M i ≤ Real.exp (C * σ.N i) := by
-  have t : Tendsto (fun i => (ℓ : ℝ) ^ (r i).toNat) σ.𝒰 atTop := (tendsto_pow_atTop_atTop_of_one_lt one_lt_prime).comp
-    (tendsto_atTop.2 fun n => (h.eventually_ge_atTop n).mono (by omega))
-  refine ⟨fun i => ℓ ^ (r i).toNat * σ.N i, t.inv_tendsto_atTop.congr' ((h.eventually_ge_atTop 0).mono fun i p => ?_), fun B C => ?_⟩
-  · obtain ⟨n, e⟩ := Int.eq_ofNat_of_zero_le p
-    have := prime_pos (ℓ := ℓ); have := σ.N_pos i
-    simp [e, two_mul, zpow_add₀ (prime_pos (ℓ := ℓ)).ne']; field_simp
-  · filter_upwards [(t.atTop_mul_const (Real.log_pos (one_lt_prime (ℓ := ℓ)))).eventually_ge_atTop (B - C)] with i l
-    rw [prime_pow_eq_exp, ← Real.exp_sub, ← sub_mul]; push_cast; gcongr; linarith
-
 theorem Fractions.tendsto_floor (p : 0 ≤ w) : Tendsto (fun i => (⌊w * σ.N i⌋₊ / σ.N i : ℝ)) σ.𝒰 (𝓝 w) := (tendsto_nat_floor_mul_div_atTop p).comp σ.tendsto_cast
 
 end Maass.Line

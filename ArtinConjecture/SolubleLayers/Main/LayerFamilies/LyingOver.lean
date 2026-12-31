@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies
 import ArtinConjecture.SolubleLayers.Main.AxisData
 import ArtinConjecture.SolubleLayers.Lagrangians.KatzSeries.Reciprocity
-import ArtinConjecture.SolubleLayers.Lagrangians.KatzSeries.TorusData
 import ArtinConjecture.SolubleLayers.Lagrangians.KatzSeries.Measures
 import ArtinConjecture.SolubleLayers.Lagrangians.KuriharaNumbers.AnticyclotomicTorus
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Tame

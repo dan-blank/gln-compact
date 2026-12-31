@@ -73,43 +73,5 @@ def NodalTheoremClosed : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisG
       IsOpen (E1 G : Set E) ∧ (E1 G).Normal ∧
       (∀ v : Fin (G.r + 1), (VertexStabiliser₂ G v).map π = (E1 G).map π ∧ VertexStabiliser₂ G v ⊓ π.ker = (G.D v).map π.ker.subtype) ∧
       ∃ (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), HasCurveVertexStabilisers C ε h
-def ActionOnTowerUnion : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
-    (a b : Fin g → (⊤ : Subgroup π.ker)) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k 0) (ε : ℕ → Qb p)
-    (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), IsCyclotomicSurfaceExtension p π a b → G.Good p (nl π.ker) g → Nodes π (nl π.ker) G.c →
-    CurveSurfaceGroup.Eps p ε → HasCurveVertexStabilisers C ε h → ∀ (e : E) (v w : Fin (G.r + 1)),
-      (∀ d : π.ker, d ∈ G.D v ↔ MulAut.conjNormal e d ∈ G.D w) →
-      h w = h v ∧ ∃ T : Fx (C v).π ≃+* Fx (C w).π, (C v).SemiT (C w) (π e) T ∧
-        (∀ (γ : VertexStabiliser₂ G v) (γ' : VertexStabiliser₂ G w), (γ' : E) = e * γ * e⁻¹ → (C v).ConjugatesAction (C w) T γ γ') ∧
-        ∀ T1 : Fx (C v).π ≃+* Fx (C w).π, (C v).SemiT (C w) (π e) T1 → (∀ (d : G.D v) (d' : G.D w),
-          ((d' : π.ker) : E) = e * (d : π.ker) * e⁻¹ → (C v).ConjugatesAction (C w) T1 (inc G v d) (inc G w d')) → T1 = T
-def EdgeThicknessClass : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
-    (a b : Fin g → (⊤ : Subgroup π.ker)) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k 0) (ε : ℕ → Qb p)
-    (C : Cvs G) (h : Fin (G.r + 1) → ℤ_[p]ˣ), IsCyclotomicSurfaceExtension p π a b → G.Good p (nl π.ker) g → Nodes π (nl π.ker) G.c →
-    CurveSurfaceGroup.Eps p ε → HasCurveVertexStabilisers C ε h →
-    ∀ (v w : Fin (G.r + 1)) (b1 : FlagAtVertex G v) (b2 : FlagAtVertex G w) (t : π.ker), Edge G b1.1 b2.1 t →
-      St G b1.1 ≤ VertexStabiliser₂ G v ∧ (∀ γ : E, γ ∈ St G b1.1 ↔ (t : E)⁻¹ * γ * t ∈ St G b2.1) ∧
-      (St G b1.1).map π = (E1 G).map π ∧ St G b1.1 ⊓ π.ker = (Cyc (G.y b1.1)).map π.ker.subtype ∧
-      (∃ s : (C v).M, (C v).Par b1 s) ∧ ∀ (s1 : (C v).M) (s2 : (C w).M), (C v).Par b1 s1 → (C w).Par b2 s2 →
-        (∃ θ : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ) ∧ ∀ θ : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ →
-          ContinuousOn θ (St G b1.1) ∧ (∀ γ ∈ St G b1.1, ∀ γ' ∈ St G b1.1, θ (γ * γ') = θ γ + chE π γ * θ γ') ∧
-          (∀ d ∈ Cyc (G.y b1.1), θ d = 0) ∧ ∀ θ' : E → ℤ_[p], IsThicknessCharacter C ε h b1 b2 t s1 s2 θ' →
-            ∃ m : ℤ_[p], ∀ γ ∈ St G b1.1, θ' γ - θ γ = (chE π γ - 1) * m
-def NodalIsomorphismsFixedGraph : Prop := p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (π : E →* Γ) (g : ℕ)
-    (a b : Fin g → (⊤ : Subgroup π.ker))
-    (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E'] [CompactSpace E'] [T2Space E']
-    [TotallyDisconnectedSpace E'] (π' : E' →* Γ) (g' : ℕ)
-    (a' b' : Fin g' → (⊤ : Subgroup π'.ker)) (k k' : ℕ) (G : CuspidalGraphOfGroups π.ker k 0) (G' : CuspidalGraphOfGroups π'.ker k' 0)
-    (ε : ℕ → Qb p) (C : Cvs G) (C' : Cvs G') (h : Fin (G.r + 1) → ℤ_[p]ˣ) (h' : Fin (G'.r + 1) → ℤ_[p]ˣ),
-    IsCyclotomicSurfaceExtension p π a b → IsCyclotomicSurfaceExtension p π' a' b' → G.Good p (nl π.ker) g → Nodes π (nl π.ker) G.c →
-    G'.Good p (nl π'.ker) g' → Nodes π' (nl π'.ker) G'.c → CurveSurfaceGroup.Eps p ε → HasCurveVertexStabilisers C ε h → HasCurveVertexStabilisers C' ε h' →
-    E1 G = ⊤ → E1 G' = ⊤ →
-    (∀ Θ : E ≃* E', IsContinuousIsoOver π π' Θ → ∃! x : GraphFieldBijection C C' × ℤ_[p]ˣ,
-      x.1.IsNodalDataIso ε (fun v : Fin (G.r + 1) => x.2 * h v) h' ∧ x.1.Ind Θ) ∧
-    ∀ (δ : GraphFieldBijection C C') (u : ℤ_[p]ˣ), δ.IsNodalDataIso ε (fun v : Fin (G.r + 1) => u * h v) h' → ∃ Θ : E ≃* E', IsContinuousIsoOver π π' Θ ∧
-      δ.Ind Θ ∧ ∀ Θ1 : E ≃* E', IsContinuousIsoOver π π' Θ1 → (δ.Ind Θ1 ↔ ∃ f : π'.ker, ∀ e : E, Θ1 e = f * Θ e * (f : E')⁻¹)
-
 end
 end AbsoluteGrothendieck.NodalSurfaceGroup

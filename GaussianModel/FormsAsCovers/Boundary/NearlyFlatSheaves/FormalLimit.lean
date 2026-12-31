@@ -29,14 +29,6 @@ def Stable (𝔸 : Axes 𝒜 r) (v : Form 𝒜) : Prop := ∀ (R : Type) [Ring R
 
 variable (t : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], 𝔸.Mod R → ℝ)
 
-variable (y Y k) in
-structure IsGood (N : ℝ) : Prop where
-  add : AddsOn t Y
-  nonneg : 0 ≤ N
-  le {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {X : 𝔸.Mod R} : Nil Y X.obj → |t R X| ≤ N * ‖X‖
-  converges : Converges t Y
-  dvd : y ∣ Y ^ 2 * k
-
 variable {K t}
 include reg
 

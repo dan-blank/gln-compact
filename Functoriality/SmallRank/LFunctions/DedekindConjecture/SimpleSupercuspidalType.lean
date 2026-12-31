@@ -51,15 +51,3 @@ end archb
 end DedekindConjecture
 end
 end
-section
-open scoped Classical ContDiff
-noncomputable section
-namespace DedekindConjecture.WhittakerBoundedFamilies
-variable {n : ℕ} {ι V : Type} [AddCommGroup V] [Module ℂ V]
-def Bd (ev : V →ₗ[ℂ] ι → (Fin n → ℝ) → ℂ) (F : (Fin n → ℝ) → ℝ) : Prop := ∀ v, ∃ C, 0 ≤ C ∧ ∀ a x, ‖ev v a x‖ ≤ C * F x
-variable {E : Fin n → Fin n → Module.End ℂ V} {ev : V →ₗ[ℂ] ι → (Fin n → ℝ) → ℂ} {σ : ℝ}
-theorem Bd.mono {F G} (h : Bd ev F) (hG : ∀ x, F x ≤ G x) : Bd ev G := fun v =>
-  let ⟨C, c0, hC⟩ := h v; ⟨C, c0, fun a x => (hC a x).trans (mul_le_mul_of_nonneg_left (hG x) c0)⟩
-end DedekindConjecture.WhittakerBoundedFamilies
-end
-end

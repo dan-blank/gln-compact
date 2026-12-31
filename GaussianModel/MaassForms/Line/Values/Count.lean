@@ -101,9 +101,6 @@ theorem excess_le_add : excess C M D E' Y' ≤ excess C M D E Y + (E' - E).mass 
   obtain ⟨T, m, rfl, o⟩ := exists_frame C M D
   simp [excess_eq_zero m o]
 
-theorem excess_mono (e : E' ≤ E) (y : Y ≤ Y') : excess C M D E' Y' ≤ excess C M D E Y :=
-  (excess_le_add (E := E) (Y := Y)).trans (by simp [tsub_eq_zero_of_le e, excess_eq_zero₂.2 y])
-
 theorem excess_inf_le : excess C M D E (Y ⊓ Y') ≤ excess C M D E Y + excess C M D E Y' := by
   obtain ⟨T, m, rfl, o⟩ := exists_frame C (insert (E, Y) (insert (E, Y') M)) D
   simp only [marksOn_insert] at o
@@ -117,13 +114,6 @@ theorem sol_sub (o : MarksOn T.sitesᶜ M) (f : ∀ m ∈ M, Disjoint E m.1) : s
     rw [T.K_add (f m h), inf_sup_indep (On.indep_compl (T.on_K _) (o m h)) (On.indep_compl (T.on_K _) (o m h))]
   simp +contextual only [le_inf_iff, le_sol, Frame.sub_K, add_zero, e]
   exact ⟨fun h => ⟨⟨h.1.trans (T.K_le _), fun m k => (h.2 m k).2⟩, h.1⟩, fun h => ⟨h.2, fun m k => ⟨le_sup_of_le_left h.2, h.1.2 m k⟩⟩⟩
-
-variable (M) in
-theorem exists_free (A : Divisor G P) {c : ℝ} (h : 0 ≤ c) : ∃ E : Divisor G P, E.mass = c ∧ Disjoint E A ∧ ∀ m ∈ M, Disjoint E m.1 := by
-  obtain ⟨x⟩ := Points.nonempty G (P := P)
-  obtain ⟨B, b⟩ := (((toFinite M).image Prod.fst).insert A).bddAbove
-  obtain ⟨ψ, e, d⟩ := B.exists_disjoint x h
-  exact ⟨ψ.about x, by simpa, d.mono_right (b (.inl rfl)), fun m h => d.mono_right (b (.inr ⟨m, h, rfl⟩))⟩
 
 theorem excess_bot (f : ∀ m ∈ M, Disjoint E m.1) : excess C M D E ⊥ = count C M D - count C M (D - E.mass) := by
   obtain ⟨T, m, rfl, o⟩ := exists_frame C M D

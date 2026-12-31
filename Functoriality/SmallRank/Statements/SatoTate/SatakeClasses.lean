@@ -9,19 +9,6 @@ open scoped Classical ComplexConjugate
 noncomputable section
 namespace SchurFunctorLifts
 open RamanujanSelberg CyclicBaseChange
-structure ExactSatakeClassSystem (ι : Type) (q : ι → ℝ) where
-  C : Type
-  rk : C → ℕ
-  sa : C → ι → Multiset ℂ
-  one : C
-  dual : C → C
-  ten : C → C → Multiset C
-  card : ∀ A v, (sa A v).card = rk A ∧ ∀ z ∈ sa A v, ‖z‖ = 1
-  pos : ∀ A, 0 < rk A
-  one_sa : ∀ v, sa one v = {1}
-  dual_sa : ∀ A v, sa (dual A) v = (sa A v).map conj
-  tensor_satake : ∀ A B v, (ten A B).bind (sa · v) = tn (sa A v) (sa B v)
-  orth : ∀ A B, CyclicBaseChange.A.Mean q (fun v => (sa A v).sum * conj (sa B v).sum) (if A = B then 1 else 0)
 structure Loc {R B : Type} [CommRing R] (D : Dat R B) (n : ℕ) (ι : Type) where
   π : B
   deg : B → ℤ

@@ -3,7 +3,7 @@ import AbcConjecture.NumberFields.TripleExponential.TowerBound
 import AbcConjecture.NumberFields.OneSidedEstimates.LinearScale
 
 namespace AbcNumberFields.DegreeFree.Two
-open E E.TowerBound UniformInequality BinaryForm NumberField
+open E E.TowerBound UniformInequality NumberField
 open AbcVojtaHyperbolicity (tower)
 
 open Three (below_lift below_of_le_two_pow)

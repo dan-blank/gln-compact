@@ -11,7 +11,6 @@ import ForMathlib.NumberTheory.ClassFieldTheory.Reciprocity.ArtinReciprocity
 import ForMathlib.Compatibility.Lemmas
 import ForMathlib.Complements
 import ForMathlib.NumberTheory.Nagell.Tent.Defs
-import ForMathlib.NumberTheory.ZeroFreeRegion.Basic
 import ForMathlib.LogDerivLemmas
 
 open NumberField ClassFieldTheory AlgebraicNumberTheory HeckeLFunction Filter

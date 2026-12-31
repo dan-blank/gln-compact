@@ -1,13 +1,12 @@
 import AbcConjecture.NumberFields.AllDegrees.Calculus
 import AbcConjecture.NumberFields.AllDegrees.Lattice
-import AbcConjecture.NumberFields.BinaryForm.Defs
 import AbcConjecture.NumberFields.FieldSide.Statements
 import AbcConjecture.NumberFields.AllDegrees.SlopeLawStatements
 import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.SharpBound.Main
 
 namespace AbcNumberFields.DegreeFree.Two
-open E BinaryForm
+open E
 def slopeExp (n : ℕ) : ℕ := 12000 * n * (E.LiftsS.linearOrder n * 530) ^ 2
 def slopeFactor (n m : ℕ) : ℕ := (200 * m ^ 3) ^ slopeExp n
 def machineFactor (n a k : ℕ) : ℕ := slopeFactor n (2 * k * EffectiveCorrespondence.dictionaryNatBound (a ^ 2) a (20 * k ^ 4))

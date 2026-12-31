@@ -138,12 +138,6 @@ open PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-lemma isSMulRegular_X : IsSMulRegular R⟦X⟧ (X : R⟦X⟧) := by
-  intro f g h
-  simp only [smul_eq_mul] at h
-  ext n
-  simpa only [coeff_succ_X_mul] using congrArg (coeff (n + 1)) h
-
 lemma ker_constantCoeff : RingHom.ker (constantCoeff (R := R)) = Ideal.span {(X : R⟦X⟧)} := by
   ext f
   rw [RingHom.mem_ker, Ideal.mem_span_singleton, X_dvd_iff]
@@ -172,10 +166,6 @@ lemma X_mem_maximalIdeal : (X : R⟦X⟧) ∈ maximalIdeal R⟦X⟧ := by
   rw [mem_maximalIdeal_iff, constantCoeff_X]
   exact zero_mem _
 
-lemma C_mem_maximalIdeal {r : R} (hr : r ∈ maximalIdeal R) :
-    (C r : R⟦X⟧) ∈ maximalIdeal R⟦X⟧ := by
-  rwa [mem_maximalIdeal_iff, constantCoeff_C]
-
 end IsLocalRing
 
 def quotSMulTopPowerSeriesXAddEquiv : QuotSMulTop (X : R⟦X⟧) R⟦X⟧ ≃+ R :=
@@ -188,70 +178,6 @@ lemma quotSMulTopPowerSeriesXAddEquiv_mk (f : R⟦X⟧) :
     constantCoeff f
   simp only [Ideal.quotEquivOfEq]
   rfl
-
-lemma quotSMulTopPowerSeriesXAddEquiv_smul (r : R) (m : QuotSMulTop (X : R⟦X⟧) R⟦X⟧) :
-    quotSMulTopPowerSeriesXAddEquiv ((C r : R⟦X⟧) • m) = r • quotSMulTopPowerSeriesXAddEquiv m := by
-  obtain ⟨f, rfl⟩ := Submodule.Quotient.mk_surjective _ m
-  rw [← Submodule.Quotient.mk_smul, quotSMulTopPowerSeriesXAddEquiv_mk, quotSMulTopPowerSeriesXAddEquiv_mk,
-    smul_eq_mul, smul_eq_mul, map_mul, constantCoeff_C]
-
-lemma isWeaklyRegular_X_cons_map_C {s : List R} (hs : Sequence.IsWeaklyRegular R s) :
-    Sequence.IsWeaklyRegular R⟦X⟧ ((X : R⟦X⟧) :: s.map C) := by
-  rw [Sequence.isWeaklyRegular_cons_iff]
-  refine ⟨isSMulRegular_X, ?_⟩
-  rw [AddEquiv.isWeaklyRegular_congr (e := quotSMulTopPowerSeriesXAddEquiv)
-    (bs := s) (List.forall₂_map_left_iff.mpr (List.forall₂_same.mpr
-      fun r _ m ↦ quotSMulTopPowerSeriesXAddEquiv_smul r m))]
-  exact hs
-
-section Depth
-
-variable (R) [IsLocalRing R]
-
-lemma le_depth_of_isWeaklyRegular {s : List R} (hs : Sequence.IsWeaklyRegular R s)
-    (hs' : ∀ r ∈ s, r ∈ maximalIdeal R) :
-    (s.length : ℕ∞) + 1 ≤ Module.depth R⟦X⟧ R⟦X⟧ := by
-  have key := Module.length_le_depth R⟦X⟧ R⟦X⟧ ((X : R⟦X⟧) :: s.map C)
-    (isWeaklyRegular_X_cons_map_C hs) ?_
-  · simpa [add_comm] using key
-  · rintro r hr
-    rcases List.mem_cons.mp hr with rfl | hr
-    · exact X_mem_maximalIdeal
-    · obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hr
-      exact C_mem_maximalIdeal (hs' a ha)
-
-lemma natCast_succ_le_depth {d : ℕ} (hd : (d : ℕ∞) ≤ Module.depth R R) :
-    ((d + 1 : ℕ) : ℕ∞) ≤ Module.depth R⟦X⟧ R⟦X⟧ := by
-  obtain ⟨s, hs, hs', hlen⟩ : ∃ s : List R, Sequence.IsWeaklyRegular R s ∧
-      (∀ r ∈ s, r ∈ maximalIdeal R) ∧ d ≤ s.length := by
-    rcases Nat.eq_zero_or_pos d with rfl | hd0
-    · exact ⟨[], (Sequence.isWeaklyRegular_iff_Fin _ _).mpr (fun i ↦ i.elim0),
-        by simp, Nat.zero_le _⟩
-    · have hlt : ((d - 1 : ℕ) : ℕ∞) < Module.depth R R :=
-        lt_of_lt_of_le (Nat.cast_lt.mpr (Nat.sub_lt hd0 one_pos)) hd
-      rw [Module.depth, lt_sSup_iff] at hlt
-      obtain ⟨b, ⟨s, hs, hs', rfl⟩, hb⟩ := hlt
-      refine ⟨s, hs, hs', ?_⟩
-      have hlen' : (d - 1 : ℕ) < s.length := Nat.cast_lt.mp hb
-      omega
-  refine le_trans ?_ (le_depth_of_isWeaklyRegular R hs hs')
-  have key : ((d + 1 : ℕ) : ℕ∞) ≤ ((s.length + 1 : ℕ) : ℕ∞) :=
-    Nat.cast_le.mpr (Nat.succ_le_succ hlen)
-  simpa [Nat.cast_add] using key
-
-end Depth
-
-section KrullDim
-
-variable (R) [IsNoetherianRing R] [IsLocalRing R]
-
-lemma ringKrullDim_powerSeries : ringKrullDim R⟦X⟧ = ringKrullDim R + 1 := by
-  have h := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim
-    (R := R⟦X⟧) (x := X) isSMulRegular_X X_mem_maximalIdeal
-  rw [ringKrullDim_eq_of_ringEquiv (quotSpanXEquiv (R := R))] at h
-  exact h.symm
-
-end KrullDim
 
 end PowerSeries
 p2m_reactivate "FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes.DepthRegularRingsAndInertia.PowerSeries"

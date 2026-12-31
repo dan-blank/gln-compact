@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.Defs
-import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdealRelations
+import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdeal
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
 
 namespace ArtinSoluble.R
@@ -28,14 +28,6 @@ namespace Cplx.Matrix
 open Main
 
 variable {S : Cplx A G ι} {L : ι} (M : S.Matrix L)
-
-abbrev dMat := toMatrix' M.d
-
-abbrev gMat (g : G) := toMatrix' (M.g1 g)
-
-abbrev rels {R : Type} [CommRing R] (φ : A →+* R) (η : G → R) := RelFitting.twistRels φ M.dMat M.gMat η
-
-abbrev fittT {R : Type} [CommRing R] (φ : A →+* R) (η : G → R) : Ideal R := RelFitting.minorIdeal (M.rels φ η)
 
 noncomputable def cyc (x : Fin M.n1 → E) : S.C1.obj L ⊗[A] E := M.a1.rTensor E ((col A E _).symm x)
 

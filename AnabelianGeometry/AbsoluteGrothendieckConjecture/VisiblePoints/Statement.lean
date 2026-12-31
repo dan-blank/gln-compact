@@ -111,7 +111,6 @@ def ClosedFormSeparationReduction : Prop := GenusZeroDataExist p → EtaExistsUn
 def IsometryFixesPointReduction : Prop := ClassesOfPoint p → LevelEtaRankOne p → ClosedFormWeightSeparation p → IsometryFixesDerivationKernel p → IsometryFixesPoint p
 def VisibilityReduction : Prop := GenusZeroDataExist p → EtaExistsUnique p → ClassesOfPoint p → LevelEtaRankOne p → StepProperties p → CommutingEndomorphismKillsPoint p → PairGroupsExist p →
   I_Cut p → ClosedFormWeightSeparation p → IsometryFixesPoint p → EveryPointVisible p
-def ConjugateSectionReduction : Prop := GenusZeroDataExist p → ClassesOfPoint p → ConjugateSectionClassesNe p
 def EigenbasisSplittingReduction : Prop := GenusZeroDataExist p → FunAuxiliaryStatement p → IndependenceStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → BaseChangeStatement p → ClassesOfPoint p →
   StepProperties p → EigensectionValueClusterLimit p
 

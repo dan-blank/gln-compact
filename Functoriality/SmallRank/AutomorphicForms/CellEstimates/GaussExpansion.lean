@@ -230,10 +230,6 @@ theorem finiteAbsOutside_pos {x : F} (hx : x ≠ 0) : 0 < finiteAbsOutside S x :
   rw [finiteAbsOutside_eq_finprod]
   exact finprod_induction (0 < ·) one_pos (fun _ _ => mul_pos) fun v => by
     split_ifs; exacts [one_pos, finitePlaceAbs₂_pos v hx]
-theorem finiteAbsOutside_mul {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) : finiteAbsOutside S (x * y) = finiteAbsOutside S x * finiteAbsOutside S y := by
-  rw [finiteAbsOutside_eq_finprod, finiteAbsOutside_eq_finprod, finiteAbsOutside_eq_finprod,
-    ← finprod_mul_distrib (finiteAbsOutside_support hx) (finiteAbsOutside_support hy)]
-  congr 1; ext v; split_ifs <;> simp [finitePlaceAbs₂_mul]
 theorem product_formula [IsTotallyReal F] (S : Finset (FinitePrime F)) {x : F} (hx : x ≠ 0) :
     (∏ σ : RPl F, |σ x|) * (∏ v ∈ S, finitePlaceAbs₂ v x) * finiteAbsOutside S x = 1 := by
   rw [mul_assoc, prod_S_mul_finiteAbsOutside S hx, prod_abs_eq_norm]

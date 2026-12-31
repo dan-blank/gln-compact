@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.LocalStatements
-import Functoriality.SmallRank.LFunctions.DedekindConjecture.SixExponentials
+import Functoriality.SmallRank.LFunctions.ArtinConjecture.FormalEulerProduct
 import Functoriality.SmallRank.Adeles.GeneralLinearGroup.Basic
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspose
 import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.AdditiveCharacter

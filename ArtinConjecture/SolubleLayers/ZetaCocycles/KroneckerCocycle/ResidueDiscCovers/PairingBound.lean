@@ -109,6 +109,4 @@ theorem Ch.primes (C : Ch c av) (h : IsUnif X Y ev) {g : Fin (dim k n) → c.rin
     obtain ⟨y, hy, m⟩ := mem_iUnion₂.1 (hs ⟨(et_fin hZ).2 m, et_mem⟩)
     exact mem_iUnion₂.2 ⟨y, hy, z, hz, m, e⟩
 
-theorem Ch.sm (C : Ch c av) {r : complexPadicIntegers X.ι} (h : ‖X.ι r‖ ≤ ε) : IsEventuallyNormLE ε (av (algebraMap _ _ r)) := .of_forall fun _ => by rwa [C.const]
-
 end ArtinSoluble.Z.K.ResidueDiscCover.Pair

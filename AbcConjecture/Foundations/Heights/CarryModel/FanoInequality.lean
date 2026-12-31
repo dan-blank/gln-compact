@@ -1,6 +1,8 @@
 module
 
-public import AbcConjecture.Foundations.Heights.Transfer.CharacteristicTwoBound
+public import AbcConjecture.Foundations.Heights.Transfer.HarderNarasimhanProperties
+public import AbcConjecture.Foundations.Heights.Transfer.HarderNarasimhanInequalities
+public import AbcConjecture.Foundations.Places
 
 @[expose] public section
 

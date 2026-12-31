@@ -18,12 +18,6 @@ variable {A E E' ι κ μ ι' κ' σ : Type} [Ring A] [VField E] [VField E'] [Fi
 @[simp] theorem poleAt_map (φ : E →ᵥ E') : Mx.poleAt s (a.map φ) = Mx.poleAt s a := by simp [Mx.poleAt]
 @[gcongr] theorem poleAt_mono (a : Matrix ι κ E) (l : s ≤ r) : Mx.poleAt s a ≤ Mx.poleAt r a := lintegral_mono_set (Set.Iio_subset_Iio l)
 
-theorem poleAt_mul_le (s r : ℝ) (a : Matrix ι κ E) (b : Matrix κ μ E) : Mx.poleAt (s + r) (a * b) ≤ Mx.poleAt s a + Mx.poleAt r b := by
-  obtain ⟨n, _, _, _⟩ := exists_fits ι κ μ
-  simp only [poleAt_tr n, tr_mul]; grw [QuaternionForms.poleAt_mul_le, mul_add]
-
-theorem pole_mul_le (a : Matrix ι κ E) (b : Matrix κ μ E) : Mx.pole (a * b) ≤ Mx.pole a + Mx.pole b := by simpa using poleAt_mul_le 0 0 a b
-
 @[simp] theorem poleAt_diagonal [DecidableEq ι] (d : ι → E) : Mx.poleAt s (diagonal d) = ∑ i, poleAt s (d i) := by
   simp only [Mx.poleAt, poleAt, rks_diagonal, ENNReal.ofReal_sum_of_nonneg fun _ _ => QuaternionForms.rks_nonneg ..]
   exact lintegral_finsetSum _ (by fun_prop)

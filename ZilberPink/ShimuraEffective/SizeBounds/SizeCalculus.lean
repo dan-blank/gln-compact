@@ -71,23 +71,6 @@ end NatSizeBound
 variable [Field K] [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] [FiniteCoordinates₂ K γ] [FiniteCoordinates₂ K E]
 variable (K β) in
 class Lin [AddCommGroup β] : Prop where add : ∀ x y : β, FiniteCoordinates₂.e (K := K) (x + y) = FiniteCoordinates₂.e x + FiniteCoordinates₂.e y
-variable (K E) in
-class Rg [CommRing E] : Prop extends Lin K E where
-  prod : ∀ {α ι : Type} [FiniteCoordinates₂ K α] {R : ℕ}, Big R → cd K α ≤ R → ∀ {t : Finset ι} {f : ι → α → E}, t.card ≤ R → (∀ i ∈ t, Pol K R (f i)) →
-    Pol K (pw^[28] R) fun a => ∏ i ∈ t, f i a
-  al : ∀ {R : ℕ} {z : E}, Big R → IsSmallAlgebraicNumber R z → Als K (pw^[8] R) z
-  la : ∀ {R : ℕ} {z : E}, Big R → Als K R z → IsSmallAlgebraicNumber (pw^[8] R) z
-instance : Rg K K where
-  add _ _ := rfl
-  prod _ n _ _ c h := mono (prod n c h) (iterate_pw_mono (by omega) _)
-  al _ h _ := algebraicSize_mono h (self_le_iterate_pw _ _)
-  la _ h := algebraicSize_mono (h ()) (self_le_iterate_pw _ _)
-instance : Rg ℝ ℂ where
-  add _ _ := funext fun j => by fin_cases j <;> rfl
-  prod b n _ _ := polynomialMap_complex_prod b n
-  al b := Als_real_iterate_pw_of_Al b
-  la {R z} b h := (congrArg _ (Complex.re_add_im z)).mp (algebraicSize_add (R := pw^[4] R) (algebraicSize_mono (algebraicSize_map Complex.ofRealHom (h (0 : Fin 2))) (self_le_iterate_pw 4 R))
-    (algebraicSize_mul (algebraicSize_map Complex.ofRealHom (h (1 : Fin 2))) (Al_of_mul_pow_four_eq_one b 1 (by omega) (by simp)) (two b)) ((two b).trans (self_le_iterate_pw 4 R)))
 section
 variable [AddCommGroup α] [AddCommGroup β] [u : Lin K α] [v : Lin K β] [Fintype σ] [Fintype τ]
 instance : Lin K (α × β) := ⟨fun x y => funext (Sum.rec (congrFun (u.add x.1 y.1)) (congrFun (v.add x.2 y.2)))⟩

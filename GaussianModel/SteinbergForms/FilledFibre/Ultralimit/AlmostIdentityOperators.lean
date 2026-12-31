@@ -16,25 +16,6 @@ theorem exists_perm_away (a : A.Countable) (r : R.Countable) (s : S.Countable) (
   · simpa [f x i] using d i
   · exact fun n => Set.disjoint_left.1 e (by simp [n]) ⟨x, ⟨m, i⟩, rfl⟩
 
-theorem exists_perm_into (a : A.Countable) (r : R.Countable) (t : (T \ A).Infinite) :
-    ∃ g : Equiv.Perm Site, (∀ x ∈ A, g x = x) ∧ g '' R ⊆ R ∩ A ∪ T := by
-  classical
-  obtain ⟨e, i⟩ := Set.countable_iff_exists_injOn.1 r
-  let u := t.natEmbedding
-  obtain ⟨g, h⟩ := Site.exists_extend (a.union r) (f := fun x => if x ∈ A then x else u (e x)) fun x m y n k => by
-    dsimp only at k
-    split_ifs at k with p q q
-    exacts [k, ((u _).2.2 (k ▸ p)).elim, ((u _).2.2 (k ▸ q)).elim, i (m.resolve_left p) (n.resolve_left q) (u.injective (Subtype.ext k))]
-  refine ⟨g, fun x m => by simp [h x (.inl m), m], Set.image_subset_iff.2 fun x m => ?_⟩
-  by_cases p : x ∈ A <;> simp [h x (.inr m), p, m, (u _).2.1]
-
-theorem exists_half (t : T.Infinite) : ∃ S ⊆ T, S.Countable ∧ S.Infinite ∧ (T \ S).Infinite :=
-  let f := t.natEmbedding
-  ⟨.range fun j => (f (2 * j)).1, Set.range_subset_iff.2 fun _ => (f _).2, Set.countable_range _,
-    Set.infinite_range_of_injective fun _ _ h => by simpa using f.injective (Subtype.ext h),
-    Set.infinite_of_injective_forall_mem (f := fun j => (f (2 * j + 1)).1) (fun _ _ h => by simpa using f.injective (Subtype.ext h))
-      fun j => ⟨(f _).2, fun ⟨_, h⟩ => by have := f.injective (Subtype.ext h); omega⟩⟩
-
 variable [SteinbergRankThree.Datum] {K : Lin} [Tensor K] [ValuedField K] {I : Type} {𝒰 : Ultrafilter I} {k : I → ℕ}
 
 theorem exists_absorb {c m : Bop K} (s : S.Countable) (o : c.On Sᶜ) (p : m.On Sᶜ) :

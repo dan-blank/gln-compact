@@ -3,7 +3,7 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Representability.FlatComplexe
 
 namespace ArtinSoluble.R.Main
 
-open TensorProduct LinearMap IsLocalRing RelFitting
+open TensorProduct LinearMap IsLocalRing
 
 variable {A G : Type} [CommRing A] [Group G] {F : Frame G} {𝔫 : Ideal A}
 

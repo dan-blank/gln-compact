@@ -22,12 +22,6 @@ end AutomorphicFormDictionary
 variable [Integers.Large L]
 open AutomorphicFormDictionary
 
-def Transfer.cyclotomic (χ : Z →ₜ* unitGroup ℓ) : Cyclotomic ℓ Z where
-  χ := ⟨(Subgroup.subtype _).comp χ.toMonoidHom, continuous_subtype_val.comp χ.continuous⟩
-  norm_eq z := (χ z).2
-  real s := Units.ext <| Af.ext fun p =>
-    (TotallyDisconnectedSpace.eq_of_continuous (fun s => ev p (χ (Z.real s)).1.1) (by fun_prop) s 0).trans (by simp)
-
 variable [ConstantOrbits]
 
 end Maass.Legs

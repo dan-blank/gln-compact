@@ -44,23 +44,4 @@ variable {U 𝓡 L Rel} {a b T : ℚ} {s s' : R}
 
 end Fixed
 
-namespace SubquotientModule₂
-open Fixed
-variable {N N' : SubquotientModule₂ ℚ R Λ} {𝓡 𝓡₁ : Graded ℚ R} {F F' : Set (Letter R)}
-
-namespace Alike
-
-theorem mono (h : N.Alike N' G F δ) (sub : F' ⊆ F) (le : δ ≤ δ') : N.Alike N' G F' δ' :=
-  let ⟨Rel, T, c, b, s, k⟩ := h
-  ⟨Rel, T, c, b, s, fun p m => ⟨(k p (sub m)).1.trans le, fun i => ((k p (sub m)).2 i).imp (·.trans le) (·.trans le)⟩⟩
-
-theorem along (p : ℚ → ℚ) (φ : R →ₒ R) (const : ∀ c ∈ consts R, φ c ∈ consts R) (h : N.Alike N' G ((fun l => ⟨p l.src, p l.tgt, φ l.val⟩) '' F) δ) :
-    (N.along p φ).Alike (N'.along p φ) G F δ := by
-  obtain ⟨Rel, T, c, b, s, k⟩ := h
-  have e (t) : ((N.along p φ).prod (N'.along p φ)).part t = (N.prod N').part (p t) := by simp only [part, map_one]
-  refine ⟨(Rel <| p ·), T, c, fun t => b (p t), fun t c m o => ?_, fun l m => ?_⟩ <;> simp only [e]
-  exacts [s _ _ (const c m) (φ.lies_iff.2 o), k _ ⟨l, m, rfl⟩]
-
-end Alike
-end SubquotientModule₂
 end FormsAsCovers.Blur.ModuleRanks

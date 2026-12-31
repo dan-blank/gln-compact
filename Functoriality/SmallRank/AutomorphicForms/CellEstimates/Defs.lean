@@ -19,8 +19,6 @@ def emb (S : Finset (FinitePrime F)) {n : ℕ} (r : Fin n → F) : Rn S n :=
   (fun i σ => σ (r i), fun i v => FinitePlace.embedding v.1 (r i))
 def Omega (S : Finset (FinitePrime F)) (n i₀ : ℕ) : Set (Loc S n) :=
   {x | ∀ i v, ‖x i v‖ ≤ (Ideal.absNorm v.1.asIdeal : ℝ) ^ i₀}
-def box (S : Finset (FinitePrime F)) (n i₀ : ℕ) (Λ : ℝ) : Set (Rn S n) :=
-  {x | ‖x.1‖ ≤ Λ ∧ x.2 ∈ Omega S n i₀}
 def cond {S : Finset (FinitePrime F)} {n : ℕ} (θ : AddChar (Fin n → SIntegerRing₂ S) ℂ) : Ideal (𝓞 F) where
   carrier := {a | ∀ ζ, θ (a • ζ) = 1}
   zero_mem' := fun ζ => by simp

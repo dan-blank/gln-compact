@@ -21,18 +21,7 @@ structure Spectator extends Label k ℝ where
 def Spectator.map (u : Spectator k) (j : SitedFieldEmbedding k k') : Spectator k' :=
   ⟨u.image j.toEmb, u.uniform.image _, u.own, u.W, u.countable, fun _ => j.on (u.on _), u.apart⟩
 
-def IsSlope (r : ℝ → ℝ) (D ρ : ℝ) : Prop := ∀ D', r D + (D' - D) * ρ ≤ r D'
-
-structure Steps (u : Spectator k) (B : Set P) (r : ℝ → ℝ) (U : P → ℝ → k.Sub Unit) : Prop where
-  mono (x) : Monotone (U x)
-  on (x D) : On u.W (U x D)
-  zero : r 0 = 0
-  slope : ∀ x ∈ B, ∀ D, IsSlope r D (rk (U x D))
-
 variable {u : Spectator k} {T : Frame k G P} {M : Problem k G P} {m : Modulus G} {B : Set P} {r : ℝ → ℝ} {U : P → ℝ → k.Sub Unit} {N : ℝ → k.Sub Unit}
   {D D' ρ ρ' w : ℝ} {x : P}
-
-theorem IsSlope.le (h : IsSlope r D ρ) (h' : IsSlope r D' ρ') (l : D < D') : ρ ≤ ρ' :=
-  le_of_mul_le_mul_left (by linarith [h D', h' D]) (sub_pos.2 l)
 
 end Maass.Legs.ReciprocityClassField.Degrees

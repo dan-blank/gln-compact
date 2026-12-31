@@ -1,5 +1,4 @@
 import Mathlib
-import AbelianVarieties.IsogenyEstimate.Defs
 import ZilberPink.ModularCurves.LocalBranches.Statements
 import ZilberPink.Modular.Statement
 

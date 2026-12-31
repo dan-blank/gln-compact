@@ -45,7 +45,6 @@ theorem right (h : Off (S ∪ T) a) : Off T a := h.mono Set.subset_union_right
 protected theorem perm (h : Off S a) {g : Equiv.Perm Site} (f : ∀ s ∈ S, g s = s) : Off S (g • a) := fun y => by
   have := (h y).perm g
   rwa [Set.image_compl_eq g.bijective, Site.image_of_fix f] at this
-theorem commute (h : Off S a) (k : ∀ y, (b y).On S) : Commute a b := funext fun y => (h y).commute (k y) disjoint_compl_left
 end Off
 
 namespace Forms
@@ -93,11 +92,6 @@ theorem image_le (h : Y.Acts D E a) (X) : (Y.act D E a).image X ≤ Y.frame E :=
   rw [← h.one_comp, Lin.Map.image_comp]; exact Lin.Map.image_mono _ le_top
 theorem act_le_sub (h : Y.Acts D E a) (M) : (Y.act D E a).act M ≤ Data.sub (Y.frame E) := span_le_iff.1 (by simpa using h.image_le _)
 
-theorem on (h : Y.Acts D E a) {S} (o : ∀ y, (a y).On S) : On (Y.sites ∪ S) (Y.act D E a).graph := by
-  obtain ⟨T, c, t⟩ := Y.exists_on h.1
-  refine ⟨Y.sites ∪ T ∩ S, by gcongr; simp, Y.countable.union (c.mono (by simp)), fun g f => ?_⟩
-  have e : g • a = a := funext fun y => ((t y).inter (o y)).fixed fun s m => f s (.inr m)
-  rw [Hom.map_graph, ← Y.act_perm h.1 h.2 fun s m => f s (.inl m), e]
 end Acts
 
 namespace List

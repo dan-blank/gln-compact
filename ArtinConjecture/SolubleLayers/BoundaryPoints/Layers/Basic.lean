@@ -16,9 +16,6 @@ theorem isConj : IsConj D.K D.g₀ := by
   have : Fact (2 < p) := ⟨by have := D.seven_le; omega⟩
   exact ZMod.neg_one_ne_one (n := p) (by simpa [D.eps_g₀] using D.eps_K _ h)
 
-theorem eps_eq_one_of_toGQ_eq_one (h : toAbsoluteGalois p g = 1) : eps p g = 1 := by
-  rw [eps, ContinuousMonoidHom.comp_toFun, h, map_one]
-
 omit hp in
 theorem exists_field {K : LimitField p} (U : Subgroup K.toSubgroup) (h : IsOpen (U : Set K.toSubgroup)) :
     ∃ M : LimitField p, ∀ g : K.toSubgroup, ↑g ∈ M ↔ g ∈ U :=

@@ -149,25 +149,6 @@ theorem _root_.ArtinSoluble.Z.conj_mem_iff {a : 𝔾 p} (k : ∀ g ∈ L, a * g 
   exact (SetLike.ext_iff.1 (le.eq_of_not_lt fun lt => (Subgroup.index_strictAnti lt).ne
     (Subgroup.index_comap_of_surjective _ (MulAut.conj a).surjective)) g).symm
 
-theorem ae_isConj {x} (hx : x ∈ (T.fam _ (reached_K D)).pts) (m : x ∈ (T.fam L h).pts)
-    (b : ∀ᶠ m in NatHyperfilter, ((T.fam _ (reached_K D)).π x m).IsBC ((T.fam L h).π x m)) {s : ℕ → GQ} (hs : ofSeq p s ∈ D.K)
-    (k : ∀ g ∈ L, ofSeq p s * g * (ofSeq p s)⁻¹ ∈ L) : ∀ᶠ m in NatHyperfilter, ((T.fam L h).π x m).IsConj (s m) ((T.fam L h).π x m) := by
-  have f := (T.fam L h).field x m
-  have : ∀ᶠ m in NatHyperfilter, ∀ g, s m * g * (s m)⁻¹ ∈ ((T.fam L h).π x m).G ↔ g ∈ ((T.fam L h).π x m).G := los fun t => by
-    have e := (f (s * t * s⁻¹)).symm.trans (.trans (by simpa using conj_mem_iff k (ofSeq p t)) (f t))
-    exact ((los_eventually_imp e.1).and (los_eventually_imp e.2)).mono fun _ h => ⟨h.1, h.2⟩
-  filter_upwards [b, ((T.fam _ (reached_K D)).field x hx s).1 hs, this] with _ a b c using a.isConj b c
-
-theorem isConj {g : 𝔾 p} (hg : g ∈ D.K) (k : ∀ x ∈ L, g * x * g⁻¹ ∈ L) (s) (hs : g⁻¹ * ofSeq p s ∈ L) :
-    (T.fam L h).Shares (T.fam L h) fun m π => π.IsConj (s m) := fun a z => by
-  obtain ⟨d, hd, b⟩ := T.bc L h
-  refine hd.2 a ((T.fam _ (reached_K D)).dense _ fun x hx => ?_)
-  rw [map_mul, mul_eq_zero, or_iff_not_imp_right]
-  intro n
-  obtain ⟨m, b⟩ := b x hx n
-  exact z x m m (T.ae_isConj h hx m b (by simpa using mul_mem hg (h.le hs)) fun y hy => by
-    simpa [mul_assoc] using k _ (mul_mem (mul_mem hs hy) (inv_mem hs)))
-
 def Θ (t b : Bool) (S : Set (Place p)) : Iwasawa A (Cl L.toSubgroup S) := (T.fam L h).meas t S (eta D b h.le) (toCl _ S)
 
 variable [PComplete p A] (z : OneFormMeasureTheorem B) (t : Bool) (le : L₁ ≤ L) (hS : IsLevel L S) (hR : D.R ⊆ S)

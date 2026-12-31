@@ -6,10 +6,6 @@ open MvPolynomial
 
 def Big (R : ℕ) : Prop := 65536 ≤ R
 def A (k R : ℕ) : ℕ := (ack 6)^[k] R
-def IsSmallAlgebraicNumber {K : Type} [CommRing K] (R : ℕ) (z : K) : Prop :=
-  ∃ P : Polynomial ℤ, P ≠ 0 ∧ P.natDegree ≤ R ∧ (∀ i, |P.coeff i| ≤ R) ∧ Polynomial.aeval z P = 0
-def IsSmallPolynomial {σ K : Type} [CommRing K] (R : ℕ) (P : MvPolynomial σ K) : Prop := P.totalDegree ≤ R ∧ ∀ m, IsSmallAlgebraicNumber R (P.coeff m)
-
 class FiniteCoordinates₂ (K α : Type) where
   ι : Type
   [fin : Fintype ι]
@@ -25,14 +21,4 @@ instance (K σ α : Type) [Fintype σ] [a : FiniteCoordinates₂ K α] : FiniteC
 instance (K σ τ α : Type) [Fintype σ] [Fintype τ] [FiniteCoordinates₂ K α] : FiniteCoordinates₂ K (Matrix σ τ α) := inferInstanceAs (FiniteCoordinates₂ K (σ → τ → α))
 def cd (K α : Type) [FiniteCoordinates₂ K α] : ℕ := Fintype.card (FiniteCoordinates₂.ι K α)
 
-structure FieldRelationFamily (K : Type) where
-  W : Type
-  r : W → K → K → Prop
-section
-variable {K : Type} [Field K] (T : FieldRelationFamily K) {α β : Type} [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] (R : ℕ)
-def ev (a : α) (P : MvPolynomial (FiniteCoordinates₂.ι K α) K) : K := eval (FiniteCoordinates₂.e a) P
-variable (K)
-def Pol (f : α → β) : Prop := ∀ j, ∃ P, IsSmallPolynomial R P ∧ ∀ a, FiniteCoordinates₂.e (K := K) (f a) j = ev a P
-def Als (b : β) : Prop := ∀ j, IsSmallAlgebraicNumber R (FiniteCoordinates₂.e (K := K) b j)
-end
 end ShimuraEffective

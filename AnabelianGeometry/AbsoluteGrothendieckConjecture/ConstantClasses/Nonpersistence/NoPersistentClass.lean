@@ -34,7 +34,6 @@ theorem w73_Inv : Inv_Cut p :=
   InvariantFrame.invariantFrame_of_cocycleTrivialModPow p Orth.or_main AlmostOrthonormalBasisLattice.tateModuleAlmostOrthonormalBasis_holds BoundedCocycles.cc_main BoundedCocycles.cc_lam (JetCocycleTriviality.cocycleTrivialModPow_holds p) (Free.fr_main p)
 theorem gramInverseNormBound_holds : GramInverseNormBound p := BoundedBasis.boundedBasis_of_orthogonality p Orth.or_main (AlmostInvariantSmall₂.almostInvariantSmall_holds p)
 theorem lineBounds_holds : Line_Cut p := Line.lineBounds_of_almostOrthonormalBasis p GaussPointExistence₂.gaussPoint_exists AlmostOrthonormalBasisLattice.tateModuleAlmostOrthonormalBasis_holds
-theorem w73_Main : Main_Cut p := Top.main_cut (w73_Inv p) (gramInverseNormBound_holds p) (lineBounds_holds p)
 theorem constantClassBaseProperties_holds : ConstantClassBaseProperties p := Bp.baseProperties_of_tateBound p AxLemma₂.ax_lemma_isometry_group (Tf.tateBound_holds p)
 theorem w73_Build (H : Hyp p) : Build_Cut p :=
   Top.build_of H (BaseExistence₃.baseExistence_holds p) (constantClassBaseProperties_holds p) (Onp.op_main p) Ona.characterDiscRestriction_holds

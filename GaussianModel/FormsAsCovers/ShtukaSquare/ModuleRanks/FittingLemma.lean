@@ -32,8 +32,6 @@ include r
 
 theorem mono (l : 𝓡 ≤ 𝓡') : IsFirm 𝓡' G ρ := ⟨r.1.mono l, fun h k => r.null (h.mono l) (k.mono l)⟩
 
-theorem const_mul (c : ℝ≥0∞) : IsFirm 𝓡 G (c * ρ ·) := ⟨r.1.const_mul c, fun h k a b x y => by grw [r.null h k a b x y]⟩
-
 theorem pull {p Φ} (m : 𝓡.Maps 𝓢 p Φ) : IsFirm 𝓢 G fun N : SubquotientModule₂ 𝔼 R' Λ => ρ (N.pull p Φ) :=
   ⟨r.1.pull m, fun h k a b x y => r.null (h.pull m) (k.pull m) (fun _ => a _) (fun _ => b _) (fun _ => x _) fun _ => y _⟩
 

@@ -23,18 +23,9 @@ end
 
 variable (t : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], 𝔸.Mod R → ℝ) (Y : Form 𝒜)
 
-def Converges : Prop := ∀ {I : Type} {R : I → Type} [∀ i, Ring (R i)] [∀ i, Algebra ℚ (R i)] [∀ i, BigLength (R i)] {U : Ultrafilter I} {c : I → ℝ≥0}
-  {E : ∀ i, 𝔸.Mod (R i)} {N : ∀ L : Lim R U c, 𝔸.Large L.S} {b : ℝ} {w m : ℕ}, Tends (fun i => (E i).obj) N → (∀ i, c i * ‖E i‖ ≤ b) → (∀ i, Banded w (E i)) →
-  (∀ i, Kills (Y ^ m) (𝟙 (E i).obj)) → ∀ᶠ L in big R U c, Nil Y (N L) ∧ ∃ f, Tendsto (fun i => c i * t _ (E i)) U (𝓝 (t _ ⟨N L, f⟩))
-
 end
 
 open Cox Space Sheaves
 variable {P Λ ι L : Type} [PseudoMetricSpace Λ] {k : ℕ} {Y : Space P} {D H : P → ℝ} {c : ℝ}
-
-variable (Y D) in
-def IsSteady (τ : ∀ T : Sheaves P, (T.Ob → ℝ) → T.Ob → ℝ) : Prop := ∃ s ∈ Y.rich, ∀ {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B]
-  [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ} {𝔸 : Axes 𝒜 r} [NeZero r] [Module ℝ G] (K : Cox 𝔸 P) {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀),
-    (∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], K.sheaves reg R ∈ s) → ∀ g, K.ord g = D → Converges (K.toTest reg D τ).t (K.form g)
 
 end FormsAsCovers.Boundary.Flat

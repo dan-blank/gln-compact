@@ -14,9 +14,4 @@ structure IsRel (S : Set Site) (R : ℝ → Bop K → Bop K → Prop) : Prop whe
   right {r s t u v c} : R t u v → Deep s c → r ≤ t + s → R r (u * c) (v * c)
   left {r s t u v c} : R t u v → Deep s c → c.On Sᶜ → r ≤ t + s → R r (c * u) (c * v)
 
-structure Fills (Z : Set Site) (π : α → Bop K) (δ ε : ℝ) (p : Bop K) : Prop where
-  off : p.On Zᶜ
-  sum_mul : (∑ j, π j) * p = p
-  count : (∑ j, π j).rank - p.count δ ≤ ε
-
 end SteinbergForms.Filling.Stage

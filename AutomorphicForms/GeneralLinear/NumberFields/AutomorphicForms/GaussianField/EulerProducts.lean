@@ -50,7 +50,6 @@ theorem Fam.card (h : Fam S γ c d) : ∀ v ∉ S, (γ v).card = ∑ i, d i ∧ 
   obtain ⟨i, -, hz⟩ := Multiset.mem_sum.1 hz
   exact ((h.1 i).card v hv).2 z hz
 theorem Fam.mono (h : Fam S γ c d) (s : S ⊆ T) : Fam T γ c d := ⟨fun i => (h.1 i).mono s, fun v hv => h.2 v fun x => hv (s x)⟩
-theorem Fam.congr (h : Fam S γ c d) (e : ∀ v ∉ S, γ v = β v) : Fam S β c d := ⟨h.1, fun v hv => e v hv ▸ h.2 v hv⟩
 end
 theorem fam_of (h : IsWeaklyAutomorphic γ) : ∃ (S : _) (r : ℕ) (c : Fin r → Sys k) (d : _), Fam S γ c d := by
   obtain ⟨S, r, c, hc, e⟩ := h.fam

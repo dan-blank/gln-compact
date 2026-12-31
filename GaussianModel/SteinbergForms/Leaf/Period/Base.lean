@@ -1,6 +1,5 @@
 import GaussianModel.SteinbergForms.Leaf.Defs
 import GaussianModel.SteinbergForms.Leaf.FarguesFontaineCurve.FundamentalExactSequence
-import GaussianModel.SteinbergForms.Leaf.FarguesFontaineCurve.AnalyticFamilies
 
 noncomputable section
 namespace SteinbergForms.Leaf

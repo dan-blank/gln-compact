@@ -1,4 +1,7 @@
-import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.GenericIndependence
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.Main
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Algebra.FinitePlaces
+import GaussianModel.FormsAsCovers.ShtukaGraph.BoundaryPlaces
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.ModelAlgebras
 import GaussianModel.FormsAsCovers.ShtukaGraph.Horoball.Main
 
 noncomputable section

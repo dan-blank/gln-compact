@@ -56,13 +56,6 @@ theorem pow {f : Chars G C → A} (h : HolOn X f) (n : ℕ) : HolOn X fun χ => 
 theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, HolOn X fun χ => f χ i j) :
     HolOn X fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
-theorem inv {f : Chars G C → C} (h : HolOn X f) (k : ∀ χ ∈ X, f χ ≠ 0) : HolOn X fun χ => (f χ)⁻¹ := fun U hU χ hχ =>
-  let ⟨a, b, ha, hb, n, e⟩ := h U hU χ hχ
-  ⟨b, a, hb, ha, e χ hχ ▸ mul_ne_zero n (k χ hχ.1), fun ψ h => by simp [← e ψ h, k ψ h.1]⟩
-theorem affine (h : HolOn X f) (χ₀ : Chars G C) (φ : G →ₜ* H) : HolOn {χ | χ₀ * χ.comp φ ∈ X} fun χ => f (χ₀ * χ.comp φ) :=
-  fun U hU χ hχ => by
-  obtain ⟨a, b, ha, hb, n, e⟩ := h _ (hU.affine χ₀ φ) _ ⟨hχ.1, χ, hχ.2, rfl⟩
-  exact ⟨_, _, ha.affine hU χ₀ φ fun ψ h => ⟨ψ, h, rfl⟩, hb.affine hU χ₀ φ fun ψ h => ⟨ψ, h, rfl⟩, n, fun ψ h => e _ ⟨h.1, ψ, h.2, rfl⟩⟩
 end HolOn
 
 namespace BddOver

@@ -9,33 +9,6 @@ import Functoriality.SmallRank.EtaleCohomology.DworkFamily.FibreRepresentation
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.LatticeAndSubstitutions
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-open scoped Classical
-noncomputable section
-namespace DworkFamily.G
-namespace DworkFibreRepresentation
-section sys
-variable (l : ℕ) [Fact l.Prime] {M : ℕ} {W : Type} [AddCommGroup W] [Module (Ql l) W]
-structure Sys₂ (n u : ℕ) (L : Submodule (Ol l) W) (D : (Fin (M + 1) → Qb) → (W →ₗ[Ql l] W))
-    (P : ZMod (M + 1) → (W →ₗ[Ql l] W)) : Prop where
-  par : DworkFamily.Par₂ (M + 1) n u
-  lN : ¬ l ∣ M + 1
-  fd : FiniteDimensional (Ql l) W
-  fg : L.FG
-  span : Submodule.span (Ql l) (L : Set W) = ⊤
-  D1 : D (fun _ => 1) = LinearMap.id
-  Dm : ∀ ξ ∈ DiagonalProductOneGroup M, ∀ ξ' ∈ DiagonalProductOneGroup M, D (ξ * ξ') = D ξ ∘ₗ D ξ'
-  DL : ∀ ξ ∈ DiagonalProductOneGroup M, ∀ v ∈ L, D ξ v ∈ L
-  P1 : P 1 = LinearMap.id
-  Pm : ∀ b b', DworkFamily.MemPowersMod (M + 1) n u b → DworkFamily.MemPowersMod (M + 1) n u b' → P (b * b') = P b ∘ₗ P b'
-  PermMemRankTwo : ∀ b, DworkFamily.MemPowersMod (M + 1) n u b → ∀ v ∈ L, P b v ∈ L
-  PD : ∀ b, DworkFamily.MemPowersMod (M + 1) n u b → ∀ ξ ∈ DiagonalProductOneGroup M, D ξ ∘ₗ P b = P b ∘ₗ D (fun k => ξ (pm M b k))
-end sys
-end DworkFibreRepresentation
-end DworkFamily.G
-end
-end
-section
-open CharactersWithLocalConditions AutomorphyLiftingStatement
 noncomputable section
 namespace DworkFamily.G
 namespace T

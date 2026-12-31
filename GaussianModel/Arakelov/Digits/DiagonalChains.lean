@@ -29,13 +29,6 @@ variable [e : Standard X] [base : Base X d] (S : Setup d X)
 variable {S}
 
 variable (S) in
-structure Ample (t c : ℕ) : Prop where
-  big : S.Big t (-(card S.σ • S.x.deg) + c • S.x.deg)
-  top {g : X.G} : 0 ≤ e.degree (g - c • S.x.deg) → S.Positive (V := fun _ => Unit) (fun _ => ⊤) g
-  omega : ∀ s ≤ t, ∀ {V : ℕ+ → Type} [∀ n, Fintype (V n)] [CardHasFewDigits (fun n : ℕ+ => n) V] {E : ∀ n, S.𝒜.Sub (V n)} {a : X.G}, S.Positive E a →
-    0 ≤ e.degree a → S.Positive (fun n : ℕ+ => S.omega (s * n) ((n : ℕ) • (a + c • S.x.deg)) (E n)) (c • S.x.deg)
-
-variable (S) in
 abbrev leg (c : ℕ) := c • S.x.deg + c • S.x.deg
 
 variable (S) in

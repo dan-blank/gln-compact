@@ -34,9 +34,6 @@ theorem op_null (h : Null fun i (p : ι i × ι i) => a i p.1 p.2) : 𝒜.op R a
 theorem op_add (h : Bounded a) (h' : Bounded b) : (𝒜.op R fun i => a i + b i) = 𝒜.op R a + 𝒜.op R b := by
   rw [op_eq _ _ h, op_eq _ _ h', op_eq _ _ (h.add h'), 𝒜.act_add R h h']
 
-theorem op_sub (h : Bounded a) (h' : Bounded b) : (𝒜.op R fun i => a i - b i) = 𝒜.op R a - 𝒜.op R b := by
-  simp [eq_sub_iff_add_eq, ← op_add _ _ (h.sub h') h']
-
 theorem op_mul (h : Bounded a) (h' : Bounded b) : (𝒜.op R fun i => a i * b i) = 𝒜.op R a * 𝒜.op R b := by
   rw [op_eq _ _ h, op_eq _ _ h', op_eq _ _ (h.mul h'), 𝒜.act_mul R h h']
 

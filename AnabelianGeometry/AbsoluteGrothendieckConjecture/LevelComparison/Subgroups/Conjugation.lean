@@ -33,7 +33,6 @@ theorem levelPreimage_le_iff (hs : Function.Surjective L.q) {D D' : Subgroup L.F
   exact (mem_pre' L u).1 (h ((mem_pre' L u).2 hd))
 theorem levelPreimage_inj (hs : Function.Surjective L.q) {D D' : Subgroup L.F1} : L.pre D = L.pre D' ↔ D = D' := by
   simp only [le_antisymm_iff, levelPreimage_le_iff L hs]
-theorem levelPreimage_top : L.pre ⊤ = N := by ext a; simp [mem_levelPreimage_iff]
 theorem levelPreimage_bot {p : ℕ} (h : ProfiniteSurfaceGroupLocal.Up p N L.q) : L.pre ⊥ = Op p N := Nq_eq_Op_of_Up h
 theorem proPResidual_le_levelPreimage {p : ℕ} (h : ProfiniteSurfaceGroupLocal.Up p N L.q) (D : Subgroup L.F1) : Op p N ≤ L.pre D :=
   levelPreimage_bot L h ▸ levelPreimage_mono L bot_le

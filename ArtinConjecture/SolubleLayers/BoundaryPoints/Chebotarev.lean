@@ -148,14 +148,6 @@ theorem Distinct.union {P Q : Finset (Marked p)} (h : Distinct K P) (k : Distinc
   rcases Finset.mem_union.1 ha with ha | ha <;> rcases Finset.mem_union.1 hb with hb | hb
   exacts [h a ha b hb g hg e, (d b hb a ha (by simp [← e])).elim, (d a ha b hb (by simp [← e])).elim, k a ha b hb g hg e]
 
-theorem smul_ne_bar (hg : g ∉ K) (hq : q.w.D ≤ K) (hx : x ∈ K) : x • q.w ≠ g • q.w := fun e =>
-  hg (by simpa using K.toSubgroup.mul_mem hx (hq (x := x⁻¹ * g) (Place.mem_D.2 (by rw [mul_smul, ← e, inv_smul_smul]))))
-
-theorem Distinct.pair (hg : g ∉ K) (hq : q.w.D ≤ K) : Distinct K {q, bar g q} := by
-  simp only [Distinct, Finset.mem_insert, Finset.mem_singleton]
-  rintro a (rfl | rfl) b (rfl | rfl) x hx e
-  exacts [rfl, (smul_ne_bar hg hq hx e).elim, (smul_ne_bar hg hq (inv_mem hx) (inv_smul_eq_iff.2 e.symm)).elim, rfl]
-
 structure IsConj (K : LimitField p) (g : 𝔾 p) : Prop where
   conj : ∀ x, g * x * g⁻¹ ∈ K ↔ x ∈ K
   not_mem : g ∉ K

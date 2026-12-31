@@ -29,7 +29,4 @@ theorem mem_logWindow {x : ℝ} {s : Set ℝ} (hs : BddAbove s) {p : Nat.Primes}
     (finite_logPrime_le (b + x)).subset fun p h => sub_le_iff_le_add.1 (hb h)
   simp [logWindow, this]
 
-def LogDensity (w : Nat.Primes → ℝ) (d : ℝ) : Prop := ∀ ⦃a b : ℝ⦄ ⦃s : Set ℝ⦄, a ≤ b → Ioo a b ⊆ s → s ⊆ Icc a b →
-  Tendsto (fun x => ∑ p ∈ logWindow x s, w p) atTop (𝓝 ((b - a) * d))
-
 end AbelianMotives

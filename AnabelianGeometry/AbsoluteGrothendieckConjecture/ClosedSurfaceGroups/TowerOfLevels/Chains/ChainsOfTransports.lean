@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Definitions.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Chains.ZeroExponentPoints
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.LimitForm.ConjugatePoints
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Chains.ClassesAtPoint
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Chains.FormDetection
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Towers.PointLemmas
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Cl
@@ -34,47 +36,6 @@ open Classical AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Dc Abso
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {M M' : L0.Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
-
-theorem cl_step_beta {μ : ℝ} (h0 : 0 ≤ μ)
-    (hc : ∀ l, l ∉ Set.range s.ι → ∀ i, ‖z'.c l i‖ ≤ μ) (a : M'.B) : ‖z'.β a - s.φ (z.β (s.π a))‖ ≤ μ := by
-  have h1 : s.φ (z.β (s.π a)) = ∑ l ∈ Finset.univ.map s.ι, z'.G.θ l * z'.G.io (form (z'.c l) a) := by
-    rw [Finset.sum_map, Pt.β, map_sum]
-    exact Finset.sum_congr rfl fun j _ => by rw [map_mul, s.φ_θ, s.mapCompEmbedding, s.hc]
-  rw [h1, Pt.β, ← Finset.sum_sdiff (Finset.subset_univ (Finset.univ.map s.ι)), add_sub_cancel_right]
-  refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg h0 fun l hl => ?_
-  rw [norm_mul, cl_theta, one_mul, z'.G.io_norm]
-  refine cl_form_le _ _ h0 (hc l ?_)
-  rintro ⟨j, rfl⟩
-  simp at hl
-
-theorem cl_pi (a : M'.B) : ∃ d : M.B, s.π a = (p : ℤ_[p]) ^ s.k • d := by
-  obtain ⟨w, hw, rfl⟩ := exists_ab_eq_lattice_element M' a
-  choose d hd using ((s.hV w).1 hw).2
-  exact ⟨d, (s.hπ w hw).symm.trans (funext hd)⟩
-
-theorem cluster_of_eqv (hI : ClassesOfPoint p) {μ C : ℝ} (hF : s.Fine μ C) {x w : z'.G.CC} {κ : z.G.CC} (hx : z'.Cl x)
-    (hw : z'.Cl w) (he : Eqv z'.β x w) (h : s.Clu x κ) : s.Clu w κ := by
-  obtain ⟨a, rfl⟩ := he
-  obtain ⟨κ0, b, n0, rfl⟩ := h
-  obtain ⟨κ1, n1, d1⟩ := hF.2.2.2.1 x hx
-  obtain ⟨κ2, n2, d2⟩ := hF.2.2.2.1 _ hw
-  have d0 : ‖x - s.φ κ0‖ ≤ μ := (n0.2 κ1 n1.1).trans d1
-  have c0 : z.Cl (κ0 + z.β (s.π a)) := by
-    unfold Pt.Cl
-    rw [(((hI X M z).2.2.2.2.2.2.1 κ0).2.2.2.1 _ ⟨s.π a, rfl⟩).1]
-    exact n0.1
-  have d3 : ‖κ2 - (κ0 + z.β (s.π a))‖ ≤ μ := by
-    rw [← s.φ_norm, map_sub, map_add]
-    have : s.φ κ2 - (s.φ κ0 + s.φ (z.β (s.π a))) =
-        -(x + z'.β a - s.φ κ2) + ((x - s.φ κ0) + (z'.β a - s.φ (z.β (s.π a)))) := by ring
-    rw [this]
-    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (by rwa [norm_neg]) ?_)
-    exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le d0 (cl_step_beta s hF.1.le hF.2.2.1 a))
-  obtain ⟨c, hc⟩ := hF.2.1 _ _ n2.1 c0 d3
-  obtain ⟨d, hd⟩ := cl_pi s a
-  refine ⟨κ2, c + b - d, n2, ?_⟩
-  rw [smul_sub, smul_add, cl_beta_sub, cl_beta_add, ← hd]
-  linear_combination hc
 
 theorem cl_q_conj {v : X.F} (hv : v ∈ M.V) (y : Sym M M) (hy : y.Conj v) (a : M.B) : y.q a = a := by
   obtain ⟨w, hw, rfl⟩ := exists_ab_eq_lattice_element M a

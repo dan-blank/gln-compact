@@ -9,9 +9,6 @@ namespace AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing
 variable {n l : ℕ} [Fact l.Prime]
-def IsLatticeInAttachedGaloisRep (π : FC n) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (ρ : Rep n (Ol l)) : Prop :=
-  IsRep (Gal π.k) ρ ∧ IsSemisimpleOn₂ (Gal π.k) (gen ρ) ∧
-    ∀ P hP, (l : Zb) ∉ P → wdPar (π.pt P hP) ι (fun g => (gen ρ g).val) = π.normalizedTwistParameter P hP
 def IsPolarizedPair₃ (π : FC n) (F : Fld) [NumberField F] (χ : Hecke F) : Prop :=
   IsConjugateDualPair π F χ ∧ (IsCMField π.k → ∀ v, χ.re v (-1) = (-1) ^ n)
 section

@@ -70,11 +70,6 @@ theorem levelSpectralNorm_mul_le {n : ℕ} {f g : IteratedPowerSeries D.K} (hf :
   rw [← D.spectralNorm_eq_smoothingFun, ← D.spectralNorm_eq_smoothingFun, ← D.spectralNorm_eq_smoothingFun] at this
   exact this
 
-theorem levelSpectralNorm_pow_succ {n : ℕ} {f : IteratedPowerSeries D.K} (hf : D.A n ⊤ f) (k : ℕ) : D.sp n (f ^ (k + 1)) = D.sp n f ^ (k + 1) := by
-  have := isPowMul_smoothingFun (D.lpμ n) (D.lp_hμ1 n) (⟨f, hf⟩ : D.levelSubring n) (Nat.le_add_left 1 k)
-  rw [← D.spectralNorm_eq_smoothingFun, ← D.spectralNorm_eq_smoothingFun] at this
-  exact this
-
 theorem convergent_pow_and_levelGaussNorm_pow {n : ℕ} {k : IteratedPowerSeries D.K} (hk : T2 (D.r n) (D.ρ n) k) (m : ℕ) :
     T2 (D.r n) (D.ρ n) (k ^ m) ∧ D.ga n (k ^ m) = D.ga n k ^ m := by
   induction m with

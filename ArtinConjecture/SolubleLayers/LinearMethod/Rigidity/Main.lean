@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Rigidity.InductiveStep
-import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.GaugeFixing
+import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.ZariskiClosure
 import ArtinConjecture.SolubleLayers.TwistPolynomials.RankBound.LinearAlgebra
 
 namespace ArtinSoluble.L.GaugeRigidity

@@ -1,5 +1,4 @@
 import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
 
 
 namespace IsogenyEstimate.F
@@ -11,13 +10,6 @@ noncomputable section
 section Frames
 
 variable {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K}
-
-structure Frame (W : WeierstrassCurve K) where
-  e : Fin 3 → AlgebraicClosure K
-  s : AlgebraicClosure K
-  root : ∀ i, aeval (e i) W.twoTorsionPolynomial.toPoly = 0
-  inj : Function.Injective e
-  sq : s ^ 2 = e 1 - e 0
 
 def TwoTorsionField (W : WeierstrassCurve K) : IntermediateField K (AlgebraicClosure K) :=
   IntermediateField.adjoin K (W.twoTorsionPolynomial.toPoly.rootSet (AlgebraicClosure K))

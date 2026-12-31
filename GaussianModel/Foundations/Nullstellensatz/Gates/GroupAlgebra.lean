@@ -1,5 +1,5 @@
 import GaussianModel.Foundations.Nullstellensatz.Gates.Groups
-import GaussianModel.Foundations.Existence.TracialUltrapower.Character
+import GaussianModel.Foundations.Existence.TracialUltrapower.TraceAlgebra
 import GaussianModel.Foundations.Existence.TracialUltrapower.Ultrapower
 
 noncomputable section
@@ -104,26 +104,10 @@ variable {a b : Big R} {P : Subgroup (Big R)} {φ : Big R → ℂ} {g : Perm Sit
 
 theorem sited_mono (l : S ⊆ T) : sited (R := R) S ≤ sited T := fun _ h => ⟨h.1.mono l, h.2.mono l⟩
 
-theorem moved_mem (h : a ∈ sited S) (g : Perm Site) : moved g a ∈ sited (g '' S) := ⟨h.1.conj g, h.2.conj g⟩
-
 def small (P : Subgroup (Big R)) : Subgroup (Big R) where
   carrier := {a | a ∈ P ∧ ∃ S : Set Site, S.Countable ∧ a ∈ sited S}
   one_mem' := ⟨one_mem _, ∅, by simp⟩
   mul_mem' := fun ⟨a, _, c, h⟩ ⟨b, _, d, k⟩ => ⟨mul_mem a b, _, c.union d, mul_mem (sited_mono (by simp) h) (sited_mono (by simp) k)⟩
   inv_mem' := by simp
-
-structure IsTrace (P : Subgroup (Big R)) (φ : Big R → ℂ) : Prop where
-  mem (g : Perm Site) : both R (along g) ∈ P
-  char : IsCharacter fun a : P => φ a
-  mul {a b : Big R} {S : Set Site} : a ∈ P → b ∈ P → a ∈ sited S → b ∈ sited Sᶜ → φ (a * b) = φ a * φ b
-  zero {a : Big R} : a.1 ≠ 1 → φ a = 0
-
-theorem IsTrace.moved (t : IsTrace P φ) (m : a ∈ small P) (g) : moved g a ∈ small P :=
-  let ⟨m, _, c, h⟩ := m; ⟨mul_mem (mul_mem (t.mem g) m) (inv_mem (t.mem g)), _, c.image g, moved_mem h g⟩
-
-structure IsModel [Moves N] (P : Subgroup (Big R)) (φ : Big R → ℂ) (u : Big R → N) : Prop extends IsRep (small P) φ u where
-  trace : IsTrace P φ
-  spans (x) : Spans (u '' small P) x
-  move_eq (g : Perm Site) {a : Big R} : a ∈ small P → move g (u a) = u (moved g a)
 
 end GaussianFoundations.Nullstellensatz.Gates

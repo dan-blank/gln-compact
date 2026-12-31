@@ -90,10 +90,6 @@ theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.smul (h : IsSmooth φ) (
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.sub (h : IsSmooth φ) (h' : IsSmooth φ') : IsSmooth (φ - φ') := by
   simpa [sub_eq_add_neg] using h.add (h'.smul (-1))
 
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.star (h : IsSmooth φ) : IsSmooth fun g => conj (φ g) :=
-  (isSmooth_of_hasDerivAt (fun L g => conj (Adelic.derivs L φ g)) (level₂ h h fun z _ => conj z)
-    (fun L => (h.continuous L).star) fun L X g => (der_zero h L X g).star).1
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.comp (hφ : IsSmooth φ) {p : G k r → G k n} {θ : Lie r → Lie n} (hp : Continuous p)
     (h : ∀ g X t, p (g * flow X t) = p g * flow (θ X) t) (level : ∃ e, HasLevel e fun g => φ (p g)) :
     IsSmooth fun g => φ (p g) :=

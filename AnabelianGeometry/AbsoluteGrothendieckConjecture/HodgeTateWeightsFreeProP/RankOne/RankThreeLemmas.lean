@@ -91,32 +91,6 @@ theorem inertiaCyclotomicChar_surjective (u : ℤ_[p]ˣ) : ∃ σ : padicInertia
   obtain ⟨σ, hσ⟩ := hmem
   exact ⟨σ, Units.ext hσ⟩
 
-theorem exists_cyclotomicChar_ne_one_of_isOpen (G : Subgroup (padicInertiaSubgroup p)) (hG : IsOpen (G : Set (padicInertiaSubgroup p))) :
-    ∃ σ ∈ G, inertiaCyclotomicCharVal p σ ≠ 1 := by
-  by_contra hcon
-  push Not at hcon
-  have : Finite (padicInertiaSubgroup p ⧸ G) := Subgroup.quotient_finite_of_isOpen G hG
-  have hidx : G.index ≠ 0 := Subgroup.index_ne_zero_of_finite
-  have hlt : ‖(p : ℤ_[p])‖ < 1 := by
-    rw [PadicInt.norm_p]
-    exact inv_lt_one_of_one_lt₀ (one_lt_prime_real₄ p)
-  have hnorm : ‖(1 : ℤ_[p]) + p‖ = 1 := by
-    rw [IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm]
-    · rw [norm_one]
-      exact max_eq_left hlt.le
-    · rw [norm_one]
-      exact hlt.ne'
-  obtain ⟨σ, hσ⟩ := inertiaCyclotomicChar_surjective p (PadicInt.isUnit_iff.mpr hnorm).unit
-  obtain ⟨n, hn, -, hmem⟩ := Subgroup.exists_pow_mem_of_index_ne_zero hidx σ
-  have h1 := hcon _ hmem
-  have h2 : inertiaCyclotomicCharVal p (σ ^ n) = ((1 + p : ℕ) : ℤ_[p]) ^ n := by
-    simp [inertiaCyclotomicCharVal, map_pow, hσ]
-  rw [h2, ← Nat.cast_pow] at h1
-  have h3 : (1 + p) ^ n = 1 := by exact_mod_cast h1
-  have h4 : 1 < (1 + p) ^ n :=
-    Nat.one_lt_pow hn.ne' (by have := (Fact.out : p.Prime).one_lt; omega)
-  omega
-
 end
 
 end AbsoluteGrothendieck.FreeProPHodgeTateWeights

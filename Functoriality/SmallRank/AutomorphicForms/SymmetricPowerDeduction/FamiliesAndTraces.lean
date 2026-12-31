@@ -34,20 +34,3 @@ theorem serC_eq (S₀ : Finset (Pl K)) (c : TotallyRealFieldFinitePlace K → �
 
 end SymmetricPowerDeduction.FamiliesAndTraces
 end
-section
-open Filter Topology NumberField
-namespace SymmetricPowerDeduction.FamiliesAndTraces
-open Loc AutomorphicData
-variable {W : AutomorphicData} {K F F' : TotallyRealSubfield}
-
-structure Aux (W : AutomorphicData) : Prop where
-  N : IfNice W
-  R : IfReal W
-  B : CuspidalBaseChangeExists₂ W
-  l55 : PaddingLemma W
-  isobaricComparison : IsobaricParameterComparison W
-
-variable (H : Hyp W)
-include H
-end SymmetricPowerDeduction.FamiliesAndTraces
-end

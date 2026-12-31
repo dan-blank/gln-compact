@@ -37,22 +37,9 @@ theorem deg_congr (a : IsDivisor U) (b : IsDivisor V) (h : ∀ᶠ p in almost P,
 
 def Extends (u : S → ℝ) (U : P → ℝ) : Prop := IsDivisor U ∧ ∀ᶠ p in almost P, (∀ m, U p = u ⟨p, m⟩) ∧ (p ∉ S → U p = 0)
 
-def Inside (l : Filter P) (e : S → ℝ) : Prop := ∃ E : P → ℝ, IsDivisor E ∧ (∀ p : S, E p = e p) ∧ ∀ᶠ p in l, p ∉ S → E p = 0
-
-theorem Inside.below {l} (h : Inside l e) (a : u ∈ (space S).Div) (b : Below u e) : Inside l u := by
-  obtain ⟨⟨E, dE, eq, zero⟩, ⟨U, (dU : IsDivisor U), on⟩, c, c0, l⟩ := And.intro h (And.intro (Flat.mem_div_iff.1 a) b)
-  exact ⟨fun p => max (min (U p) (c * E p)) (-(c * E p)), by fun_prop, fun p => by simp [eq, ← on, abs_le.1 (l p)],
-    zero.mono fun p h m => by simp [h m]⟩
-
-theorem Inside.exists : Inside (almost P) u → ∃ U, Extends u U | ⟨U, a, b, c⟩ => ⟨U, a, c.mono fun p h => ⟨fun m => b ⟨p, m⟩, h⟩⟩
-
 def volume (u e : S → ℝ) : ℝ :=
   deg (cl (Classical.epsilon (Extends u)) * (-cl (Classical.epsilon fun E : P → ℝ => IsDivisor E ∧ ∀ p : S, e p = E p)) ^ d)
 
 variable (π : Patch (space S) k Λ) {C : Set S}
-
-structure IsTent (C : Set S) : Prop where
-  inside : Inside (almost P) π.e
-  concave (x) : ∃ V ∈ 𝓝 x, (space S).ConvexOn {p ∈ C | 0 < π.e p ∧ π.label p ∈ V} (-π.e)
 
 end FormsAsCovers.Near.Cross

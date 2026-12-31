@@ -4,7 +4,8 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.Tori
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Layers.RegularElements
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Enlargement
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Jet
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.CriticalPoint
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
 noncomputable section
 namespace ArtinSoluble.D
 open Lines Matrix Filter

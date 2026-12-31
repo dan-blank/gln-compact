@@ -53,7 +53,6 @@ abbrev Tor (J : Finset ι) : Type := Γ ⧸ X.ker J
 def down (J : Finset ι) : X.Tor J →ₜ* X.Tor ∅ :=
   ⟨QuotientGroup.map _ _ (.id Γ) (Subgroup.topologicalClosure_mono (Subgroup.closure_mono (Set.image_mono (by simp)))),
     continuous_quot_lift _ continuous_quot_mk⟩
-def modulus (J : Finset ι) : Set (Place p) := X.S ∪ ⋃ i ∈ J, (X.q i).w.prime X.K
 variable (A) in
 abbrev Series : Type := ∀ J : Finset ι, Iwasawa A (X.Tor J)
 structure IsForms (π : ℕ → Form) : Prop where

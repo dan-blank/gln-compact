@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.IsobaricEigenvalues
-import Functoriality.SmallRank.AutomorphicForms.InductionCuspidality.OddDegreeImage
+import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Main
 import Functoriality.SmallRank.AutomorphicForms.IsobaricTwists.Main
 import Functoriality.SmallRank.AutomorphicForms.InductionCuspidality.TensorReducibility
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement

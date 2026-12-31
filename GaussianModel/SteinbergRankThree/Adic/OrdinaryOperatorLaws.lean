@@ -25,9 +25,6 @@ theorem ordOp_add (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop
 
 @[simp] theorem ordOp_neg : (ordOp K R fun i => -a i) = -ordOp K R a := Bop.ext (ordMap_neg R)
 
-theorem ordOp_mul [∀ i, Fintype (ι i)] (h : Ordinary a := by fun_prop) (k : Ordinary b := by fun_prop) :
-    (ordOp K R fun i => a i * b i) = ordOp K R a * ordOp K R b := Bop.ext (ordMap_mul R h k)
-
 @[simp] theorem ordOp_one_mul [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)] (a) : ordOp K R (fun _ => 1) * ordOp K R a = ordOp K R a := Bop.ext (ordMap_one_mul R a)
 
 @[simp] theorem ordOp_mul_one [∀ i, Fintype (ι i)] [∀ i, DecidableEq (ι i)] (a) : ordOp K R a * ordOp K R (fun _ => 1) = ordOp K R a := Bop.ext (ordMap_mul_one R a)
@@ -45,13 +42,6 @@ theorem norm_ordOp_le_of_forall (p : 0 ≤ r) (h : ∀ s > r, ∀ᶠ i in σ.�
   by_cases o : Ordinary a; swap; · simpa [ordOp_of_not R o]
   refine Bop.norm_le_of_forall p fun t l => ?_
   rw [val_ordOp, ordMap_eq R o]; exact AdicField.act_le R o (by simpa only [Real.rpow_mul_natCast (Nat.cast_nonneg _)] using h _ l)
-
-theorem norm_ordOp_le_of_mul (p : 0 ≤ r) (C : ℝ) (h : ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ C * r ^ σ.N i) : ‖ordOp K R a‖ ≤ r := 
-  norm_ordOp_le_of_forall R p fun s l => by
-    filter_upwards [h, σ.tendsto_N.eventually ((isLittleO_pow_pow_of_lt_left p l).const_mul_left C).eventuallyLE] with i h k u v
-    exact (h u v).trans ((le_abs_self _).trans (k.trans_eq (abs_of_pos (pow_pos (p.trans_lt l) _))))
-
-theorem norm_ordOp_le_one {C : ℝ} (h : ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ C) : ‖ordOp K R a‖ ≤ 1 := norm_ordOp_le_of_mul R zero_le_one C (by simpa)
 
 variable (K) in
 def scalarOp (c : σ → Cl) : Bop K := ordOp K (.unit σ) fun i => c i • 1
@@ -93,11 +83,6 @@ theorem scalarOp_const (c : Cl) : scalarOp K (fun _ => c) = algebraMap Cl _ c :=
 theorem Bop.On.smul {S} {x : Bop K} (h : x.On S) (c : Cl) : (c • x).On S := (on_scalarOp ..).mul h
 
 instance : SMulCommClass (Equiv.Perm Site) Cl (Bop K) := ⟨fun g c x => by simp [Algebra.smul_def, ← scalarOp_const]⟩
-
-theorem Bop.norm_smul_le (c : Cl) (x : Bop K) : ‖c • x‖ ≤ ‖x‖ := 
-  (norm_mul_le ..).trans (mul_le_of_le_one_left (norm_nonneg _) (norm_ordOp_le_one (C := ‖c‖) _ (by simp)))
-
-theorem Bop.norm_smul {c : Cl} (z : c ≠ 0) (x : Bop K) : ‖c • x‖ = ‖x‖ := (norm_smul_le c x).antisymm (by simpa [z] using norm_smul_le c⁻¹ (c • x))
 
 theorem norm_scalarOp_mul (c : σ → Cl) (x : Bop K) : ‖scalarOp K c * x‖ = ‖scalarOp K c‖ * ‖x‖ := (on_scalarOp ∅ c).norm_mul (on_univ _) (by simp)
 

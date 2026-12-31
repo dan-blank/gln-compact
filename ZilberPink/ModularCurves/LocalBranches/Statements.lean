@@ -1,6 +1,5 @@
 import Mathlib
 import ZilberPink.ModularCurves.Defs
-import AbelianVarieties.IsogenyEstimate.Defs
 
 
 namespace ZilberPinkModularCurves.P

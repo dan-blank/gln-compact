@@ -27,21 +27,9 @@ theorem hyperplaneSectionPullback_holds (k : Type) [Field k] [CharZero k] [IsAlg
     [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] :
     HyperplaneSectionPullback k M := FunctionFieldLemmas.hyperplaneSectionPullback_of_functionField k M
 
-theorem chainOfLevels_holds (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
-    [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] :
-    ChainStatement k M := DerivationsRegularForms.chainOfLevels_of_functionField k M
-
 theorem hyperplanePointsTendToPlace_holds (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
     [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] :
     HyperplanePointsTendToPlace k M := KY.hyperplanePointsTendToPlace_of_functionField k M
-
-theorem hyperplaneResidueSumZero_holds (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
-    [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] :
-    HyperplaneResidueSumZero k M := KY.hyperplaneResidueSumZero_of_functionField k M
-
-theorem uniqueValuationOverGauss_holds (k : Type) [Field k] [CharZero k] [IsAlgClosed k] (M : Type) [Field M] [Algebra (RatFunc k) M]
-    [FiniteDimensional (RatFunc k) M] [Algebra k M] [IsScalarTower k (RatFunc k) M] :
-    RegularityStatement k M := KY.uniqueValuationOverGauss_of_functionField k M
 
 theorem limitSetNonemptyStable_holds₂ : LimitProperties := FunctionFieldLemmas.limitSetNonemptyStable_proof
 

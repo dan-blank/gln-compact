@@ -2,7 +2,6 @@ import GaussianModel.MaassForms.Automorphic.AdelicLift.SelbergKernel
 import GaussianModel.MaassForms.Automorphic.SpectralGap.Main
 import GaussianModel.MaassForms.Automorphic.NewformExistence.PrimeLevel
 import GaussianModel.MaassForms.Automorphic.AdelicLift.Main
-import GaussianModel.MaassForms.Automorphic.Decay.PeriodicMean
 
 noncomputable section
 namespace Maass.Automorphic.Exists

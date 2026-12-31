@@ -19,8 +19,6 @@ variable (o : Blocks S π)
 include o
 
 theorem deep (h : ∀ j, Deep θ (z j)) : Deep θ (mix π z) := .sum fun j _ => (o.proj j).deep.mul (h j)
-theorem on_sum : (∑ j, π j).On S := .sum fun j _ => o.on j
-
 end Blocks
 
 structure Trivial (Z : Set Site) (J t : X → Bop K) (U : Bop K) (δ η : ℝ) where

@@ -42,11 +42,6 @@ instance infinite_place : Infinite (Place E) := ⟨fun _ => by
   let v : Place E := ⟨𝔪, max.isPrime, ne_bot_of_le_ne_bot (by simpa using prime.ne_zero) le⟩
   exact h v (((Nat.coprime_of_lt_prime z l prime).pow_left _).coprime_dvd_left ((Ideal.absNorm_dvd_absNorm_of_le le).trans (Ideal.absNorm_span_natCast p).dvd))⟩
 
-structure IsTempered {k : ℕ} (φ : RamanujanBound.Cusp.GA k E → ℂ) (α : Place E → Fin k → ℂ) : Prop where
-  cusp : IsCuspForm φ
-  eigen : ∀ᶠ v in cofinite, HasSatake v φ (α v)
-  norm : ∀ᶠ v in cofinite, ∀ i, ‖α v i‖ = 1
-
 end
 
 end SteinbergForms.Actual.Linear

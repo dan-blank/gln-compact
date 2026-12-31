@@ -66,10 +66,6 @@ theorem asIdeal_smul (τ : Gal(F/ℚ)) : (τ • v).asIdeal = τ • v.asIdeal :
 variable (K) in
 def deg (v : Place F) : ℕ := v.asIdeal.inertiaDegIn (𝓞 K)
 
-variable (K) in
-def Unramified (v : Place F) : Prop :=
-  ∀ P : Ideal (𝓞 K), P.IsMaximal → P.LiesOver v.asIdeal → ∀ g : Gal(K/F), (∀ x, g • x - x ∈ P) → g = 1
-
 theorem coe_intNorm (x : 𝓞 K) : (Algebra.intNorm (𝓞 F) (𝓞 K) x : F) = Algebra.norm F (x : K) := Algebra.algebraMap_intNorm (L := K) x
 
 variable [IsGalois F K]

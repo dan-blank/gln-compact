@@ -163,12 +163,5 @@ structure Nice (χ : C.UnitValuedFunctions) (w : ι → Place p) : Prop extends 
 def Ample : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (w : ι → Place p) (c : ι → ι), Lines D L w c →
   (∀ i, (w i).Split D.K L) → ∃ χ, C.Nice L χ w ∧ Full c (rk D L) (C.P L C.red χ w).uncurry
 
-structure Gauss {T : Type} [CommGroup T] [TopologicalSpace T] (R : Subalgebra C.X.Λ C.O) (θ : T → C.O) (j : Iwasawa R T →+* C.O) : Prop where
-  base : C.Small R
-  alg : ∀ r, j (algebraMap R _ r) = r
-  eq : ∀ t, j (of R t) = θ t
-  small : ∃ R', C.Small R' ∧ ∀ x, j x ∈ R'
-  gauss : ∀ (I : Ideal C.O) x, j x ∈ I → mapCoeff T ((Ideal.Quotient.mk I).comp R.val.toRingHom) x = 0
-
 end Ctx
 end ArtinSoluble.G

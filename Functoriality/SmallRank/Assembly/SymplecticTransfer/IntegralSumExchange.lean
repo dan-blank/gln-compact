@@ -462,30 +462,6 @@ end AdelicSymplecticBasics
 end
 end
 section
-open NumberField IsDedekindDomain Matrix
-noncomputable section
-namespace AdelicSymplecticBasics
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-variable {𝓕 : Frames F S0 n} {b0 b1 ς κ : ℝ}
-
-theorem Weil.gauss {ψ : Psi F S0} {C : Cover F n} {γ0 : ℂ} (ω : Weil ψ C γ0)
-    {β : Matrix (Fin n) (Fin n) F} (hβ : β.IsSymm) (r' : Fin n → F) {N : 𝓞 F} (hN : PrimeTo S0 N)
-    (y : Fin n → F) : ω.ev (ω.act (C.wt * C.nt β) (ω.ind r' N)) y = γ0 * gaussFourierIntegral ψ β r' N y := by
-  have hN0 : (N : F) ≠ 0 := by exact_mod_cast hN.1
-  rw [ω.act_mul, ω.ev_w _ r' N y hN fun x hx => ?_, gaussFourierIntegral]
-  · congr 3
-    funext z
-    rw [ω.ev_n _ _ _ hβ, ω.ev_ind _ _ _ hN, if_pos fun i => ?_, mul_one, ← ψ.f_add]
-    · rfl
-    · simp [hN0]
-  · rw [ω.ev_n _ _ _ hβ, ω.ev_ind _ _ _ hN] at hx
-    by_contra h
-    exact hx (by rw [if_neg h, mul_zero])
-
-end AdelicSymplecticBasics
-end
-end
-section
 open NumberField IsDedekindDomain
 noncomputable section
 namespace SymplecticTransfer

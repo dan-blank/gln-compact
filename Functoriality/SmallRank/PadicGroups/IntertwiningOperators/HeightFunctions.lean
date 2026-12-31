@@ -33,40 +33,6 @@ theorem blockCharacter_torusElement (z μ) : ch 𝔣 z (tt v μ) = ((qv v : ℝ)
   rw [neg_mul, Finset.sum_mul]
   congr 1
   exact Finset.sum_congr rfl fun a _ => by rw [a.2]; rfl
-theorem exists_blockCharacter_eq_monomial (hl : 𝔣.Reg l) (hg : g ∈ parabolicSp v (𝔣.up l)) : ∃ e, ∀ z, ch 𝔣 z g = LA.mono v e z := by
-  choose e he using fun i => exists_norm_zpow (bl 𝔣 g i).det_ne_zero
-  exact ⟨e, fun z => by simp only [ch_eq_prod_norm_det_bl_cpow hl hg, he, LA.zpow_cpow]; rfl⟩
-theorem blockCharacter_add (hl : 𝔣.Reg l) (hg : g ∈ parabolicSp v (𝔣.up l)) (z z') :
-    ch 𝔣 (z + z') g = ch 𝔣 z g * ch 𝔣 z' g := by
-  obtain ⟨e, he⟩ := exists_blockCharacter_eq_monomial hl hg
-  simp only [he, mono_eq, Pi.add_apply, mul_add, Finset.sum_add_distrib, Complex.cpow_add _ _ LA.ofReal_residueCard_ne_zero]
-theorem blockCharacter_zero : ch 𝔣 0 g = 1 := by simp [ch]
 variable (𝔣) in
 def ht (l : 𝔣.Ch) (z : 𝔣.Z) (g : Sp n (Fv F v)) : ℂ := ch 𝔣 z (iwasawa_decomposition_parabolicSp₂ (𝔣.up l) g).choose
-theorem ht_eq (hl : 𝔣.Reg l) (z) {p k} (hp : p ∈ parabolicSp v (𝔣.up l)) (hk : k ∈ Kv n v) :
-    ht 𝔣 l z (p * k) = ch 𝔣 z p := by
-  obtain ⟨h1, k', hk', e⟩ := (iwasawa_decomposition_parabolicSp₂ (𝔣.up l) (p * k)).choose_spec
-  unfold ht
-  generalize (iwasawa_decomposition_parabolicSp₂ (𝔣.up l) (p * k)).choose = p' at *
-  have : p' = p * (k * k'⁻¹) := by rw [← mul_assoc, e]; group
-  have c : k * k'⁻¹ ∈ parabolicSp v (𝔣.up l) := (Subgroup.mul_mem_cancel_left _ hp).1 (this ▸ h1)
-  rw [this, (isCh_ch_of_reg hl z).1 _ hp _ c, (isCh_ch_of_reg hl z).2 _ c (mul_mem hk (inv_mem hk')), mul_one]
-theorem ht_P (hl : 𝔣.Reg l) (z) {p} (hp : p ∈ parabolicSp v (𝔣.up l)) (g) :
-    ht 𝔣 l z (p * g) = ch 𝔣 z p * ht 𝔣 l z g := by
-  obtain ⟨p', h1, k, hk, rfl⟩ := iwasawa_decomposition_parabolicSp₂ (𝔣.up l) g
-  rw [← mul_assoc, ht_eq hl z (mul_mem hp h1) hk, ht_eq hl z h1 hk, (isCh_ch_of_reg hl z).1 _ hp _ h1]
-theorem ht_K (hl : 𝔣.Reg l) (z g) {k} (hk : k ∈ Kv n v) : ht 𝔣 l z (g * k) = ht 𝔣 l z g := by
-  obtain ⟨p', h1, k', hk', rfl⟩ := iwasawa_decomposition_parabolicSp₂ (𝔣.up l) g
-  rw [mul_assoc, ht_eq hl z h1 hk', ht_eq hl z h1 (mul_mem hk' hk)]
-theorem ht_one (hl : 𝔣.Reg l) (z) {k} (hk : k ∈ Kv n v) : ht 𝔣 l z k = 1 := by
-  rw [← one_mul k, ht_eq hl z (one_mem _) hk, (isCh_ch_of_reg hl z).2 _ (one_mem _) (one_mem _)]
-theorem ht_mono (hl : 𝔣.Reg l) (g) : ∃ e, ∀ z, ht 𝔣 l z g = LA.mono v e z :=
-  exists_blockCharacter_eq_monomial hl (iwasawa_decomposition_parabolicSp₂ (𝔣.up l) g).choose_spec.1
-theorem ht_add (hl : 𝔣.Reg l) (g z z') : ht 𝔣 l (z + z') g = ht 𝔣 l z g * ht 𝔣 l z' g :=
-  blockCharacter_add hl (iwasawa_decomposition_parabolicSp₂ (𝔣.up l) g).choose_spec.1 z z'
-theorem ht_laurent (hl : 𝔣.Reg l) (g z₀) : LocalFactorsTheory.Laurent (qv v) fun z => ht 𝔣 l (z - z₀) g := by
-  obtain ⟨e, he⟩ := ht_mono hl g
-  simp only [sub_eq_add_neg, ht_add hl]
-  simp only [he]
-  exact (LA.mono_laurent e).mul (LocalFactorsTheory.Laurent.const _)
 end SymplecticTransfer.G4

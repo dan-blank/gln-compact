@@ -47,16 +47,10 @@ def ThetaTranslateCuspidal : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → 
         ∀ y, g.θ (S.Φ i 0) (y * RamanujanSelberg.finitePlaceEmbedding w x * t⁻¹) = g.θ (S.Φ i 0) (y * t⁻¹)}) ∧
       ∀ τ : k →+* ℂ, ∃ l, RamanujanSelberg.HasInfinitesimalCharacter τ (fun z => g.θ (S.Φ i 0) (z * t⁻¹)) l
 
-def CuspFormFiniteEigenSum : Prop := ∀ (k : Fld) [NumberField k] (N : ℕ) (Sg : Finset (RamanujanSelberg.Pl k)) (F : RamanujanSelberg.G k N → ℂ), 0 < N → Adm Sg F →
-  ∃ J φ a, EigDec Sg F J φ a
-
 def ThetaComponentMemFamily : Prop := ArtinGalois.BaseChangeLemmaOfInputs.In → Tree → SatakeG → ArtinGalois.BaseChangeLemmaOfInputs.FamCount →
   ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O => ∃ κ₀, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 →
     ∀ (S : Sys T Tw n gc g κ O) t, TOk S t → ∀ i (J : ℕ) φ a,
       EigDec Tw.S (fun z => g.θ (S.Φ i 0) (z * t⁻¹)) J φ a → ∀ j, (fun w : {w : RamanujanSelberg.Pl k // w ∉ Tw.S} => a j w.1) ∈ i.2.1
 
-def FiniteEigenSumInput : Prop := CuspFormFiniteEigenSum
 def ComponentMemFamilyInput : Prop := ThetaComponentMemFamily
-def XThC : Prop := ThC
-def J : Prop := FiniteEigenSumInput → ComponentMemFamilyInput → XThC → ArtinGalois.BaseChangeLemmaOfInputs.SpectralSideOfCentralCharacter
 end ArtinGalois.AutomorphicHeckeAnalysis.Sp

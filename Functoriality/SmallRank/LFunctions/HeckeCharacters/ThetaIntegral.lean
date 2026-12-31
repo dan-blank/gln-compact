@@ -9,18 +9,6 @@ attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepr
 variable {K : Type} [Field K] [NumberField K]
 open NumberField.Units NumberField.Units.dirichletUnitTheorem Filter Asymptotics
 variable {Φ : K → ℂ} {V : Subgroup Kˣ} {β : logSpace K → ℝ} {t : RealInfinitePlace₂ K → ℝ}
-def Str (f : ℂ → ℂ) : Prop := ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖f s‖ ≤ C
-lemma Str.const (c : ℂ) : Str fun _ => c := fun _ _ => ⟨‖c‖, fun _ _ _ => le_rfl⟩
-lemma Str.mul {f g} (hf : Str f) (hg : Str g) : Str fun s => f s * g s := fun a b => by
-  obtain ⟨C, h⟩ := hf a b; obtain ⟨D, k⟩ := hg a b
-  refine ⟨C * D, fun s x y => ?_⟩
-  rw [norm_mul]
-  exact mul_le_mul (h s x y) (k s x y) (norm_nonneg _) ((norm_nonneg _).trans (h s x y))
-lemma Str.exp (r : ℝ) : Str fun s => cexp (r * s) := fun a b => ⟨Real.exp (|r| * (|a| + |b|)), fun s x y => by
-  rw [norm_exp, re_ofReal_mul, Real.exp_le_exp]
-  refine (le_abs_self _).trans ?_
-  rw [abs_mul]; gcongr
-  exact abs_le.2 ⟨by linarith [neg_abs_le a, abs_nonneg b], by linarith [le_abs_self b, abs_nonneg a]⟩⟩
 lemma FT_unit_mul_mul_inv_eq {N : ℕ} (h : Lev N Φ) {a b : ℂ} (s : a * b = 1) (ε : (𝓞 K)ˣ) (hε : ∀ x, Φ (ε * x) * a = Φ x) (y : K) :
     FT N Φ (ε * y) * b = FT N Φ y := by
   have := finite_integersModSquare₂ (K := K) h.1

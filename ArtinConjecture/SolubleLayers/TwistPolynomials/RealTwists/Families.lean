@@ -16,13 +16,4 @@ structure Fam : Prop where
   unr : ∀ v ∉ S, Triv L γ v.I
   triv : ∀ i, Triv L γ (w i).D
 
-namespace Fam
-variable (h : Fam L w S γ)
-include h
-
-theorem prod {T' : Type} [CommGroup T'] [TopologicalSpace T'] {γ' : 𝔾 p → T'} (h' : Fam L w Z γ') : Fam L w (S ∪ Z) fun g => (γ g, γ' g) :=
-  ⟨fun g a x b => Prod.ext (h.1 g a x b) (h'.1 g a x b), h.2.prodMk h'.2,
-    fun v n g a b => Prod.ext (h.3 v (n ∘ .inl) g a b) (h'.3 v (n ∘ .inr) g a b), fun i g a b => Prod.ext (h.4 i g a b) (h'.4 i g a b)⟩
-
-end Fam
 end ArtinSoluble.G.Real

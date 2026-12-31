@@ -69,9 +69,4 @@ def lieCoordinateEquiv : (Ot t × (Fin n → R)) ≃ₗ[R] Ι → R where
   right_inv _ := by ext (_ | _) <;> rfl
 @[simp] theorem crd_apply_inl (x : Ot t × _) (c) : lieCoordinateEquiv x (.inl c) = ent c.1 c.2 x.1 := rfl
 @[simp] theorem crd_apply_inr (x : Ot t × _) (j) : lieCoordinateEquiv x (.inr j) = x.2 j := rfl
-def br : Ot t →ₗ[R] Ot t →ₗ[R] Ι → R :=
-  (((LinearMap.mul R (Ot t) - (LinearMap.mul R (Ot t)).flip).compr₂ (.inl R _ (Fin n → R))) + om.compr₂ (.inr R (Ot t) _)).compr₂ lieCoordinateEquiv.toLinearMap
-def adj (y : Ot t) : Matrix Ι Ι R := 1 + (br y ∘ₗ .mulRight R (Ring.inverse y) ∘ₗ .fst R _ _ ∘ₗ lieCoordinateEquiv.symm.toLinearMap).toMatrix'
-variable (t) in
-def unit (i l : Fin (n + 1)) : Ot t := Ot.of t (single i l 1)
 end ArtinAllFields.GaloisLifts.LiftingRing.Lie

@@ -1106,17 +1106,6 @@ end FermatPointCount
 
 theorem jl : T.FermatSpecialPointsLift := FermatPointCount.jl
 
-theorem jc : T.LefschetzNumberAffineCount := by
-  intro l _ k _ w v M m X i ξ η α hα s r Q _ _ _ h hE hη _ hs hr hQ _
-  subst hQ
-  have hp : UnitarySimilitudeShimura.IsProj (i ≫ ProjSpace.π _ M) := ⟨M, i, by have := h.1; infer_instance, rfl⟩
-  obtain ⟨hf, hc⟩ := FermatPointCount.main_card v h (fun l => (ξ l : UnitarySimilitudeShimura.LocalizedIntegers w)) (fun l => UnitaryShimuraModels.AffineOrdinaryLocusAux.piP v.P (η l))
-    (fun l => FermatPointCount.inv_res v (hη l)) hE hα r hr
-  have e1 : ∀ z, (gr _ α hα).cnt v (s z) (fun z' => v.Fr r z' z) =
-      if v.Fr r (z.map α hα) z then 1 else 0 := fun z => FermatPointCount.cnt_eq v hp α hα _ z _ (hs z)
-  simp only [e1]
-  rw [FermatPointCount.finsum_ind (fun z => v.Fr r (z.map α hα) z), FermatPointCount.card_quot, hc, Nat.cast_mul,
-    Nat.cast_sub (FermatPointCount.one_le_Q v r), Nat.cast_one]
 end DworkFamily.G
 end
 end

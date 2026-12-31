@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Square.RelativeRows
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.UltralimitComparison.RegularFreeModules
 
 noncomputable section
 

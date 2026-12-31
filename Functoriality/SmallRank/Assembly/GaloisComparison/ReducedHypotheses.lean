@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.Conclusions
+import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.GaloisHypotheses
 import Functoriality.SmallRank.Statements.AutomorphyLifting.GlobalHypotheses
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AuxiliaryPrimeChoice
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.FlagStatement

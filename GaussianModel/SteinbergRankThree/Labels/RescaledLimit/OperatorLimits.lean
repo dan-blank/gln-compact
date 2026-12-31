@@ -66,9 +66,6 @@ theorem perm (g) : HasOperatorLimit₂ V a b → HasOperatorLimit₂ V (fun i =>
   | ⟨c, _, e, h⟩ => ⟨fun i => (GaussianFoundations.perm g).onMap (c i), by simp only [← Hom.map_graph]; exact HasLim.perm g, e.mono fun _ => congrArg _,
     by simp only [← Hom.map_graph, ← h]; exact V.lim_perm ..⟩
 
-protected theorem «on» : HasOperatorLimit₂ V a b → (∀ᶠ i in 𝒰, On S (a i).graph) → On S b.graph
-  | ⟨c, _, e, h⟩, o => h ▸ V.on_lim (by filter_upwards [e, o] with i e o; rwa [e])
-
 end HasOperatorLimit₂
 
 variable (V)

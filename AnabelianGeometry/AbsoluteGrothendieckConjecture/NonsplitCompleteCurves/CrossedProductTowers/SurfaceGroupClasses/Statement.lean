@@ -9,25 +9,6 @@ open AbsoluteGrothendieck.L0 hiding Good Ctx Arith IsMod Mod Pt Step Sym Tr Genu
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
-def BasicObjectsExist : Prop :=
-  isCompatibleRootsOfUnity p (eps p) ∧ (∀ g : ℕ, Nonempty (GaussField₂ p g)) ∧
-  (∀ B : Base p, AbsoluteGrothendieck.UniformWeights.HasHodgeTateMetabelianJets p B.ρ → ∃ X : Ctx p, X.toBase = B ∧ X.P.n = 1) ∧
-  ∀ X : Ctx p, (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∃ M : Mod X, M.V = V ∧ M.IsFull) ∧
-    (∀ (V : Subgroup X.F) (d e R : ℕ) (b : Fin R → V.comap X.pr) (act : OpenInertiaAction p (d + 1 + e))
-      (ab : X.F → Fin (d + 1 + e) → ℤ_[p]) (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
-      (up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])), IsOpen (V : Set X.F) → IsFreeProPBasis p (V.comap X.pr) R b →
-      Pair p X.ρ V act ab → openActionHodgeTateData p d e act c up → 
-      ∃ D T, Up.L0.IsMod X.P (V.comap X.pr) d e R b (fun y => ab (X.pr y)) D T) ∧
-    ∀ M : Mod X, 2 ≤ M.R ∧ Nonempty (Pt M) ∧ (∀ A : Arith X.toBase, M.IsFull → ∃ z : Pt M, (ClosedSurfaceGroupGalois.L0.Pt.Alg z) A) ∧
-      (∀ (M' : Mod X), M'.V ≤ M.V → M'.IsFull →
-        ∃ π : M'.B →ₗ[ℤ_[p]] M.B, ∀ v ∈ M'.V, M.ab v = π (M'.ab v)) ∧
-      ∀ z : Pt M, (∀ c : Fin M.h → ℂ_[p], M.FormHasWeight₂ 1 c → c ∈ Submodule.span ℂ_[p] (Set.range z.c)) ∧
-        ∃ (act : OpenInertiaAction p M.h) (c : Fin (M.d + 1) → (padicRationalSpace p M.h →+ ℂ_[p])) (up : Fin M.e → (padicRationalSpace p M.h →+ ℂ_[p]))
-          (U : padicInertiaSubgroup p → Matrix (Fin M.FreeModuleRank) (Fin M.FreeModuleRank) (padicIntMvPowerSeries p M.h)),
-          Pair p X.ρ M.V act M.ab ∧ (Pair p X.P.ρ M.up.V act M.up.ab ∧
-            IsFoxDerivationMatrix (R := M.FreeModuleRank) (m := 0) p X.P.ρ M.up.V M.up.V act M.up.ab M.up.b Fin.elim0 M.D U) ∧
-          Bare p M.d M.e M.FreeModuleRank act c up U M.T ∧ (∀ j a, c j (toV p a) = form (z.c j) a) ∧ z.Grp act.G
-
 open Classical in
 def ClassesOfPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
     (∃ x w i0, EigBasis p z.β z.T x w ∧ x i0 = 0 ∧ dd z.β M.δ (w i0) = PowerSeries.X ∧
@@ -47,15 +28,6 @@ def ClassesOfPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
       (z.eta x = 0 → ∀ σ : z.G.De, Eqv z.β x (σ.1 x) → σ.1 x = x) ∧
       ∃ (L : Subfield z.G.CC) (x0 : z.G.CC) (F : Polynomial z.G.CC), GaussFieldAbelConverse.GenOver z.G.FF L x0 F ∧
         F.natDegree < M.R ∧ (∀ σ : z.G.De, (∀ a ∈ L, σ.1 a = a) ↔ Eqv z.β x (σ.1 x)) ∧ ∀ i k, z.eta x i k ∈ L
-
-def KernelClassesInvariant : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B),
-    M.IsModPowerKernel k M'.V → (∀ v ∈ M'.V, M.ab v = π (M'.ab v)) → ∀ (y : z.G.CC)
-      (K C : Submodule z.G.CC (Fin M'.FreeModuleRank → PowerSeries z.G.CC)),
-    K = KK (fun a => z.β (π a)) (M'.T.map (onS z.G.io fun a => z.β (π a))) M'.δ y →
-    C = (Submodule.span (PowerSeries z.G.CC) ((fun (v : X.P.F) (r : Fin M'.FreeModuleRank) =>
-      onZ z.G.io (fun a => z.β (π a)) (M'.D v r)) '' (Up.L0.Rad X.P.x : Set X.P.F))).restrictScalars z.G.CC →
-    Module.finrank z.G.CC K = Module.finrank z.G.CC (z.K y) ∧
-      Module.finrank z.G.CC ↥(K ⊓ C) = Module.finrank z.G.CC (z.CuspSectionSpace y)
 
 def StepsExist : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (M : Mod X) (z : Pt M), (ClosedSurfaceGroupGalois.L0.Pt.Alg z) A → ∀ k : ℕ,
     ∃ (M' : Mod X) (z' : Pt M') (s : Step z z'), s.k = k ∧ M'.IsFull ∧ (ClosedSurfaceGroupGalois.L0.Pt.Alg z') A ∧ (M.IsFull → s.Stab M.V)

@@ -157,9 +157,6 @@ theorem mul_right (h : Cuts V n e X Y) (Z : Samp K P) : Cuts V n (fun z => e z *
   | zero i d p => exact zero (i.mul_right Z) (by fun_prop) fun z => mul_nonneg (p z) (by simp)
   | succ _ s d l ih => exact succ ih (s.mul_right Z) (by fun_prop) fun z => by nlinarith [l z, Z.rank_nonneg z]
 
-theorem mul_left (h : Cuts V n e X Y) (Z : Samp K P) : Cuts V n (fun z => e z * Z.rank z) (Z * X) (Z * Y) := by
-  simpa only [mul_comm Z] using h.mul_right Z
-
 theorem exists_isSub (h : Cuts V n e X Y) : ∃ Q : Samp K P, Q.IsSpectator ∧ Q.size = V.size ^ n ∧ Y.IsSub (X * Q) := by
   induction h with
   | zero i => exact ⟨1, by simpa⟩

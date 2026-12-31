@@ -1,6 +1,6 @@
 import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.Main
 import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.BandTests
-import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.ProductCycle
+import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.LocalChart
 import GaussianModel.FormsAsCovers.SheafTests.CuspForms.RapidWeights
 import GaussianModel.FormsAsCovers.Boundary.UnitHalves.FrameMeasures
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.AdelicMeasure
@@ -32,17 +32,6 @@ theorem mono : Monotone W.z := monotone_nat_of_le_succ fun m => (le_add_of_nonne
 structure Generic (T : Sheaves P) (M : T.Ob) : Prop where
   lies : T.LiesOn W.τ M
   avoids (m) : T.mass (T.cone (W.z m) M) = 0
-
-def NormLeOffBand (T : ι → Sheaves P) (D : P → ℝ) (t : ∀ i, (T i).Ob → ℝ) (a : ℝ) : Prop := ∃ C : ℝ, ∀ i M m, W.Generic (T i) M → (T i).Kills (D ⊔ 0 + W.z m) M →
-  |t i M| ≤ a * (T i).mass M + C * (T i).mass ((T i).cone W.τ M)
-
-def norms (T : ι → Sheaves P) : Good.Norms P (∀ i, (T i).Ob → ℝ) where
-  le := W.NormLeOffBand T
-  mono := fun ⟨C, h⟩ l e => ⟨C, fun i M m g k => (h i M m g ((T i).kills_mono k fun p _ => by have := l p; simp only [Pi.add_apply, Pi.sup_apply]; gcongr)).trans
-    (by have := (T i).mass_nonneg M; gcongr)⟩
-  pos := by simp [NormLeOffBand]
-  add := fun ⟨C, h⟩ ⟨C', h'⟩ => ⟨C + C', fun i M m g k => (abs_add_le ..).trans (by linarith [h i M m g k, h' i M m g k])⟩
-  smul r := fun ⟨C, h⟩ => ⟨|r| * C, fun i M m g k => (abs_mul r _).trans_le (by grw [h i M m g k]; linarith)⟩
 
 end Ground
 

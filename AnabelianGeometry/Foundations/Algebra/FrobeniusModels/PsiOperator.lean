@@ -13,9 +13,6 @@ structure Dat (A : Type) [CommRing A] (q : ℕ) where
 
 variable {A : Type} [CommRing A] {q : ℕ} [NeZero q]
 
-def psi (D : Dat A q) (a : A) : A :=
-  (Equiv.ofBijective _ D.dec).symm a ⟨0, Nat.pos_of_ne_zero (NeZero.ne q)⟩
-
 end PsiSemilinearData
 end G
 end PadicSections

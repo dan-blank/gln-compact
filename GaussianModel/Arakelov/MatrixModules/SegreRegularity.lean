@@ -16,7 +16,5 @@ def pairs : Fin ((r + 1) * s + r + 1) ≃ Fin (r + 1) × Fin (s + 1) := (finProd
 @[simps unit form] def prod : 𝒜.Axes ((r + 1) * s + r) :=
   ⟨⊤, x.unit + y.unit, trivial, fun k => x.form (pairs k).1 * y.form (pairs k).2, fun _ => 𝒜.mul_mem' (x.mem _) (y.mem _), fun _ f => (x.central _ f).mul_left (y.central _ f)⟩
 
-def Divides (z : 𝒜.Axes t) (y : 𝒜.Axes s) : Prop := ∀ j, ∃ k, ∃ g ∈ 𝒜.deg (y.unit - z.unit), y.form j = z.form k * g
-
 end Axes
 end Arakelov.Graded

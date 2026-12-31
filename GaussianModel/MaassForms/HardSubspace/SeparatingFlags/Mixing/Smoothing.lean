@@ -5,11 +5,6 @@ namespace Maass.HardSubspace₂.SeparatingFlags₂.Mixing
 open GaussianFoundations GaussianFoundations.Flag MeasureTheory Set
 variable {A B : Type*} [Lattice A] [BoundedOrder A] [RankLattice A] [Lattice B] [BoundedOrder B] [RankLattice B]
 
-structure Gentle (T : GaussianFoundations.Flag A → GaussianFoundations.Flag A) : Prop where
-  mono : Monotone T
-  mean (F) : (T F).mean = F.mean
-  shift (F : GaussianFoundations.Flag A) (a) : T (F.shift a) = (T F).shift a
-
 structure Reflects (g : Map A A) : Prop extends g.IsEmb where
   twice (a) : g (g a) = a
 

@@ -31,8 +31,6 @@ def IsIndF (h : k ≤ k') (B : Isob k') (A : Isob k) : Prop := ∀ v, isobaricPa
 end
 def T3x : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (X Z B : Isob k) (v : AutomorphicTensorProduct.Pl k), AutomorphicTensorProduct.Unit X → AutomorphicTensorProduct.Unit Z → AutomorphicTensorProduct.Unit B → IsWeakTensorProduct₂ X Z B →
   (∀ a ∈ isobaricParamAtPlace X v, a.2 = 0) → isobaricParamAtPlace B v = tenP (isobaricParamAtPlace X v) (isobaricParamAtPlace Z v)
-def BcX : Prop := ForallCyclicUnramifiedCM fun k k' _ _ _ _ _ _ _ _ C => Base k → ∀ (A : Isob k) (A' : Isob k'), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' →
-  (WBC C.le A A' → IsResF C.le A A') ∧ (IsWeakAutomorphicInduction C.le A' A → IsIndF C.le A' A)
 def BcG : Prop := TensorProductLocalParameters.CMInductionBaseChangeExist → TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (K : Fld) [NumberField K] [IsCMField K] (h : k ≤ K), IsUnramifiedCMField K →
   ∀ (A : Isob k) (A' : Isob K), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' → (WBC h A A' → IsResF h A A') ∧ (IsWeakAutomorphicInduction h A' A → IsIndF h A' A)
 def VirtualInductionSum : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (A : Isob k) (F F' : Multiset (UnitaryHeckeCharacterOver k)), Real A (fun P => RR F P - RR F' P) →
@@ -335,61 +333,6 @@ noncomputable section
 namespace LocalLanglandsCorrespondence
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct SymmetricPowerDeduction.Loc
-open AutomorphicComparison (Rp GLv)
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
-namespace ParameterRestrictionInduction₂
-variable {K : Fld} [NumberField K] {t : G}
-theorem param_conj (S : SupercuspidalCorrespondenceExists) (gl : BaseChangeAndInduction.Glob) (τ : K ≃+* K) (ht : ∀ a : K, ((τ a : K) : Qb) = t a) (v : AutomorphicTensorProduct.Pl K)
-    (P Q : Ideal Zb) (hP : P.IsMaximal) (hQ : Q.IsMaximal) (ou : P.under (𝓞 K) = (below τ.toRingHom v).asIdeal)
-    (ov : Q.under (𝓞 K) = v.asIdeal) (e : Q = t • P) (π : AutomorphicTensorProduct.CF K) :
-    π.f.par (⟨K, inferInstance, v, Q, hQ, ov⟩ : Pt) = resP ⟨K, inferInstance, below τ.toRingHom v, P, hP, ou⟩
-      ⟨K, inferInstance, v, Q, hQ, ov⟩ t ((π.f.cj τ).par (⟨K, inferInstance, below τ.toRingHom v, P, hP, ou⟩ : Pt)) := by
-  have G := (gl K π.rk π.f v π.2).2.2.2.2.2.2.2.2.1 τ
-  obtain ⟨c, hc⟩ := G.1
-  have cls := G.2 _ c hc
-  have gd := (gl K π.rk (π.f.cj τ) (below τ.toRingHom v) π.2).1
-  let x : Pt := ⟨K, inferInstance, below τ.toRingHom v, P, hP, ou⟩
-  let y : Pt := ⟨K, inferInstance, v, Q, hQ, ov⟩
-  have b1 : ∀ a : x.k, ∃ b : y.k, (b : CharactersWithLocalConditions.Qb) = t a ∧ c (algebraMap x.k x.K a) = algebraMap y.k y.K b := fun a => ⟨τ a, ht a, hc.2 a⟩
-  have b2 : ∀ b : y.k, ∃ a : x.k, (b : CharactersWithLocalConditions.Qb) = t a := fun b => ⟨τ.symm b, by rw [← ht, τ.apply_symm_apply]⟩
-  have b3 : Continuous c := hc.1
-  have g0 : Rp.Good (π.f.loc v) := BaseChangeAndInduction.CuspFormLocalComponents₂.loc_good π.f v
-  have R : rec' y (Fin π.rk) (π.f.loc v) = resP x y t (rec' x (Fin π.rk) (BaseChangeAndInduction.CuspFormLocalComponents₂.pullR (x := y) (y := x) c.toRingHom (π.f.loc v))) :=
-    (LocalCoefficients.recs S).2 x y t c e b3 b1 b2 (Fin π.rk) (π.f.loc v) g0
-  have h2 := cls.trans (BaseChangeAndInduction.CuspFormLocalComponents₂.pull_cl (x := ptV K v) (y := ptV K (below τ.toRingHom v)) c.toRingHom (π.f.loc v))
-  obtain ⟨e', hI⟩ := LocalHarmonicAnalysis.LinkedSegments.cl_eq.1 h2
-  have h3 : rec' x (Fin π.rk) ((π.f.cj τ).loc (below τ.toRingHom v)) = rec' x (Fin π.rk) (BaseChangeAndInduction.CuspFormLocalComponents₂.pullR (x := y) (y := x) c.toRingHom (π.f.loc v)) :=
-    ((LocalCoefficients.recs S).1 x).iso (Fin π.rk) (Fin π.rk) e' _ _ gd hI
-  exact R.trans (congrArg (resP x y t) h3.symm)
-theorem isobaricChar_conj (S : SupercuspidalCorrespondenceExists) (gl : BaseChangeAndInduction.Glob) (τ : K ≃+* K) (ht : ∀ a : K, ((τ a : K) : Qb) = t a) {P : Ideal Zb}
-    (hP : P.IsMaximal) (hQ : (t • P).IsMaximal) (A : Isob K) :
-    wI (PolarisedDeformation.pt K (t • P) hQ) A = restrictConjCharacter (PolarisedDeformation.pt K (t • P) hQ).W t (wI (PolarisedDeformation.pt K P hP) (BaseChangeAndInduction.cjI τ A)) := by
-  let y : Pt := PolarisedDeformation.pt K (t • P) hQ
-  have ou : P.under (𝓞 K) = (below τ.toRingHom y.v).asIdeal := by
-    refine Eq.trans ?_ (BaseChangeAndInduction.below_spec (k := K) (k' := K) τ.toRingHom y.v).symm
-    ext a
-    exact AutomorphicRepresentationsGL.GaloisRepresentationBasics.under_tr τ ht a
-  let x : Pt := ⟨K, inferInstance, below τ.toRingHom y.v, P, hP, ou⟩
-  have tr : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr t K K := AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr.of τ ht
-  have e1 : parI y A = resP x y t (parI x (BaseChangeAndInduction.cjI τ A)) := by
-    simp only [parI, resP, BaseChangeAndInduction.cjI, Multiset.bind_map, Multiset.bind_assoc]
-    exact Multiset.bind_congr fun π _ => param_conj S gl τ ht y.v P (t • P) hP hQ ou y.ov rfl π
-  have e2 : wI (PolarisedDeformation.pt K P hP) (BaseChangeAndInduction.cjI τ A) = wI x (BaseChangeAndInduction.cjI τ A) := isobaricChar_point x _
-  rw [e2]
-  show chP y (parI y A) = _
-  rw [e1]
-  exact paramChar_transport (y := x) (y' := y) rfl tr _
-end ParameterRestrictionInduction₂
-end LocalLanglandsCorrespondence
-end
-end
-section
-open NumberField Filter
-open scoped Classical Pointwise
-noncomputable section
-namespace LocalLanglandsCorrespondence
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct SymmetricPowerDeduction.Loc
 namespace ParameterRestrictionInduction₂
 variable {k k' : Fld} [NumberField k] [NumberField k'] {d : ℕ} {s : G} {σ : k' ≃+* k'} {η : Hecke k}
 theorem tr_gal (C : CycExt k k' d s σ η) {u : G} (hu : u ∈ Gal k) : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr u k' k' := by
@@ -401,37 +344,6 @@ theorem tr_gal (C : CycExt k k' d s σ η) {u : G} (hu : u ∈ Gal k) : Automorp
   refine fun g => ⟨fun m => n g u (Gal_anti C.le m) hu m, fun m => ?_⟩
   have := n _ u⁻¹ (Gal_anti C.le m) ((Gal k).inv_mem hu) m
   simpa [mul_assoc] using this
-theorem rep (C : CycExt k k' d s σ η) (hd : d.Prime) {δ u : G} (hδ : δ ∈ Gal k) (hn : δ ∉ Gal k') (hu : u ∈ Gal k) :
-    ∃ m < d, u * (δ ^ m)⁻¹ ∈ Gal k' := by
-  obtain ⟨ξ, h, -⟩ := C.hom
-  haveI : Fact d.Prime := ⟨hd⟩
-  have a0 : Multiplicative.toAdd (ξ ⟨δ, hδ⟩) ≠ 0 := fun e => hn ((h ⟨δ, hδ⟩).1 e)
-  let m := (Multiplicative.toAdd (ξ ⟨u, hu⟩) * (Multiplicative.toAdd (ξ ⟨δ, hδ⟩))⁻¹).val
-  have e : ξ (⟨δ, hδ⟩ ^ m) = ξ ⟨u, hu⟩ := by
-    apply Multiplicative.toAdd.injective
-    rw [map_pow, toAdd_pow, nsmul_eq_mul, ZMod.natCast_val, ZMod.cast_id', id, mul_assoc, inv_mul_cancel₀ a0, mul_one]
-  refine ⟨m, ZMod.val_lt _, ?_⟩
-  have := (h (⟨u, hu⟩ * (⟨δ, hδ⟩ ^ m)⁻¹)).1 (by rw [map_mul, map_inv, e, mul_inv_cancel])
-  simpa using this
-theorem s_not (C : CycExt k k' d s σ η) (hd : d.Prime) : s ∉ Gal k' := fun m => by
-  obtain ⟨ξ, h, h1⟩ := C.hom
-  haveI : Fact d.Prime := ⟨hd⟩
-  have := (h ⟨s, C.mem⟩).2 m
-  rw [h1] at this
-  exact one_ne_zero (Multiplicative.ofAdd.injective this)
-theorem pow_inj (C : CycExt k k' d s σ η) (hd : d.Prime) {i j : ℕ} (hi : i < d) (hj : j < d) {e c : G}
-    (hc : c ∈ Gal k') (he : (s ^ j)⁻¹ * c * s ^ i = e) (m : e ∈ Gal k') : i = j := by
-  obtain ⟨ξ, h, h1⟩ := C.hom
-  have hck : c ∈ Gal k := Gal_anti C.le hc
-  let z : Gal k := ⟨s, C.mem⟩
-  have e1 : ((z ^ j)⁻¹ * ⟨c, hck⟩ * z ^ i : Gal k) = e := by
-    rw [← he]; simp [z]
-  have e2 : ξ ((z ^ j)⁻¹ * ⟨c, hck⟩ * z ^ i) = 1 := (h _).2 (by rw [e1]; exact m)
-  rw [map_mul, map_mul, (h ⟨c, hck⟩).2 hc, mul_one, map_inv, map_pow, map_pow, h1, inv_mul_eq_one] at e2
-  have e3 : (j : ZMod d) = i := by simpa using congrArg Multiplicative.toAdd e2
-  have := (ZMod.natCast_eq_natCast_iff' _ _ _).1 e3
-  rw [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at this
-  exact this.symm
 end ParameterRestrictionInduction₂
 end LocalLanglandsCorrespondence
 end
@@ -445,158 +357,10 @@ open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct SymmetricPowerDeduction.Loc
 namespace ParameterRestrictionInduction₂
 variable {k k' : Fld} [NumberField k] [NumberField k'] {d : ℕ} {s : G} {σ : k' ≃+* k'} {η : Hecke k}
-theorem tr_gal' {K : Fld} {u : G} (hu : u ∈ Gal K) : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr u K K := fun g =>
-  ⟨fun h => mul_mem (mul_mem hu h) (inv_mem hu), fun h => by
-    have := mul_mem (mul_mem (inv_mem hu) h) hu
-    simpa [mul_assoc] using this⟩
-theorem sum_one {M α : Type} [AddCommMonoid M] (F : Finset α) (w0 : α) (hF : ∀ w, w ∈ F ↔ w = w0) (f : α → M) :
-    ∑ w ∈ F, f w = f w0 := by
-  have : F = {w0} := Finset.ext (by simpa using hF)
-  rw [this, Finset.sum_singleton]
-theorem paramChar_finset_sum {x : Pt} {ι : Type} (F : Finset ι) (f : ι → Par x) : chP x (∑ i ∈ F, f i) = ∑ i ∈ F, chP x (f i) :=
-  map_sum (⟨⟨chP x, by simp [chP]⟩, recs.paramChar_add⟩ : Par x →+ (G → ℂ)) f F
 theorem smooth_indFin (h : k ≤ k') {φ : ∀ w, Par (ptV k' w)} (H : ∀ w, SmP (φ w)) (v : AutomorphicTensorProduct.Pl k) : SmP (indFin h φ v) := fun a ha => by
   obtain ⟨w, -, hw⟩ := Multiset.mem_sum.1 ha
   exact smooth_parameter_induce (H w) a hw
-theorem restrictChar_inducedChar (H U : Subgroup G) (θ : G → ℂ) : restrictConjCharacter H 1⁻¹ (induceCharacter H U θ) = induceCharacter H U θ := funext fun g => by
-  by_cases hg : g ∈ H
-  · rw [restrictConjCharacter_of_mem hg]; simp
-  · rw [restrictConjCharacter_of_not_mem hg]; exact (subgroupExtendByZero_of_not_mem _ hg).symm
-theorem ind_move (S : SupercuspidalCorrespondenceExists) (T : ReciprocityTransport) (C : CycExt k k' d s σ η) (v : AutomorphicTensorProduct.Pl k) {t : G} (ht : t ∈ Gal k) {Q : Ideal Zb}
-    (hQ : Q.IsMaximal) (e : Q = t • (ptV k v).P) (A' : Isob k') (ow : PlaceLiesOver₆ C.le v (PolarisedDeformation.pt k' Q hQ).v) :
-    chP (ptV k v) (indP (ptV k v) (ptV k' (PolarisedDeformation.pt k' Q hQ).v) (mv (ptV k v) (ptV k' (PolarisedDeformation.pt k' Q hQ).v)) (isobaricParamAtPlace A' (PolarisedDeformation.pt k' Q hQ).v)) =
-      chP (ptV k v) (indP (ptV k v) (PolarisedDeformation.pt k' Q hQ) t (parI (PolarisedDeformation.pt k' Q hQ) A')) := by
-  have oy : WeilDeligneTheory.Ov (ptV k v) (PolarisedDeformation.pt k' Q hQ) t := ⟨C.le, ht, e⟩
-  have := (ptV k' (PolarisedDeformation.pt k' Q hQ).v).max
-  have := (PolarisedDeformation.pt k' Q hQ).max
-  obtain ⟨c, hc, ec⟩ := trans_primes k' (PolarisedDeformation.pt k' Q hQ).P (ptV k' (PolarisedDeformation.pt k' Q hQ).v).P
-    ((PolarisedDeformation.pt k' Q hQ).ov.trans (ptV k' (PolarisedDeformation.pt k' Q hQ).v).ov.symm)
-  exact paramChar_induced_conj oy (AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver ow) ec (tr_gal' hc) (Gal_anti C.le hc) _ _
-    (isobaricChar_smul_prime S T (PolarisedDeformation.pt k' Q hQ) ec (ptV k' (PolarisedDeformation.pt k' Q hQ).v).max (ptV k' (PolarisedDeformation.pt k' Q hQ).v).ov hc A')
-theorem over_pt (C : CycExt k k' d s σ η) (v : AutomorphicTensorProduct.Pl k) {t : G} (ht : t ∈ Gal k) {Q : Ideal Zb} (hQ : Q.IsMaximal)
-    (e : Q = t • (ptV k v).P) : PlaceLiesOver₆ C.le v (PolarisedDeformation.pt k' Q hQ).v :=
-  (AutomorphicRepresentationsGL.CM.over_iff C.le v _ (PolarisedDeformation.pt k' Q hQ).ov).2 ((Same.under ⟨t, ht, e⟩).symm.trans (ptV k v).ov)
-theorem wI_eq_chP_indFin_of_nonsplit (S : SupercuspidalCorrespondenceExists) (T : ReciprocityTransport) (C : CycExt k k' d s σ η) (hd : d.Prime) (v : AutomorphicTensorProduct.Pl k) (A : Isob k) (A' : Isob k')
-    (hn : ¬ AutomorphyLiftingStatement.loc k (ptV k v).P ≤ Gal k')
-    (H : wI (ptV k v) A = induceCharacter (ptV k v).W (PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max).W (wI (PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max) A')) :
-    wI (ptV k v) A = chP (ptV k v) (indFin C.le (isobaricParamAtPlace A') v) := by
-  have hm := (ptV k v).max
-  obtain ⟨δ, hδ, hδ'⟩ := SetLike.not_le_iff_exists.1 hn
-  have hδk : δ ∈ Gal k := hδ.2
-  have e1 : (ptV k v).P = (1 : G) • (ptV k v).P := (one_smul _ _).symm
-  have ow := over_pt C v (one_mem _) hm e1
-  have F : ∀ w : AdelicSymplecticBasics.Pl k', w ∈ (AutomorphicRepresentationsGL.finite_placeLiesOver C.le v).toFinset ↔ w = (PolarisedDeformation.pt k' (ptV k v).P hm).v := by
-    intro w
-    rw [Set.Finite.mem_toFinset]
-    refine ⟨fun h => ?_, fun h => by subst h; exact ow⟩
-    have o := AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver h
-    obtain ⟨m, -, hc⟩ := rep C hd hδk hδ' o.mem
-    refine IsDedekindDomain.HeightOneSpectrum.ext ?_
-    refine (ptV k' w).ov.symm.trans (Eq.trans ?_ (PolarisedDeformation.pt k' (ptV k v).P hm).ov)
-    refine (Same.under ⟨_, hc, ?_⟩).symm
-    have hf : (δ ^ m) • (ptV k v).P = (ptV k v).P := mem_Dec.1 (pow_mem (show δ ∈ Dec _ from hδ.1) m)
-    rw [mul_smul]
-    show (ptV k' w).P = mv (ptV k v) (ptV k' w) • (δ ^ m)⁻¹ • (ptV k v).P
-    rw [inv_smul_eq_iff.2 hf.symm, ← o.eq]
-  have hs : indFin C.le (isobaricParamAtPlace A') v = indP (ptV k v) (ptV k' (PolarisedDeformation.pt k' (ptV k v).P hm).v)
-      (mv (ptV k v) (ptV k' (PolarisedDeformation.pt k' (ptV k v).P hm).v)) (isobaricParamAtPlace A' (PolarisedDeformation.pt k' (ptV k v).P hm).v) := sum_one _ _ F _
-  have oy : WeilDeligneTheory.Ov (ptV k v) (PolarisedDeformation.pt k' (ptV k v).P hm) 1 := ⟨C.le, one_mem _, e1⟩
-  rw [hs, ind_move S T C v (one_mem _) hm e1 A' ow, paramChar_induced oy, H]
-  exact (restrictChar_inducedChar _ _ _).symm
 end ParameterRestrictionInduction₂
-end LocalLanglandsCorrespondence
-end
-end
-section
-open NumberField Filter
-open scoped Classical Pointwise
-noncomputable section
-namespace LocalLanglandsCorrespondence
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct SymmetricPowerDeduction.Loc
-namespace ParameterRestrictionInduction₂
-variable {k k' : Fld} [NumberField k] [NumberField k'] {d : ℕ} {s : G} {σ : k' ≃+* k'} {η : Hecke k}
-theorem pow_res (C : CycExt k k' d s σ η) (j : ℕ) (a : k') : (((σ ^ j) a : k') : Qb) = (s ^ j) a := by
-  induction j generalizing a with
-  | zero => rfl
-  | succ j ih =>
-    rw [pow_succ, pow_succ]
-    exact (ih (σ a)).trans (congrArg (s ^ j) (C.res a))
-theorem term (S : SupercuspidalCorrespondenceExists) (gl : BaseChangeAndInduction.Glob) (C : CycExt k k' d s σ η) (v : AutomorphicTensorProduct.Pl k) (j : ℕ)
-    (hs : AutomorphyLiftingStatement.loc k (ptV k v).P ≤ Gal k') (hQ : ((s ^ j) • (ptV k v).P).IsMaximal) (A' : Isob k') :
-    chP (ptV k v) (indP (ptV k v) (PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ) (s ^ j) (parI (PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ) A')) =
-      wI (PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max) (BaseChangeAndInduction.cjI (σ ^ j) A') := by
-  have ht : s ^ j ∈ Gal k := pow_mem C.mem j
-  have tr : AutomorphicRepresentationsGL.GaloisRepresentationBasics.Tr (s ^ j) k' k' := tr_gal C ht
-  have oy : WeilDeligneTheory.Ov (ptV k v) (PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ) (s ^ j) := ⟨C.le, ht, rfl⟩
-  have hW : WW k ((s ^ j) • (ptV k v).P) = (PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ).W := by
-    refine ((weil.sub oy.mid _ oy.mid_le).1.trans (inf_eq_left.2 fun g hg => ?_)).symm
-    have h1 : (s ^ j)⁻¹ * g * s ^ j ∈ (ptV k v).W := (oy.memW weil).1 hg
-    have h2 := (tr _).1 (hs ((weil.le _).2 h1))
-    have h3 : g ∈ Gal k' := by simpa [mul_assoc] using h2
-    exact h3
-  have hr : Reps (WW k ((s ^ j) • (ptV k v).P)) (PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ).W fun _ : Unit => (1 : G) := by
-    rw [hW]
-    exact ⟨fun _ => one_mem _, fun u hu => ⟨(), by simpa using hu⟩, fun _ _ _ => rfl⟩
-  funext g
-  rw [paramChar_induced oy]
-  refine (oy.ind_eq weil hr (isWeilCharacter_iff.1 (recs.isWeilChar_paramChar _)) g).trans ?_
-  rw [Fintype.sum_unique]
-  refine (congrFun (isobaricChar_conj S gl (σ ^ j) (pow_res C j) (ptV k v).max hQ A') _).trans ?_
-  refine (res_all (y := PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max) (y' := PolarisedDeformation.pt k' ((s ^ j) • (ptV k v).P) hQ) rfl tr _ _).trans ?_
-  show wI (PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max) (BaseChangeAndInduction.cjI (σ ^ j) A') _ = _
-  congr 1
-  simp [mul_assoc]
-theorem isobaricChar_eq_paramChar_indFin (S : SupercuspidalCorrespondenceExists) (gl : BaseChangeAndInduction.Glob) (T : ReciprocityTransport) (C : CycExt k k' d s σ η) (hd : d.Prime) (v : AutomorphicTensorProduct.Pl k) (A : Isob k)
-    (A' : Isob k') (hs : AutomorphyLiftingStatement.loc k (ptV k v).P ≤ Gal k')
-    (H : wI (ptV k v) A = ∑ j ∈ Finset.range d, wI (PolarisedDeformation.pt k' (ptV k v).P (ptV k v).max) (BaseChangeAndInduction.cjI (σ ^ j) A')) :
-    wI (ptV k v) A = chP (ptV k v) (indFin C.le (isobaricParamAtPlace A') v) := by
-  have hm := (ptV k v).max
-  have hQ : ∀ j : ℕ, ((s ^ j) • (ptV k v).P).IsMaximal := fun j => WeilDeligneTheory.max_smul _ hm
-  let w : ℕ → AdelicSymplecticBasics.Pl k' := fun j => (PolarisedDeformation.pt k' _ (hQ j)).v
-  have ov : ∀ j, PlaceLiesOver₆ C.le v (w j) := fun j => over_pt C v (pow_mem C.mem j) (hQ j) rfl
-  have F : (AutomorphicRepresentationsGL.finite_placeLiesOver C.le v).toFinset = (Finset.range d).image w := by
-    ext u
-    rw [Set.Finite.mem_toFinset, Finset.mem_image]
-    refine ⟨fun h => ?_, fun ⟨j, _, e⟩ => by subst e; exact ov j⟩
-    have o := AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver h
-    obtain ⟨j, hj, hc⟩ := rep C hd C.mem (s_not C hd) o.mem
-    refine ⟨j, Finset.mem_range.2 hj, IsDedekindDomain.HeightOneSpectrum.ext ?_⟩
-    refine (PolarisedDeformation.pt k' _ (hQ j)).ov.symm.trans (Eq.trans ?_ (ptV k' u).ov)
-    refine Same.under ⟨_, hc, ?_⟩
-    show (ptV k' u).P = (mv (ptV k v) (ptV k' u) * (s ^ j)⁻¹) • (s ^ j) • (ptV k v).P
-    rw [mul_smul, inv_smul_smul, ← o.eq]
-  have I : Set.InjOn w (Finset.range d : Finset ℕ) := fun i hi j hj e => by
-    have hu : ((s ^ i) • (ptV k v).P).under (𝓞 k') = ((s ^ j) • (ptV k v).P).under (𝓞 k') :=
-      (PolarisedDeformation.pt k' _ (hQ i)).ov.trans ((congrArg (·.asIdeal) e).trans (PolarisedDeformation.pt k' _ (hQ j)).ov.symm)
-    have := (hQ i).isPrime
-    have := (hQ j).isPrime
-    obtain ⟨c, hc, ec⟩ := trans_primes k' _ _ hu
-    have m : (s ^ j)⁻¹ * c * s ^ i ∈ AutomorphyLiftingStatement.loc k (ptV k v).P :=
-      ⟨mem_Dec.2 (by rw [mul_smul, mul_smul, ← ec, inv_smul_smul]),
-        (Gal k).mul_mem ((Gal k).mul_mem ((Gal k).inv_mem (pow_mem C.mem j)) (Gal_anti C.le hc)) (pow_mem C.mem i)⟩
-    exact pow_inj C hd (Finset.mem_range.1 hi) (Finset.mem_range.1 hj) hc rfl (hs m)
-  rw [indFin, F, Finset.sum_image I, paramChar_finset_sum, H]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  exact ((ind_move S T C v (pow_mem C.mem j) (hQ j) rfl A' (ov j)).trans (term S gl C v j hs (hQ j) A')).symm
-end ParameterRestrictionInduction₂
-open ParameterRestrictionInduction₂ in
-theorem bcX (S : SupercuspidalCorrespondenceExists) (gl : BaseChangeAndInduction.Glob) (B : CyclicBaseChangeOnSupports) (T : ReciprocityTransport) (E : ExP) (U : UnitaryCuspidalParameters) : BcX := by
-  intro k k' _ _ d s σ η C hd _ _ u u' hb A A' uA uA'
-  refine ⟨fun W v w ow => ?_, fun W v => ?_⟩
-  · have o := AutomorphicRepresentationsGL.CM.liesOver_point_of_placeLiesOver ow
-    have H := (B k k' d s σ η C hd u u' hb (ptV k' w).P (ptV k' w).max A A' uA uA').1 W
-    refine par_eq E (smooth_parI U S uA' w) (smooth_parameter_restrict (smooth_parI U S uA v)) ?_
-    refine (isobaricChar_point (ptV k' w) A').symm.trans (H.trans ?_)
-    rw [paramChar_restrict_of_over o]
-    exact (congrArg (restrictConjCharacter _ 1) ((isobaricChar_point o.mid A).trans (wI_mid_eq_resC S T o A))).trans (res_comp o _)
-  · have H := (B k k' d s σ η C hd u u' hb (ptV k v).P (ptV k v).max A A' uA uA').2 W
-    refine par_eq E (smooth_parI U S uA v) (smooth_indFin C.le (fun w => smooth_parI U S uA' w) v) ?_
-    by_cases hs : AutomorphyLiftingStatement.loc k (ptV k v).P ≤ Gal k'
-    · rw [if_pos hs] at H
-      exact isobaricChar_eq_paramChar_indFin S gl T C hd v A A' hs ((isobaricChar_point (ptV k v) A).symm.trans H)
-    · rw [if_neg hs] at H
-      exact wI_eq_chP_indFin_of_nonsplit S T C hd v A A' hs ((isobaricChar_point (ptV k v) A).symm.trans H)
 end LocalLanglandsCorrespondence
 end
 end

@@ -37,7 +37,6 @@ include Q
 
 def up (w : B → Place p) (x : B × Δ) : Place p := (Q.γ x.2).1 • w x.1
 
-theorem rk : rk D L' = Fintype.card Δ * rk D L := by rw [Q.card]; exact rk_eq Q.lay.isFld.reached.le_K Q.step.galois.le
 theorem free (h : v.Split D.K L') : v.Split L L' := fun _ hx => h ⟨hx.1, Q.lay.isFld.reached.le_K hx.2⟩
 
 theorem mem_up (x : L.toSubgroup) (q) : x.1 • w q ∈ (Q.up w (q, Q.θ x)).prime L' :=

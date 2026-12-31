@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.CriticalPoint
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FlippedFunctions
 import ArtinConjecture.SolubleLayers.ZetaCocycles.TowerIdentities
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
@@ -17,8 +20,6 @@ open PadicHodge (Qp)
 variable {p : ℕ} [Fact p.Prime] {B : Base p} {F : Flip B} {D : Fields p} {Y : Data D} {L L' : D.TotallyRealLayer} {S T : Set (Place p)}
 
 namespace ZetaCocycleBoundary
-
-theorem g₀_not_mem : D.g₀ ∉ D.E.E := ArtinSoluble.D.Local.g₀_notMem_E D
 
 variable (𝒯 : Torus Y L) (ξ : P.Chars p (Fin 𝒯.k)) {η : L.G →* (Qp p)ˣ}
 

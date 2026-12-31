@@ -54,10 +54,6 @@ variable (x : Tuple X r) (y : Tuple X s)
 
 abbrev of (x : X.System (Fin (r + 1))) : Tuple X r := ⟨x.deg, x.val, x.mem⟩
 abbrev pull (p : Variety.Map Y X) : Tuple Y r := ⟨p.deg x.deg, (p.ring <| x.val ·), fun j => p.map_mem (x.mem j)⟩
-def Divides : Prop := ∀ j, ∃ i, ∃ f ∈ X.deg (y.deg - x.deg), y.val j = x.val i * f
-
-theorem Divides.rfl : x.Divides x := fun j => ⟨j, 1, by simpa using X.one_mem⟩
-
 abbrev prod : Tuple X ((r + 1) * s + r) := ⟨x.deg + y.deg, fun j => x.val (Axes.pairs j).1 * y.val (Axes.pairs j).2, fun _ => X.mul_mem (x.mem _) (y.mem _) rfl⟩
 
 end Tuple

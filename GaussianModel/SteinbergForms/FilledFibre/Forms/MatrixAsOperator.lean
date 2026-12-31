@@ -13,20 +13,6 @@ open Maass.Reduction.ValuationRanks.Valuations (diag)
 open Maass.Reduction.ValuationRanks.Valuations (diag_apply)
 open SteinbergRankThree.Bop (toMap)
 
-section
-variable [SteinbergRankThree.Datum] {n : ℕ} {K : Lin} [Tensor K] [ValuedField K]
-
-def Off.subring {P : Type} (S : Set Site) : Subring (P → Bop K) where
-  carrier := {a | Off S a}
-  zero_mem' := .zero
-  one_mem' := .one
-  neg_mem' := .neg
-  add_mem' := .add
-  mul_mem' := .mul
-
-def Forms.ringOff (Y : Forms n K) (S : Set Site) : Subring (Y.Pt → Bop K) := Y.ring ⊓ Off.subring S
-end
-
 namespace FilledFibreForms
 variable [SteinbergRankThree.Datum] {K : Lin} [Tensor K] [ValuedField K] {ι κ μ m : Type} [Fintype ι] [Fintype κ] [Fintype μ] [Finite m] {S : Set Site} {t : ℝ}
 

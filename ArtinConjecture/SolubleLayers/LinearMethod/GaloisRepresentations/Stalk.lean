@@ -1,7 +1,8 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Selmer.StalkDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Stalk.BarResolution
 import ArtinConjecture.SolubleLayers.FittingIdeals.CechComplexes.ComplexPair
-import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.MatrixRestriction
+import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.FittingIdeal
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.PresentedModule
 namespace ArtinSoluble.L.Rep
 open ArtinSoluble.R Glue StalkComplexes Probing
 variable {R S P G : Type} [CommRing R] [CommRing S] [Algebra R S] [Group G] {u : R} {f : Fin 5 → R} {F : Frame G}

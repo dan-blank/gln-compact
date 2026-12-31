@@ -62,10 +62,4 @@ def equiv (K : LimitField p) : K.toSubgroup.comap loc.toMonoidHom ≃ₜ* ↥(w.
 
 end IsLoc
 
-namespace Local
-variable {D : Fields p} (L : D.TotallyRealLayer) {g : 𝔾 p} {s t : Γ p}
-
-theorem K_le_𝔨 (D : Fields p) : D.K ≤ D.𝔨 := fun _ h => D.le_𝔨 ⟨D.K_le_F h, D.K_le_E h⟩
-
-end Local
 end ArtinSoluble.D

@@ -1,5 +1,4 @@
 import AbelianVarieties.UniformBounds.Basic
-import AbelianVarieties.EffectiveTheta.Variety.Defs
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 import AbelianVarieties.EffectiveTheta.Theta.Parts
 import AbelianVarieties.ThetaFunctions.Exponential.AbelianVariety

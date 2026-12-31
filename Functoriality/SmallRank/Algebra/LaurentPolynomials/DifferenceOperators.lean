@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.FourierCoefficients
 import Functoriality.SmallRank.Statements.SatoTate.Defs
-import Functoriality.SmallRank.Statements.SatoTate.MeasureClassification
 section
 open Filter MeasureTheory Equiv
 open scoped Classical

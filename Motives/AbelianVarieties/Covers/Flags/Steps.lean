@@ -40,8 +40,6 @@ structure Steps {V : Type*} [PartialOrder V] [BoundedOrder V] (a b : ℝ) (g : �
   bot : ∀ t > b, g t = ⊥
 
 namespace Steps
-theorem tame (h : Steps a b g) : GaussianFoundations.Flag.Tame g :=
-  .of_bounded h.anti (h.top (a - 1) (sub_one_lt a)) (h.bot (b + 1) (lt_add_one b))
 theorem comp (h : Steps a b g) (f : GaussianFoundations.Flag.Map L L') : Steps a b (f ∘ g) :=
   ⟨fun _ _ l => f.mono (h.anti l), fun t p => (congrArg f (h.top t p)).trans f.top, fun t p => (congrArg f (h.bot t p)).trans f.bot⟩
 end Steps

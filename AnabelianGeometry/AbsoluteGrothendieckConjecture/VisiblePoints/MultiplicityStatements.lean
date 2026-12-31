@@ -34,15 +34,9 @@ def StepZeroStatement : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (π : 
       ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U → ∀ v ∈ M'.V, M'.ab v = 0 → M'.ab (A.ρ1 u v) = 0) →
       ∃ (z' : Pt M') (s : Step z z'), s.k = 0 ∧ s.π = π ∧ z'.Alg A
 
-def IndependenceStatement₂ : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M) (g n : ℕ) (α β : Fin g → M.V) (y : Fin n → M.V),
-    M.IsFull → MarkSys p α β y → AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.x M.V y → 3 ≤ n → ∀ c c', c ≠ c' →
-    LinearIndependent ℂ_[p] ![fun j => form (z.c j) (M.ab (y c)), fun j => form (z.c j) (M.ab (y c'))]
-
 def CurveUniquenessReduction : Prop := GenusZeroDataExist p → FunAuxiliaryStatement p → RestrictionToSigmaRingHom p → ClassesOfPoint p → CurveUniqueness p
 def BStep0 : Prop := GenusZeroDataExist p → EmbeddingStatement p → StepZeroStatement p
 def CoverMultiplicityReduction : Prop := GenusZeroDataExist p → FunAuxiliaryStatement p → IndependenceStatement p → RestrictionToSigmaRingHom p → SplittingProperty p → BaseChangeStatement p → ClassesOfPoint p →
   StepProperties p → StepZeroStatement p → CoverMultiplicityFullLattice p
-def BIndep : Prop := GenusZeroDataExist p → IndependenceStatement₂ p
-
 end
 end AbsoluteGrothendieck.W80

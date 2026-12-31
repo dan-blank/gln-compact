@@ -115,8 +115,6 @@ theorem v_tr : v (tr n a) = Mx.v a := by simp [tr]
 theorem le_v_tr (h : t ≤ Mx.v a) : t ≤ v (tr n a) := by rwa [v_tr]
 theorem rks_tr : Mx.rks s a = (n + 1) * rks s (tr n a) := by simpa [tr] using (like_toOp (pad (Fin (n + 1)) a)).rks s
 theorem rk_tr : rk a = (n + 1) * ‖tr n a‖ := by simpa [tr] using rk_toOp (pad (Fin (n + 1)) a)
-theorem poleAt_tr : Mx.poleAt s a = (n + 1) * poleAt s (tr n a) := by simpa [tr] using (like_toOp (pad (Fin (n + 1)) a)).poleAt s
-
 variable (E σ) in
 theorem exists_mon [DecidableEq σ] : ∃ ρ : Matrix σ σ E →* E, ∀ a, Like a (ρ a) := by
   cases isEmpty_or_nonempty σ

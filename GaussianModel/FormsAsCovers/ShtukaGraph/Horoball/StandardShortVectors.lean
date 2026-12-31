@@ -70,8 +70,6 @@ theorem eq_zero {v} (l : ∀ b, v b ≠ 0 → |(T *ᵥ int v) b| < 2⁻¹) : v =
   have o : (1 : ℝ) ≤ |(v b : ℝ)| := by exact_mod_cast one
   linarith [l b (abs_pos.1 one), abs_sub_abs_le_abs_sub (v b : ℝ) ((T *ᵥ int v) b), abs_sub_comm (v b : ℝ) ((T *ᵥ int v) b)]
 
-theorem tiny {v} (l : ‖T *ᵥ int v‖ < 2⁻¹) : T *ᵥ int v = 0 := by simp [h.eq_zero fun b _ => (norm_le_pi_norm _ b).trans_lt l]
-
 omit h in
 theorem commute_of (e : ∀ a, (T * B.mat ℝ - B.mat ℝ * T) *ᵥ Pi.single a 1 = 0) : Commute T (B.mat ℝ) :=
   sub_eq_zero.1 (ext_of_mulVec_single fun a => by rw [e, zero_mulVec])

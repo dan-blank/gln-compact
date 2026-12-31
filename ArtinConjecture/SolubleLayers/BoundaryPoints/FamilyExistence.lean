@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.CriticalPoint
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Setting
 import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Statement
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.AbsolutelyIrreducible

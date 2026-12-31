@@ -60,36 +60,4 @@ theorem differentiable_recip (h : 0 < f) : Differentiable ℂ (recip f μ) := by
   exact .fun_mul (.const_cpow (by fun_prop) (.inl (mod_cast h.ne')))
     (differentiable_prod (fun m => differentiable_Gammaℝ_inv.comp (differentiable_id.add_const m)) μ)
 
-structure IsStandard (d : ℕ) (α : ℕ → Multiset ℂ) (f : ℕ) (μ : Multiset ℂ) (Λ : ℂ → ℂ) : Prop where
-  card_α (p : ℕ) : p.Prime → (α p).card = d
-  card_μ : μ.card = d
-  pos : 0 < f
-  bound_α (p : ℕ) : p.Prime → ∀ z ∈ α p, ‖z‖ ≤ √p
-  bound_μ : ∀ m ∈ μ, -1 / 2 ≤ m.re
-  hasProd (s : ℂ) : 2 < s.re → HasProd (fun p : Nat.Primes => factor α p s) (recip f μ s * Λ s)
-  meromorphic : Meromorphic Λ
-  poles (s : ℂ) : meromorphicOrderAt Λ s < 0 → s.re = 0 ∨ s.re = 1
-  equation : ∃ ε : ℂ, Λ =ᶠ[codiscrete ℂ] fun s => ε * conj (Λ (1 - conj s))
-
-theorem IsStandard.mul (h : IsStandard d α f μ Λ) (h' : IsStandard d' α' f' μ' Λ') :
-    IsStandard (d + d') (fun p => α p + α' p) (f * f') (μ + μ') fun s => Λ s * Λ' s where
-  card_α p hp := by simp [h.card_α p hp, h'.card_α p hp]
-  card_μ := by simp [h.card_μ, h'.card_μ]
-  pos := mul_pos h.pos h'.pos
-  bound_α p hp z m := (Multiset.mem_add.1 m).elim (h.bound_α p hp z) (h'.bound_α p hp z)
-  bound_μ z m := (Multiset.mem_add.1 m).elim (h.bound_μ z) (h'.bound_μ z)
-  hasProd s hs := by
-    convert (h.hasProd s hs).mul (h'.hasProd s hs) using 1
-    · simp only [factor, Multiset.map_add, Multiset.prod_add]
-    · simp only [recip, Multiset.map_add, Multiset.prod_add, Nat.cast_mul, natCast_mul_natCast_cpow]; ring
-  meromorphic := h.meromorphic.mul h'.meromorphic
-  poles s lt := by
-    rw [fun_meromorphicOrderAt_mul (h.meromorphic s) (h'.meromorphic s)] at lt
-    by_contra n
-    exact lt.not_ge (add_nonneg (not_lt.1 (mt (h.poles s) n)) (not_lt.1 (mt (h'.poles s) n)))
-  equation := by
-    obtain ⟨ε, e⟩ := h.equation
-    obtain ⟨ε', e'⟩ := h'.equation
-    exact ⟨ε * ε', (e.fun_mul e').mono fun s e => e.trans (by simp only [map_mul]; ring)⟩
-
 end AutomorphicGLn.Converse.Automorphy

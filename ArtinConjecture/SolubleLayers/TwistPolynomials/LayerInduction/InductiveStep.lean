@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.RankBound
-import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.TwistedBlocks
 noncomputable section
 namespace ArtinSoluble.G.LayerInduction
 open Matrix Charts Sum

@@ -21,35 +21,6 @@ def Patches.cycle (π : Patches P) (D : P → ℝ) (i : ℕ) : Poly P := X (π.w
 
 def Patches.upto (π : Patches P) (D : P → ℝ) (N : ℕ) : Poly P := ∑ i ∈ range N, π.c i • π.cycle D i
 
-structure Expansion (π : Patches P) where
-  R : ℕ → ℝ
-  one_le (l) : 1 ≤ R l
-  d : ℕ → F.coords
-  d_eq (l) : F.z * (d l).1 = trim F.z W D l
-  sized (l) : Sized (d l) (R l)
-  f : ℕ → F.coords
-  abs_le (i p) : |(f i).1 p| ≤ 1
-  dom (i l) : F.Dom (π.r i * R l) (trim F.z W D l * (f i).1 - π.w i * (trim F.z W D l ⊓ π.e i))
-  escape (i U) : IsFinite F τ U → A.Escapes W U → ∀ᶠ p in F.near F.z U, (f i).1 p = 0 ∧ π.e i p = 0
-  h : Point n → ℕ → Fn n
-  θ : Point n → ℕ → ExteriorFockSpace (Idx n)
-  patch : ∀ x ∈ A.points W, ∀ i, (θ x i = 0 ∧ Around A x fun p _ => (f i).1 p = 0 ∧ π.e i p = 0) ∨
-    HasForm A x (m + 1) (π.Θ i) (θ x i) ∧ |(h x i).1 x| ≤ 1 ∧ Around A x fun p y => (f i).1 p = (h x i).1 y
-  length : ∀ x ∈ A.points W, ∀ i, A.JetLE x (m + 1) (0, (times x (h x i) (θ x i)).2) (π.r i)
-  edge (i) : ∀ ε > 0, ∀ᶠ l : ℕ in atTop, ∀ x ∈ A.points (π.G i ⊓ (W - (l : ℝ) • F.z)), Size (A.short x) (2 * (m + 1)) (θ x i) ε
-  decays_between_cutoffs : ∀ ε > 0, ∀ᶠ l : ℕ in atTop, ∀ i, ∀ x ∈ A.points (W - (l : ℝ) • F.z), Size (A.short x) (2 * (m + 1)) (θ x i) (π.r i * (ε / R l)) ∨
-    Around A x fun p _ => (f i).1 p = π.w i p ∧ (π.w i p ≠ 0 → D p ≤ π.e i p)
-  closed (i) : ∀ ε > 0, ∀ᶠ l : ℕ in atTop, ∀ x ∈ A.points (W - (l : ℝ) • F.z), A.JetLE x (m + 1) (0, (times x (h x i) (θ x i)).2) (ε / R l)
-  η : Point n → Jet n
-  limit : A.Limit W (m + 1) η
-  decays : ∀ ε > 0, ∀ᶠ l : ℕ in atTop, ∀ x ∈ A.points (W - (l : ℝ) • F.z), A.JetLE x (m + 1) (η x) (ε / R l)
-  B : ℝ
-  nonneg : 0 ≤ B
-  bounded : ∀ x ∈ A.points W, Size (A.short x) (2 * (m + 1)) (η x).1 B
-  base : ∀ x ∈ A.points W, ∃ (β : κ → Fn n) (w : κ → ExteriorFockSpace (Idx n)),
-    (∀ k, Size (A.short x) (2 * (m + 1)) (w k) B ∧ |(β k).1 x| ≤ B ∧ Around A x fun p y => u k p = D p * (β k).1 y) ∧
-    A.Sums x (m + 1) (fun i => π.c i • (0, (times x (h x i) (θ x i)).2)) (∑ k, (0, (times x (β k) (w k)).2) - (0, (η x).2))
-
 variable (F) in
 structure Tidy (π : Patches P) (a : ℕ → ℝ) : Prop where
   div : W ∈ Y.Div

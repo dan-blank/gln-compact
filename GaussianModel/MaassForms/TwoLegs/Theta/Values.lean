@@ -68,9 +68,6 @@ theorem far : S.B ∈ cocompact _ := by
   exact mem_cocompact.2 ⟨_, (IsCompact.prod (hasCompactSupport_div D) (exists_compact_mem_nhds (0 : Plane ℓ)).choose_spec.1).image continuous_sub,
     fun v n w b => by_contra fun t => n ⟨(w, w - v), ⟨subset_tsupport _ (one_pos.trans_le (h w t)).ne', b⟩, sub_sub_cancel ..⟩⟩
 
-def Big (c : ℝ) : Prop := ∀ᶠ x in Ideles.fine F, ∀ z, ∀ s > 0,
-  c * (s * #(S.P.line x z).support) ≤ count 𝓦.toMatrices (S.P.line x z) s (s * #(S.P.line x z).support / 2)
-
 variable [ExactLines]
 
 variable [Boxes]

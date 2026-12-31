@@ -43,50 +43,7 @@ instance : Nonempty (ClassesOn I l) := by
     exact congr($this x).trans congr($this y).symm
   exact Ideal.Quotient.eq.2 fun z => by rw [sub_mul, map_sub]; exact sub_eq_zero.2 congr($this z)
 
-namespace ClassesOn
-variable {I} (R : ClassesOn I l) {u v : P → ℝ} {m : Multiset (P → ℝ)}
-
-theorem num_cons (a : S.IsDiv u) (d : ∀ u ∈ m, S.IsDiv u) : R.num (R.cl u * (m.map R.cl).prod) = I.deg (u ::ₘ (m + l)) := by
-  simpa using R.num_prod (Multiset.forall_mem_cons.2 ⟨a, d⟩)
-
-theorem cl_add (V : S.Proper l) (a : S.IsDiv u) (b : S.IsDiv v) : R.cl (u + v) = R.cl u + R.cl v := R.ext fun m d => by
-  rw [add_mul, map_add, R.num_cons a d, R.num_cons b d, R.num_cons (a.add b) d, I.add (proper_cons (proper_weaken V d) a) (proper_cons (proper_weaken V d) b)]
-
-theorem cl_sub (V : S.Proper l) (a : S.IsDiv u) (b : S.IsDiv v) : R.cl (u - v) = R.cl u - R.cl v := by
-  rw [eq_sub_iff_add_eq, ← R.cl_add V (a.sub b) b, sub_add_cancel]
-
-theorem apart (V : S.Proper l) (a : S.IsDiv u) (b : S.IsDiv v) (z : ∀ p, u p = 0 ∨ v p = 0) : R.cl u * R.cl v = 0 := R.ext fun m d => by
-  simpa [mul_assoc, I.null (proper_cons (proper_cons (proper_weaken V d) b) a).div (null_of_apart z)] using R.num_cons a (Multiset.forall_mem_cons.2 ⟨b, d⟩)
-
-end ClassesOn
-
 variable [HasField n] (h : Leg S c w)
 include h
-
-theorem exists_isProduct_theta [NeZero D] {x : ι → Euc (Fin n)} {χ : ι → Test (Fin n) ℝ} {s : Finset ι} (pl : ∀ i, IsPlateau r D (x i) (χ i)) (ne : s.Nonempty) :
-    ∃ e Q, e = s.inf' ne (fun i => halves c w (χ i)) ∧ IsProduct I c w r D x χ s e Q ∧ ∀ {l} (R : ClassesOn I l) {X}, S.Proper l →
-    (∀ i, R.cl (halves c w (χ i)) = X) → (X - R.cl e) ^ #s = 0 ∧ (Q.map R.cl).prod = ∑ a ∈ range #s, X ^ a * (X - R.cl e) ^ (#s - 1 - a) := by
-  induction ne using Finset.Nonempty.cons_induction with
-  | singleton i => exact ⟨_, _, rfl, isProduct_singleton I h pl i, fun R X _ e => by simp [e]⟩
-  | cons i s m ne ih =>
-    obtain ⟨e, Q, eq, H, ih⟩ := ih
-    refine ⟨_, _, by rw [inf'_cons ne, eq, inf_comm], H.cons h m, fun R X V flat => ?_⟩
-    obtain ⟨nil, ih⟩ := ih R V flat
-    have d := h.isDiv (χ i)
-    have a := R.apart V (H.div.sub (H.div.inf d)) (d.sub (H.div.inf d)) fun p => by rcases le_total (e p) (half (c p) w (χ i)) with h | h <;> simp [h]
-    have b := congrArg R.cl (inf_add_sup e (halves c w (χ i)))
-    rw [R.cl_sub V H.div (H.div.inf d), R.cl_sub V d (H.div.inf d), flat] at a
-    rw [R.cl_add V (H.div.inf d) (H.div.sup d), R.cl_add V H.div d, flat] at b
-    rw [card_cons, Nat.add_sub_cancel, geom_sum₂_succ_eq, Multiset.map_cons, Multiset.prod_cons, ih, eq_sub_of_add_eq' b]
-    generalize R.cl (e ⊓ halves c w (χ i)) = y at a
-    have pow (k : ℕ) : (X - y) * (X - y) ^ k = (X - y) * (X - R.cl e) ^ k := by
-      induction k with
-      | zero => simp
-      | succ k ih => linear_combination (X - y) * ih + (X - R.cl e) ^ k * a
-    refine ⟨by rw [pow_succ', pow, nil, mul_zero], ?_⟩
-    rw [mul_sum _ _ (X - y)]
-    simp only [mul_left_comm (X - y), pow]
-    simp only [← mul_left_comm (X - y), ← mul_sum]
-    linear_combination geom_sum₂_mul X (X - R.cl e) #s - nil
 
 end FormsAsCovers.Boundary.Half

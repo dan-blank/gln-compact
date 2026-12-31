@@ -58,8 +58,6 @@ def Cov (ε : ℝ) (X Y : S) : Prop := ∀ M ⦃Λ⦄, 0 ≤ Λ → h (X * M) Λ
 
 def HullLe₂ (X Y : S) : Prop := ∀ M ⦃Λ⦄, 0 ≤ Λ → h (X * M) Λ ≤ h (Y * M) Λ
 
-def Dom (X Y : S) : Prop := ∀ M ⦃Λ Λ'⦄, 0 ≤ Λ → Λ ≤ Λ' → h (X * M) Λ' - h (X * M) Λ ≤ h (Y * M) Λ' - h (Y * M) Λ
-
 def Concave (V : S) : Prop := ∀ M ⦃Λ Λ'⦄, 0 ≤ Λ → 0 ≤ Λ' → h M Λ + h (V * (V * M)) Λ' ≤ 2 * h (V * M) ((Λ + Λ') / 2)
 
 def Quot (p : ℝ) (X Y : S) : Prop := ∀ M ⦃Λ⦄, 0 ≤ Λ → p * (Λ - h (X * M) Λ) ≤ Λ - h (Y * M) Λ
@@ -117,22 +115,6 @@ theorem shift {X Y} (a : h.Cov ε (π X) (π Y)) (p : 0 < u) : (h.shift π B u).
 theorem lim (a : ∀ᶠ j in 𝒱, (m j).Cov ε X Y) : (lim 𝒱 m).Cov ε X Y := fun M _ l =>
   le_of_tendsto_of_tendsto (tendsto_lim _ _ _ l) ((tendsto_lim _ _ _ l).add_const _) (a.mono fun _ a => a M l)
 end Cov
-
-namespace Dom
-theorem of_le (a : h.HullLe₂ X Y) (b : h.HullLe₂ Y X) : h.Dom X Y := fun M _ _ l o => sub_le_sub (a M (l.trans o)) (b M l)
-protected theorem rfl : h.Dom X X := of_le .rfl .rfl
-theorem trans (a : h.Dom X Y) (b : h.Dom Y Z) : h.Dom X Z := fun M _ _ l o => (a M l o).trans (b M l o)
-theorem le (a : h.Dom X Y) : h.HullLe₂ X Y := fun M _ l => by simpa using a M le_rfl l
-theorem mul_right (a : h.Dom X Y) (Z) : h.Dom (X * Z) (Y * Z) := fun M _ _ l o => by simpa only [mul_assoc] using a (Z * M) l o
-theorem mul (a : h.Dom X Y) (b : h.Dom X' Y') : h.Dom (X * X') (Y * Y') := (a.mul_right _).trans (by simpa only [mul_comm] using b.mul_right Y)
-
-theorem shift {X Y} (a : h.Dom (π X) (π Y)) : (h.shift π B u).Dom X Y := fun M _ _ l o => by
-  simp only [shift_toFun, map_mul, mul_assoc, ← sub_div]; exact div_le_div_of_nonneg_right (a _ (by positivity) (by gcongr)) (by positivity)
-
-theorem lim (a : ∀ᶠ j in 𝒱, (m j).Dom X Y) : (lim 𝒱 m).Dom X Y := fun M _ _ l o =>
-  le_of_tendsto_of_tendsto ((tendsto_lim _ _ _ (l.trans o)).sub (tendsto_lim _ _ _ l)) ((tendsto_lim _ _ _ (l.trans o)).sub (tendsto_lim _ _ _ l))
-    (a.mono fun _ a => a M l o)
-end Dom
 
 theorem Quot.shift {X Y} (a : h.Quot c (π X) (π Y)) (p : 0 < u) : (h.shift π B u).Quot c X Y := fun M Λ l => by
   simp only [shift_toFun, map_mul, mul_assoc]
@@ -223,9 +205,6 @@ theorem Cov.level (a : h.Cov ε X Y) : (h.level F d e).Cov ε X Y :=
 
 theorem Quot.level (a : h.Quot c X Y) : (h.level F d e).Quot c X Y :=
   level_induction (P := fun _ h => h.Quot c X Y) (fun _ _ => a) (fun _ _ a => .lim (hyperfilter_le_atTop_nat ((eventually_gt_atTop 0).mono fun _ => .shift a))) e
-
-theorem Dom.level (a : h.Dom X Y) : (h.level F d e).Dom X Y :=
-  level_induction (P := fun _ h => h.Dom X Y) (fun _ _ => a) (fun _ _ a => .lim (.of_forall fun _ => .shift a)) e
 
 theorem Concave.level (a : h.Concave V) : (h.level F d e).Concave V :=
   level_induction (P := fun _ h => h.Concave V) (fun _ _ => a) (fun _ _ a => .lim fun _ => .shift a) e

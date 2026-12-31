@@ -96,18 +96,6 @@ def FermatSpecialPointsLift : Prop := ∀ (k : Fld) [FiniteDimensional ℚ k]
   (X : UnitarySimilitudeShimura.SmallScheme₃) (i : X ⟶ Proj (HomogeneousGrading₂ (UnitarySimilitudeShimura.LocalizedIntegers w) M)), 1 ≤ M → 0 < m → (m : Zb) ∉ v.P →
   Hyp M (fermatDiagonalForm M m (fun _ => 1)) i →
   ∃ s : UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) v.toRes → UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) (UnitarySimilitudeShimura.LocalizedIntegers.toQ w), ∀ z, v.Red (s z) z
-def LefschetzNumberAffineCount : Prop := ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [FiniteDimensional ℚ k]
-  (w : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers k)) (v : UnitarySimilitudeShimura.Over k w) (M m : ℕ)
-  (X : UnitarySimilitudeShimura.SmallScheme₃) (i : X ⟶ Proj (HomogeneousGrading₂ (UnitarySimilitudeShimura.LocalizedIntegers w) M)) (ξ : Fin (M + 1) → (UnitarySimilitudeShimura.LocalizedIntegers w)ˣ) (η : Fin (M + 1) → Zb) (α : X ⟶ X)
-  (hα : α ≫ i ≫ ProjSpace.π _ M = i ≫ ProjSpace.π _ M)
-  (s : UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) v.toRes → UnitarySimilitudeShimura.Pts (i ≫ ProjSpace.π _ M) (UnitarySimilitudeShimura.LocalizedIntegers.toQ w)) (r Q : ℕ),
-  1 ≤ M → 0 < m → (m : Zb) ∉ v.P → Hyp M (fermatDiagonalForm M m (fun _ => 1)) i →
-  Eff i i (RingHom.id _) (fun k => (ξ k : UnitarySimilitudeShimura.LocalizedIntegers w)) α → (∀ k, (η k : Qb) * UnitarySimilitudeShimura.LocalizedIntegers.toQ w (ξ k) = 1) →
-  (∀ k, η k ^ m = 1) → (∀ z, v.Red (s z) z) → 1 ≤ r → Q = Nat.card (NumberField.RingOfIntegers k ⧸ w.asIdeal) ^ r →
-  Q ≡ 1 [MOD m] →
-  (∑ᶠ z, (((gr _ α hα).cnt v (s z) (fun z' => v.Fr r z' z) : ℕ) : ℚ_[l])) * ((Q : ℚ_[l]) - 1) =
-    (Nat.card {x : Fin (M + 1) → Zb ⧸ v.P // x ≠ 0 ∧ DworkFamily.fer m (M + 1) x = 0 ∧
-      ∀ i, x i ^ Q = Ideal.Quotient.mk v.P (η i) * x i} : ℚ_[l])
 end T
 end DworkFamily.G
 end

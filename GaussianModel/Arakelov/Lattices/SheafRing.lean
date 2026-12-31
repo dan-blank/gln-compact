@@ -124,10 +124,6 @@ theorem gen_mul (h : Into Y X m) (k : Into Z Y n) : gen Z Y n * gen Y X m = gen 
   change (gen Y X m).val ((gen Z Y n).val p) = _
   rw [gen_apply h, gen_apply k, gen_apply (h.comp k), proj_inc (k.vectors (proj_mem Z p))]; simp
 
-theorem gen_add (h : Into Y X m) (k : Into Y X m') : Into Y X (m + m') ∧ gen Y X (m + m') = gen Y X m + gen Y X m' :=
-  have i : Into Y X (m + m') := ⟨fun y p => by simpa using add_mem (h.1 y p) (k.1 y p)⟩
-  ⟨i, Arrows.ext fun p => show _ = (gen Y X m).val p + (gen Y X m').val p by simp [gen_apply, h, k, i]⟩
-
 variable {M : Type} [AddCommGroup M] [Module Arrows M] {N N' P : Submodule Arrows M} {x x' : M}
 
 def Colon (N : Submodule Arrows M) (X : L.Sheaf ι) (x : M) (G : L.Sheaf ι) : Prop :=
@@ -139,16 +135,6 @@ theorem of_mem (h : Into Y X m) (k : gen Y X m • x ∈ N) : Colon N X x (Y.map
 theorem anti (l : G' ≤ G) : Colon N X x G → Colon N X x G' | ⟨κ, i, Y, m, h, k, e⟩ => ⟨κ, i, Y, m, h, k, l.trans e⟩
 theorem mono (l : N ≤ N') : Colon N X x G → Colon N' X x G | ⟨κ, i, Y, m, h, k, e⟩ => ⟨κ, i, Y, m, h, l k, e⟩
 theorem le : Colon N X x G → G ≤ X | ⟨_, _, _, _, h, _, e⟩ => e.trans h.le
-
-theorem sup : Colon N X x G → Colon N X x G' → Colon N X x (G ⊔ G')
-  | ⟨_, _, Y, m, h, k, e⟩, ⟨_, _, Y', m', h', k', e'⟩ => by
-    have p : Into (Y.prod Y') Y .fst := ⟨by simp +contextual⟩
-    have q : Into (Y.prod Y') Y' .snd := ⟨by simp⟩
-    obtain ⟨i, s⟩ := gen_add (h.comp p) (h'.comp q)
-    refine (of_mem i ?_).anti ((sup_le_sup e e').trans fun z t => ?_)
-    · rw [s, ← gen_mul h p, ← gen_mul h' q, add_smul, mul_smul, mul_smul]; exact add_mem (N.smul_mem _ k) (N.smul_mem _ k')
-    · obtain ⟨_, ⟨u, hu, rfl⟩, _, ⟨v, hv, rfl⟩, rfl⟩ := by simpa only [Lin.Sub.mem_sup, Lin.Sub.mem_map] using t
-      exact Lin.Sub.mem_map.2 ⟨Sum.elim u v, by simp [hu, hv], by simp⟩
 
 theorem gen_iff (h : Into Y X m) {G} : Colon N Y (gen Y X m • x) G ↔ G ≤ Y ∧ Colon N X x (G.map m) := by
   refine ⟨fun c => ⟨c.le, ?_⟩, fun ⟨l, _, _, Z, n, i, k, e⟩ => ?_⟩

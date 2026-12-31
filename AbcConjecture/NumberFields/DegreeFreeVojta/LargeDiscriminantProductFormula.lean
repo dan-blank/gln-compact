@@ -8,15 +8,6 @@ namespace AbcNumberFields.Free
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberField Module AbcVojtaHyperbolicity V
 open AbcFoundations.JetTheory (Kb)
 
-structure Chart (E F : Type) [Field E] [Field F] [Algebra E F] (d : ℕ) {φ ζ : Type} (z : φ → ζ → F) where
-  θ : F
-  ε : φ → F
-  g : Fin d → E
-  a : φ × Option ζ → Fin d → E
-  root : θ ^ d + ∑ j, g j • θ ^ (j : ℕ) = 0
-  generates : IntermediateField.adjoin E {θ} = ⊤
-  coordinates : ∀ f o, o.elim 1 (z f) * ε f = ∑ j, a (f, o) j • θ ^ (j : ℕ)
-
 def Approximation : Prop := ∀ d : ℕ, ∃ C : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
   (∀ (x : 𝓞 F) (m : ℕ), m ≠ 0 → ∃ y : 𝓞 F, (m : 𝓞 F) ∣ x - y ∧
     ht (y : F) ≤ Real.log m + C * (1 + Real.log |(discr F : ℝ)|)) ∧

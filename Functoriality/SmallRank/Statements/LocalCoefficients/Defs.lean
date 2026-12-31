@@ -2,45 +2,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.TwistedGeometric
 import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.EventuallyConstantIntegrals
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
-open MeasureTheory Topology Set
-open scoped Pointwise
-noncomputable section
-namespace LocalCoefficientsStatement
-open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset LocalFactorsTheory
-structure Par (G H : Type) [Group G] [Group H] where
-  ι : H →* G
-  N : Subgroup G
-  OppositeUnipotent : Subgroup G
-  K : Subgroup G
-section defs
-variable {G H : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group H] [TopologicalSpace H]
-  [IsTopologicalGroup H]
-def Par.P (D : Par G H) : Subgroup G := D.ι.range ⊔ D.N
-def Par.opp (D : Par G H) : Par G H := ⟨D.ι, D.OppositeUnipotent, D.N, D.K⟩
-structure Par.Ok (D : Par G H) : Prop where
-  emb : IsClosedEmbedding D.ι
-  cN : IsClosed (D.N : Set G)
-  cNb : IsClosed (D.OppositeUnipotent : Set G)
-  nN : ∀ h, ∀ u ∈ D.N, D.ι h * u * (D.ι h)⁻¹ ∈ D.N
-  nNb : ∀ h, ∀ u ∈ D.OppositeUnipotent, D.ι h * u * (D.ι h)⁻¹ ∈ D.OppositeUnipotent
-  bN : Big D.N
-  bNb : Big D.OppositeUnipotent
-  cP : IsClosed (D.P : Set G)
-  cPb : IsClosed (D.opp.P : Set G)
-  op : IsOpenEmbedding fun p : H × D.N × D.OppositeUnipotent => D.ι p.1 * p.2.1.1 * p.2.2.1
-  oK : IsOpen (D.K : Set G)
-  cK : IsCompact (D.K : Set G)
-  iw : ∀ g, ∃ p ∈ D.P, ∃ k ∈ D.K, g = p * k
-  padic_group_auxiliary_property : ∀ g, ∃ p ∈ D.opp.P, ∃ k ∈ D.K, g = p * k
-  lev : ∀ h, ∀ u ∈ D.N, D.ι h * u ∈ D.K → D.ι h ∈ D.K
-  level_mem_of_mul_opposite : ∀ h, ∀ u ∈ D.OppositeUnipotent, D.ι h * u ∈ D.K → D.ι h ∈ D.K
-  sm : ∀ s ∈ 𝓝 (1 : G), ∃ J : Subgroup G, IsOpen (J : Set G) ∧ IsCompact (J : Set G) ∧ (J : Set G) ⊆ s
-variable [MeasurableSpace G]
-end defs
-end LocalCoefficientsStatement
-end
-end
-section
 open Topology Set Filter Polynomial
 noncomputable section
 namespace LocalCoefficientsStatement.LocalCoefficientFormulas

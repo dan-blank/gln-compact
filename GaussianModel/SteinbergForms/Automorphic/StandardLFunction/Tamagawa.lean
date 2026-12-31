@@ -83,9 +83,6 @@ theorem exists_double (u : Valued.v ϖ.1 = WithZero.exp (-1 : ℤ)) (h : g • (
 theorem val_heckeMatrix : (heckeMatrix (n := n) ϖ j).1 = .diagonal fun i : Fin n => if i < j then ϖ.1 else 1 :=
   congrArg Matrix.diagonal (funext fun _ => apply_ite Units.val ..)
 
-theorem apply_rep (h : ∀ g, ∀ k ∈ maximalCompact n v, J (g * k) = J g) {A : LatAt n v} (e : g • std _ _ n = A) : J A.rep = J g := by
-  simpa using h g _ (QuotientGroup.eq.1 (RamanujanBound.Cusp.smul_std_eq_iff.1 (e.trans rep_smul.symm)))
-
 structure Satake (J : GL (Fin n) (v.adicCompletion F) → ℂ) (α : Fin n → ℂ) : Prop where
   right : ∀ g, ∀ k ∈ maximalCompact n v, J (g * k) = J g
   sum : ∀ j g, ∑ A ∈ down j (std _ _ n : LatAt n v), J (g * A.rep) = heckeValue (pnorm v) α j * J g
@@ -108,14 +105,6 @@ theorem twist (χ : (v.adicCompletion F)ˣ →* ℂ) {z : ℂ} (e : ∀ ϖ : (v.
     rw [prod_mul_distrib, prod_const, (mem_powersetCard.1 m).2]) (mul_sum ..).symm
   simp +contextual only [map_mul, d]
   rw [← mul_sum, h.sum, heckeValue, heckeValue, k]; ring
-
-theorem sum_up (z : ∀ i, α i ≠ 0) (j) : ∑ A ∈ up j (std _ _ n : LatAt n v), J A.rep = heckeValue (pnorm v) α⁻¹ j * J 1 := by
-  have := (isEigen_iff_down (α := α⁻¹) (f := fun A : LatAt n v => J A.rep) (by simpa)).2 (fun j A => by
-    rw [inv_inv, RamanujanBound.Cusp.residues_eq, smul_eq_mul, ← h.sum]
-    refine (sum_equiv (MulAction.toPerm A.rep) (fun B => ?_) fun B _ => (apply_rep h.right ?_).symm).symm
-    · rw [mem_down, mem_down, ← smul_mem_up (g := A.rep), rep_smul]; rfl
-    · rw [mul_smul, rep_smul]; rfl) j (std _ _ n)
-  rwa [RamanujanBound.Cusp.residues_eq, smul_eq_mul, show (fun A : LatAt n v => J A.rep) _ = _ from apply_rep h.right (one_smul ..)] at this
 
 end Satake
 
@@ -157,15 +146,6 @@ theorem inverts (α : Fin (m + 1) → ℂ) : Inverts {g | g.1 ∈ whole _ v} α 
   obtain ⟨-, x, p, y, q, r⟩ := exists_double (g := A.rep) u (by rwa [rep_smul])
   rw [one_mul, r, s.right _ _ q, l _ _ p]
   exact congrArg J (Units.ext (by simp only [val_heckeMatrix, Matrix.diagonal_transpose]))
-
-theorem inverts_inv {α : Fin (m + 1) → ℂ} (z : ∀ i, α i ≠ 0) :
-    Inverts {g | g⁻¹.1 ∈ whole _ v} α (∏ i, (1 - (√(pnorm v : ℝ) : ℝ) ^ m * (α i)⁻¹)) := by
-  obtain ⟨ϖ, u⟩ := RamanujanBound.Cusp.exists_uniformiser v
-  refine inverts_of (β := α⁻¹) (·⁻¹) inv_inv mul_inv_rev (fun _ => inv_mem) u fun J s l j => ?_
-  rw [card_down_eq_qBinom, ← card_up_eq_qBinom (A := (std _ _ _ : LatAt (m + 1) v)), ← s.sum_up z]
-  refine (sum_eq_card_nsmul fun A h => ?_).symm
-  obtain ⟨-, x, p, y, q, r⟩ := exists_double (g := A.rep⁻¹) (j := j) u (by rwa [mem_down, ← smul_mem_up (g := A.rep), smul_inv_smul, rep_smul])
-  rw [← inv_inv A.rep, r, mul_inv_rev, mul_inv_rev, l _ _ (inv_mem q), s.right _ _ (inv_mem p)]
 
 theorem Inverts.integral {S P} (h : Inverts (v := v) S α P) {G : Type} [Group G] [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulRightInvariant]
     {ι : GL (Fin n) (v.adicCompletion F) →* G} {π : G →* GL (Fin n) (v.adicCompletion F)} (e : ∀ a, π (ι a) = a) {Ψ w : G → ℂ} (s : ∀ g, Satake (fun a => w (g * ι a)) α)

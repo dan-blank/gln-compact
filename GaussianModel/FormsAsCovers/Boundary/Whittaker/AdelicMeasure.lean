@@ -11,22 +11,7 @@ variable {P : Type} {n j j' : ℕ} [HasField n] {S : Support P n} {early late : 
 
 def Support.generic (S : Support P n) : Support P n := { S with band := 0, band_nonneg _ := le_rfl }
 
-namespace Whittaker
-
-variable (e) in
-def mat (Λ : Frame n (j + 1)) : Matrix (Fin (frank n)) (Fin (frank n)) (Adele (Fld n)) := .of fun i => Λ (i.cast e.symm)
-
 variable [Divisors P]
-
-end Whittaker
-
-variable [Divisors P]
-
-variable (S early late t) in
-structure Horocycle : Prop where
-  halves : Halves S early late
-  spans : Spans S.generic late
-  cell {φ} : IsBump φ t → ∃ a ∈ S.cells, ∃ Z, Small S.chain Z ∧ a ≤ early φ + Z
 
 variable (S late e) in
 structure Represents (W : GA (frank n) (Fld n) → ℝ) (W' : Frame n (j + 1) → ℝ) : Prop where

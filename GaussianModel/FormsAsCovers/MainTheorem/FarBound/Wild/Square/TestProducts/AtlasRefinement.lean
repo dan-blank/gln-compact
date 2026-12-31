@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Square.TestProducts.ComplementarySections
-import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HilbertFunctional.CountableGroupAtlas
+import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HilbertFunctional.TranslationDirectImage
+import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Functoriality.Continuity
+import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.CoverSquare
 
 noncomputable section
 

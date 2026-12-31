@@ -24,17 +24,6 @@ theorem ab_conj_eq (M : L0.Mod X) {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) 
   rw [mul_inv_cancel, ab_one_eq_zero₃] at h1
   rw [ab_mul_eq_add M (mul_mem hv hw) (inv_mem hv), ab_mul_eq_add M hv hw, add_right_comm (M.ab v), ← h1, zero_add]
 
-theorem coeff_eq_of_sum_smul_form_eq {M : L0.Mod X} (z : Pt M) (σ : padicAbsGaloisGroup p) (r r' : Fin (M.d + 1) → ℂ_[p])
-    (h : ∀ v ∈ M.V, ∑ j, r j * σ • form (z.c j) (M.ab v) = ∑ j, r' j * σ • form (z.c j) (M.ab v)) : r = r' := by
-  have := Dc.coeff_eq_zero_of_form_relation z (fun j => σ⁻¹ • (r j - r' j)) fun v hv => by
-    have h1 := congrArg (σ⁻¹ • ·) (sub_eq_zero.2 (h v hv))
-    simp only [← Finset.sum_sub_distrib, ← sub_mul, padicAbsGalois_smul_sum, padicAbsGalois_smul_mul₂, padicAbsGalois_inv_smul_smul, padicAbsGalois_smul_zero₂] at h1
-    exact h1
-  funext j
-  have h2 := congrArg (σ • ·) (congrFun this j)
-  simp only [padicAbsGalois_smul_inv_smul, Pi.zero_apply, padicAbsGalois_smul_zero₂] at h2
-  exact sub_eq_zero.1 h2
-
 variable (S : Sc A)
 
 end

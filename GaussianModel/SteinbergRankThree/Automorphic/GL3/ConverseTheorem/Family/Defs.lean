@@ -19,14 +19,6 @@ instance : BorelSpace (G k n) := ⟨rfl⟩
 instance instMeasureSpaceFiniteAdeleRingRingOfIntegers : MeasureSpace (FiniteAdeleRing (𝓞 k) k) :=
   ⟨Classical.epsilon fun μ => μ.IsAddHaarMeasure ∧ μ {x | ∀ v, Valued.v (x v) ≤ 1} = 1⟩
 
-structure IsChar (p₀ : ℕ) (ψ : AddChar (Adele k) Circle) : Prop where
-  prime : p₀.Prime
-  continuous : Continuous ψ
-  global (x : k) : ψ (principal k x) = 1
-  real : ∀ x ∈ realAdeles k, ψ x = 1
-  infinite : ∃ c : ℝ, c ≠ 0 ∧ ∀ z : ℂ, ψ (z, 0) = Circle.exp (c * z.im)
-  conductor (x : Adele k) : x.1 = 0 → (IsMul p₀ x ↔ ∀ y, IsInt y → ψ (x * y) = 1)
-
 variable (k) in
 def realUnit (x : ℝ) (d : {d : ℚ // 0 < d}) : (Adele k)ˣ :=
   MulEquiv.prodUnits.symm (Units.mk0 (Real.exp x : ℂ) (by simp),

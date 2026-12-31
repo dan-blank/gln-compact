@@ -113,8 +113,6 @@ def MarkedBlockHasPointAt (x : z.G.CC) (y : Fin (M.d + 1) → z.G.CC) : Prop :=
 open Classical in
 def etaAt (XX : Finset z.G.CC) (y : Fin (M.d + 1) → z.G.CC) (i : Fin M.h) (k : Fin (M.d + 1)) : z.G.CC :=
   ∑ x ∈ XX.filter (fun x => z.MarkedBlockHasPointAt x y), (z.m x : z.G.CC) * z.eta x i k
-def IsMarkedVisiblePoint (y : Fin (M.d + 1) → z.G.CC) : Prop := y ≠ 0 ∧ ∃ XX, z.Reps XX ∧ z.etaAt XX y ≠ 0
-
 open Classical in
 def scale (J : Set (Fin (M.d + 1))) (N : ℕ) : Pt M where
   c := fun l => (if l ∈ J then (1 : ℂ_[p]) else (p : ℂ_[p]) ^ N) • z.c l

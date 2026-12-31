@@ -54,8 +54,6 @@ theorem characterExtendZero_map_mul {S : Subgroup G} (χ : S →* Multiplicative
 theorem characterExtendZero_mul {S : Subgroup G} (χ χ' : S →* Multiplicative (ZMod p)) (g : G) :
     characterExtendZero (χ * χ') g = characterExtendZero χ g + characterExtendZero χ' g := by
   unfold characterExtendZero; split_ifs <;> simp
-theorem characterExtendZero_one {S : Subgroup G} (g : G) : characterExtendZero (1 : S →* Multiplicative (ZMod p)) g = 0 := by
-  unfold characterExtendZero; split_ifs <;> simp
 theorem characterExtendZero_eq_zero_iff {S : Subgroup G} (χ : S →* Multiplicative (ZMod p)) {g : G} (h : g ∈ S) :
     characterExtendZero χ g = 0 ↔ χ ⟨g, h⟩ = 1 := by rw [characterExtendZero_of_mem χ h]; exact toAdd_eq_zero
 theorem characterExtendZero_inj {S : Subgroup G} {χ χ' : S →* Multiplicative (ZMod p)} (h : ∀ g ∈ S, characterExtendZero χ g = characterExtendZero χ' g) :

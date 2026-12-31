@@ -9,22 +9,6 @@ open Half Matrix
 
 variable [Datum] {l m n : Type*}
 
-def Entries {T : Type*} [SetLike T Cl] (S : T) (a : Matrix m n Cl) : Prop := ∀ u v, a u v ∈ S
-
-namespace Entries
-variable {T : Type*} [SetLike T Cl] [SubringClass T Cl] {S : T} {a b : Matrix m n Cl} {𝕜 : Coef}
-
-theorem zero : Entries S (0 : Matrix m n Cl) := fun _ _ => zero_mem S
-theorem add (h : Entries S a) (k : Entries S b) : Entries S (a + b) := fun u v => add_mem (h u v) (k u v)
-theorem sub (h : Entries S a) (k : Entries S b) : Entries S (a - b) := fun u v => sub_mem (h u v) (k u v)
-theorem mul [Fintype n] {b : Matrix n l Cl} (h : Entries S a) (k : Entries S b) : Entries S (a * b) := fun u v =>
-  sum_mem fun w _ => mul_mem (h u w) (k w v)
-theorem diagonal [DecidableEq n] {d : n → Cl} (h : ∀ u, d u ∈ S) : Entries S (diagonal d) := fun u v => by
-  rw [diagonal_apply]; split_ifs <;> simp [h]
-theorem one [DecidableEq n] : Entries S (1 : Matrix n n Cl) := diagonal fun _ => one_mem S
-theorem coef (h : Entries 𝕜.int a) : Entries 𝕜 a := fun u v => (h u v).1
-end Entries
-
 namespace Half.Coef
 variable (𝕜 : Coef)
 

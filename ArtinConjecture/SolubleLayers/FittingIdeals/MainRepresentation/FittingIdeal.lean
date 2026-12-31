@@ -3,7 +3,7 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.Restrictio
 
 namespace ArtinSoluble.R.Main
 
-open TensorProduct LinearMap IsLocalRing RelFitting Lift Topology
+open TensorProduct LinearMap IsLocalRing Lift Topology
 
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {A : Type} [CommRing A] {𝔫 : Ideal A} {n m : ℕ} {lam : ℤ_[p]ˣ}
   {C : Complexes (D.frame n lam) 𝔫} {V : MatRep D.GK (ZMod p) A} {t : Bool} {L L' : D.Adm n}
@@ -20,10 +20,6 @@ theorem unipotent {B L : D.Layer} (l : L ≤ B) (ρ : Representation A D.GK E) (
   exact Local.unipotent_induction (Local.toZModRepresentation p ρ') (L.sub.subgroupOf B.sub) (fun g => ⟨k, hk _ g.2⟩)
     ((S.comap T.subtype).toAddSubgroup.toZModSubmodule p) (fun g w hw => hS g w hw)
     (fun w _ h => step w w.2 fun g hg => h ⟨g, hg⟩) (w := ⟨w, hw⟩) fun g hg => Subtype.ext (hfix g hg w)
-
-variable (C t E) in
-theorem ex0 : Sys.Exact ((C.inc t).tensor E).f0 ((C.loc t).tensor E).f0 :=
-  exact_tensor (C.exact0 t) (C.goodY t).g0.flat E
 
 variable (C t E) in
 theorem ex1 : Sys.Exact ((C.inc t).tensor E).f1 ((C.loc t).tensor E).f1 :=
@@ -48,10 +44,6 @@ theorem Has.map (h : I.Has M k L' x f) (k' : Kills (𝔫 ^ (m + 1)) E') (φ : E 
   · beta_reduce
     rw [hf v hv, ← I.val_nat t k k' φ (Values.d0_loc (ex1 C t E) ha) hv]
     exact congrArg (fun y => (I.val t k').r L' y v) (rl _ φ a).symm
-
-theorem Has.unique {L'' f'} (h : I.Has M k L' x f) (h' : I.Has M k L'' x f') {v v'} (hv : v ∈ (D.side t).ConjugatePlaces)
-    (hv' : v' ∈ (D.side t).ConjugatePlaces) : f v - f v' = f' v - f' v' :=
-  Values.Rel.unique (ex0 C t E) (ex1 C t E) h h' (s := 0) (by rw [map_zero, add_zero]) hv hv'
 
 variable [IsLocalRing A] (hne : 𝔫 ≠ ⊤) (hnil : maximalIdeal A ≤ 𝔫.radical) (hp : (p : A) ∈ 𝔫)
 include hne hnil hp

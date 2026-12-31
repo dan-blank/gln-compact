@@ -55,21 +55,6 @@ def ExtensionIsoFromTowers₂ : Prop := In p → p ≠ 2 → ∀ (F : Type) [Gro
       C.OverT C' ψ T ∧ (∀ e : E, C.ConjugatesAction C' T e (Θ e)) ∧
       (∀ (c : J) (z : C.M), z ∈ (C.b c).1 ↔ ψ z ∈ (C'.b (τ c)).1) ∧
       ∀ T1 : Fx C.π ≃+* Fx C'.π, C.SemiT C' σ T1 → (∀ d : F, C.ConjugatesAction C' T1 (ι d) (ι' (φ d))) → T1 = T
-def CurveIsoLiftsToExtensions₂ : Prop := In p → p ≠ 2 → ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
-    [TotallyDisconnectedSpace E] (J : Type) (C : Cv p F E J)
-    (ι : F →* E) (pr : E →* padicAbsGaloisGroup p) (y : J → F) (h : ℤ_[p]ˣ) (g : ℕ)
-    (F' : Type) [Group F'] [TopologicalSpace F'] [IsTopologicalGroup F'] [CompactSpace F'] [T2Space F']
-    [TotallyDisconnectedSpace F'] (E' : Type) [Group E'] [TopologicalSpace E'] [IsTopologicalGroup E'] [CompactSpace E'] [T2Space E']
-    [TotallyDisconnectedSpace E'] (J' : Type) (C' : Cv p F' E' J')
-    (ι' : F' →* E') (pr' : E' →* padicAbsGaloisGroup p) (y' : J' → F') (g' : ℕ) (ε : ℕ → Qb p)
-    (ψ : C.M ≃+* C'.M) (τ : J ≃ J'), CurveSurfaceGroup.Eps p ε →
-    C.IsCurveGaloisGroup ε ι pr y h g → CvH p ι pr y g → C'.IsCurveGaloisGroup ε ι' pr' y' h g' → CvH p ι' pr' y' g' → pr.range = pr'.range →
-    ProPCurveIsomorphisms.Semi p 1 ψ → (∀ (e : E) (e' : E'), pr e = pr' e' → ∀ z : C.M, ψ (C.a e z) = C'.a e' (ψ z)) →
-    (∀ (c : J) (z : C.M), z ∈ (C.b c).1 ↔ ψ z ∈ (C'.b (τ c)).1) →
-    ∃ (T : Fx C.π ≃+* Fx C'.π) (Θ : E ≃* E') (φ : F ≃* F'), C.OverT C' ψ T ∧ Continuous Θ ∧ Continuous φ ∧
-      (∀ e : E, C.ConjugatesAction C' T e (Θ e)) ∧ (∀ d : F, Θ (ι d) = ι' (φ d)) ∧ (∀ e : E, pr' (Θ e) = pr e) ∧
-      ∀ c : J, IsConj (φ (y c)) (y' (τ c))
 def Crv_Cut : Prop := In p → Stab_Cut p → p ≠ 2 → ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E]
     [TotallyDisconnectedSpace E] (π : E →* Γ) (g n : ℕ)
     (α β : Fin g → π.ker) (x : Fin n → π.ker) (k : ℕ) (G : CuspidalGraphOfGroups π.ker k n) (ε : ℕ → Qb p),

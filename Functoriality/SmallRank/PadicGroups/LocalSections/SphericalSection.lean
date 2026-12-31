@@ -49,12 +49,6 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar
   (M : Mp n v ψ)
 namespace LA
 def θ (Φ : SchwartzBruhatSpace n v) (x : M.G) : ℂ := starRingEnd ℂ ((M.ω x Φ).1 0)
-theorem theta_central_mul (Φ x) : θ M Φ (M.zz * x) = -θ M Φ x := by simp [θ, M.weilRep_central_eq_neg]
-theorem θ_P (Φ a b x) : θ M Φ (M.mt a * M.nt b * x) =
-    M.γψ a.val.det * ((‖a.val.det‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) * θ M Φ x := by
-  rw [θ, ω_mul, weilRepresentation_levi_unipotent_apply, ← half_cast, Complex.inv_eq_conj (M.γψ_norm _ (det_ne a))]
-  simp [θ, -one_div]
-theorem θ_one : θ M (oS n v) 1 = 1 := by simp [θ, oS_apply_zero]
 section cell
 variable {Y : Type} [AddCommGroup Y] [Module ℂ Y] (du : Bool) (s : ℂ) (ξ : GL (Fin n) (Fv F v) → Y)
   (S : Set (Sp n (Fv F v))) (J : Subgroup (GL (Fin n) (Fv F v)))

@@ -37,8 +37,6 @@ theorem of_rel (h : Z.Rel i O D E t u v) (p : 0 ≤ ε) : Z.Weak i O D E t ε u 
 theorem mono : Z.Weak i O D E t δ u v → P ⊆ O → δ ≤ ε → Z.Weak i P D E t ε u v
   | ⟨m, o, d, r, h⟩, l, e => ⟨m, o, d, r.trans e, Z.rel_subset h l⟩
 
-protected theorem symm : Z.Weak i O D E t ε u v → Z.Weak i O E D t ε v u | ⟨m, o, d, r, h⟩ => ⟨m, o, d, r, Z.rel_symm h⟩
-
 theorem right : Z.Weak i O D E t ε u v → Deep s c → r ≤ t + s → Z.Weak i O D E r ε (u * c) (v * c)
   | ⟨m, o, d, r, h⟩, k, l => ⟨m, o, d, r, by simpa only [mul_assoc] using (Z.isRel ..).right h k l⟩
 
@@ -72,8 +70,6 @@ variable {Z} {x : I → X}
 
 protected theorem refl : Z.Like N x D D u u := fun _ _ p => .of_forall fun _ => .of_rel (Z.rel_refl ..) p.le
 theorem mono (h : Z.Like N x D E u v) (l : M ⊆ N) : Z.Like M x D E u v := fun t ε p => (h t ε p).mono fun _ h => h.mono (fun _ m => l m) le_rfl
-protected theorem symm (h : Z.Like N x D E u v) : Z.Like N x E D v u := fun t ε p => (h t ε p).mono fun _ => .symm
-
 theorem right (h : Z.Like N x D E u v) {s : ℝ} (l : ∀ᶠ i in 𝒰, Deep s (c i)) : Z.Like N x D E (u * c) (v * c) := fun t ε p => by
   filter_upwards [h (t - s) ε p, l] with i h l using h.right l (by simp)
 
@@ -97,9 +93,6 @@ variable {Z} {P Q : Set (I → X)} {a b : I → X → Bop K} {D' E' : I → Δ}
 
 theorem const (c u : I → Bop K) : Z.Acts P (fun i _ => c i) D D u (c * u) :=
   ⟨_, univ_mem, 1, .one, fun _ _ => by simpa only [mul_one] using Like.refl⟩
-
-protected theorem symm : Z.Acts P 1 D E u v → Z.Acts P 1 E D v u
-  | ⟨N, n, w, t, h⟩ => ⟨N, n, w, t, fun x m => by simpa [← Pi.one_def] using (h x m).symm⟩
 
 theorem right (l : Limited 𝒰 c) : Z.Acts P a D E u v → Z.Acts P a D E (u * c) (v * c)
   | ⟨N, n, w, t, h⟩ =>

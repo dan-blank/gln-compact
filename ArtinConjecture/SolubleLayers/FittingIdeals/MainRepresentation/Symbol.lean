@@ -29,11 +29,6 @@ include e1
 theorem d0_loc {a} (h : X.d0.app L a = inc.f1.app L z) : Y.d0.app L (loc.f0.app L a) = 0 := by
   rw [loc.comm0, h, (e1.exact L).apply_apply_eq_zero]
 
-theorem Rel.mono (h : R.Rel inc L' z t) (l : L' ≤ L'') : R.Rel inc L'' z t := by
-  obtain ⟨k, a, ha, ht⟩ := h
-  refine ⟨k.trans l, X.C0.res l a, by rw [X.d0.app_res, ha, ← inc.f1.app_res, S.C1.res_res], fun v hv => ?_⟩
-  rw [loc.f0.app_res, R.res l (d0_loc e1 ha) v hv, ht v hv]
-
 theorem Rel.act (hZ : ∀ g : G, ∀ v ∈ Z, g • v ∈ Z) (h : R.Rel inc L' z t) (g : G) :
     R.Rel inc L' (S.C1.ρ L g z) fun v => π g (t (g⁻¹ • v)) := by
   obtain ⟨k, a, ha, ht⟩ := h
@@ -42,17 +37,6 @@ theorem Rel.act (hZ : ∀ g : G, ∀ v ∈ Z, g • v ∈ Z) (h : R.Rel inc L' z
   rw [ht _ (hZ _ v hv), ← R.equiv g (d0_loc e1 ha) _ (hZ _ v hv), smul_inv_smul, loc.f0.app_ρ]
 
 include e0
-
-theorem Rel.unique [IsDirectedOrder ι] (h : R.Rel inc L' z t) (h' : R.Rel inc L'' z' t') {s}
-    (e : z = z' + S.d0.app L s) {v v'} (hv : v ∈ Z) (hv' : v' ∈ Z) : t v - t v' = t' v - t' v' := by
-  obtain ⟨N, l, l'⟩ := exists_ge_ge L' L''
-  obtain ⟨k, a, ha, ht⟩ := h.mono e1 l
-  obtain ⟨_, a', ha', ht'⟩ := h'.mono e1 l'
-  have := R.const (x := a - a' - inc.f0.app N (S.C0.res k s)) (by
-    rw [map_sub, map_sub, ha, ha', inc.comm0, S.d0.app_res, e, map_add, map_add]; abel) v hv v' hv'
-  rw [map_sub, (e0.exact N).apply_apply_eq_zero, sub_zero, map_sub, R.sub (d0_loc e1 ha) (d0_loc e1 ha') v hv,
-    R.sub (d0_loc e1 ha) (d0_loc e1 ha') v' hv'] at this
-  rwa [ht v hv, ht v' hv', ht' v hv, ht' v' hv', sub_eq_sub_iff_sub_eq_sub]
 
 end Values
 

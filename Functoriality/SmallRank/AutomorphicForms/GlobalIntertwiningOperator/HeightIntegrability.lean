@@ -60,27 +60,6 @@ theorem exists_Φ (t : AdelicMetaplecticGroup C M) : ∃ ΦR Φ, IsPureSchwartzT
     simp only [ωA, Prod.snd_inv, Subgroup.coe_inv, Pi.inv_apply, e]
     simp [integralIndicatorSchwartz, integralVectorIndicator, h0, ← Pi.zero_def]
 
-variable (C M) in
-def R (x y : AdelicMetaplecticGroup C M) : Prop := prH C M x = prH C M y ∧
-  ∀ ΦR Φ, IsPureSchwartzTensor Φ → ∀ t, ωA C M ΦR Φ (x * t) 0 0 = ωA C M ΦR Φ (y * t) 0 0
-theorem R.refl (x : AdelicMetaplecticGroup C M) : R M C x x := ⟨rfl, fun _ _ _ _ => rfl⟩
-theorem R.symm {x y : AdelicMetaplecticGroup C M} (h : R M C x y) : R M C y x := ⟨h.1.symm, fun a b c d => (h.2 a b c d).symm⟩
-theorem R.trans {x y z : AdelicMetaplecticGroup C M} (h : R M C x y) (h' : R M C y z) : R M C x z :=
-  ⟨h.1.trans h'.1, fun a b c d => (h.2 a b c d).trans (h'.2 a b c d)⟩
-theorem R.ex {x y : AdelicMetaplecticGroup C M} (h : R M C x y) : ∃ z, IsKernelSign C M z 1 ∧ x = z * y := by
-  obtain ⟨z, e, hz, rfl⟩ := lift_eq h.1
-  obtain ⟨a, b, c, d⟩ := exists_Φ y
-  have := h.2 a b c 1
-  rw [mul_one, mul_one, ωA_Z c hz, d, mul_one] at this
-  exact ⟨z, this ▸ hz, rfl⟩
-theorem R.mul {x y : AdelicMetaplecticGroup C M} (h : R M C x y) (a b) : R M C (a * x * b) (a * y * b) := by
-  obtain ⟨z, hz, rfl⟩ := h.ex
-  refine ⟨by simp [metaplecticProjection_mul, hz.1], fun _ _ c t => ?_⟩
-  rw [← mul_assoc a, ← (ker_comm hz.1 a).1, mul_assoc z, mul_assoc z, mul_assoc z, ωA_Z c hz, one_mul]
-theorem R.ev {x y : AdelicMetaplecticGroup C M} (h : R M C x y) {f : AdelicMetaplecticGroup C M → ℂ} (hf : ∀ z e x, IsKernelSign C M z e → f (z * x) = e * f x)
-    (a b) : f (a * x * b) = f (a * y * b) := by
-  obtain ⟨z, hz, e⟩ := (h.mul a b).ex
-  rw [e, hf _ _ _ hz, one_mul]
 theorem ωA_n0 {ΦR Φ} (c : IsPureSchwartzTensor Φ) {u} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) (t : AdelicMetaplecticGroup C M) :
     ωA C M ΦR Φ (nH C M u * t) 0 0 = ωA C M ΦR Φ t 0 0 := by
   obtain ⟨b, b', rfl⟩ := exists_adelicSiegelUnipotent_eq hu

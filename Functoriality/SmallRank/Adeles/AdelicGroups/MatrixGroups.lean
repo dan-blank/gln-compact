@@ -123,8 +123,6 @@ def siegelLeviHom₂ : GL (Fin n) A →* Sp n A where
 @[simp] theorem siegelLevi_one₂ : mS (1 : GL (Fin n) A) = 1 := siegelLeviHom₂.map_one
 theorem siegelLevi_mul (a a' : GL (Fin n) A) : mS (a * a') = mS a * mS a' := siegelLeviHom₂.map_mul a a'
 theorem siegelLevi_inv (a : GL (Fin n) A) : mS a⁻¹ = (mS a)⁻¹ := siegelLeviHom₂.map_inv a
-theorem siegelLevi_injective : Function.Injective (mS : GL (Fin n) A → Sp n A) := fun _ _ h =>
-  Units.ext (fromBlocks_inj.1 (congrArg Subtype.val h)).1
 @[simp] theorem siegelUnipotent_zero₂ : nS (0 : Sym n A) = 1 := Subtype.ext (by simp [nS])
 theorem siegelUnipotent_add₂ (b b' : Sym n A) : nS (b + b') = nS b * nS b' := Subtype.ext (by simp [nS, fromBlocks_multiply, add_comm])
 theorem siegelUnipotent_neg₂ (b : Sym n A) : nS (-b) = (nS b)⁻¹ := eq_inv_of_mul_eq_one_left (by rw [← siegelUnipotent_add₂]; simp)

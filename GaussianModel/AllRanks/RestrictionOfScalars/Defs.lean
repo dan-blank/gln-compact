@@ -33,10 +33,6 @@ theorem fieldLinearForm_mul_basis (x a) : fieldLinearForm n (x * fieldBasis n a)
   simp only [Finset.sum_mul, smul_mul_assoc, map_sum, map_smul, fieldLinearForm_basis]
   simp [mul_comm]
 theorem fieldLinearForm_eq (x) : fieldLinearForm n x = (fieldBasis n).repr x 0 := by simpa using fieldLinearForm_mul_basis n x 0
-theorem fieldLinearForm_mul (x y) : fieldLinearForm n (x * y) = ∑ a, (fieldBasis n).repr x a * (fieldBasisSign n a * (fieldBasis n).repr y a) := by
-  conv_lhs => rw [mul_comm, ← (fieldBasis n).sum_repr x]
-  simp only [Finset.mul_sum, mul_smul_comm, map_sum, map_smul, fieldLinearForm_mul_basis, smul_eq_mul]
-
 theorem restrictionCoordinates_apply (x i) : restrictionCoordinates n x i = (fieldBasis n).repr (x ((restrictionIndexEquiv n).symm i).1) ((restrictionIndexEquiv n).symm i).2 := by simp [restrictionCoordinates, restrictionBasis]
 @[simp] theorem restrictionCoordinates_restrictionIndexEquiv (x p) : restrictionCoordinates n x (restrictionIndexEquiv n p) = (fieldBasis n).repr (x p.1) p.2 := by simp [restrictionCoordinates_apply]
 theorem restrictionCoordinates_symm_apply (t i) : (restrictionCoordinates n).symm t i = ∑ a, t (restrictionIndexEquiv n (i, a)) • fieldBasis n a := by
@@ -81,10 +77,6 @@ variable {R} in
   Units.ext <| (diagonal_map (map_zero f)).trans (by simp [val_twistIn])
 
 attribute [irreducible] twistIn
-
-theorem fieldLinearForm_dot (x y) : fieldLinearForm n (x ⬝ᵥ y) = restrictionCoordinates n x ⬝ᵥ (twistIn n ℚ).1 *ᵥ restrictionCoordinates n y := by
-  rw [twistIn_mulVec, dotProduct, dotProduct, sum_restrictionIndexEquiv n]
-  simp [fieldLinearForm_mul]
 
 theorem transpose_mult (c) : (mult n c)ᵀ = (twistIn n ℚ).1 * mult n c * (twistIn n ℚ).1 := by
   ext i j

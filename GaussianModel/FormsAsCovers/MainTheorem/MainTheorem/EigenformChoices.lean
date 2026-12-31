@@ -8,7 +8,6 @@ import GaussianModel.FormsAsCovers.NearClass.CycleDegrees.Cycles
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.FormalSheaf
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.TestsCommute
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.HeckeRecurrence
-import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.SheafNorms
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.ClippedTests
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.CuspFormWeights
 import GaussianModel.FormsAsCovers.Correspondence.Main

@@ -118,47 +118,6 @@ structure Lin (y : R → C) : Prop where
   bdd : ∃ M, ∀ a, ‖y a‖ ≤ M
   cont : ∀ r > 0, ∃ n : ℕ, ∀ a ∈ maximalIdeal R ^ n, ‖y a‖ ≤ r
 
-theorem lin_jet [Algebra (PadicAlgCl p) A] [IsLocalRing A] [Module.Finite (PadicAlgCl p) A] (r : A →ₐ[PadicAlgCl p] PadicAlgCl p)
-    (f : R →+* A) (hf : ∀ o : O, f (algebraMap _ _ o) = algebraMap (PadicAlgCl p) A (algebraMap _ _ o))
-    (l : A →ₗ[PadicAlgCl p] C) : Lin p O fun a => l (f a) := by
-  let x : R →ₐ[O] PadicAlgCl p := ⟨r.toRingHom.comp f, by simp [hf]⟩
-  have : IsArtinianRing A := .of_finite (PadicAlgCl p) A
-  have le : RingHom.ker x ≤ (RingHom.ker f).radical := fun a ha =>
-    let ⟨n, h⟩ := Ring.KrullDimLE.isNilpotent_iff_mem_maximalIdeal (x := f a).2 fun h => (h.map r).ne_zero ha
-    ⟨n, by simpa using h⟩
-  have sm (o : O) (a) : l (f (o • a)) = algebraMap O (PadicAlgCl p) o • l (f a) := by
-    rw [Algebra.smul_def, map_mul, hf, ← Algebra.smul_def, map_smul]
-  obtain ⟨M, hM⟩ : ∃ M, ∀ a, ‖l (f a)‖ ≤ M := by
-    obtain ⟨n, e, he⟩ := pt_finite x f le
-    refine ⟨∑ i, ‖l (f (e i))‖, fun a => ?_⟩
-    obtain ⟨c, hc⟩ := he a
-    rw [← hc, map_sum, map_sum]
-    exact norm_sum_le_of_le _ fun i _ => by rw [sm, norm_smul]; exact mul_le_of_le_one_left (norm_nonneg _) (hO.norm_le _)
-  refine ⟨by simp, sm, ⟨M, hM⟩, fun ε hε => ?_⟩
-  obtain ⟨k, hk⟩ := (((tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg _) (norm_p_lt' p C)).mul_const M).eventually_le_const
-    ((zero_mul M).trans_lt hε)).exists
-  obtain ⟨n, hn⟩ := Ideal.exists_pow_le_of_le_radical_of_fg (J := .span {(p : R) ^ k} ⊔ RingHom.ker f)
-    (pt_le_radical x (le.trans (Ideal.radical_mono le_sup_right)) ⟨k, Ideal.mem_sup_left (Ideal.mem_span_singleton_self _)⟩)
-    (IsNoetherian.noetherian _)
-  refine ⟨n, fun a ha => ?_⟩
-  obtain ⟨c, b, hb, rfl⟩ := Ideal.mem_span_singleton_sup.1 (hn ha)
-  rw [map_add, RingHom.mem_ker.1 hb, add_zero, ← Nat.cast_pow, ← nsmul_eq_mul', map_nsmul, map_nsmul, nsmul_eq_mul]
-  exact (norm_mul_le_of_le (by simp) (hM c)).trans hk
-
-variable (C) in
-theorem lin_pt : Lin p O fun a => algebraMap _ C (x a) := lin_jet (.id _ _) x.toRingHom x.commutes (Algebra.linearMap _ C)
-
-def IsNull (e : ι → R) : Prop := ∀ n : ℕ, ∀ᶠ i in cofinite, e i ∈ maximalIdeal R ^ n
-
-theorem Lin.tendsto {y : R → C} (h : Lin p O y) {e : ι → R} (he : IsNull e) : Tendsto (fun i => y (e i)) cofinite (𝓝 0) :=
-  Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun r hr =>
-    let ⟨n, h⟩ := h.cont r hr; (he n).mono fun _ k => mem_closedBall_zero_iff.2 (h _ k)
-
-theorem Lin.summable [CompleteSpace C] {y : R → C} (h : Lin p O y) {e : ι → R} (he : IsNull e) {c : ι → C} {M : ℝ}
-    (hc : ∀ i, ‖c i‖ ≤ M) : Summable fun i => y (e i) * c i :=
-  have : IsUltrametricDist C := .of_normedAlgebra (PadicAlgCl p)
-  NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero ((h.tendsto he).zero_mul_isBoundedUnder_le (isBoundedUnder_of ⟨M, hc⟩))
-
 theorem pt_gen : ∃ (n : ℕ) (t : Fin n → PadicAlgCl p), (∀ i, ‖t i‖ ≤ 1) ∧ ∀ a, ∃ c : Fin n → ℤ_[p], ∑ i, c i • t i = x a := by
   obtain ⟨E, _, hE⟩ : ∃ E : IntermediateField ℚ_[p] (PadicAlgCl p), FiniteDimensional ℚ_[p] E ∧ ∀ a, x a ∈ E := by
     obtain ⟨E, _, hE⟩ := hO.range
@@ -184,8 +143,5 @@ theorem pt_gen : ∃ (n : ℕ) (t : Fin n → PadicAlgCl p), (∀ i, ‖t i‖ �
   exact ⟨c, hc⟩
 
 variable [DecidableEq σ] [PComplete p R]
-
-variable (C) in
-abbrev ptC : R →+* C := (algebraMap _ C).comp x.toRingHom
 
 end ArtinSoluble.D.BoundaryPointRing

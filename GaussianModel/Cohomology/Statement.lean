@@ -102,9 +102,6 @@ def subst (f : X.ι → Y.ι) : X.MultigradedPolynomial →ₐ[k] Y.MultigradedP
 abbrev of {n : ℕ} (I : Ideal (MvPolynomial (Fin n) k)) : Variety k :=
   ⟨Unit, I.comap (aeval (R := k) fun s => if h : s.2 < n then .X ⟨s.2, h⟩ else 0)⟩
 
-variable (k) in
-abbrev point : Variety k := ⟨Empty, ⊥⟩
-
 abbrev prod : Variety k := ⟨X.ι ⊕ Y.ι, X.ideal.map (rename (Prod.map .inl id)) ⊔ Y.ideal.map (rename (Prod.map .inr id))⟩
 
 end Variety

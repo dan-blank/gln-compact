@@ -1,4 +1,5 @@
-import ForMathlib.Analysis.SmoothTent.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+import ForMathlib.Analysis.SmoothTent.Defs
 import ForMathlib.BasicLemmas
 
 namespace Science.Nagell

@@ -73,21 +73,6 @@ structure GraphFieldBijection {G : CuspidalGraphOfGroups π.ker k n} {G' : Cuspi
   I : CuspidalGraphOfGroups.Iso G G'
   ψ : ∀ v : Fin (G.r + 1), (C v).M ≃+* (C' (I.σ v)).M
 variable {G : CuspidalGraphOfGroups π.ker k n} {G' : CuspidalGraphOfGroups π'.ker k' n} {C : Cvs G} {C' : Cvs G'}
-def GraphFieldBijection.IsNodalDataIso (δ : GraphFieldBijection C C') (ε : ℕ → Qb p) (h : Fin (G.r + 1) → ℤ_[p]ˣ) (h' : Fin (G'.r + 1) → ℤ_[p]ˣ) : Prop :=
-  Legs δ.I ∧ (∀ v : Fin (G.r + 1), ProPCurveIsomorphisms.Semi p 1 (δ.ψ v) ∧ h' (δ.I.σ v) = h v ∧
-    (∀ (γ : VertexStabiliser₂ G v) (γ' : VertexStabiliser₂ G' (δ.I.σ v)), π γ = π' γ' → ∀ z : (C v).M,
-      δ.ψ v ((C v).a γ z) = (C' (δ.I.σ v)).a γ' (δ.ψ v z)) ∧
-    ∀ (b : FlagAtVertex G v) (b' : FlagAtVertex G' (δ.I.σ v)), b'.1 = δ.I.τ b.1 → ∀ z : (C v).M,
-      z ∈ ((C v).b b).1 ↔ δ.ψ v z ∈ ((C' (δ.I.σ v)).b b').1) ∧
-  ∀ (v w : Fin (G.r + 1)) (b1 : FlagAtVertex G v) (b2 : FlagAtVertex G w) (t : π.ker) (b1' : FlagAtVertex G' (δ.I.σ v))
-    (b2' : FlagAtVertex G' (δ.I.σ w)) (t' : π'.ker) (s1 : (C v).M) (s2 : (C w).M) (θ : E → ℤ_[p]) (θ' : E' → ℤ_[p]),
-    Edge G b1.1 b2.1 t → Edge G' b1'.1 b2'.1 t' → b1'.1 = δ.I.τ b1.1 → (C v).Par b1 s1 → (C w).Par b2 s2 →
-    IsThicknessCharacter C ε h b1 b2 t s1 s2 θ → IsThicknessCharacter C' ε h' b1' b2' t' (δ.ψ v s1) (δ.ψ w s2) θ' →
-    ∃ m : ℤ_[p], ∀ γ ∈ St G b1.1, ∀ γ' ∈ St G' b1'.1, π γ = π' γ' → θ' γ' - θ γ = (chE π γ - 1) * m
-def GraphFieldBijection.Ind (δ : GraphFieldBijection C C') (Θ : E ≃* E') : Prop := ∀ v : Fin (G.r + 1),
-  ∃ (f : π'.ker) (g : Fx (C v).π ≃+* Fx (C' (δ.I.σ v)).π),
-    (∀ γ : E, γ ∈ VertexStabiliser₂ G v ↔ (f : E')⁻¹ * Θ γ * f ∈ VertexStabiliser₂ G' (δ.I.σ v)) ∧ (C v).OverT (C' (δ.I.σ v)) (δ.ψ v) g ∧
-    ∀ (γ : VertexStabiliser₂ G v) (γ' : VertexStabiliser₂ G' (δ.I.σ v)), (γ' : E') = (f : E')⁻¹ * Θ γ * f → (C v).ConjugatesAction (C' (δ.I.σ v)) g γ γ'
 def MkIso (π : E →* Γ) (π' : E' →* Γ) (x : Fin n → π.ker) (x' : Fin n → π'.ker) (Θ : E ≃* E') : Prop :=
   Continuous Θ ∧ (∀ e : E, π' (Θ e) = π e) ∧ ∀ j : Fin n, ∃ f : π'.ker, Θ (x j) = f * x' j * (f : E')⁻¹
 end

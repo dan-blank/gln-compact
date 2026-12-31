@@ -174,8 +174,6 @@ def IsDiscreteSeries (σ : URep (Sp n ℝ)) (lam : Fin n → ℕ) : Prop :=
 def Reg (lam : Fin n → ℕ) : Prop := StrictAnti lam ∧ ∀ i, 0 < lam i
 def discreteSeriesSumParameter (lam : Fin n → ℕ) : Multiset (SymmetricPowerDeduction.RI × ℝ) := (.inl (decide (Odd n), 0), 0) ::ₘ
   Finset.univ.val.map fun i => (.inr (⟨2 * (lam i - 1) + 2, by omega⟩, 0), 0)
-def HechtSchmidLeadingExponents : Prop := ∀ (n : ℕ) (σ : URep (Sp n ℝ)) (lam : Fin n → ℕ), Reg lam → IsDiscreteSeries σ lam →
-  AutomorphicComparison.LeadExp σ lam
 end real
 section loc
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F}
@@ -239,7 +237,6 @@ structure IsLocalLift (LL : LocalLanglandsFunction) : Prop where
     SymplecticTransfer.Generic ψ m σ → IsWhittakerComponent ψ m σ v 𝒲 → (∃ τ r, Dat (WeilDeligneTheory.pt K v) 𝒲 0 τ r 0) →
     ∃ lam τ r φ φ₀, Dat (WeilDeligneTheory.pt K v) 𝒲 lam τ r φ ∧ SymplecticBlockSupercuspidal τ ∧
       sup (LL K v n (locPsi ψ v) 𝒲) = sup (φ + φ₀ + dualP φ)
-def CKPSSGenericSymplecticFunctoriality : Prop := ∃ LL, IsLocalLift LL
 end AutomorphicRepresentationsGL.Sp
 end
 end

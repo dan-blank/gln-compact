@@ -37,9 +37,6 @@ theorem as_NE_tr (Θ : E ≃* E') (φ : π.ker ≃* π'.ker) (hφ : ∀ y : π.k
   rw [as_NE, as_NE, φ.surjective.forall]
   simp only [← key, ← hD]
 
-def as_tau (I : CuspidalGraphOfGroups.Iso G G') (v : Fin (G.r + 1)) : FlagAtVertex G v ≃ FlagAtVertex G' (I.σ v) :=
-  Equiv.subtypeEquiv I.τ fun b => by rw [I.hvx, I.σ.apply_eq_iff_eq]
-
 theorem tower_semilinear_of_semilinear_of_over {F1 E1 J1 F2 E2 J2 : Type} [Group F1] [Group E1] [Group F2] [Group E2] {C : Cv p F1 E1 J1}
     {C' : Cv p F2 E2 J2} {σ : padicAbsGaloisGroup p} {ψ : C.M ≃+* C'.M} {T : Fx C.π ≃+* Fx C'.π} (h : ProPCurveIsomorphisms.Semi p σ ψ)
     (h' : C.OverT C' ψ T) : C.SemiT C' σ T := fun s => by

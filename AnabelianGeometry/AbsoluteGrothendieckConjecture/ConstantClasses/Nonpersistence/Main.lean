@@ -77,8 +77,5 @@ theorem dim_eq_two_mul_finrank_kerY (hI : Inv_Cut p) (hB : GramInverseNormBound 
     rw [hnd.1 a fun w => hiso a (hall a) w (hall w), hnd.1 b fun w => hiso b (hall b) w (hall w)]⟩
   exact Module.finrank_zero_of_subsingleton
 
-theorem main_cut (hI : Inv_Cut p) (hB : GramInverseNormBound p) (hL : Line_Cut p) : Main_Cut p := fun h R D =>
-  ⟨(dim_eq_two_mul_finrank_kerY hI hB hL h R D).1.le, (dim_eq_two_mul_finrank_kerY hI hB hL h R D).2⟩
-
 end
 end AbsoluteGrothendieck.ConstantClassPlane.Top

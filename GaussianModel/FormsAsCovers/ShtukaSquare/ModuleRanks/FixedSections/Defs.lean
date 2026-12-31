@@ -15,21 +15,6 @@ structure Letter where
 
 def Graded.letters (𝓡 : Graded ℚ R) : Set (Letter R) := {p | p.val ∈ 𝓡.sec (p.tgt - p.src)}
 
-namespace SubquotientModule₂
-variable (N N' : SubquotientModule₂ ℚ R Λ) (G : Gauge Λ)
-
-def axis (t : ℚ) : Bool → Submodule Λ (N.V × N'.V)
-  | true => (N.bot t).prod ⊤
-  | false => (⊤ : Submodule Λ N.V).prod (N'.bot t)
-
-def Alike (F : Set (Letter R)) (δ : ℝ≥0∞) : Prop := let U := N.prod N'
-  ∃ (Rel : ℚ → Submodule Λ U.V) (T : Set Site), T.Countable ∧ U.bot ≤ Rel ∧
-    (∀ t, ∀ c ∈ consts R, Lies Tᶜ c → (Rel t ⊓ U.part t).map (U.act t t c) ≤ Rel t) ∧
-    ∀ p ∈ F, G ((Rel p.src ⊓ U.part p.src).map (U.act p.src p.tgt p.val)) (Rel p.tgt) ≤ δ ∧ ∀ i,
-      G (U.part p.src) (Rel p.src ⊓ U.part p.src ⊔ N.axis N' p.src i) ≤ δ ∧ G (Rel p.tgt ⊓ U.part p.tgt ⊓ N.axis N' p.tgt i) (U.bot p.tgt) ≤ δ
-
-end SubquotientModule₂
-
 variable (R) in
 structure BoundedRowFormula where
   (T src : ℚ)

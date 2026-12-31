@@ -137,10 +137,6 @@ open PolarisedDeformation (Sph UnramifiedWithFrobeniusCharpoly)
 open EllipticTateModule (IsOpenKernelHom SplC)
 noncomputable section
 namespace TotallyRealModularity.SerreNebentypus
-def IsCasimirZeroCentralInvariant {F : Type} [Field F] [NumberField F] (φ : GT.G F → ℂ) : Prop := GT.IsCusp φ ∧
-  ∀ (w : InfinitePlace F) (hw : w.IsReal), GT.SmoothAt (GT.jInf w (ringEquivRealOfIsReal hw)) φ ∧
-    (∀ g, GT.casimir (GT.lie (GT.jInf w (ringEquivRealOfIsReal hw))) φ g = 0) ∧
-    ∀ (t : ℝˣ) g, φ (g * GT.jInf w (ringEquivRealOfIsReal hw) (GT.diag t t)) = φ g
 def IsModularWeightTwoPrimeToL {l : ℕ} [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) : Prop :=
   ∃ π : Cusp F (Fin 2), QuaternionJacquetLanglands.IsWeightTwo π ∧ (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) ∧
     ∃ B : Finset ℕ, ∀ P hP, Off B P → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)

@@ -1,14 +1,9 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Bundles.Enlargement
-import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdealRelations
+import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdeal
 namespace ArtinSoluble.R.Divides
-open Bundle RelFitting
+open Bundle
 variable {R A P G : Type} [CommRing R] [CommRing A] [Algebra R A] [Group G] {u : R}
   (W : Bundle u P G) (N : Subgroup G) (Q : Finset P) {Q' : Finset P} {T : Submonoid R} {m : ℕ}
-
-def InFitt (η : G →* A) (I : Ideal A) : Prop :=
-  ∀ (E : Type) [AddCommGroup E] [Module R E] [Module A E] [IsScalarTower R A E] (v : P ⊕ P → G → E),
-    W.Mem N Q v → (∀ q g, v (.inl q) g = 0) → (∀ g, η g • act g v = v) →
-    (∀ E' : Submodule A E, (∀ i g, v i g ∈ E') → E' = ⊤) → I ≤ fitt A E
 
 def Annihilates [Fintype (G ⧸ N)] (m : ℕ) (x : Q ⊕ Q → G ⧸ N → R) : Prop :=
   ∀ w ∈ W.lat Q m, IsFn N (Q.disjSum Q) w → u ^ m ∣ ∑ i, ∑ g, x i g * w (i.map (↑) (↑)) g.out

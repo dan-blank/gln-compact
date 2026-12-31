@@ -177,61 +177,7 @@ universe u
 
 variable {E : Type u} [Field E] [TopologicalSpace E] [IsTopologicalRing E]
 
-def W (E : Type u) [Field E] [TopologicalSpace E] {X V : Type u} [TopologicalSpace X]
-    [AddCommGroup V] [Module E V] (f : X → V) : Prop := ∀ l : V →ₗ[E] E, Continuous fun x => l (f x)
-
-section
-variable {X Y V V' : Type u} [TopologicalSpace X] [TopologicalSpace Y] [AddCommGroup V] [Module E V]
-  [AddCommGroup V'] [Module E V']
-
-omit [IsTopologicalRing E] in
-theorem W.const (v : V) : W E (fun _ : X => v) := fun _ => continuous_const
-
-theorem W.add {f g : X → V} (hf : W E f) (hg : W E g) : W E (fun x => f x + g x) := fun l => by
-  simp only [map_add]
-  exact (hf l).add (hg l)
-
-theorem W.sub {f g : X → V} (hf : W E f) (hg : W E g) : W E (fun x => f x - g x) := fun l => by
-  simp only [map_sub]
-  exact (hf l).sub (hg l)
-
-theorem W.sum {ι : Type*} (s : Finset ι) {f : ι → X → V} (hf : ∀ i, W E (f i)) :
-    W E (fun x => ∑ i ∈ s, f i x) := fun l => by
-  simpa using continuous_finsetSum s fun i _ => hf i l
-
-theorem W.smul {a : X → E} {f : X → V} (ha : Continuous a) (hf : W E f) :
-    W E (fun x => a x • f x) := fun l => by
-  simp only [map_smul, smul_eq_mul]
-  exact ha.mul (hf l)
-
-omit [IsTopologicalRing E] in
-theorem W.comp {f : X → V} (hf : W E f) {g : Y → X} (hg : Continuous g) :
-    W E (fun y => f (g y)) := fun l => (hf l).comp hg
-
-omit [IsTopologicalRing E] in
-theorem W.lin {f : X → V} (hf : W E f) (φ : V →ₗ[E] V') : W E (fun x => φ (f x)) :=
-  fun l => hf (l.comp φ)
-
-theorem W.mul {B : Type u} [CommRing B] [Algebra E B] [Module.Finite E B] {f g : X → B}
-    (hf : W E f) (hg : W E g) : W E (fun x => f x * g x) := by
-  let e := Module.finBasis E B
-  have : (fun x => f x * g x) =
-      fun x => ∑ a, e.coord a (f x) • (LinearMap.mulLeft E (e a)) (g x) := by
-    funext x
-    calc f x * g x = (∑ a, e.repr (f x) a • e a) * g x := by rw [e.sum_repr]
-      _ = _ := by rw [Finset.sum_mul]; simp
-  rw [this]
-  exact W.sum _ fun a => W.smul (hf _) (hg.lin _)
-end
-
 variable {G : Type u} [Group G] [TopologicalSpace G]
-
-theorem Tate.h2 {ε : G →* Eˣ} (h : Tate ε) (d : ℕ) (hd : 2 ≤ d) : HTwoVanishes (ε ^ d) := by
-  refine h.2.2 d fun a ha => by_contra fun h0 => h.2.1 ?_
-  have : ε ^ (1 - (d : ℤ)) = 1 := by
-    ext s
-    simpa using mul_right_cancel₀ h0 ((ha s).trans (one_mul a).symm)
-  exact (isOfFinOrder_iff_zpow_eq_one (x := ε)).2 ⟨1 - (d : ℤ), by omega, by exact this⟩
 
 section Up
 variable {A : Type u} [CommRing A] {m : ℕ}
@@ -334,48 +280,6 @@ theorem iwasawa {O E : Type u} [CommRing O] [IsDomain O] [ValuationRing O] [Fiel
         simp
   obtain ⟨k, hk⟩ := key m
   exact ⟨k⁻¹, fun i j hij => by simpa using hk i j j.2 hij⟩
-
-end LiftingRingComputation
-
-namespace LiftingRingComputation
-
-open Matrix
-
-universe u
-
-variable {G E : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Field E]
-  [TopologicalSpace E] [IsTopologicalRing E] {m : ℕ} {B A : Type u} [CommRing B] [Algebra E B]
-  [CommRing A] [Algebra E A]
-
-omit [Group G] [IsTopologicalGroup G] in
-theorem W.conj [Module.Finite E B] {T : G → Matrix (Fin m) (Fin m) B}
-    (h : ∀ i j, W E fun s => T s i j) (P Q : Matrix (Fin m) (Fin m) B) (i j) :
-    W E fun s => (P * T s * Q) i j := by
-  simp only [mul_apply]
-  exact W.sum _ fun k => (W.sum _ fun l => (W.const _).mul (h l k)).mul (W.const _)
-
-end LiftingRingComputation
-
-namespace LiftingRingComputation
-
-open Matrix IsLocalRing
-
-universe u
-
-variable {m : ℕ} {G : Type u} [Group G]
-
-theorem IsPt.push {O A B : Type u} [CommRing O] [CommRing A] [CommRing B] [Algebra O A]
-    [Algebra O B] {ε : G →* Oˣ} {g : GL (Fin m) A} {ρ : G →* GL (Fin m) A} (h : IsPt ε g ρ)
-    (φ : A →ₐ[O] B) :
-    IsPt ε (GeneralLinearGroup.map (φ : A →+* B) g) (push (φ : A →+* B) ρ) := fun s => by
-  have e : (GeneralLinearGroup.map (φ : A →+* B) g)⁻¹ * LiftingRingComputation.push (φ : A →+* B) ρ s *
-      GeneralLinearGroup.map (φ : A →+* B) g =
-      GeneralLinearGroup.map (φ : A →+* B) (g⁻¹ * ρ s * g) := by simp [LiftingRingComputation.push]
-  rw [e]
-  exact ⟨fun i j hij => (congrArg φ ((h s).1 i j hij)).trans (map_zero φ),
-    fun i => (congrArg φ ((h s).2 i)).trans (φ.commutes _)⟩
-
-variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 end LiftingRingComputation
 

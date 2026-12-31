@@ -57,12 +57,6 @@ theorem exists_omZ_of_alg₂ (h : In p) (T : Pre A) (z : Pt M) (hz : z.Alg A) : 
   choose g hg using fun l => exists_characterDifferential h.h.gal h.h.om T M.ex.1 ((h.span X A M z hz).1 l)
   exact ⟨g, hg⟩
 
-theorem cm_theta (z : Pt M) {a : Fin (M.d + 1) → ℂ_[p]} (h : ∑ j, z.G.θ j * z.G.io (a j) = 0) : a = 0 := by
-  have h1 : AlgebraicIndependent ℂ_[p] z.G.θ := algebraicIndependent_theta_over_constants z.G fun c => (z.G.memIffMemRangeEmbedding _).mpr ⟨c, rfl⟩
-  have h2 := Fintype.linearIndependent_iff.mp h1.linearIndependent a
-    (by rw [← h]; exact Finset.sum_congr rfl fun j _ => by rw [Algebra.smul_def, mul_comm]; rfl)
-  exact funext h2
-
 theorem step_V_eq_of_depth_zero {z : Pt M} {z' : Pt M'} (s : Step z z') (hk : s.k = 0) : M'.V = M.V := by
   ext v
   rw [s.hV v, hk]

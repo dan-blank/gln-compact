@@ -23,28 +23,11 @@ local instance (priority := low) discrete : MeasurableSpace I := ⊤
 
 def centre : GaussianFoundations.Flag α := bary (PMF.uniformOfFintype I).toMeasure y
 
-private theorem uniform (f : I → ℝ) : ∫ i, f i ∂(PMF.uniformOfFintype I).toMeasure = 𝔼 i, f i := by
-  simp [PMF.integral_eq_sum, Finset.expect_eq_sum_div_card, ← Finset.mul_sum, div_eq_inv_mul]
-
-omit [CompleteSpace α] in
-private theorem random : Random (PMF.uniformOfFintype I).toMeasure y := .of_finite
-
-theorem centre_le (x) : 𝔼 i, d2 (y i) (centre y) ^ 2 + d2 (centre y) x ^ 2 ≤ 𝔼 i, d2 (y i) x ^ 2 := by simpa only [uniform, centre] using (random y).variance x
-
 @[simp] theorem centre_const (a : GaussianFoundations.Flag α) : centre (fun _ : I => a) = a := bary_const a
-
-theorem centre_map {f : Map α β} (e : f.IsEmb) : centre (fun i => (y i).map f) = (centre y).map f := (random y).bary_map e
 
 variable {y}
 
 end
-
-theorem centre_comp (e : J ≃ I) : centre (fun j => y (e j)) = centre y := by
-  have u := centre_le y (centre fun j => y (e j))
-  have v := centre_le (fun j => y (e j)) (centre y)
-  have k x : 𝔼 j, d2 (y (e j)) x ^ 2 = 𝔼 i, d2 (y i) x ^ 2 := Fintype.expect_equiv e _ _ fun _ => rfl
-  rw [k, k] at v; rw [d2_comm (centre y)] at u
-  rw [← d2_eq_zero, ← sq_nonpos_iff]; linarith
 
 variable {y z}
 

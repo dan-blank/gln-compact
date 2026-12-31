@@ -101,9 +101,6 @@ def Line_Cut : Prop := ∀ (h R : ℕ) (D : PlaneClassData p h R) (CE C : ℝ), 
         (∀ r, ∃ v', IsHolomorphicOverRadius D.β (D.r n) v' ∧ v r = PowerSeries.X * v') →
         ∀ r, ‖PowerSeries.coeff 1 (v r)‖ * (p : ℝ) ^ n ≤ C'
 
-def Main_Cut : Prop := ∀ (h R : ℕ) (D : PlaneClassData p h R), D.m ≤ 2 * Module.finrank D.K D.KernelZeroConstantTerm ∧
-    ((∀ w ∈ D.KernelZeroConstantTerm, ∀ r, ∃ v', Hol D.β v' ∧ w r = PowerSeries.X * v') → D.m = 0)
-
 variable {p}
 structure Src {X : Ctx p} {M : Mod X} (z : Pt M) where
   act : OpenInertiaAction p M.h

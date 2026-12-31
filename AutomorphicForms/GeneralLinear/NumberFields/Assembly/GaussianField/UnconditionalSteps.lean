@@ -1,6 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergConverse.StatementPart03
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
-import GaussianModel.SteinbergForms.TrueCovers.Statement.Covers
+import GaussianModel.SteinbergForms.TrueCovers.Statement.Exponents
 
 open NumberField IsDedekindDomain Filter Topology Complex RamanujanSelberg Matrix
 open scoped Classical ComplexConjugate InnerProductSpace

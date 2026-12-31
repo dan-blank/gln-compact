@@ -2,7 +2,6 @@ import AbcConjecture.NumberFields.AllDegrees.TwoParameters.WittPointRules
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.AdicCalculus
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Homogenisation
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.BalancedPlaces
-import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.Defs
 import Mathlib.RingTheory.Coprime.Lemmas
 import AbcConjecture.NumberFields.SharpDiscriminant.RationalSystems.ClearDenominator
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
@@ -13,7 +12,7 @@ import AbcConjecture.NumberFields.AllDegrees.GeometryOfNumbers.SmallRemainder
 open scoped NNReal BigOperators
 noncomputable section
 namespace AbcNumberFields.DegreeFree.Two
-open NumberField Module MvPolynomial BinaryForm
+open NumberField Module MvPolynomial
 
 theorem one_le_slopeExp {n : ℕ} (hn : 0 < n) : 1 ≤ slopeExp n :=
   Nat.mul_pos (by omega) (pow_pos (by unfold E.LiftsS.linearOrder; omega) 2)

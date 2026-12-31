@@ -19,14 +19,14 @@ import GaussianModel.Ramanujan.Variety.CechCohomology.SerreTheorems
 import GaussianModel.Ramanujan.Variety.GradedModule.GradedPieces
 import GaussianModel.Ramanujan.Variety.Constructions
 import GaussianModel.SteinbergForms.FilledFibre.FractionOperators.BlockLinearAlgebra
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.ProjectorEmbedding
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Jets
 import GaussianModel.SteinbergForms.FilledFibre.Forms.GaussVertex
 import GaussianModel.Ramanujan.LengthCategory.Basic
 import GaussianModel.SteinbergForms.FilledFibre.Forms.MatrixAsOperator
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Points
 import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
 import GaussianModel.RankTwo.Foundations.Weights.Constructions
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.FrameLimits
+import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Values
 import GaussianModel.RankTwo.Foundations.TensorProducts.LawOfLargeNumbers
 import GaussianModel.SteinbergForms.FilledFibre.Restriction.MatrixCopies
 

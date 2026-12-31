@@ -104,10 +104,6 @@ lemma Supp.ePol_zero {ε : ℤ} (hε : ε ≠ 0) {u : WeightFunction₂ r} (hu :
   | nil => rfl
   | cons x L ih => rw [ePol_cons, (hu.ePol L).step_zero hε, ih]
 
-lemma Rep.smul (c : ℂ) : Rep (fun s : WeightFunction₂ r => c • s) (c • 1) := fun F hF => by
-  refine ⟨fun i j hij ν => ?_, by simp⟩
-  simp [hF i j hij]
-
 lemma eigen {a : List ℂ} {S : WeightFunction₂ r} (hS : Alt S) (h : Schur a (R S)) {m : ℕ} (hm : m ≤ r) : φ (E 1 m) S = (a : Multiset ℂ).esymm m • S := by
   obtain ⟨h1, h2⟩ := rep_E (r := r) (Or.inl rfl) m S hS
   rw [← sub_eq_zero]

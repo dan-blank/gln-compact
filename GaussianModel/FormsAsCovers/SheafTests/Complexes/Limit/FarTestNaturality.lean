@@ -12,9 +12,6 @@ namespace Cox
 variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]
   {r : ℕ} {𝔸 : Axes 𝒜 r} [NeZero r] [Module ℝ G] {P : Type} (K : Cox 𝔸 P) {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀)
 
-def toTest (D : P → ℝ) (τ : ∀ T : Sheaves P, (T.Ob → ℝ) → T.Ob → ℝ) : Test 𝔸 :=
-  ⟨{K.form (K.deg D)}, ∅, fun R _ _ _ E => τ (K.sheaves reg R) (fun M => (IsomorphismClass.out M).obj.chi 0) (ob E)⟩
-
 theorem exists_degree (ζ : Poly P) : ∃ f : G →₀ ℝ, ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R] (E : 𝔸.Mod R),
     (K.sheaves reg R).op ζ (fun M => (IsomorphismClass.out M).obj.chi 0) (ob E) = f.sum fun a x => x * E.obj.chi a := by
   by_cases h : ∃ (R : Type) (_ : Ring R) (_ : Algebra ℚ R), Nonempty (BigLength R)

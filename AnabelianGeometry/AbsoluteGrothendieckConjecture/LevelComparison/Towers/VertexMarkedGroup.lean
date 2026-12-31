@@ -91,8 +91,6 @@ variable {N2 V2 : Subgroup π.ker} {D2 : Type} [Group D2] [TopologicalSpace D2] 
 
 def vertexConjHom {e : E} (h : V2 = cE π e V) : V →* V2 :=
   ((MulAut.conjNormal e : MulAut π.ker).toMonoidHom.comp V.subtype).codRestrict V2 fun u => h ▸ (conjNormal_mem_cE_iff π e).2 u.2
-theorem eq_vertexConjHom_of_coe_eq {e : E} (h : V2 = cE π e V) {u : V} {u2 : V2} (h2 : (u2 : π.ker) = MulAut.conjNormal e (u : π.ker)) :
-    u2 = vertexConjHom h u := Subtype.ext h2
 theorem vertexConjHom_surjective {e : E} (h : V2 = cE π e V) : Function.Surjective (vertexConjHom h) := by
   subst h
   rintro ⟨_, u, hu, rfl⟩

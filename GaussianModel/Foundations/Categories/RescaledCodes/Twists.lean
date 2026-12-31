@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.Categories.FirstLimit.Basic
-import GaussianModel.Foundations.Categories.RescaledCodes.BoundedColength
 
 noncomputable section
 namespace GaussianFoundations.Cat.LimitCategory

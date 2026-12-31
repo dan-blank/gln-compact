@@ -42,46 +42,6 @@ theorem IsSignedPermutationOf.swap (h : IsSignedPermutationOf w π ε) (a) : π 
     transpose_apply] at h3
   refine (J_ne (v := v)).1 fun z => (J_ne (v := v)).2 rfl (h3.symm.trans ?_)
   rw [z]; simp
-theorem IsSignedPermutationOf.conj_rad (h : IsSignedPermutationOf w π ε) {wt} {g : Sp n (Fv F v)} (hg : g ∈ unipotentRadicalSp wt _) :
-    w * g * w⁻¹ ∈ unipotentRadicalSp (wt ∘ π) _ := mem_unipotentRadicalSp.2 fun a b hab => by
-  rw [h.conj, mem_unipotentRadicalSp.1 hg _ _ hab]
-  by_cases e : a = b
-  · subst e; simp [h.sq]
-  · simp [one_apply_ne e, one_apply_ne (π.injective.ne e)]
 end sp
-theorem mem_siegelParabolic_of_mem_unipotentRadical {wt : Fin n ⊕ Fin n → ℤ} (h : ∀ i j, wt (.inr i) ≤ wt (.inl j)) {g : Sp n (Fv F v)}
-    (hg : g ∈ unipotentRadicalSp wt _) : InP g := by
-  ext i j; simp [toBlocks₂₁, mem_unipotentRadicalSp.1 hg _ _ (h i j)]
-theorem exists_flip (lam : Fin n → ℤ) : ∃ w : Sp n (Fv F v), ∀ u ∈ localUnipotentRadicalSp v lam, InP (w * u * w⁻¹) := by
-  let d : Fin n → Fv F v := fun i => if lam i < 0 then 1 else 0
-  let w : Sp n (Fv F v) := ⟨fromBlocks (diagonal fun i => 1 - d i) (diagonal d) (-diagonal d)
-      (diagonal fun i => 1 - d i), by
-    rw [SymplecticGroup.mem_iff]
-    simp only [Matrix.J, fromBlocks_transpose, fromBlocks_multiply, transpose_neg, diagonal_transpose]
-    ext (i | i) (j | j) <;> simp [diagonal_apply, one_apply, d] <;> split_ifs <;> simp⟩
-  let f : Fin n ⊕ Fin n → Fin n ⊕ Fin n := fun a => if lam (a.elim id id) < 0 then a.swap else a
-  have hf : Function.Involutive f := by
-    rintro (a | a) <;> by_cases h : lam a < 0 <;> simp [f, h]
-  have h : IsSignedPermutationOf w hf.toPerm fun a => if lam (a.elim id id) < 0 ∧ a.isRight then -1 else 1 := by
-    refine ⟨fun a => by dsimp only; split_ifs <;> simp, ?_⟩
-    rintro (a | a) (b | b) <;> by_cases h : lam a < 0 <;> rcases eq_or_ne a b with rfl | e' <;>
-      first | (simp [w, f, d, h, e', e'.symm]; done) | simp [w, f, d, h]
-  refine ⟨w, fun u hu => mem_siegelParabolic_of_mem_unipotentRadical (fun i j => ?_) (h.conj_rad hu)⟩
-  by_cases h : lam i < 0 <;> by_cases h' : lam j < 0 <;> simp [f, h, h', wtL] <;> omega
-theorem u_nil {wt} {u : Sp n (Fv F v)} (hu : u ∈ unipotentRadicalSp wt _) : IsNilpotent (u.val - 1) :=
-  rad_nil (mem_unipotentRadicalSp.1 hu)
-theorem can_of_conj {x : M.G} (y) (h : Can M (y * x * y⁻¹)) : Can M x := by
-  have := can_conj M y⁻¹ h
-  simpa [mul_assoc] using this
-theorem can_mul_u {lam} {x y : M.G} (hx : Can M x) (hy : Can M y) (px : M.pr x ∈ localUnipotentRadicalSp v lam)
-    (py : M.pr y ∈ localUnipotentRadicalSp v lam) : Can M (x * y) := by
-  obtain ⟨w, hw⟩ := exists_flip (v := v) lam
-  obtain ⟨w, rfl⟩ := M.surj w
-  refine can_of_conj M w ?_
-  have e : w * (x * y) * w⁻¹ = (w * x * w⁻¹) * (w * y * w⁻¹) := by group
-  have hn := can_nil M (can_conj M w (can_spec M (u_nil (mul_mem px py))).2)
-  rw [map_mul, map_mul, (can_spec M (u_nil (mul_mem px py))).1, ← map_mul, ← map_mul, ← map_mul, e] at hn
-  rw [e]
-  exact can_mul_P M (can_conj M w hx) (can_conj M w hy) (by simpa using hw _ px) (by simpa using hw _ py) hn
 end G1
 end SymplecticTransfer

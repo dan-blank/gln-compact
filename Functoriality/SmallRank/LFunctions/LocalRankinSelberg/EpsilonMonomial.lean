@@ -422,31 +422,6 @@ theorem cut_cont {X : Type} [TopologicalSpace X] {f : X → ℂ} (c : Continuous
     Continuous fun x => if h x = k then f x else 0 := by
   have : (fun x => if h x = k then f x else 0) = fun x => (if h x = k then 1 else 0) * f x := funext fun x => by simp
   rw [this]; exact (l.comp fun a => if a = k then (1 : ℂ) else 0).continuous.mul c
-def Ok (f : GG n v → ℂ) : Prop := Continuous f ∧ (∀ u, UniT u → ∀ g, f (u * g) = f g) ∧
-  ∀ k, ∃ C, IsCompact C ∧ ∀ g, vd g = k → f g ≠ 0 → g ∈ (UpperUnipotentGroup n v : Set (GG n v)) * C
-theorem Ok.inv (h : Ok f) (k) (u) (hu : UniT u) (g) :
-    (if vd (u * g) = k then f (u * g) else 0) = if vd g = k then f g else 0 := by rw [valuationDet_mul, vd_eq_zero_of_uniT hu, zero_add, h.2.1 u hu]
-theorem Ok.int (h : Ok f) (k) : Integrable (fun g => if vd g = k then f g else 0) (mN n v) :=
-  let ⟨C, a, b⟩ := h.2.2 k
-  int_of a (mN_NU_mul_lt_top_of_isCompact a) (cut_cont h.1 isLocallyConstant_valuationDet k) (fun u hu g => by rw [h.inv k u hu]) fun g z => by
-    split_ifs at z with e; exacts [b g e z, (z rfl).elim]
-theorem Ok.mul (h : Ok f) (c : Continuous f') (i : ∀ u, UniT u → ∀ g, f' (u * g) = f' g) : Ok fun g => f g * f' g :=
-  ⟨h.1.mul c, fun u hu g => by simp only [h.2.1 u hu, i u hu], fun k => let ⟨C, a, b⟩ := h.2.2 k
-    ⟨C, a, fun g e z => b g e (left_ne_zero_of_mul z)⟩⟩
-theorem Ok.add (h : Ok f) (h' : Ok f') : Ok fun g => f g + f' g :=
-  ⟨h.1.add h'.1, fun u hu g => by simp only [h.2.1 u hu, h'.2.1 u hu], fun k => by
-    obtain ⟨C, a, b⟩ := h.2.2 k
-    obtain ⟨C', a', b'⟩ := h'.2.2 k
-    refine ⟨_, a.union a', fun g e z => ?_⟩
-    by_cases p : f g = 0
-    · exact Set.mul_subset_mul_left Set.subset_union_right (b' g e (by simpa [p] using z))
-    · exact Set.mul_subset_mul_left Set.subset_union_left (b g e p)⟩
-theorem Ok.rt (h : Ok f) (x) : Ok fun g => f (g * x) :=
-  ⟨h.1.comp (continuous_mul_const x), fun u hu g => by simp only [mul_assoc, h.2.1 u hu], fun k => by
-    obtain ⟨C, a, b⟩ := h.2.2 (k + vd x)
-    refine ⟨_, a.image (continuous_mul_const x⁻¹), fun g e z => ?_⟩
-    obtain ⟨u, hu, c, hc, e⟩ := b _ (by rw [valuationDet_mul, e]) z
-    exact ⟨u, hu, _, ⟨c, hc, rfl⟩, by simp only at e ⊢; rw [← mul_assoc, e, mul_inv_cancel_right]⟩⟩
 theorem zetaSeriesCoefficient_smul (c : ℂ) (f : GG n v → ℂ) : Zs (fun g => c * f g) = c • Zs f := funext fun k => by
   rw [Pi.smul_apply, Zs, Zs, smul_eq_mul, ← integral_const_mul]
   congr 1; funext g; split_ifs <;> simp

@@ -39,8 +39,6 @@ namespace Orth
 variable {π z : α → Bop K} (o : Orth π)
 include o
 
-protected theorem perm (g : Equiv.Perm Site) : Orth fun j => g • π j := ⟨fun j => (o.proj j).perm g, fun _ _ n => by simp [← smul_mul', o.mul n]⟩
-
 variable [Fintype α]
 
 theorem mul_sum (j) (z : α → Bop K) : π j * ∑ i, π i * z i = π j * z j := by
@@ -48,11 +46,6 @@ theorem mul_sum (j) (z : α → Bop K) : π j * ∑ i, π i * z i = π j * z j :
 
 theorem sum_mul (j) (z : α → Bop K) : (∑ i, z i * π i) * π j = z j * π j := by
   rw [Finset.sum_mul, Fintype.sum_eq_single j fun i n => by rw [mul_assoc, o.mul n, mul_zero], mul_assoc, (o.proj j).idem]
-
-theorem sum_mul_sum (x z : α → Bop K) : (∑ i, x i * π i) * ∑ i, π i * z i = ∑ i, x i * (π i * z i) := by
-  simp only [Finset.sum_mul, mul_assoc, o.mul_sum]
-
-theorem proj_sum : IsProj (∑ j, π j) := ⟨.sum fun j _ => (o.proj j).deep, by simpa using o.sum_mul_sum 1 1⟩
 
 end Orth
 

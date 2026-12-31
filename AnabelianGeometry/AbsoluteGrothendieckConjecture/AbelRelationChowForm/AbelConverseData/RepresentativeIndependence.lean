@@ -9,9 +9,6 @@ theorem form_add_padicInt {h : ℕ} (c : Fin h → ℂ_[p]) (a b : Fin h → ℤ
     form c (a + b) = form c a + form c b := by
   simp only [form, Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib]
 
-theorem form_neg_padicInt {h : ℕ} (c : Fin h → ℂ_[p]) (a : Fin h → ℤ_[p]) : form c (-a) = - form c a := by
-  simp only [form, Pi.neg_apply, map_neg, neg_mul, Finset.sum_neg_distrib]
-
 variable {X : Ctx p} {M : Mod X}
 
 theorem pt_beta_add (z : Pt M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by

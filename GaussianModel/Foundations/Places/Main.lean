@@ -1,4 +1,4 @@
-import GaussianModel.Foundations.Places.Orders.Formula
+import GaussianModel.Foundations.Places.Orders.WordsAndQuantiles
 import GaussianModel.Foundations.Places.Fibre.Main
 import GaussianModel.Foundations.Places.Values
 

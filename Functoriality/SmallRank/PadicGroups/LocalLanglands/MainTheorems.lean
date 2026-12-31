@@ -10,8 +10,6 @@ import Functoriality.SmallRank.Assembly.TensorProduct.Main
 namespace LocalLanglandsCorrespondence
 theorem M.bt (I : GlobalFamilyInputs) : CyclicBaseChangeOnSupports := bcT (end1_holds I) I.gl galA M.is M.ol (M.pg I.gl) (M.sg I) (M.tg I) M.mr M.ri M.rf M.rs M.rt
   (M.et I) PolarisedDeformation.flMain
-theorem M.bx (I : GlobalFamilyInputs) : BcX := bcX (end1_holds I) I.gl.glob (M.bt I) M.rt exP (M.up I)
-theorem cyc (C : AutomorphicTensorProduct.Core) (f : BaseChangeAndInduction.InfinitesimalCharacterOfLifts) (g : PolarisedDeformation.GaloisRepresentationAtSplitPlace) : CyclicBaseChangeOnSupports ∧ BcX := ⟨M.bt (inp C f g), M.bx (inp C f g)⟩
 end LocalLanglandsCorrespondence
 namespace LocalLanglandsCorrespondence.LocalLanglandsMain
 open AutomorphicTensorProduct.TensorProductFromCohomology

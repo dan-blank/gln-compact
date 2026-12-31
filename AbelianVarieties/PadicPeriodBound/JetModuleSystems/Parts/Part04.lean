@@ -26,12 +26,5 @@ def SpecStmt : Prop := ∀ {b : Base} {F k : ℕ → Type} [∀ j, Field (F j)] 
   (∀ᶠ j in (b.U : Filter ℕ), ∀ v, (∀ y z, (θ j y z).degreeOf v ≤ e j v) ∨ ψ j (.X v) ^ e j v = 0) →
   IsQuasiIsomorphism₂ (ι := ι.mul ν) (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j)) → S.op (κ := ι.mul ν) (fun j => atZ (ψ j) (θ j)) (S.cp 1 x) = S.cp 1 x
 variable {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : UniversalCover₂ Δ.x}
-namespace Cx
-variable (c : Cx A T x)
-abbrev wb (r j : ℕ) : ℝ := c.Q j ^ r * c.sc 4 j
-variable {c} {ι : ExponentialSizeIndexSets c.b} {σ : Type} [Fintype σ]
-variable (v : Win c.F)
-variable (c)
-end Cx
 open Cx
 end JetModuleSystems.S

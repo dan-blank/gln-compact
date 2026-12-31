@@ -33,10 +33,6 @@ theorem gaussAut_inv_apply_apply {g : ℕ} {G : GaussField₂ p g} (σ : G.De) (
   have := congrArg (fun τ : G.De => τ.1 y) (inv_mul_cancel σ)
   exact this
 
-theorem gaussAut_apply_inv_apply {g : ℕ} {G : GaussField₂ p g} (σ : G.De) (y : G.CC) : σ.1 ((σ⁻¹).1 y) = y := by
-  have := congrArg (fun τ : G.De => τ.1 y) (mul_inv_cancel σ)
-  exact this
-
 theorem beta_injective_of_norm_lower_bound₂ (hc : ∃ c : ℝ, 0 < c ∧ ∀ a, c * ‖a‖ ≤ ‖z.β a‖) : Function.Injective z.β := by
   obtain ⟨c, hc0, hc⟩ := hc
   intro a b hab

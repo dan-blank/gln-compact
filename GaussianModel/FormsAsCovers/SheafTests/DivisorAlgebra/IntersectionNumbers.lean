@@ -40,16 +40,6 @@ theorem cl_poles_mul {f : P → ℝ} (h : IsDivisor f) (z : ∀ p, u p ≤ 0 →
 
 end
 
-section
-variable {A : Set P} {Y : Space A} {B R : Type} [Ring B] {F : Filtration Y (d + 1) B} {H : Y.Convex} [Ring R] [RamanujanBound.BigLength R] (N : (F.axes H).Mod R)
-  (Λ : Graph.Cycle P →ₗ[ℝ] ℝ)
-
-def IsPower (g : Y.under H) : Prop := ∀ U : P → ℝ, IsDivisor U → g.1 = U ∘ Subtype.val → N.obj.chi g = Λ (cl U ^ d)
-
-variable {N Λ}
-
-end
-
 variable {S : ℕ → Stage K P} (big : ∃ D Q, Near S D Q ∧ 0 < volume (D ⊔ 0)) {φ : ∀ n, (S n).E} (e : ∀ᶠ n in late, ((S n).val · (φ n)) = u) {A : Set P}
   (h : ∀ p, p ∈ A ↔ u p ≤ 0)
 

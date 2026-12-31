@@ -92,8 +92,6 @@ protected theorem perm (h : Tends V a b) (g) : Tends V (fun i => (perm g).onMap 
   refine ⟨⟨s, h.le.imp fun t l => l.mono fun i l => by simpa [move_act] using (move g).mono l⟩, ?_⟩
   · simp only [← Hom.map_graph, ← h.lim]; exact V.lim_perm ..
 
-protected theorem «on» (h : Tends V a b) (o : ∀ᶠ i in 𝒰, On S (a i).graph) : On S b.graph := have := h.sites; h.lim ▸ V.on_lim o
-
 protected theorem scalarMap (v : Scaled V) (s : ℝ) : Tends V (fun i => (scalarMap (s * θ i) : (K i).Map ι ι)) (scalarMap s) := by
   have o (i) : On ∅ (scalarGraph (s * θ i) : (K i).Sub _) := ⟨∅, by simp, by simp, fun g _ => perm_scalarGraph g _⟩
   have := HasLim.of_on Set.countable_empty o

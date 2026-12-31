@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.PresentedModules.Model.Subquotients
+import GaussianModel.FormsAsCovers.GenericFibre.RationalModel.Main
+import GaussianModel.FormsAsCovers.GenericFibre.Descent.SuperadditiveLowerBound
 import GaussianModel.FormsAsCovers.GenericFibre.RationalHeart.Main
 import GaussianModel.Ramanujan.LengthCategory.CompleteLattice
 import GaussianModel.Foundations.Flag.CompleteLattice

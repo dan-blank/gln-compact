@@ -1,77 +1,12 @@
-import ZilberPink.ShimuraEffective.SizeBounds.AlgebraicSizeBounds
+import ZilberPink.ShimuraEffective.SizeBounds.Defs
+import ZilberPink.ShimuraEffective.SizeBounds.SmallAlgebraicNumbers
 
 noncomputable section
 namespace ShimuraEffective.K.P
 open MvPolynomial Finset SizeClosure Complex
 attribute [local irreducible] pw
 
-section
-variable {K α β γ ι : Type} [Field K] [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] [FiniteCoordinates₂ K γ] {R R' : ℕ} {f : α → β} {T : FieldRelationFamily K} {t : Finset ι}
-theorem mono (h : Pol K R f) (l : R ≤ R') : Pol K R' f := fun j => (h j).imp fun _ k => ⟨ps_mono k.1 l, k.2⟩
-variable (n : cd K α ≤ R)
-include n
-theorem prod {f : ι → α → K} (c : t.card ≤ R) (h : ∀ i ∈ t, Pol K R (f i)) : Pol K (pw^[8] R) fun a => ∏ i ∈ t, f i a := fun _ => by
-  choose! P p e using fun i m => h i m ()
-  exact ⟨_, ps_prod n c p, fun a => (prod_congr rfl fun i m => e i m a).trans (map_prod (eval _) _ _).symm⟩
-variable (n' : cd K β ≤ R) (l : 2 ≤ R) (h : Pol K R f)
-include n' l h
-end
 theorem two {R : ℕ} (b : Big R) {k : ℕ} (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
-theorem algebraicSize_map {K L : Type} [CommRing K] [CommRing L] (φ : K →+* L) {R : ℕ} {z : K} (h : IsSmallAlgebraicNumber R z) : IsSmallAlgebraicNumber R (φ z) :=
-  h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1, (Polynomial.aeval_algHom_apply φ.toIntAlgHom z P).trans (by rw [k.2.2.2, map_zero])⟩
-theorem algebraicSize_of_map {K L : Type} [Field K] [CommRing L] [Nontrivial L] (φ : K →+* L) {R : ℕ} {z : K} (h : IsSmallAlgebraicNumber R (φ z)) : IsSmallAlgebraicNumber R z :=
-  h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1, (map_eq_zero φ).1 ((Polynomial.aeval_algHom_apply φ.toIntAlgHom z P).symm.trans k.2.2.2)⟩
-theorem Al_of_mul_pow_four_eq_one {K : Type} [CommRing K] {R : ℕ} {z : K} (b : Big R) (c : ℕ) (l : c ≤ 16) (h : c * z ^ 4 = 1) : IsSmallAlgebraicNumber R z := by
-  have k : ∀ i, (Polynomial.monomial 4 (c : ℤ) - 1).coeff i = (if 4 = i then (c : ℤ) else 0) - if i = 0 then 1 else 0 := fun i => by
-    rw [Polynomial.coeff_sub, Polynomial.coeff_monomial, Polynomial.coeff_one]
-  have := two b (k := 20)
-  refine ⟨Polynomial.monomial 4 (c : ℤ) - 1, fun e => by simpa [e] using k 0, Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun i u => by
-    rw [k, if_neg (by omega), if_neg (by omega), sub_zero], fun i => ?_, by simp [Polynomial.aeval_monomial, h]⟩
-  rw [k, abs_le]
-  split_ifs <;> omega
-section
-variable {α ι : Type} [FiniteCoordinates₂ ℝ α] {R : ℕ} (b : Big R)
-include b
-theorem Als_real_iterate_pw_of_Al {z : ℂ} (h : IsSmallAlgebraicNumber R z) : Als ℝ (pw^[8] R) z := fun j => by
-  have k : ∀ c : ℂ, 16 * c ^ 4 = 1 → IsSmallAlgebraicNumber (pw^[8] R) (z * c + starRingEnd ℂ (z * c)) := fun c u =>
-    have := algebraicSize_mul h (Al_of_mul_pow_four_eq_one b 16 le_rfl u) (two b)
-    algebraicSize_add this (algebraicSize_map _ this) ((two b).trans (self_le_iterate_pw 4 R))
-  refine algebraicSize_of_map ofRealHom ?_
-  fin_cases j
-  · convert k (1 / 2) (by norm_num) using 1
-    rw [add_conj]; exact congrArg ofReal (show z.re = _ by simp; ring)
-  · convert k (-I / 2) (by rw [div_pow, neg_pow, I_pow_four]; norm_num) using 1
-    rw [add_conj]; exact congrArg ofReal (show z.im = _ by simp; ring)
-theorem ofC {P : MvPolynomial (FiniteCoordinates₂.ι ℝ α) ℂ} (h : IsSmallPolynomial R P) : Pol ℝ (pw^[8] R) fun a : α => eval (fun i => (FiniteCoordinates₂.e (K := ℝ) a i : ℂ)) P := fun j => by
-  classical
-  refine ⟨∑ m ∈ P.support, monomial m (FiniteCoordinates₂.e (K := ℝ) (P.coeff m) j), ⟨(totalDegree_finsetSum_le fun m u => (totalDegree_monomial_le _ _).trans
-    ((le_totalDegree u).trans h.1)).trans (self_le_iterate_pw _ _), fun m => ?_⟩, fun a => ?_⟩
-  · simp only [coeff_sum, coeff_monomial, sum_ite_eq']
-    split_ifs
-    exacts [Als_real_iterate_pw_of_Al b (h.2 m) j, algebraicSize_zero ((two b).trans (self_le_iterate_pw _ _))]
-  · simp only [ev, map_sum, eval_monomial]
-    rw [eval_eq]
-    simp only [← ofReal_pow, ← ofReal_prod]
-    fin_cases j
-    exacts [(re_sum _ _).trans (sum_congr rfl fun _ _ => re_mul_ofReal _ _), (im_sum _ _).trans (sum_congr rfl fun _ _ => im_mul_ofReal _ _)]
-variable (n : cd ℝ α ≤ R)
-include n
-theorem toC {f : α → ℂ} (h : Pol ℝ R f) : ∃ P, IsSmallPolynomial (pw^[12] R) P ∧ ∀ a, f a = eval (fun i => (FiniteCoordinates₂.e (K := ℝ) a i : ℂ)) P := by
-  choose P p e using h
-  have k : ∀ j, IsSmallPolynomial R (map ofRealHom (P j)) := fun j => ⟨(Finset.sup_mono (support_map_subset _ _)).trans (p j).1, fun m =>
-    (coeff_map ofRealHom _ m).symm ▸ algebraicSize_map _ ((p j).2 m)⟩
-  refine ⟨∑ j : Fin 2, map ofRealHom (P j) * C (I ^ j.1), ps_sum (R := pw^[8] R) ((two b (k := 2)).trans (self_le_iterate_pw 8 R)) fun j _ => ps_mul n (k j)
-    (ps_C (Al_of_mul_pow_four_eq_one b 1 (by omega) (by rw [← pow_mul, mul_comm j.1, pow_mul]; simp))) (two b), fun a => ?_⟩
-  have u : ∀ j, eval (fun i => (FiniteCoordinates₂.e (K := ℝ) a i : ℂ)) (map ofRealHom (P j)) = (FiniteCoordinates₂.e (K := ℝ) (f a) j : ℂ) := fun j => by
-    rw [e, eval_map]; exact (eval₂_comp ofRealHom _ _).symm
-  rw [Fin.sum_univ_two, map_add, map_mul, map_mul, u, u, eval_C, eval_C]
-  exact (re_add_im (f a)).symm.trans (congrArg₂ _ (mul_one _).symm (congrArg _ (pow_one _).symm))
-theorem polynomialMap_complex_prod {t : Finset ι} {f : ι → α → ℂ} (c : t.card ≤ R) (h : ∀ i ∈ t, Pol ℝ R (f i)) :
-    Pol ℝ (pw^[28] R) fun a => ∏ i ∈ t, f i a := by
-  choose! P p e using fun i m => toC b n (h i m)
-  simpa only [map_prod, ← Function.iterate_add_apply, fun a => prod_congr rfl fun i m => e i m a] using
-    ofC (b.trans ((self_le_iterate_pw 12 R).trans (self_le_iterate_pw 8 _))) (ps_prod (n.trans (self_le_iterate_pw 12 R)) (c.trans (self_le_iterate_pw 12 R)) p)
-end
 class CR (α : Type) [FiniteCoordinates₂ ℂ α] [FiniteCoordinates₂ ℝ α] : Prop where
   a : ∀ j b, ∃ j', ∀ x : α, FiniteCoordinates₂.e (K := ℝ) (FiniteCoordinates₂.e (K := ℂ) x j) b = FiniteCoordinates₂.e (K := ℝ) x j'
   b : ∀ j', ∃ j b, ∀ x : α, FiniteCoordinates₂.e (K := ℝ) (FiniteCoordinates₂.e (K := ℂ) x j) b = FiniteCoordinates₂.e (K := ℝ) x j'

@@ -1,5 +1,4 @@
 import AbelianVarieties.IsogenyEstimate.Statement
-import AbelianVarieties.IsogenyEstimate.Defs
 
 
 namespace IsogenyEstimate.L

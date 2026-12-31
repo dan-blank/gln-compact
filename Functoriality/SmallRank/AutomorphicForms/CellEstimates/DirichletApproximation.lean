@@ -5,28 +5,8 @@ open Matrix
 noncomputable section
 namespace CellEstimates
 
-def Bd {m k : Type} (A : Matrix m k ℝ) (x : ℝ) : Prop := ∀ i j, |A i j| ≤ x
-
 section
 variable {m k l : Type}
-theorem Bd.mono {A : Matrix m k ℝ} {x y : ℝ} (h : Bd A x) (hxy : x ≤ y) : Bd A y :=
-  fun i j => (h i j).trans hxy
-theorem Bd.transpose {A : Matrix m k ℝ} {x : ℝ} (h : Bd A x) : Bd Aᵀ x := fun i j => h j i
-theorem Bd.mul [Fintype k] {A : Matrix m k ℝ} {B : Matrix k l ℝ} {x y : ℝ} (hA : Bd A x)
-    (hB : Bd B y) : Bd (A * B) (Fintype.card k * x * y) := by
-  intro i j
-  rw [Matrix.mul_apply]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have : ∀ t ∈ (Finset.univ : Finset k), |A i t * B t j| ≤ x * y := fun t _ => by
-    rw [abs_mul]
-    exact mul_le_mul (hA i t) (hB t j) (abs_nonneg _) ((abs_nonneg _).trans (hA i t))
-  refine (Finset.sum_le_sum this).trans (le_of_eq ?_)
-  simp [mul_assoc]
-theorem Bd.mulVec [Fintype k] {A : Matrix m k ℝ} {z : k → ℝ} {x y : ℝ} (hA : Bd A x)
-    (hz : ∀ j, |z j| ≤ y) (i : m) : |(A *ᵥ z) i| ≤ Fintype.card k * x * y :=
-  Bd.mul (l := Unit) (B := Matrix.of fun j _ => z j) hA (fun j _ => hz j) i ()
-theorem Bd.submatrix {m' k' : Type} {A : Matrix m k ℝ} {x : ℝ} (h : Bd A x) (r : m' → m)
-    (s : k' → k) : Bd (A.submatrix r s) x := fun _ _ => h _ _
 theorem posDef_of_minor [Fintype m] [DecidableEq m] [Fintype k] {R : Matrix m k ℝ}
     {B : Matrix k m ℝ} (h : (R * B).det ≠ 0) : (R * Rᵀ).PosDef := by
   refine PosDef.mul_conjTranspose_self R fun x y hxy => ?_

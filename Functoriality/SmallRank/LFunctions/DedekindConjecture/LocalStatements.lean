@@ -225,9 +225,6 @@ structure Hyp (θ : 𝓞 K) (γ : GL (Fin n) F) (S : Finset (Pl F)) : Prop where
 variable {b}
 variable {θ : 𝓞 K} {γ : GL (Fin n) F} {S : Finset (Pl F)} {x : SimpleTraceFormula.GF F n}
 
-def LatticeSpan (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) (x : SimpleTraceFormula.GF F n) : Submodule (𝓞 K) K :=
-  Submodule.span (𝓞 K) (Lam b x)
-
 end DedekindConjecture.goods
 end
 end

@@ -55,8 +55,6 @@ abbrev fst : c.R →ₒ c.square.R := c.square.fst
 
 abbrev out (s : {s : ℚ // 0 < s}) (T : ℚ) (X : SubquotientModule₂ (ℚ × ℚ) c.square.R Λ) : SubquotientModule₂ ℚ c.R Λ := (X.slice c.fst (T * s)).along (· * s.1) (c.flow s).inv
 
-def IsLow (𝓡 : Graded ℚ c.R) (G : Gauge Λ) (w : ℚ) (N : SubquotientModule₂ ℚ c.R Λ) : Prop := ∃ 𝒢 m, (∀ g ∈ 𝒢, g ∈ Set.Icc 0 w) ∧ N.Thick 𝓡 G c.Y 𝒢 m
-
 variable {c} (κ : c.Cell) (s : {s : ℚ // 0 < s}) (φ : c.Direct) {𝓡 𝓡₀ : Graded ℚ c.R} {G : Gauge Λ} {N : SubquotientModule₂ ℚ c.R Λ} {ρ : SubquotientModule₂ ℚ c.R Λ → ℝ≥0∞} {w w' T : ℚ}
 
 abbrev Direct.box (N : SubquotientModule₂ ℚ c.R Λ) : SubquotientModule₂ (ℚ × ℚ) c.square.R Λ := ((c.flow s).turn N).box φ.Φ
@@ -78,27 +76,7 @@ theorem fst_mem {a x} (m : x ∈ (sections c.R).sec a) : c.fst x ∈ c.square.gr
 
 theorem snd_mem {a x} (m : x ∈ (sections c.R).sec a) : c.square.snd x ∈ c.square.graded.sec (0, a) := by simpa [Square.graded] using! (c.Q.mem_sec₁ c.mem m).2
 
-variable (c) in
-def scaled (𝓡 : Graded ℚ c.R) : Graded ℚ c.R := 𝓡.comap (.mulRight s.1⁻¹) (c.flow s).hom.toRingHom
-
-theorem scaled_le (h : 𝓡 ≤ sections c.R) : c.scaled s 𝓡 ≤ sections c.R := fun _ _ m => (c.flow s).mem_rat.1 (h _ m)
-
 variable {s φ}
-
-namespace IsLow
-
-theorem mono (le : 𝓡₀ ≤ 𝓡) (l : w ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡₀ G w' N | ⟨_, _, k, h⟩ => ⟨_, _, fun g m => ⟨(k g m).1, (k g m).2.trans l⟩, h.mono le⟩
-
-theorem twist {e} (p : 0 ≤ e) (l : w + e ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡 G w' (N.twist e)
-  | ⟨_, _, k, h⟩ => ⟨_, _, Finset.forall_mem_image.2 fun g m => ⟨add_nonneg (k g m).1 p, by linarith [(k g m).2]⟩, h.twist e⟩
-
-theorem turn (σ : Symmetry c.Y (2 * frank n - 2)) (le : 𝓡₀ ≤ sections c.R) (sub : σ.image 𝓡₀.all ⊆ 𝓡.all) (l : w * σ.c ≤ w') : c.IsLow 𝓡 G w N → c.IsLow 𝓡₀ G w' (σ.turn N)
-  | ⟨_, _, k, h⟩ => ⟨_, _, Finset.forall_mem_image.2 fun g m => ⟨mul_nonneg (k g m).1 σ.pos.le, (mul_le_mul_of_nonneg_right (k g m).2 σ.pos.le).trans l⟩, σ.thick h le sub⟩
-
-theorem flow (le : 𝓡 ≤ sections c.R) (l : w * s ≤ w') : c.IsLow 𝓡 G w N → c.IsLow (c.scaled s 𝓡) G w' ((c.flow s).turn N) :=
-  turn _ (scaled_le s le) (Set.image_subset_iff.2 fun _ => id) l
-
-end IsLow
 
 theorem flow_act (s g x) : (c.flow s).hom (c.act g x) = c.act g ((c.flow s).hom x) := by
   obtain ⟨x, rfl⟩ := UltraPower.mk_surjective late x

@@ -108,7 +108,6 @@ theorem smul_pi {F : α → L.Sheaf ι} (h : ∀ a, Apart I (F a)) : I • pi F 
 theorem smul_box {J : ι → L.Sheaf Unit} (h : ∀ i, Apart I (J i)) : I • box J = box fun i => I * J i := by
   rw [box_eq_pi, box_eq_pi, smul_reindex, smul_pi h]; rfl
 
-theorem smul_left (I : L.Sheaf Unit) (F : L.Sheaf ι) : I • F.left κ = (I • F).left κ := by rw [← product_top, ← smul_product, product_top]
 theorem smul_right (I : L.Sheaf Unit) (F : L.Sheaf ι) : I • F.right κ = (I • F).right κ := by rw [← top_product, ← product_smul, top_product]
 theorem smul_pow_eq (I J : L.Sheaf Unit) : I • J.pow ι = (I * J).pow ι := by rw [← smul_top, ← mul_smul, smul_top]
 
@@ -154,22 +153,9 @@ theorem prod_anti {t : Finset β} (h : s ⊆ t) : ∏ a ∈ t, I a ≤ ∏ a ∈
   classical
   exact Finset.prod_sdiff (f := I) h ▸ (mul_le_inf ..).trans inf_le_right
 
-private theorem many [DecidableEq β] (h : (s : Set β).Pairwise fun a b => Apart (I a) (I b)) :
-    sat (∏ a ∈ s, I a) = s.inf (fun a => sat (I a)) ∧ rk (sat (∏ a ∈ s, I a)) = ∏ a ∈ s, rk (sat (I a)) ∧
-      height (∏ a ∈ s, I a) = ∑ a ∈ s, (∏ b ∈ s.erase a, rk (sat (I b))) * height (I a) := by
-  induction s using Finset.induction with
-  | empty => simp [one_def]
-  | insert a s n ih =>
-    obtain ⟨e, r, d⟩ := ih (h.mono (by simp))
-    have k : Apart (I a) (∏ a ∈ s, I a) := .prod_right fun b m => h (by simp) (by simp [m]) (by grind)
-    rw [Finset.prod_insert n, rk_mul k, sat_mul k, height_mul k, r, e, d, Finset.sum_insert n, Finset.erase_insert n, Finset.mul_sum]
-    refine ⟨by simp, by simp [n], congrArg _ (Finset.sum_congr rfl fun b m => ?_)⟩
-    rw [Finset.erase_insert_of_ne (by grind), Finset.prod_insert (by simp [n]), mul_assoc]
-
 variable (h : (s : Set β).Pairwise fun a b => Apart (I a) (I b))
 include h
 
-theorem rk_finsetProd : rk (sat (∏ a ∈ s, I a)) = ∏ a ∈ s, rk (sat (I a)) := by classical exact (many h).2.1
 end
 
 theorem ideal_add (h : 0 ≤ V) (h' : 0 ≤ V') : ideal (V + V') = ideal V * ideal V' := by

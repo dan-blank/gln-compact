@@ -33,11 +33,8 @@ theorem chowFormSupportDimLeOne₂ : ChowFormSupportDimLeOne p := SplitForms.cho
 theorem generation_holds : GenericPointStatement₅ p := SplitForms.generationStatement_holds (p := p)
 theorem boundedFamilyUltralimitExists₂ : BoundedFamilyUltralimitExists p := LimitsOfForms.cpt_main (p := p)
 theorem limitSetNonemptyStable : LimitProperties p := LimitsOfForms.lim_main (p := p)
-theorem chowFormGaussHyperplaneBound₂ : ChowFormGaussHyperplaneBound p := GaussHyperplaneBound.gaussHyperplaneBound_of_hyperplanePoints (p := p) (chowFormHyperplanePoints₂ p)
 theorem pencilGaussBound_of_chowFormExists (h : ChowFormExists p) : PencilGaussBound p := GaussHyperplaneBound.pencilGaussBound_of_chowFormHyperplanePoints (p := p) h (chowFormSupportEq₂ p) (chowFormHyperplanePoints₂ p)
 theorem genusZeroCuspWeightNorm₂ : GenusZeroCuspWeightNorm p := WeightsAtCusps.genusZeroCuspWeightNorm_holds (p := p)
-theorem markedExtensionSplits_of_ne_two (hp : p ≠ 2) : MarkedExtensionSplits₂ p := SplitExtensions.splits_main hp
-theorem genusZeroTwistNormalizesCusp_of_ne_two (hp : p ≠ 2) : GenusZeroTwistNormalizesCusp p := SplitExtensions.twist_main hp
 theorem tateAlgebraReduction : ReductionStatement p := TowerReduction₂.red_main p (w71_Ex p)
 theorem cusp_properties_hold : Cus_Cut p := CP.openSubgroup_cusps_statement p
 theorem placeValuesAndClasses : BasicStatement p := CP.bas_main p

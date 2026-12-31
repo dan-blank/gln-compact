@@ -75,10 +75,8 @@ variable {l : ℕ} [Fact l.Prime]
 def Coc {A : Type} [CommRing A] (D : Subgroup G) (a c : G → A) : Prop := ∀ g ∈ D, ∀ h ∈ D, c (g * h) = c g + a g * c h
 def IsOpenSubgroupInvariant {A : Type} (D : Subgroup G) (c : G → A) : Prop :=
   ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ D, ∀ h ∈ D ⊓ Gal N, c (g * h) = c g
-def IsLocallyConstantCyclotomicCocycle (k : Subfield (kl l)) (D : Subgroup G) (c : G → kl l) : Prop := Coc D (ek l) c ∧ IsOpenSubgroupInvariant D c ∧ ∀ g ∈ D, c g ∈ k
 def CupProductIsCoboundary (D : Subgroup G) (η c : G → kl l) : Prop := ∃ c₁ : G → kl l, IsOpenSubgroupInvariant D c₁ ∧
   ∀ g ∈ D, ∀ h ∈ D, c₁ (g * h) = c₁ g + ek l g * c₁ h + ek l g * η g * c h
-def IsAdditiveCharacterModL (D : Subgroup G) (η : G → ZMod l) : Prop := (∀ g ∈ D, ∀ h ∈ D, η (g * h) = η g + η h) ∧ IsOpenSubgroupInvariant D η
 end TotallyRealModularity.Q
 end
 end

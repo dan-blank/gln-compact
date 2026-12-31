@@ -121,14 +121,6 @@ theorem tt_comm (hg : g ∈ leviSp v lam) : tt v lam * g = g * tt v lam := by
   by_cases e : wtL lam a = wtL lam b
   · simp [e]
   · simp [mem_leviSp.1 hg a b e]
-theorem lev_of_comm (h : tt v lam * g = g * tt v lam) : g ∈ leviSp v lam := mem_leviSp.2 fun a b e => by
-  have := tt_conj lam g a b
-  rw [h, mul_inv_cancel_right] at this
-  by_contra c
-  have d := congrArg norm this
-  rw [norm_mul, norm_unif_zpow, eq_comm, mul_eq_right₀ (norm_ne_zero_iff.2 c),
-    ← zpow_zero (qv v)] at d
-  have := LA.q_inj d; omega
 theorem ev_conj_K (hg : g ∈ localUnipotentRadicalSp v lam) : ∃ k : ℕ, ∀ j : ℕ, k ≤ j →
     tt v ((j : ℤ) • lam) * g * (tt v ((j : ℤ) • lam))⁻¹ ∈ Kv n v := by
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt (matrixEntrySupNorm g.val) (one_lt_residueCard₇ v)
@@ -275,36 +267,8 @@ theorem leviBlock_eq_one_of_mem_radical (hl : 𝔣.Reg l) (hu : g ∈ localUnipo
     simp [eB, one_apply, Subtype.ext_iff]
 theorem bl_tt_eq_tB (μ) : bl 𝔣 (tt v μ) = tB 𝔣 μ := leviBlock_eq_of_submatrix_eq fun i => by
   rw [torusElement_val_eq_diagonal_unif_zpow, submatrix_diagonal _ (eB 𝔣 i) fun a b h => Subtype.ext (Sum.inl_injective h)]; rfl
-theorem mS_mem_leviSp_of_blockDiagonal {p : GL (Fin n) (Fv F v)} (h : ∀ i j, 𝔣.β.blk i ≠ 𝔣.β.blk j → p.val i j = 0) (l) :
-    mS p ∈ leviSp v (𝔣.up l) := by
-  refine lev_of_comm ?_
-  rw [tt, ← siegelLevi_mul, ← siegelLevi_mul]; congr 1
-  refine Units.ext (Matrix.ext fun a b => ?_)
-  simp only [Units.val_mul, tμ, diagonalGL_val, mul_diagonal, diagonal_mul]
-  by_cases e : 𝔣.β.blk a = 𝔣.β.blk b
-  · simp [Fam.up, e, mul_comm]
-  · simp [h a b e]
 theorem levi_off (b : LL 𝔣) (i j) (h : 𝔣.β.blk i ≠ 𝔣.β.blk j) : (𝔣.β.levi b).val i j = 0 := by
   simp [Blocks.levi_val, Blocks.leviMatrix, h.symm]
-theorem lev_eq (hl : 𝔣.Reg l) (hg : g ∈ leviSp v (𝔣.up l)) : g = mS (𝔣.β.levi (bl 𝔣 g)) := by
-  have z := mem_leviSp.1 hg
-  have o : ∀ a b, 𝔣.up l a ≠ -𝔣.up l b := fun a b e => (hl (𝔣.β.blk a) (𝔣.β.blk b)).1 (by
-    simp only [Fam.up] at e; omega)
-  obtain ⟨a, b, e⟩ := exists_eq_siegelLevi_mul_siegelUnipotent (g := g) (Matrix.ext fun x y => z (.inr x) (.inl y) (o y x).symm)
-  have hb : b = 0 := by
-    have : a.val * b.1 = 0 := Matrix.ext fun x y => by
-      have := z (.inl x) (.inr y) (o x y)
-      rw [e, siegelLevi_mul_siegelUnipotent_val] at this; exact this
-    exact Subtype.ext ((Units.mul_right_eq_zero a).1 this)
-  rw [hb, siegelUnipotent_zero₂, mul_one] at e
-  have off : ∀ i j, 𝔣.β.blk i ≠ 𝔣.β.blk j → a.val i j = 0 := fun i j h => by
-    simpa [e, siegelLevi_val] using z (.inl i) (.inl j) ((hl _ _).2 h)
-  obtain ⟨b', hb'⟩ := Blocks.exists_hasLeviComponent (β := 𝔣.β) (p := a) fun x y h => off x y h.ne'
-  rw [e, bl_mS_eq_of_inQ hb']; congr 1
-  refine Units.ext (Matrix.ext fun x y => ?_)
-  by_cases c : 𝔣.β.blk x = 𝔣.β.blk y
-  · exact (hb'.2 _ ⟨x, c⟩ ⟨y, rfl⟩).trans ((𝔣.β.hasLeviComponent_levi b').2 _ ⟨x, c⟩ ⟨y, rfl⟩).symm
-  · rw [off x y c, levi_off _ _ _ c]
 theorem tendsto_bl_nhdsWithin_one (hl : 𝔣.Reg l) : Tendsto (bl 𝔣) (𝓝[parabolicSp v (𝔣.up l)] 1) (𝓝 1) := by
   refine tendsto_pi_nhds.2 fun i => ((Kvc_basis.inf_principal _).tendsto_iff principalCongruenceSubgroupGL_basis).2 fun m _ =>
     ⟨m + 1, trivial, fun g hg => principalCongruenceSubgroupGL_anti (Nat.le_succ m) ((mem_principalCongruenceSubgroupGL_pos m.succ_pos).2 fun x y => ?_)⟩

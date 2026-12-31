@@ -14,7 +14,9 @@ public import AbcConjecture.Foundations.WittJets.LiouvillePoints.Frame
 public import AbcConjecture.Foundations.WittJets.LiouvillePoints.ExactSystems
 public import AbcConjecture.Foundations.Heights.Transfer.FiberBounds
 import AbcConjecture.Foundations.Heights.NodeIncrement.Limit
-public import AbcConjecture.Foundations.Heights.Transfer.CharacteristicTwoBound
+public import AbcConjecture.Foundations.Heights.Transfer.HarderNarasimhanProperties
+public import AbcConjecture.Foundations.Heights.Transfer.HarderNarasimhanInequalities
+public import AbcConjecture.Foundations.Places
 import AbcConjecture.Foundations.Heights.CarryModel.FanoInequality
 public import AbcConjecture.Foundations.Heights.LimitSpace.FlatCones
 public import AbcConjecture.Foundations.Heights.LimitSpace.Defs

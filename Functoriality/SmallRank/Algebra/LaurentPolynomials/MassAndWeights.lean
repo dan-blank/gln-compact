@@ -114,18 +114,6 @@ variable {n : ℕ}
 theorem evalTorus_monomial (t : T n) (w : W n) : ev t (laurentMonomial₃ w) = UnitAddTorus.mFourier w t := by
   simp [ev, laurentMonomial₃, AddMonoidAlgebra.lift_single]
 
-theorem norm_evalTorus_monomial (t : T n) (w : W n) : ‖ev t (laurentMonomial₃ w)‖ = 1 := by
-  simp only [evalTorus_monomial, UnitAddTorus.mFourier, fourier_apply, ContinuousMap.coe_mk, norm_prod,
-    Circle.norm_coe, Finset.prod_const_one]
-
-theorem continuous_ev (f : IntLaurentPolynomialRing n) : Continuous fun t : T n => ev t f := by
-  induction f using IntLaurentPolynomialRing.ind with
-  | h0 => simpa using continuous_const
-  | hadd f g hf hg => simp only [map_add]; exact hf.add hg
-  | hm w c =>
-    simp only [map_zsmul, evalTorus_monomial]
-    exact (UnitAddTorus.mFourier w).continuous.const_smul c
-
 end SchurFunctorLifts
 end
 end

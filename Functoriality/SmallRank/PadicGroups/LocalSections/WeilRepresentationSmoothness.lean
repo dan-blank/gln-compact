@@ -14,9 +14,6 @@ theorem det_ne (a : GL (Fin n) (Fv F v)) : a.val.det ≠ 0 := a.det_ne_zero
 theorem norm_det_pos₂ (a : GL (Fin n) (Fv F v)) : 0 < ‖a.val.det‖ := norm_pos_iff.2 (det_ne a)
 theorem ofReal_norm_det_ne_zero (a : GL (Fin n) (Fv F v)) : ((‖a.val.det‖ : ℝ) : ℂ) ≠ 0 := by
   exact_mod_cast (norm_det_pos₂ a).ne'
-theorem half_cast (a : GL (Fin n) (Fv F v)) :
-    ((‖a.val.det‖ ^ (1 / 2 : ℝ) : ℝ) : ℂ) = ((‖a.val.det‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) := by
-  rw [Complex.ofReal_cpow (norm_nonneg _)]; norm_num
 open Classical in
 def closedBallIndicator (c : Fin n → Fv F v) (r : ℝ) (hr : 0 < r) : SchwartzBruhatSpace n v :=
   ⟨fun x => if ‖x - c‖ ≤ r then 1 else 0, by
@@ -49,10 +46,6 @@ theorem eq_of_ω {x y : M.G} (h : M.pr x = M.pr y) {Φ : SchwartzBruhatSpace n v
     exact absurd (by
       have : (2 : ℂ) • M.ω y Φ = 0 := by rw [two_smul]; nth_rewrite 1 [← e]; simp
       simpa using this) h0
-theorem weilRepresentation_levi_unipotent_apply (a b) (Φ : SchwartzBruhatSpace n v) (x) : (M.ω (M.mt a * M.nt b) Φ).1 x =
-    (M.γψ a.val.det)⁻¹ * ((‖a.val.det‖ : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-      ((ψ (((x ᵥ* a.val) ᵥ* b.1) ⬝ᵥ (x ᵥ* a.val) / 2) : ℂ) * Φ.1 (x ᵥ* a.val)) := by
-  rw [ω_mul, M.ω_m, M.ω_n, half_cast]
 theorem exists_lev {U : Set M.K'} (hU : IsOpen U) (h1 : 1 ∈ U) :
     ∃ m, ∀ k ∈ Kvc n v m, ∃ h : k ∈ M.K', (⟨k, h⟩ : M.K') ∈ U := by
   obtain ⟨m, hm⟩ := exists_Kvc ((M.K'_open.isOpenMap_subtype_val U hU).mem_nhds ⟨1, h1, rfl⟩)

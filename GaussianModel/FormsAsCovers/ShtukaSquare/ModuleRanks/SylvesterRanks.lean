@@ -21,9 +21,6 @@ include r
 theorem mono (l : 𝓡 ≤ 𝓡') : IsRank 𝓡' ρ :=
   ⟨fun h => r.onto (h.mono l), fun h => r.iso (h.mono l), fun h k => r.ext (h.mono l) (k.mono l), fun h k => r.sum (h.mono l) (k.mono l)⟩
 
-theorem const_mul (c : ℝ≥0∞) : IsRank 𝓡 (c * ρ ·) :=
-  ⟨fun a b => by grw [r.onto a b], fun a b i => by grw [r.iso a b i], fun a b l => by grw [← mul_add, ← r.ext a b l], fun a b => by grw [← mul_add, r.sum a b]⟩
-
 theorem pull {p Φ} (k : 𝓡.Maps 𝓢 p Φ) : IsRank 𝓢 fun N : SubquotientModule₂ 𝔼 R' Λ => ρ (N.pull p Φ) where
   onto h o := r.onto (h.pull k) (h.onto_pull k o)
   iso h o i := r.iso (h.pull k) (h.onto_pull k o) (h.into_pull k i)

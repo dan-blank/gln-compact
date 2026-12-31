@@ -42,9 +42,6 @@ theorem mM_mem_symplectic (a : GL (Fin n) R) : siegelLeviBlockMatrix a ∈ Sp n 
 theorem nM_mem_symplectic_of_isSymm {b : Matrix (Fin n) (Fin n) R} (hb : b.IsSymm) : siegelUnipotentMatrix b ∈ Sp n R := by
   rw [SymplecticGroup.mem_iff, siegelUnipotentMatrix, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_multiply]
   simp [hb.eq]
-theorem mT_mem_symplectic {T : ℕ} (hT : (T : R) ≠ 0) : scalarLeviMatrix n R T ∈ Sp n R := by
-  rw [SymplecticGroup.mem_iff, scalarLeviMatrix, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_multiply]
-  simp [smul_smul, hT]
 theorem siegelLeviMatrix_mul (a b : GL (Fin n) R) : siegelLeviBlockMatrix (a * b) = siegelLeviBlockMatrix a * siegelLeviBlockMatrix b := by
   simp [siegelLeviBlockMatrix, fromBlocks_multiply, transpose_mul]
 theorem siegelLeviMatrix_one : siegelLeviBlockMatrix (1 : GL (Fin n) R) = 1 := by simp [siegelLeviBlockMatrix]

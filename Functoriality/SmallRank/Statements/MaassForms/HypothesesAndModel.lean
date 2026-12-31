@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.Statements.MaassForms.Classical
-import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.Conclusions
+import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.GaloisHypotheses
 import Functoriality.SmallRank.Statements.AutomorphyLifting.GlobalHypotheses
 import Functoriality.SmallRank.Assembly.GaloisComparison.SteinbergCondition
 import Functoriality.SmallRank.Assembly.GaloisComparison.CentreMap

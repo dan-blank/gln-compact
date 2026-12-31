@@ -21,7 +21,8 @@ import Functoriality.SmallRank.Lattices.LatticeTheorem.LevelInduction
 import Functoriality.SmallRank.RepresentationTheory.WeylIntegration.Alternants
 import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.SeparatingDirection
 import Functoriality.SmallRank.Lattices.LatticeTheorem.ClassSums
-import Functoriality.SmallRank.RepresentationTheory.BasedRings.GaloisData
+import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.MaximumPrinciple
+import Functoriality.SmallRank.RepresentationTheory.BasedRings.GaloisEmbeddings
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.DifferenceOperators
 namespace CyclicBaseChange
 theorem levelStep : LevelStep := (gl3 sym2GL3).1

@@ -41,10 +41,6 @@ structure Bounded (a : ℝ) : Prop where
   additive (R : Type) [Ring R] [Algebra ℚ R] [BigLength R] {E F K : 𝔸.Mod R} : IsExt E F K → T.Dom E → T.Dom K → T.t R F = T.t R E + T.t R K
   le (R : Type) [Ring R] [Algebra ℚ R] [BigLength R] {E : 𝔸.Mod R} : T.Dom E → |T.t R E| ≤ a * ‖E‖
 
-def Agrees (η : ℝ) : Prop := ∀ ⦃P : Type 1⦄ ⦃I : Type⦄ [Category.{0} P] [Preadditive P] [HasFiniteBiproducts P] ⦃l : Filter I⦄ ⦃V W : I → View P⦄,
-  Alike l V W → ∀ ⦃b⦄ ⦃M : GrMod 𝒜 P⦄ (m : ∀ i, T.Deep b (M.map (V i).F)) (m' : ∀ i, T'.Deep b (M.map (W i).F)), ∀ ε > 0, ∀ᶠ i in l,
-    |(V i).c * T.t _ (complex 𝔸 e (m i).good) - (W i).c * T'.t _ (complex 𝔸 e (m' i).good)| ≤ η * ((W i).c * ‖complex 𝔸 e (m' i).good‖) + ε
-
 variable (σ : ∀ C, Stability (𝔸.Mod (e C).R))
 
 def rank {P : Type 1} [Category.{0} P] [Preadditive P] (V : View P) {b} {M N : GrMod 𝒜 P} (f : M ⟶ N) (m : T.Deep b (M.map V.F))
