@@ -1,5 +1,4 @@
 import ZilberPink.SiegelEffective.ThetaEquations.Statement
-import ZilberPink.Siegel.Assembly
 import ZilberPink.Siegel.AuxiliaryFunction.Basic
 
 set_option autoImplicit false

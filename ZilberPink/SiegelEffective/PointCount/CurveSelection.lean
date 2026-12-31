@@ -11,6 +11,4 @@ open ZilberPinkModular.B
 theorem wd_holds : WeierstrassDivisionConvergent := BAsm.weierstrass_division_of WeightedPowerSeries.B1a_holds WeightedPowerSeries.B1b_holds WeightedPowerSeries.B1c_holds
   WeightedPowerSeries.B2a_holds WeightedPowerSeries.B2'_holds WeightedPowerSeries.convergentSeriesIdentity_holds PowerSeriesDivision.weierstrass_division_series
 
-theorem curveSelection_holds : AnalyticCurveSelection₂ := curve_selection_of wd_holds
-
 end SiegelEffective.C

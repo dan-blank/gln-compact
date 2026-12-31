@@ -35,11 +35,6 @@ private lemma analyticOnNhd_coordinate [Fintype d] {D : Set (d → ℂ)} (i : d)
     AnalyticOnNhd ℂ (fun w : d → ℂ => w i) D :=
   fun _ _ => (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : d => ℂ) i).analyticAt _
 
-private lemma nash_mvPolynomial_eval (n0 : N0) {κ : Type} {D : Set (d → ℂ)}
-    {φ : (d → ℂ) → κ → ℂ} (h : ∀ k, Nash D fun w => φ w k) (R : MvPolynomial κ ℂ) :
-    Nash D fun w => MvPolynomial.eval (φ w) R :=
-  (n0 (d → ℂ) d D id).1 κ φ R h
-
 private lemma nash_coordinate (n0 : N0) (D : Set (d → ℂ)) (i : d) : Nash D fun w => w i := by
   show AlgOn D id fun w => w i
   simpa using (n0 (d → ℂ) d D id).2.1 (MvPolynomial.X i)

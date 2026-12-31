@@ -21,8 +21,6 @@ def Mono (M : ℕ) (B : Set (Pt g)) (𝔩 : Lie g) : Prop :=
 def FixedPartAt (g M : ℕ) : Prop := ∀ W : Set (Pt g), Subvariety (thForms M) W →
   ∃ (B : Set (Pt g)) (h : Pt g → ℂ) (𝔩 : Lie g), B ⊆ W ∧ h ∈ thForms M ∧ (∃ τ ∈ W, h τ ≠ 0) ∧
     (∀ τ ∈ W, h τ ≠ 0 → τ ∈ orb (stab g M) B) ∧ Irr B ∧ (∀ τ ∈ B, Tight 𝔩 τ ∧ B ⊆ ws 𝔩 τ) ∧ Mono M B 𝔩
-theorem ALG_eq_forall_weaklySpecialAlgebraicAt : WeaklySpecialAlgebraic = ∀ g, Lev (WeaklySpecialAlgebraicAt g) := rfl
-theorem FP_eq : FixedPartForBranch = ∀ g, Lev (FixedPartAt g) := rfl
 def MultiplesGoodLevels (g M : ℕ) : Prop := 0 < M ∧ ∀ M', 0 < M' → M ∣ M' → ∃ 𝒯, Lvl g M' 𝒯
 def MarkedCongruent (σ : ℂ ≃+* ℂ) (u : ℕ → Mat g ℤ) (N : ℕ) (τ τ' : Pt g) : Prop :=
   ∃ u₁, Mark σ τ τ' u₁ ∧ Cong N (u₁ N) (u N)
@@ -37,9 +35,6 @@ def ThetaCharacteristicShift : Prop := ∀ g, (∀ (τ : Pt g) (y : SymplecticIn
 def MOD : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → F.Model (siegel g) (thetaNull₂ M) 𝒯
 def WeaklySpecialAlgebraicity : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → WeaklySpecialAlgebraicAt g M ∧ ∀ (𝔩 : Lie g) τ, Nor 𝔩 τ → ∀ f ∈ thForms M, ∀ f' ∈ thForms M,
   (∀ x ∈ ws 𝔩 τ, f x * f' x = 0) → (∀ x ∈ ws 𝔩 τ, f x = 0) ∨ ∀ x ∈ ws 𝔩 τ, f' x = 0
-theorem alg_of_goodLevel_of_weaklySpecialAlgebraicity (h : GoodLevelExists) (h' : WeaklySpecialAlgebraicity) : WeaklySpecialAlgebraic := fun g =>
-  let ⟨M₀, h₀, h₁⟩ := h g
-  ⟨M₀, h₀, fun M a b => let ⟨𝒯, h₂⟩ := h₁ M a b; (h' g M 𝒯 h₂).1⟩
 def C0 : Prop := ∀ g σ (τ τ' : Pt g) u, Mark σ τ τ' u →
   (∃ u', Mark σ.symm τ' τ u' ∧ ∀ N, 0 < N → Cong N (u' N * u N) 1 ∧ Cong N (u N * u' N) 1 ∧
     ∀ x x', MarkedCongruent σ u N x x' ↔ MarkedCongruent σ.symm u' N x' x) ∧

@@ -24,9 +24,6 @@ def Forms (g M : ℕ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=
     ∀ δ D e K, 0 < e → IsFiniteOverPurelyTranscendental D K → CutBy K M δ V → ∀ ω ω' : ℝ, ω = C δ e * (D : ℝ) ^ (1 / (e : ℝ)) → ω' = (C δ 1 * D : ℝ) ^ κ →
       AndreOort Γ K M ω ω' V ∧ PinkConjectureForm Γ K M ω V ∧ CurveForm Γ K M ω ω' V
 
-def Uniform : Prop := ∀ g, Lev fun M => ∃ C κ, Forms g M C κ
-def Effective : Prop := ∀ g M, 0 < M → lev g ∣ M → Forms g M (SiegelTowerBound g M) (kap M)
-
 def Galois : Prop := ∀ g M, 0 < M → lev g ∣ M → ∀ Γ : Subgroup (Sp g), (∀ γ : Sp g, Cong M γ.1 1 → γ ∈ Γ) →
   ∀ d : ℕ, ∀ τ ∈ siegel g, DegLe ⊥ M d τ →
     ∃ S, IsLeast {S | Special Γ S ∧ τ ∈ S} S ∧ HasComplexityLE Γ ((kap M * d : ℝ) ^ kap M) S

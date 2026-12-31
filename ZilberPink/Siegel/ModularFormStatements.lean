@@ -13,16 +13,6 @@ def ASat (g M : ℕ) : Prop := ∀ (τ : ℂ → Pt g) (c₀ : LevelCharacterist
   (∀ t ∈ Metric.ball (0 : ℂ) 1, thetaNull₂ M (τ t) c₀ ≠ 0) → ∃ 𝔩 : Lie g, Nor 𝔩 (τ 0) ∧
     (∀ t ∈ Metric.ball (0 : ℂ) 1, τ t ∈ ws 𝔩 (τ 0)) ∧
     ∀ a b, RkLe a (ent τ) → RkLe b (fun t => ratio M c₀ (τ t)) → md 𝔩 (τ 0) + 1 ≤ a + b
-def PointCountAtLevel (g M : ℕ) (c : ℝ) : Prop := ∀ (V : Set (Pt g)) (ε : ℝ), Closed (thForms M) V → 0 < ε →
-  ∃ C : ℝ, ∀ (T : ℝ) (S : Finset (Pt g)) (v : Pt g → MatrixTensorSquare₂ g ℤ), 1 ≤ T →
-    (∀ p ∈ S, p ∈ V ∧ Reduced c p ∧ Keeps ((v p).map (Int.cast : ℤ → ℂ)) p ∧ ∀ a b, |(v p a b : ℝ)| ≤ T) →
-    C * T ^ ε < S.card → ∃ p ∈ S, ∃ p' ∈ S, ∃ (τ : ℂ → Pt g) (w : ℂ → MatrixTensorSquare₂ g ℂ),
-      Arc τ ∧ Hol (ent w) ∧ τ 0 = p ∧ w 0 = (v p').map (Int.cast : ℤ → ℂ) ∧ RkLe 1 (ent w) ∧
-        ∀ t ∈ Metric.ball (0 : ℂ) 1, τ t ∈ V ∧ Keeps (w t) (τ t)
-def PointCountLevelAfterConstant : Prop := ∀ g (c : ℝ), 0 < c → Lev fun M => PointCountAtLevel g M c
-theorem pointCountLevelAfterConstant_of (h : ThetaPointCount) : PointCountLevelAfterConstant := fun g c hc =>
-  let ⟨M₀, h₀, h₁⟩ := h g
-  ⟨M₀, h₀, fun M a b V ε hV hε => h₁ M a b V c ε hV hc hε⟩
 def spA (M : ℕ) (p : Pt g) : Set (Pt g) := orb (stab g M) (domain (mt p))
 def SpecialOrbitOfComplexity (M : ℕ) (S : Set (Pt g)) (N : ℕ) : Prop :=
   ∃ (𝔥 : Lie g) (τ : Pt g), Adm 𝔥 τ ∧ Den (𝔥 : Set (Mat g ℚ)) N ∧ S = orb (stab g M) (domain 𝔥)
@@ -68,10 +58,6 @@ def T2 : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ASat g M → ∀ (V : Set (Pt g)
   (∀ t ∈ Metric.ball (0 : ℂ) 1, τ t ∈ V ∧ Keeps (w t) (τ t)) → F.Jump (siegel g) (thetaNull₂ M) (spA M) V (τ 0)
 def T3 : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ∀ (γ : Sp g) (V : Set (Pt g)) p, V ⊆ siegel g → p ∈ siegel g →
   F.Jump (siegel g) (thetaNull₂ M) (spA M) (act γ.1 '' V) (act γ.1 p) → F.Jump (siegel g) (thetaNull₂ M) (spA M) V p
-def T4 : Prop := ∀ g M 𝒯 (c : ℝ), Lvl g M 𝒯 → ASat g M → 0 < c →
-  (∀ τ ∈ siegel g, ∃ γ : Sp g, Reduced c (act γ.1 τ)) → PointCountAtLevel g M c →
-  F.Orbit (siegel g) (thetaNull₂ M) (spA M) (SpecialOrbitOfComplexity M)
-
 def ThetaUpperBound : Prop := ∀ g (y : SymplecticIndex g → ℚ) (c : ℝ), 0 < c → ∃ C : ℝ, ∀ τ ∈ siegel g,
   (τ.map im - c • (1 : Matrix (Fin g) (Fin g) ℝ)).PosSemidef → ‖th τ y‖ ≤ C
 def FormPowerStabiliserInvariant : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ∃ e : ℕ, 0 < e ∧
@@ -84,30 +70,4 @@ def ModularFormNorm : Prop := ∀ g (Γ Γ' : Subgroup (Sp g)) k h, Γ'.FiniteIn
   ∃ f ∈ forms Γ, ∀ τ ∈ siegel g, f τ = 0 ↔ ∃ γ ∈ Γ, h (act γ.1 τ) = 0
 def ClosedSetFormsComparison : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ∀ Γ : Subgroup (Sp g), Over Γ M →
   ∀ W, Closed (forms Γ) W ↔ Closed (thForms M) W ∧ orb Γ W = W
-def ModularFormModelSound : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ∀ Γ : Subgroup (Sp g), Over Γ M →
-  F.Sound0 (siegel g) (thForms M) (Special (stab g M)) → OptFinite (thForms M) (stab g M) →
-    Sound (forms Γ) Γ ∧ OptFinite (forms Γ) Γ ∧ AtypFinite (forms Γ) Γ
-
-theorem Lev.and {P Q : ℕ → Prop} (h : Lev P) (h' : Lev Q) : Lev fun M => P M ∧ Q M :=
-  let ⟨a, ha, h₁⟩ := h
-  let ⟨b, hb, h₂⟩ := h'
-  ⟨a * b, Nat.mul_pos ha hb, fun M hM hd =>
-    ⟨h₁ M hM ((Dvd.intro b rfl).trans hd), h₂ M hM ((Dvd.intro_left a rfl).trans hd)⟩⟩
-
-theorem top_of (hR : SiegelReductionExists) (hL : GoodLevelExists) (hG : GaloisMarkingExists) (hA : AxSchanuelOnArc) (hC : PointCountLevelAfterConstant) (hX : SiegelComplexityBound) (mod : MOD) (t0s : T0s)
-    (ts : CMPointsDenseAlgebraic) (t4 : T4) (p3 : F.P3) (top0 : F.FormalFinitenessTheorem) (st4 : ModularFormModelSound) : ZilberPink := by
-  intro g Γ ⟨N, hN, hΓ⟩
-  obtain ⟨c, hc, hred⟩ := hR g
-  obtain ⟨M₀, h₀, h⟩ := ((((hL g).and (hG g)).and (hA g)).and (hC g c hc)).and (hX g)
-  obtain ⟨⟨⟨⟨⟨𝒯, l⟩, ga⟩, as⟩, co⟩, cx⟩ := h (M₀ * N) (Nat.mul_pos h₀ hN) (Dvd.intro N rfl)
-  have hs := ts g _ 𝒯 l ga
-  have hm := mod g _ 𝒯 l
-  refine st4 g _ 𝒯 l Γ (fun γ hγ => hΓ γ fun i j => dvd_trans ?_ (hγ i j)) (p3 _ _ _ _ _ _ _ _ _ hm hs).1
-    (top0 _ _ _ _ _ _ _ _ _ hm hs ?_ (t4 g _ 𝒯 c l as hc hred co))
-  · exact Int.natCast_dvd_natCast.2 (Dvd.intro_left M₀ rfl)
-  · obtain ⟨c', k, hk⟩ := cx
-    refine ⟨c', k, fun d p hp hd => ?_⟩
-    obtain ⟨𝔥, n, h1, h2, h3, h4⟩ := hk d p hp hd
-    exact ⟨n, h4, (((t0s g _ 𝒯 l).2.2 p hp).2.2 n).2 ⟨𝔥, h1, h2, h3⟩⟩
-
 end SiegelZilberPink

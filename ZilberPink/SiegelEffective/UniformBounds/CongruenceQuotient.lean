@@ -32,17 +32,6 @@ private theorem act_mul_eq (hL2 : L2) (δ γ : Sp g) {τ : Pt g} (hτ : τ ∈ s
   rw [show (δ * γ).1 = δ.1 * γ.1 from rfl, toQ_mul]
   exact ((hα _ (hsp γ).1).2 τ hτ).2.2 _ (hsp δ).1
 
-private theorem act_neg_eq (hL2 : L2) (γ : Sp g) {τ : Pt g} (hτ : τ ∈ siegel g) :
-    act (-γ.1) τ = act γ.1 τ := by
-  obtain ⟨hq, hsp, h1, hα⟩ := hL2 g
-  have hm : (-1 : Mat g ℚ) ∈ symplecticGroup (Fin g) ℚ :=
-    SymplecticGroup.neg_mem (one_mem _)
-  have e : toQ (-γ.1) = -1 * toQ γ.1 := by
-    rw [neg_one_mul]
-    exact Matrix.map_neg _ Int.cast_neg _
-  rw [hq, hq, e, ((hα _ (hsp γ).1).2 τ hτ).2.2 _ hm]
-  exact (h1 _).2
-
 private theorem orb_orb_stab (hL2 : L2) {M : ℕ} {𝒯 : Finset (Finset (LevelCharacteristic g M))} (hl : Lvl g M 𝒯)
     {Γ : Subgroup (Sp g)} (hΓ : stab g M ≤ Γ) {D : Set (Pt g)} (hD : D ⊆ siegel g) :
     orb Γ (orb (stab g M) D) = orb Γ D := by

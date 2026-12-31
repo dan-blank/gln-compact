@@ -1,7 +1,9 @@
 import Mathlib
 import ZilberPink.ModularTori.Defs
 import ZilberPink.Modular.AxSchanuel.Rank
-import ZilberPink.ModularCurves.GeneralField.DescentMain
+import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
+import ZilberPink.ModularCurves.GaloisOrbits.Statements
+import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -37,14 +39,6 @@ theorem algClosureIn_le_of_subset {S S' : Set F} (h : S' ⊆ clF C S) : clF C S'
   rw [algClosureIn_eq_matroid_closure] at h ha' ⊢
   exact Matroid.closure_subset_closure_of_subset_closure h ha'
 
-theorem mem_algClosureIn_of_pow_mem {S : Set F} {a : F} {r : ℕ} (hr : 0 < r) (h : a ^ r ∈ clF C S) : a ∈ clF C S :=
-  mem_algClosureIn_iff.2 ((mem_algClosureIn_iff.1 h).of_pow hr)
-
-theorem mem_of_mul_eq {K : IntermediateField C F} {f p q : F} (hp : p ∈ K) (hq : q ∈ K) (hq0 : q ≠ 0)
-    (h : f * q = p) : f ∈ K := by
-  rw [eq_div_of_mul_eq hq0 h]
-  exact K.div_mem hp hq
-
 theorem trdeg_le_card_of_mem_closure {ι κ : Type} [Fintype κ] (x : ι → F) (g : κ → F) (h : ∀ i, x i ∈ clF C (Set.range g)) :
     td C x ≤ Fintype.card κ := by
   have h1 : Set.range x ⊆ (AlgebraicIndependent.matroid C F).closure (Set.range g) := by
@@ -68,19 +62,7 @@ theorem card_le_trdeg_of_algebraicIndependent {ι κ : Type} [Fintype ι] [Finty
     ne_top_of_le_ne_top (Set.finite_range x).encard_lt_top.ne (Matroid.eRk_le_encard _ _)
   simpa [td] using ENat.toNat_le_toNat h2 h3
 
-theorem trdeg_pos_of_not_isAlgebraic {ι : Type} [Fintype ι] (x : ι → F) {i : ι} (h : ¬ IsAlgebraic C (x i)) : 0 < td C x := by
-  have := card_le_trdeg_of_algebraicIndependent x (fun _ : Unit => i) ((algebraicIndependent_singleton_iff ()).2 h)
-  rwa [Fintype.card_unit] at this
-
 end Rank
-
-section Ultra
-
-variable {C C' F F' : Type} [Field C] [Field C'] [Field F] [Field F'] [Algebra C F] [Algebra C' F']
-
-def cst (F : Type) [Field F] : F →+* ZilberPinkModular.Z.Star F := (Germ.coeRingHom hyp).comp (Pi.constRingHom ℕ F)
-
-end Ultra
 
 end
 

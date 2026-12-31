@@ -87,26 +87,4 @@ theorem omega_le {u c t : ℕ} (h : u ^ 2 ≤ t) (hc : 0 < c) : u ^ 16 * c ^ 5 �
     _ ≤ t ^ 8 * c ^ 8 := Nat.mul_le_mul (by gcongr) (Nat.pow_le_pow_right hc (by norm_num))
     _ = _ := by ring
 
-theorem cplx_le {b D z d u c N : ℕ} (hb : 0 < b) (hD : 0 < D) (hc : 0 < c) (h1 : b ≤ u) (h2 : 2 * z ≤ u)
-    (hd : d ≤ u ^ 5 * c ^ 2 * D) (hN : N ≤ b * (D * z * d) ^ b) : b * N ^ 2 ≤ (u ^ 16 * c ^ 5 * D) ^ (8 * b) := by
-  have hu : 0 < u := by omega
-  have h3 : b ≤ u ^ 16 * c ^ 5 * D := by
-    rw [mul_assoc]
-    exact (h1.trans (Nat.le_self_pow (by norm_num) u)).trans (Nat.le_mul_of_pos_right _ (by positivity))
-  have h4 : D * z * d ≤ (u ^ 16 * c ^ 5 * D) ^ 2 :=
-    calc _ ≤ D * u * (u ^ 5 * c ^ 2 * D) := by gcongr; omega
-      _ ≤ D * u * (u ^ 5 * c ^ 2 * D) * (u ^ 26 * c ^ 8) := Nat.le_mul_of_pos_right _ (by positivity)
-      _ = _ := by ring
-  generalize u ^ 16 * c ^ 5 * D = x at h3 h4
-  calc _ ≤ x * (x * (x ^ 2) ^ b) ^ 2 := by
-        gcongr
-        exact hN.trans (by gcongr)
-    _ = x ^ (4 * b + 3) := by ring
-    _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
-
-theorem le_rpow {x e D U : ℕ} (he : 0 < e) (h : x ^ e ≤ U ^ e * D) : (x : ℝ) ≤ U * (D : ℝ) ^ (1 / (e : ℝ)) := by
-  refine le_of_pow_le_pow_left₀ he.ne' (by positivity) ?_
-  rw [mul_pow, one_div, Real.rpow_inv_natCast_pow (by positivity) he.ne']
-  exact_mod_cast h
-
 end SiegelEffective.OptimalSubvarietyConstants

@@ -119,12 +119,6 @@ theorem omL_bar_mul_toC_cx {τ : Pt g} (h : τ ∈ siegel g) : omL (bar τ) * to
     rw [Matrix.mul_sub, e1, e2, sub_zero, smul_comm]
   exact smul_right_injective _ (by simp) key
 
-theorem omL_mul_toC_cx {τ : Pt g} (h : τ ∈ siegel g) : omL τ * toC (cx τ) = (-I) • omL τ := by
-  have e := congrArg (Matrix.map · (starRingEnd ℂ)) (omL_bar_mul_toC_cx h)
-  simp only [Matrix.map_mul, map_conj_toC, map_conj_smul, map_conj_omL, bar_bar,
-    Complex.conj_I] at e
-  exact e
-
 theorem eq_of_toC_mul_omR_eq {τ : Pt g} (h : τ ∈ siegel g) {A B : Mat g ℝ}
     (hAB : toC A * omR τ = toC B * omR τ) : A = B := by
   have hc : toC A * omR (bar τ) = toC B * omR (bar τ) := by

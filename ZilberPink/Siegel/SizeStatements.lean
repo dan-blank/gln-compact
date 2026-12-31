@@ -33,7 +33,6 @@ def S5 : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ] (c : ℝ), 0 < c 
     (∀ A ∈ 𝒜, ((intMatrixToReal A)ᵀ * Q * intMatrixToReal A * Q⁻¹).trace ≤ ν) →
     ∀ A ∈ 𝒜, Q⁻¹ * (intMatrixToReal A)ᵀ * Q ∈ Submodule.span ℝ (intMatrixToReal '' 𝒜) → ∀ i j, |(A i j : ℝ)| ≤ C * ν
 def LemS_of : Prop := L1 → L3 → L5 → S1 → S3 → S4 → S5 → ReducedIntegralTensorBound
-def S6 : Prop := ∀ g (c : ℝ), 0 < c → {γ : Sp g | ∃ τ, Reduced c τ ∧ Reduced c (act γ.1 τ)}.Finite
 def S7 : Prop := ∀ g, (∀ B : Matrix (Fin g) (Fin g) ℤ, B.IsSymm → ∃ γ : Sp g, ∀ τ,
     act γ.1 τ = τ + B.map (Int.cast : ℤ → ℂ) ∧ den γ.1 τ = 1) ∧
   (∀ (c c' : ℝ) (τ : Pt g), 0 < c' → c' ≤ c → Reduced c τ → Reduced c' τ) ∧

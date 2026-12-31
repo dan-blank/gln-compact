@@ -46,24 +46,6 @@ variable (E)
 
 variable {E}
 
-def HasRelatedArc {k c e : ℕ} (Z : Set (Fin k → ℂ)) (β : Fin e → ℂ) (a : Fin c → Fin k → ℂ) (p : Fin k → ℂ) : Prop :=
-  ∃ (d : ℂ → Fin c × Fin e → ℂ) (ζ : ℂ → Fin k → ℂ), AnalyticAt ℂ d 0 ∧ AnalyticAt ℂ ζ 0 ∧ ζ 0 = p ∧
-    ¬ (∀ᶠ t in nhds (0 : ℂ), ζ t = p) ∧
-    (∀ᶠ t in nhds (0 : ℂ), ζ t ∈ Z ∧ ∀ l, ∑ j, a l j * ζ t j = ∑ r, β r * d t (l, r)) ∧
-    ∀ u u' : Fin c × Fin e, ∃ H : MvPolynomial (Fin 2) ℂ, H ≠ 0 ∧
-      ∀ᶠ t in nhds (0 : ℂ), MvPolynomial.eval ![d t u, d t u'] H = 0
-
-def IsLocallyAnalyticSet {k : ℕ} (Z : Set (Fin k → ℂ)) : Prop :=
-  ∀ p : Fin k → ℂ, ∃ (N : ℕ) (F : Fin N → (Fin k → ℂ) → ℂ), (∀ i, AnalyticAt ℂ (F i) p) ∧
-    ∀ᶠ ζ in nhds p, ζ ∈ Z → (∀ i, F i ζ = 0) ∧ ∀ᶠ ζ' in nhds ζ, (∀ i, F i ζ' = 0) → ζ' ∈ Z
-
-def PWa : Prop :=
-  ∀ (k c e : ℕ) (Z : Set (Fin k → ℂ)) (β : Fin e → ℂ) (ρ ε : ℝ), IsLocallyAnalyticSet Z → 0 < ε → ∃ c0 : ℝ, ∀ T : ℝ,
-    1 ≤ T → ∀ (a : Fin c → Fin k → ℂ) (Sg : Finset (Fin k → ℂ)),
-      (∀ ζ ∈ Sg, ζ ∈ Z ∧ ‖ζ‖ ≤ ρ ∧ ∃ d : Fin c × Fin e → ℤ, (∀ u, |(d u : ℝ)| ≤ T) ∧
-        ∀ l, ∑ j, a l j * ζ j = ∑ r, β r * (d (l, r) : ℂ)) →
-      c0 * T ^ ε < (Sg.card : ℝ) → ∃ p ∈ Sg, HasRelatedArc Z β a p
-
 variable (E)
 
 variable {E}

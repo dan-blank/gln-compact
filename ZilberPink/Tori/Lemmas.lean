@@ -1,5 +1,4 @@
 import Mathlib
-import ZilberPink.Tori.Statement
 import ZilberPink.Tori.Defs
 import ZilberPink.Modular.AxSchanuel.Rank
 

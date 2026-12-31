@@ -65,16 +65,6 @@ theorem comp (h : PointwiseAnalyticBound v w f) {φ : ℂ → ℂ} {d : ℂ} (a 
     rw [HasFDerivAt.fderiv (f := fun u => φ (f u)) (hd.comp_hasFDerivAt v h.1.differentiableAt.hasFDerivAt)]
     exact (norm_mul_le_of_le le_rfl (h.2.2 Δ)).trans ((mul_assoc _ _ _).ge.trans
       (mul_le_mul_of_nonneg_right c (zero_le_nw v Δ)))⟩
-theorem const_mul₂ (h : PointwiseAnalyticBound v w f) (z : ℂ) : PointwiseAnalyticBound v (‖z‖ * w) fun u => z * f u :=
-  h.comp (φ := fun t => z * t) (by fun_prop) (hasDerivAt_const_mul z) (norm_mul_le_of_le le_rfl h.2.1) le_rfl
-theorem sub (h : PointwiseAnalyticBound v w f) (h' : PointwiseAnalyticBound v w' f') : PointwiseAnalyticBound v (w + w') fun u => f u - f' u := by
-  simpa [sub_eq_add_neg] using h.add (h'.const_mul₂ (-1))
-theorem sum {ι : Type} (s : Finset ι) {F : ι → SymmetricCoordinateSpace g → ℂ} (h : ∀ i, PointwiseAnalyticBound v w (F i)) :
-    PointwiseAnalyticBound v (s.card * w) fun u => ∑ i ∈ s, F i u := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using const (v := v) 0
-  | insert a s ha ih => simpa [Finset.sum_insert ha, Finset.card_insert_of_notMem ha, add_mul, add_comm] using (h a).add ih
 theorem half (h : PointwiseAnalyticBound v w f) (e : w ≤ 1 / 2) : 1 + f v ≠ 0 ∧ ‖(1 + f v)⁻¹‖ ≤ 2 := by
   have : 1 / 2 ≤ ‖1 + f v‖ := by
     have := norm_sub_le (1 + f v) (f v)

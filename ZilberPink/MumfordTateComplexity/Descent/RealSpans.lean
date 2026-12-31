@@ -15,7 +15,6 @@ theorem trace_toR₂ (A : Mat g ℚ) : (toR A).trace = (A.trace : ℚ) := by sim
 theorem toR_J : toR (J (Fin g) ℚ) = J (Fin g) ℝ := Matrix.map_J _ (Rat.castHom ℝ)
 theorem toQ_mul (A B : Mat g ℤ) : toQ (A * B) = toQ A * toQ B := Matrix.map_mul (f := Int.castRingHom ℚ)
 theorem toQ_sub (A B : Mat g ℤ) : toQ (A - B) = toQ A - toQ B := by ext; simp [toQ]
-theorem toQ_add (A B : Mat g ℤ) : toQ (A + B) = toQ A + toQ B := by ext; simp [toQ]
 theorem toQ_smul (c : ℤ) (A : Mat g ℤ) : toQ (c • A) = (c : ℚ) • toQ A :=
   Matrix.ext fun i j => Int.cast_mul c (A i j)
 theorem toQ_trace (A : Mat g ℤ) : (toQ A).trace = (A.trace : ℤ) := by simp [toQ, trace]

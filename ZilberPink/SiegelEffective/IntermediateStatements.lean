@@ -90,9 +90,6 @@ def ThetaConstantsInClassAt (g M b : ℕ) : Prop := ∃ (I : Type) (_ : Fintype 
     K.ok S (L.map (KhovanskiiBound.pull e))) ∧ Continuous τ ∧ Function.Injective τ ∧ (∀ t, τ t ∈ siegel g ∧ s t ≠ 0) ∧
   (∀ p, IsJacobiReduced p → p ∈ Set.range τ) ∧ (∀ i j, HasComplexDegreeLe L b fun t => τ t i j) ∧ ∀ c, HasComplexDegreeLe L b fun t => s t * thetaNull₂ M (τ t) c
 def ThetaConstantsInClass : Prop := ∀ g M b, powerTower 3 (g + 8) ≤ b → ThetaPackageAt g M b → ThetaConstantsInClassAt g M (E 1 b)
-def AnalyticCurveSelection₂ : Prop := ∀ (κ ι : Type) [Fintype κ] (f : ι → (κ → ℂ) → ℂ) (h : (κ → ℂ) → ℂ), (∀ i, AnalyticAt ℂ (f i) 0) →
-  AnalyticAt ℂ h 0 → (∃ᶠ x in nhds 0, h x ≠ 0 ∧ ∀ i, f i x = 0) → ∃ γ : ℂ → κ → ℂ, AnalyticAt ℂ γ 0 ∧ γ 0 = 0 ∧
-    (∀ i, ∀ᶠ s in nhds 0, f i (γ s) = 0) ∧ ¬ ∀ᶠ s in nhds 0, h (γ s) = 0
 def PointCountBound : Prop := ∀ g M b, 0 < M → powerTower 3 (g + 8) ≤ b → ThetaConstantsInClassAt g M b →
   CountBoundOn g M IsJacobiReduced fun δ e => powerTower (16 * g ^ 4 + 27) (δ + e + b)
 

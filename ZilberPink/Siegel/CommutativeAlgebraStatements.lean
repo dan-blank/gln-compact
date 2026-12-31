@@ -19,13 +19,7 @@ def dim (W : Set A) : ℕ := sSup (chains X 𝓕 W)
 def defect (W : Set A) : ℤ := (sInf {n | ∃ S, Spc S ∧ W ⊆ S ∧ dim X 𝓕 S = n} : ℕ) - (dim X 𝓕 W : ℤ)
 def Optimal (V W : Set A) : Prop := Subvariety X 𝓕 W ∧ W ⊆ V ∧
   ∀ W', Subvariety X 𝓕 W' → W ⊂ W' → W' ⊆ V → defect X 𝓕 Spc W < defect X 𝓕 Spc W'
-def Atypical (S V W : Set A) : Prop :=
-  ∃ T, Spc T ∧ T ⊆ S ∧ Maximal (fun Y => Subvariety X 𝓕 Y ∧ Y ⊆ V ∩ T) W ∧
-    dim X 𝓕 V + dim X 𝓕 T < dim X 𝓕 W + dim X 𝓕 S
 def OptFinite : Prop := ∀ V, Subvariety X 𝓕 V → {W | Optimal X 𝓕 Spc V W}.Finite
-def AtypFinite : Prop :=
-  ∀ S V, Spc S → Subvariety X 𝓕 V → V ⊆ S → ∃ 𝒬 : Set (Set A), 𝒬.Finite ∧
-    (∀ Q ∈ 𝒬, Atypical X 𝓕 Spc S V Q) ∧ ∀ W, Atypical X 𝓕 Spc S V W → ∃ Q ∈ 𝒬, W ⊆ Q
 def Sound0 : Prop := (∀ S, Spc S → Subvariety X 𝓕 S) ∧
   ∀ W, Subvariety X 𝓕 W → ∃ S, IsLeast {S | Spc S ∧ W ⊆ S} S
 structure Noeth : Prop where
@@ -83,24 +77,7 @@ structure Spec (ζ : ℂ) : Prop where
   least : ∀ p ∈ X, IsLeast {S | Spc S ∧ p ∈ S} (sp p)
   gal : ∀ σ : ℂ ≃+* ℂ, σ ζ = ζ → ∀ p ∈ X, ∃ p', Conj X θ σ p p' ∧ dim X (fm θ) (sp p') = dim X (fm θ) (sp p)
   fin : ∀ N, {S | Spc S ∧ Cx S N}.Finite
-def ComplexityBoundOver (E : Subfield ℂ) : Prop :=
-  ∃ c k : ℕ, ∀ d : ℕ, ∀ p ∈ X, DegLe E d (θ p) → ∃ N ≤ c * d ^ k, Cx (sp p) N
-def Orbit : Prop := ∀ V, Closed X (fm θ) V → ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (r T : ℕ) (S : Finset A), 1 ≤ T →
-  (∀ p ∈ S, p ∈ V ∧ dim X (fm θ) (sp p) = r ∧ ∃ N ≤ T, Cx (sp p) N) →
-  (∀ p ∈ S, ∀ q ∈ S, Par (θ p) (θ q) → p = q) → C * (T : ℝ) ^ ε < S.card → ∃ p ∈ S, Jump X θ sp V p
 end
-
-theorem closed_eq (𝓕 : Set (Pt g → ℂ)) : SiegelZilberPink.Closed 𝓕 = Closed (siegel g) 𝓕 := rfl
-theorem subvariety_eq (𝓕 : Set (Pt g → ℂ)) : SiegelZilberPink.Subvariety 𝓕 = Subvariety (siegel g) 𝓕 := rfl
-theorem chains_eq (𝓕 : Set (Pt g → ℂ)) : SiegelZilberPink.chains 𝓕 = chains (siegel g) 𝓕 := rfl
-theorem dim_eq (𝓕 : Set (Pt g → ℂ)) : SiegelZilberPink.dim 𝓕 = dim (siegel g) 𝓕 := rfl
-theorem optFinite_eq (𝓕 : Set (Pt g → ℂ)) (Γ : Subgroup (Sp g)) :
-    SiegelZilberPink.OptFinite 𝓕 Γ = OptFinite (siegel g) 𝓕 (Special Γ) := rfl
-theorem atypFinite_eq (𝓕 : Set (Pt g → ℂ)) (Γ : Subgroup (Sp g)) :
-    SiegelZilberPink.AtypFinite 𝓕 Γ = AtypFinite (siegel g) 𝓕 (Special Γ) := rfl
-theorem thForms_eq (M : ℕ) : (thForms M : Set (Pt g → ℂ)) = fm (thetaNull₂ M) := rfl
-theorem orb_eq (Γ : Subgroup (Sp g)) : orb Γ = sat (fun γ : Sp g => act γ.1) Γ := rfl
-theorem degLe_eq (E : Subfield ℂ) (M d : ℕ) (τ : Pt g) : SiegelZilberPink.DegLe E M d τ = DegLe E d (thetaNull₂ M τ) := rfl
 
 def HomExtensionNonvanishing : Prop := ∀ (B R : Type) [CommRing B] [CommRing R] [IsDomain R] [Algebra B R] [Algebra.FiniteType B R],
   Function.Injective (algebraMap B R) → ∀ h : R, h ≠ 0 → ∃ D : B, D ≠ 0 ∧
@@ -126,10 +103,6 @@ def ComplexAutOfAlgIndependent : Prop := ∀ E : Subfield ℂ, Countable E →
       DegLe E d x ∧ ∀ i i', Par (fun c => σ i (x c)) (fun c => σ i' (x c)) → i = i'
 def GenericPointExists : Prop := ∀ (κ : Type) [Fintype κ] (P : Ideal (MvPolynomial κ ℂ)) (K : Set ℂ), P.IsPrime → K.Countable →
   ∃ x ∈ zeroLocus ℂ P, ∀ Q : MvPolynomial κ ℂ, (∀ m, Q.coeff m ∈ K) → eval x Q = 0 → Q ∈ P
-def RationalSpecialisation : Prop := ∀ s : Finset ℂ, ∃ e : ℕ, ∀ (κ : Type) [Fintype κ] (x : κ → ℂ) (c₀ : κ) (d : ℕ)
-  (G : MvPolynomial κ ℂ), x c₀ = 1 → DegLe (Subfield.closure (s : Set ℂ)) d x → (∀ m, G.coeff m ∈ Qb) →
-    eval x G ≠ 0 → ∃ x' ∈ zeroLocus ℂ (relOver Qb x), eval x' G ≠ 0 ∧ DegLe ⊥ (e * d) x'
-
 def N1 : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)), Noeth X 𝓕 →
   (∀ Y Z, Closed X 𝓕 Y → Closed X 𝓕 Z → Closed X 𝓕 (Y ∩ Z)) ∧
   (∀ W, Closed X 𝓕 W → {Y | Maximal (fun Y => Subvariety X 𝓕 Y ∧ Y ⊆ W) Y}.Finite ∧
@@ -139,8 +112,6 @@ def N1 : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)), Noeth X �
   (∀ W W', W ⊆ W' → dim X 𝓕 W ≤ dim X 𝓕 W') ∧
   ∀ W, Subvariety X 𝓕 W → IsGreatest (chains X 𝓕 W) (dim X 𝓕 W) ∧
     ∀ W', Subvariety X 𝓕 W' → W ⊂ W' → dim X 𝓕 W < dim X 𝓕 W'
-def N2 : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)) (Spc : Set A → Prop),
-  Noeth X 𝓕 → Sound0 X 𝓕 Spc → OptFinite X 𝓕 Spc → AtypFinite X 𝓕 Spc
 def ZeroSetTransport : Prop := ∀ (A : Type) (X : Set A) (𝓕 : Set (A → ℂ)) (R : A → A → Prop), ZeroSetCorrespondence X 𝓕 R →
   ZeroSetCorrespondence X 𝓕 (flip R) ∧ ∀ W, Closed X 𝓕 W → Closed X 𝓕 (img R W) ∧ (∀ τ τ', R τ τ' → (τ ∈ W ↔ τ' ∈ img R W)) ∧
     img (flip R) (img R W) = W ∧ (Subvariety X 𝓕 W → Subvariety X 𝓕 (img R W)) ∧
@@ -185,20 +156,11 @@ def P3 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → �
     dim X (fm θ) (sp p') = dim X (fm θ) (sp p) ∧ ∀ K : Set ℂ, (∀ y ∈ K, σ y = y) →
       loc X θ K p' = loc X θ K p ∧ ∀ V, Closed X (formsOver θ K) V →
         (p ∈ V ↔ p' ∈ V) ∧ (Jump X θ sp V p' → Jump X θ sp V p)
-def P4 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 Spc sp Cx ζ,
-  Model X θ 𝒯 → Spec X θ Spc sp Cx ζ → ComplexityBoundOver X θ sp Cx ⊥ →
-    ∀ s : Finset ℂ, ComplexityBoundOver X θ sp Cx (Subfield.closure (s : Set ℂ))
-def P5 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 Spc sp Cx ζ,
-  Model X θ 𝒯 → Spec X θ Spc sp Cx ζ → Orbit X θ sp Cx → ∀ E : Subfield ℂ, Countable E → ζ ∈ E →
-  ComplexityBoundOver X θ sp Cx E → ∀ V, Closed X (formsOver θ E) V →
-    {S | ∃ p ∈ V, (∀ c₀ c, IsAlgebraic E (rat θ c₀ p c)) ∧ ¬ Jump X θ sp V p ∧ S = sp p}.Finite
 def P6 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 Spc sp Cx ζ,
   Model X θ 𝒯 → Spec X θ Spc sp Cx ζ → ∀ K : Subfield ℂ, Countable K → IsAlgClosed K →
   ∀ V, Closed X (formsOver θ K) V → ∀ p ∈ X, Optimal X (fm θ) Spc V (loc X θ K p) →
   ∀ (c₀ : κ) (j : Fin (dim X (fm θ) (loc X θ K p)) → κ), θ p c₀ ≠ 0 → AlgebraicIndependent K (rat θ c₀ p ∘ j) →
     ¬ Jump X θ sp {τ ∈ V | ∀ i, θ τ (j i) = rat θ c₀ p (j i) * θ τ c₀} p
-def FormalFinitenessTheorem : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 Spc sp Cx ζ,
-  Model X θ 𝒯 → Spec X θ Spc sp Cx ζ → ComplexityBoundOver X θ sp Cx ⊥ → Orbit X θ sp Cx → OptFinite X (fm θ) Spc
 end F
 
 end SiegelZilberPink

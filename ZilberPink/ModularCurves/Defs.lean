@@ -53,20 +53,6 @@ def Over {n : ℕ} (P : Piece n) (C : Curve n) : Prop :=
     (∀ k, k ∉ C.S → P.e k = 0 ∧ ∃ z : ℂ, ∀ u ∈ UpperHalfPlaneSet₅, P.β u k = z) ∧
       ∀ k ∈ C.S, ¬ ∃ z : ℂ, ∀ u ∈ UpperHalfPlaneSet₅, P.β u k = z
 
-def IndepFn {n : ℕ} (f : ℂ → Fin n → ℂ) (S : Finset (Fin n)) : Prop :=
-  ∀ Q : MvPolynomial S ℂ, (∀ u ∈ UpperHalfPlaneSet₅, MvPolynomial.eval (fun k : S => f u k) Q = 0) → Q = 0
-
-def Indep {n : ℕ} (P : Piece n) (S : Finset (Fin n)) : Prop := IndepFn P.β S
-
-def MobiusRel (g : Matrix (Fin 2) (Fin 2) ℤ) (z w : ℂ) : Prop :=
-  0 < g.det ∧ (g 0 0 : ℂ) * z + (g 0 1 : ℂ) = w * ((g 1 0 : ℂ) * z + (g 1 1 : ℂ))
-
-def moebiusActionComplex (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : ℂ) : ℂ :=
-  ((g 0 0 : ℂ) * z + (g 0 1 : ℂ)) / ((g 1 0 : ℂ) * z + (g 1 1 : ℂ))
-
-def act {n : ℕ} (γ : Fin n → Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : Fin n → ℂ) : Fin n → ℂ :=
-  fun k => moebiusActionComplex (γ k) (z k)
-
 def Rel {n : ℕ} (N : ℕ) (x : Fin n → ℂ) (i k : Fin n) : Prop :=
   ModRel N (x i) (x k) ∧ (i = k → 2 ≤ N)
 
@@ -86,36 +72,6 @@ def CurvePointCount : Prop :=
       ∀ i k i' k' : Fin n, s(i, k) ≠ s(i', k') → NotSpecialOn {i, k, i', k'} p → ∀ ε : ℝ, 0 < ε →
         ∃ C : ℝ, ∀ X : ℝ, 1 ≤ X →
           (CountSet p i k i' k' X).Finite ∧ ((CountSet p i k i' k' X).ncard : ℝ) ≤ C * X ^ ε
-
-theorem norm_expTwoPiI₄ (u : ℂ) : ‖ee u‖ = Real.exp (-2 * Real.pi * u.im) := by
-  unfold ee
-  rw [Complex.norm_exp]
-  congr 1
-  simp [Complex.mul_re, Complex.mul_im]
-
-theorem qParamOne_add_one (u : ℂ) : ee (u + 1) = ee u := by
-  unfold ee
-  rw [mul_add, Complex.exp_add, mul_one, Complex.exp_two_pi_mul_I, mul_one]
-
-theorem ee_eq_qParam_one (u : ℂ) : ee u = Function.Periodic.qParam 1 u := by
-  unfold ee Function.Periodic.qParam
-  congr 1
-  push_cast
-  ring
-
-theorem R_subset_Hc : R ⊆ UpperHalfPlaneSet₅ := fun u hu => by
-  have h : 1 ≤ u.im := hu.2.2
-  show 0 < u.im
-  linarith
-
-theorem jC_coe_eq_jF (τ : ℍ) : modularJComplex₂ (τ : ℂ) = modularJ τ := by
-  unfold modularJComplex₂
-  rw [UpperHalfPlane.ofComplex_apply]
-
-theorem Piece.β_add_one {n : ℕ} (P : Piece n) (u : ℂ) (k : Fin n) :
-    P.β (u + 1) k = P.β u k + P.e k := by
-  simp only [Piece.β, qParamOne_add_one]
-  ring
 
 def Piece.constI (n : ℕ) : Piece n where
   e := fun _ => 0

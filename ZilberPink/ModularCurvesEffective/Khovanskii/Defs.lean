@@ -109,24 +109,6 @@ def TransversalRayLifting : Prop :=
     (∀ i, p i ∈ U ∧ ρ (p i) ≤ R₀ ∧ d i ≠ 0) →
       ∃ R, R₀ < R ∧ R < R₀ + 1 ∧ ∀ i, ∃ (τ : ℝ) (σ : ℝ → X), 0 < τ ∧ Lift U H (H (p i)) (d i) 0 τ σ ∧
         σ 0 = p i ∧ ρ (σ τ) = R ∧ ∃ ζ, fderiv ℝ H (σ τ) ζ = d i ∧ fderiv ℝ ρ (σ τ) ζ ≠ 0
-def K5 : Prop :=
-  ∀ (X V : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (C : KhovanskiiChain X) (M b : ℕ)
-    (ξ : X → X →L[ℝ] X) (F : X → V) (u : X → ℝ) (E : Finset X), Nice C M ξ → Cnt C M b →
-    IsChainPolynomialMap C M F → IsLocalDiffeomorphismOn C.U (fun x => (F x, u x)) → (∀ x ∈ E, x ∈ C.U ∧ F x = 0) →
-      ∃ (n : ℕ) (a a' : Fin n → ℝ) (σ : Fin n → ℝ → X), n ≤ b ∧
-        (∀ j, Lift C.U (fun x => (F x, u x)) (0, 0) (0, 1) (a j) (a' j) (σ j)) ∧
-        ∀ x ∈ E, ∃ j, ∃ t ∈ Ioo (a j) (a' j), σ j t = x
-def K8 : Prop :=
-  ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (C : KhovanskiiChain X) (D : KhovanskiiChain ℂ)
-    (K : ℕ) (b : ℕ → ℕ) (ξ : X → X →L[ℝ] X) (η : ℂ × ℂ → ℂ × ℂ →L[ℝ] ℂ × ℂ) (r : ℂ → ℂ)
-    (g : ℂ × ℂ → ℝ) (c : ℂ × ℂ → ℂ), 1 ≤ K → Monotone b → Nice C 30 ξ → Smooth D →
-    ContDiffOn ℝ 1 r D.U → Pol (D.ext ℂ) 2 g →
-    Nice ⟨{p | p.1 ∈ D.U ∧ 0 < g p}, ((D.ext ℂ).loc g).G⟩ 30 η →
-    IsFirstIntegral ⟨{p | p.1 ∈ D.U ∧ 0 < g p}, ((D.ext ℂ).loc g).G⟩ 30 η K c →
-    (∀ z ∈ D.U, 0 < g (z, r z) ∧ c (z, r z) = 0 ∧
-      Function.Bijective (fderiv ℝ (fun y => c (z, y)) (r z))) →
-    HasKhovanskiiBound (C.prod D) b → HasKhovanskiiBound (C.prod (D.adj r)) (fun M => K * (M + 30) ^ 4 * b ((M + 30) ^ 11))
 def Base (D : KhovanskiiChain ℂ) (n : ℕ) : Prop :=
   ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] (C : KhovanskiiChain X) (b : ℕ → ℕ),
     Smooth C → Monotone b → HasKhovanskiiBound C b → HasKhovanskiiBound (C.prod D) (fun M => b (M + n))
@@ -155,15 +137,6 @@ def g3 (z : ℂ) : ℂ := eR z / sS z ^ 3
 def rr (z : ℂ) : ℂ := eP z / sS z
 def twoPiI₂ : ℂ := 2 * Real.pi * Complex.I
 def xi0 (z : ℂ) : ℂ →L[ℝ] ℂ := ContinuousLinearMap.mul ℝ ℂ (twoPiI₂ * sS z)⁻¹
-def J0 : Prop :=
-  (∀ z ∈ ZilberPinkModularCurves.UpperHalfPlaneSet₅, sS z ≠ 0 ∧ sS z ^ 6 = dC z ∧ g2 z ^ 3 - g3 z ^ 2 = 1728 ∧ ZilberPinkModularCurves.modularJComplex₂ z = g2 z ^ 3 ∧
-    HasDerivAt sS (twoPiI₂ * sS z * (sS z * rr z / 6)) z ∧ HasDerivAt g2 (twoPiI₂ * sS z * (-g3 z / 3)) z ∧
-    HasDerivAt g3 (twoPiI₂ * sS z * (-g2 z ^ 2 / 2)) z ∧
-    HasDerivAt rr (twoPiI₂ * sS z * (-(rr z ^ 2 + g2 z) / 12)) z ∧
-    HasDerivAt eP (twoPiI₂ * (eP z ^ 2 - eQ z) / 12) z ∧ HasDerivAt eQ (twoPiI₂ * (eP z * eQ z - eR z) / 3) z ∧
-    HasDerivAt eR (twoPiI₂ * (eP z * eR z - eQ z ^ 2) / 2) z) ∧
-  ∀ z : ℂ, 7 / 10 ≤ z.im → ‖eP z - 1‖ ≤ 120 * ‖ZilberPinkModularCurves.ee z‖ ∧ ‖eQ z - 1‖ ≤ 1200 * ‖ZilberPinkModularCurves.ee z‖ ∧
-    ‖eR z - 1‖ ≤ 2520 * ‖ZilberPinkModularCurves.ee z‖ ∧ ‖sS z / ZilberPinkModularCurves.ee (z / 6) - 1‖ ≤ 10 * ‖ZilberPinkModularCurves.ee z‖
 structure IsAlgebraicChainPiece (D : KhovanskiiChain ℂ) : Prop where
   sub : D.U ⊆ ZilberPinkModularCurves.UpperHalfPlaneSet₅
   base : Base D 100
@@ -185,12 +158,6 @@ def J1 : Prop :=
 def J2 : Prop :=
   ∀ z₀ : ℂ, 3 / 4 ≤ z₀.im → z₀.im ≤ 20 → ∃ D, IsAlgebraicChainPiece D ∧ ball z₀ (1 / 10 ^ 224) ⊆ D.U
 def J3 : Prop := ∀ a : ℝ, ∃ D, IsAlgebraicChainPiece D ∧ {z : ℂ | |z.re - a| ≤ 1 / 8 ∧ 20 ≤ z.im} ⊆ D.U
-def JCh (N : ℕ) : KhovanskiiChain (Fin N → ℂ) :=
-  ⟨{z | ∀ i, |(z i).re| < 1 ∧ 3 / 4 < (z i).im},
-    {h | ∃ i, ∃ f ∈ ({id, eP, eQ, eR, fun z => (dC z)⁻¹} : Set (ℂ → ℂ)),
-      (h = fun z => (f (z i)).re) ∨ h = fun z => (f (z i)).im}⟩
-def KhovanskiiBoundEisenstein : Prop := ∀ N, HasKhovanskiiBound (JCh N) (fun M => exponentialTower 6 (M + 16))
-
 end
 
 end ModularCurvesEffective.K

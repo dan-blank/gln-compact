@@ -69,28 +69,6 @@ theorem p1 : P1 := by
     · simpa using coeff_le h hμ le_rfl
     · rw [notMem_support_iff.1 hμ]; simpa using B0
 
-theorem p2 : P2 := by
-  intro σ _ f D B hD hB t ρ hρ ht
-  classical
-  have B0 : 0 ≤ B := (abs_nonneg _).trans (hB 0)
-  have c : f.support.card ≤ (D + 1) ^ Fintype.card σ := by
-    have := Finset.card_le_card_of_injOn (s := f.support) (t := Fintype.piFinset fun _ : σ => Finset.range (D + 1))
-      (fun ν => ⇑ν) (fun ν hν => Finset.mem_coe.2 (Fintype.mem_piFinset.2 fun i => Finset.mem_range.2 (Nat.lt_succ_of_le
-        (((monomial_le_degreeOf i hν).trans (degreeOf_le_totalDegree f i)).trans hD)))) DFunLike.coe_injective.injOn
-    simpa using this
-  rw [aeval_def, eval₂_eq']
-  refine (norm_sum_le_of_le _ (n := fun _ => B * ρ ^ D) fun ν hν => ?_).trans ?_
-  · rw [norm_mul, eq_intCast, Complex.norm_intCast, norm_prod]
-    refine mul_le_mul (hB ν) ?_ (by positivity) B0
-    have l := (le_totalDegree hν).trans hD
-    rw [Finsupp.sum_fintype _ _ fun _ => rfl] at l
-    refine le_trans ?_ (pow_le_pow_right₀ hρ l)
-    rw [← Finset.prod_pow_eq_pow_sum]
-    exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => by
-      rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (ht i) _
-  · rw [Finset.sum_const, nsmul_eq_mul, mul_assoc]
-    exact mul_le_mul_of_nonneg_right (by exact_mod_cast c) (by positivity)
-
 theorem der {σ : Type} [DecidableEq σ] (f : MvPolynomial σ ℤ) (t : σ → ℂ) (i : σ) (s : ℂ) :
     HasDerivAt (fun s => aeval (Function.update t i s) f) (aeval (Function.update t i s) (pderiv i f)) s := by
   induction f using MvPolynomial.induction_on with

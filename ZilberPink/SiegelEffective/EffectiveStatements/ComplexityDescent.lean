@@ -26,8 +26,4 @@ def T4n : Prop := ∀ g M c 𝒯, Base g M c 𝒯 → 0 < M → ∀ R₀ : ℕ, 
   FiniteDimensional ℚ k → ex (1 / (8 * M ^ 2)) ∈ k →
   (∀ σ, Fix k σ → ∃ (τ' : Pt g) (u : _) (γ : Sp g), Mark σ τ τ' u ∧ act γ.1 τ' ∈ S) →
   ∃ k₁, ThetaPointInField M k₁ τ ∧ Module.finrank ℚ k₁ ≤ Module.finrank ℚ k * (C * S.card)
-def T6n : Prop := ∀ g, ∀ R₀ : ℕ, SiegelEffective.Big R₀ → g ≤ R₀ → ∃ κ : ℕ, κ ≤ SiegelEffective.E 16 R₀ ∧
-  ∀ (𝔫 : Lie g) τ τ₁ X N₁, Nor 𝔫 τ → 𝔫 ≤ mt τ → τ₁ ∈ ws 𝔫 τ → Den (st 𝔫) X →
-  HasDerivedComplexity τ₁ N₁ → ∃ N, HasDerivedComplexity τ N ∧ N ≤ (X + N₁ + 2) ^ κ
-
 end SiegelZilberPink.MumfordTateComplexityBound

@@ -12,7 +12,6 @@ section ring
 variable {R : Type} [CommRing R]
 def vc (A : Mat g R) : SymplecticIndex g × SymplecticIndex g → R := fun p => A p.1 p.2
 def un (x : SymplecticIndex g × SymplecticIndex g → R) : Mat g R := Matrix.of fun i j => x (i, j)
-theorem vc_app (v : MatrixTensorSquare₂ g R) (A : Mat g R) : vc (app v A) = v *ᵥ vc A := rfl
 theorem app_mul (v w : MatrixTensorSquare₂ g R) (Y : Mat g R) : app (v * w) Y = app v (app w Y) :=
   congrArg un (Matrix.mulVec_mulVec (vc Y) v w).symm
 theorem app_one (Y : Mat g R) : app (1 : MatrixTensorSquare₂ g R) Y = Y := congrArg un (Matrix.one_mulVec (vc Y))
@@ -34,9 +33,6 @@ theorem app_kron (a b Y : Mat g R) : app (a ⊗ₖ b) Y = a * Y * bᵀ := by
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 theorem app_adTensor (x A : Mat g R) : app (adT x) A = x * A - A * x := by
   rw [adT, app_sub, app_kron, app_kron]; simp
-theorem app_map {S : Type} [CommRing S] (f : R →+* S) (v : MatrixTensorSquare₂ g R) (Y : Mat g R) :
-    (app v Y).map f = app (v.map f) (Y.map f) := by
-  ext i j; simp [app]
 theorem adTensor_map {S : Type} [CommRing S] (f : R →+* S) (x : Mat g R) : (adT x).map f = adT (x.map f) := by
   ext p q
   simp [adT, kroneckerMap_apply, one_apply, apply_ite f]
@@ -45,7 +41,6 @@ def adL (R : Type) [CommRing R] : Mat g R →ₗ[R] MatrixTensorSquare₂ g R wh
   map_add' x y := app_ext fun A => by simp only [app_add, app_adTensor]; noncomm_ring
   map_smul' a x := app_ext fun A => by simp [app_smul, app_adTensor, smul_sub]
 theorem adTensor_sub (x y : Mat g R) : adT (x - y) = adT x - adT y := (adL R).map_sub x y
-theorem adTensor_add (x y : Mat g R) : adT (x + y) = adT x + adT y := (adL R).map_add x y
 theorem adTensor_smul (a : R) (x : Mat g R) : adT (a • x) = a • adT x := (adL R).map_smul a x
 theorem adTensor_commutator (x y : Mat g R) : adT (x * y - y * x) = adT x * adT y - adT y * adT x :=
   app_ext fun A => by simp only [app_sub, app_mul, app_adTensor]; noncomm_ring
@@ -152,7 +147,6 @@ theorem toR_toQ_eq_map_intCast (x : Mat g ℤ) : toR (toQ x) = x.map (Int.cast :
 theorem tensorToReal_adTensor (x : Mat g ℤ) : tR (adT x) = adT (x.map (Int.cast : ℤ → ℝ)) := adTensor_map (Int.castRingHom ℝ) x
 theorem tR_Ad (γ : Sp g) (A : Mat g ℝ) : tR (AdjointTensor γ) * adT A = adT (AdR ℝ γ A) * tR (AdjointTensor γ) := adjointTensor_map_mul_adTensor γ A
 theorem tensorToReal_adjointTensor_mul_inv (γ : Sp g) : tR (AdjointTensor γ) * tR (AdjointTensor γ⁻¹) = 1 := by rw [← tR_mul, adjointTensor_mul_inv, tR_one]
-theorem tR_im (γ : Sp g) : tR (AdjointTensor γ⁻¹) * tR (AdjointTensor γ) = 1 := by rw [← tR_mul, adjointTensor_inv_mul, tR_one]
 theorem Dd_AdR_conj (γ δ : Sp g) (a b : Mat g ℝ) (y : MatrixTensorSquare₂ g ℝ) : AdTensorDifference (AdR ℝ γ a) (AdR ℝ δ b) (tR (AdjointTensor γ) * y * tR (AdjointTensor δ⁻¹)) =
     tR (AdjointTensor γ) * AdTensorDifference a b y * tR (AdjointTensor δ⁻¹) := by
   have h1 := tR_Ad γ a
@@ -183,7 +177,6 @@ theorem bd_add {x y : Matrix m n R} (h : Bd a x) (h' : Bd b y) : Bd (a + b) (x +
   fun i j => (norm_add_le _ _).trans (add_le_add (h i j) (h' i j))
 theorem bd_sub {x y : Matrix m n R} (h : Bd a x) (h' : Bd b y) : Bd (a + b) (x - y) :=
   fun i j => (norm_sub_le _ _).trans (add_le_add (h i j) (h' i j))
-theorem bd_neg {x : Matrix m n R} (h : Bd a x) : Bd a (-x) := fun i j => by simpa using h i j
 theorem bd_tr {x : Matrix m n R} (h : Bd a x) : Bd a xᵀ := fun i j => h j i
 theorem bd_one [DecidableEq n] [NormOneClass R] : Bd 1 (1 : Matrix n n R) := fun i j => by
   rw [one_apply]; split_ifs <;> simp
@@ -196,10 +189,4 @@ theorem bd_ofReal {x : Matrix m n ℝ} : Bd a (x.map ofReal) ↔ Bd a x := by
 end bd
 theorem entryBound_adTensor {R : Type} [SeminormedCommRing R] [NormOneClass R] {a : ℝ} {x : Mat g R} (h : Bd a x) :
     Bd (2 * a) (adT x) := bd_mono (bd_sub (bd_kron h bd_one) (bd_kron bd_one (bd_tr h))) (by linarith)
-theorem exists_mul_pow_le_pow_of_two_le (C : ℝ) (k : ℕ) : ∃ c : ℕ, ∀ B : ℝ, 2 ≤ B → C * B ^ k ≤ B ^ c := by
-  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C (by norm_num : (1 : ℝ) < 2)
-  refine ⟨n + k, fun B hB => ?_⟩
-  rw [pow_add]
-  exact mul_le_mul_of_nonneg_right (hn.le.trans (pow_le_pow_left₀ (by norm_num) hB n)) (by positivity)
-
 end SiegelZilberPink.SiegelHeightBound.G

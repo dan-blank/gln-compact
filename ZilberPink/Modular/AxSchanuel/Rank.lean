@@ -43,10 +43,6 @@ theorem indep_iff_rel {ι : Type} (x : ι → F) (I : Set ι) :
 
 end general
 
-theorem R1a_holds : ZilberPinkModular.S.R1a := by
-  intro C F _ _ _ A B
-  exact (AlgebraicIndependent.matroid C F).eRk_union_le_eRk_add_eRk A B
-
 theorem R1b_holds : ZilberPinkModular.S.R1b := by
   intro C F _ _ _ A B hA
   have hsub : A ∪ B ⊆ (AlgebraicIndependent.matroid C F).closure B :=
@@ -129,72 +125,6 @@ theorem R1e_holds : ZilberPinkModular.S.R1e := by
   show (AlgebraicIndependent.matroid C F).eRk (x '' S) =
     (AlgebraicIndependent.matroid C F').eRk (y '' S)
   rw [← Matroid.eRk_comap, ← Matroid.eRk_comap, hM]
-
-theorem R1f_holds : ZilberPinkModular.S.R1f := by
-  intro n q _
-  have hmap : ∀ p : MvPolynomial (Fin n) ℂ,
-      algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-        (Ideal.Quotient.mk q p) =
-      MvPolynomial.aeval (fun i : Fin n =>
-        algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-          (Ideal.Quotient.mk q (MvPolynomial.X i))) p := by
-    intro p
-    have h : (IsScalarTower.toAlgHom ℂ (MvPolynomial (Fin n) ℂ ⧸ q)
-        (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))).comp (Ideal.Quotient.mkₐ ℂ q) =
-        MvPolynomial.aeval (fun i : Fin n =>
-          algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-            (Ideal.Quotient.mk q (MvPolynomial.X i))) := by
-      apply MvPolynomial.algHom_ext
-      intro i
-      simp
-    exact DFunLike.congr_fun h p
-  have hA : ∀ a : MvPolynomial (Fin n) ℂ ⧸ q,
-      algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q)) a ∈
-        Algebra.adjoin ℂ (Set.range fun i : Fin n =>
-          algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-            (Ideal.Quotient.mk q (MvPolynomial.X i))) := by
-    intro a
-    obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
-    rw [hmap, Algebra.adjoin_range_eq_range_aeval]
-    exact ⟨p, rfl⟩
-  have htop : IntermediateField.adjoin ℂ (Set.range fun i : Fin n =>
-      algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-        (Ideal.Quotient.mk q (MvPolynomial.X i))) = ⊤ := by
-    rw [eq_top_iff]
-    intro z _
-    obtain ⟨x, y, _, rfl⟩ := IsFractionRing.div_surjective (A := MvPolynomial (Fin n) ℂ ⧸ q) z
-    exact div_mem (IntermediateField.algebra_adjoin_le_adjoin ℂ _ (hA x))
-      (IntermediateField.algebra_adjoin_le_adjoin ℂ _ (hA y))
-  have hspan : (AlgebraicIndependent.matroid ℂ (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))).Spanning
-      (Set.range fun i : Fin n =>
-        algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-          (Ideal.Quotient.mk q (MvPolynomial.X i))) := by
-    rw [matroid_spanning_iff, ← IntermediateField.isAlgebraic_adjoin_iff_top, htop]
-    exact ⟨fun z => isAlgebraic_algebraMap
-      (⟨z, IntermediateField.mem_top⟩ : (⊤ : IntermediateField ℂ _))⟩
-  have htr : Algebra.trdeg ℂ (MvPolynomial (Fin n) ℂ ⧸ q) =
-      Algebra.trdeg ℂ (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q)) := by
-    have h0 : Algebra.trdeg (MvPolynomial (Fin n) ℂ ⧸ q)
-        (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q)) = 0 :=
-      trdeg_eq_zero_iff.mpr
-        (IsLocalization.isAlgebraic (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-          (nonZeroDivisors (MvPolynomial (Fin n) ℂ ⧸ q)))
-    have : FaithfulSMul (MvPolynomial (Fin n) ℂ ⧸ q)
-        (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q)) :=
-      (faithfulSMul_iff_algebraMap_injective _ _).mpr
-        (IsFractionRing.injective (MvPolynomial (Fin n) ℂ ⧸ q) _)
-    rw [← trdeg_add_eq ℂ (MvPolynomial (Fin n) ℂ ⧸ q)
-      (A := FractionRing (MvPolynomial (Fin n) ℂ ⧸ q)), h0, add_zero]
-  have hfin : Algebra.trdeg ℂ (MvPolynomial (Fin n) ℂ ⧸ q) < Cardinal.aleph0 :=
-    trdeg_lt_aleph0_of_finiteType
-  show ((ZilberPinkModular.transcendenceDimension q : ℕ) : ℕ∞) =
-    (AlgebraicIndependent.matroid ℂ (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))).eRk
-      (Set.range fun i : Fin n =>
-        algebraMap (MvPolynomial (Fin n) ℂ ⧸ q) (FractionRing (MvPolynomial (Fin n) ℂ ⧸ q))
-          (Ideal.Quotient.mk q (MvPolynomial.X i)))
-  rw [hspan.eRk_eq, ← Matroid.toENat_cRank_eq, matroid_cRank_eq, ← htr]
-  unfold ZilberPinkModular.transcendenceDimension
-  rw [← Cardinal.toNat_toENat, ENat.natCast_toNat (Cardinal.toENat_ne_top.mpr hfin)]
 
 end
 

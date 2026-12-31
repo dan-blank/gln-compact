@@ -46,33 +46,4 @@ theorem heightChangeOfField_of_fieldBound (hF : MumfordTateComplexity.F3) : Heig
     rw [e]
     exact Height.logHeight_comp_le _ _
 
-theorem smallPrimeNotDividing_holds : SmallPrimeNotDividing := by
-  refine ⟨7, fun Y Nb Y2 N0 hN => by_contra fun h => ?_⟩
-  push Not at h
-  have n0 : Y ^ 7 ≠ 0 := by positivity
-  have c1 : Nb.primeFactors.card ≤ Y := by
-    refine (Nat.pow_le_pow_iff_right one_lt_two).1 (le_trans ?_
-      ((Nat.le_of_dvd N0 (Nat.prod_primeFactors_dvd Nb)).trans hN))
-    exact Finset.pow_card_le_prod _ _ _ fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le
-  have c2 : (Nat.primesLE (Y ^ 7)).card ≤ 2 * Y + 1 := by
-    have sub : Nat.primesLE (Y ^ 7) ⊆ Finset.range (Y + 1) ∪ Nb.primeFactors := fun p hp => by
-      obtain ⟨a, b⟩ := Nat.mem_primesLE.1 hp
-      rcases le_or_gt p Y with c | c
-      · exact Finset.mem_union_left _ (Finset.mem_range.2 (by omega))
-      · exact Finset.mem_union_right _ (b.mem_primeFactors (h p b c a) N0.ne')
-    have := (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
-    rw [Finset.card_range] at this
-    omega
-  have c3 : Y ^ 7 + 1 ≤ 2 ^ (Y * 7) := by
-    rw [pow_mul]; exact Nat.pow_lt_pow_left Nat.lt_two_pow_self (by norm_num)
-  have c4 : Nat.lcmUpto (Y ^ 7) ≤ (2 ^ (Y * 7)) ^ (2 * Y + 1) := by
-    rw [Nat.lcmUpto_eq_prod_pow_log]
-    exact (Finset.prod_le_pow_card _ _ _ fun p _ => (Nat.pow_log_le_self p n0).trans ((Nat.le_succ _).trans c3)).trans
-      (Nat.pow_le_pow_right (by positivity) c2)
-  have c5 := (Chebyshev.two_pow_le_mul_lcmUpto (Y ^ 7)).trans (Nat.mul_le_mul c3 c4)
-  rw [← pow_succ', ← pow_mul, Nat.pow_le_pow_iff_right one_lt_two] at c5
-  have c6 : 2 ^ 5 * Y ^ 2 ≤ Y ^ 7 := by
-    rw [show Y ^ 7 = Y ^ 5 * Y ^ 2 by ring]
-    exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left Y2 5)
-  nlinarith
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate

@@ -65,32 +65,16 @@ def Dual (E : Matrix ι ι ℤ) (L : AddSubgroup (ι → ℤ)) (y : ι → ℝ) 
 def zq (z : Matrix ι ι ℤ) : Matrix ι ι ℚ := z.map (Int.cast : ℤ → ℚ)
 def qr (x : Matrix ι ι ℚ) : Matrix ι ι ℝ := x.map (Rat.cast : ℚ → ℝ)
 def matrixRealSpan (U : Set (Matrix ι ι ℚ)) : Submodule ℝ (Matrix ι ι ℝ) := Submodule.span ℝ (qr '' U)
-structure IsProj (U : Set (Matrix ι ι ℚ)) (p : Matrix ι ι ℚ →ₗ[ℚ] Matrix ι ι ℚ) : Prop where
-  mem : ∀ x, p x ∈ U
-  fix : ∀ x ∈ U, p x = x
-  orth : ∀ x, ∀ y ∈ U, trace ((x - p x) * y) = 0
-def Den (U : Set (Matrix ι ι ℚ)) (N : ℕ) : Prop :=
-  0 < N ∧ ∃ p, IsProj U p ∧ ∀ z : Matrix ι ι ℤ, ∃ z', (N : ℚ) • p (zq z) = zq z'
 def Small (U : Set (Matrix ι ι ℚ)) (X : ℝ) : Prop :=
   U ⊆ Submodule.span ℚ {x | x ∈ U ∧ ∃ z : Matrix ι ι ℤ, x = zq z ∧ ∀ i j, (|z i j| : ℝ) ≤ X}
 def IsSkewFor (E : Matrix ι ι ℤ) (x : Matrix ι ι ℚ) : Prop := xᵀ * zq E + zq E * x = 0
-def Norm (J : Matrix ι ι ℝ) (U : Set (Matrix ι ι ℚ)) : Prop := ∀ x ∈ U, J * qr x - qr x * J ∈ matrixRealSpan U
 def InMumfordTateLieAlgebra (J : Matrix ι ι ℝ) (x : Matrix ι ι ℚ) : Prop :=
   ∀ 𝔪 : LieSubalgebra ℚ (Matrix ι ι ℚ), J ∈ matrixRealSpan (𝔪 : Set (Matrix ι ι ℚ)) → x ∈ 𝔪
 def Perfect (U : Set (Matrix ι ι ℚ)) : Prop :=
   U ⊆ Submodule.span ℚ {z | ∃ x ∈ U, ∃ y ∈ U, z = x * y - y * x}
-structure Adm (E : Matrix ι ι ℤ) (J : Matrix ι ι ℝ) (𝔥 : LieSubalgebra ℚ (Matrix ι ι ℚ)) : Prop where
-  sp : ∀ x ∈ 𝔥, IsSkewFor E x
-  mem : J ∈ matrixRealSpan (𝔥 : Set (Matrix ι ι ℚ))
-  der : ∀ x ∈ 𝔥, ∀ y ∈ 𝔥, InMumfordTateLieAlgebra J (x * y - y * x)
 def Cong (N : ℤ) (x y : Matrix ι ι ℤ) : Prop := ∀ i j, N ∣ (x - y) i j
 def CommEnd (J : Matrix ι ι ℝ) (N : ℤ) (u : Matrix ι ι ℤ) : Prop :=
   ∀ ψ : Matrix ι ι ℤ, J * qr (zq ψ) = qr (zq ψ) * J → Cong N (u * ψ) (ψ * u)
 def NormMod (U : Set (Matrix ι ι ℚ)) (N : ℤ) (u : Matrix ι ι ℤ) : Prop :=
   ∀ x : Matrix ι ι ℤ, zq x ∈ U → ∃ x' : Matrix ι ι ℤ, zq x' ∈ U ∧ Cong N (u * x) (x' * u)
-structure IsDer (J : Matrix ι ι ℝ) (𝔫 : LieSubalgebra ℚ (Matrix ι ι ℚ)) : Prop where
-  perf : Perfect (𝔫 : Set (Matrix ι ι ℚ))
-  sub : ∀ x ∈ 𝔫, InMumfordTateLieAlgebra J x
-  br : ∀ x y, InMumfordTateLieAlgebra J x → InMumfordTateLieAlgebra J y → x * y - y * x ∈ 𝔫
-
 end MumfordTateComplexity

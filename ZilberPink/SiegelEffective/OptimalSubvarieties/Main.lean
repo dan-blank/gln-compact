@@ -1,5 +1,7 @@
 import ZilberPink.Siegel.Assembly.Main
-import ZilberPink.SiegelEffective.OptimalSubvarieties.UniformBound
+import ZilberPink.SiegelEffective.OptimalSubvarieties.FormalTheorem
+import ZilberPink.SiegelEffective.OptimalSubvarieties.FieldsOfDefinition
+import ZilberPink.SiegelEffective.OptimalSubvarieties.Constants
 
 set_option autoImplicit false
 namespace SiegelEffective
@@ -11,7 +13,4 @@ theorem fx : SiegelBackgroundResults :=
    commutativeAlgebra_lemma_3 ⟨⟩, commutativeAlgebra_lemma_4 ⟨⟩, abstractSpace_lemma_7 ⟨⟩, abstractSpace_lemma_2 ⟨⟩, abstractSpace_lemma_3 ⟨⟩, abstractSpace_lemma_6 ⟨⟩,
    complexAutExtension_of_open ⟨⟩, complexAutOfAlgIndependent_of_open ⟨⟩, mod_of_open ⟨⟩, modularForm_aux_lemma_0 ⟨⟩, modularForm_lemma_2 ⟨⟩, modularForm_lemma_3 ⟨⟩,
    siegelSpace_lemma_16 ⟨⟩, cmPointsDenseAlgebraic_holds ⟨⟩⟩
-theorem frame_holds : EffectiveFrameStatement := frame fx
-theorem uniform : Uniform := uniform_of fx (red_of_open ⟨⟩) (galoisMarkingExists_of_open ⟨⟩) (axSchanuelOnArc_holds ⟨⟩) (complexity_bound_of_open ⟨⟩)
-
 end SiegelEffective

@@ -55,8 +55,6 @@ theorem act_one (τ : Pt g) : act (1 : Sp g).1 τ = τ := by
   rw [this]; exact ((h2 g).2.2.1 τ).1
 theorem inv_act (γ : Sp g) {τ : Pt g} (h : τ ∈ siegel g) : act (γ⁻¹).1 (act γ.1 τ) = τ := by
   rw [← act_mul h2 _ _ h, inv_mul_cancel, act_one h2]
-theorem act_inv (γ : Sp g) {τ : Pt g} (h : τ ∈ siegel g) : act γ.1 (act (γ⁻¹).1 τ) = τ := by
-  rw [← act_mul h2 _ _ h, mul_inv_cancel, act_one h2]
 theorem pos_rep {K : ℕ} (ε : Sp g) (h : Cong K ε.1 1 ∨ Cong K ε.1 (-1)) :
     ∃ ε' : Sp g, Cong K ε'.1 1 ∧ ∀ τ ∈ siegel g, act ε'.1 τ = act ε.1 τ := by
   rcases h with h | h

@@ -48,7 +48,6 @@ def FunctionValuesHouseBound : Prop := ∀ m (σ : Type) [Fintype σ] (L : Type)
   (∀ (O : ValuationSubring ℂ) (γ : O.ValueGroup), 1 ≤ γ → (∀ i, O.valuation (S i) ≤ γ) →
     O.valuation (val ev ψ) ≤ γ ^ (X * D)) ∧
   ∀ (s : ℂ ≃+* ℂ) (ρ : ℝ), 1 ≤ ρ → (∀ i, ‖s (S i)‖ ≤ ρ) → ‖s (val ev ψ)‖ ≤ B * 2 ^ (X * D) * ρ ^ (X * D)
-def SmallPrimeNotDividing : Prop := ∃ c : ℕ, ∀ Y Nb : ℕ, 2 ≤ Y → 0 < Nb → Nb ≤ 2 ^ Y → ∃ l : ℕ, l.Prime ∧ Y < l ∧ l ≤ Y ^ c ∧ ¬ l ∣ Nb
 def DiscriminantRamifiedPrimesBound : Prop := ∃ c : ℕ, ∀ (k : Type) [Field k] [NumberField k], Real.log |(NumberField.discr k : ℝ)| ≤
   (Module.finrank ℚ k : ℝ) ^ c * ∑ p ∈ (NumberField.discr k).natAbs.primeFactors, Real.log p
 def RamifiedPrimeInertia : Prop := ∀ (k : Fld) [NumberField k] (p : ℕ), p.Prime → (p : ℤ) ∣ NumberField.discr k →
@@ -64,9 +63,4 @@ def HeightChangeOfField : Prop := ∀ (k k' : Type) [Field k] [NumberField k] [F
   (∀ i j, Height.logHeight₁ (y i / y j) ≤ Height.logHeight y) ∧
   (Height.logHeight fun o : Option κ => o.elim 1 y) ≤ ∑ i, Height.logHeight₁ (y i)
 
-def LevelFieldPlacesOfParts : Prop := SmallIdealOrFewTranslates → CoveringSheetThroughPoint → ArithmeticSizeEstimate → ThetaSystemHouseBound → GenericSystemSpecialisation → RelationIdealOfValues → DecompositionGroupFraction → PeriodicAlgebraicAsymptotic → PU2 → EmbeddingCountDegreeBound → AutFixesOfCongruent → BranchCoordinates → LimitsAtCusp → FiniteOrbitAverage → FiniteOrbitUnionCount →
-  StabiliserThetaAction → PlaceConditionsTransport → PlaceAtBranch → AxSchanuelOnArc.J2 → AxSchanuelOnArc.J2g → AxSchanuelOnArc.C2b → LevelFieldPlaceProportion
-def ClassesOfParts : Prop := ScaleAuxiliaryFunction.ScaleBaseChange → ScaleAuxiliaryFunction.AuxiliaryFunctionExists → ScaleAuxiliaryFunction.MinpolyConstantTermBound → ThetaRelationHeightBound → LevelFieldPlaceProportion → ThetaSystemHouseBound → EmbeddingCountDegreeBound → MarkedPlaceCondition → LocalDivisionAtPlace → FunctionValuesHouseBound → NormProductFormula → SmallPrimeNotDividing → OneClassBound
-def RadicalBoundOfParts : Prop := OneClassBound → MarkingConjugateProjector → TameInertiaMarking → ConjugateValuations → HighVanishingPrimesBound → HeightChangeOfField → T0 → L5 → SiegelNullsSystem → FewRamifiedPrimesOrSmallIdeal
-def HT_of : Prop := ExistsLevelQuarterTransversals → GaloisMarkingExists → MumfordTateComplexityBound.EST → ThetaHeightInequality → DiscriminantRamifiedPrimesBound → RamifiedPrimeInertia → FewRamifiedPrimesOrSmallIdeal → MumfordTateComplexity.F3 → TightHullExists → MumfordTateComplexityBound.ThetaHouseBound
 end SiegelZilberPink.SiegelHeightBound

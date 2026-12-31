@@ -10,8 +10,6 @@ open AbcNumberFields.ThetaHeights Matrix Complex MvPolynomial
 
 variable {g : ℕ}
 
-theorem ex_add (a b : ℂ) : ex (a + b) = ex a * ex b := by rw [ex, mul_add, exp_add]; rfl
-
 theorem ex_int (n : ℤ) : ex n = 1 := by rw [ex, exp_eq_one_iff]; exact ⟨n, by ring⟩
 
 theorem ex_ne (a : ℂ) : ex a ≠ 0 := exp_ne_zero _

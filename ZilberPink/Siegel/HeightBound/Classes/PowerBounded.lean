@@ -8,23 +8,10 @@ open SiegelZilberPink.ScaleAuxiliaryFunction (AZ IntegralClosureRat K0 val intPo
 def PowerBounded₂ (f : ℕ → ℕ) : Prop := ∃ c : ℕ, ∀ X : ℕ, 2 ≤ X → f X ≤ X ^ c
 namespace PowerBounded₂
 variable {f f' : ℕ → ℕ}
-theorem const (a : ℕ) : PowerBounded₂ fun _ => a :=
-  ⟨a, fun _ hX => (Nat.lt_two_pow_self.le).trans (Nat.pow_le_pow_left hX a)⟩
-theorem id : PowerBounded₂ fun X => X := ⟨1, fun X _ => by simp⟩
 theorem mul (h : PowerBounded₂ f) (h' : PowerBounded₂ f') : PowerBounded₂ fun X => f X * f' X := by
   obtain ⟨c, h⟩ := h
   obtain ⟨c', h'⟩ := h'
   exact ⟨c + c', fun X hX => by rw [pow_add]; exact Nat.mul_le_mul (h X hX) (h' X hX)⟩
-theorem add (h : PowerBounded₂ f) (h' : PowerBounded₂ f') : PowerBounded₂ fun X => f X + f' X := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  refine ⟨c + c' + 1, fun X hX => ?_⟩
-  have a : f X ≤ X ^ (c + c') := (h X hX).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  have b : f' X ≤ X ^ (c + c') := (h' X hX).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  have := Nat.mul_le_mul_left (X ^ (c + c')) hX
-  rw [pow_succ]
-  show f X + f' X ≤ _
-  omega
 theorem pow (h : PowerBounded₂ f) (n : ℕ) : PowerBounded₂ fun X => f X ^ n := by
   obtain ⟨c, h⟩ := h
   exact ⟨c * n, fun X hX => by rw [pow_mul]; exact Nat.pow_le_pow_left (h X hX) n⟩

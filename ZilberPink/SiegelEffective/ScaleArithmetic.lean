@@ -20,7 +20,6 @@ theorem tw_mono (k : ℕ) {x y : ℕ} (h : x ≤ y) : powerTower k x ≤ powerTo
   | zero => exact h
   | succ k ih => exact Nat.pow_le_pow_right two_pos ih
 theorem E_succ (k R : ℕ) : E (k + 1) R = powerTower (E k R) (E k R) := rfl
-theorem E_zero (R : ℕ) : E 0 R = R := rfl
 theorem E_E (a b R : ℕ) : E a (E b R) = E (a + b) R := by
   induction a with
   | zero => rw [Nat.zero_add]; rfl
@@ -75,9 +74,6 @@ end Le
 theorem step {k R a : ℕ} (hR : Big R) (h : Le 99 (E k R) a) : a ≤ E (k + 1) R :=
   (h (hR.E k)).trans (tw_mono_left (le_trans (by norm_num) (hR.E k)) _)
 theorem step0 {R a : ℕ} (hR : Big R) (h : Le 99 R a) : a ≤ E 1 R := step (k := 0) hR h
-theorem iter {R n : ℕ} (hR : Big R) (hn : n ≤ R) : powerTower (99 * n) R ≤ E 2 R :=
-  (tw_mono_left (step0 hR ((Le.mul Le.num (Le.atom hn) : Le 1 R _).mono)) R).trans (tw_mono _ (le_E 1 R))
-
 def LeR (j R : ℕ) (x : ℝ) : Prop := ∃ a : ℕ, |x| ≤ a ∧ Le j R a
 namespace LeR
 variable {j R b : ℕ} {x y : ℝ}
@@ -85,8 +81,6 @@ theorem atom (h0 : 0 ≤ x) (h : x ≤ R) : LeR j R x := ⟨R, by rwa [abs_of_no
 theorem num (h : |x| ≤ 65536 := by norm_num) : LeR j R x := ⟨65536, by exact_mod_cast h, Le.num⟩
 theorem cast (h : Le j R b) : LeR j R b := ⟨b, (Nat.abs_cast b).le, h⟩
 theorem of_le (h : |x| ≤ |y|) (hy : LeR j R y) : LeR j R x := let ⟨a, h1, h2⟩ := hy; ⟨a, h.trans h1, h2⟩
-theorem mono {k : ℕ} (h : LeR j R x) (hjk : j ≤ k := by norm_num) : LeR k R x :=
-  let ⟨a, h1, h2⟩ := h; ⟨a, h1, h2.mono hjk⟩
 theorem add (hx : LeR j R x) (hy : LeR j R y) : LeR (j + 1) R (x + y) :=
   let ⟨a, h1, h2⟩ := hx; let ⟨b, h3, h4⟩ := hy
   ⟨a + b, (abs_add_le _ _).trans (by push_cast; linarith), h2.add h4⟩
@@ -99,13 +93,6 @@ theorem pow (hx : LeR j R x) (hb : Le j R b) : LeR (j + 2) R (x ^ b) :=
 theorem max (hx : LeR j R x) (hy : LeR j R y) : LeR j R (max x y) := by
   rcases max_choice x y with h | h <;> rwa [h]
 theorem abs (hx : LeR j R x) : LeR j R |x| := hx.of_le (abs_abs x).le
-theorem exp (hx : LeR j R x) : LeR (j + 2) R (Real.exp x) :=
-  let ⟨a, h1, h2⟩ := hx
-  ⟨3 ^ a, by
-    rw [Real.abs_exp]; push_cast
-    calc Real.exp x ≤ Real.exp (a * 1) := Real.exp_le_exp.2 (by rw [mul_one]; exact (le_abs_self x).trans h1)
-      _ = Real.exp 1 ^ a := Real.exp_nat_mul 1 a
-      _ ≤ 3 ^ a := by gcongr; exact (Real.exp_one_lt_d9.trans (by norm_num)).le, Le.pow Le.num h2⟩
 theorem ceil (hx : LeR j R x) : Le j R ⌈x⌉₊ :=
   let ⟨_, h1, h2⟩ := hx; h2.of_le (Nat.ceil_le.2 ((le_abs_self x).trans h1))
 end LeR

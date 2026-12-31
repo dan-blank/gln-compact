@@ -24,8 +24,6 @@ def cc (y : CoordVector n ℝ) : CoordVector n ℂ := fun i => y i
 def rs (U : RationalSubspace₃ n) : Submodule ℝ (CoordVector n ℝ) := Submodule.span ℝ (cq '' (U : Set (CoordVector n ℚ)))
 def MatrixCongruentMod₂ (N : ℕ) (A B : Matrix (Fin n') (Fin n) ℤ) : Prop := ∀ i j, (N : ℤ) ∣ (A - B) i j
 def orb (Γ : Subgroup (IntegralGL₃ n)) (S : Set (CoordVector n ℝ)) : Set (CoordVector n ℝ) := {y | ∃ γ ∈ Γ, ∃ y' ∈ S, y = act γ y'}
-def Carry (u : ℕ → SquareMatrix₁₁ n ℤ) (U U' : RationalSubspace₃ n) : Prop :=
-  ∀ N : ℕ, 0 < N → ∀ a, cz a ∈ U → ∃ b, cz b ∈ U' ∧ ∀ i, (N : ℤ) ∣ (u N *ᵥ a - b) i
 end
 
 namespace LieLatticeDatum
@@ -33,17 +31,10 @@ variable (D : LieLatticeDatum)
 abbrev X : Set (CoordVector D.n ℝ) := dom D.L D.y₀
 def Sub (U : RationalSubspace₃ D.n) : Prop := ∀ x ∈ U, ∀ x' ∈ U, ad D.L ℚ x *ᵥ x' ∈ U
 def Nor (U : RationalSubspace₃ D.n) (y : CoordVector D.n ℝ) : Prop := y ∈ D.X ∧ D.Sub U ∧ ∀ x ∈ U, ad D.L ℝ y *ᵥ cq x ∈ rs U
-def Adm (U : RationalSubspace₃ D.n) (y : CoordVector D.n ℝ) : Prop := y ∈ D.X ∧ D.Sub U ∧ y ∈ rs U
 def ws (U : RationalSubspace₃ D.n) (y : CoordVector D.n ℝ) : Set (CoordVector D.n ℝ) := {y' ∈ D.X | y' - y ∈ rs U}
 def pp (y : CoordVector D.n ℝ) : Submodule ℝ (CoordVector D.n ℝ) := LinearMap.range (ad D.L ℝ y).mulVecLin
-def md (U : RationalSubspace₃ D.n) (y : CoordVector D.n ℝ) : ℕ := Module.finrank ℝ ↥(rs U ⊓ D.pp y) / 2
 def Tight (U : RationalSubspace₃ D.n) (y : CoordVector D.n ℝ) : Prop := D.Nor U y ∧ ∀ U', D.Sub U' → rs U ⊓ D.pp y ≤ rs U' → U ≤ U'
-def mt (y : CoordVector D.n ℝ) : RationalSubspace₃ D.n := sInf {U | D.Sub U ∧ y ∈ rs U}
-def sd (y : CoordVector D.n ℝ) : ℕ := D.md (D.mt y) y
-def Den (U : RationalSubspace₃ D.n) (N : ℕ) : Prop := 0 < N ∧ ∀ a, ∃ b, cz b ∈ U ∧
-  ∀ x ∈ U, ((N : ℚ) • cz a - cz b) ⬝ᵥ killingFormMatrix D.L ℚ *ᵥ x = 0
 def lev (M : ℕ) : Subgroup (IntegralGL₃ D.n) := Subgroup.closure {γ | IsAut D.L D.y₀ γ ∧ MatrixCongruentMod₂ M γ.1 1}
-def maj (y : CoordVector D.n ℝ) : SquareMatrix₁₁ D.n ℝ := -(killingFormMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))
 def aC (y : CoordVector D.n ℝ) : SquareMatrix₁₁ D.n ℂ := ad D.L ℂ (cc y)
 def pm (y : CoordVector D.n ℝ) : SquareMatrix₁₁ D.n ℂ := (2 : ℂ)⁻¹ • (I • D.aC y - D.aC y ^ 2)
 def pl (y : CoordVector D.n ℝ) : SquareMatrix₁₁ D.n ℂ := -((2 : ℂ)⁻¹ • (I • D.aC y + D.aC y ^ 2))
@@ -114,8 +105,5 @@ structure Canon where
     ∀ x ∈ D.X, (∃ x' v, Mark σ x x' v ∧ MatrixCongruentMod₂ M (v M) (u M)) ∧
       ∀ x' v, Mark σ x x' v → MatrixCongruentMod₂ M (v M) (u M) → Par (fun i => σ (θ M x i)) (A *ᵥ θ M x')
 end LieLatticeDatum
-
-structure Sys where
-  C : ∀ D : LieLatticeDatum, D.Canon
 
 end ShimuraZilberPink

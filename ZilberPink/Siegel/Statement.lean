@@ -85,8 +85,4 @@ def ZilberPink : Prop :=
   ∀ (g : ℕ) (Γ : Subgroup (Sp g)), Congruence Γ →
     Sound (forms Γ) Γ ∧ OptFinite (forms Γ) Γ ∧ AtypFinite (forms Γ) Γ
 
-def ZilberPinkCurves : Prop :=
-  ∀ (g : ℕ) (Γ : Subgroup (Sp g)), Congruence Γ → Sound (forms Γ) Γ ∧
-    ∀ V, Subvariety (forms Γ) V → dim (forms Γ) V = 1 → {W | Optimal (forms Γ) Γ V W}.Finite
-
 end SiegelZilberPink

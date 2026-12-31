@@ -1,6 +1,6 @@
-import ZilberPink.Shimura.Counting.Statements
+import ZilberPink.Siegel.PointCounting.Statement
 import ZilberPink.Shimura.LieTheory.Statements
-import ZilberPink.Shimura.SpecialSubdomains.Statements
+import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Siegel.AxSchanuel.Defs
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +12,6 @@ open SiegelZilberPink.AxSchanuelOnArc (UpperHalfPlaneSet₃ kap MatrixAnalyticOn
 section
 variable (D : LieLatticeDatum)
 def zc (γ : IntegralGL₃ D.n) : SquareMatrix₁₁ D.n ℂ := γ.1.map (Int.cast : ℤ → ℂ)
-def sl (γ : IntegralGL₃ D.n) (k : ℕ) (f : CoordVector D.n ℝ → ℂ) (y : CoordVector D.n ℝ) : ℂ := f (act γ y) / D.canonicalAutomorphyFactor (zc D γ) y ^ k
 variable {D}
 end
 

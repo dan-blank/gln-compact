@@ -197,8 +197,6 @@ theorem smallAlgebraic_coeff_monomial {c : K} (h : SmallElementCondition R c) (m
   classical
   rw [coeff_monomial]; split_ifs; exacts [h, smallAlgebraic_zero h.pos]
 theorem smallPolynomial_C {c : K} (h : SmallElementCondition R c) : SmallMvPolynomialCondition R (C c : MvPolynomial σ K) := ⟨by simp, smallAlgebraic_coeff_monomial h _⟩
-theorem smallPolynomial_X (l : 1 ≤ R) (i : σ) : SmallMvPolynomialCondition R (X i : MvPolynomial σ K) :=
-  ⟨(totalDegree_monomial_le _ _).trans (by simpa using l), smallAlgebraic_coeff_monomial (by simpa using smallAlgebraic_intCast (K := K) (c := 1) (by simpa using l) l) _⟩
 theorem smallPolynomial_sum {s : Finset α} {f : α → MvPolynomial σ K} (c : s.card ≤ R) (h : ∀ a ∈ s, SmallMvPolynomialCondition R (f a)) : SmallMvPolynomialCondition (pw^[4] R) (∑ a ∈ s, f a) :=
   ⟨(totalDegree_finsetSum_le fun a m => (h a m).1).trans (self_le_iterate_pw _ _), fun m => by
     rw [coeff_sum]; exact smallAlgebraic_sum c fun a k => (h a k).2 m⟩
@@ -225,14 +223,6 @@ theorem smallPolynomial_prod {s : Finset α} {f : α → MvPolynomial σ K} (c :
     exact smallAlgebraic_coeff_monomial (smallAlgebraic_prod (by simpa using c) fun a _ => (h a.1 a.2).2 _) _ _
 theorem SmallMvPolynomialCondition.mul (h : SmallMvPolynomialCondition R P) (h' : SmallMvPolynomialCondition R Q) (l : 2 ≤ R) : SmallMvPolynomialCondition (pw^[8] R) (P * Q) := by
   simpa using smallPolynomial_prod n (s := univ) (f := ![P, Q]) l fun a _ => by fin_cases a <;> assumption
-theorem smallPolynomial_bind [Fintype τ] (n' : Fintype.card τ ≤ R) (l : 2 ≤ R) {f : τ → MvPolynomial σ K} {T : MvPolynomial τ K}
-    (h : ∀ i, SmallMvPolynomialCondition R (f i)) (t : SmallMvPolynomialCondition R T) : SmallMvPolynomialCondition (pw^[28] R) (bind₁ f T) := by
-  rw [T.as_sum, map_sum]
-  refine smallPolynomial_sum (R := pw^[24] R) ((card_supp n' t.1).trans (iterate_pw_mono (k := 1) (by omega) R)) fun d m => ?_
-  rw [bind₁_monomial]
-  refine SmallMvPolynomialCondition.mul (R := pw^[16] R) (n.trans (self_le_iterate_pw _ _)) (smallPolynomial_C ((t.2 d).mono (self_le_iterate_pw _ _))) (smallPolynomial_prod (R := pw^[8] R) (n.trans (self_le_iterate_pw _ _))
-    (((card_le_univ _).trans n').trans (self_le_iterate_pw _ _)) fun i _ => ?_) (l.trans (self_le_iterate_pw _ _))
-  simpa only [prod_const, card_range] using smallPolynomial_prod n (s := range (d i)) (by simpa using mon_le t.1 m i) fun _ _ => h i
 end
 
 end ShimuraEffective.SizeClosure

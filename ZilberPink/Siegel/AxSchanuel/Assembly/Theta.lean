@@ -105,47 +105,4 @@ theorem card_le_of_rk {ι κ : Type} (s : Finset ι) (F : ℂ → ι → ℂ) (h
   rw [MvPolynomial.eval_rename]
   exact this
 
-theorem axSchanuel_implication : AS_of := by
-  intro lvl j2 a1d t3 conn asu g
-  classical
-  obtain ⟨M₀, hM0, hlev⟩ := lvl g
-  refine ⟨M₀, hM0, fun M hM hd τ c₀ ⟨hol, hs, t1, ht1, hne⟩ h0 => ?_⟩
-  obtain ⟨𝒯, hL⟩ := hlev M hM hd
-  have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
-  have hsym : ∀ t ∈ ball (0 : ℂ) 1, sym (upperTriangleCoords (τ t)) = τ t := fun t ht => (j2 g).1 _ (hs t ht)
-  have hH : ∀ t ∈ ball (0 : ℂ) 1, upperTriangleCoords (τ t) ∈ HS g := fun t ht => by
-    show sym _ ∈ siegel g
-    rw [hsym t ht]
-    exact hs t ht
-  have hJ : ∀ t ∈ ball (0 : ℂ) 1, SiegelComplexStructureOfCoords (upperTriangleCoords (τ t)) = cx (τ t) := fun t ht => by
-    unfold SiegelComplexStructureOfCoords
-    rw [hsym t ht]
-    rfl
-  have han : AnalyticOnNhd ℂ (fun t => upperTriangleCoords (τ t)) (ball 0 1) := fun t ht =>
-    analyticAt_pi_iff.2 fun p => (hol p.1).analyticOnNhd isOpen_ball t ht
-  obtain ⟨L, U, C, f, hU, hx⟩ := conn g M 𝒯 hL c₀ (upperTriangleCoords (τ 0)) (hH 0 hz) (by rw [hsym 0 hz]; exact h0 0 hz)
-  obtain ⟨𝔫, hsp, hnor, hev, s, hind, hdim⟩ := asu g _ U (fun t => upperTriangleCoords (τ t)) C hU (han 0 hz) (fun h => by
-    have := han.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const (convex_ball _ _).isPreconnected hz h ht1
-    exact hne (by rw [← hsym _ ht1, ← hsym _ hz]; exact congrArg sym this))
-  have h3 := t3 g _ _ _ (convex_ball _ _).isPreconnected han hH 0 hz hnor (a1d g 𝔫).1 hev
-  refine ⟨𝔫, ⟨hs 0 hz, hsp, fun A hA => ?_⟩, fun t ht => ⟨hs t ht, ?_⟩, fun a b ha hb => ?_⟩
-  · rw [← hJ 0 hz]
-    exact hnor _ (Submodule.subset_span ⟨A, hA, rfl⟩)
-  · rw [← hJ 0 hz, ← hJ t ht]
-    exact (h3 t ht).2.1
-  · have h1 := card_le_of_rk s _ hind (s.filter fun i => i.isLeft) (Finset.filter_subset _ _) a _ ha (by
-      rintro (p | p) hp
-      · exact ⟨p.1, fun u _ => rfl⟩
-      · simp at hp)
-    have h2 := card_le_of_rk s _ hind (s.filter fun i => ¬ i.isLeft) (Finset.filter_subset _ _) b _ hb (by
-      rintro (p | p) hp
-      · simp at hp
-      · exact ⟨f p, fun u hu => by simp only [Sum.elim_inr, hx, hsym u hu]⟩)
-    have h4 := Finset.card_filter_add_card_filter_not (s := s) fun i => i.isLeft
-    have h5 : pp (SiegelComplexStructureOfCoords (upperTriangleCoords (τ 0))) = anti (τ 0) := by rw [anti_eq, SiegelComplexStructureOfCoords, hsym 0 hz]
-    unfold md rs
-    rw [← h5]
-    beta_reduce at hdim
-    omega
-
 end SiegelZilberPink.AxSchanuelOnArc

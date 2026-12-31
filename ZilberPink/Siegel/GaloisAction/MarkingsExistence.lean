@@ -171,26 +171,4 @@ theorem exists_marking_congruent_mod (l1 : L1) (l2 : L2) (h1 : GaloisMarkingExis
     e, e₁]
   exact congrArg _ (cg_iff.1 a)
 
-theorem th_shift (τ : Pt g) (y : SymplecticIndex g → ℚ) (m : SymplecticIndex g → ℤ) : th τ (fun i => y i + m i) =
-    ex ((∑ j, ((y (.inl j) : ℂ) * m (.inr j) - y (.inr j) * m (.inl j) + m (.inl j) * m (.inr j))) / 2) * th τ y := by
-  have : (fun i => ((y i + m i : ℚ) : ℂ)) = (fun i => (y i : ℂ)) + cz m := by ext i; simp [cz_apply_eq_intCast]
-  rw [th_eq, th_eq, this, complexTheta_add_intVector, chi, ← ex_add, om_J_eq_dotProduct]
-  congr 2
-  simp only [dotProduct, cz_apply_eq_intCast, Function.comp, Finset.sum_add_distrib, Finset.sum_sub_distrib, mul_comm (y _ : ℂ)]
-  ring
-theorem th_levels (M M' : ℕ) (h : 0 < M') (hd : M ∣ M') :
-    (thForms M : Set (Pt g → ℂ)) ⊆ thForms M' ∧ stab g M' ≤ stab g M := by
-  obtain ⟨e, rfl⟩ := hd
-  have he := Nat.pos_of_mul_pos_left h
-  let φ : LevelCharacteristic g M → LevelCharacteristic g (M * e) := fun c i => ⟨c i * e, Nat.mul_lt_mul_of_pos_right (c i).2 he⟩
-  have hφ : ∀ τ, thetaNull₂ (M * e) τ ∘ φ = thetaNull₂ M τ := fun τ => by
-    ext c; simp only [thetaNull₂, Function.comp, φ]; congr 1; ext i
-    push_cast; exact mul_div_mul_right _ _ (by exact_mod_cast he.ne')
-  refine ⟨?_, Subgroup.closure_mono fun γ hγ τ hτ => ?_⟩
-  · rintro f ⟨k, P, hP, -, rfl⟩
-    exact ⟨k, MvPolynomial.rename φ P, hP.rename_isHomogeneous, fun _ => trivial, by
-      simp only [MvPolynomial.eval_rename, hφ]⟩
-  · obtain ⟨s, hs, h⟩ := hγ τ hτ
-    exact ⟨s, hs, by rw [← hφ, ← hφ, h]; rfl⟩
-
 end SiegelZilberPink.ThetaGaloisAction

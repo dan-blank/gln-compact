@@ -33,7 +33,6 @@ theorem mc_apply (X : Matrix ι ι ℤ) (i j : ι) : mc X i j = X i j := rfl
 theorem rc_apply (X : Matrix ι ι ℝ) (i j : ι) : rc X i j = X i j := rfl
 theorem realMatrixOfInt_apply (X : Matrix ι ι ℤ) (i j : ι) : mr X i j = X i j := rfl
 theorem mc_T (X : Matrix ι ι ℤ) : mc Xᵀ = (mc X)ᵀ := rfl
-theorem rc_T (X : Matrix ι ι ℝ) : rc Xᵀ = (rc X)ᵀ := rfl
 theorem mr_transpose (X : Matrix ι ι ℤ) : mr Xᵀ = (mr X)ᵀ := rfl
 theorem complexify_realMatrixOfInt (X : Matrix ι ι ℤ) : rc (mr X) = mc X := by ext i j; simp [rc_apply, realMatrixOfInt_apply, mc_apply]
 theorem mc_smul (n : ℤ) (X : Matrix ι ι ℤ) : mc (n • X) = (n : ℂ) • mc X := by
@@ -117,7 +116,6 @@ theorem om_add_right₂ : om Ω x (y + z) = om Ω x y + om Ω x z := by simp [om
 theorem bilinearForm_smul_left : om Ω (c • x) y = c * om Ω x y := by simp [om]
 theorem om_smul_right₂ : om Ω x (c • y) = c * om Ω x y := by simp [om, mulVec_smul]
 theorem om_zero_left : om Ω 0 y = 0 := by simp [om]
-theorem om_zero_right : om Ω x 0 = 0 := by simp [om]
 theorem bilinearForm_mulVec_mulVec (a : Matrix ι ι ℂ) : om Ω (a *ᵥ x) (a *ᵥ y) = x ⬝ᵥ (aᵀ * mc Ω * a) *ᵥ y := by
   unfold om; rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose]
 end

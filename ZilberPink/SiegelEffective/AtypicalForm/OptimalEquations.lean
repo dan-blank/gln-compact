@@ -1,4 +1,3 @@
-import ZilberPink.SiegelEffective.AtypicalForm.EquationsStatement
 import ZilberPink.SiegelEffective.UniformBounds.CuttingOut
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
@@ -64,15 +63,5 @@ theorem cut_orb (f : SiegelBackgroundResults) {𝒯} (hl : Lvl g M 𝒯) {Γ : S
     · rintro ⟨_, ⟨γ, h, rfl⟩, τ', h', rfl⟩
       obtain ⟨s, k⟩ := QuotientGroup.mk_out_eq_mul (stab g M) γ
       exact ⟨γ, h, _, st _ s.2 τ' h', by rw [k, act_mul_eq f.fL2 _ _ (hs h')]⟩
-
-theorem effectiveCut_of (f : SiegelBackgroundResults) (hg : EffectiveGoodLevel) (h : Effective) : EffectiveCut :=
-  fun g M h0 h1 Γ hΓ V hV δ D K hK hc W hW =>
-  cut_orb f (hg g M h0 h1).lvl hΓ (ω := SiegelTowerBound g M δ 1 * D) (Nat.le_add_left _ _)
-    (((Nat.le_add_left _ _).trans (Nat.le_add_right _ _)).trans (Nat.le_add_right _ _))
-    ((Nat.le_add_left _ _).trans (Nat.le_add_right _ _))
-    (((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)).trans (Nat.le_add_right _ _)) hW.1
-    fun c => by
-      obtain ⟨n, P, p1, p2, p3, p4⟩ := (((h g M h0 h1 Γ hΓ V hV).2 δ D 1 K one_pos hK hc).2.2 W hW).1 c
-      exact ⟨n, P, by rwa [Nat.cast_one, div_one, Real.rpow_one, ← Nat.cast_mul] at p1, p2, ⟨p3.1, fun _ => trivial⟩, p4⟩
 
 end SiegelEffective.X

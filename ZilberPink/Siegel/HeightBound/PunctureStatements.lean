@@ -63,15 +63,6 @@ def NonvanishingNearHyperplane : Prop := ∀ (d : Type) [Fintype d] (h : MvPolyn
   ∃ (a : d → ℤ) (ε : ℝ), 0 < ε ∧ (∀ i, |(a i : ℝ)| ≤ X) ∧ ∀ y ∈ ball (fun i => (a i : ℂ)) ε, ∀ z : ℂ, z ≠ 0 →
     ‖z‖ ≤ Real.exp (-X ^ 3) → eval (fun i => Option.elim i z y) (intPolynomialToComplex h) ≠ 0
 def ExistsAlgIndependentPointNear : Prop := ∀ (d : Type) [Fintype d] (a : d → ℂ) (ε : ℝ), 0 < ε → ∃ y ∈ ball a ε, AlgebraicIndependent ℚ y
-def BasePointChoice : Prop := ∃ c : ℕ, ∀ (d : Type) [Fintype d] (h : MvPolynomial (Option d) ℤ) (X : ℝ), 2 ≤ X → Size X h →
-  h ≠ 0 → MvPolynomial.X none ∣ h → ∃ (r ε : ℝ) (a : d → ℂ) (o : Option d → ℂ) (D : MvPolynomial (Option d) ℂ),
-    let b := ray r a I
-    0 < r ∧ 0 < ε ∧ (∀ y ∈ ball a ε, ∀ u ∈ UpperHalfPlaneSet₃, eval (ray r y u) (intPolynomialToComplex h) ≠ 0) ∧
-    (∀ o', eval o' D ≠ 0 → Most (intPolynomialToComplex h) b o') ∧ eval o D ≠ 0 ∧ (zer (intPolynomialToComplex h) b o).Finite ∧
-    (zer (intPolynomialToComplex h) b o).Nonempty ∧ ((zer (intPolynomialToComplex h) b o).ncard : ℝ) ≤ X ∧ IsSeparatedBounded (zer (intPolynomialToComplex h) b o) (Real.exp (-X ^ c)) ∧
-    ∀ m Q : ℕ, 0 < Q → m ≤ Q → RatPt (X ^ c + Real.log Q) (b + ((m : ℂ) / Q) • o)
-def BasePointChoiceOfParts : Prop := DiscriminantOnLine → IntegerRootSeparation → LineRestrictionSize → NonvanishingNearHyperplane → BasePointChoice
-
 def DoublingMatrixAlgebra : Prop := ∀ g, (∀ (R : Type) [CommRing R], ∃ φ : (Bool → Mat g R) →ₐ[R] Mat (g + g) R, (∀ a, φ a = doublingMatrix a) ∧
     (∀ a : Bool → Mat g R, (doublingMatrix a)ᵀ = doublingMatrix fun j => (a j)ᵀ) ∧ doublingMatrix (fun _ => J (Fin g) R) = J (Fin (g + g)) R ∧
     ∀ (a : Bool → Mat g R) i j p q, doublingMatrix a (Sum.map (emb i) (emb i) p) (Sum.map (emb j) (emb j) q) =
@@ -125,14 +116,4 @@ structure Gd {G : Type} [Group G] (c₀ : ℕ) (ρ : Bool → G →* Sp g) (𝒯
   eq : ∀ γ ∈ A, ∀ j, Eqv (Real.exp Y) (τ₀ j) (act (ρ j γ).1 (τ₀ j))
   est : ∀ m Q : ℕ, 0 < Q → m ≤ Q → (m : ℝ) / Q < a.R → ∃ τ ∈ 𝒯, τ false = sym (a.β (m / Q)) ∧
     ∃ (𝔥 : Lie g) (N : ℕ), Adm' 𝔥 (τ false) ∧ Den (𝔥 : Set (Mat g ℚ)) N ∧ (N : ℝ) ≤ (Y + Real.log Q) ^ c₀
-def ShortMonodromy : Prop := ∀ (g c₀ : ℕ), ∃ c : ℕ, ∀ (d e : Type) [Fintype d] [Fintype e] (X : ℝ)
-  (h : MvPolynomial (Option d) ℤ) (S : Set (Tot (g + g) (Option d) e)) (Γ : Subgroup (Sp (g + g)))
-  (ρ : Bool → Γ →* Sp g), 2 ≤ X → Size X h → MvPolynomial.X none ∣ h → IsCov (intPolynomialToComplex h) S Γ → InSiegelHalfSpace S → IsConnected S →
-  Blk S Γ ρ → (∀ γ ∈ Γ, Cong 4 γ.1 1) → FibreOrbitsLe X S Γ → Ari c₀ X S →
-  ∃ r y n β per T A a τ₀, PunctureBranches (intPolynomialToComplex h) S Γ ρ X r y n β per T ∧ Gd c₀ ρ (projectionDatum S) A a τ₀ (X ^ c) ∧ X ≤ X ^ c ∧
-    (∃ α : Sp g, Bd (Real.exp (X ^ c)) (cx (act α.1 (τ₀ false)))) ∧
-    ∀ i j, Eqv (Real.exp (X ^ c)) (τ₀ j) (act (ρ j (T i)).1 (τ₀ j)) ∧
-      ∀ b, Lim (fun u => prV j (β i u).1) b → Eqv (Real.exp (X ^ c)) (τ₀ j) (sym b)
-def ShortMonodromyOfParts : Prop := AxSchanuelOnArc.J2 → AxSchanuelOnArc.J3 → AxSchanuelOnArc.C2b → ChainOperations → ZariskiLefschetzLine → ShortGenerators → HodgeFormComparison → ChainLengthBound → LocalMonodromyAtPuncture → BranchPeriodicity → NearbyLiftComparison → ExistsAlgIndependentPointNear → BasePointChoice →
-  DoublingSiegelSpace → FamilyOfPairsTensor → ShortMonodromy
 end SiegelZilberPink.SiegelHeightBound

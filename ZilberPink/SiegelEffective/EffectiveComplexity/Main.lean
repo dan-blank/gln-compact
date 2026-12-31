@@ -241,13 +241,4 @@ theorem effectiveEstimate_of (f : Frame) (lN : SiegelEffective.LemNn) : SiegelEf
     exact ⟨τ₁, k₁, i1, i2.trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) b1)), i3, fun N₁ h =>
       (i4 N₁ h).imp fun N hN => ⟨hN.1, hN.2.trans (Nat.pow_le_pow_right (by omega) b1)⟩⟩
 
-theorem T6n_of (f : Frame) (rd : N.SiegelReductionExplicit) : T6n := fun g R₀ hR hκ => by
-  have := N.red_pos g
-  obtain ⟨κ, β, H⟩ := T.t6x f.hL2 f.hL4 f.hL9 f.specialDomainsAdmissible₃ f.lieTransportOfStructure₃ Z2n_holds (leaves.hG4 f.hL2 f.lieTransportOfStructure₃)
-    (g6n f.hL5 (effectiveProjectorSizeBound_of f.hL1 f.hL5)) (c := 1 / N.red g) (by positivity)
-    (fun τ h => ((rd g).1 τ h).imp fun _ => (rd g).2 _) (hR.E 1) (SiegelEffective.up0 1 hκ) (by
-      rw [one_div, inv_inv, N.red]; exact Nat.cast_le.2 (SiegelEffective.step0 hR (by repeat' first | exact SiegelEffective.Le.atom (by with_reducible assumption) | exact SiegelEffective.LeR.at' (by with_reducible assumption) (by positivity) | exact SiegelEffective.LeR.sqrt (by with_reducible assumption) | (with_reducible first | apply SiegelEffective.Le.add | apply SiegelEffective.Le.mul | apply SiegelEffective.Le.pow | apply SiegelEffective.Le.fact | apply SiegelEffective.LeR.cast | apply SiegelEffective.LeR.add | apply SiegelEffective.LeR.mul | apply SiegelEffective.LeR.pow | apply SiegelEffective.LeR.div | apply SiegelEffective.LeR.sub | apply SiegelEffective.LeR.abs | apply SiegelEffective.LeR.log | apply SiegelEffective.LeR.inv_mul | apply SiegelEffective.LeR.inv_pow | apply SiegelEffective.LeR.inv_div) | exact SiegelEffective.Le.num | exact SiegelEffective.LeR.num)))
-  rw [SiegelEffective.E_E] at β
-  exact ⟨κ, SiegelEffective.up β, H⟩
-
 end SiegelZilberPink.MumfordTateComplexityBound

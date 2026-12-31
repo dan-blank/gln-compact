@@ -65,43 +65,4 @@ theorem core (l1 : L1) (l2 : L2) (l3 : L3) (l4 : L4) (l12 : LieTransportOfStruct
   convert add_mem hZ (z2 _ st t ht _ hx) using 1
   noncomm_ring
 
-theorem end_main (l1 : L1) (l2 : L2) (l3 : L3) (l4 : L4) (l9 : L9) (l10 : TightHullExists) (l11 : SpecialDomainsAdmissible) (l12 : LieTransportOfStructure) (idl : IdealDenominatorBound) :
-    NormaliserIdealBound := fun g => by
-  obtain ⟨c, idl⟩ := idl g
-  refine ⟨c, fun G _ ρ 𝒯 𝔥 𝔥' N F s hs τ hτ ha ⟨x, x1, x2, x3⟩ ha' hd hn => ?_⟩
-  obtain ⟨𝔫, mem, nor⟩ := core l1 l2 l3 l4 l12 F 𝔥.normalizer hs (realSpan_mono₂ 𝔥.le_normalizer ha.1.2.2)
-  obtain ⟨𝔨, k1, k2, k3, k4⟩ := (l10 g 𝔫 _).1 (nor s hs)
-  have pf := ((l10 g 𝔨 _).2 k2).2.1
-  have hJ := ((l1 g).1 _ hn.1).1
-  have an : ∀ Y, Y ∈ anti (s false) ↔ cx (s false) * Y + Y * cx (s false) = 0 := fun Y => Iff.rfl
-  have m1 : 𝔨 ≤ mt (s false) := k2.2 _ fun Y ⟨y1, y2⟩ => by
-    have y3 := ((mem Y).1 (realSpan_mono₂ k1 y1)).2 1
-    rw [map_one, adjointAction_one] at y3
-    have y4 := commutator_mem_of_mem_realSpan (((l4 g).2.2.1 𝔥 Y).1 y3) _ ha.1.2.2
-    have y5 := commutator_mem_of_mem_realSpan (x := cx (s false)) (U := rs (mt (s false))) (fun A hA => by
-      have := commutator_mem_of_mem_realSpan (x := toR A) (U := rs (mt (s false))) (fun B hB => by
-        have := ratMatrixToReal_mem_realSpan (ha.2 A hA B hB)
-        rwa [ratMatrixToReal_sub, ratMatrixToReal_mul, ratMatrixToReal_mul] at this) _ ha.1.2.2
-      simpa only [neg_sub] using neg_mem this) _ y4
-    have y6 := (an Y).1 y2
-    refine ((rs (mt (s false))).smul_mem_iff (show ((4 : ℕ) : ℝ) ≠ 0 by norm_num)).1 ?_
-    rw [Nat.cast_smul_eq_nsmul]
-    convert y5 using 1
-    linear_combination (norm := noncomm_ring) hJ * Y + 3 * Y * hJ - 2 * y6 * cx (s false)
-  obtain ⟨-, -, d1, d2, -⟩ := (l11 g _).2.1 𝔥' ha'.1
-  have m2 : 𝔨 ≤ 𝔥' := m1.trans (((l4 g).2.2.2.2 _ hn.1).2 _ ((d2 _).1 ((d1 _).2 hn)).2.2)
-  have m3 : mt (τ false) ≤ 𝔫.normalizer :=
-    ((l4 g).2.2.2.2 _ ha'.1.1).2 _ (((l4 g).2.2.1 𝔫 _).2 (nor τ hτ).2.2)
-  obtain ⟨N', n1, n2⟩ := idl 𝔥' 𝔨 _ N hn k2.1 m2 (fun y hy => (LieSubalgebra.mem_normalizer_iff _ _).2
-    (jac pf (fun a h => k4 (jac pf (fun a h => m3 (ha'.2 y hy a (m2 h))) k1 a h)) le_rfl)) pf hd
-  refine ⟨𝔨, N', fun h0 => x3 ?_, k2, m1, n2, by exact_mod_cast n1⟩
-  have := (((l9 g 𝔫 _ (nor s hs)).2.2.2.1 𝔨 k2.1).1.1 k3.symm.subset)
-    ⟨commutator_mem_of_mem_realSpan (nor s hs).2.2 x ((mem x).2 ⟨x1, x2⟩), (an _).2 (by linear_combination (norm := noncomm_ring) hJ * x - x * hJ)⟩
-  have z := map_mem_of_mem_realSpan (𝔩 := 𝔨) LinearMap.id ⊥ (fun A hA => by
-    rw [h0, LieSubalgebra.mem_bot] at hA
-    rw [hA, Submodule.mem_bot]; ext; simp [toR]) _ this
-  exact (sub_eq_zero.1 z).symm
-
-theorem end_of : NormaliserIdealBoundOfParts := fun l1 l2 l3 l4 _ l9 l10 l11 l12 idl => end_main l1 l2 l3 l4 l9 l10 l11 l12 idl
-
 end SiegelZilberPink.SiegelHeightBound.G

@@ -80,15 +80,6 @@ theorem small_field {ι : Type} (x : ι → ℂ) {X : ℕ} (h : ∀ i, IsIntegra
     · rcases Finset.mem_insert.1 hj with rfl | hj
       · exact (le_sup_right : _ ≤ k ⊔ _) (IntermediateField.mem_adjoin_simple_self ℚ _)
       · exact (le_sup_left : k ≤ k ⊔ _) (c j hj)
-theorem ext_aut (H : ∀ L : Subfield ℂ, Countable L → ∀ ι : L →+* ℂ, ∃ σ : ℂ ≃+* ℂ, ∀ y : L, σ y = ι y)
-    {E : Type} [Field E] [Countable E] (f f' : E →+* ℂ) : ∃ σ : ℂ ≃+* ℂ, ∀ x, σ (f x) = f' x := by
-  obtain ⟨σ, h⟩ := H f.fieldRange f.rangeRestrictField_bijective.2.countable
-    (f'.comp (RingEquiv.ofBijective _ f.rangeRestrictField_bijective).symm.toRingHom)
-  refine ⟨σ, fun x => (h (RingEquiv.ofBijective _ f.rangeRestrictField_bijective x)).trans ?_⟩
-  exact congrArg f' (RingEquiv.symm_apply_apply _ x)
-theorem basis_countable {σ L : Type} [Finite σ] [Field L] [CharZero L] [IsAlgClosed L] {T : σ → L}
-    (h : IsTranscendenceBasis ℚ T) : Countable L :=
-  Cardinal.mk_le_aleph0_iff.1 ((IsAlgClosed.cardinal_le_max_transcendence_basis' T h).trans (by simp))
 theorem natCast_le_pow_of_two_le₄ {W : ℝ} (hW : 2 ≤ W) (n : ℕ) : (n : ℝ) ≤ W ^ n :=
   le_trans (by exact_mod_cast Nat.lt_two_pow_self.le) (pow_le_pow_left₀ (by norm_num) hW n)
 theorem add_le_pow_add_succ_of_le_pow {W a b : ℝ} (hW : 2 ≤ W) {m n : ℕ} (h : a ≤ W ^ m) (h' : b ≤ W ^ n) : a + b ≤ W ^ (m + n + 1) := by

@@ -50,7 +50,4 @@ def SiegelTowerBound (g M δ e : ℕ) : ℕ := powerTower (16 * g ^ 4 + 40) (δ 
 
 def Effective : Prop := ∀ g M, 0 < M → lev g ∣ M → Bound g M (SiegelTowerBound g M) (kap M)
 
-theorem Effective.uniform (h : Effective) : Uniform := fun g =>
-  ⟨lev g, Nat.factorial_pos _, fun M h₀ h₁ => ⟨_, _, h g M h₀ h₁⟩⟩
-
 end SiegelEffective

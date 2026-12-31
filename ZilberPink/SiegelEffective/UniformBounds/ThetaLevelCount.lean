@@ -1,5 +1,8 @@
 import ZilberPink.SiegelEffective.UniformBounds.FibrePowerStatements
-import ZilberPink.SiegelEffective.OptimalSubvarieties.NumberDegreeComplexity
+import ZilberPink.SiegelEffective.OptimalSubvarieties.FormalTheorem
+import ZilberPink.SiegelEffective.OptimalSubvarieties.FieldsOfDefinition
+import ZilberPink.SiegelEffective.OptimalSubvarieties.NoetherianQuotients
+import ZilberPink.SiegelEffective.OptimalSubvarieties.Constants
 import ZilberPink.SiegelEffective.Monotonicity
 
 set_option autoImplicit false

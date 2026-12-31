@@ -11,7 +11,6 @@ variable {g : ℕ}
 
 lemma aut_of (h : F.ComplexAutomorphismExtension₂) : Aut := fun L c => (h L c).1
 
-lemma ex_add (a b : ℂ) : ex (a + b) = ex a * ex b := by rw [ex, ex, ex, mul_add, Complex.exp_add]
 lemma ex_int (n : ℤ) (a : ℂ) : ex (n * a) = ex a ^ n := by
   rw [ex, ex, ← Complex.exp_int_mul]; congr 1; ring
 lemma ex_prim {n : ℕ} (h : n ≠ 0) : IsPrimitiveRoot (ex (1 / n)) n := by
@@ -170,20 +169,4 @@ lemma un4 (H : SiegelNullsSystem) {M l : ℕ} (hM : 4 ∣ M) (M0 : 0 < M) (l0 : 
   obtain ⟨c', c₁, n, e1, e2⟩ := lv4 hM M0 l0 c
   refine ⟨c', 4 * (2 * l) ^ 2 * sg n + 2 * (2 * l) * sp n ((l : ℤ) • c₁), fun τ hτ c₀ h0 => ?_⟩
   rw [e1, (sys_and_nz_un H l0 hτ h0).1.per, un, e2, ratio]
-lemma isAlgebraic_un₂ (H : SiegelNullsSystem) {M l : ℕ} (hM : 4 ∣ M) (M0 : 0 < M) (l0 : l ≠ 0) {τ : Pt g} (hτ : τ ∈ siegel g) {c₀ : LevelCharacteristic g M}
-    (h0 : thetaNull₂ M τ c₀ ≠ 0) (ha : ∀ c, IsAlgebraic ℚ (ratio M c₀ τ c)) (a : SymplecticIntVec g) : IsAlgebraic ℚ (un l c₀ τ a) := by
-  have S := (sys_and_nz_un H l0 hτ h0).1
-  have i := integral S (by omega) (algebraicClosure ℚ ℂ).toSubring (fun m => by
-    obtain ⟨c', e, he⟩ := un4 H hM M0 l0 ((2 : ℤ) • m)
-    have : (2 * l : ℤ) • m = (l : ℤ) • (2 : ℤ) • m := by module
-    rw [this, he τ hτ c₀ h0]
-    refine mem_algebraicClosure_iff.2 (IsAlgebraic.mul (IsAlgebraic.of_pow (n := 8 * (2 * l : ℤ).natAbs ^ 2) ?_ ?_) (ha c'))
-    · have : 0 < (2 * l : ℤ).natAbs := by omega
-      positivity
-    · rw [zpow_one S]; exact isAlgebraic_one) a
-  have i' : IsIntegral (algebraicClosure ℚ ℂ) (2 ^ g * un l c₀ τ a) := i
-  have := i'.isAlgebraic.restrictScalars ℚ
-  have t : IsAlgebraic ℚ ((2 : ℂ) ^ g)⁻¹ := ((isAlgebraic_nat 2).pow g).inv
-  simpa using t.mul this
-
 end SiegelZilberPink.ThetaNullArithmetic

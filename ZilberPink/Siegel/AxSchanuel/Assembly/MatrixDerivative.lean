@@ -18,13 +18,6 @@ theorem lin_expand [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (l : 
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [← smul_eq_mul, ← map_smul, smul_single, smul_eq_mul, mul_one]
 
-theorem analyticAt_linearMap_matrix [Fintype m] [Fintype n] (l : Matrix m n 𝕜 →ₗ[𝕜] 𝕜) {f : E → Matrix m n 𝕜} {x : E}
-    (hf : ∀ i j, AnalyticAt 𝕜 (fun y => f y i j) x) : AnalyticAt 𝕜 (fun y => l (f y)) x := by
-  classical
-  simp only [fun y => lin_expand l (f y)]
-  exact Finset.analyticAt_fun_sum _ fun i _ => Finset.analyticAt_fun_sum _ fun j _ =>
-    (hf i j).fun_mul analyticAt_const
-
 theorem lin_fderiv [Fintype m] [Fintype n] (l : Matrix m n 𝕜 →ₗ[𝕜] 𝕜) {f : E → Matrix m n 𝕜} {x : E}
     (hf : ∀ i j, DifferentiableAt 𝕜 (fun y => f y i j) x) (z : E) :
     fderiv 𝕜 (fun y => l (f y)) x z = l (entrywiseDirectionalDeriv 𝕜 f x z) := by

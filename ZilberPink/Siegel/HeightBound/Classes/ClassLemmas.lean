@@ -6,21 +6,6 @@ open Matrix Complex NumberField IsDedekindDomain
 open SiegelZilberPink.MumfordTateComplexityBound (Fld ThetaPointInField House)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-theorem idx (g M : ℕ) : ∃ (m : ℕ) (I : Idx g M m), ∀ (F : Type) (z ζ χ χ' : F) (u u' ρ ρ' : LevelCharacteristic g M → F),
-    ∃ ξ : Fin m → F, ξ I.z = z ∧ ξ I.ζ = ζ ∧ ξ I.χ = χ ∧ ξ I.χ' = χ' ∧ (∀ c, ξ (I.u c) = u c) ∧
-      (∀ c, ξ (I.u' c) = u' c) ∧ (∀ c, ξ (I.ρ c) = ρ c) ∧ (∀ c, ξ (I.ρ' c) = ρ' c) ∧
-      ∀ W : F → Prop, W z → W ζ → W χ → W χ' → (∀ c, W (u c)) → (∀ c, W (u' c)) → (∀ c, W (ρ c)) →
-        (∀ c, W (ρ' c)) → ∀ i, W (ξ i) := by
-  let e := Fintype.equivFin (Fin 4 × Option (LevelCharacteristic g M))
-  refine ⟨_, ⟨e (0, none), e (1, none), e (2, none), e (3, none), fun c => e (0, some c), fun c => e (1, some c),
-    fun c => e (2, some c), fun c => e (3, some c)⟩, fun F z ζ χ χ' u u' ρ ρ' =>
-    ⟨fun i => (e.symm i).2.elim (![z, ζ, χ, χ'] (e.symm i).1) (![u, u', ρ, ρ'] (e.symm i).1), by simp, by simp, by simp,
-      by simp, by simp, by simp, by simp, by simp, ?_⟩⟩
-  intro W h1 h2 h3 h4 h5 h6 h7 h8 i
-  obtain ⟨⟨a, o⟩, rfl⟩ := e.surjective i
-  simp only [Equiv.symm_apply_apply]
-  fin_cases a <;> cases o <;> simp [*]
-
 theorem cover {ι : Type} [Fintype ι] (R : ι → ℕ → Prop) (B : ι → ℝ) (𝒬 : Finset ℕ) (h : ∀ p ∈ 𝒬, ∃ i, R i p)
     (hB : ∀ i (s : Finset ℕ), (∀ p ∈ s, R i p) → ∑ p ∈ s, Real.log p ≤ B i) :
     ∑ p ∈ 𝒬, Real.log p ≤ ∑ i, B i := by
@@ -188,46 +173,4 @@ theorem zeta_pow {M : ℕ} (M0 : 0 < M) : ex (1 / (8 * M ^ 2)) ^ (8 * M ^ 2) = 1
   · rw [ex_pow, ex]; convert Complex.exp_two_pi_mul_I using 2; push_cast; field_simp
   · rw [ex_pow, zt]; congr 1; push_cast; field_simp; norm_num
 
-theorem wrap (hC : OneClassBound) (hH : HeightChangeOfField) (g M m : ℕ) (lv : IsGoodLevelWithMarking g M) : ∃ c : ℕ, ∀ (I : Idx g M m) (c₀ : LevelCharacteristic g M) (t : ThetaNullType g M)
-    (τ τ' : Pt g) (k : Fld) [NumberField k] (y : Fin m → k) (𝔥 : Lie g) (N P : ℕ) (v : MatrixTensorSquare₂ g ℤ) (v' : ℕ → MatrixTensorSquare₂ g ℤ)
-    (𝒬 : Finset ℕ) (H : ℝ), 0 ≤ H → IsThetaPointOfPair I c₀ τ τ' (fun i => y i) → IsOfThetaNullType I P y t → y I.z ≠ 0 → Adm' 𝔥 τ → IsProj 𝔥 N v →
-    2 ≤ P → Module.finrank ℚ k ≤ P ^ 2 → N ≤ 2 ^ P →
-    (∀ i, Height.logHeight₁ (y i) ≤ (4 ^ g + 4) * (P ^ 2 * H) + 2 * P ^ 2) →
-    (∀ p ∈ 𝒬, p.Prime ∧ p ≠ 2 ∧ ∃ w : ValuationSubring k, w.valuation (p : k) < 1 ∧ (∀ i, y i ∈ w) ∧
-      w.valuation (y I.z) < 1 ∧ ∀ O : ValuationSubring ℂ, O.comap (algebraMap k ℂ) = w → ∀ l : ℕ, l.Prime → P < l →
-        M + 2 * g < l → l ≠ p → MM l v (v' l) (y I.ζ : ℂ) (y I.z : ℂ) (un l c₀ τ) (un l c₀ τ') O t) →
-    Small τ (P ^ c) ∨ ∑ p ∈ 𝒬, Real.log p ≤ H / P + P ^ c := by
-  obtain ⟨c, hC⟩ := hC g M m lv
-  obtain ⟨c', hc⟩ := ((((((PowerBounded₂.const (m * (4 ^ g + 4))).mul ((PowerBounded₂.id.pow 2).mul PowerBounded₂.id)).add (PowerBounded₂.id.pow 2)).add PowerBounded₂.id).add
-    (PowerBounded₂.const (M + 2 * g))).pow c).add ((PowerBounded₂.const (m * 2)).mul (PowerBounded₂.id.pow 2))
-  refine ⟨c', fun I c₀ t τ τ' k _ y 𝔥 N P v v' 𝒬 H H0 hat his hz had hpr P2 hk hN hy hQ => ?_⟩
-  have hc := hc P P2
-  beta_reduce at hc
-  obtain ⟨Q, hQ'⟩ : ∃ Q, Q = m * (4 ^ g + 4) * (P ^ 2 * P) + P ^ 2 + P + (M + 2 * g) := ⟨_, rfl⟩
-  rw [← hQ'] at hc
-  have PQ : P ≤ Q := by omega
-  have hc' : (Q : ℝ) ^ c + m * 2 * P ^ 2 ≤ P ^ c' := by exact_mod_cast hc
-  have n1 : (0 : ℝ) ≤ m * 2 * P ^ 2 := by positivity
-  rcases hC I c₀ t τ τ' k y 𝔥 N Q v v' 𝒬 hat (is_map (RingHom.id k) his PQ) hz had hpr (P2.trans PQ) (by omega)
-    (hN.trans (Nat.pow_le_pow_right two_pos PQ)) (fun p hp => by
-      obtain ⟨pp, p2, w, wp, wy, wz, hM⟩ := hQ p hp
-      exact ⟨pp, p2, w, wp, wy, wz, fun O e l lp hl => hM O e l lp (by omega) (by omega)⟩) with h | h
-  · exact .inl (small_mono h (by linarith))
-  refine .inr (h.trans ?_)
-  have h1 := ((hH k k _ y).2.2).trans (Finset.sum_le_card_nsmul _ _ _ fun i _ => hy i)
-  rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
-  have P0 : (0 : ℝ) < P := Nat.cast_pos.2 (by omega)
-  have Q1 : (1 : ℝ) ≤ Q := Nat.one_le_cast.2 (by omega)
-  have h2 : (m : ℝ) * (4 ^ g + 4) * (P ^ 2 * P) ≤ Q := by
-    have : m * (4 ^ g + 4) * (P ^ 2 * P) ≤ Q := by omega
-    exact_mod_cast this
-  have h3 : (Height.logHeight fun o : Option (Fin m) => o.elim 1 y) / Q ≤ H / P + m * 2 * P ^ 2 := by
-    rw [div_le_iff₀ (by linarith)]
-    refine h1.trans ?_
-    have a := mul_le_mul_of_nonneg_left h2 (div_nonneg H0 P0.le)
-    have b := mul_le_mul_of_nonneg_left Q1 n1
-    have e : H / P * (m * (4 ^ g + 4) * (P ^ 2 * P)) = m * ((4 ^ g + 4) * (P ^ 2 * H)) := by field_simp
-    rw [e] at a
-    nlinarith
-  linarith
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate

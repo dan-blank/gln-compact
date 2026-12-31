@@ -24,11 +24,6 @@ private theorem act_mul_apply (hL2 : L2) (a b : Sp g) {τ : Pt g} (hτ : τ ∈ 
     exact Matrix.map_mul
   rw [h1, h1, h1, hq, ((h4 _ (h2 b).1).2 τ hτ).2.2 _ (h2 a).1]
 
-private theorem act_one_apply (hL2 : L2) (τ : Pt g) : act (1 : Sp g).1 τ = τ := by
-  obtain ⟨h1, -, h3, -⟩ := hL2 g
-  have hq : toQ (1 : Sp g).1 = 1 := Matrix.map_one _ Int.cast_zero Int.cast_one
-  rw [h1, hq, (h3 τ).1]
-
 private theorem image_act_orb (hL2 : L2) {Γ : Subgroup (Sp g)} {δ : Sp g} (hδ : δ ∈ Γ)
     {D : Set (Pt g)} (hD : D ⊆ siegel g) : act δ.1 '' orb Γ D = orb Γ D := by
   ext x

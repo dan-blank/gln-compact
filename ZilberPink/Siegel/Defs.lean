@@ -132,12 +132,6 @@ def FixedPartForBranch : Prop := ∀ g, Lev fun M => ∀ W : Set (Pt g), Subvari
     ∀ A ∈ 𝔩, ∃ (n : ℕ) (c : Fin n → ℚ) (γ : Fin n → Sp g),
       (∀ i, γ i ∈ stab g M ∧ ∀ τ ∈ B, act (γ i).1 τ ∈ B) ∧ ∀ Y : Mat g ℚ, IsSymplecticLie Y →
         A * Y - Y * A = ∑ i, c i • (toQ (γ i).1 * Y * toQ (γ i)⁻¹.1 - Y)
-def ThetaPointCount : Prop := ∀ g, Lev fun M => ∀ (V : Set (Pt g)) (c ε : ℝ), Closed (thForms M) V → 0 < c → 0 < ε →
-  ∃ C : ℝ, ∀ (T : ℝ) (S : Finset (Pt g)) (v : Pt g → MatrixTensorSquare₂ g ℤ), 1 ≤ T →
-    (∀ p ∈ S, p ∈ V ∧ Reduced c p ∧ Keeps ((v p).map (Int.cast : ℤ → ℂ)) p ∧ ∀ a b, |(v p a b : ℝ)| ≤ T) →
-    C * T ^ ε < S.card → ∃ p ∈ S, ∃ p' ∈ S, ∃ (τ : ℂ → Pt g) (w : ℂ → MatrixTensorSquare₂ g ℂ),
-      Arc τ ∧ Hol (ent w) ∧ τ 0 = p ∧ w 0 = (v p').map (Int.cast : ℤ → ℂ) ∧ RkLe 1 (ent w) ∧
-        ∀ t ∈ Metric.ball (0 : ℂ) 1, τ t ∈ V ∧ Keeps (w t) (τ t)
 def ComplexityBoundOn (F : Subfield ℂ) (M : ℕ) (V : Set (Pt g)) : Prop := ∃ c κ : ℕ, ∀ d : ℕ, ∀ τ ∈ V, DegLe F M d τ →
   ∃ (𝔥 : Lie g) (N : ℕ), Adm 𝔥 τ ∧ md 𝔥 τ = sd τ ∧ Den (𝔥 : Set (Mat g ℚ)) N ∧ N ≤ c * d ^ κ
 def SiegelComplexityBound : Prop := ∀ g, Lev fun M => ComplexityBoundOn ⊥ M (siegel g)
@@ -153,8 +147,6 @@ def GaloisMarkingInverse : Prop := ∀ g σ (τ τ' : Pt g) u, Mark σ τ τ' u 
 def GaloisMarkingComposition : Prop := ∀ g, (∀ σ σ' (τ τ' τ'' : Pt g) u u', Mark σ τ τ' u → Mark σ' τ' τ'' u' →
     Mark (σ.trans σ') τ τ'' fun N => u' N * u N) ∧
   ∀ γ : Sp g, ∀ τ ∈ siegel g, Cong 4 γ.1 1 ∨ Cong 4 γ.1 (-1) → Mark (RingEquiv.refl ℂ) τ (act γ.1 τ) fun _ => γ.1
-def WeaklySpecialAlgebraic : Prop := ∀ g, Lev fun M => ∀ (𝔩 : Lie g) τ, Nor 𝔩 τ →
-  Subvariety (thForms M) (orb (stab g M) (ws 𝔩 τ)) ∧ dim (thForms M) (orb (stab g M) (ws 𝔩 τ)) = md 𝔩 τ
 def WeaklySpecialConjugate : Prop := ∀ g σ (τ τ' : Pt g) u, Mark σ τ τ' u → sd τ' = sd τ ∧
   ∀ 𝔩 : Lie g, Tight 𝔩 τ → ∃ 𝔩' : Lie g, Tight 𝔩' τ' ∧ Carry u 𝔩 𝔩' ∧
     Module.finrank ℚ 𝔩' = Module.finrank ℚ 𝔩 ∧ md 𝔩' τ' = md 𝔩 τ ∧ (𝔩 ≤ mt τ → 𝔩' ≤ mt τ') ∧
@@ -163,6 +155,4 @@ def WeaklySpecialConjugate : Prop := ∀ g σ (τ τ' : Pt g) u, Mark σ τ τ' 
 def ReducedIntegralTensorBound : Prop := ∀ g (c : ℝ), 0 < c → ∃ C : ℝ, ∀ (𝔩 : Lie g) τ N, Reduced c τ → Nor 𝔩 τ →
   Den (𝔩 : Set (Mat g ℚ)) N → ∃ v : MatrixTensorSquare₂ g ℤ, (∀ a b, |(v a b : ℝ)| ≤ C * N ^ 2) ∧
     ∀ A : Mat g ℤ, toQ (app v A) ∈ 𝔩 ∧ ∀ Y ∈ 𝔩, (((N : ℚ) • toQ A - toQ (app v A)) * Y).trace = 0
-def ZPth : Prop := ∀ g, Lev fun M => Sound (thForms M) (stab g M) ∧ OptFinite (thForms M) (stab g M)
-
 end SiegelZilberPink

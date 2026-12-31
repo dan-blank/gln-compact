@@ -117,8 +117,6 @@ def ThetaConnectionExists : Prop := ∀ g M 𝒯, Lvl g M 𝒯 → ∀ c₀, ∀
   ∃ (L : ℕ) (U : Unif g (Option (LevelCharacteristic g L))) (C : Conn U v1) (f : UpperTriangleIndex g → LevelCharacteristic g M), U.Ω ⊆ HS g ∧
     ∀ v p, U.x v (C.f p) = ratio M c₀ (sym v) (f p)
 def ThetaConnectionExistsOfParts : Prop := GoodLevelExists → J2 → J2g → M1d → M1w → M2 → M3 → M7 → M6b → M6c → ThetaConnectionExists
-def AS_of : Prop := GoodLevelExists → J2 → A1d → T3 → ThetaConnectionExists → AxSchanuelUniformisation → SiegelZilberPink.AxSchanuelOnArc
-
 theorem conn_and_M2_and_M0c_of_parts (gal : GaloisMarkingComposition) (lvl : GoodLevelExists) (a2 : SiegelZilberPink.A2) (a7 : A7) (loc : PropernessOffBoundary) (u1 : U1) (j1 : J1) (j2 : J2)
     (j2g : J2g) (j3 : J3) (a1a : MemRealSpanIffRationalDuals) (a1b : A1b) (a4b : SiegelEvaluationKernelLemma) (n0 : N0) (m0a : M0a) (m0b : ThetaSeriesAnalyticImplication) (m0c : ThetaModerateGrowthImplication)
     (m0d : M0d) (m0e : ModerateGrowthAlgebraImplication) (m0f : ComplexStructureBoundsImplication) (m1a : M1a) (m1b : ThetaTransformationLawImplication) (m1c : FirstMomentsSpanImplication) (m1d : FirstMomentMatrixImplication)

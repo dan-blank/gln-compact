@@ -176,10 +176,6 @@ private lemma app_smul (v : MatrixTensorSquare₂ g ℂ) (c : ℂ) (Y : Mat g �
   ext i j
   simp [app, Finset.mul_sum, mul_left_comm]
 
-private lemma app_sub (v : MatrixTensorSquare₂ g ℂ) (Y Z : Mat g ℂ) : app v (Y - Z) = app v Y - app v Z := by
-  ext i j
-  simp [app, mul_sub, Finset.sum_sub_distrib]
-
 private lemma app_realMatrixToComplex (v : MatrixTensorSquare₂ g ℤ) (Y : Mat g ℝ) :
     app (v.map (Int.cast : ℤ → ℂ)) (toC Y) = toC (app (v.map (Int.cast : ℤ → ℝ)) Y) := by
   ext i j

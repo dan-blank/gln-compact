@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.ThetaNullArithmetic.Local.IntegralFunctions
-import ZilberPink.Siegel.ThetaNullArithmetic.Valuation.FixedModuloMaximalIdeal
 import ZilberPink.Siegel.ThetaNullArithmetic.DiscriminantBound
 
 set_option autoImplicit false

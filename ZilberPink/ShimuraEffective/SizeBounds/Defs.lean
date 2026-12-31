@@ -35,9 +35,6 @@ structure FieldRelationFamily (K : Type) where
 section
 variable {K : Type} [Field K] (T : FieldRelationFamily K) {α β : Type} [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] (R : ℕ)
 def ev (a : α) (P : MvPolynomial (FiniteCoordinates₂.ι K α) K) : K := eval (FiniteCoordinates₂.e a) P
-def Eqv (w : T.W) (a : α) (w' : T.W) (a' : α) : Prop :=
-  ∀ P Q, IsSmallPolynomial R P → IsSmallPolynomial R Q → (T.r w (ev a P) (ev a Q) ↔ T.r w' (ev a' P) (ev a' Q))
-def Dfn (S : T.W → α → Prop) : Prop := ∀ w a w' a', Eqv T R w a w' a' → S w a → S w' a'
 variable (K)
 def Pol (f : α → β) : Prop := ∀ j, ∃ P, IsSmallPolynomial R P ∧ ∀ a, FiniteCoordinates₂.e (K := K) (f a) j = ev a P
 def Als (b : β) : Prop := ∀ j, IsSmallAlgebraicNumber R (FiniteCoordinates₂.e (K := K) b j)

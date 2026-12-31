@@ -5,26 +5,6 @@ namespace SiegelZilberPink.ScaleAuxiliaryFunction.ScaleShear
 open MvPolynomial
 
 def ScalePolyBounded (f : ℕ → ℕ) : Prop := ∃ c : ℕ, ∀ X : ℕ, 2 ≤ X → f X ≤ X ^ c
-namespace ScalePolyBounded
-variable {f f' : ℕ → ℕ}
-theorem const (a : ℕ) : ScalePolyBounded fun _ => a :=
-  ⟨a, fun _ hX => (Nat.lt_two_pow_self.le).trans (Nat.pow_le_pow_left hX a)⟩
-theorem id : ScalePolyBounded fun X => X := ⟨1, fun X _ => by simp⟩
-theorem mul (h : ScalePolyBounded f) (h' : ScalePolyBounded f') : ScalePolyBounded fun X => f X * f' X := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  exact ⟨c + c', fun X hX => by rw [pow_add]; exact Nat.mul_le_mul (h X hX) (h' X hX)⟩
-theorem add (h : ScalePolyBounded f) (h' : ScalePolyBounded f') : ScalePolyBounded fun X => f X + f' X := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  refine ⟨c + c' + 1, fun X hX => ?_⟩
-  have a : f X ≤ X ^ (c + c') := (h X hX).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  have b : f' X ≤ X ^ (c + c') := (h' X hX).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  have := Nat.mul_le_mul_left (X ^ (c + c')) hX
-  rw [pow_succ]
-  show f X + f' X ≤ _
-  omega
-end ScalePolyBounded
 
 abbrev PolySizeLe {τ : Type} (f : MvPolynomial τ ℤ) (Y : ℕ) : Prop := PS f Y (2 ^ Y)
 abbrev ElementSizeLe {σ L : Type} [Field L] (T : σ → L) (a : L) (Y : ℕ) : Prop := HasPolyHouseBound T a Y (2 ^ Y)
@@ -41,7 +21,6 @@ theorem ps_sub (h : PolySizeLe f Y) (h' : PolySizeLe f' Y) : PolySizeLe (f - f')
 theorem ps_nat {n : ℕ} (h : n ≤ 2 ^ Y) : PolySizeLe (C (n : ℤ) : MvPolynomial τ ℤ) Y :=
   (PS.C (n : ℤ)).mono (Nat.zero_le Y) (by simpa using nat_two h)
 theorem ps_X (i : τ) : PolySizeLe (X i : MvPolynomial τ ℤ) 1 := (PS.X i).mono le_rfl (by norm_num)
-theorem ps_pow (h : PolySizeLe f Y) (n : ℕ) : PolySizeLe (f ^ n) (n * Y) := (h.pow n).mono le_rfl (by rw [← pow_mul, mul_comm])
 theorem ps_comp {τ' : Type} {x : τ → MvPolynomial τ' ℤ} (h : PolySizeLe f Y) (hx : ∀ i, PolySizeLe (x i) Y') :
     PolySizeLe (aeval x f) (Y + Y' * Y) :=
   (h.comp (one_two Y') hx).mono (Nat.le_add_left _ _) (by rw [← pow_mul, ← pow_add])
@@ -53,8 +32,6 @@ theorem ps_const {n : ℤ} (h : PolySizeLe (C n : MvPolynomial τ ℤ) Y) : n.na
 theorem ps_lin {a b : ℕ} (ha : a ≤ 2 ^ Y) (hb : b ≤ 2 ^ Y) (i j : τ) :
     PolySizeLe (C (a : ℤ) * X i - C (b : ℤ) * X j : MvPolynomial τ ℤ) (Y + 1 + 1) :=
   ps_sub (ps_mul (ps_nat ha) (ps_X i)) (ps_mul (ps_nat hb) (ps_X j))
-theorem indep_mono {F : Type} [Field F] {t : τ → F} (h : Indep t Y') (hY : Y ≤ Y') : Indep t Y :=
-  fun f hf => h f (ps_mono hf hY)
 end
 
 section
@@ -66,9 +43,6 @@ theorem elementSizeLe_add (h : ElementSizeLe T a Y) (h' : ElementSizeLe T b Y) :
 theorem elementSizeLe_natCast {n : ℕ} (h : n ≤ 2 ^ Y) : ElementSizeLe T (n : L) Y := (HasPolyHouseBound.natCast n).mono (Nat.zero_le Y) (nat_two h)
 theorem hz_pow (h : ElementSizeLe T a Y) (n : ℕ) : ElementSizeLe T (a ^ n) (n * Y) := (h.pow n).mono le_rfl (by rw [← pow_mul, mul_comm])
 theorem elementSizeLe_zero : ElementSizeLe T 0 Y := by simpa using elementSizeLe_natCast (T := T) (Nat.zero_le (2 ^ Y))
-theorem coeff_ev {τ S : Type} [SetLike S L] [SubringClass S L] (A : S) {w : τ → L} (hw : ∀ i, w i ∈ A)
-    (q : Polynomial (MvPolynomial τ ℤ)) (k : ℕ) : (q.map (intPolyEval w)).coeff k ∈ A := by
-  rw [Polynomial.coeff_map]; exact aeval_mem A hw _
 theorem shear_eval {τ : Type} (w : τ → L) (c : τ → ℕ) (t : L) (f : MvPolynomial τ ℤ) :
     ((aeval (fun i => Polynomial.C (X i) + Polynomial.C (C (c i : ℤ)) * Polynomial.X) f :
       Polynomial (MvPolynomial τ ℤ)).map (intPolyEval w)).eval t = aeval (fun i => w i + c i * t) f := by

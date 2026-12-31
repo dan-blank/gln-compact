@@ -1,7 +1,6 @@
-import ZilberPink.Shimura.HermitianDomains.ConvexBall
-import ZilberPink.Shimura.HermitianDomains.DerivationExponential
-import ZilberPink.Shimura.HermitianDomains.RationalSubspaceSpans
-import ZilberPink.Shimura.Counting.Statements
+import ZilberPink.Shimura.HermitianDomains.StronglyOrthogonalComponents
+import ZilberPink.Siegel.PointCounting.Statement
+import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Shimura.LieTheory.Statements
 
 set_option autoImplicit false
@@ -12,7 +11,6 @@ open NormedSpace (exp)
 open scoped ComplexOrder
 variable {n : ℕ} {D : LieLatticeDatum} {y y' b v : CoordVector D.n ℝ} {w ξ : CoordVector D.n ℂ}
 
-theorem c_pts (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
 theorem c_pos {M : SquareMatrix₁₁ n ℝ} (h : M.PosDef) : (M.map ofReal).PosDef := by
   obtain ⟨P, P', -, e, rfl, -⟩ := diag_ex h (T := 1) (by simp)
   have := congrArg ofRealHom.mapMatrix (mul_eq_one_comm.1 e)

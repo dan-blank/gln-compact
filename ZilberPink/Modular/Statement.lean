@@ -17,9 +17,6 @@ def LiesInSpecialDimLe {n : ℕ} (Y : Set (Fin n → ℂ)) (r : ℕ) : Prop :=
     (∃ c : ℂ, ZilberPinkModularCurves.IsCMValue c ∧ ∀ x ∈ Y, x i = c) ∨
       ∃ a ∈ T, ∃ N : ℕ, ∀ x ∈ Y, ZilberPinkModularCurves.ModRel N (x a) (x i)
 
-def defect {n : ℕ} (q : Ideal (MvPolynomial (Fin n) ℂ)) : ℤ :=
-  ((sInf {r : ℕ | LiesInSpecialDimLe (ZilberPinkModularCurves.ComplexZeroSet q) r} : ℕ) : ℤ) - (transcendenceDimension q : ℤ)
-
 def modularJComplex (z : ℂ) : ℂ := if h : 0 < z.im then ZilberPinkModularCurves.modularJ ⟨z, h⟩ else 0
 
 def modularJTuple {n : ℕ} (z : Fin n → ℂ) : Fin n → ℂ := fun i => modularJComplex (z i)
@@ -27,29 +24,11 @@ def modularJTuple {n : ℕ} (z : Fin n → ℂ) : Fin n → ℂ := fun i => modu
 def ZeroSet {n : ℕ} (Gs : Finset (MvPolynomial (Fin n) ℂ)) : Set (Fin n → ℂ) :=
   {y | ∀ F ∈ Gs, MvPolynomial.eval y F = 0}
 
-def MemModularRelationSet {n : ℕ} (Gs : Finset (MvPolynomial (Fin n) ℂ)) (a : Fin n → Fin n) (Cm : Finset (Fin n))
-    (g : Fin n → Matrix (Fin 2) (Fin 2) ℝ) (z : Fin n → ℂ) : Prop :=
-  modularJTuple z ∈ ZeroSet Gs ∧ ∀ i : Fin n,
-    |(z i).re| ≤ 1 / 2 ∧ 1 ≤ ‖z i‖ ∧ 0 < (z i).im ∧ 0 < (g i).det ∧
-      ((g i 0 0 : ℝ) : ℂ) * z (a i) + ((g i 0 1 : ℝ) : ℂ) =
-        z i * (((g i 1 0 : ℝ) : ℂ) * z (a i) + ((g i 1 1 : ℝ) : ℂ)) ∧
-      (i ∈ Cm → a i = i ∧ g i 1 0 ≠ 0)
-
 def rk (C : Type) {F : Type} [Field C] [Field F] [Algebra C F] (s : Set F) : ℕ∞ :=
   (AlgebraicIndependent.matroid C F).eRk s
 
 def jInvariantOfEisenstein {ι F : Type} [Field F] (Q R : ι → F) (i : ι) : F :=
   1728 * Q i ^ 3 / (Q i ^ 3 - R i ^ 2)
-
-def AxSchanuelModularJ : Prop :=
-  ∀ (C F : Type) [Field C] [Field F] [Algebra C F] [IsAlgClosed C] [CharZero C]
-    (D : Derivation C F F), (∀ f : F, D f = 0 → ∃ c : C, algebraMap C F c = f) →
-    ∀ (ι : Type) [Fintype ι] [Nonempty ι] (t P Q R : ι → F),
-      (∀ i, D (t i) ≠ 0) → (∀ i, Q i ^ 3 ≠ R i ^ 2) →
-      (∀ i, D (P i) = D (t i) * (P i ^ 2 - Q i) ∧ D (Q i) = D (t i) * (4 * (P i * Q i - R i)) ∧
-        D (R i) = D (t i) * (6 * (P i * R i - Q i ^ 2))) →
-      (Fintype.card ι : ℕ∞) + 1 ≤ rk C (Set.range t) + rk C (Set.range (jInvariantOfEisenstein Q R)) ∨
-        ∃ i k : ι, i ≠ k ∧ rk C {t i, t k} ≤ 1 ∧ rk C {jInvariantOfEisenstein Q R i, jInvariantOfEisenstein Q R k} ≤ 1
 
 end
 

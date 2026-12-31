@@ -1,5 +1,4 @@
 import Mathlib
-import ZilberPink.Tori.Statement
 import AbelianVarieties.IsogenyEstimate.GeneralLemmas.Statements
 import ZilberPink.Modular.Reduction.Statement
 import ZilberPink.Modular.ModularTorusCounting.Statement
@@ -19,25 +18,6 @@ def pw {F ι κ : Type} [Field F] [Fintype ι] (b : κ → ι → ℤ) (x : ι �
 
 def HasNonzeroCoords {F ι : Type} [Field F] (x : ι → F) : Prop := ∀ i, x i ≠ 0
 
-def Lam {F ι : Type} [Field F] [Fintype ι] (x : ι → F) : Submodule ℤ (ι → ℤ) :=
-  Submodule.span ℤ {a | mn a x = 1}
-
-def RelationLatticeModConstants (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] [Fintype ι] (x : ι → F) :
-    Submodule ℤ (ι → ℤ) :=
-  Submodule.span ℤ {a | ∃ c : C, algebraMap C F c = mn a x}
-
-def EventualRelationLattice {F ι : Type} [Field F] [Fintype ι] (x : ℕ → ι → F) : Submodule ℤ (ι → ℤ) :=
-  Submodule.span ℤ {a | ∀ᶠ m in hyp, mn a (x m) = 1}
-
-def EventualRelationLatticeModConstants (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] [Fintype ι] (x : ℕ → ι → F) :
-    Submodule ℤ (ι → ℤ) :=
-  Submodule.span ℤ {a | ∀ᶠ m in hyp, ∃ c : C, algebraMap C F c = mn a (x m)}
-
-abbrev rkZ {ι : Type} (L : Submodule ℤ (ι → ℤ)) : ℕ := Module.finrank ℤ L
-
-def latticeSpanOverField (C : Type) [Field C] {ι : Type} (L : Submodule ℤ (ι → ℤ)) : Submodule C (ι → C) :=
-  Submodule.span C ((fun (a : ι → ℤ) (i : ι) => ((a i : ℤ) : C)) '' (L : Set (ι → ℤ)))
-
 def td (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ι → F) : ℕ :=
   (ZilberPinkModular.rk C (Set.range x)).toNat
 
@@ -54,55 +34,12 @@ def tdS (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ℕ → 
   letI := algS C F
   td (ZilberPinkModular.Z.Star C) (st x)
 
-def NoSmallOrthogonalExponent {F ι : Type} [Field F] [Fintype ι] (x : ι → F) (L : ℕ) : Prop :=
-  ∀ e : ι → ℤ, (∀ i, |e i| ≤ (L : ℤ)) → (∀ a ∈ Lam x, a ⬝ᵥ e = 0) → e = 0
-
 def hS {F ι : Type} [Field F] [CharZero F] [Fintype ι] (x : ι → F) : ℝ := ∑ i, hgt (x i)
-
-abbrev Gam : Type := Qb ≃ₐ[ℚ] Qb
 
 def cj {F ι : Type} [Field F] [Algebra ℚ F] (σ : F ≃ₐ[ℚ] F) (x : ι → F) : ι → F := fun i => σ (x i)
 
 def dg {F ι : Type} [Field F] [Algebra ℚ F] (x : ι → F) : ℕ :=
   Module.finrank ℚ (IntermediateField.adjoin ℚ (Set.range x))
-
-def TorusDegreeScale {n : ℕ} (x : ℕ → Fin n → Qb) (m : ℕ) : ℕ := dg (x m) + 2
-
-def CoreAt (n : ℕ) : Prop :=
-  ∀ x : ℕ → Fin n → Qb, (∀ m, HasNonzeroCoords (x m)) → EventualRelationLattice x = ⊥ → ∀ᶠ m in hyp, rkZ (Lam (x m)) ≤ td ℚ (st x)
-
-def IsMinimalTorusSequence {n : ℕ} (x : ℕ → Fin n → Qb) : Prop :=
-  ∀ (k : ℕ) (b : Fin k → Fin n → ℤ), k < n → LinearIndependent ℤ b →
-    ∀ᶠ m in hyp, td ℚ (st x) + k <
-      td ℚ (st fun m => pw b (x m)) + rkZ (Submodule.span ℤ (Set.range b) ⊔ Lam (x m))
-
-def B1 : Prop :=
-  ∀ (C F ι : Type) [Field C] [Field F] [Algebra C F] [Fintype ι],
-    (∀ x : ι → F, HasNonzeroCoords x → ∀ a b : ι → ℤ, mn (a + b) x = mn a x * mn b x ∧ mn a x ≠ 0 ∧
-      (∀ r : ℤ, mn (r • a) x = mn a x ^ r) ∧ (a ∈ Lam x ↔ mn a x = 1) ∧
-      (a ∈ RelationLatticeModConstants C x ↔ ∃ c : C, algebraMap C F c = mn a x)) ∧
-    ∀ x : ℕ → ι → F, (∀ m, HasNonzeroCoords (x m)) →
-      (∀ a, a ∈ EventualRelationLattice x ↔ ∀ᶠ m in hyp, mn a (x m) = 1) ∧
-      (∀ a, a ∈ EventualRelationLatticeModConstants C x ↔ ∀ᶠ m in hyp, ∃ c : C, algebraMap C F c = mn a (x m)) ∧
-      (∀ᶠ m in hyp, EventualRelationLattice x ≤ Lam (x m)) ∧ (∀ᶠ m in hyp, EventualRelationLatticeModConstants C x ≤ RelationLatticeModConstants C (x m)) ∧
-      HasNonzeroCoords (st x) ∧ ∀ a, mn a (st x) = Germ.ofFun fun m => mn a (x m)
-
-def B2 : Prop :=
-  ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (B L : Submodule ℤ (ι → ℤ)),
-    rkZ (B ⊔ L) + rkZ (B ⊓ L) = rkZ B + rkZ L ∧
-    (∃ b : Fin (rkZ B) → ι → ℤ, LinearIndependent ℤ b ∧ Submodule.span ℤ (Set.range b) = B) ∧
-    (∃ J : Finset ι, J.card + rkZ B = Fintype.card ι ∧ ∀ a ∈ B, (∀ i, i ∉ J → a i = 0) → a = 0) ∧
-    (Fintype.card ι ≤ rkZ B → ∃ r : ℕ, 0 < r ∧ ∀ a : ι → ℤ, (r : ℤ) • a ∈ B) ∧
-    (∀ q : ℤ, q ≠ 0 → (∀ a ∈ L, q • a ∈ B) → rkZ L ≤ rkZ B) ∧
-    ∀ (κ : Type) [Fintype κ] (a : κ → ι → ℤ),
-      (∀ v ∈ L, ∃ q : ℤ, q ≠ 0 ∧ q • v ∈ Submodule.span ℤ (Set.range a)) →
-      ∃ T : Finset κ, rkZ (B ⊔ L) ≤ T.card + rkZ B ∧ ∀ (C : Type) [Field C] [CharZero C] (lam : κ → C),
-        (∑ l ∈ T, lam l • fun i => ((a l i : ℤ) : C)) ∈ latticeSpanOverField C B → ∀ l ∈ T, lam l = 0
-
-def B3 : Prop :=
-  ∀ (α : Type) (O : ℕ → Set α) (P : ℕ → ℕ → α → Prop), (∀ m, (O m).Nonempty) →
-    (∀ s : ℕ → α, (∀ m, s m ∈ O m) → ∃ t, ∀ᶠ m in hyp, P t m (s m)) →
-      ∃ t0, ∀ᶠ m in hyp, ∀ s ∈ O m, ∃ t ≤ t0, P t m s
 
 def B4 : Prop :=
   (∀ (C E E' ι : Type) [Field C] [Field E] [Field E'] [Algebra C E] [Algebra C E'] [Fintype ι]
@@ -120,120 +57,12 @@ def B4 : Prop :=
     ∃ I : Finset ι, I.card = td C x ∧ AlgebraicIndependent C (fun i : I => x i) ∧
       ∀ i, IsAlgebraic (IntermediateField.adjoin C (Set.range fun i : I => x i)) (x i)
 
-def B5 : Prop :=
-  ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F],
-    (∀ u v : F, 0 ≤ hgt u ∧ hgt (u * v) ≤ hgt u + hgt v ∧ hgt (u / v) ≤ hgt u + hgt v ∧
-      hgt (u - 1) ≤ hgt u + 1 ∧ ∀ r : ℤ, hgt (u ^ r) = |(r : ℝ)| * hgt u) ∧
-    (∀ (ι : Type) [Fintype ι] (y : ι → F) (G : MvPolynomial ι ℤ),
-      hgt (MvPolynomial.aeval y G) ≤ G.totalDegree * hS y + IsogenyEstimate.G.mvNorm G) ∧
-    (∀ (ι : Type) [Fintype ι] (y : ι → F) (a : ι → ℤ) (T : ℝ), (∀ i, |(a i : ℝ)| ≤ T) →
-      hgt (mn a y) ≤ T * hS y) ∧
-    ∀ (n : ℕ) (y : Fin n → F) (a : Fin n → ℤ) (H : ℝ) (Q : ℕ), HasNonzeroCoords y → (∀ i, hgt (y i) ≤ H) → a ≠ 0 →
-      mn a y = 1 → 1 ≤ Q →
-      (∃ b : Fin n → ℤ, b ≠ 0 ∧ (∀ j, |b j| ≤ (Q : ℤ) ^ n) ∧ (∀ j, a j = 0 → b j = 0) ∧
-        hgt (mn b y) ≤ n * H / Q) ∧
-      (50 * (n : ℝ) * H * (dg y : ℝ) ^ 3 < Q → ∃ c : Fin n → ℤ, c ≠ 0 ∧ mn c y = 1 ∧
-        (∀ j, |c j| ≤ 2 * (dg y : ℤ) ^ 2 * (Q : ℤ) ^ n) ∧ ∀ j, a j = 0 → c j = 0)
-
-def B6 : Prop :=
-  ∀ (n : ℕ) (L : Submodule ℤ (Fin n → ℤ)) (T : ℕ), 1 ≤ T →
-    (∀ a ∈ L, a ≠ 0 → ∃ b ∈ L, b ≠ 0 ∧ (∀ j, a j = 0 → b j = 0) ∧ ∀ j, |b j| ≤ (T : ℤ)) →
-    (∃ b : Fin n → Fin n → ℤ, (∀ l, b l ∈ L) ∧ (∀ l j, |b l j| ≤ (T : ℤ)) ∧
-      ∀ v ∈ L, ∃ q : ℤ, q ≠ 0 ∧ q • v ∈ Submodule.span ℤ (Set.range b)) ∧
-    (rkZ L < n → ∃ e : Fin n → ℤ, e ≠ 0 ∧ (∀ j, |e j| ≤ (T : ℤ) ^ n) ∧ ∀ a ∈ L, a ⬝ᵥ e = 0)
-
-def B7 : Prop :=
-  ∀ (n : ℕ) (x : Fin n → Qb), (Set.range fun σ : Gam => cj σ x).Finite ∧
-    (Set.range fun σ : Gam => cj σ x).ncard = dg x ∧ 1 ≤ dg x ∧
-    ∀ σ : Gam, Lam (cj σ x) = Lam x ∧ dg (cj σ x) = dg x ∧ (∀ i, hgt (cj σ x i) = hgt (x i)) ∧
-      ∀ a, mn a (cj σ x) = σ (mn a x)
-
-def DerivationExtension : Prop :=
-  ∀ (C F κ : Type) [Field C] [Field F] [CharZero C] [Algebra C F] (y : κ → F),
-    AlgebraicIndependent C y → ∀ v : κ → F, ∃ δ : Derivation C F F, ∀ k, δ (y k) = v k
-
-def TorusResidueLemma : Prop :=
-  ∀ (C F ι : Type) [Field C] [Field F] [CharZero C] [IsAlgClosed C] [Algebra C F] [Fintype ι]
-    (η : ι → F) (γ : ι → C) (w : F), HasNonzeroCoords η →
-    (∀ δ : Derivation C F F, δ w = ∑ i, γ i • (δ (η i) / η i)) → γ ∈ latticeSpanOverField C (RelationLatticeModConstants C η)
-
-def TorusAxTheorem : Prop :=
-  ∀ (C F ι L Z : Type) [Field C] [Field F] [CharZero C] [IsAlgClosed C] [Algebra C F] [Fintype ι]
-    [Fintype L] [Fintype Z] (Δ : Set (Derivation C F F)) (η : ι → F) (c : L → ι → C) (w : L → F)
-    (D : Z → Derivation C F F) (ix : Z → ι), HasNonzeroCoords η →
-    (∀ f : F, (∀ δ ∈ Δ, δ f = 0) → ∃ a : C, algebraMap C F a = f) →
-    (∀ lam : L → C, (∑ l, lam l • c l) ∈ latticeSpanOverField C (RelationLatticeModConstants C η) → lam = 0) →
-    (∀ δ ∈ Δ, ∀ l, δ (w l) = ∑ i, c l i • (δ (η i) / η i)) →
-    (∀ k, D k ∈ Δ) → (∀ k k', D k (η (ix k')) = 0 ↔ k ≠ k') →
-      Fintype.card L + Fintype.card Z ≤ td C (Sum.elim η w)
-
-def Bad {n : ℕ} (x : ℕ → Fin n → Qb) : Prop := 0 < n ∧ (∀ m, HasNonzeroCoords (x m)) ∧ EventualRelationLattice x = ⊥ ∧ IsMinimalTorusSequence x
-
-def M1 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb), (∀ k < n, CoreAt k) → (∀ m, HasNonzeroCoords (x m)) → EventualRelationLattice x = ⊥ →
-    (∀ᶠ m in hyp, td ℚ (st x) < rkZ (Lam (x m))) → Bad x
-
-def M2 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → (∀ σ : ℕ → Gam, Bad fun m => cj (σ m) (x m)) ∧
-    ∀ L : ℕ, ∀ᶠ m in hyp, NoSmallOrthogonalExponent (x m) L
-
-abbrev ComplexLaurentField : Type := FractionRing (PowerSeries ℂ)
-
-def toLaurentSeriesField {ι : Type} (f : ι → PowerSeries ℂ) : ι → ComplexLaurentField := fun i => algebraMap (PowerSeries ℂ) ComplexLaurentField (f i)
-
-def IsFormalArc {k c : ℕ} (a : Fin c → Fin k → ℤ) (η W : Fin k → PowerSeries ℂ) : Prop :=
-  (∀ j, PowerSeries.derivative (R := ℂ) (η j) = PowerSeries.derivative (R := ℂ) (W j) * η j) ∧
-    (∃ j, PowerSeries.derivative (R := ℂ) (W j) ≠ 0) ∧
-    ∀ l l', ∃ H : MvPolynomial (Fin 2) ℂ, H ≠ 0 ∧
-      MvPolynomial.aeval ![∑ j, a l j • W j, ∑ j, a l' j • W j] H = 0
-
-def C1 : Prop :=
-  ∀ (k c : ℕ) (pr : Fin 0 → Fin 0 × Fin 0) (Gs : Finset (MvPolynomial (ZilberPinkModular.MixedModularTorusCount.Kap 0 k) ℂ))
-    (a : Fin c → Fin k → ℤ) (p : ZilberPinkModular.MixedModularTorusCount.Kap 0 k → ℂ), ZilberPinkModular.MixedModularTorusCount.HasModularTorusAnalyticArc pr Gs a p →
-      ∃ η W : Fin k → PowerSeries ℂ, IsFormalArc a η W ∧
-        (∀ j, PowerSeries.constantCoeff (η j) = ZilberPinkModular.F.ee (p (Sum.inr j))) ∧
-        ∀ G ∈ Gs, MvPolynomial.aeval (Sum.elim Fin.elim0 η) G = 0
-
-def ArcOut {k : ℕ} (L : Submodule ℤ (Fin k → ℤ)) (y : Fin k → ℂ) (η : Fin k → ComplexLaurentField) : Prop :=
-  rkZ (RelationLatticeModConstants ℂ η) < k ∧ rkZ (RelationLatticeModConstants ℂ η ⊔ L) ≤ rkZ (RelationLatticeModConstants ℂ η) + td ℂ η ∧
-    ∀ b ∈ RelationLatticeModConstants ℂ η, mn b η = algebraMap ℂ ComplexLaurentField (mn b y)
-
-def C2 : Prop :=
-  ∀ (k c : ℕ) (a : Fin c → Fin k → ℤ) (η W : Fin k → PowerSeries ℂ) (L : Submodule ℤ (Fin k → ℤ)),
-    IsFormalArc a η W → (∀ j, PowerSeries.constantCoeff (η j) ≠ 0) →
-    (∀ v ∈ L, ∃ q : ℤ, q ≠ 0 ∧ q • v ∈ Submodule.span ℤ (Set.range a)) →
-      ArcOut L (fun j => PowerSeries.constantCoeff (η j)) (toLaurentSeriesField η)
-
-def Arcs {n : ℕ} (x : ℕ → Fin n → Qb) : Prop :=
-  ∃ (σ : ℕ → Gam) (η : ℕ → Fin n → ComplexLaurentField), (∀ m, HasNonzeroCoords (η m)) ∧
-    (∀ G : MvPolynomial (Fin n) ℚ, (∀ᶠ m in hyp, MvPolynomial.aeval (x m) G = 0) →
-      ∀ᶠ m in hyp, MvPolynomial.aeval (η m) G = 0) ∧
-    ∀ᶠ m in hyp, ArcOut (Lam (x m)) (fun j => ((cj (σ m) (x m) j : Qb) : ℂ)) (η m)
-
-def C3 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → (∃ j : ℕ, ∀ᶠ m in hyp, hS (x m) ≤ (TorusDegreeScale x m : ℝ) ^ j) → Arcs x
-
-def C4 : Prop := ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Arcs x → False
-
 def NuLe (F : Type) [Field F] [NumberField F] {ι : Type} (y : ι → F) (θ : ℝ) : Prop :=
   ∀ T : Finset (HeightOneSpectrum (𝓞 F)), (∀ v ∈ T, ∃ i, v.valuation F (y i) ≠ 1) →
     ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤ (Module.finrank ℚ F : ℝ) * θ
 
 def TameConjugateCondition {F : Type} [Field F] [CharZero F] {n : ℕ} (u : Fin n → F) (θ : ℝ) : Prop :=
   ∀ σ : F ≃ₐ[ℚ] F, cj σ u ≠ u → ∃ b : Fin n → ℤ, mn b (cj σ u / u) ≠ 1 ∧ hgt (mn b (cj σ u / u)) ≤ θ
-
-def P1 : Prop :=
-  ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F] (n Q : ℕ) (u : Fin n → F), HasNonzeroCoords u → 1 ≤ Q →
-    NoSmallOrthogonalExponent u (Q ^ (n * n)) → TameConjugateCondition u (2 * n * hS u / Q)
-
-def P2 : Prop :=
-  ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] (y : ι → F), HasNonzeroCoords y →
-    NuLe F y (2 * hS y) ∧ (∀ L : ℕ, 1 ≤ L → NoSmallOrthogonalExponent y L → NuLe F y (2 * hS y / L)) ∧
-    0 ≤ logProjectiveRadical F y ∧ 0 ≤ logRootDiscriminant F ∧
-    (∀ (κ : Type) [Fintype κ] (f : κ → ι), logProjectiveRadical F (y ∘ f) ≤ logProjectiveRadical F y) ∧
-    ∀ (κ κ' : Type) (z : κ → F) (z' : κ' → F) (θ θ' : ℝ), NuLe F z θ → NuLe F z' θ' →
-      (∀ v : HeightOneSpectrum (𝓞 F), (∀ i, v.valuation F (z i) = 1) → (∀ i, v.valuation F (z' i) = 1) →
-        ∀ i, v.valuation F (y i) = 1) → logProjectiveRadical F y ≤ θ + θ'
 
 def up {Om : Type} [Field Om] [Algebra ℚ Om] {F : IntermediateField ℚ Om} {n : ℕ} (u : Fin n → F) :
     Fin n → Om := fun i => (u i : Om)
@@ -248,13 +77,6 @@ def P3 : Prop :=
       ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
         (Module.finrank ℚ F : ℝ) * (θ + 2 * (μ : ℝ) ^ 2 * (θ + 1))
 
-def P4 : Prop :=
-  ∀ (Om : Type) [Field Om] [NumberField Om] [IsGalois ℚ Om] (F : IntermediateField ℚ Om) (n D : ℕ)
-    (u : Fin n → F) (θ : ℝ), HasNonzeroCoords u → 0 ≤ θ → NuLe F u θ → TameConjugateCondition (up u) θ → Module.finrank ℚ F ≤ D →
-    ∀ Ps : Finset ℕ, (∀ p ∈ Ps, p.Prime ∧ ∃ w : HeightOneSpectrum (𝓞 Om), (p : 𝓞 Om) ∈ w.asIdeal ∧
-        ∃ σ ∈ Ideal.inertia (Om ≃ₐ[ℚ] Om) w.asIdeal, cj σ (up u) ≠ up u) →
-      ∑ p ∈ Ps, Real.log p ≤ 3 * (D : ℝ) ^ 3 * (θ + 1)
-
 def P5 : Prop :=
   ∀ (Om : Type) [Field Om] [NumberField Om] [IsGalois ℚ Om] (K : IntermediateField ℚ Om) (n μ : ℕ)
     (s : Fin n → K) (θ : ℝ) (H : Subgroup (Om ≃ₐ[ℚ] Om)) (Ps : Finset ℕ), HasNonzeroCoords s → 0 ≤ θ → NuLe K s θ →
@@ -266,115 +88,10 @@ def P5 : Prop :=
       logRootDiscriminant K1 ≤ (Module.finrank ℚ K : ℝ) * ∑ p ∈ Ps, Real.log p ∧
       logRootDiscriminant K ≤ (Module.finrank ℚ K : ℝ) * ∑ p ∈ Ps, Real.log p + μ * (θ + 2 * (μ : ℝ) ^ 2 * (θ + 1))
 
-def Fix {n : ℕ} (s u : Fin n → Qb) (Y : ℝ) : Set Gam :=
-  {σ | (∀ (τ : Gam) (i : Fin n), σ (τ (u i)) = τ (u i)) ∧ ∀ τ τ' : Gam,
-    (∀ k, hgt (τ (s k) / τ' (s k)) ≤ Y) → ∀ l, σ (τ (s l) / τ' (s l)) = τ (s l) / τ' (s l)}
-
-def Orb {n : ℕ} (s u : Fin n → Qb) (Y : ℝ) : Set (Fin n → Qb) := (fun σ => cj σ s) '' Fix s u Y
-
-def Fld {n : ℕ} (s : Fin n → Qb) (μ : ℕ) (E1 E θ : ℝ) : Prop :=
-  ∃ (K : Type) (_ : Field K) (_ : NumberField K) (φ : K →+* Qb) (s' : Fin n → K)
-    (K1 : IntermediateField ℚ K), (∀ i, φ (s' i) = s i) ∧ Module.finrank ℚ K = dg s ∧
-      Module.finrank K1 K ≤ μ ∧ logRootDiscriminant K1 ≤ E1 ∧ logRootDiscriminant K ≤ E ∧ NuLe K s' θ
-
-def P6 : Prop :=
-  ∀ (n μ Q1 Q2 : ℕ) (s : Fin n → Qb) (A : Fin n → Fin n → ℤ) (Y : ℝ), 0 < n → HasNonzeroCoords s → 1 ≤ Q1 → 1 ≤ Q2 →
-    0 ≤ Y → NoSmallOrthogonalExponent s (Q1 ^ (n * n)) → NoSmallOrthogonalExponent (pw A s) (Q2 ^ (n * n)) → (Orb s (pw A s) Y).ncard ≤ μ →
-      Fld s μ (10 * n * (dg s : ℝ) ^ 9 * (Y + 2 * n * hS (pw A s) / Q2 + 1))
-        (10 * n * (dg s : ℝ) ^ 9 * (Y + 2 * n * hS (pw A s) / Q2 + 1) +
-          μ * (2 * n * hS s / Q1 + 2 * (μ : ℝ) ^ 2 * (2 * n * hS s / Q1 + 1))) (2 * n * hS s / Q1)
-
-def Proj {n : ℕ} (x : ℕ → Fin n → Qb) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ) : Prop :=
-  ∃ j0 : ℕ, ∀ᶠ m in hyp, (∀ l i, |A m l i| ≤ (X m : ℤ) ^ j0) ∧
-    ∃ q : ℤ, q ≠ 0 ∧ ∀ a ∈ Lam (x m), ∑ l, a l • A m l = q • a
-
-def P7 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ), (∀ m, HasNonzeroCoords (x m)) → (∀ m, 2 ≤ X m) →
-    ∃ A : ℕ → Fin n → Fin n → ℤ, Proj x X A ∧ ∀ j : ℕ, ∀ᶠ m in hyp, NoSmallOrthogonalExponent (pw (A m) (x m)) (X m ^ j)
-
-def CxP {I : Type} (m : Polynomial (MvPolynomial I ℤ)) (δ : ℕ) : Prop :=
-  m.natDegree ≤ δ ∧ ∀ i, IsogenyEstimate.G.HasDegreeAndNormLe (m.coeff i) δ
-
-def evP {I F : Type} [Field F] (t : I → F) (u : F) (m : Polynomial (MvPolynomial I ℤ)) : F :=
-  Polynomial.eval₂ (MvPolynomial.aeval t : MvPolynomial I ℤ →ₐ[ℤ] F).toRingHom u m
-
-def R1 : Prop :=
-  ∀ (ι : Type) [Fintype ι], ∃ c : ℕ, ∀ (I F : Type) [Field F] (t : I → F) (η : ι → F)
-    (m : ι → Polynomial (MvPolynomial I ℤ)) (G : MvPolynomial ι ℤ) (δ : ℕ), 2 ≤ δ →
-    (∀ j, 1 ≤ (m j).natDegree ∧ CxP (m j) δ ∧ evP t (η j) (m j) = 0) → IsogenyEstimate.G.HasDegreeAndNormLe G δ →
-      ∃ R : Polynomial (MvPolynomial I ℤ), R ≠ 0 ∧ CxP R (δ ^ c) ∧ evP t (MvPolynomial.aeval η G) R = 0
-
 def R2 : Prop :=
   ∀ (A B L : Type) [CommRing A] [CommRing B] [IsDomain B] [Field L] [IsAlgClosed L] [Algebra A B]
     [Algebra.IsIntegral A B], Function.Injective (algebraMap A B) →
       ∀ φ : A →+* L, ∃ ψ : B →+* L, ∀ a, ψ (algebraMap A B a) = φ a
-
-def R4 : Prop :=
-  ∀ (ι : Type) [Fintype ι] (y : ℕ → ι → ℂ) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) →
-    ∃ η : ℕ → ι → ℂ, ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, ∀ G : MvPolynomial ι ℤ, IsogenyEstimate.G.HasDegreeAndNormLe G (X m ^ j) →
-      (MvPolynomial.aeval (η m) G = 0 ↔ MvPolynomial.aeval (y m) G = 0) ∧
-      (IsAlgebraic ℚ (MvPolynomial.aeval (η m) G) → hgt (MvPolynomial.aeval (y m) G) ≤ (X m : ℝ) ^ j')
-
-def R4m : Prop :=
-  ∀ (ι : Type) [Fintype ι] (y : ℕ → ι → Qb) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) → (∀ m, HasNonzeroCoords (y m)) →
-    ∃ η : ℕ → ι → ℂ, (∀ m, HasNonzeroCoords (η m)) ∧
-      (∀ G : MvPolynomial ι ℤ, MvPolynomial.aeval (st η) G = 0 ↔ MvPolynomial.aeval (st y) G = 0) ∧
-      ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, ∀ a : ι → ℤ, (∀ i, |a i| ≤ (X m : ℤ) ^ j) →
-        (mn a (y m) = 1 → mn a (η m) = 1) ∧ (a ∈ RelationLatticeModConstants Qb (η m) → hgt (mn a (y m)) ≤ (X m : ℝ) ^ j')
-
-def blk {k n : ℕ} (i : Fin k) (L : Submodule ℤ (Fin k × Fin n → ℤ)) : Submodule ℤ (Fin n → ℤ) :=
-  Submodule.span ℤ {a | ∃ v ∈ L, (∀ p : Fin k × Fin n, i < p.1 → v p = 0) ∧ a = fun l => v (i, l)}
-
-def R5 : Prop :=
-  ∀ k n : ℕ, (∀ L : Submodule ℤ (Fin k × Fin n → ℤ), rkZ L = ∑ i, rkZ (blk i L) ∧ ∀ i a, a ∈ blk i L ↔
-      ∃ v ∈ L, (∀ p : Fin k × Fin n, i < p.1 → v p = 0) ∧ a = fun l => v (i, l)) ∧
-    ∀ (C E : Type) [Field C] [Field E] [Algebra C E] (y : Fin k × Fin n → E) (e : Fin k → ℕ),
-      (∀ i, td C (Sum.elim (fun p : {p : Fin k × Fin n // p.1 < i} => y p) fun l => y (i, l)) ≤
-        td C (fun p : {p : Fin k × Fin n // p.1 < i} => y p) + e i) → td C y ≤ ∑ i, e i
-
-def DepAt {n : ℕ} (X : ℕ → ℕ) (s : ℕ → ℕ → Fin n → Qb) (i : ℕ) (r : ℕ) (φ : Fin n → Fin i → Fin n → ℤ)
-    (j m : ℕ) (s' : Fin n → Qb) : Prop :=
-  0 < r ∧ ∀ l, hgt (s' l ^ r / ∏ k : Fin i, mn (φ l k) (s k m)) ≤ (X m : ℝ) ^ j
-
-def R6 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ) (σ : ℕ → ℕ → Gam), Bad x →
-    (∀ m, 2 ≤ X m) → Proj x X A → (∀ k m, pw (A m) (cj (σ k m) (x m)) = pw (A m) (x m)) →
-      ∃ i, 1 ≤ i ∧ i ≤ n + 1 ∧ ∃ r φ j, ∀ᶠ m in hyp,
-        DepAt X (fun k m => cj (σ k m) (x m)) i r φ j m (cj (σ i m) (x m))
-
-def R7 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ), Bad x → (∀ m, 2 ≤ X m) →
-    Proj x X A → ∃ t0 j : ℕ, ∀ᶠ m in hyp, ∃ cl : Gam → Fin (t0 + 1), ∀ σ τ : Gam,
-      pw (A m) (cj σ (x m)) = pw (A m) (x m) → pw (A m) (cj τ (x m)) = pw (A m) (x m) → cl σ = cl τ →
-        ∀ l, hgt (σ (x m l) / τ (x m l)) ≤ (X m : ℝ) ^ j
-
-def R8 : Prop :=
-  ∀ (n : ℕ) (x : ℕ → Fin n → Qb) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ), Bad x → (∀ m, 2 ≤ X m) →
-    Proj x X A → ∃ μ j : ℕ, ∀ᶠ m in hyp, (Orb (x m) (pw (A m) (x m)) ((X m : ℝ) ^ j)).ncard ≤ μ
-
-def Large {n : ℕ} (x : ℕ → Fin n → Qb) : Prop := ∀ j : ℕ, ∀ᶠ m in hyp, (TorusDegreeScale x m : ℝ) ^ j < hS (x m)
-
-def Thin {n : ℕ} (x : ℕ → Fin n → Qb) : Prop :=
-  ∃ μ : ℕ, ∀ ε : ℝ, 0 < ε → ∀ j : ℕ, ∀ᶠ m in hyp,
-    Fld (x m) μ (hS (x m) / (TorusDegreeScale x m : ℝ) ^ j) (ε * hS (x m)) (ε * hS (x m))
-
-def E1 : Prop := ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Large x → Thin x
-def E2 : Prop := TermsRel → ∀ (n : ℕ) (x : ℕ → Fin n → Qb), Bad x → Large x → Thin x → False
-def T2 : Prop :=
-  ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (x : ι → ℂ) (t : κ → ℂ) (f : MvPolynomial (ι ⊕ κ) ℤ),
-    AlgebraicIndependent ℚ t → MvPolynomial.aeval (Sum.elim x t) f ≠ 0 →
-      ∃ (z : ι ⊕ κ → Qb) (r : ℕ), 0 < r ∧ (∀ k, z (Sum.inr k) ^ r = 1) ∧ MvPolynomial.aeval z f ≠ 0 ∧
-        ∀ G : MvPolynomial (ι ⊕ κ) ℤ, MvPolynomial.aeval (Sum.elim x t) G = 0 → MvPolynomial.aeval z G = 0
-
-def T3 : Prop :=
-  ∀ (E ι κ : Type) [Field E] [CharZero E] [Fintype ι] [Fintype κ] (x : ι → E) (T : κ → E), HasNonzeroCoords x →
-    AlgebraicIndependent ℚ T → ∃ k : ℕ, ∀ (a : ι → ℤ) (c : κ → ℤ),
-      mn a x * mn c (fun i => T i + (k : E)) = 1 → c = 0
-
-def O1 : Prop :=
-  ∀ (n : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)), Tor p → ∃ S : Finset (Fin n → ℤ),
-    (∀ a ∈ S, ∃ x ∈ TorusZeroLocus p, mon a x ≠ 1) ∧ ∀ q, Tor q → p ≤ q → defect q < defect p →
-      ∃ a ∈ S, ∀ x ∈ TorusZeroLocus q, mon a x = 1
 
 end
 

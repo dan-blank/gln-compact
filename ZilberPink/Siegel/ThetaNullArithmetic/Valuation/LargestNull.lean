@@ -94,8 +94,6 @@ lemma v_bound (S : Sys h ζ u) (h0 : h ≠ 0) {B : Γ} (hB : ∀ m, v (u (h • 
   refine mul_le_mul' ?_ le_rfl
   rw [pow_three]
   exact mul_le_of_le_one_right' (mul_le_one' h3 h3)
-lemma v_le_one (S : Sys h ζ u) (h0 : h ≠ 0) (h2 : v 2 = 1) (hB : ∀ m, v (u (h • m)) ≤ 1) (a : SymplecticIntVec g) :
-    v (u a) ≤ 1 := by simpa [h2] using v_bound v S h0 hB a
 lemma integral (S : Sys h ζ u) (h0 : h ≠ 0) (R : Subring F) (hR : ∀ m, u (h • m) ∈ R) (a : SymplecticIntVec g) :
     IsIntegral R (2 ^ g * u a) := by
   have := iInf_valuationSubring_superset (s := (R : Set F))

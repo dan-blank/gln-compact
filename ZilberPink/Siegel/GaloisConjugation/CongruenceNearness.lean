@@ -144,7 +144,6 @@ def br (Y : Mat g ℚ) : Mat g ℚ →ₗ[ℚ] Mat g ℚ := LinearMap.mulRight �
 def symplecticDefectMap (g : ℕ) : Mat g ℚ →ₗ[ℚ] Mat g ℚ :=
   LinearMap.mulRight ℚ (J (Fin g) ℚ) ∘ₗ (transposeLinearEquiv _ _ ℚ ℚ).toLinearMap + LinearMap.mulLeft ℚ (J (Fin g) ℚ)
 theorem bracketMap_apply (Y A : Mat g ℚ) : br Y A = A * Y - Y * A := rfl
-theorem symplecticDefectMap_apply (A : Mat g ℚ) : symplecticDefectMap g A = Aᵀ * J (Fin g) ℚ + J (Fin g) ℚ * A := rfl
 theorem exists_spm_toQ_sub_smul_mem_bot {N : ℕ} {A : Mat g ℤ} (h : IsSymplecticLie (rd N A)) :
     ∃ Z : Mat g ℤ, ((1 : ℕ) : ℚ) • symplecticDefectMap g (toQ A) - (N : ℚ) • toQ Z ∈ (⊥ : Submodule ℚ (Mat g ℚ)) := by
   have : Cong N (Aᵀ * J (Fin g) ℤ + J (Fin g) ℤ * A) 0 :=

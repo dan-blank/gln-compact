@@ -17,8 +17,6 @@ def ThetaRelationsFinitelyGenerated : Prop := ∀ g M, IsGoodLevelWithMarking g 
 def SmallHouseOfScaledValue : Prop := ∀ m : ℕ, ∃ c : ℕ, ∀ (σ : Type) [Fintype σ] (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (S : Fin m → ℂ) (X Y Z : ℕ) (T : σ → L) ξ ev N,
   Model S X Z T ξ ev N → 2 ≤ Y → X ≤ Y → Y ^ c ≤ Z → ∀ f : MvPolynomial (Fin m) ℤ, PS f Y (2 ^ Y) →
     MvPolynomial.aeval S f = 0 → MvPolynomial.aeval ξ f = 0
-def ThetaRelationHeightBound : Prop := ∀ g M m : ℕ, ∃ c : ℕ, ∀ (σ : Type) [Fintype σ] (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (S : Fin m → ℂ) (X Z : ℕ) (T : σ → L) ξ ev N
-  (I : Idx g M m) t, Model S X Z T ξ ev N → 2 ≤ X → X ^ c ≤ Z → IsOfThetaNullType I X S t → IsOfThetaNullType I X ξ t
 def MinimalPolynomialEquations : Prop := ∀ n q : ℕ, ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (T : Fin (n + 1) → L), IsTranscendenceBasis ℚ T →
   ∀ (κ : Type) [Fintype κ] (b : κ → L) (N : κ → ℕ) (e : κ → ℕ) (Y : ℕ), Fintype.card κ ≤ q → 2 ≤ Y →
   (∀ k, 0 < N k ∧ HasPolyHouseBound T (N k * T 0 ^ e k * b k) Y (2 ^ Y) ∧ ScaleAuxiliaryFunction.deg T (b k) ≤ Y) →
@@ -33,8 +31,6 @@ def ModelPointsNearby : Prop := ∀ (σ κ : Type) [Fintype σ] [Fintype κ] (L 
 def CoveringSheetThroughPoint : Prop := ∀ g M m n, IsGoodLevelWithMarking g M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : Idx g M m) c₀ t τ τ' S X Z
   (T : Fin (n + 1) → L) ξ ev N, Dat I c₀ t τ τ' S X Z T ξ ev N → X ^ c ≤ Z → ∃ J 𝒮 Γ ρ,
     Cov I c₀ T ξ (X ^ c) J 𝒮 Γ ρ ∧ ∃ p ∈ 𝒮, p.1 = cw (fun i => val ev (T i)) ∧ t1 p.2 = τ ∧ t2 p.2 = τ' ∧ p.2.2 = S
-def ArithmeticSizeEstimate : Prop := ∀ g M m n, IsGoodLevelWithMarking g M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : Idx g M m) c₀ S X Z (T : Fin (n + 1) → L) ξ ev N Y J 𝒮 Γ ρ,
-  Model (F := ℂ) S X Z T ξ ev N → 2 ≤ X → X ≤ Y → Cov I c₀ T ξ Y J 𝒮 Γ ρ → Ari c Y 𝒮
 def ThetaSystemHouseBound : Prop := ∀ g M m n, 16 ∣ M → 0 < M → ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : Idx g M m) c₀ S X Z (T : Fin (n + 1) → L) ξ ev N
   (l : ℕ) (G : Gen g L), Model (F := ℂ) S X Z T ξ ev N → 2 ≤ X → Odd l → G.Ok I c₀ l ξ →
   (∀ k, G.ζ k ∈ AZ T) ∧ (∀ a, 2 ^ g * N * G.U a ∈ AZ T ∧ 2 ^ g * N * G.U' a ∈ AZ T) ∧

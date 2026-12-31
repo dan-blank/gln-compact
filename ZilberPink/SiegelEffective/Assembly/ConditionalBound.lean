@@ -25,10 +25,4 @@ structure Rest : Prop where
   cut : Q.SmallRelationsSuffice
   eqn : Q.ThetaEquationsOfInputs
 
-theorem effective_of (o : Rest) : Effective :=
-  have c := P.congruenceCharacterExpansion_of_gaussianMomentCalculus gaussianMomentCalculus_holds
-  o.top o.good frame_holds effectiveProjectorSizeBound_holds
-    (o.pkg gaussianMomentCalculus_holds o.es2 (o.der gaussianMomentCalculus_holds c o.es2 (P.thetaJetsOfInputs_holds gaussianMomentCalculus_holds c P.qrt o.es2)) (o.thetaQuotientAlgebraicityOfInputs₂ gaussianMomentCalculus_holds c o.es2)) thetaConstantsClass_holds o.cnt
-    (MumfordTateComplexityBound.effectiveEstimate_of frame3 o.lemN) (o.eqn (thetaRelationsFinitelyGenerated_of_open ⟨⟩) o.cut) htn (MumfordTateComplexityBound.effective_complexity_bound_of_frame frame3)
-
 end SiegelEffective.J

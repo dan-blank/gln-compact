@@ -32,8 +32,6 @@ variable {F Γ : Type} [Field F] [LinearOrderedCommGroupWithZero Γ]
 def Top (v : Valuation F Γ) (h : ℤ) (u : SymplecticIntVec g → F) (a : SymplecticIntVec g) : Prop := ∀ m : SymplecticIntVec g, v (u (a + h • m)) ≤ v (u a)
 def Good (v : Valuation F Γ) (l : ℤ) (u : SymplecticIntVec g → F) : Prop :=
   ∀ c : SymplecticIntVec g, v (u (l • c)) ≤ 1 ∧ ∃ m : SymplecticIntVec g, v (u (l • c + (2 * l) • m)) = 1
-def Inert (v : Valuation F Γ) (σ : F ≃+* F) : Prop :=
-  (∀ a, v (σ a) = v a) ∧ ∀ a, v a ≤ 1 → v (σ a - a) < 1
 end
 
 end SiegelZilberPink.SiegelHeightBound

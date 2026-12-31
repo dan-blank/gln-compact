@@ -25,6 +25,4 @@ theorem rest : J.Rest :=
     Q.cut_closed, Q.eqn_of (specialDomainsAdmissible_of_open ⟨⟩) (theta_properties_at_good_level ⟨⟩) (abstractSpace_lemma_2 ⟨⟩) (mod_of_open ⟨⟩) (weaklySpecialAlgebraicity_of_open ⟨⟩) (cmPointsDenseAlgebraic_holds ⟨⟩)
       (auxiliaryFunction_lemma_3 ⟨⟩)⟩
 
-theorem effective : Effective := J.effective_of rest
-
 end SiegelEffective

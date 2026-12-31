@@ -100,8 +100,6 @@ theorem leaves : Leaves where
   hLemT := descentAlongIdealOfInputs_holds
   hCX := complexityBoundOfInputs_holds
 
-theorem part3 (f : Frame) : EST ∧ DescentAlongIdeal ∧ (ThetaHouseBound → SiegelComplexityBound) := join leaves f
-
 theorem period_theorem : MumfordTateComplexity.PeriodTheoremStatement := leaves.hThmP leaves.hA1 (leaves.hC2 leaves.hA1 (leaves.hA3 leaves.hA2)
   (leaves.hB5 leaves.hB1 leaves.hB2 leaves.hB3 leaves.hB4) leaves.hC1 (leaves.firstComplexityImplication leaves.hA1)
   (leaves.secondComplexityImplication leaves.hC0 (leaves.firstComplexityImplication leaves.hA1)) leaves.thirdComplexityCondition) leaves.hC3

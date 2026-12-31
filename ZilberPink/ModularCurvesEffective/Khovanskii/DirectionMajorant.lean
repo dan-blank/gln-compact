@@ -49,44 +49,6 @@ section
 variable {X V : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-theorem sep (h4 : K4a) {U : Set X} {H : X → V} (hH : IsLocalDiffeomorphismOn U H) {d : V} {τ τ' ε : ℝ} {σ σ' : ℝ → X}
-    (hτ : 0 ≤ τ) (hτ' : 0 ≤ τ') (hσ : Lift U H 0 d 0 τ σ) (hσ' : Lift U H 0 d 0 τ' σ') (s : V → X)
-    (hs : ContinuousOn s (ball (H (σ τ)) ε)) (hs0 : s (H (σ τ)) = σ τ)
-    (hs1 : ∀ v ∈ ball (H (σ τ)) ε, s v ∈ U ∧ H (s v) = v) (hb : H (σ' τ') ∈ ball (H (σ τ)) ε)
-    (he : σ' τ' = s (H (σ' τ'))) : σ 0 = σ' 0 := by
-  have hu := (h4 X V U H hH).1
-  have e1 : H (σ τ) = τ • d := by simpa using (hσ.2 τ ⟨hτ, le_rfl⟩).2
-  have e2 : H (σ' τ') = τ' • d := by simpa using (hσ'.2 τ' ⟨hτ', le_rfl⟩).2
-  rw [e1] at hs hs0 hs1 hb
-  rw [e2] at hb he
-  have hball : ∀ x : ℝ, |x - τ| ≤ |τ' - τ| → x • d ∈ ball (τ • d) ε := by
-    intro x hx
-    rw [mem_ball, dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs] at hb ⊢
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hx (norm_nonneg _)) hb
-  have hcs : ∀ a b : ℝ, (∀ x ∈ Icc a b, |x - τ| ≤ |τ' - τ|) →
-      ContinuousOn (fun x : ℝ => s (x • d)) (Icc a b) := fun a b hab =>
-    hs.comp (by fun_prop) fun x hx => hball x (hab x hx)
-  have fin : ∀ r, 0 ≤ r → r ≤ τ → r ≤ τ' → σ r = σ' r → σ 0 = σ' 0 := fun r h0 h1 h2 h3 =>
-    hu 0 r σ σ' (hσ.1.mono (Icc_subset_Icc_right h1)) (hσ'.1.mono (Icc_subset_Icc_right h2))
-      (fun t ht => ⟨(hσ.2 t ⟨ht.1, ht.2.trans h1⟩).1, (hσ'.2 t ⟨ht.1, ht.2.trans h2⟩).1, by
-        rw [(hσ.2 t ⟨ht.1, ht.2.trans h1⟩).2, (hσ'.2 t ⟨ht.1, ht.2.trans h2⟩).2]⟩)
-      ⟨r, ⟨h0, le_rfl⟩, h3⟩ 0 ⟨le_rfl, h0⟩
-  rcases le_total τ τ' with hle | hle
-  · have hab : ∀ x ∈ Icc τ τ', |x - τ| ≤ |τ' - τ| := fun x hx => by
-      rw [abs_of_nonneg (sub_nonneg.2 hx.1), abs_of_nonneg (sub_nonneg.2 hle)]; linarith [hx.2]
-    have := hu τ τ' (fun x => s (x • d)) σ' (hcs _ _ hab) (hσ'.1.mono (Icc_subset_Icc_left hτ))
-      (fun t ht => ⟨(hs1 _ (hball t (hab t ht))).1, (hσ'.2 t ⟨hτ.trans ht.1, ht.2⟩).1, by
-        rw [(hs1 _ (hball t (hab t ht))).2, (hσ'.2 t ⟨hτ.trans ht.1, ht.2⟩).2, zero_add]⟩)
-      ⟨τ', ⟨hle, le_rfl⟩, he.symm⟩ τ ⟨le_rfl, hle⟩
-    exact fin τ hτ le_rfl hle (by rw [← this]; exact hs0.symm)
-  · have hab : ∀ x ∈ Icc τ' τ, |x - τ| ≤ |τ' - τ| := fun x hx => by
-      rw [abs_of_nonpos (sub_nonpos.2 hx.2), abs_of_nonpos (sub_nonpos.2 hle)]; linarith [hx.1]
-    have := hu τ' τ (fun x => s (x • d)) σ (hcs _ _ hab) (hσ.1.mono (Icc_subset_Icc_left hτ'))
-      (fun t ht => ⟨(hs1 _ (hball t (hab t ht))).1, (hσ.2 t ⟨hτ'.trans ht.1, ht.2⟩).1, by
-        rw [(hs1 _ (hball t (hab t ht))).2, (hσ.2 t ⟨hτ'.trans ht.1, ht.2⟩).2, zero_add]⟩)
-      ⟨τ, ⟨hle, le_rfl⟩, hs0⟩ τ' ⟨le_rfl, hle⟩
-    exact fin τ' hτ' hle le_rfl (by rw [← this]; exact he.symm)
-
 theorem isChainPolynomialMap_differentiableAt (h1 : K1) {C : KhovanskiiChain X} (hC : Smooth C) {d : ℕ} {F : X → V} (hF : IsChainPolynomialMap C d F) {x : X}
     (hx : x ∈ C.U) : DifferentiableAt ℝ F x :=
   (((h1 X C).1 hC V d F hF).differentiableOn one_ne_zero).differentiableAt (hC.1.mem_nhds hx)

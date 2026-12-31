@@ -27,11 +27,6 @@ def EffectiveSpanBound : Prop := ∀ g, ∀ R₀ : ℕ, SiegelEffective.Big R₀
   ∃ (n : ℕ) (w : Fin n → G), n ≤ c ∧ (∀ i, Word A c (w i)) ∧
     LinearIndependent ℝ (fun i => tR (AdjointTensor (σ (w i)) * y * AdjointTensor (σ' (w i))⁻¹)) ∧ ∀ γ ∈ Submonoid.closure A,
       tR (AdjointTensor (σ γ) * y * AdjointTensor (σ' γ)⁻¹) ∈ realSpanTensor (Set.range fun i => AdjointTensor (σ (w i)) * y * AdjointTensor (σ' (w i))⁻¹)
-def EffectiveTensorFormBound : Prop := ∀ g, ∀ R₀ : ℕ, SiegelEffective.Big R₀ → g ≤ R₀ → ∃ C : ℝ, C ≤ SiegelEffective.E 1 R₀ ∧
-  1 ≤ C ∧ ∀ τ ∈ siegel g, ∃ H : MatrixTensorSquare₂ g ℝ, H.PosDef ∧
-  (∀ y z, bT y (thT (cx τ) z) = (y * H⁻¹ * zᵀ * H).trace) ∧ (∀ B, Bd B (cx τ) → Bd (B ^ 2) H ∧ Bd (B ^ 2) H⁻¹) ∧
-  ∀ A B : Mat g ℝ, (fun p : SymplecticIndex g × SymplecticIndex g => A p.1 p.2) ⬝ᵥ H *ᵥ (fun p => B p.1 p.2) =
-    (Aᵀ * J (Fin g) ℝ * cx τ * B * cx τ * J (Fin g) ℝ).trace
 def EffectiveTensorProjectorBound : Prop := ∀ g, ∀ R₀ : ℕ, SiegelEffective.Big R₀ → g ≤ R₀ → ∃ C : ℝ, C ≤ SiegelEffective.E 2 R₀ ∧
   1 ≤ C ∧ ∀ (𝔩 : Lie g) τ N v, Nor 𝔩 τ → IsProj 𝔩 N v → AdTensorDifference (cx τ) (cx τ) (tR v) = 0 ∧
   (∀ y, bT (y * tR v - tR v * y) (thT (cx τ) (y * tR v - tR v * y)) ≤ 4 * N ^ 2 * bT y (thT (cx τ) y)) ∧

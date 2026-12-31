@@ -183,5 +183,4 @@ theorem prim : SmallPrimitiveElement₂ := by
   rw [← e1]
   exact h2
 
-theorem all : IntegralHomExtension₂ ∧ H0 ∧ DerivationExtensionExists ∧ SmallPrimitiveElement₂ := ⟨ext, h0, aux_existence_result, prim⟩
 end SiegelZilberPink.ScaleAuxiliaryFunction.ScalePreliminaries

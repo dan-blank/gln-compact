@@ -15,13 +15,6 @@ noncomputable section
 def IsNormalisedSpecialPair {n : ℕ} (x : Fin n → ℂ) (i k : Fin n) : Prop :=
   if i = k then IsCMValue (x i) else ¬ IsCMValue (x i) ∧ ∃ N : ℕ, ModRel N (x i) (x k)
 
-def ModularRelSelfFinite : Prop := ∀ N : ℕ, 2 ≤ N → {x : ℂ | ModRel N x x}.Finite
-
-def C2stab : Prop :=
-  ∀ (N : ℕ) (σ : ℂ →+* ℂ) (x : ℂ), ModRel N x x → ModRel N (σ x) (σ x)
-
-def ModularRelSelfAlgebraic : Prop := ∀ N : ℕ, 2 ≤ N → ∀ x : ℂ, ModRel N x x → x ∈ algebraicClosure ℚ ℂ
-
 def LargeOrbitOverField : Prop :=
   ∀ B : ℕ, ∃ κ : ℝ, 1 ≤ κ ∧ ∀ A : ℝ, 1 ≤ A → IsogenyEstimate.AbcPoly A B → ∃ c : ℝ, 1 ≤ c ∧
     ∀ (r : ℕ) (t : Fin r → ℂ), AlgebraicIndependent ℚ t → ∀ m : ℕ,
@@ -47,8 +40,6 @@ def CurveCoreBoundOfAbc : Prop :=
 
 def CoreImplication : Prop :=
   C1 → G0 → ZilberPinkModularCurves.G.G1b → ZilberPinkModularCurves.J.IsCMIffModularRelSelf → CurvePointCount → LargeOrbitOverField → CTower → CurveCoreBoundOfAbc
-
-theorem modularRelSelfStable_of_transport (h : ZilberPinkModularCurves.G.G1b) : C2stab := fun N σ x hx => h σ N x x hx
 
 end
 

@@ -14,13 +14,6 @@ theorem analyticAt_actF_of_det_den_ne_zero (j : J2g) (γ : Sp g) {q : Fib g e} (
     AnalyticAt ℂ (actF (e := e) γ) q :=
   (AnalyticAt.comp (f := fun q : Fib g e => q.1) ((j g q.1).2 γ hq).1 analyticAt_fst).prod analyticAt_snd
 
-omit [Fintype d] [Fintype e] in
-theorem actF_mul (j : J2g) (γ' γ : Sp g) {q : Fib g e} (hq : (den γ.1 (sym q.1)).det ≠ 0) :
-    actF (γ' * γ) q = actF γ' (actF γ q) := Prod.ext (((j g q.1).2 γ hq).2.2.2 γ').2 rfl
-
-omit [Fintype d] [Fintype e] in
-theorem actF_one (j : J2g) (q : Fib g e) : actF 1 q = q := Prod.ext (j g q.1).1 rfl
-
 def Sec (S : Set (Tot g d e)) (D : Set (d → ℂ)) (σ : (d → ℂ) → Fib g e) : Prop :=
   AnalyticOnNhd ℂ σ D ∧ ∀ w ∈ D, (w, σ w) ∈ S
 

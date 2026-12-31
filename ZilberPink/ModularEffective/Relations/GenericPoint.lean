@@ -67,27 +67,6 @@ theorem ind_zero {F : Type} [Field F] [Algebra k F] {y : ι → F} {I : Finset �
     fun i hi => ⟨⟨i, hv hi⟩, rfl⟩
   rw [h.eq_zero_of_aeval_eq_zero _ ((aeval_rename _ _ _).symm.trans z), map_zero]
 
-theorem ind_of {F : Type} [Field F] [Algebra k F] {y : ι → F} {I : Finset ι}
-    (h : ∀ G : MvPolynomial ι k, G.vars ⊆ I → aeval y G = 0 → G = 0) : AlgebraicIndependent k fun i : I => y i :=
-  algebraicIndependent_iff.2 fun G z => (map_eq_zero_iff _ (rename_injective _ Subtype.val_injective)).1
-    (h _ (fun _ hi => (mem_vars_rename _ G hi).elim fun s e => e.2 ▸ s.2) ((aeval_rename _ _ _).trans z))
-
-theorem nonempty_algHom_complex_of_countable (K : IntermediateField ℚ ℂ) (E : Type) [Field E] [Algebra K E] [Countable K] [Countable E] :
-    Nonempty (E →ₐ[K] ℂ) := by
-  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis K E
-  obtain ⟨b, hb⟩ := exists_isTranscendenceBasis K ℂ
-  have c0 : Cardinal.aleph0 < Cardinal.mk ℂ := by simp [Cardinal.aleph0_lt_continuum]
-  obtain ⟨e⟩ : Nonempty (s ↪ b) := (Cardinal.le_def _ _).1 (Cardinal.mk_le_aleph0.trans (c0.le.trans_eq
-    (IsAlgClosed.cardinal_eq_cardinal_transcendence_basis_of_aleph0_lt' _ hb Cardinal.mk_le_aleph0 c0)))
-  let φ := (aeval (Subtype.val ∘ e)).comp hs.1.aevalEquiv.symm.toAlgHom
-  let _ := φ.toAlgebra
-  have := hs.isAlgebraic
-  have : Module.IsTorsionFree (Algebra.adjoin K (Set.range (Subtype.val : s → E))) ℂ :=
-    Module.isTorsionFree_iff_algebraMap_injective.2
-      fun _ _ h => hs.1.aevalEquiv.symm.injective (hb.1.comp e e.injective h)
-  have : IsScalarTower K (Algebra.adjoin K (Set.range (Subtype.val : s → E))) ℂ := .of_algHom φ
-  exact ⟨(IsAlgClosed.lift : E →ₐ[Algebra.adjoin K (Set.range (Subtype.val : s → E))] ℂ).restrictScalars K⟩
-
 theorem exists_generic_point_of_isPrime (q : Ideal (MvPolynomial ι k)) [q.IsPrime] :
     ∃ (F : Type) (_ : Field F) (_ : Algebra k F) (y : ι → F), ∀ G, aeval y G = 0 ↔ G ∈ q := by
   let φ := (IsScalarTower.toAlgHom k _ (FractionRing (MvPolynomial ι k ⧸ q))).comp (Ideal.Quotient.mkₐ k q)

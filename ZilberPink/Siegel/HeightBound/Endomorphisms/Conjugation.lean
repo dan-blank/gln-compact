@@ -30,69 +30,6 @@ theorem bd_W : Bd 1 (SymplecticTensorSquare g ℝ) := by
   have h : Bd 1 (J (Fin g) ℝ) := by simpa using entryBound_J_mul (g := g) bd_one
   exact bd_mono (bd_kron h h) (by norm_num)
 
-theorem tensorCommutatorBoundOfParts_holds : TensorCommutatorBoundOfParts := fun cong t2 t3 g => by
-  obtain ⟨-, -, t2⟩ := t2 g
-  obtain ⟨_, -, t3⟩ := t3 g
-  set P : ℕ := Fintype.card (SymplecticIndex g × SymplecticIndex g) with hP
-  obtain ⟨c, hc⟩ := exists_mul_pow_le_pow_of_two_le ((P * P : ℕ) * 4 * ((P * P).factorial * ((P : ℝ) ^ 4 + 1) ^ (P * P))) (2 + 2 * (P * P))
-  refine ⟨c, fun 𝔩 τ N v n x B hn hp hB hN hx li st => ?_⟩
-  obtain ⟨H, hH, q1, -⟩ := t2 τ hn.1
-  obtain ⟨d0, d1, -⟩ := t3 𝔩 τ N v hn hp
-  let φ : Module.End ℝ (MatrixTensorSquare₂ g ℝ) := LinearMap.mulRight ℝ (tR v) - LinearMap.mulLeft ℝ (tR v)
-  have hφ : ∀ y, φ y = y * tR v - tR v * y := fun _ => rfl
-  have hφ' : ∀ y, φ (tR y) = tR (y * v - v * y) := fun y => by rw [tR_sub, tR_mul, tR_mul, hφ]
-  have cm : Commute (AdTensorDifference (cx τ) (cx τ)) φ := by
-    ext1 y
-    rw [adTensorDifference_apply] at d0
-    simp only [Module.End.mul_apply, adTensorDifference_apply, hφ]
-    linear_combination (norm := noncomm_ring) y * d0 - d0 * y
-  have hs : realSpanTensor (Set.range x) = Submodule.span ℝ (Set.range fun i => tR (x i)) := by
-    rw [realSpanTensor, ← Set.range_comp]; rfl
-  let Gz : Matrix (Fin n) (Fin n) ℤ := of fun i j => bT (x i) (x j)
-  let Az : Matrix (Fin n) (Fin n) ℤ := of fun i j => bT (x i * v - v * x i) (x j * v - v * x j)
-  have := cong _ (bl (SymplecticTensorSquare g ℝ) (SymplecticTensorSquare g ℝ)) (thT (cx τ)) φ n (fun i => tR (x i)) (4 * N ^ 2)
-    ((Int.castRingHom ℝ).mapMatrix Gz) ((Int.castRingHom ℝ).mapMatrix Az)
-    (fun u w => (q1 u w).trans ((tr_symm (transpose_eq_of_posSemidef₂ hH.inv.posSemidef) (transpose_eq_of_posSemidef₂ hH.posSemidef) _ _).trans (q1 w u).symm))
-    (fun u hu => (tr_pos hH.inv hH hu).trans_eq (q1 u u).symm)
-    ((Commute.one_left φ).add_left (((cm.pow_left 2).mul_left
-      ((cm.pow_left 2).add_left (Commute.ofNat_left 16 φ))).smul_left _)) d1 li
-    (fun i => by
-      have m := tensorToReal_mem_realSpanTensor (Set.mem_range_self (f := x) i)
-      rw [← hs]
-      simp only [thT, LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply, pow_two,
-        Module.End.ofNat_apply, Module.End.one_apply]
-      exact add_mem m (Submodule.smul_mem _ _ (st _ (st _ (add_mem (st _ (st _ m)) (nsmul_mem m _))))))
-    (fun i j => ⟨intCast_bT_eq_bT_tR _ _, by rw [hφ', hφ']; exact intCast_bT_eq_bT_tR _ _⟩)
-  rcases this with h | ⟨h1, h2⟩
-  · refine Or.inl fun y hy => sub_eq_zero.1 ?_
-    exact map_mem_of_mem_realSpanTensor φ ⊥ (by rintro _ ⟨i, rfl⟩; exact h i) y hy
-  have e : (((Int.castRingHom ℝ).mapMatrix Gz).adjugate * (Int.castRingHom ℝ).mapMatrix Az).trace =
-      ((Gz.adjugate * Az).trace : ℤ) := by
-    rw [← RingHom.map_adjugate, ← map_mul]; simp [trace]
-  rw [e] at h1 h2
-  refine Or.inr ⟨(Gz.adjugate * Az).trace.natAbs, Int.natAbs_pos.2 (by exact_mod_cast h1), ?_, fun l hl => ?_⟩
-  · rw [Nat.cast_natAbs, Int.cast_abs]
-    refine h2.trans (le_trans ?_ (hc B hB))
-    have hn' : n ≤ P * P := by
-      have := li.fintype_card_le_finrank
-      rwa [Module.finrank_matrix, Module.finrank_self, mul_one, Fintype.card_fin] at this
-    have hG : ∀ i j, |(Int.castRingHom ℝ).mapMatrix Gz i j| ≤ ((P : ℝ) ^ 4 + 1) * B ^ 2 := fun i j => by
-      have := bd_trace (bd_mul (bd_mul (bd_mul (bd_cast.2 (hx i)) bd_W) (bd_tr (bd_cast.2 (hx j)))) bd_W)
-      refine ((congrArg abs (intCast_bT_eq_bT_tR (x i) (x j))).trans_le this).trans ?_
-      rw [← hP]; nlinarith [sq_nonneg B]
-    have hd := Matrix.det_le (abv := AbsoluteValue.abs) hG
-    rw [Fintype.card_fin, nsmul_eq_mul, AbsoluteValue.abs_apply] at hd
-    have o : 1 ≤ ((P : ℝ) ^ 4 + 1) * B ^ 2 := by
-      have : (0 : ℝ) ≤ (P : ℝ) ^ 4 := by positivity
-      nlinarith [mul_nonneg this (sq_nonneg B)]
-    calc _ ≤ ((P * P : ℕ) : ℝ) * (4 * B ^ 2) * ((P * P).factorial * (((P : ℝ) ^ 4 + 1) * B ^ 2) ^ (P * P)) := by
-          gcongr
-          refine hd.trans ?_
-          gcongr
-      _ = _ := by rw [mul_pow, ← pow_mul, pow_add]; ring
-  · refine Int.natCast_dvd.1 (Finset.dvd_sum fun i _ => dvdEntries_mul_left _ (fun i j => ?_) i i)
-    exact Finset.dvd_sum fun p _ => dvdEntries_mul_right (dvdEntries_mul_right (dvdEntries_mul_right (hl i) _) _) _ p p
-
 theorem eq_of_complexStructure_commute (l1 : L1) {τ τ' : Pt g} (h : τ ∈ siegel g) (h' : τ' ∈ siegel g) (e : cx τ * cx τ' = cx τ' * cx τ) :
     τ = τ' := by
   obtain ⟨a1, -, a3, -⟩ := (l1 g).1 τ h

@@ -1,6 +1,11 @@
 import ZilberPink.Siegel.ThetaHeightComparison.GoodLevel
 import ZilberPink.Siegel.HeightBound.Defs
-import AbelianVarieties.ThetaHeight.ThetaConstants
+import AbelianVarieties.ThetaHeight.GaussMapHeight
+import AbelianVarieties.EffectiveTheta.Descent.ThetaConstants
+import AbelianVarieties.EffectiveTheta.Equations.Main
+import AbelianVarieties.EffectiveTheta.Tangent.Main
+import AbelianVarieties.EffectiveTheta.Torsion.TangentKernel
+import AbelianVarieties.EffectiveTheta.Torsion.Rational
 
 set_option autoImplicit false
 
@@ -67,10 +72,6 @@ theorem isQT_iff_quarterTransversal (hM : 0 < M) (T : Finset (LevelCharacteristi
       rw [show e = e' from funext fun i => Fin.ext (by rw [← h2, ← h2]; exact congrFun hcd i)]
     · exact ⟨s fun i => ⟨e i, he i⟩, hs _, funext fun i => h2 _ i⟩
 
-theorem quarter_transversal_level (hA : A1) : SiegelHeightBound.ExistsLevelQuarterTransversals := fun g =>
-  let ⟨M₀, h0, h⟩ := quarter_transversal_good_level hA g
-  ⟨M₀, h0, fun M hM d => ⟨_, h M hM d, fun T => mem_quarterTransversals.trans (isQT_iff_quarterTransversal hM T)⟩⟩
-
 theorem nulls_eq [NeZero M] {τ : Pt g} (hτ : τ.IsSymm) (i : LevelCharacteristic g M) :
     ∃ n : ℕ, thetaNull₂ M τ i = ex (1 / (8 * M ^ 2)) ^ n * ThetaBound.nulls M τ (ch i) := by
   have hM : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne M)
@@ -89,47 +90,5 @@ theorem nulls_eq [NeZero M] {τ : Pt g} (hτ : τ.IsSymm) (i : LevelCharacterist
   generalize (∑ j, ((ch i).1 j : ℕ) * ((ch i).2 j : ℕ) : ℕ) = R
   congr 2
   push_cast; field_simp; ring
-
-theorem sz_holds : SiegelHeightBound.ThetaHeightInequality := by
-  intro g
-  obtain ⟨M₀, B, h0, -, h⟩ := ThetaHeightTheory.thetaPoly g
-  refine ⟨M₀, Nat.pos_of_ne_zero h0, fun M hM hd => ?_⟩
-  haveI : NeZero M := ⟨hM.ne'⟩
-  have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'
-  obtain ⟨A, hA⟩ := h M hM.ne' hd
-  refine ⟨A, B, fun τ k _ c₀ y ⟨hτ, _, hζ, _⟩ hc₀ hy => ?_⟩
-  choose n hn using fun i => nulls_eq (M := M) hτ.1 i
-  let ζ : k := ⟨_, hζ⟩
-  have hζ1 : ζ ^ (8 * M ^ 2) = 1 := by
-    refine Subtype.ext ?_
-    show ex (1 / (8 * M ^ 2)) ^ (8 * M ^ 2) = 1
-    rw [← zpow_natCast, ← ex_zpow]
-    refine Eq.trans ?_ (ex_int 1)
-    congr 1
-    push_cast; field_simp
-  have hb := hA k ⟨τ, algebraMap k ℂ, fun c => y (ch.symm c) / ζ ^ n (ch.symm c), hτ, ⟨ζ ^ 4, by
-      show ex (1 / (8 * M ^ 2)) ^ 4 = _
-      rw [ex, AnalyticThetaSeries.K.ex, ← exp_nat_mul]
-      congr 1
-      push_cast; field_simp; ring⟩, thetaNull₂ M τ c₀, hc₀, funext fun c => by
-      obtain ⟨i, rfl⟩ := ch.surjective c
-      have h1 : algebraMap k ℂ (y i) = thetaNull₂ M τ i / thetaNull₂ M τ c₀ := hy i
-      have h2 : algebraMap k ℂ ζ = ex (1 / (8 * M ^ 2)) := rfl
-      have h3 := ex_ne (1 / (8 * M ^ 2))
-      simp only [Pi.smul_apply, Function.comp_apply, Equiv.symm_apply_apply, map_div₀, map_pow, h1, h2,
-        smul_eq_mul]
-      rw [hn i]
-      generalize ex (1 / (8 * M ^ 2)) = w at h3 ⊢
-      field_simp⟩
-  have he : Height.logHeight (fun c : Characteristic g M => y (ch.symm c) / ζ ^ n (ch.symm c)) =
-      Height.logHeight y := by
-    rw [← Height.logHeight_comp_equiv (ch (g := g) (M := M)).symm y]
-    refine ThetaBound.logHeight_congr fun v c => ?_
-    have hv : v ζ = 1 := (pow_eq_one_iff_of_nonneg (v.nonneg ζ) (by positivity : 8 * M ^ 2 ≠ 0)).1
-      (by rw [← map_pow, hζ1, map_one])
-    rw [map_div₀, map_pow, hv, one_pow, div_one]
-    rfl
-  rw [← he]
-  exact_mod_cast hb
 
 end SiegelZilberPink.Bridge

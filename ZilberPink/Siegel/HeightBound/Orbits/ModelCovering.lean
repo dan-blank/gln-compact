@@ -46,18 +46,6 @@ theorem coord_mem_and_thetaAffineCoord_eq_of_ratio (j2 : AxSchanuelOnArc.J2) {c�
     (div_ne_zero_iff.1 (hx c hc)).1⟩, funext fun o => ?_⟩
   simp only [thetaAffineCoord, s, ratio, chi, Finset.prod_div_distrib, Finset.prod_const, hT, inv_div]
 
-theorem eventually_polynomial_size {σ : Type} (f : MvPolynomial σ ℤ) : ∀ᶠ Y : ℕ in atTop, PS f Y (2 ^ Y) := by
-  obtain ⟨D, B, h⟩ : ∃ D B, PS f D B := by
-    induction f using MvPolynomial.induction_on with
-    | C a => exact ⟨_, _, PS.C a⟩
-    | add p q hp hq =>
-      obtain ⟨D, B, h⟩ := hp
-      obtain ⟨D', B', h'⟩ := hq
-      exact ⟨_, _, (h.mono (le_max_left D D') le_rfl).add (h'.mono (le_max_right D D') le_rfl)⟩
-    | mul_X p i hp => obtain ⟨D, B, h⟩ := hp; exact ⟨_, _, h.mul (PS.X i)⟩
-  filter_upwards [eventually_ge_atTop D, (tendsto_pow_atTop_atTop_of_one_lt
-    (one_lt_two (α := ℝ))).eventually_ge_atTop B] with Y h1 h2 using h.mono h1 h2
-
 theorem ps_rename {σ τ : Type} {f : MvPolynomial σ ℤ} {D B} (h : PS f D B) (k : σ → τ) :
     PS (rename k f) D B := fun t ρ h1 h2 => aeval_rename k t f ▸ h _ ρ h1 fun i => h2 _
 
@@ -236,87 +224,5 @@ theorem glue (l2 : L2) (a2 : SiegelZilberPink.A2) (j2 : AxSchanuelOnArc.J2) (jg 
     simp only [t1, t2, e, (db _).1]
     exact ⟨(h _).2.2.1.1, (h _).2.2.1.1, (h _).2.2.1.2.1, (h _).2.2.1.2.1, (hD _ (h true).2.1).1, fun c =>
       ⟨(congrFun (h false).2.2.2 (some c)).symm, (congrFun (h true).2.2.2 (some c)).symm⟩⟩
-
-theorem cov (l2 : L2) (a2 : SiegelZilberPink.A2) (j2 : AxSchanuelOnArc.J2) (jg : AxSchanuelOnArc.J2g) (c0 : AxSchanuelOnArc.C0) (ca : AxSchanuelOnArc.C1a) (c2 : AxSchanuelOnArc.C2a) (m2 : AxSchanuelOnArc.M2) (p1 : ScaleAuxiliaryFunction.P1)
-    (xt : ScaleAuxiliaryFunction.IntegralHomExtension₂) (d1 : DoublingMatrixAlgebra) (d2 : DoublingSiegelSpace) (pr : SectionPairSeparation) (eqn : ThetaRelationsFinitelyGenerated) (re : SmallHouseOfScaledValue) (eqs : MinimalPolynomialEquations) (op : ModelPointsNearby) : CoveringSheetThroughPoint :=
-    fun g M m n lv => by
-  classical
-  choose 𝓔 E1 E2 using eqn g M lv
-  obtain ⟨-, ⟨𝒯, lv, hT⟩, -⟩ := lv
-  obtain ⟨cR, R⟩ := re m
-  obtain ⟨c, Eq⟩ := eqs n m
-  obtain ⟨k, hk⟩ := eventually_atTop.1 ((eventually_polynomial_size (MvPolynomial.X (none : Option (LevelCharacteristic g M)) ^ (8 * M ^ 2) - 1)).and
-    (eventually_all.2 fun c₀ => (𝓔 c₀).eventually_all.2 fun f _ => eventually_polynomial_size f))
-  refine ⟨n + 2 + (c + 1) + (m + (k + 1) * cR), fun L _ _ _ I c₀ t τ τ' S X Z T ξ ev N D hZ => ?_⟩
-  have x2 := D.two
-  have mo : ∀ {a}, a ≤ n + 2 + (c + 1) + (m + (k + 1) * cR) → X ^ a ≤ X ^ _ :=
-    Nat.pow_le_pow_right (by omega)
-  have a1 := model_coord_mem_ratIntegralClosure D.mod
-  have M8 : 0 < 8 * M ^ 2 := by have := lv.1; positivity
-  have at' : ∀ j, cond j τ' τ ∈ siegel g ∧ thetaNull₂ M (cond j τ' τ) c₀ ≠ 0 ∧
-      ratio M c₀ (cond j τ' τ) = fun c => S (cond j I.u' I.u c) := fun j => j.rec
-    ⟨D.loc.1, D.loc.2.2.1, funext fun c => (D.loc.2.2.2.2.2 c).1.symm⟩
-    ⟨D.loc.2.1, D.loc.2.2.2.1, funext fun c => (D.loc.2.2.2.2.2 c).2.symm⟩
-  have sζ := D.loc.2.2.2.2.1
-  obtain ⟨y1, y2⟩ := hk (X ^ (k + 1)) ((Nat.le_succ k).trans (Nat.lt_pow_self x2).le)
-  have xl : X ≤ X ^ (k + 1) := Nat.le_self_pow k.succ_ne_zero X
-  replace R := fun (u : LevelCharacteristic g M → Fin m) f h => R _ L S X _ Z T ξ ev N D.mod (x2.trans xl) xl
-    (pow_mul X _ cR ▸ (mo (by omega)).trans hZ) _ (ps_rename (f := f) h fun o => Option.elim o I.ζ u)
-  obtain ⟨J, a, Q, q1, q2, q3, q4, q5, q6⟩ := Eq L T D.mod.basis (Fin m) ξ (fun _ => N) (fun _ => 0) X
-    (Fintype.card_fin m).le x2 fun i => ⟨D.mod.pos, by simpa using D.mod.hs i,
-      deg_le D.mod (IntermediateField.subset_adjoin _ _ (Set.mem_range_self i))⟩
-  have xc : 1 + X ^ c ≤ X ^ (c + 1) := by
-    have := Nat.one_le_pow c X (by omega)
-    rw [pow_succ]; nlinarith
-  have q7 := fun Y (h : X ^ (c + 1) ≤ Y) => ((PS.X 0).mul q2).mono (xc.trans h) ((one_mul _).trans_le
-    (pow_le_pow_right₀ one_le_two (show X ^ c ≤ Y by omega)))
-  have b := bas xt op D.mod (Q := Q) (fun φ i => q5 φ i _ (by
-    simp [val_mul φ (natCast_mem _ N) (a1 i)])) (i := I.ζ) M8 (sub_eq_zero.1 (by
-      simpa using R I.u _ y1 (by
-        have : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 lv.1.ne'
-        simp only [map_sub, map_pow, rename_X, map_one, aeval_X, Option.elim, sζ, ex, sub_eq_zero]
-        rw [← Complex.exp_nat_mul]
-        convert Complex.exp_two_pi_mul_I using 2
-        push_cast
-        field_simp)))
-  obtain ⟨T₀, t1', t2'⟩ := nz D.ty a1
-  obtain ⟨U, u1, u2, u3⟩ := m2 g M 𝒯 lv c₀ T₀ ((hT _).2 t1')
-  have n0 : ∀ p ∈ Pts T ξ, eval p.1 (intPolynomialToComplex (hO J)) ≠ 0 → ∀ j, ∀ c ∈ T₀, p.2 (cond j I.u' I.u c) ≠ 0 := by
-    rintro p ⟨φ, h1, h2⟩ h j c hc
-    obtain ⟨G, -, e⟩ := D.div
-    rw [h1, ev_hO, map_mul, aeval_X, e, val_mul φ (a1 _) (aeval_mem _ a1 G)] at h
-    exact h2 _ ▸ t2' φ (left_ne_zero_of_mul (left_ne_zero_of_mul h)) j c hc
-  have cv := fun j => b.cover c0 ca jg U (Γ := G4 g M) (u1 ▸ inf_le_left) (by
-    rw [u2, u3]; exact fun _ h _ h' => exists_levelFour_act_of_thetaAffineCoord_eq l2 a2 j2 lv h h') q3
-    (fun s o => o.elim (∏ c ∈ T₀, s (cond j I.u' I.u c))⁻¹ fun c => s (cond j I.u' I.u c)) fun p hp h => by
-      have an : ∀ i, AnalyticAt ℂ (fun s : Fin m → ℂ => s i) p.2 := analyticAt_pi_iff.1 analyticAt_id
-      refine ⟨analyticAt_pi_iff.2 fun o => o.rec ((Finset.analyticAt_fun_prod _ fun c _ => an _).fun_inv
-        (Finset.prod_ne_zero_iff.2 (n0 p hp.2 h j))) fun c => an _, ?_⟩
-      obtain ⟨τ₁, h1, h2, h3⟩ := E2 c₀ (fun c => p.2 (cond j I.u' I.u c)) (fun f hf => by
-        obtain ⟨h0, φ, -, h2⟩ := hp
-        have := congrArg (val φ) (R (cond j I.u' I.u) f (y2 c₀ f hf) (by
-          rw [aeval_rename, ← E1 c₀ _ (at' j).1 (at' j).2.1 f hf, (at' j).2.2, ← sζ]
-          exact congrArg (aeval · f) (funext fun o => o.rec rfl fun _ => rfl)))
-        rw [val_aeval φ a1, ← funext h2, val_zero, aeval_rename] at this
-        rw [← this, ← sζ, ← show p.2 I.ζ = S I.ζ from h0]
-        exact congrArg (aeval · f) (funext fun o => o.rec rfl fun _ => rfl)) ⟨T₀, t1', n0 p hp.2 h j⟩
-      rw [u2, u3]
-      exact ⟨_, coord_mem_and_thetaAffineCoord_eq_of_ratio j2 t1'.1 h1 h2 h3 (n0 p hp.2 h j)⟩
-  rw [u2, u3] at cv
-  have p0 : (cw fun i => val ev (T i), S) ∈ Pts T ξ := ⟨ev, rfl, fun i => (D.mod.ev_eq i).symm⟩
-  have p1' : eval (cw fun i => val ev (T i)) (intPolynomialToComplex (hO J)) ≠ 0 := fun h => q1 (by
-    rw [(mul_eq_zero.1 (D.mod.indep _ (q7 Z ((mo (by omega)).trans hZ)) ((ev_hO _ J).symm.trans
-      h))).resolve_left (X_ne_zero 0)]
-    exact dvd_zero _)
-  obtain ⟨𝒮, Γ, ρ, h1, h2⟩ := glue l2 a2 j2 jg c0 c2 d1 d2 pr lv q1 (size p1 (ps_rename (q7 _ le_rfl) _)
-    (le_trans (by
-      rw [Fintype.card_option, Fintype.card_fin, pow_add _ (n + 2)]
-      exact Nat.mul_le_mul_right _ (Nat.lt_pow_self x2).le) (mo (Nat.le_add_right _ _))))
-    ((p1 _ J _ _ q2).1.trans (mo (by omega))) q3 q4 (mo (by rw [Fintype.card_fin]; omega)) q6 b
-    (fun p hp => ⟨hp.1.trans sζ, hp.2⟩) cv (v₀ := fun j => upperTriangleCoords (cond j τ' τ)) (s₀ := S) fun j =>
-      ⟨p1', ⟨rfl, p0⟩, coord_mem_and_thetaAffineCoord_eq_of_ratio j2 t1'.1 (at' j).1 (at' j).2.1 (at' j).2.2 (n0 _ p0 p1' j)⟩
-  have db := ((d2 g).2.2.2 fun j => upperTriangleCoords (cond j τ' τ)).1
-  exact ⟨J, 𝒮, Γ, ρ, h1, _, h2, rfl, (congrArg sym (db false)).trans ((j2 g).1 τ D.loc.1),
-    (congrArg sym (db true)).trans ((j2 g).1 τ' D.loc.2.1), rfl⟩
 
 end SiegelZilberPink.SiegelHeightBound.I

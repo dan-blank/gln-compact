@@ -86,7 +86,8 @@ import ZilberPink.Siegel.ThetaHeightComparison.FullDimension
 import ZilberPink.Siegel.ThetaHeightComparison.Height
 import ZilberPink.Siegel.GenusDoubling.EquationsAndMarkings
 import ZilberPink.Siegel.GenusDoubling.DistinctEmbeddings
-import ZilberPink.Siegel.PointCounting.Main
+import ZilberPink.Siegel.PointCounting.ThetaConstants
+import ZilberPink.Siegel.PointCounting.ChartFrame
 import ZilberPink.Siegel.GaloisAction.Main
 import ZilberPink.Siegel.HeightBound.Fractions.Equations
 import ZilberPink.Siegel.HeightBound.Fractions.FractionField
@@ -100,7 +101,36 @@ import ZilberPink.Siegel.HeightBound.Classes.HeightBound
 import ZilberPink.Siegel.HeightBound.Classes.LevelFieldPlaces
 import ZilberPink.Siegel.HeightBound.Classes.AllClasses
 import ZilberPink.Siegel.HeightBound.GenericPoint.Averaging
-import ZilberPink.Siegel.HeightBound.GenericPoint.Geometry
+import ZilberPink.Siegel.HeightBound.GenericPoint.Irreducibility
+import ZilberPink.Siegel.HeightBound.GenericPoint.Positivity
+import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part02
+import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part03
+import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part05
+import ZilberPink.Siegel.HeightBound.GenericPoint.Steps.Part06
+import ZilberPink.Siegel.HeightBound.GenericPoint.Gram
+import ZilberPink.Siegel.HeightBound.GenericPoint.Unipotent
+import ZilberPink.Siegel.GaloisAction.Part04
+import ZilberPink.Siegel.HeightBound.GenericPoint.Periods
+import ZilberPink.Siegel.HeightBound.GenericPoint.GridBound
+import ZilberPink.Siegel.HeightBound.HodgeTensors.RootSeparation
+import ZilberPink.Siegel.GenusDoubling.FamilyOfPairs
+import ZilberPink.Siegel.HeightBound.Endomorphisms.Action
+import ZilberPink.Siegel.HeightBound.Endomorphisms.EndomorphismAlgebra
+import ZilberPink.Siegel.HeightBound.HodgeTensors.AdmissibleAlgebra
+import ZilberPink.Siegel.HeightBound.HodgeTensors.HodgeAlongShortWords
+import ZilberPink.Siegel.HeightBound.PolynomialNonvanishing.GridNonvanishing
+import ZilberPink.Siegel.HeightBound.PolynomialNonvanishing.IndependentPoints
+import ZilberPink.Siegel.HeightBound.Generation.Congruence
+import ZilberPink.Siegel.HeightBound.Generation.Geometry
+import ZilberPink.Siegel.HeightBound.Generation.Part01
+import ZilberPink.Siegel.HeightBound.Generation.Part02
+import ZilberPink.Siegel.HeightBound.Generation.Span
+import ZilberPink.Siegel.HeightBound.Generation.Part03
+import ZilberPink.Siegel.ShortGeneratorsPunctures.Part01
+import ZilberPink.Siegel.ShortGeneratorsPunctures.Part02
+import ZilberPink.Siegel.ShortGeneratorsPunctures.HankelDiscriminant
+import ZilberPink.Siegel.ShortGeneratorsPunctures.Part04
+import ZilberPink.Siegel.ShortGeneratorsPunctures.Part05
 import ZilberPink.Siegel.HeightBound.GenericPoint.ConjugatesUnderCovering
 import ZilberPink.Siegel.HeightBound.Branches.RationalPoints
 import ZilberPink.Siegel.HeightBound.Branches.FunctionsAlongBranch
@@ -136,7 +166,6 @@ import ZilberPink.Siegel.SpecialSubvarieties.DiscTranscendenceDegree
 import ZilberPink.Siegel.SpecialSubvarieties.PointLinearAlgebra
 import ZilberPink.Siegel.SpecialSubvarieties.ArcSubvariety
 import ZilberPink.Siegel.SpecialSubvarieties.JumpInvariance
-import ZilberPink.Siegel.SpecialSubvarieties.JumpFromCounting
 import ZilberPink.Siegel.SpecialSubvarieties.ThetaUniformBound
 import ZilberPink.Siegel.SpecialSubvarieties.GoodLevelSpecialSets
 import ZilberPink.Siegel.ProjectiveModels.ComplexAutomorphisms
@@ -147,17 +176,13 @@ import ZilberPink.Siegel.ProjectiveModels.AffineChart
 import ZilberPink.Siegel.ProjectiveModels.FieldOfDefinition
 import ZilberPink.Siegel.ProjectiveModels.DimensionRank
 import ZilberPink.Siegel.ProjectiveModels.NoetherianZeroSets
-import ZilberPink.Siegel.ProjectiveModels.AtypicalOptimal
 import ZilberPink.Siegel.ProjectiveModels.SubfieldRelations
 import ZilberPink.Siegel.ProjectiveModels.Loci
 import ZilberPink.Siegel.ProjectiveModels.SpecialConjugation
-import ZilberPink.Siegel.ProjectiveModels.SpecialComplexity
-import ZilberPink.Siegel.ProjectiveModels.FiniteSpecialSets
 import ZilberPink.Siegel.ProjectiveModels.GenericNoJump
 import ZilberPink.Siegel.ProjectiveModels.FiniteOrbitQuotient
 import ZilberPink.Siegel.ProjectiveModels.HomomorphismExtension
 import ZilberPink.Siegel.ProjectiveModels.BoundedDegreeSpecialisation
-import ZilberPink.Siegel.ProjectiveModels.OptimalFiniteness
 import ZilberPink.Siegel.ProjectiveModels.CorrespondenceTransport
 import ZilberPink.Siegel.IdealDenominators.PerfectIdealDenominator
 import ZilberPink.Siegel.AuxiliaryFunction.Main
@@ -187,8 +212,6 @@ theorem thetaPointConjugation_of_open (_o : Open) : SiegelZilberPink.ThetaPointC
   SiegelZilberPink.Bridge.thetaPointConjugation_holds
 theorem galoisMarkingExists_of_open (o : Open) : SiegelZilberPink.GaloisMarkingExists :=
   SiegelZilberPink.ThetaGaloisAction.galoisMarkingExists_of_thetaPointConjugation (complex_structure_properties_of_open o) (rational_symplectic_action_properties_of_open o) (base_of_open o) (thetaPointConjugation_of_open o)
-theorem axSchanuel_of_parts₂ (_o : Open) : SiegelZilberPink.AxSchanuelOnArc.AS_of :=
-  SiegelZilberPink.AxSchanuelOnArc.axSchanuel_implication
 theorem axSchanuel_lemma_2 (_o : Open) : SiegelZilberPink.AxSchanuelOnArc.J2 :=
   SiegelZilberPink.AxSchanuelOnArc.J2_holds
 theorem axSchanuel_lemma_7 (_o : Open) : SiegelZilberPink.AxSchanuelOnArc.A1d :=
@@ -391,12 +414,6 @@ theorem axSchanuelUniformisationOfParts_of_open (_o : Open) : SiegelZilberPink.A
   SiegelZilberPink.AxSchanuelOnArc.axSchanuelUniformisationOfParts_holds
 theorem axSchanuelUniformisation_of_open (o : Open) : SiegelZilberPink.AxSchanuelOnArc.AxSchanuelUniformisation :=
   SiegelZilberPink.AxSchanuelOnArc.axSchanuelUniformisation_of_parts (mon_of_open o) (axSchanuel_lemma_11 o) (axSchanuel_implication_12 o) (axSchanuel_lemma_1 o) (axSchanuel_lemma_2 o) (symplecticActionOfMatrixCalculus_holds₂ o) (axSchanuel_implication_3 o) (axSchanuel_lemma_35 o) (axSchanuel_lemma_36 o) (axSchanuel_implication_37 o) (axSchanuel_lemma_38 o) (axSchanuel_implication_39 o) (axSchanuel_implication_40 o) (axSchanuel_implication_41 o) (axSchanuel_implication_43 o) (axSchanuel_lemma_6 o) (axSchanuel_lemma_7 o) (axSchanuel_lemma_8 o) (axSchanuel_lemma_9 o) (siegelEvaluationKernelImplication_holds₂ o) (axSchanuel_lemma_45 o) (axSchanuel_lemma_46 o) (nondegenerateRelationImplication_holds₂ o) (algebraicRootImplication_holds₂ o) (axSchanuel_lemma_47 o) (axSchanuel_lemma_48 o) (nashDerivativeImplication_holds₂ o) (axSchanuel_implication_49 o) (axSchanuel_implication_50 o) (axSchanuel_implication_51 o) (axSchanuel_implication_52 o) (axSchanuel_implication_53 o) (axSchanuel_lemma_54 o) (maurerCartanImplication_holds₂ o) (nashFrameImplication_holds₂ o) (spanAlongArcImplication_holds₂ o) (axSchanuel_implication_55 o) (axSchanuel_implication_56 o) (axSchanuel_implication_57 o) (axSchanuel_lemma_71 o) (axSchanuel_implication_58 o) (axSchanuel_lemma_59 o) (axSchanuel_implication_60 o) (coreOfParts_of_open o) (axSchanuel_implication_61 o) (axSchanuelUniformisationOfParts_of_open o)
-theorem axSchanuelOnArc_holds (o : Open) : SiegelZilberPink.AxSchanuelOnArc :=
-  axSchanuel_of_parts₂ o (goodLevelExists_of_open o) (axSchanuel_lemma_2 o) (axSchanuel_lemma_7 o) (axSchanuel_lemma_60 o) (conn_of_open o) (axSchanuelUniformisation_of_open o)
-theorem count_of_open (_o : Open) : SiegelZilberPink.ThetaPointCount :=
-  SiegelZilberPink.Count.thetaPointCount_holds
-theorem pointCountLevelAfterConstant_of_open (o : Open) : SiegelZilberPink.PointCountLevelAfterConstant :=
-  SiegelZilberPink.pointCountLevelAfterConstant_of (count_of_open o)
 theorem lieAlgebra_lemma_3 (_o : Open) : SiegelZilberPink.L3 :=
   SiegelZilberPink.L3_holds
 theorem lieAlgebra_lemma_4 (_o : Open) : SiegelZilberPink.L4 :=
@@ -547,42 +564,14 @@ theorem algebraicity_lemma_9 (o : Open) : SiegelZilberPink.C9 :=
   SiegelZilberPink.P1.oC9 (lieAlgebra_lemma_3 o) (lieAlgebra_lemma_4 o) (galoisMarkingInverse_of_open o) (algebraicity_lemma_0 o) (algebraicity_aux_lemma_3 o)
 theorem conj_of_open (o : Open) : SiegelZilberPink.WeaklySpecialConjugate :=
   SiegelZilberPink.P1.weaklySpecialConjugate_of_parts (goodLevelExists_of_open o) (siegelSpace_lemma_10 o) (lieAlgebra_lemma_4 o) (lieAlgebra_lemma_9 o) (lieAlgebra_lemma_10 o) (specialDomainsAdmissible_of_open o) (lieAlgebra_lemma_15 o) (lieAlgebra_lemma_16 o) (algebraicity_lemma_0 o) (algebraicity_lemma_3 o) (algebraicity_lemma_7 o) (algebraicity_lemma_8 o) (algebraicity_lemma_9 o)
-theorem frame_of_open (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.Frame :=
-  ⟨(complex_structure_properties_of_open o), (rational_symplectic_action_properties_of_open o), (lieAlgebra_lemma_3 o), (lieAlgebra_lemma_4 o), (lieAlgebra_lemma_5 o), (lieAlgebra_lemma_6 o), (lieAlgebra_lemma_7 o), (lieAlgebra_lemma_8 o), (lieAlgebra_lemma_9 o), (lieAlgebra_lemma_10 o), (specialDomainsAdmissible_of_open o), (transportOfStructure_of_open o), (size_lemma_1 o), (size_lemma_3 o), (size_lemma_4 o), (size_lemma_5 o), (size_lemma_8 o), (reducedIntegralTensorBound_of_open o), (base_of_open o), (red_of_open o), (galoisMarkingExists_of_open o), (galoisMarkingInverse_of_open o), (galoisMarkingComposition_of_open o), (conj_of_open o)⟩
-theorem heightBound_of_parts (_o : Open) : SiegelZilberPink.SiegelHeightBound.HT_of :=
-  SiegelZilberPink.SiegelHeightBound.ht_of
-theorem existsLevelQuarterTransversals_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.ExistsLevelQuarterTransversals :=
-  SiegelZilberPink.Bridge.quarter_transversal_level (siegelSpace_lemma_1 o)
-theorem est_of_open (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.EST :=
-  (SiegelZilberPink.MumfordTateComplexityBound.part3 (frame_of_open o)).1
-theorem heightBound_lemma_1 (_o : Open) : SiegelZilberPink.SiegelHeightBound.ThetaHeightInequality :=
-  SiegelZilberPink.Bridge.sz_holds
-theorem dsc_of_open (_o : Open) : SiegelZilberPink.SiegelHeightBound.DiscriminantRamifiedPrimesBound :=
-  SiegelZilberPink.ThetaNullArithmetic.dsc
 theorem complexAutExtension_of_open (_o : Open) : SiegelZilberPink.F.ComplexAutomorphismExtension₂ :=
   SiegelZilberPink.F.complexAutExtension_holds
 theorem ram_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.RamifiedPrimeInertia :=
   SiegelZilberPink.ThetaNullArithmetic.ram (complexAutExtension_of_open o)
-theorem radicalBoundOfParts_of_open (_o : Open) : SiegelZilberPink.SiegelHeightBound.RadicalBoundOfParts :=
-  SiegelZilberPink.SiegelHeightBound.OneClassEstimate.rad_of
-theorem classesOfParts_of_open (_o : Open) : SiegelZilberPink.SiegelHeightBound.ClassesOfParts :=
-  SiegelZilberPink.SiegelHeightBound.OneClassEstimate.cls_of
-theorem auxiliaryFunction_lemma_1 (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.ScaleBaseChange :=
-  SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain.sc2
-theorem auxiliaryFunction_lemma_2 (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionExists :=
-  SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain.ax
 theorem minpolyConstantTermBound_of_open (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.MinpolyConstantTermBound :=
   SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain.star
 theorem auxiliaryFunction_lemma_3 (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.P1 :=
   SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryCoeffBounds.p1
-theorem rel_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.SmallHouseOfScaledValue :=
-  SiegelZilberPink.SiegelHeightBound.I.rel (auxiliaryFunction_lemma_3 o) (minpolyConstantTermBound_of_open o)
-theorem thetaRelationHeightBound_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.ThetaRelationHeightBound :=
-  SiegelZilberPink.SiegelHeightBound.I.thetaRelationHeightBound_of_relations (rel_of_open o)
-theorem heightBound_implication_2 (_o : Open) : SiegelZilberPink.SiegelHeightBound.LevelFieldPlacesOfParts :=
-  SiegelZilberPink.SiegelHeightBound.levelFieldPlacesOfParts_holds
-theorem perfectIdealDenominator_of_open (o : Open) : SiegelZilberPink.IdealDenominatorBound :=
-  SiegelZilberPink.perfectIdealDenominator_holds (complex_structure_properties_of_open o) (lieAlgebra_lemma_3 o) (lieAlgebra_lemma_5 o)
 theorem axSchanuel_adjointHodgeRep (o : Open) : SiegelZilberPink.AxSchanuelOnArc.HAd :=
   adjointHodgeRepImplication_holds₂ o (axSchanuel_lemma_11 o) (axSchanuel_lemma_1 o) (axSchanuel_lemma_2 o) (axSchanuel_lemma_3 o) (axSchanuel_complexStructureDerivative o)
 theorem axSchanuel_lemma_42 (o : Open) : SiegelZilberPink.AxSchanuelOnArc.C2b :=
@@ -607,8 +596,6 @@ theorem axSchanuel_fibreMaximumConstant (o : Open) : SiegelZilberPink.AxSchanuel
   fibreMaximumConstantImplication_holds₂ o (axSchanuel_lemma_42 o) (axSchanuel_lemma_27 o) (axSchanuel_logarithmicGrowth o)
 theorem axSchanuel_lemma_33 (o : Open) : SiegelZilberPink.AxSchanuelOnArc.K4 :=
   axSchanuel_implication_33 o (axSchanuel_lemma_3 o) (axSchanuel_lemma_30 o) (axSchanuel_lemma_31 o) (axSchanuel_fibreMaximumConstant o) (axSchanuel_lemma_32 o) (axSchanuel_complexStructureConstancy o)
-theorem geometricBound_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.SmallIdealOrFewTranslates :=
-  SiegelZilberPink.SiegelHeightBound.geo_open (complex_structure_properties_of_open o) (rational_symplectic_action_properties_of_open o) (lieAlgebra_lemma_3 o) (lieAlgebra_lemma_4 o) (lieAlgebra_lemma_5 o) (lieAlgebra_lemma_9 o) (lieAlgebra_lemma_10 o) (specialDomainsAdmissible_of_open o) (transportOfStructure_of_open o) (perfectIdealDenominator_of_open o) (axSchanuel_lemma_11 o) (axSchanuel_lemma_1 o) (axSchanuel_lemma_2 o) (axSchanuel_lemma_3 o) (axSchanuel_adjointHodgeRep o) (axSchanuel_lemma_70 o) (axSchanuel_lemma_42 o) (axSchanuel_lemma_44 o) (axSchanuel_lemma_68 o) (axSchanuel_lemma_33 o) (mon_of_open o) (axSchanuel_lemma_6 o)
 theorem ext_of_open (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.IntegralHomExtension₂ :=
   SiegelZilberPink.ScaleAuxiliaryFunction.ScalePreliminaries.ext
 theorem heightBound_lemma_3 (_o : Open) : SiegelZilberPink.SiegelHeightBound.DoublingMatrixAlgebra :=
@@ -635,24 +622,12 @@ theorem auxiliaryFunction_lemma_5 (_o : Open) : SiegelZilberPink.ScaleAuxiliaryF
   SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain.h3
 theorem disc_of_open (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.DiscriminantAsResultant :=
   SiegelZilberPink.ScaleAuxiliaryFunction.AuxiliaryFunctionMain.disc
-theorem minimalPolynomialEquations_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.MinimalPolynomialEquations :=
-  SiegelZilberPink.SiegelHeightBound.HeightFractionEquations.eqs (auxiliaryFunction_lemma_4 o) (auxiliaryFunction_lemma_5 o) (disc_of_open o)
 theorem auxiliaryFunction_lemma_6 (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.H0 :=
   SiegelZilberPink.ScaleAuxiliaryFunction.ScalePreliminaries.h0
 theorem opn_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.ModelPointsNearby :=
   SiegelZilberPink.SiegelHeightBound.HeightFractionEquations.opn (auxiliaryFunction_lemma_6 o)
-theorem cov_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.CoveringSheetThroughPoint :=
-  SiegelZilberPink.SiegelHeightBound.I.cov (rational_symplectic_action_properties_of_open o) (theta_properties_at_good_level o) (axSchanuel_lemma_2 o) (axSchanuel_symplecticAction o) (axSchanuel_lemma_35 o) (axSchanuel_lemma_37 o) (axSchanuel_lemma_41 o) (axSchanuel_lemma_16 o) (auxiliaryFunction_lemma_3 o) (ext_of_open o) (heightBound_lemma_3 o) (heightBound_doublingSiegelSpace o) (doublingPair_of_open o) (thetaRelationsFinitelyGenerated_of_open o) (rel_of_open o) (minimalPolynomialEquations_of_open o) (opn_of_open o)
 theorem mumfordTateComplexity_lemma_4 (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.G4 :=
   SiegelZilberPink.MumfordTateComplexityBound.g4 (rational_symplectic_action_properties_of_open o) (transportOfStructure_of_open o)
-theorem x_AG3_C1 (_o : Open) : MumfordTateComplexity.C1 :=
-  MumfordTateComplexity.C1_holds
-theorem x_AG3_F2 (o : Open) : MumfordTateComplexity.F2 :=
-  MumfordTateComplexity.f2 (x_AG3_C1 o)
-theorem mumfordTateComplexity_lemma_5 (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.G5 :=
-  SiegelZilberPink.MumfordTateComplexityBound.g5 (size_lemma_4 o) (x_AG3_F2 o)
-theorem ari_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.ArithmeticSizeEstimate :=
-  SiegelZilberPink.SiegelHeightBound.R.ari (rational_symplectic_action_properties_of_open o) (auxiliaryFunction_lemma_3 o) (auxiliaryFunction_lemma_5 o) (mumfordTateComplexity_lemma_4 o) (mumfordTateComplexity_lemma_5 o)
 theorem sys_of_open (_o : Open) : SiegelZilberPink.SiegelHeightBound.SiegelNullsSystem :=
   SiegelZilberPink.SiegelGenusDoubling.quarticRelationSystem_holds
 theorem thetaSystemHouseBound_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.ThetaSystemHouseBound :=
@@ -699,8 +674,6 @@ theorem kum_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.KummerThetaB
   SiegelZilberPink.SiegelHeightBound.R.kummerThetaBranchMonodromy_of_lieLemmas (complex_structure_properties_of_open o) (rational_symplectic_action_properties_of_open o)
 theorem placeAtBranch_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.PlaceAtBranch :=
   SiegelZilberPink.SiegelHeightBound.R.brp (rational_symplectic_action_properties_of_open o) (tha_of_open o) (heightBound_lemma_5 o) (branchCoordinates_of_open o) (act_of_open o) (freenessAtLevelFourPrime_of_open o) (kum_of_open o)
-theorem heightBound_lemma_2 (o : Open) : SiegelZilberPink.SiegelHeightBound.LevelFieldPlaceProportion :=
-  heightBound_implication_2 o (geometricBound_of_open o) (cov_of_open o) (ari_of_open o) (thetaSystemHouseBound_of_open o) (spc_of_open o) (stb_of_open o) (decompositionGroupFraction_of_open o) (heightBound_lemma_5 o) (heightBound_lemma_6 o) (deg_of_open o) (autFixesOfCongruent_of_open o) (branchCoordinates_of_open o) (lim_of_open o) (finiteOrbitAverage_of_open o) (unn_of_open o) (act_of_open o) (plc_of_open o) (placeAtBranch_of_open o) (axSchanuel_lemma_2 o) (axSchanuel_symplecticAction o) (axSchanuel_lemma_42 o)
 theorem integralOfMemPlaces_of_open (_o : Open) : SiegelZilberPink.ScaleAuxiliaryFunction.IntegralOfMemPlaces :=
   SiegelZilberPink.ScaleAuxiliaryFunction.integralOfMemPlaces_holds
 theorem locp_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.MarkedPlaceCondition :=
@@ -711,10 +684,6 @@ theorem val_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.FunctionValu
   ((((((SiegelZilberPink.ThetaNullArithmetic.all).2).2).2).2).2).1 (auxiliaryFunction_lemma_5 o) (auxiliaryFunction_lemma_3 o)
 theorem normProductFormula_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.NormProductFormula :=
   (((((SiegelZilberPink.ThetaNullArithmetic.all).2).2).2).2).1 (complexAutExtension_of_open o)
-theorem prm_of_open (_o : Open) : SiegelZilberPink.SiegelHeightBound.SmallPrimeNotDividing :=
-  SiegelZilberPink.SiegelHeightBound.OneClassEstimate.smallPrimeNotDividing_holds
-theorem cls_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.OneClassBound :=
-  classesOfParts_of_open o (auxiliaryFunction_lemma_1 o) (auxiliaryFunction_lemma_2 o) (minpolyConstantTermBound_of_open o) (thetaRelationHeightBound_of_open o) (heightBound_lemma_2 o) (thetaSystemHouseBound_of_open o) (deg_of_open o) (locp_of_open o) (div_of_open o) (val_of_open o) (normProductFormula_of_open o) (prm_of_open o)
 theorem x_AG3_F0 (_o : Open) : MumfordTateComplexity.F0 :=
   MumfordTateComplexity.f0
 theorem mumfordTateComplexity_lemma_2 (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.G2 :=
@@ -741,12 +710,6 @@ theorem x_AG3_F3 (_o : Open) : MumfordTateComplexity.F3 :=
   MumfordTateComplexity.F3_holds
 theorem hgt_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.HeightChangeOfField :=
   SiegelZilberPink.SiegelHeightBound.OneClassEstimate.heightChangeOfField_of_fieldBound (x_AG3_F3 o)
-theorem rad_of_open (o : Open) : SiegelZilberPink.SiegelHeightBound.FewRamifiedPrimesOrSmallIdeal :=
-  radicalBoundOfParts_of_open o (cls_of_open o) (heightBound_lemma_7 o) (heightBound_lemma_8 o) (cnj_of_open o) (big_of_open o) (hgt_of_open o) (modularForm_lemma_0 o) (lieAlgebra_lemma_5 o) (sys_of_open o)
-theorem thetaHouseBound_holds (o : Open) : SiegelZilberPink.MumfordTateComplexityBound.ThetaHouseBound :=
-  heightBound_of_parts o (existsLevelQuarterTransversals_of_open o) (galoisMarkingExists_of_open o) (est_of_open o) (heightBound_lemma_1 o) (dsc_of_open o) (ram_of_open o) (rad_of_open o) (x_AG3_F3 o) (lieAlgebra_lemma_10 o)
-theorem complexity_bound_of_open (o : Open) : SiegelZilberPink.SiegelComplexityBound :=
-  ((SiegelZilberPink.MumfordTateComplexityBound.part3 (frame_of_open o)).2).2 (thetaHouseBound_holds o)
 theorem modularForm_aux_lemma_0 (o : Open) : SiegelZilberPink.T0s :=
   SiegelZilberPink.WeaklySpecialDomains.theta_stabiliser_special_sets_of (rational_symplectic_action_properties_of_open o) (lieAlgebra_lemma_4 o) (lieAlgebra_lemma_9 o) (specialDomainsAdmissible_of_open o) (transportOfStructure_of_open o) (theta_properties_at_good_level o) (weaklySpecialAlgebraicity_of_open o)
 theorem finD_of_open (_o : Open) : SiegelZilberPink.FiniteBoundedDenominatorAlgebras :=
@@ -773,26 +736,14 @@ theorem modularForm_lemma_2 (o : Open) : SiegelZilberPink.T2 :=
   SiegelZilberPink.WeaklySpecialDomains.T2_of (rational_symplectic_action_properties_of_open o) (lieAlgebra_lemma_9 o) (specialDomainsAdmissible_of_open o) (theta_properties_at_good_level o) (mod_of_open o) (weaklySpecialAlgebraicity_of_open o) (commutativeAlgebra_lemma_1 o) (commutativeAlgebra_lemma_2 o) (commutativeAlgebra_lemma_4 o) (abstractSpace_lemma_7 o) (modularForm_aux_lemma_0 o) (modularForm_lemma_1 o)
 theorem modularForm_lemma_3 (o : Open) : SiegelZilberPink.T3 :=
   SiegelZilberPink.WeaklySpecialDomains.T3_of (rational_symplectic_action_properties_of_open o) (transportOfStructure_of_open o) (theta_properties_at_good_level o) (zeroSetTransport_holds o) (modularForm_aux_lemma_0 o)
-theorem modularForm_lemma_4 (o : Open) : SiegelZilberPink.T4 :=
-  SiegelZilberPink.WeaklySpecialDomains.T4_of (rational_symplectic_action_properties_of_open o) (lieAlgebra_lemma_9 o) (specialDomainsAdmissible_of_open o) (transportOfStructure_of_open o) (lieAlgebra_lemma_13 o) (reducedIntegralTensorBound_of_open o) (theta_properties_at_good_level o) (modularForm_aux_lemma_0 o) (modularForm_lemma_2 o) (modularForm_lemma_3 o)
 theorem genericPointExists_of_open (o : Open) : SiegelZilberPink.F.GenericPointExists :=
   SiegelZilberPink.F.genericPointExists_of (complexAutExtension_of_open o)
 theorem abstractSpace_lemma_2 (o : Open) : SiegelZilberPink.F.P2 :=
   SiegelZilberPink.F.P2_of (commutativeAlgebra_lemma_1 o) (commutativeAlgebra_lemma_2 o) (commutativeAlgebra_lemma_4 o) (abstractSpace_lemma_1 o) (genericPointExists_of_open o)
 theorem abstractSpace_lemma_3 (o : Open) : SiegelZilberPink.F.P3 :=
   SiegelZilberPink.F.P3_of (abstractSpace_lemma_7 o) (zeroSetTransport_holds o) (commutativeAlgebra_lemma_4 o) (commutativeAlgebra_lemma_3 o) (abstractSpace_lemma_2 o)
-theorem rationalSpecialisation_of_open (o : Open) : SiegelZilberPink.F.RationalSpecialisation :=
-  SiegelZilberPink.F.rationalSpecialisation_of (homomorphismExtension_of_open o)
-theorem abstractSpace_lemma_4 (o : Open) : SiegelZilberPink.F.P4 :=
-  SiegelZilberPink.F.P4_of (rationalSpecialisation_of_open o) (commutativeAlgebra_lemma_2 o) (commutativeAlgebra_lemma_3 o) (abstractSpace_lemma_1 o) (abstractSpace_lemma_2 o) (abstractSpace_lemma_3 o)
-theorem abstractSpace_lemma_5 (o : Open) : SiegelZilberPink.F.P5 :=
-  SiegelZilberPink.F.P5_of (complexAutOfAlgIndependent_of_open o) (abstractSpace_lemma_3 o)
 theorem abstractSpace_lemma_6 (o : Open) : SiegelZilberPink.F.P6 :=
   SiegelZilberPink.F.P6_of (abstractSpace_lemma_7 o) (commutativeAlgebra_lemma_1 o) (commutativeAlgebra_lemma_2 o) (commutativeAlgebra_lemma_4 o) (abstractSpace_lemma_2 o) (abstractSpace_lemma_3 o)
-theorem formalFinitenessTheorem_of_open (o : Open) : SiegelZilberPink.F.FormalFinitenessTheorem :=
-  SiegelZilberPink.F.formalFinitenessTheorem_of (complexAutExtension_of_open o) (complexAutOfAlgIndependent_of_open o) (abstractSpace_lemma_7 o) (commutativeAlgebra_lemma_1 o) (commutativeAlgebra_lemma_2 o) (commutativeAlgebra_lemma_4 o) (commutativeAlgebra_lemma_3 o) (abstractSpace_lemma_2 o) (abstractSpace_lemma_3 o) (abstractSpace_lemma_4 o) (abstractSpace_lemma_5 o) (abstractSpace_lemma_6 o)
-theorem abstractSpace_lemma_8 (o : Open) : SiegelZilberPink.F.N2 :=
-  SiegelZilberPink.F.N2_of (abstractSpace_lemma_7 o)
 theorem finiteOrbitQuotient_of_open (o : Open) : SiegelZilberPink.F.FiniteOrbitQuotient :=
   SiegelZilberPink.F.finiteOrbitQuotient_of (abstractSpace_lemma_7 o)
 theorem size_lemma_7 (_o : Open) : SiegelZilberPink.S7 :=
@@ -807,11 +758,4 @@ theorem norm_of_open (o : Open) : SiegelZilberPink.ModularFormNorm :=
   SiegelZilberPink.WeaklySpecialDomains.modularFormNorm_of (rational_symplectic_action_properties_of_open o)
 theorem siegelSpace_lemma_16 (o : Open) : SiegelZilberPink.ClosedSetFormsComparison :=
   SiegelZilberPink.WeaklySpecialDomains.closedSetFormsComparison_of (rational_symplectic_action_properties_of_open o) (theta_properties_at_good_level o) (commutativeAlgebra_lemma_3 o) (siegelSpace_lemma_14 o) (siegelSpace_lemma_15 o) (norm_of_open o)
-theorem siegelSpace_lemma_17 (o : Open) : SiegelZilberPink.ModularFormModelSound :=
-  SiegelZilberPink.WeaklySpecialDomains.modularFormModelSound_of (complex_structure_properties_of_open o) (rational_symplectic_action_properties_of_open o) (specialDomainsAdmissible_of_open o) (theta_properties_at_good_level o) (mod_of_open o) (weaklySpecialAlgebraicity_of_open o) (commutativeAlgebra_lemma_4 o) (abstractSpace_lemma_7 o) (abstractSpace_lemma_8 o) (finiteOrbitQuotient_of_open o) (modularForm_aux_lemma_0 o) (siegelSpace_lemma_16 o)
-theorem zilberPink_of_open (o : Open) : SiegelZilberPink.ZilberPink :=
-  SiegelZilberPink.top_of (red_of_open o) (goodLevelExists_of_open o) (galoisMarkingExists_of_open o) (axSchanuelOnArc_holds o) (pointCountLevelAfterConstant_of_open o) (complexity_bound_of_open o) (mod_of_open o) (modularForm_aux_lemma_0 o) (cmPointsDenseAlgebraic_holds o) (modularForm_lemma_4 o) (abstractSpace_lemma_3 o) (formalFinitenessTheorem_of_open o) (siegelSpace_lemma_17 o)
-
-theorem zilberPink : SiegelZilberPink.ZilberPink := zilberPink_of_open ⟨⟩
-
 end SiegelZilberPinkAssembly

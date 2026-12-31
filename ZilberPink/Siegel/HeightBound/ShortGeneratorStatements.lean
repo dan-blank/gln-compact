@@ -60,9 +60,6 @@ def ChainOperations : Prop := ∀ (X Y : Type) (r : X → X → Prop) (r' : Y �
 def SegmentChainBound : Prop := ∀ (P : Set ℂ) (a u : ℂ) (η L x : ℝ) (k : ℕ), P.Finite → P.Nonempty → ‖u‖ = 1 → 0 < η →
   (∀ p ∈ P, η ≤ |((p - a) * (starRingEnd ℂ) u).im| ∧ ‖p - a‖ ≤ L) → 0 ≤ x → x ≤ L →
   100 * P.ncard * Real.log (2 + L / η) ≤ k → Steps (IsShortStepOff P) k a (a + x * u)
-def ChainAvoidingPunctures : Prop := ∃ C : ℕ, ∀ (P : Set ℂ) (ρ Y : ℝ) (t : ℂ) (k : ℕ), P.Finite → P.Nonempty → IsSeparatedBounded P ρ → 1 ≤ Y →
-  (P.ncard : ℝ) ≤ Y → Real.exp (-Y) ≤ ρ → t ∈ thick P ρ → C * Y ^ 2 ≤ k → Steps (IsShortStepOff P) k t 0
-def TwoSegmentChainOfParts : Prop := ChainOperations → SegmentChainBound → ChainAvoidingPunctures
 def SvarcMilnorGenerators : Prop := ∀ (G X : Type) [Group G] [MulAction G X] (r : X → X → Prop) (F Th : Set X) (T : Finset X) (k : ℕ)
   (f₀ : X), (∀ x, r x x) → (∀ x y, r x y → r y x) → (∀ (γ : G) x y, r x y → r (γ • x) (γ • y)) →
   (∀ γ : G, ∀ f ∈ F, γ • f ∈ F) → (∀ x ∈ Th, ∃ f ∈ F, Steps r k x f) →
@@ -82,14 +79,4 @@ def LocalLiftsOnDiscs : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype 
     ∀ A p q, JoinedIn (partOverLine S b o A) p q →
       Relation.ReflTransGen (fun x y => r x y ∧ x ∈ partOverLine S b o A ∧ y ∈ partOverLine S b o A) p q
 def LocalLiftsOnDiscsOfParts : Prop := AxSchanuelOnArc.J2 → AxSchanuelOnArc.J3 → LiftUniqueness → LiftOverDisc → LocalLiftsOnDiscs
-def ShortGenerators : Prop := ∃ C : ℕ, ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
-  (S : Set (Tot g d e)) (Γ : Subgroup (Sp g)) (b o : d → ℂ) (ρ Y : ℝ), IsCov h S Γ → InSiegelHalfSpace S → (zer h b o).Finite →
-  (zer h b o).Nonempty → IsSeparatedBounded (zer h b o) ρ → 1 ≤ Y → ((zer h b o).ncard : ℝ) ≤ Y → Real.exp (-Y) ≤ ρ →
-  FibreOrbitsLe Y S Γ → (∃ q, (b, q) ∈ S) →
-  (∀ q q', (b, q) ∈ S → (b, q') ∈ S → JoinedIn (partOverLine S b o Set.univ) (0, q) (0, q')) →
-  ∃ (a : El g) (k : ℕ), a.ok ∧ a.c = 0 ∧ ρ ≤ a.R ∧ (k : ℝ) ≤ C * Y ^ 3 ∧
-    (∀ t ∈ ball (0 : ℂ) a.R, ∃ ξ, (b + t • o, (a.β t, ξ)) ∈ S) ∧
-    Submonoid.closure {γ : Γ | Steps Adj k a (a.map (actV γ.1))} = ⊤ ∧
-    ∀ q, (b, q) ∈ S → ∃ γ ∈ Γ, ∃ a', Steps Adj k a a' ∧ a'.β a'.c = actV γ q.1
-def ShortGeneratorsOfParts : Prop := AxSchanuelOnArc.J2 → AxSchanuelOnArc.C2d → ChainOperations → LineHomotopyMove → ChainAvoidingPunctures → SvarcMilnorGenerators → LocalLiftsOnDiscs → ShortGenerators
 end SiegelZilberPink.SiegelHeightBound

@@ -226,11 +226,6 @@ theorem disc_valuation_of_over (h : AlgebraicIndependent ℚ T) {i : σ} {O : Va
     have := map_dvd MvPolynomial.constantCoeff d
     simp at this; exact hn this) (by simp)
 
-theorem ord_holds : OrderDenominatorBound := by
-  intro n L _ _ _ T hT O a hO h0
-  haveI := hT.isAlgebraic_field
-  exact (disc_valuation_of_over hT.1 hO).ord (Algebra.IsIntegral.isIntegral a) h0
-
 theorem Over.mem_of_mem_integralClosureInt {O : ValuationSubring L} {π : MvPolynomial σ ℤ} (hO : Over (intPolyEval T) π O) {a : L} (h : a ∈ AZ T) :
     a ∈ O := (int_iff _).1 (mem_integralClosureInt_iff_isIntegralElem.1 h) O fun x => (hO x).1
 
@@ -240,46 +235,6 @@ theorem algHom_mem_integralClosureInt [IsAlgClosed L] [Algebra.IsAlgebraic (K0 T
     {a : E} (h : (a : L) ∈ AZ T) : ι a ∈ AZ T := by
   obtain ⟨g, hg⟩ := lift_aut E ι
   rw [← hg]; exact map_mem_integralClosureInt (g : L →+* L) (aut_T g) h
-
-theorem trans_holds : PlacesConjugateOverBase := by
-  intro n L _ _ _ T hT O O' KK _ hO hO'
-  classical
-  haveI := hT.isAlgebraic_field
-  have d := disc_valuation_of_over hT.1 hO
-  have d' := disc_valuation_of_over hT.1 hO'
-  by_contra hn
-  have : ∀ ι : KK →ₐ[K0 T] L, ∃ s : KK, (∀ σ : KK →ₐ[K0 T] L, O.valuation (σ s) ≤ 1) ∧ O.valuation (ι s) < 1 ∧
-      1 ≤ O'.valuation (s : L) := fun ι => by
-    have : ∃ a : KK, O'.valuation (a : L) ≤ 1 ∧ ¬ O.valuation (ι a) ≤ 1 := by
-      by_contra h
-      have h1 : ∀ a : KK, O'.valuation (a : L) ≤ 1 → O.valuation (ι a) ≤ 1 := fun a l => by_contra fun l' => h ⟨a, l, l'⟩
-      refine hn ⟨ι, fun a => ?_⟩
-      rw [← O.valuation_le_one_iff, ← O'.valuation_le_one_iff]
-      exact ⟨h1 a, (d.comap ι).incomp (d'.comap KK.val) h1⟩
-    obtain ⟨a, h1, h2⟩ := this
-    obtain ⟨m, hm⟩ := inv_shift (K := K0 T) d.nat a
-    refine ⟨_, fun σ => (em _).elim (fun l => ((hm σ).1 l).le) fun l => ((hm σ).2 l).le, (hm ι).2 h2, ?_⟩
-    have h0 : (a : L) - m ≠ 0 := fun e => h2 (by
-      have : a = m := Subtype.ext (by simpa using sub_eq_zero.1 e)
-      rw [this, map_natCast]; exact v_nat_le _ m)
-    have e : (((a - m)⁻¹ : KK) : L) = ((a : L) - m)⁻¹ := by simp
-    rw [e, map_inv₀]
-    exact (one_le_inv₀ (zero_lt_iff.2 (O'.valuation.ne_zero_iff.2 h0))).2 (O'.valuation.map_sub_le h1 (v_nat_le _ m))
-  choose s s1 s2 s3 using this
-  let x : KK := ∏ i, s i
-  set N := (minpoly (K0 T) (x : L)).natDegree
-  have h1 : (x : L) ^ N / T 0 ∈ O' := mem_of_coeff (K := K0 T) O' fun i =>
-    hO.same (frac_jZ_of_algebraicIndependent hT.1) MvPolynomial.X_prime hO' (coeff_mem O.toSubring (fun g => by
-      have l : O.valuation (rs KK g x) < 1 := by
-        simp only [x, map_prod]; exact v_prod_lt (fun k _ => s1 k _) (Finset.mem_univ _) (s2 _)
-      have l2 := d.pow_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])
-      refine (O.valuation_le_one_iff _).1 ?_
-      rw [map_div₀, map_pow, aut_T, map_div₀, map_pow]
-      exact div_le_one_of_le₀ l2 zero_le) i)
-  have h2 : 1 ≤ O'.valuation (x : L) := by
-    simp only [x, IntermediateField.coe_prod, map_prod]; exact Finset.one_le_prod' fun i _ => s3 i
-  rw [← O'.valuation_le_one_iff, map_div₀, map_pow, div_le_one₀ (show 0 < O'.valuation (T 0) from d'.pos)] at h1
-  exact absurd (((one_le_pow₀ h2).trans h1).trans_lt d'.lt) (lt_irrefl _)
 
 theorem integralOfMemPlaces_holds : IntegralOfMemPlaces := by
   intro n L _ _ _ T hT O KK _ 𝔪 f k h𝔪 hO hf h

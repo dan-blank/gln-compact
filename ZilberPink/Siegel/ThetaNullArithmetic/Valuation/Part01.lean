@@ -30,7 +30,6 @@ lemma symplecticForm_swap₃ (a b : SymplecticIntVec g) : sp b a = -sp a b := by
   rw [sub_eq_add_neg, sp_add_left, sp_neg_left]; ring
 @[simp] lemma sp_sub_right (a b c : SymplecticIntVec g) : sp a (b - c) = sp a b - sp a c := by
   rw [sub_eq_add_neg, sp_add_right, sp_neg_right]; ring
-@[simp] lemma sp_zero_left (a : SymplecticIntVec g) : sp 0 a = 0 := by simp [sp]
 @[simp] lemma sp_zero_right (a : SymplecticIntVec g) : sp a 0 = 0 := by simp [sp]
 lemma latticeQuadraticForm_smul (k : ℤ) (n : SymplecticIntVec g) : sg (k • n) = k ^ 2 * sg n := by
   rw [sg, sg, Finset.mul_sum]
@@ -92,29 +91,6 @@ lemma sys_smul (S : Sys h ζ u) (κ : F) : Sys h ζ (fun a => κ * u a) where
     have := congrArg (fun t => κ ^ 4 * t) (R a b c d y e)
     simp only [Finset.mul_sum] at this
     refine Eq.trans (by ring) (this.trans (Finset.sum_congr rfl fun m _ => by ring))
-lemma sys_restrict (k : ℤ) (S : Sys (k * h) ζ u) :
-    Sys h (fun n => ζ (k ^ 2 * n)) (fun a => u (k • a)) where
-  z0 := by simp [S.z0]
-  zetaAdd a b := by rw [mul_add, S.zetaAdd]
-  zeta_half := by rw [← S.zeta_half]; congr 1; ring
-  even a := by rw [smul_neg, S.even]
-  per a n := by
-    have : k • (a + (2 * h) • n) = k • a + (2 * (k * h)) • n := by module
-    rw [this, S.per, sp_smul_right]; congr 2; ring
-  riemannRelation₂ := S.riemannRelation₂.imp fun s R a b c d y e => by
-    have e' : k • a + k • b + k • c + k • d + (2 : ℤ) • (k • y) = 0 := by
-      have := congrArg (fun t => k • t) e
-      simp only [smul_zero] at this
-      rw [← this]; module
-    rw [R _ _ _ _ _ e']
-    refine Finset.sum_congr rfl fun m _ => ?_
-    have q : ∀ x : SymplecticIntVec g, k • x + k • y + (k * h) • hf m = k • (x + y + h • hf m) := fun x => by module
-    rw [q, q, q, q, sp_smul_left]; congr 2; ring
-lemma nz_restrict (k : ℤ) (H : NullNonzeroInEachClass (k * h) u) : NullNonzeroInEachClass h (fun a => u (k • a)) := fun a => by
-  obtain ⟨m, hm⟩ := H (k • a)
-  refine ⟨m, ?_⟩
-  have : k • (a + h • m) = k • a + (k * h) • m := by module
-  simpa only [this] using hm
 end ring
 
 lemma fin_range {α : Type} (f : SymplecticIntVec g → α) {N : ℤ} (hN : N ≠ 0) (hf : ∀ a n, f (a + N • n) = f a) :

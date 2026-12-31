@@ -27,17 +27,6 @@ def ComplexZeroSet {K : Type} [Field K] [Algebra K ℂ] {n : ℕ} (p : Ideal (Mv
     Set (Fin n → ℂ) :=
   {x | ∀ F ∈ p, MvPolynomial.aeval x F = 0}
 
-theorem jInvariant_mul_discriminant (τ : ℍ) : modularJ τ * discriminant τ = E₄ τ ^ 3 := by
-  unfold modularJ
-  exact div_mul_cancel₀ _ (discriminant_ne_zero τ)
-
-theorem not_modRel_zero (x y : ℂ) : ¬ ModRel 0 x y := by
-  rintro ⟨τ, τ', h, -, -⟩
-  have := τ'.im_pos
-  have h2 : (τ' : ℂ).im = 0 := by rw [h]; simp
-  rw [UpperHalfPlane.coe_im] at h2
-  linarith
-
 end
 
 end ZilberPinkModularCurves

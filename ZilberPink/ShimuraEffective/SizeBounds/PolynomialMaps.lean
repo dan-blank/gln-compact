@@ -1,4 +1,3 @@
-import ZilberPink.ShimuraEffective.SizeBounds.Statements
 import ZilberPink.ShimuraEffective.SizeBounds.AlgebraicSizeBounds
 
 set_option autoImplicit false
@@ -10,17 +9,6 @@ attribute [local irreducible] pw
 section
 variable {K α β γ ι : Type} [Field K] [FiniteCoordinates₂ K α] [FiniteCoordinates₂ K β] [FiniteCoordinates₂ K γ] {R R' : ℕ} {f : α → β} {T : FieldRelationFamily K} {t : Finset ι}
 theorem mono (h : Pol K R f) (l : R ≤ R') : Pol K R' f := fun j => (h j).imp fun _ k => ⟨ps_mono k.1 l, k.2⟩
-theorem e_mono {w w'} {a a' : α} (h : Eqv T R' w a w' a') (l : R ≤ R') : Eqv T R w a w' a' :=
-  fun P Q p q => h P Q (ps_mono p l) (ps_mono q l)
-theorem d_mono {S : T.W → α → Prop} (h : Dfn T R S) (l : R ≤ R') : Dfn T R' S := fun _ _ _ _ e => h _ _ _ _ (e_mono e l)
-theorem pol_id₂ (l : 1 ≤ R) : Pol K R fun a : α => a := fun j => ⟨X j, ps_X l j, fun _ => (eval_X _).symm⟩
-theorem cst {b : β} (h : Als K R b) : Pol K R fun _ : α => b := fun j => ⟨C _, ps_C (h j), fun _ => (eval_C _).symm⟩
-theorem rel {f g : α → K} (h : Pol K R f) (k : Pol K R g) : Dfn T R fun w a => T.r w (f a) (g a) := fun w a w' a' e r => by
-  obtain ⟨⟨P, p, h⟩, Q, q, k⟩ := h (), k ()
-  exact (congrArg₂ _ (h a') (k a')).mpr ((e P Q p q).1 ((congrArg₂ _ (h a) (k a)).mp r))
-theorem sum {f : ι → α → K} (c : t.card ≤ R) (h : ∀ i ∈ t, Pol K R (f i)) : Pol K (pw^[4] R) fun a => ∑ i ∈ t, f i a := fun _ => by
-  choose! P p e using fun i m => h i m ()
-  exact ⟨_, ps_sum c p, fun a => (sum_congr rfl fun i m => e i m a).trans (map_sum (eval _) _ _).symm⟩
 variable (n : cd K α ≤ R)
 include n
 theorem prod {f : ι → α → K} (c : t.card ≤ R) (h : ∀ i ∈ t, Pol K R (f i)) : Pol K (pw^[8] R) fun a => ∏ i ∈ t, f i a := fun _ => by
@@ -28,22 +16,8 @@ theorem prod {f : ι → α → K} (c : t.card ≤ R) (h : ∀ i ∈ t, Pol K R 
   exact ⟨_, ps_prod n c p, fun a => (prod_congr rfl fun i m => e i m a).trans (map_prod (eval _) _ _).symm⟩
 variable (n' : cd K β ≤ R) (l : 2 ≤ R) (h : Pol K R f)
 include n' l h
-theorem bind : ∃ φ : MvPolynomial (FiniteCoordinates₂.ι K β) K → MvPolynomial (FiniteCoordinates₂.ι K α) K, ∀ P, (IsSmallPolynomial R P → IsSmallPolynomial (pw^[28] R) (φ P)) ∧
-    ∀ a, ev (f a) P = ev a (φ P) := by
-  choose P p e using h
-  exact ⟨bind₁ P, fun Q => ⟨ps_bind n n' l p, fun a => (congrArg (eval · Q) (_root_.funext (e · a))).trans (eval₂Hom_bind₁ _ _ _ _).symm⟩⟩
-theorem comp {g : β → γ} (k : Pol K R g) : Pol K (pw^[28] R) fun a => g (f a) := fun j =>
-  let ⟨_, u⟩ := bind n n' l h; let ⟨P, p, e⟩ := k j; ⟨_, (u P).1 p, fun a => (e _).trans ((u P).2 a)⟩
-theorem d_comp {S : T.W → β → Prop} (k : Dfn T R S) : Dfn T (pw^[28] R) fun w a => S w (f a) := fun w a w' a' e =>
-  let ⟨_, u⟩ := bind n n' l h
-  k _ _ _ _ fun P Q p q => by simpa only [(u _).2] using e _ _ ((u P).1 p) ((u Q).1 q)
 end
 theorem two {R : ℕ} (b : Big R) {k : ℕ} (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
-theorem pol (K : Type) [Field K] : PolynomialMapSizeClosure K := fun α β _ _ _ b n n' => ⟨pol_id₂ (two b), fun j => pol_id₂ (K := K) (α := α × β) (two b) (Sum.inl j),
-  fun j => pol_id₂ (K := K) (α := α × β) (two b) (Sum.inr j),
-  fun _ => cst, fun _ _ _ _ h k => mono (comp n n' (two b) h k) (big_A b), fun _ _ _ c h => ⟨mono (sum c h) (big_A b),
-    mono (prod n c h) (big_A b)⟩, fun _ _ _ h k => d_mono (d_comp n n' (two b) h k) (big_A b)⟩
-
 theorem algebraicSize_map {K L : Type} [CommRing K] [CommRing L] (φ : K →+* L) {R : ℕ} {z : K} (h : IsSmallAlgebraicNumber R z) : IsSmallAlgebraicNumber R (φ z) :=
   h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1, (Polynomial.aeval_algHom_apply φ.toIntAlgHom z P).trans (by rw [k.2.2.2, map_zero])⟩
 theorem algebraicSize_of_map {K L : Type} [Field K] [CommRing L] [Nontrivial L] (φ : K →+* L) {R : ℕ} {z : K} (h : IsSmallAlgebraicNumber R (φ z)) : IsSmallAlgebraicNumber R z :=

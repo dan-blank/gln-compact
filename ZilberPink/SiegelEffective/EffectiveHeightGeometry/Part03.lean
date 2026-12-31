@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.EffectiveStatements.Height.Endomorphisms
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Part02
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Part01
 import ZilberPink.SiegelEffective.EffectiveStatements.Height.Geometry
-import ZilberPink.Siegel.HeightBound.HodgeTensors.PositiveWeightPart
 import ZilberPink.Siegel.HeightBound.HodgeTensors.HolomorphicEquation
 import ZilberPink.Siegel.HeightBound.Generation.Part02
 import ZilberPink.Siegel.HeightBound.HodgeTensors.HodgeAlongShortWords

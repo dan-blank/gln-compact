@@ -27,9 +27,6 @@ def A5 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (E : Matrix ι ι
   (∀ (n : ℕ) (j : ℤ), ∀ a ∈ L, f (((j : ℝ) / 2 ^ n) • zv ω + zv a) = 0) →
   ∃ W ∈ Through J (zv ω), ∀ x ∈ W, f x = 0
 
-def A6 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (E : Matrix ι ι ℤ) (J : Matrix ι ι ℝ) (f g : (ι → ℝ) → ℂ),
-  Hol E J f → Hol E J g → (∀ x, f x * g x = 0) → f = 0 ∨ g = 0
-
 def B1 : Prop := ∀ (T G : Type) [AddCommGroup T] [Finite T] [Group G] [Finite G]
   [DistribMulAction G T] (S₀ : AddSubgroup T) (w : T) (n ν : ℕ), (∀ γ : G, ∀ s ∈ S₀, γ • s ∈ S₀) →
   2 ^ n • w ∈ S₀ → Nat.card {x : T // 2 • x = 0} ≤ ν →

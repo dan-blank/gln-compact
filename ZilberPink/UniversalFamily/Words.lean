@@ -9,9 +9,6 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 
 abbrev Sub (r : ℕ) := Submodule ℚ (Matrix (Fin r) (Fin r) ℚ)
-def tau (T : Pt (g + r)) : Pt g := T.submatrix (Fin.castAdd r) (Fin.castAdd r)
-def pur {R : Type} (A : Mat (g + r) R) : Mat g R :=
-  A.submatrix (Sum.map (Fin.castAdd r) (Fin.castAdd r)) (Sum.map (Fin.castAdd r) (Fin.castAdd r))
 def frm (T : Pt (g + r)) : Mat (g + r) ℂ := fromCols (omR T) (Matrix.of fun a =>
   Fin.addCases (fun i => star (omR T a (Fin.castAdd r i))) fun j => low ℂ g j a)
 def gr (T : Pt (g + r)) : Mat (g + r) ℂ := frm T * fromBlocks (I • 1) 0 0 (-I • 1) * (frm T)⁻¹
@@ -22,8 +19,6 @@ def Nor (𝔩 : Lie (g + r)) (T : Pt (g + r)) : Prop :=
   T ∈ mixed g r ∧ (∀ A ∈ 𝔩, IsPar A) ∧ ∀ A ∈ 𝔩, gr T * toC A - toC A * gr T ∈ cs 𝔩
 def Adm (𝔥 : Lie (g + r)) (T : Pt (g + r)) : Prop := T ∈ mixed g r ∧ (∀ A ∈ 𝔥, IsPar A) ∧ gr T ∈ cs 𝔥
 def ws (𝔩 : Lie (g + r)) (T₀ : Pt (g + r)) : Set (Pt (g + r)) := {T ∈ mixed g r | gr T - gr T₀ ∈ cs 𝔩}
-def md {G : ℕ} (𝔩 : Lie G) (T : Pt G) : ℕ :=
-  Module.finrank ℂ (Submodule.span ℂ ((fun A => omL T * toC A * omR T) '' (𝔩 : Set (Mat G ℚ))))
 def mt (T : Pt (g + r)) : Lie (g + r) := sInf {𝔥 | gr T ∈ cs 𝔥}
 def un (g : ℕ) (𝔲 : Sub r) : Lie (g + r) := LieSubalgebra.lieSpan ℚ _
   {A | ∃ S ∈ 𝔲, A = fromBlocks 0 (reindex finSumFinEquiv finSumFinEquiv (fromBlocks 0 0 0 S)) 0 0}
@@ -61,16 +56,6 @@ structure Mod (g r M : ℕ) (𝔲 : Sub r) where
   gen : ∀ T ∈ mixed g r, ∀ s : Finset (Kx g r M →₀ ℕ), (∀ β ∈ s, ∀ β' ∈ s, Like 𝔲 β β') →
     ∃ (γ : Kx g r M →₀ ℕ) (e : ℕ), (∀ k ∈ γ.support, co M T k ≠ 0) ∧
       ∀ β ∈ s, ∃ j : Fin e → Fin n, β + γ = ∑ l, α (j l)
-namespace Mod
-variable {M : ℕ} {𝔲 : Sub r} (D : Mod g r M 𝔲)
-def θ (T : Pt (g + r)) : Fin D.n → ℂ := mon D.α (co M T)
-abbrev fm := F.fm D.θ
-def Spc (_ : Mod g r M 𝔲) (S : Set (Pt (g + r))) : Prop :=
-  ∃ 𝔥 T, Adm 𝔥 T ∧ un g 𝔲 ≤ 𝔥 ∧ S = orb (stb g r M) (ws 𝔥 T)
-def sp (_ : Mod g r M 𝔲) (T : Pt (g + r)) : Set (Pt (g + r)) := orb (stb g r M) (ws (mtu 𝔲 T) T)
-def Cx (_ : Mod g r M 𝔲) (S : Set (Pt (g + r))) (N : ℕ) : Prop :=
-  ∃ 𝔥 T, Adm 𝔥 T ∧ Sz 𝔥 N ∧ S = orb (stb g r M) (ws 𝔥 T)
-end Mod
 def shuffle (g₁ r₁ g r : ℕ) : Fin (g₁ + r₁) ⊕ Fin (g + r) ≃ Fin ((g₁ + g) + (r₁ + r)) :=
   ((finSumFinEquiv.symm.sumCongr finSumFinEquiv.symm).trans (Equiv.sumSumSumComm _ _ _ _)).trans
     ((finSumFinEquiv.sumCongr finSumFinEquiv).trans finSumFinEquiv)

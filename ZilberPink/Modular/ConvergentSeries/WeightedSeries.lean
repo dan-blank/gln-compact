@@ -14,10 +14,6 @@ noncomputable section
 theorem wt_ne_top {σ : Type} [Fintype σ] (ρ : σ → ℝ≥0) (α : σ →₀ ℕ) : wt ρ α ≠ ⊤ :=
   ENNReal.prod_ne_top fun _ _ => ENNReal.pow_ne_top ENNReal.coe_ne_top
 
-theorem wt_ne_zero {σ : Type} [Fintype σ] (ρ : σ → ℝ≥0) (hρ : PositiveRadii ρ) (α : σ →₀ ℕ) :
-    wt ρ α ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (ENNReal.coe_ne_zero.mpr (hρ i).ne')
-
 theorem wt_zero {σ : Type} [Fintype σ] (ρ : σ → ℝ≥0) : wt ρ 0 = 1 := by
   simp [wt]
 
@@ -104,27 +100,6 @@ theorem B1c_holds : ZilberPinkModular.B.B1c := by
   refine ENNReal.tsum_le_tsum fun α => ?_
   gcongr
   exact wt_mono ρ ρ' h α
-
-theorem B1d_holds : ZilberPinkModular.B.B1d := by
-  intro σ _ ρ hρ F hF
-  have hα : ∀ α, Summable (fun k => ‖MvPowerSeries.coeff α (F k)‖₊) := by
-    intro α
-    rw [← ENNReal.tsum_coe_ne_top_iff_summable]
-    intro htop
-    have h1 : ∑' k, (‖MvPowerSeries.coeff α (F k)‖₊ : ℝ≥0∞) * wt ρ α ≤ ∑' k, wnorm ρ (F k) :=
-      ENNReal.tsum_le_tsum fun k =>
-        ENNReal.le_tsum (f := fun β => (‖MvPowerSeries.coeff β (F k)‖₊ : ℝ≥0∞) * wt ρ β) α
-    rw [ENNReal.tsum_mul_right, htop, ENNReal.top_mul (wt_ne_zero ρ hρ α)] at h1
-    exact absurd (lt_of_le_of_lt h1 hF) (lt_irrefl _)
-  refine ⟨fun α => ∑' k, MvPowerSeries.coeff α (F k), fun α => ?_, ?_⟩
-  · exact (Summable.of_nnnorm (hα α)).hasSum
-  · unfold wnorm
-    calc _ ≤ ∑' α, ∑' k, (‖MvPowerSeries.coeff α (F k)‖₊ : ℝ≥0∞) * wt ρ α := by
-          refine ENNReal.tsum_le_tsum fun α => ?_
-          rw [ENNReal.tsum_mul_right]
-          gcongr
-          exact nnnorm_tsum_le_tsum_ennreal (fun k => MvPowerSeries.coeff α (F k))
-      _ = _ := ENNReal.tsum_comm
 
 theorem norm_pow_le_of {A : Type} [NormedRing A] (h1 : ‖(1 : A)‖ ≤ 1) (a : A) (n : ℕ) :
     ‖a ^ n‖ ≤ ‖a‖ ^ n := by

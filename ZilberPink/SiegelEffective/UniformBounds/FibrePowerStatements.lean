@@ -78,6 +78,4 @@ def ConeIdealTreeStatement : Prop := ∀ g M b (f : ℕ → ℕ), IsAdmissibleLe
   ∀ δ, FewThetaPointsBound Set.univ g M δ ((fun e => E 1 (f e))^[b + 2] (δ + b + 1))
 def FrameAndPassageToGroup : Prop := (∀ g M δ, 0 < M → lev g ∣ M → IsAdmissibleLevel₃ g M ∧ ThetaEquationsAt g M (kap M) ∧ FewThetaPointsBound BaseCoefficientSet g M δ (SiegelTowerBound g M δ 1)) ∧
   ∀ g M (C : ℕ → ℕ), IsAdmissibleLevel₃ g M → (∀ δ, FewThetaPointsBound Set.univ g M δ (C δ)) → UniformOptimalSubvarietyBound g M fun δ => C δ ^ 2
-def FibrePowerConclusion : Prop := KEY → LevelChangeOfLocus → GenericTupleParameters → FibrePowerRelationDescent → ConeIdealTreeStatement → FrameAndPassageToGroup → EffectiveUniformOptimalBound
-
 end SiegelEffective.U

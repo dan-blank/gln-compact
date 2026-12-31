@@ -249,6 +249,4 @@ theorem theta_base_quarter_holds : QuarterTransversalBase := by
 
 theorem base_holds : ThetaBaseExists := thetaBaseExists_of_quarterTransversalBase theta_base_quarter_holds
 
-theorem quarter_transversal_good_level (hA : A1) : QuarterTransversalLevel := quarterTransversalLevel_of_base_of_reduction theta_base_quarter_holds red_holds hA
-
 end SiegelZilberPink.Bridge

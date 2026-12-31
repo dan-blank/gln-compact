@@ -20,8 +20,6 @@ omit [DecidableEq n] in
 theorem ap_apply (v : Matrix (n × n) (n × n) R) (Y : Matrix n n R) (i j : n) :
     ap v Y i j = ∑ q : n × n, v (i, j) q * Y q.1 q.2 := rfl
 omit [DecidableEq n] in
-theorem ap_un_eq_un_mulVec (v : Matrix (n × n) (n × n) R) (x : n × n → R) : ap v (un x) = un (v *ᵥ x) := rfl
-omit [DecidableEq n] in
 theorem ap_mul (v w : Matrix (n × n) (n × n) R) (Y : Matrix n n R) : ap (v * w) Y = ap v (ap w Y) :=
   congrArg un (Matrix.mulVec_mulVec _ v w).symm
 theorem ap_one (Y : Matrix n n R) : ap (1 : Matrix (n × n) (n × n) R) Y = Y :=

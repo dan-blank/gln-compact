@@ -12,8 +12,6 @@ namespace P1
 theorem lie_eq {𝔩 𝔪 : Lie g} (h : 𝔩 ≤ 𝔪) (r : Module.finrank ℚ 𝔪 ≤ Module.finrank ℚ 𝔩) : 𝔩 = 𝔪 :=
   LieSubalgebra.toSubmodule_injective
     (Submodule.eq_of_le_of_finrank_le (S₁ := 𝔩.toSubmodule) (S₂ := 𝔪.toSubmodule) h r)
-theorem lie_rank {𝔩 𝔪 : Lie g} (h : 𝔩 ≤ 𝔪) : Module.finrank ℚ 𝔩 ≤ Module.finrank ℚ 𝔪 :=
-  Submodule.finrank_mono (s := 𝔩.toSubmodule) (t := 𝔪.toSubmodule) h
 theorem weaklySpecial_mono {𝔩 𝔪 : Lie g} (h : 𝔩 ≤ 𝔪) (τ : Pt g) : ws 𝔩 τ ⊆ ws 𝔪 τ :=
   fun _ a => ⟨a.1, Submodule.span_mono (Set.image_mono h) a.2⟩
 theorem mark_inv (c0 : C0) {ρ : ℂ ≃+* ℂ} {a b : Pt g} {u : ℕ → Mat g ℤ} (m : Mark ρ a b u) :
