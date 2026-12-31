@@ -2,6 +2,7 @@ import Functoriality.SmallRank.PadicHodgeTheory.HodgeTate.Subcharacters
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.GaloisCompatibility
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LFactorSpecial
 import Functoriality.SmallRank.LFunctions.EpsilonFactors.LambdaProduct
+import Functoriality.SmallRank.LocalFields.WeilGroup.DecompositionGroupRepresentations
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ClassGroupChebotarev
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.Completions

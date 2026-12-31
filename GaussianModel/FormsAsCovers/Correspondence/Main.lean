@@ -1,7 +1,7 @@
 import GaussianModel.FormsAsCovers.Correspondence.GeometricHypotheses
 import GaussianModel.FormsAsCovers.Correspondence.OrthogonalityDichotomy
-import GaussianModel.AllRanks.Zeta.EulerProduct.LeadingForms
 import GaussianModel.FormsAsCovers.Correspondence.CuspidalSpectrum.HeckeSatakeComparison
+import GaussianModel.AllRanks.Zeta.EulerProduct.LeadingForms
 import GaussianModel.FormsAsCovers.Correspondence.CuspidalSpectrum.RanksOneAndTwo
 import GaussianModel.LanglandsGroup.TransferCountabilityGerms
 import GaussianModel.Ramanujan.Main

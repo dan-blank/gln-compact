@@ -1,7 +1,7 @@
-import Functoriality.Statements.Statements.LocalLanglands.Consistency
-import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Functoriality.Statements.Statements.LocalLanglands.Tempered
 import Functoriality.Statements.Statements.LocalLanglands.FactorsOfPairs
+import Functoriality.Statements.Statements.LocalLanglands.Consistency
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Functoriality.SmallRank.PadicGroups.Steinberg.ExistenceAndTwists
 open NumberField Matrix MeasureTheory LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions SymmetricPowerDeduction.Loc

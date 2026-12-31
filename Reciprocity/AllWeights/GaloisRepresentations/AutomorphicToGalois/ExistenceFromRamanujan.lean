@@ -1,4 +1,5 @@
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.ExistenceStatement
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.CompatibleSystem
 import GaussianModel.FiniteCovers.Assembly.Reciprocity
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.HalfIntegralExponents
 

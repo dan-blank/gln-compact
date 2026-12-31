@@ -1,5 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.FrobeniusPowers
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
 import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower

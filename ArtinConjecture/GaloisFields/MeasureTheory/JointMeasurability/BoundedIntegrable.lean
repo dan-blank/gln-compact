@@ -1,6 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.Periods.LocalInvarianceHypotheses
 import ArtinConjecture.GaloisFields.Statements.Periods.FlickerGlobalIdentity
 import ArtinConjecture.GaloisFields.LFunctions.AsaiGrowth.QuotientForm
-import ArtinConjecture.GaloisFields.Statements.Periods.LocalInvarianceHypotheses
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism
 import ArtinConjecture.GaloisFields.TraceFormula.KernelUnfolding.Assembly
 set_option autoImplicit false

@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFields.Lifts.Classicality.Control.Levels
 import ArtinConjecture.AllFields.Lifts.Classicality.Control.BorelWeil
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationStatement
 import ArtinConjecture.AllFieldsProofs.RepresentationTheory.IntegralHighestWeight.RationalPolynomials
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.NumberTheory.Padics.PadicIntegers
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.AnnihilationStatement
 noncomputable section
 open CategoryTheory NumberField Filter Topology ArtinAllFieldsProofs.P3_11
 open scoped Classical Pointwise

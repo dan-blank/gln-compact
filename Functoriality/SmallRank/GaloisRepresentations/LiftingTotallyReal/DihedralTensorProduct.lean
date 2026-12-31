@@ -1,3 +1,5 @@
+import Functoriality.SmallRank.GaloisRepresentations.Adequacy.DihedralCase
+import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.InducedWeights
 section
 

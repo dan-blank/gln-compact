@@ -1,4 +1,5 @@
 import Functoriality.SmallRank.Statements.SatoTate.Defs
+import Functoriality.SmallRank.Statements.CuspForms.Statement
 import Functoriality.SmallRank.LFunctions.Asai.DirichletMeans
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.TemperedSystem
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.IntegerGrading

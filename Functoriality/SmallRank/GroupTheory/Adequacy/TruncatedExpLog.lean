@@ -1,3 +1,4 @@
+import Functoriality.SmallRank.GroupTheory.Adequacy.Defs
 import Mathlib.Algebra.Lie.CartanCriterion
 import Functoriality.SmallRank.GroupTheory.Adequacy.Burnside
 section

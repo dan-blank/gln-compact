@@ -1,4 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 import ArtinConjecture.AllFields.Assembly.Induction.FlagsLatticesDefs
 import ArtinConjecture.GaloisFields.Families.EigenvalueIntegrality.EmbeddingsAbovePlace
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrystalline

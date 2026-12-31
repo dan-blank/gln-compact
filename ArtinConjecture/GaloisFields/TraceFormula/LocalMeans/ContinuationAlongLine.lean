@@ -1,8 +1,8 @@
-import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalIdentityProductLimit
-import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.Existence
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.ReducedDenominator
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.UniquenessFixedParameters
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalIdentityProductLimit
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex Filter Topology

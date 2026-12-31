@@ -1,7 +1,7 @@
 import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Crystalline
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TateCohomology
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.Tangent
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TrivialSubspace
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TateCohomology
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

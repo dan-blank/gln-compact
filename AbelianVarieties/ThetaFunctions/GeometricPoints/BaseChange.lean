@@ -1,7 +1,7 @@
 import AbelianVarieties.ThetaFunctions.GeometricPoints.ExponentialMap
 import AbelianVarieties.ThetaFunctions.Galois.PowerFixes
-import AbelianVarieties.ThetaFunctions.ThetaSeries.OsgoodLemma
 import AbelianVarieties.ThetaFunctions.Chow.Products
+import AbelianVarieties.ThetaFunctions.ThetaSeries.OsgoodLemma
 import AbelianVarieties.ThetaFunctions.GeometricPoints.StructureMorphism
 
 namespace ThetaGeometricPoints.GeometricBaseChange

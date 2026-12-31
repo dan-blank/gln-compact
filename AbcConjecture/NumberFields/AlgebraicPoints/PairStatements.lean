@@ -1,3 +1,6 @@
+import AbcConjecture.NumberFields.Vojta.TripleExponential.Fibre
+import AbcConjecture.NumberFields.Vojta.TripleExponential.Statement
+import AbcConjecture.NumberFields.Chevalley.Statement
 import AbcConjecture.NumberFields.AllDegrees.Vojta.ExplicitBounds.Descent
 import AbcConjecture.NumberFields.AlgebraicPoints.FrameStatements
 

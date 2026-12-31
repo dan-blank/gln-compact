@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.FunctionalEquationHypotheses
 import ArtinConjecture.GaloisFields.Statements.GammaFactors.UnramifiedGamma
 set_option autoImplicit false

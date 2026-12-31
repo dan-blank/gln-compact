@@ -1,12 +1,8 @@
 import ArtinConjecture.AllFields.Lifts.TameLevel.Control.ContractingElements
 import ArtinConjecture.AllFields.Lifts.TameLevel.TorusAction.TorusOperators
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.HeckeConvolution
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import Mathlib.Algebra.Homology.ConcreteCategory
-import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.TorsionImage
 import ArtinConjecture.AllFields.Lifts.Classicality.Control.CongruenceSubgroupHomology
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.TorsionImage
+import ArtinConjecture.AllFieldsProofs.HeckeAlgebras.SchwartzHomology.HeckeConvolution
 noncomputable section
 open CategoryTheory NumberField Filter Topology ArtinAllFieldsProofs.P3_11
 open scoped Classical Pointwise

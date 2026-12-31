@@ -1,3 +1,4 @@
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.ThetaClass.Coordinates
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.KatzMeasures.OrdinaryPlaces
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Statement
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FlippedTypes.ThetaClass.ThetaConvergence

@@ -1,6 +1,7 @@
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.UniformThetaBounds
+import ArtinConjecture.GaloisFields.Statements.CuspForms.ModerateGrowthBounded
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.ArchimedeanDecay
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.LocalConstancy
-import ArtinConjecture.GaloisFields.Statements.CuspForms.ModerateGrowthBounded
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaConvergence.Reduction
 set_option autoImplicit false
 set_option linter.unusedVariables false

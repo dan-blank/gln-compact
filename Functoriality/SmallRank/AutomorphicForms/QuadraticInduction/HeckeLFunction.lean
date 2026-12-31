@@ -1,5 +1,7 @@
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.Statement
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.NonSplitPlaces
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.FactorsFromGamma
+import Functoriality.SmallRank.LFunctions.EulerProductComparison.SpectralIdentityClassForm
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.EulerProduct
 import Functoriality.SmallRank.LFunctions.TateThesis.HeckeCharacters
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.ArchimedeanPlaces

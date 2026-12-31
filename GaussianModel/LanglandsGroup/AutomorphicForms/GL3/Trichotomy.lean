@@ -2,8 +2,8 @@ import GaussianModel.LanglandsGroup.AutomorphicForms.Statement
 import GaussianModel.LanglandsGroup.AutomorphicForms.GL3.InducedAndTwistedAdjoint
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.Motives.Main
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.Roots
-import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Equidistribution
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.OrthogonalEigenvalues
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Equidistribution
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.PrimePowers
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.ExplicitFormula.Continuation.FourierTransform
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.ExplicitFormula.Continuation.Bound

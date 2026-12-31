@@ -1,4 +1,6 @@
 import Functoriality.SmallRank.EtaleCohomology.HeckeOperatorsOnStrata.HeckeBaseChange
+import Functoriality.SmallRank.ModuliSpaces.UnitaryCorrespondences.ClopenGenericFibres
+import Functoriality.SmallRank.EtaleCohomology.Duality.QuasiFiniteGenericSplitting
 import Functoriality.SmallRank.ModuliSpaces.BailyBorel.Main
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.CMPointFrame
 import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.Main

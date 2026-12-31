@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.WeilGroup.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Basic
+import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.Lemmas
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.IdeleClassGroups
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.FinitePlaces
 import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.WeilForms.ArtinReciprocityTransfer

@@ -1,4 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.HeckeOperatorsL2
+import ArtinConjecture.GaloisFields.Statements.Orbits.NoncontributingOrbit
 import ArtinConjecture.GaloisFields.TraceFormula.IrrelevantOrbits.Stability
 import ArtinConjecture.GaloisFields.TraceFormula.IrrelevantOrbits.Vanishing
 set_option autoImplicit false

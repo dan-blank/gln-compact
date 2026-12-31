@@ -1,10 +1,10 @@
+import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.Statement
 import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.Hypotheses
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.LiftingStatement
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.DescentStatement
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.KroneckerProduct
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.PrimeTrichotomy
-import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.Statement
 section
 
 open scoped Matrix Pointwise Classical

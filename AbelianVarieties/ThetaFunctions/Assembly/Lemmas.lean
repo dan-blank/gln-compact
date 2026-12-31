@@ -4,11 +4,11 @@ import AbelianVarieties.ThetaFunctions.ComplexPoints.Compact
 import AbelianVarieties.ThetaFunctions.Exponential.EtaleChart
 import AbelianVarieties.ThetaFunctions.GeometricPoints.StructureMorphism
 import AbelianVarieties.ThetaFunctions.Places.ConjugatePrimes
+import AbelianVarieties.ThetaFunctions.Chow.Products
 import AbelianVarieties.ThetaFunctions.Algebraization.ProjectivePoints
 import AbelianVarieties.ThetaFunctions.ThetaSeries.TorsionValues
 import AbelianVarieties.ThetaFunctions.AlgebraicTheta.Defs
 import AbelianVarieties.ThetaFunctions.Ramification.Part01
-import AbelianVarieties.ThetaFunctions.Chow.Products
 import AbelianVarieties.ThetaFunctions.ThetaSeries.ProjectiveMap
 import AbelianVarieties.ThetaFunctions.Galois.PowerFixes
 import AbelianVarieties.ThetaFunctions.Ramification.PrimeOfPlace

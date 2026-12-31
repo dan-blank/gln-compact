@@ -1,5 +1,6 @@
 import Functoriality.Icosahedral.ArchimedeanEquationGL5GL2
 import Functoriality.Icosahedral.SelfDualDescentGL3
+import Functoriality.SmallRank.Statements.SolubleTransfers.Statement
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.ExactnessStatement
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChange.ReductionStatement
 import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison

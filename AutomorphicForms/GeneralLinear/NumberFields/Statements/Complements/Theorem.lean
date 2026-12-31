@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.Statements.RepresentationsGoodField.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.ModelExistence
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.CuspidalSpectrum

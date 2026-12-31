@@ -4,6 +4,7 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.AutomorphicRe
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 import ArtinConjecture.SolubleLayers.AutomorphicForms.GammaFactors.Coprime
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.Main
+import ArtinConjecture.GaloisFields.Statements.Families.CentralCharacter
 import ArtinConjecture.GaloisFields.LFunctions.EulerPolynomials.SatakeParameters
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergLogarithm.SphericalConvergence
 import ArtinConjecture.GaloisFields.LFunctions.LocalDuality.EpsilonProduct

@@ -1,3 +1,4 @@
+import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Cells
 import GaussianModel.AllRanks.Heights.Size
 import GaussianModel.FormsAsCovers.ShtukaSquare.GaussPoints.Schwarz
 

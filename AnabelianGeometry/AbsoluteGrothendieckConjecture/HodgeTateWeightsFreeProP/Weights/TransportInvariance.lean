@@ -1,3 +1,4 @@
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.Weights.InertiaAction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HodgeTateWeightsFreeProP.Weights.WeightsWellDefined
 
 namespace AbsoluteGrothendieck.FreeProPHodgeTateWeights

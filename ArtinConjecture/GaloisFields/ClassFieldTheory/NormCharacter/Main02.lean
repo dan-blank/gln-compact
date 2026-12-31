@@ -1,4 +1,6 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.IdeleModels
+import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.NormLift
+import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.HeckeCharacterRestriction
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.NoLocalPole
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.AdelicAutomorphisms
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.FixedIdeles

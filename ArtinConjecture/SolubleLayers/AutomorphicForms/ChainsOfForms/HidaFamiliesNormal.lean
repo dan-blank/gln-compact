@@ -1,4 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.HidaSlices.LevelPoints
+import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Main
 import ArtinConjecture.GaloisFields.LocalFields.CoefficientRings.Main
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.AutomorphicForms.ChainsOfForms.HidaFamilies.Normal

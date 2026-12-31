@@ -1,3 +1,5 @@
+import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedDescent
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Periods.BoundedHolomorphicFunctions
 import ArtinConjecture.SolubleLayers.PadicPeriods.PeriodRings.IwasawaFunctions
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Periods.FamilyPoles
 import ArtinConjecture.SolubleLayers.PadicPeriods.PeriodRings.LocalInvariant

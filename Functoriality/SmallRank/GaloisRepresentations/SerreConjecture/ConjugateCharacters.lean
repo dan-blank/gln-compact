@@ -1,7 +1,7 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.CrystallineDeterminant
+import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.OrdinaryFamily
 import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.SolubleFieldChebotarev
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.DihedralCase
-import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.OrdinaryFamily
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.TypeAndThorneRelation
 section
 open scoped Matrix Pointwise Topology Classical

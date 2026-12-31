@@ -1,4 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
+import ArtinConjecture.GaloisFields.Statements.MainTheorems.LocalComponents
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ConjugateDual.NearlyEquivalentFormsData
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.SatakeReciprocity
 import ArtinConjecture.GaloisFields.AutomorphicForms.FiniteComponents.Uniqueness

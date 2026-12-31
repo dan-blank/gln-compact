@@ -1,3 +1,4 @@
+import ForMathlib.NumberTheory.Buildings.Gauge
 import ForMathlib.NumberTheory.Buildings.AffineWeyl
 import ForMathlib.NumberTheory.Buildings.Decomposition
 

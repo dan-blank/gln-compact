@@ -1,8 +1,5 @@
+import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.SelmerGroups.Brauer.CyclicClasses
-import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldTheory.LocalFiniteness
-import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
-import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.PointsOfSites
-import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactorisation
 open CharactersWithLocalConditions (Fld Gal Qb placeUnderMaximalIdeal₃)
 open ClassFieldsTheory.K (C0_le Cut IsArtinMapAlmostEverywhere Op galois_of_abelian ideleNorm_localIdele_of_le)
 open WeilDeligneTheory (AbG IdeleGroup₄ Pt principalIdele₄)

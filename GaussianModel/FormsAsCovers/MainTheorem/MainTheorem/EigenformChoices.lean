@@ -1,11 +1,11 @@
 import GaussianModel.FormsAsCovers.MainTheorem.MainTheorem.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.Projector.Main
+import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.FirstBlock
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Tempered.ExponentBound.Main
-import GaussianModel.FormsAsCovers.MainTheorem.Tempered.MatrixCoefficients.FirstBlock
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.LocalCohomology
-import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.FormalSheaf
 import GaussianModel.FormsAsCovers.NearClass.CycleDegrees.Cycles
+import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.FormalSheaf
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.TestsCommute
 import GaussianModel.FormsAsCovers.SheafTests.TotalSpace.HeckeRecurrence
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.SheafNorms

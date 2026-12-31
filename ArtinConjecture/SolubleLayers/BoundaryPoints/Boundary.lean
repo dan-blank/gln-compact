@@ -1,7 +1,7 @@
-import ArtinConjecture.SolubleLayers.PadicPeriods.PolydiscHolomorphic
+import ArtinConjecture.SolubleLayers.BoundaryPoints.FlatBasic
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Generic
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Dense
-import ArtinConjecture.SolubleLayers.BoundaryPoints.FlatBasic
+import ArtinConjecture.SolubleLayers.PadicPeriods.PolydiscHolomorphic
 import ArtinConjecture.SolubleLayers.BoundaryPoints.LayersAndTori
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Enlargement
 noncomputable section

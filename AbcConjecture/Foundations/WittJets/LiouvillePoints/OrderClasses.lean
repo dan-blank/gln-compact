@@ -1,9 +1,10 @@
 module
 
+public import AbcConjecture.Foundations.Heights.LimitSpace.CongruentVariables
 public import AbcConjecture.Foundations.Heights.Variables.MostPrimes
 public import AbcConjecture.Foundations.Heights.ShearDivision.Residues
+import AbcConjecture.Foundations.Heights.PairSizes.BlockResidues
 public import AbcConjecture.Foundations.Heights.PairSizes.BlockResidues
-public import AbcConjecture.Foundations.Heights.LimitSpace.CongruentVariables
 
 @[expose] public section
 

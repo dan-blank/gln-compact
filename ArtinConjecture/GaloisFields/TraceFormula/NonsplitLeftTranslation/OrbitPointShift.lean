@@ -1,5 +1,5 @@
-import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.FourierInversion
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitLeftTranslation.StabiliserCriterion
+import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.FourierInversion
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open Matrix

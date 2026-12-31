@@ -1,5 +1,6 @@
 import ForMathlib.Calculus.MatrixExpContinuous
 import ForMathlib.Lie.CompactGroups.Proof.Averaging
+import ForMathlib.Lie.CompactGroups.Proof.Basic
 import ForMathlib.Lie.MatrixGroups.Theorems
 import ForMathlib.Operators.QuantumControl.UnitaryGroups
 import ForMathlib.Lie.CompactGroups.Proof.Exponential

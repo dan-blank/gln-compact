@@ -1,4 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyTwo.Section20.Part10
+import AnabelianGeometry.ProPGrothendieckConjecture.OpenImageReduction.SchreierFormula
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImageFamilies.Main
 

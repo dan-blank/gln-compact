@@ -1,4 +1,5 @@
 import Mathlib
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelation
 import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01

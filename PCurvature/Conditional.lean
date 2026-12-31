@@ -1,4 +1,7 @@
+import PCurvature.Basic.ZeroCurvature
+import PCurvature.EquivalentForms.Eisenstein
 import Mathlib.RingTheory.Polynomial.IsIntegral
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
 import PCurvature.EquivalentForms.Variants
 import PCurvature.Frobenius.Main
 import PCurvature.Hull.Main

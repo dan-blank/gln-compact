@@ -1,6 +1,8 @@
+import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.NormLift
+import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.HeckeCharacterRestriction
+import Functoriality.SmallRank.AutomorphicForms.Ramanujan.NoLocalPole
 import Functoriality.SmallRank.ClassFieldTheory.CMHeckeCharacters.PrescribedNorm
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.GeometricSideVanishing
-import Functoriality.SmallRank.AutomorphicForms.Ramanujan.NoLocalPole
 
 open NumberField IsDedekindDomain AutomorphicRepresentationsGL BaseChangeAndInduction.QuadraticCharacterInduction
 open scoped Classical

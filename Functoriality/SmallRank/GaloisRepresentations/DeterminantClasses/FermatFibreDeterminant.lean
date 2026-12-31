@@ -1,4 +1,5 @@
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.PowerSums
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.BigResidualImageStatement
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclotomicTower
 import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.InducedCharacter
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclotomicSubgroups

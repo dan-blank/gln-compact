@@ -1,12 +1,13 @@
 import Mathlib
 import ZilberPink.ModularTori.Defs
 import ZilberPink.Modular.AxSchanuel.Rank
-import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
+import ZilberPink.ModularCurves.GeneralField.Statements
+import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
 import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
 import AbelianVarieties.IsogenyEstimate.Velu.Part02
 import AbelianVarieties.IsogenyEstimate.Lifting.Statements
-import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
+import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

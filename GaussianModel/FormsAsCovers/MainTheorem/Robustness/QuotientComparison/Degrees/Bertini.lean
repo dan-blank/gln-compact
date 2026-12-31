@@ -1,4 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Relations.PolytopeVertices
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Matrices.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.TestFunctional.Base.Poles
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Terms.DeepBoxModulus
 

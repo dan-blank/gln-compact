@@ -1,4 +1,5 @@
 import GaussianModel.Foundations.Nullstellensatz.MeanField.Equations
+import GaussianModel.Foundations.Nullstellensatz.Spins.Limit
 import GaussianModel.Foundations.Nullstellensatz.MeanField.FlatSpecialisation
 import GaussianModel.Foundations.Nullstellensatz.DeFinetti.Main
 import GaussianModel.Foundations.Nullstellensatz.Flat.Main

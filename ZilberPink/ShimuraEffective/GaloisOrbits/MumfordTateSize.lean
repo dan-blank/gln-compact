@@ -1,3 +1,10 @@
+import ZilberPink.ShimuraEffective.Statement
+import ZilberPink.ShimuraEffective.SizeBounds.Defs
+import ZilberPink.Shimura.CanonicalModels.Statements
+import ZilberPink.Shimura.GaloisOrbits.Statements
+import ZilberPink.SiegelEffective.ScaleArithmetic
+import ZilberPink.SiegelEffective.OptimalSubvarieties.Defs
+import ZilberPink.UniversalFamily.Arithmetic.Part01
 import ZilberPink.ShimuraEffective.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.Shimura.HermitianDomains.Chart
 import ZilberPink.Shimura.CanonicalModels.SpanProjector

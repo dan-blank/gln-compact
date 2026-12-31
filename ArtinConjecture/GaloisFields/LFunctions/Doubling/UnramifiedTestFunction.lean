@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.LocalGodementJacquet
 import ArtinConjecture.GaloisFields.Statements.WeilRepresentation.Defs
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.LFunctions.GodementJacquet.ZetaIntegralGL1

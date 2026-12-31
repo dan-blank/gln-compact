@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.PadicGroups.LocalPeriods.RightTranslation
-import ArtinConjecture.GaloisFields.Statements.Periods.LocalReplacement
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeriodInvariance.Main
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism
+import ArtinConjecture.GaloisFields.Statements.Periods.LocalReplacement
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option maxHeartbeats 800000

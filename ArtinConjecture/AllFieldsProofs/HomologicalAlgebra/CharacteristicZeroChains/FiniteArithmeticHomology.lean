@@ -1,4 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FiniteGeneration.Main
+import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsInduction
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Weights.ContractingConjugates
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

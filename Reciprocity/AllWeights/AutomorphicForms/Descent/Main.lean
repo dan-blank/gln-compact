@@ -1,6 +1,7 @@
 import Reciprocity.AllWeights.AutomorphicForms.Descent.GaloisCuspFormOfTrace
 import Reciprocity.AllWeights.AutomorphicForms.Descent.Statement
 import Reciprocity.FontaineMazur.Automorphy.CMFields.Geometric
+import Reciprocity.FontaineMazur.Automorphy.CMFields.AttachedRepresentations
 import Reciprocity.FontaineMazur.Automorphy.NumberFields.FinitePlaces
 import Reciprocity.FontaineMazur.Automorphy.NumberFields.Signs
 import Reciprocity.FontaineMazur.Automorphy.NumberFields.Weights

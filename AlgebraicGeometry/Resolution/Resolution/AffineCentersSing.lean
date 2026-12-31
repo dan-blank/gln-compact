@@ -8,6 +8,7 @@ import AlgebraicGeometry.Resolution.Descent.ExtractLocality
 import AlgebraicGeometry.Resolution.Descent.FlatTopology
 import AlgebraicGeometry.Resolution.Descent.PruneBaseChange
 import AlgebraicGeometry.Resolution.Descent.SeqCalculus
+import AlgebraicGeometry.Resolution.Descent.LiftStandardSmooth
 import AlgebraicGeometry.Resolution.Isolation.AliveSmoothComponents
 import AlgebraicGeometry.Resolution.Isolation.ChartAvoid
 import AlgebraicGeometry.Resolution.Isolation.ChartInputs

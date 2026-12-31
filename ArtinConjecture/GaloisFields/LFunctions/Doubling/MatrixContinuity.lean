@@ -1,5 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.AutomorphicForms
 import ArtinConjecture.GaloisFields.AutomorphicForms.SiegelEisenstein.Series
+import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.AutomorphicForms
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.FundamentalDomain
 set_option autoImplicit false
 noncomputable section

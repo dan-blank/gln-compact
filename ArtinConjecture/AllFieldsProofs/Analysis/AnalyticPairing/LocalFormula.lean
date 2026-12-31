@@ -1,3 +1,5 @@
+import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IndicatorValue
+import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.IntegersPoint
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.LocalGluing
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.VariableSwap
 set_option autoImplicit false

@@ -7,6 +7,8 @@ import AbelianVarieties.EffectiveTheta.Equations.Main
 import AbelianVarieties.ThetaFunctions.Uniformization.EquivariantDescent
 import AbelianVarieties.ThetaFunctions.Exponential.Morphisms
 import AbelianVarieties.UniformBounds.LatticeTheorem
+import AbelianVarieties.EffectiveTheta.Torsion.Rational
+import AbelianVarieties.EffectiveTheta.Theta.Derivatives
 import AbelianVarieties.UniformBounds.Endomorphisms.Adjoint
 import AbelianVarieties.UniformBounds.Endomorphisms.Averaging
 import AbelianVarieties.UniformBounds.MumfordTate.SmallAdmissibleAlgebra
@@ -24,6 +26,7 @@ import AbelianVarieties.UniformBounds.LatticeBounds.Part02Key
 import AbelianVarieties.UniformBounds.LatticeBounds.ReducedBasisGenerators
 import AbelianVarieties.UniformBounds.Markings.SignChange
 import AbelianVarieties.UniformBounds.Markings.IsogeniesAndPowers
+import ZilberPink.Shimura.SiegelSpace.UnimodularLatticeEmbedding
 import AbelianVarieties.UniformBounds.Markings.Sum
 import AbelianVarieties.UniformBounds.MumfordTate.Algebra
 import AbelianVarieties.UniformBounds.LatticeBounds.NumericalBounds

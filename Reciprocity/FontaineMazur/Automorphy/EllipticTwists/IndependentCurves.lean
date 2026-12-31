@@ -1,3 +1,4 @@
+import Reciprocity.FontaineMazur.Automorphy.EllipticTwists.Forms
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Main
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.IntegralJInvariant
 import Reciprocity.FontaineMazur.Automorphy.EllipticTwists.InnerProducts

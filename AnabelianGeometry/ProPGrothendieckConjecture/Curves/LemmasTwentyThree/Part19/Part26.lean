@@ -1,8 +1,8 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part13.Part38
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwentyThree.Part04
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
 
 noncomputable section
 namespace ProPGrothendieck.CurveTowers.W

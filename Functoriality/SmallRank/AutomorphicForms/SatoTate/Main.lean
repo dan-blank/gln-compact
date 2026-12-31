@@ -14,10 +14,12 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
 import Functoriality.SmallRank.Assembly.TensorProduct.FromCohomology
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
+import Functoriality.SmallRank.Algebra.LaurentPolynomials.MassAndWeights
 import Functoriality.SmallRank.Statements.SatoTate.SatakeClasses
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.SeparatingLinearForm
 import Functoriality.SmallRank.Lattices.LatticeTheorem.LevelInduction
 import Functoriality.SmallRank.RepresentationTheory.WeylIntegration.Alternants
+import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.SeparatingDirection
 import Functoriality.SmallRank.Lattices.LatticeTheorem.ClassSums
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.GaloisData
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.DifferenceOperators

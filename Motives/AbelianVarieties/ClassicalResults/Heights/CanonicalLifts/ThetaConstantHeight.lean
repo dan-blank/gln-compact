@@ -1,3 +1,4 @@
+import AbelianVarieties.EffectiveTheta.Descent.ThetaConstants
 import AbelianVarieties.EffectiveTheta.Equations.Main
 import AbelianVarieties.EffectiveTheta.Tangent.Main
 import AbelianVarieties.EffectiveTheta.Torsion.Dense

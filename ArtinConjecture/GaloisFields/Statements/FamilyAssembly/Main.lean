@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementOneForm
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.StatementOrdinary
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
 set_option autoImplicit false
 namespace ArtinGalois.Fam
 def AutomorphicInputsOfLocalLanglands : Prop := LocalCorrespondence.LLC → ArtinGalois.CuspidalCohomologyInputs.L1b → L3a → L3b → ArtinGalois.RCt.A2i → ArtinGalois.RCt.ParDAll → AutomorphicInputs

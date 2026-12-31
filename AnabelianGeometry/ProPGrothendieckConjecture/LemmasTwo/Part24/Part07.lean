@@ -1,5 +1,6 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.WeightOneOccurs
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part09
+import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.SurfaceGroups.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.InertiaAndFiniteOrbits.WeightOneOccurs
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.X

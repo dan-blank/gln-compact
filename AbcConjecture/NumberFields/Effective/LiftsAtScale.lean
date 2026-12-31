@@ -3,7 +3,14 @@ module
 public import AbcConjecture.Foundations.WittJets.ExactJets.Lifts
 public import AbcConjecture.Foundations.JetTheory.Lifts.InductionStages
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Statement
+public import AbcConjecture.Foundations.JetTheory.Lifts.Induction.BaseCase
+public import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve
+public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Scale
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Chain.Basic
+public import AbcConjecture.Foundations.JetTheory.Lifts.CutAtOnePrime
+public import AbcConjecture.NumberFields.Effective.LiftsAtScale.CutAtPrime.BoxSizes
+public import AbcConjecture.Foundations.JetTheory.Lifts.MinimizerSplitting
+public import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Doubling
 
 @[expose] public section

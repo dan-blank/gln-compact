@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
-import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
 import AnabelianGeometry.Foundations.RepresentationTheory.ElementarySubgroups.Main
 import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Descent
@@ -7,7 +6,10 @@ import AnabelianGeometry.Foundations.RepresentationTheory.BrauerInduction.Lattic
 import AnabelianGeometry.Foundations.RepresentationTheory.InducedCharacters.Main
 import AnabelianGeometry.Foundations.RepresentationTheory.CliffordTheory.MatrixRepresentation
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
+import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 import AnabelianGeometry.Foundations.Curves.SeriesEvaluation.ValuesAtPlace
 import AnabelianGeometry.Foundations.Curves.PointsOverFiniteFields.FinitePoles

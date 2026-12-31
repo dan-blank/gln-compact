@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.AdelicCharacterNontrivial
 import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.WeilDeligneDuality
-import ArtinConjecture.GaloisFields.LFunctions.LocalComparison.RamifiedTwists
 import ArtinConjecture.GaloisFields.LFunctions.EpsilonGammaBounds.UnramifiedTwist
+import ArtinConjecture.GaloisFields.LFunctions.LocalComparison.RamifiedTwists
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.LocalUniquenessLemmas
 import ArtinConjecture.GaloisFields.AutomorphicForms.StrongMultiplicityOne.FiniteComponents
 set_option autoImplicit false

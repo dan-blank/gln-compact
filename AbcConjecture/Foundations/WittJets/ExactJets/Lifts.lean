@@ -1,10 +1,17 @@
 module
 public import AbcConjecture.Foundations.WittJets.ExactJets.Exactness
+public import AbcConjecture.Foundations.JetTheory.Jets
+public import AbcConjecture.Foundations.JetTheory.Lifts.Variables
 public import AbcConjecture.Foundations.JetTheory.Lifts.Tower
 import AbcConjecture.Foundations.WittJets.ExactJets.Lifts.LevelFiltration
 import AbcConjecture.Foundations.JetTheory.AlgebraicClosureModels
 import AbcConjecture.Foundations.JetTheory.WindowStep.RaisingLevel
 import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers.WindowProperties
+import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve
+import AbcConjecture.Foundations.JetTheory.Lifts.CutAtOnePrime
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.MeetProjection
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.CombinedBounds
 import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
 import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
 import all AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers

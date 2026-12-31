@@ -1,4 +1,5 @@
 module
+public import AbcConjecture.NumberFields.Vojta.Effective.Bound
 public import AbcConjecture.NumberFields.Vojta.RationalFunctions.TowerRelations
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.Size.CompanionMatrices
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.VojtaInequality.Hypersurface

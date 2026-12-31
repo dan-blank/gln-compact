@@ -1,4 +1,6 @@
+import ArtinConjecture.SolubleLayers.Main.Layers.Statement
 import Functoriality.AdmissibleClasses.Statements.FieldClass
+import Functoriality.Statements.Statements.CompletedLFunctions.AdjointLift
 import Functoriality.ClassesOfFields.ExactTransferClass
 import Functoriality.ClassesOfFields.TransfersToModels
 import Functoriality.Statements.AutomorphicForms.AdjointLift.Equidistribution

@@ -1,5 +1,7 @@
-import Functoriality.SmallRank.Assembly.CuspForms.Main
+import Functoriality.SmallRank.Statements.CuspForms.Statement
+import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
+import Functoriality.SmallRank.Assembly.CuspForms.Main
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.QuadraticCharacter
 set_option autoImplicit false

@@ -1,3 +1,4 @@
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerActions.ContinuousActionStatements
 import AnabelianGeometry.Foundations.Statements.OrbifoldLevels.InductiveStep
 import AnabelianGeometry.Foundations.Curves.AffineCurves.Defs

@@ -15,6 +15,7 @@ import GaussianModel.RationalPoints.Main
 import GaussianModel.AllRanks.RestrictionOfScalars.Adeles
 import GaussianModel.AllRanks.Toric.ConvexPolytopes
 import GaussianModel.AllRanks.Toric.MonomialModules
+import GaussianModel.AllRanks.ShtukaField.FarPoints
 import Motives.AbelianVarieties.ClassicalResults.Assembly.MainTheorems.Shtukas
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Main
 import AnabelianGeometry.ReciprocityLaw.Statement

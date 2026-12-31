@@ -1,4 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.InvariantSurjection.WeightOneClasses.Defs
+import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.AffineCurves.Forms.BasePointsAssembly
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Assembly.Open.Part01
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.Forms.Proportionality
 

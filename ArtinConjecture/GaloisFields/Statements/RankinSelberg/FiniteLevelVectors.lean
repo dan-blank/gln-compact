@@ -1,6 +1,6 @@
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.LocalIntegrand
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.FieldAutomorphism
 import Functoriality.SmallRank.RealGroups.UnitaryExponents.Main
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.LocalIntegrand
 set_option autoImplicit false
 set_option linter.unusedVariables false
 open NumberField Filter

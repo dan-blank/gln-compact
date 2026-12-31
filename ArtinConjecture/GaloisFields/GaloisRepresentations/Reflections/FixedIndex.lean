@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.Statements.ResidualImage.AbsoluteIrreducibility
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedIrreducibility.AbsolutelyIrreducible
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DistinctConjugates.ConjugateValues
 import ArtinConjecture.GaloisFields.GaloisRepresentations.Reflections.AdditiveCharacterPowers

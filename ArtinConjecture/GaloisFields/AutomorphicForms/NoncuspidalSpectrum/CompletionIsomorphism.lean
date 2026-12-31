@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SmallOperators.LatticeAndPointsDefs
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.SiegelSets
 import ArtinConjecture.GaloisFields.AutomorphicForms.SiegelEisenstein.DegeneratePrincipalSeries
 

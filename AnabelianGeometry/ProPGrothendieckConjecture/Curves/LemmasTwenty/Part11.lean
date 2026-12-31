@@ -5,6 +5,8 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part02.Part28
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part10
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part11
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part18
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part21
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part22
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part25
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part40
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section12.Part43

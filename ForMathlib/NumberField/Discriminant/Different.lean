@@ -1,4 +1,5 @@
 import ForMathlib.Field.FiniteExtension.TraceDual
+import ForMathlib.Valuation.Place.Conjugate
 import ForMathlib.Valuation.Interpolation
 import ForMathlib.NumberField.Discriminant.Basic
 import ForMathlib.NumberField.Place.ValuationRing

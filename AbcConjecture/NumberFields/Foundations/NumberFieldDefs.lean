@@ -1,9 +1,13 @@
 module
 public import AbcConjecture.NumberFields.Foundations.LiouvilleRule
 public import AbcConjecture.NumberFields.Foundations.Statement
+public import AbcConjecture.Foundations.WittJets.WittPolynomials.PolynomialClass
 public import AbcConjecture.Preliminaries.WittJets.AuxiliaryPolynomial
-public import AbcConjecture.Foundations.WittJets.WittPolynomials.AuxiliaryOrder.GenericPoints
+public import AbcConjecture.Preliminaries.WittJets.OrderEstimate
+import AbcConjecture.Foundations.WittJets.WittPolynomials.AuxiliaryOrder.GenericPoints
+public import AbcConjecture.Foundations.WittJets.WittPolynomials.Elimination
 public import AbcConjecture.Foundations.WittJets.PrimeClasses.Families
+public import AbcConjecture.Foundations.WittJets.WittPolynomials.AuxiliaryOrder.GenericPoints
 
 @[expose] public section
 

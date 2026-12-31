@@ -1,4 +1,5 @@
 import GaussianModel.FormsAsCovers.QuantitativeTransport.OrdinaryComplexes.SmallTwists
+import GaussianModel.FormsAsCovers.PresentedModules.Heart.UniformRange
 import GaussianModel.FormsAsCovers.PresentedModules.Heart.TwistClass
 
 set_option backward.isDefEq.respectTransparency false

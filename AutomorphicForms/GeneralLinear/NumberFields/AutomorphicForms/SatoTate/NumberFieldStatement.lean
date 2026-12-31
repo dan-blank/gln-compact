@@ -1,6 +1,7 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersStatement
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletedRiemannHypothesis.Statement
 
 namespace GeneralLinearForms.Link.ST

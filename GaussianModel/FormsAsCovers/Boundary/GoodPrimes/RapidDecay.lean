@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.Main
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.FiniteTubes
+import GaussianModel.FormsAsCovers.SheafTests.SumOverPatches
 import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.LatticeAtlas
 
 noncomputable section

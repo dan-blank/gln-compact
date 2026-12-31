@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.UniformThetaBounds
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.ArchimedeanRegularity
 set_option autoImplicit false
 open NumberField

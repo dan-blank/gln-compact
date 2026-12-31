@@ -1,6 +1,6 @@
+import ArtinConjecture.GaloisFields.TraceFormula.NonsplitLeftTranslation.ColumnCommutation
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.BlockUnipotent
 import ArtinConjecture.GaloisFields.TraceFormula.InertOrbitalIntegrals.PointwiseReduction
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitLeftTranslation.ColumnCommutation
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000

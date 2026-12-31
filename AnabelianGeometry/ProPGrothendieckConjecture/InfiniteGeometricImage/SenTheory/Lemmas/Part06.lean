@@ -1,5 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part04.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.InfiniteGeometricImage.SenTheory.Lemmas.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part04.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Section02.Part14
 
 noncomputable section

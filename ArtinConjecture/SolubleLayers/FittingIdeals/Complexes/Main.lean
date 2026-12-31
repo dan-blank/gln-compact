@@ -1,4 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.CohenMacaulayCoefficients
+import ArtinConjecture.SolubleLayers.FittingIdeals.CechComplexes.ThreeSystems
 import ArtinConjecture.SolubleLayers.FittingIdeals.Comparison.StageComparison
 import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems
 

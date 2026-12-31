@@ -1,6 +1,7 @@
+import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SphericalLineInert
+import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovPairing.Hermitian
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerModels.Uniqueness
-import ArtinConjecture.GaloisFields.Statements.UnramifiedComputations.SplitFunctionalHypotheses
 set_option autoImplicit false
 open MeasureTheory
 open scoped ComplexConjugate

@@ -1,3 +1,5 @@
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatFuncPlaces
 import Mathlib.NumberTheory.RatFunc.Ostrowski
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Places.AdicValuationDiscrete

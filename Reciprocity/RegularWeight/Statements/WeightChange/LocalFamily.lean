@@ -1,4 +1,6 @@
 import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
+import Reciprocity.RegularWeight.Families.AnalyticFunctions.LowerFactorWeight
+import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.IwahoriAction
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.BinomialSeries
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient

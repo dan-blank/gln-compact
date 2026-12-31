@@ -1,3 +1,4 @@
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitCompleteCurves.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroupLocalTheorem.Statement
 

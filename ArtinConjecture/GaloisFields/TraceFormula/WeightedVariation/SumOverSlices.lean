@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.Reduction
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.DyadicSum
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.SumInequality
 import ArtinConjecture.GaloisFields.TraceFormula.WeightedVariation.SingleSlice

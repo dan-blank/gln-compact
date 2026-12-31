@@ -1,4 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.MarkAtInfinityStatements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.Statement02
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.AbelianCoverDefs
 
 namespace AbsoluteGrothendieck.ThricePuncturedLine

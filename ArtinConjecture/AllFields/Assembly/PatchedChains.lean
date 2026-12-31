@@ -6,12 +6,12 @@ import ArtinConjecture.AllFields.GammaSpaces.Equivariant.Trace
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.Lefschetz.Main
 import ArtinConjecture.AllFields.Assembly.OrdinaryHomologyTameLevel
 import ArtinConjecture.AllFields.Assembly.Generic
-import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Main
 import ArtinConjecture.AllFields.GaloisPoints.FlagPaths.PointLift
+import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.Main
 import ArtinConjecture.AllFields.Assembly.UnitRank
 import ArtinConjecture.AllFields.Assembly.Support.CohenMacaulayPoint
-import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
 import ArtinConjecture.AllFields.Assembly.ConstantLimitField
+import ArtinConjecture.AllFieldsProofs.Statements.MainTheorem.Defs
 namespace ArtinAllFields.Top
 open ArtinSoluble
 section

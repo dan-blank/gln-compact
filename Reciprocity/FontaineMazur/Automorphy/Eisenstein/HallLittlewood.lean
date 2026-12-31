@@ -1,4 +1,6 @@
-import ForMathlib.NumberTheory.SphericalFunctions.Symmetrize
+import Mathlib.Combinatorics.Young.YoungDiagram
+import ForMathlib.Compatibility.MemLp
+import ForMathlib.NumberTheory.SphericalFunctions.HallLittlewood
 import ForMathlib.NumberTheory.SphericalFunctions.Satake
 import ForMathlib.Topology.SolomonTits.Defs
 import ForMathlib.NumberTheory.SphericalFunctions.Whittaker

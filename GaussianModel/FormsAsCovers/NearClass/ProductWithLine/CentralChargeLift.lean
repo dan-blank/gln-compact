@@ -1,5 +1,6 @@
 import GaussianModel.FormsAsCovers.NearClass.Archimedean.PolynomialLimit
 import GaussianModel.FormsAsCovers.NearClass.Thick.Sheaf
+import GaussianModel.FormsAsCovers.NearClass.Lift.TowerRegularity
 import GaussianModel.FormsAsCovers.NearClass.Lift.Uniform
 import GaussianModel.FormsAsCovers.SheafTests.DivisorAlgebra.Main
 

@@ -1,3 +1,5 @@
+import GaussianModel.Arakelov.Digits.Syzygy
+import GaussianModel.Arakelov.Digits.ArrowsToSubbundles
 import GaussianModel.Arakelov.MatrixModules.FreeModuleSections
 
 set_option backward.isDefEq.respectTransparency false

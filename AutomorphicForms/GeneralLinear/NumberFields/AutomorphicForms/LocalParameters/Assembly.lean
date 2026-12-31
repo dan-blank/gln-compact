@@ -1,10 +1,11 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LocalParameters.StepStatements
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.AllFieldsStatement
-import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
-import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Defs
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.Induction
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.Towers.LiftStatement
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RiemannHypothesis.GrandRiemannHypothesis
+import AutomorphicForms.GeneralLinear.Assembly.Theorems.AllNumberFields
 
 open RamanujanSelberg
 

@@ -1,5 +1,9 @@
 module
 public import AbcConjecture.Foundations.JetTheory.Lifts.InductionStages
+public import AbcConjecture.Foundations.JetTheory.Lifts.CutAtOnePrime
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.MeetProjection
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.CombinedBounds
 import AbcConjecture.Foundations.JetTheory.Lifts.Doubling.Depth
 public import AbcConjecture.NumberFields.Effective.Lifts.Scale
 public import AbcConjecture.NumberFields.Effective.Lifts.Doubling.Basic

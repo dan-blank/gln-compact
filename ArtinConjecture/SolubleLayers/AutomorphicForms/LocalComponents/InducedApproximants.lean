@@ -2,8 +2,8 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalComponents.PadicHecke
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalComponents.ArchimedeanParameter
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.InducedEulerFactor
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Induced
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.StatementOrdinary
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
 set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section

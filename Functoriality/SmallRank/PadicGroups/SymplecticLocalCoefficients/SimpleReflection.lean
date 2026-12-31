@@ -1,6 +1,7 @@
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.Statement
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.GammaMultiplicativity
 import ForMathlib.Compatibility.MemLp
+import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.Defs
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
 import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.WhittakerHeredity
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.CasselmanCriterion

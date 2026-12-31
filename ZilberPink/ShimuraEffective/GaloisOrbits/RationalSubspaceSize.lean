@@ -1,7 +1,9 @@
 import ZilberPink.ShimuraEffective.Statement
 import ZilberPink.Shimura.CanonicalModels.Statements
-import ZilberPink.SiegelEffective.UniformBounds.ConeIdealTree
+import ZilberPink.SiegelEffective.ScaleArithmetic
+import ZilberPink.SiegelEffective.OptimalSubvarieties.Defs
 import ZilberPink.UniversalFamily.Arithmetic.Part01
+import ZilberPink.SiegelEffective.UniformBounds.ConeIdealTree
 import ZilberPink.ShimuraEffective.SizeBounds.SizeCalculus
 import ZilberPink.Shimura.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces

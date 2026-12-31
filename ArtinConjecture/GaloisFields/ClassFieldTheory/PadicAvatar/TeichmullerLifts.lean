@@ -1,6 +1,6 @@
-import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.FiniteIdeleCharacters
 import ForMathlib.Compatibility.MemLp
+import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false

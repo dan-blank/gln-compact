@@ -1,2 +1,3 @@
+import GaussianModel.Foundations.Motives.FlagGeometry.Barycentres
 import GaussianModel.Foundations.Motives.FlagGeometry.StackLimits
 import GaussianModel.Foundations.Motives.FlagGeometry.ReducedStacks

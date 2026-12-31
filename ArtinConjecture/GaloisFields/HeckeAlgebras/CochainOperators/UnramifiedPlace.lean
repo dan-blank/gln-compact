@@ -1,8 +1,8 @@
 import ArtinConjecture.GaloisFields.Statements.GLnCohomology.TotallyComplex
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.GaloisFields.HomologicalAlgebra.ShapiroLemma.BarResolutions
 import ArtinConjecture.GaloisFields.Statements.CocycleOperator.TwoGroups
 import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.AnalyticData
+import ArtinConjecture.GaloisFields.HomologicalAlgebra.ShapiroLemma.BarResolutions
 import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.TeichmullerLifts
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators

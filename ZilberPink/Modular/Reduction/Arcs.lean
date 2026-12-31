@@ -1,7 +1,7 @@
 import Mathlib
 import ZilberPink.Modular.Reduction.Statement
-import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
 import ZilberPink.ModularCurves.GeneralField.Statements
+import ZilberPink.ModularCurves.JInvariant.ModularPolynomial
 import AbelianVarieties.IsogenyEstimate.IsogenyEstimate.LatticeOfCyclicSubgroup
 import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
 import AbelianVarieties.IsogenyEstimate.Velu.Part02

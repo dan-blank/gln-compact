@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.LemmasTwenty.Part03
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Statements.Part01
 
 noncomputable section

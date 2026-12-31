@@ -1,8 +1,8 @@
 import ArtinConjecture.GaloisFields.Families.LocalParameters.GammaFactors
 import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergPairing.PowerSums
 import ArtinConjecture.GaloisFields.AutomorphicForms.Towers.Defs
-import ArtinConjecture.GaloisFields.Statements.BaseChange.Steps
 import ArtinConjecture.GaloisFields.LFunctions.TwistedNonvanishing.Statements
+import ArtinConjecture.GaloisFields.Statements.BaseChange.Steps
 set_option autoImplicit false
 open NumberField
 noncomputable section

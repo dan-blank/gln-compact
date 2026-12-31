@@ -1,3 +1,5 @@
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
+import Functoriality.SmallRank.Statements.GaloisRepresentations.ConjugateSelfDual
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.Statements.AutomorphyLifting.Polarised
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations

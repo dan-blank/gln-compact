@@ -1,5 +1,5 @@
-import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.FundamentalDomain
 import ArtinConjecture.GaloisFields.LFunctions.SplitLocalConstants.ConjugatePlaces
+import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.FundamentalDomain
 
 open scoped Classical Topology
 open NumberField IsDedekindDomain LocalCorrespondence ArtinGalois.AutZ

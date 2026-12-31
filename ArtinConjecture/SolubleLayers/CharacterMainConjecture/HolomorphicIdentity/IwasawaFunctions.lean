@@ -1,4 +1,5 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.BoundedHolomorphicRing
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.Plucker
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.LinesChart
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.MixedTypes.SpreadingIdentities
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.MixedTypes.IntegralForms

@@ -1,6 +1,7 @@
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.Statement
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.HerbrandQuotients
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.IteratedInduction
+import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.LocalFactorsStrongLifting
 import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.ExponentBound
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.StrongMultiplicityOne
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules

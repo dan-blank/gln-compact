@@ -1,5 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.DoubleTest02
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.RoundTests.TwistedTestLinear
+import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.FirstTest.DoubleTest02
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

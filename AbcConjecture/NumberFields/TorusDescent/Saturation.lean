@@ -1,8 +1,10 @@
 module
 public import AbcConjecture.NumberFields.TorusDescent.TorusLattice
 public import Mathlib.RingTheory.Polynomial.RationalRoot
-public import AbcConjecture.NumberFields.Statement.Explicit
+public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.Defs
+public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.IntegralClosure
 public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.PolynomialSize
+public import AbcConjecture.NumberFields.Statement.Explicit
 
 @[expose] public section
 

@@ -1,10 +1,11 @@
 import AbcConjecture.NumberFields.LiouvilleRule.Defs
 import AbcConjecture.Foundations.WittJets.LiouvillePoints.ExactSystems
 import AbcConjecture.Foundations.WittJets.LengthDimension.Main
-import AbcConjecture.Foundations.WittJets.LengthDimension.BlockWords
+import AbcConjecture.Foundations.WittJets.LengthDimension.JointLaws
+import AbcConjecture.Foundations.WittJets.LevelOperators.WittAction
 import AbcConjecture.Foundations.WittJets.LengthDimension.BlockProducts.PolynomialFamilies
 import AbcConjecture.Foundations.WittJets.LengthDimension.BlockProducts.CellIdempotents
-import AbcConjecture.Foundations.WittJets.LevelOperators.WittAction
+import AbcConjecture.Foundations.WittJets.LengthDimension.BlockWords
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators

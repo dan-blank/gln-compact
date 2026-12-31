@@ -1,3 +1,4 @@
+import Functoriality.SmallRank.Statements.MaassForms.RealPlace
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.AdelicLift
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.GreenFormula
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ReducedHypotheses02
@@ -26,6 +27,7 @@ import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.Reduction
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.RapidDecay
 import Functoriality.SmallRank.Statements.MaassForms.ModerateGrowth
 import Functoriality.SmallRank.Statements.TensorProductLifting.Hypotheses
+import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Steinberg
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.CuspidalUnitaryRepresentation
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.CyclicCharacter
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.Teichmuller

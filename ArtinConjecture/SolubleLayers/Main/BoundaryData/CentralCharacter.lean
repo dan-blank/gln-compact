@@ -1,5 +1,7 @@
 import ArtinConjecture.SolubleLayers.Main.BoundaryData.InitialFormSlopes
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.CriticalPoint
 import ArtinConjecture.SolubleLayers.BoundaryPoints.LayersAndTori
+import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Statement
 import ArtinConjecture.SolubleLayers.Main.Defs
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 noncomputable section

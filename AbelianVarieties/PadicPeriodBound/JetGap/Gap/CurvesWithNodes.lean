@@ -1,8 +1,6 @@
-import AbelianVarieties.PadicPeriodBound.JetGap.IntegralCoordinates
-import Mathlib.Probability.CDF
-import Mathlib.Data.Nat.Choose.Vandermonde
 import AbelianVarieties.PadicPeriodBound.JetGap.TwoJetOrders
 import AbelianVarieties.PadicPeriodBound.JetGap.TateLine
+import AbelianVarieties.PadicPeriodBound.JetGap.IntegralCoordinates
 import AbcConjecture.Foundations.HarderNarasimhan.IntegerLabels
 import AbcConjecture.Foundations.Preliminaries.HarderNarasimhan.OperatorMatrices
 

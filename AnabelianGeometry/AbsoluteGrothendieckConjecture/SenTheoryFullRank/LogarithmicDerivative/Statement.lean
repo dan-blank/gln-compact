@@ -1,3 +1,4 @@
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.SenOperatorRankOne.Statements.HodgeTateGammaModules
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussPointSenTheory.Statements.Defs
 
 namespace AbsoluteGrothendieck.SenFunctionGaussPoints.ApproxLogDerivative

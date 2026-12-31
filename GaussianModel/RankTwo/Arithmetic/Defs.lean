@@ -1,3 +1,4 @@
+import GaussianModel.Foundations.Statement.FieldOfIntegers
 import GaussianModel.RankTwo.Arithmetic.PositionBoxes
 
 noncomputable section

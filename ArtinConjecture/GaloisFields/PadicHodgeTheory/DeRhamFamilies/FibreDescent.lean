@@ -1,3 +1,5 @@
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DualNumberPoints.Tangent
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.TrivialSubspace
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.AllPrimes
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.Hypotheses
 set_option autoImplicit false

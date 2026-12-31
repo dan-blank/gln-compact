@@ -9,6 +9,8 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Admissibility
+import Functoriality.Statements.AutomorphicForms.FiniteVectors.EquivariantMaps
+import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.IsobaricSums
 import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 section

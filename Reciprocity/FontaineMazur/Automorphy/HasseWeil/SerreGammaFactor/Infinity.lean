@@ -1,5 +1,6 @@
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.Defs
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.CompletedLFunction
+import Reciprocity.FontaineMazur.Local.Parameters.Conductor
 import Reciprocity.FontaineMazur.Local.Parameters.Archimedean.Main
 import Reciprocity.FontaineMazur.Local.Parameters.WeilDeligne.GaloisAwayFromEll
 import Reciprocity.FontaineMazur.Character.Main

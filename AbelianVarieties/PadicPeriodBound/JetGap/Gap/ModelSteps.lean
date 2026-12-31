@@ -1,8 +1,14 @@
 import AbelianVarieties.PadicPeriodBound.JetGap.TwoJetOrders
 import AbelianVarieties.PadicPeriodBound.JetGap.TateLine
+import AbcConjecture.Foundations.JetTheory.Jets
+import AbcConjecture.Foundations.JetTheory.Lifts.Variables
 import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers
-import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
+import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.MeetProjection
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.CombinedBounds
 import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
 import AbcConjecture.Foundations.JetTheory.BandCurves
 
 open Filter Topology Matrix Fintype NumberField

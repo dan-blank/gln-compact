@@ -3,9 +3,9 @@ import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.Frobe
 import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Density
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.FamilyCalculus
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
-import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
 import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 
 noncomputable section
 

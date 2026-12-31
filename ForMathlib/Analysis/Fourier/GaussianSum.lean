@@ -1,12 +1,13 @@
 import ForMathlib.Analysis.SumBounds
-import ForMathlib.Valuation.Place.Chevalley
-import ForMathlib.LinearAlgebra.BaseChange.MatrixSpan
-import ForMathlib.LinearAlgebra.Spectrum.Semisimple
-import ForMathlib.LinearAlgebra.Integral.IntegerMatrix
-import ForMathlib.LinearAlgebra.PositiveForm.Basic
+import ForMathlib.Elimination.Root.Basic
 import ForMathlib.Elimination.DegreeHeightBounds
+import ForMathlib.Valuation.Place.Chevalley
 import ForMathlib.Height.Combination
+import ForMathlib.LinearAlgebra.Integral.IntegerMatrix
 import ForMathlib.LinearAlgebra.SmallEntries.EntryBound
+import ForMathlib.LinearAlgebra.PositiveForm.Basic
+import ForMathlib.LinearAlgebra.Spectrum.Semisimple
+import ForMathlib.LinearAlgebra.BaseChange.MatrixSpan
 import ForMathlib.Derivation.Unramified
 import ForMathlib.LinearAlgebra.SmallEntries.Product
 later_mathlib

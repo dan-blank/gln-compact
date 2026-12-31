@@ -1,9 +1,10 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part01
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part19
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.OpenImageReduction.SchreierFormula
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImageFamilies.Main
-import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part07.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part13
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part01.Part01.Part19
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.CuspidalInertia.ConjugationOnKernel
 
 noncomputable section

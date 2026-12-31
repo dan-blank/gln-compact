@@ -1,4 +1,7 @@
 import GaussianModel.RankTwo.Planes.Main
+import GaussianModel.RankTwo.GenericSurface.Bases.Main
+import GaussianModel.RankTwo.GenericSurface.Degree.Main
+import GaussianModel.RankTwo.GenericSurface.FunctionField.Main
 import GaussianModel.RankTwo.Square.Main
 import GaussianModel.RankTwo.Points.Main
 import GaussianModel.RankTwo.Points.Consequences

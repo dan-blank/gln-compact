@@ -1,6 +1,7 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.Defs
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.MarkingStatement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TraceGluing.Defs
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Defs
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.MarkingStatement
 
 namespace AbsoluteGrothendieck.CurvePicardCorrespondences
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res

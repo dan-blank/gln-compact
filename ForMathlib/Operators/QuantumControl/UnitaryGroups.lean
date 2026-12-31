@@ -1,11 +1,8 @@
-import ForMathlib.Operators.QuantumControl.LieAlgebra.Defs
-import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-import Mathlib.LinearAlgebra.LinearPMap
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.RingTheory.Polynomial.Hermite.Basic
+import ForMathlib.Operators.QuantumControl.LieAlgebra.Defs
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import ForMathlib.Analysis.WeylIntegration.Coords
-import Mathlib.Data.Fintype.EquivFin
 
 open Set NormedSpace Matrix
 open Complex (I)

@@ -1,5 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parts.TransfersStatement
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.ArtinType.Statement
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CompactGroupLifts.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CompletedRiemannHypothesis.Statement
 import GaussianModel.FormsAsCovers.Correspondence.Main
 

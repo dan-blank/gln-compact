@@ -1,10 +1,15 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 import AnabelianGeometry.ReciprocityLaw.Prym.SeparationPart
 import AnabelianGeometry.ReciprocityLaw.Prym.SeparationTorus
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part08
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part10
+import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.SurfaceGroupCase.Jets.AdditiveOnSubgroup
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part19
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part13
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part12
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part02
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part04
+import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Part03.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Assembly.Descent
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part03.Lemmas.Part03

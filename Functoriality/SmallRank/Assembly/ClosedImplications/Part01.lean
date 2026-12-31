@@ -1,3 +1,4 @@
+import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Main
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.SixExponentials
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.WhittakerBounds
@@ -12,7 +13,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.SerreConjecture
 import Functoriality.SmallRank.Assembly.Ramanujan.Main
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
 import Functoriality.SmallRank.Curves.MoretBailly.CongruentUnits
-import Functoriality.SmallRank.Assembly.MainTheorems.ConditionalDeclarations
 section
 section
 open Filter NumberField

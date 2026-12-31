@@ -1,4 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalMeans.ContinuationRootBounds
+import ArtinConjecture.GaloisFields.Statements.ThetaSystems.LocalPolynomialMean
 import ArtinConjecture.GaloisFields.TraceFormula.LocalMeans.DatumInBall
 import ArtinConjecture.GaloisFields.NumberFields.Places.NormCount
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.CompactGroupPolynomials.HaarProbability

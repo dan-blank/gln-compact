@@ -1,3 +1,4 @@
+import ArtinConjecture.GaloisFields.Families.HidaControl.Nilpotence
 import ArtinConjecture.GaloisFields.Families.FibreComparison.OpenPreimages
 import ArtinConjecture.GaloisFields.Families.FibreComparison.TransportOfOperators
 import ArtinConjecture.GaloisFields.Families.CohomologyFiniteness.TensorCoefficients

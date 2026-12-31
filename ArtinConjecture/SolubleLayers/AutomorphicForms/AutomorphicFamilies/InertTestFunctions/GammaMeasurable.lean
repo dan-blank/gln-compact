@@ -1,3 +1,5 @@
+import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.SymmetricMeasurability
+import ArtinConjecture.GaloisFields.Statements.LocalMeans.LocalValues
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.RankinSelbergGamma
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.Measurability
 import ArtinConjecture.GaloisFields.LFunctions.UnramifiedGamma.DualWeilDeligne

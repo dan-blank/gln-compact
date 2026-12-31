@@ -1,4 +1,6 @@
+import Reciprocity.RegularWeight.Families.AnalyticFunctions.LowerFactorWeight
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.Integrality
+import Reciprocity.RegularWeight.Statements.WeightChange.EulerLengths
 import Mathlib.Data.Complex.Basic
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Algebra.CharZero.Infinite

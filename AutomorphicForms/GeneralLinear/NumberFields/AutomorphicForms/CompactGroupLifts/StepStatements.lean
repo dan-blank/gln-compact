@@ -1,4 +1,3 @@
-import AutomorphicForms.GeneralLinear.Assembly.Lifts.Automorphy
 import AutomorphicForms.GeneralLinear.Assembly.Theorems.RationalField
 import AutomorphicForms.GeneralLinear.Assembly.Towers.DirichletMeans
 import AutomorphicForms.GeneralLinear.Assembly.Towers.DegreeOnePlaces
@@ -10,7 +9,11 @@ import AutomorphicForms.GeneralLinear.Assembly.Towers.Averaging
 import AutomorphicForms.GeneralLinear.Assembly.Towers.FundamentalUnits
 import AutomorphicForms.GeneralLinear.Assembly.Towers.Family
 import AutomorphicForms.GeneralLinear.Assembly.Towers.PowerSums
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Uniqueness
 import AutomorphicForms.GeneralLinear.Assembly.Towers.GaloisConjugates
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Matching
+import AutomorphicForms.GeneralLinear.Assembly.Towers.WeakTransfers
+import AutomorphicForms.GeneralLinear.Assembly.Towers.Decomposition
 import AutomorphicForms.GeneralLinear.Assembly.Towers.Adjoint
 import AutomorphicForms.GeneralLinear.Assembly.Towers.AbelMeans
 import AutomorphicForms.GeneralLinear.Assembly.Towers.SplitPlaces
@@ -19,7 +22,7 @@ import AutomorphicForms.GeneralLinear.Assembly.Towers.RootProducts
 import AutomorphicForms.GeneralLinear.Assembly.Towers.Eigenforms
 import AutomorphicForms.GeneralLinear.Assembly.Towers.GaussianField
 import AutomorphicForms.GeneralLinear.Assembly.Towers.Conclusion
-import AutomorphicForms.GeneralLinear.Assembly.Towers.WeakTransfers
+import AutomorphicForms.GeneralLinear.Assembly.Lifts.Automorphy
 import GaussianModel.MaassForms.RamanujanSelbergSatoTate.CharacterRelation.Progression
 import GaussianModel.RankTwo.Automorphic.Covers.Defs
 

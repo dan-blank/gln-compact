@@ -1,3 +1,4 @@
+import ZilberPink.Shimura.Reduction
 import ZilberPink.Siegel.PointCounting.Statement
 import ZilberPink.Shimura.LieTheory.Statements
 import ZilberPink.Siegel.ModularFormStatements

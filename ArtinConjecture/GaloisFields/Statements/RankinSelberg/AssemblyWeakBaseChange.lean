@@ -1,7 +1,9 @@
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.Entireness
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.GammaFactor
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.DualConductor
+import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EntireDualForm
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.DistinctConstituents
 import ArtinConjecture.GaloisFields.Statements.RankinSelberg.GammaFactorLayers
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.EntireDualForm
-import ArtinConjecture.GaloisFields.Statements.RankinSelberg.DualConductor
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.InducedOftenGood

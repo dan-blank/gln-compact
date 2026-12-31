@@ -1,3 +1,5 @@
+import Functoriality.SmallRank.Statements.RamanujanSelbergGL2.Statement
+import Functoriality.SmallRank.Statements.ArtinConjecture.Statement
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.UltrametricIntegers
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Temperedness

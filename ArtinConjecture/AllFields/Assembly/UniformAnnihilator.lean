@@ -1,5 +1,8 @@
-import ArtinConjecture.AllFields.Assembly.StageAnnihilator.LocalUnits
+import ArtinConjecture.AllFields.Assembly.Induction.CoefficientModules
+import ArtinConjecture.AllFields.Assembly.Chart
+import ArtinConjecture.AllFields.IwahoriLevel.SchwartzFramedFlags
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.SchwartzChart
+import ArtinConjecture.AllFields.Assembly.StageAnnihilator.LocalUnits
 noncomputable section
 open CategoryTheory MonoidalCategory NumberField IsLocalRing
 open scoped Classical

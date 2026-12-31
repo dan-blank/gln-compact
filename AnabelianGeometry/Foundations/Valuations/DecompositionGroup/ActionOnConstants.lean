@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
+import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.WeilSchmidt
 import AnabelianGeometry.Foundations.Statements.MarkedCurves.UnitRootPart
@@ -55,6 +55,7 @@ import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.FrobeniusEx
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.Limit
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.ProfiniteFrobeniusExtension
 import AnabelianGeometry.Foundations.Families.UltraproductLimits.Isomorphism
+import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 import AnabelianGeometry.Foundations.FieldTheory.KummerMatching.ConstantSubfield
 

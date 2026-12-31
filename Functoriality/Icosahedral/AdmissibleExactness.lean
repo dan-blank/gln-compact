@@ -2,8 +2,8 @@ import Functoriality.Icosahedral.ProjectiveImageA5
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeTori.GlobalStatement
 import Functoriality.SmallRank.TraceFormula.GL2BaseChangeSpectral.Statement
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
-import Functoriality.SmallRank.Statements.Ramanujan.SatoTate
 import Functoriality.SmallRank.Statements.EllipticCurves.ComplexMultiplicationModularity
+import Functoriality.SmallRank.Statements.Ramanujan.SatoTate
 open NumberField Filter MeasureTheory
 open scoped Classical Pointwise
 set_option linter.unusedVariables false

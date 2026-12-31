@@ -15,6 +15,7 @@ import Functoriality.Statements.Adeles.ParabolicSubgroups.IwasawaDecomposition
 import Functoriality.Statements.Adeles.ParabolicSubgroups.PlaceRestriction
 import Functoriality.Statements.AutomorphicForms.InducedModules.Slices
 import Functoriality.Statements.AutomorphicForms.InducedModules.SmoothFiniteFunctions
+import Functoriality.Statements.RealGroups.StandardModules.ParabolicGenerators
 import Functoriality.Statements.PadicGroups.ParabolicInduction.SphericalLine
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.Hypotheses
 import Functoriality.Statements.AutomorphicForms.IsobaricSums.Admissibility

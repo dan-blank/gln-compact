@@ -1,5 +1,6 @@
-import Functoriality.SmallRank.PadicHodgeTheory.AinfModules.RamifiedTowerTraces
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.DeRhamFamilies.ImplicationsFamilyFibres
+import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.WittIdempotents
+import Functoriality.SmallRank.PadicHodgeTheory.AinfModules.RamifiedTowerTraces
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.FrobeniusDegreeKernel
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000

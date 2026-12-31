@@ -1,7 +1,7 @@
-import ArtinConjecture.GaloisFields.Adeles.Fubini.FiniteComponents
-import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 import ArtinConjecture.GaloisFields.Statements.Adeles.AntiInvariantHaarMeasure
 import ArtinConjecture.GaloisFields.Families.DatumTransport.LocalNormContinuity
+import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
+import ArtinConjecture.GaloisFields.Adeles.Fubini.FiniteComponents
 set_option autoImplicit false
 set_option linter.unusedVariables false
 set_option linter.unusedSectionVars false

@@ -1,8 +1,15 @@
 module
 
-public import AbcConjecture.Foundations.WittJets.LiouvillePoints.RelativeLengths.OnePrime
-public import AbcConjecture.Foundations.WittJets.LiouvillePoints.ChainSums.Chain
-public import AbcConjecture.Foundations.WittJets.LiouvillePoints.FiltrationInterval.OneIndex
+public import AbcConjecture.Foundations.WittJets.LiouvillePoints.FiltrationEmbedding
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.ChainSums.Chain
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.RelativeLengths.OnePrime
+public import AbcConjecture.Foundations.WittJets.LiouvillePoints.Locality
+public import AbcConjecture.Foundations.Heights.LimitSpace.CongruentVariables
+public import AbcConjecture.Foundations.Heights.Variables.MostPrimes
+public import AbcConjecture.Foundations.Heights.ShearDivision.Residues
+import AbcConjecture.Foundations.Statement.RingIdentity
+import AbcConjecture.Foundations.WittJets.LiouvillePoints.FiltrationInterval.OneIndex
+public import AbcConjecture.Foundations.Heights.Transfer.Reduction
 public import AbcConjecture.Foundations.WittJets.LiouvillePoints.Frame
 public import AbcConjecture.Foundations.WittJets.LiouvillePoints.ExactSystems
 public import AbcConjecture.Foundations.Heights.Transfer.FiberBounds
@@ -13,19 +20,25 @@ public import AbcConjecture.Foundations.Heights.LimitSpace.FlatCones
 public import AbcConjecture.Foundations.Heights.LimitSpace.Defs
 public import AbcConjecture.Foundations.Heights.Transfer.LimitCone02
 public import AbcConjecture.Foundations.Heights.Transfer.TilingLaws
-public import AbcConjecture.Foundations.Heights.Variables.MostPrimes
-public import AbcConjecture.Foundations.Heights.ShearDivision.Residues
-public import AbcConjecture.Foundations.Heights.PairSizes.BlockResidues
-public import AbcConjecture.Foundations.Heights.LimitSpace.CongruentVariables
+public import AbcConjecture.Foundations.JetTheory.Jets
+public import AbcConjecture.Foundations.JetTheory.Lifts.Variables
+import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers
+import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.MeetProjection
+import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.CombinedBounds
+import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
+import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
 public import AbcConjecture.Foundations.Statement.RingIdentity
 public import AbcConjecture.Foundations.JetTheory.RankTwo
 public import AbcConjecture.Foundations.JetTheory.TripodFiberFormula
 public import AbcConjecture.Foundations.JetTheory.Bands
-public import AbcConjecture.Foundations.JetTheory.Jets
+public import AbcConjecture.Foundations.JetTheory.AlgebraicClosureModels
+public import AbcConjecture.Foundations.WittJets.LiouvillePoints.RelativeLengths.OnePrime
+public import AbcConjecture.Foundations.WittJets.LiouvillePoints.FiltrationInterval.OneIndex
 public import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers
 public import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
 public import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
-public import AbcConjecture.Foundations.JetTheory.AlgebraicClosureModels
 
 @[expose] public section
 

@@ -1,4 +1,6 @@
 import GaussianModel.FormsAsCovers.ShtukaSquare.Density.Tower
+import GaussianModel.FormsAsCovers.ShtukaSquare.Towers.ThetaHodgeClass
+import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.Separation
 import GaussianModel.FormsAsCovers.ShtukaSquare.Towers.SquareTower
 import GaussianModel.FormsAsCovers.ShtukaSquare.ThickDiagonal.FiniteRank
 
