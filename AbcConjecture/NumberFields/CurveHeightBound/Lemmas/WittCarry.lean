@@ -7,43 +7,9 @@ open MvPolynomial
 section Carry
 variable (p : ℕ) [hp : Fact p.Prime]
 
-def wittAddCarry : MvPolynomial (Fin 2) ℤ :=
-  aeval (fun v : Fin 2 × ℕ => if v.2 = 0 then (X v.1 : MvPolynomial (Fin 2) ℤ) else 0) (WittVector.wittAdd p 1)
-
 theorem natCast_prime_ne_zero (σ : Type) : (p : MvPolynomial σ ℤ) ≠ 0 := by
   rw [← map_natCast (C : ℤ →+* MvPolynomial σ ℤ) p]
   exact (map_ne_zero_iff _ (C_injective σ ℤ)).mpr (by exact_mod_cast hp.out.ne_zero)
-
-theorem p_mul_wittAdd_one :
-    (p : MvPolynomial (Fin 2 × ℕ) ℤ) * WittVector.wittAdd p 1 =
-      (p : MvPolynomial (Fin 2 × ℕ) ℤ) * X (0, 1) + (p : MvPolynomial (Fin 2 × ℕ) ℤ) * X (1, 1) +
-        (X (0, 0) : MvPolynomial (Fin 2 × ℕ) ℤ) ^ p + (X (1, 0) : MvPolynomial (Fin 2 × ℕ) ℤ) ^ p -
-        ((X (0, 0) : MvPolynomial (Fin 2 × ℕ) ℤ) + X (1, 0)) ^ p := by
-  have h := wittStructureInt_prop p (X 0 + X 1 : MvPolynomial (Fin 2) ℤ) 1
-  simp only [wittPolynomial_one, map_add, map_mul, map_pow, bind₁_X_right, bind₁_C_right, rename_X,
-    rename_C, map_natCast] at h
-  have h0 : wittStructureInt p (X 0 + X 1 : MvPolynomial (Fin 2) ℤ) 0 = X (0, 0) + X (1, 0) :=
-    WittVector.wittAdd_zero (p := p)
-  change (p : MvPolynomial (Fin 2 × ℕ) ℤ) * wittStructureInt p (X 0 + X 1) 1 = _
-  rw [h0] at h
-  linear_combination h
-
-theorem p_mul_wittAddCarry :
-    (p : MvPolynomial (Fin 2) ℤ) * wittAddCarry p =
-      (X 0 : MvPolynomial (Fin 2) ℤ) ^ p + (X 1 : MvPolynomial (Fin 2) ℤ) ^ p -
-        ((X 0 : MvPolynomial (Fin 2) ℤ) + X 1) ^ p := by
-  have h := congrArg (aeval (fun v : Fin 2 × ℕ => if v.2 = 0 then (X v.1 : MvPolynomial (Fin 2) ℤ) else 0))
-    (p_mul_wittAdd_one p)
-  simpa [wittAddCarry] using h
-
-theorem wittAdd_one_eq :
-    WittVector.wittAdd p 1 = (X (0, 1) : MvPolynomial (Fin 2 × ℕ) ℤ) + X (1, 1) +
-      rename (fun i : Fin 2 => (i, (0 : ℕ))) (wittAddCarry p) := by
-  apply mul_left_cancel₀ (natCast_prime_ne_zero p _)
-  have h1 := congrArg (rename (fun i : Fin 2 => (i, (0 : ℕ)))) (p_mul_wittAddCarry p)
-  simp only [map_mul, map_natCast, map_add, map_sub, map_pow, rename_X] at h1
-  rw [p_mul_wittAdd_one]
-  linear_combination -h1
 
 theorem p_mul_wittMul_one :
     (p : MvPolynomial (Fin 2 × ℕ) ℤ) * WittVector.wittMul p 1 =
@@ -65,15 +31,6 @@ theorem wittMul_one_eq :
       (p : MvPolynomial (Fin 2 × ℕ) ℤ) * X (0, 1) * X (1, 1) :=
   mul_left_cancel₀ (natCast_prime_ne_zero p _) (p_mul_wittMul_one p)
 
-theorem coeff_one_add {R : Type} [CommRing R] (x y : WittVector p R) :
-    (x + y).coeff 1 = x.coeff 1 + y.coeff 1 +
-      eval₂Hom (Int.castRingHom R) ![x.coeff 0, y.coeff 0] (wittAddCarry p) := by
-  rw [WittVector.add_coeff, wittAdd_one_eq]
-  have hf : (Function.uncurry ![x.coeff, y.coeff] ∘ fun i : Fin 2 => (i, (0 : ℕ))) = ![x.coeff 0, y.coeff 0] := by
-    funext i; fin_cases i <;> rfl
-  simp only [WittVector.peval, map_add, aeval_X, aeval_rename, hf]
-  rfl
-
 theorem coeff_one_mul {R : Type} [CommRing R] [CharP R p] (x y : WittVector p R) :
     (x * y).coeff 1 = x.coeff 0 ^ p * y.coeff 1 + y.coeff 0 ^ p * x.coeff 1 := by
   rw [WittVector.mul_coeff, wittMul_one_eq]
@@ -81,100 +38,8 @@ theorem coeff_one_mul {R : Type} [CommRing R] [CharP R p] (x y : WittVector p R)
 
 end Carry
 
-section Chain
-
-theorem pderiv_eval₂Hom_two {σ R : Type} [CommRing R] (c : MvPolynomial (Fin 2) ℤ)
-    (v : Fin 2 → MvPolynomial σ R) (j : σ) :
-    pderiv j (eval₂Hom (Int.castRingHom _) v c) =
-      eval₂Hom (Int.castRingHom _) v (pderiv 0 c) * pderiv j (v 0) +
-        eval₂Hom (Int.castRingHom _) v (pderiv 1 c) * pderiv j (v 1) := by
-  induction c using MvPolynomial.induction_on
-  next n =>
-    have h : eval₂Hom (Int.castRingHom (MvPolynomial σ R)) v (C n) = C (n : R) := by
-      rw [coe_eval₂Hom, eval₂_C, eq_intCast, map_intCast]
-    rw [h, pderiv_C]
-    simp
-  next f g hf hg =>
-    simp only [map_add, hf, hg]
-    ring
-  next f i hf =>
-    simp only [map_mul, coe_eval₂Hom, eval₂_X, Derivation.leibniz, smul_eq_mul] at hf ⊢
-    rw [hf]
-    fin_cases i <;> simp [pderiv_X, Pi.single_apply] <;> ring
-
-theorem ringHom_eval₂Hom_two {A B : Type} [CommRing A] [CommRing B] (k : A →+* B)
-    (c : MvPolynomial (Fin 2) ℤ) (g h : A) :
-    k (eval₂Hom (Int.castRingHom A) ![g, h] c) = eval₂Hom (Int.castRingHom B) ![k g, k h] c := by
-  induction c using MvPolynomial.induction_on
-  next n => simp [coe_eval₂Hom, eval₂_C]
-  next f g hf hg => simp only [map_add, hf, hg]
-  next f i hf =>
-    simp only [map_mul, hf]
-    congr 1
-    fin_cases i <;> simp [coe_eval₂Hom, eval₂_X]
-
-theorem isWeightedHomogeneous_eval₂Hom_two {σ R : Type} [CommRing R] {w : σ → ℕ} {c : MvPolynomial (Fin 2) ℤ}
-    {n : ℕ} (hc : c.IsHomogeneous n) {g h : MvPolynomial σ R} {e : ℕ}
-    (hg : g.IsWeightedHomogeneous w e) (hh : h.IsWeightedHomogeneous w e) :
-    (eval₂Hom (Int.castRingHom _) ![g, h] c).IsWeightedHomogeneous w (n * e) := by
-  rw [c.as_sum, map_sum]
-  apply IsWeightedHomogeneous.sum
-  intro d hd
-  have hdeg : d 0 + d 1 = n := by
-    have := hc (mem_support_iff.mp hd)
-    simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using this
-  rw [coe_eval₂Hom, eval₂_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_two]
-  have hC : (Int.castRingHom (MvPolynomial σ R) (c.coeff d)).IsWeightedHomogeneous w 0 := by
-    rw [eq_intCast, ← map_intCast (C : R →+* MvPolynomial σ R)]
-    exact isWeightedHomogeneous_C w _
-  have key := hC.mul ((hg.pow (d 0)).mul (hh.pow (d 1)))
-  have hw : 0 + (d 0 • e + d 1 • e) = n * e := by
-    rw [← hdeg]
-    simp only [smul_eq_mul, zero_add]
-    ring
-  rw [hw] at key
-  exact key
-
-end Chain
-
-section CarryProperties
-variable (p : ℕ) [hp : Fact p.Prime]
-
-theorem wittAddCarry_isHomogeneous : (wittAddCarry p).IsHomogeneous p := by
-  have hR : ((X 0 : MvPolynomial (Fin 2) ℤ) ^ p + (X 1 : MvPolynomial (Fin 2) ℤ) ^ p -
-      ((X 0 : MvPolynomial (Fin 2) ℤ) + X 1) ^ p).IsHomogeneous p := by
-    have h1 := (isHomogeneous_X_pow (R := ℤ) (0 : Fin 2) p).add (isHomogeneous_X_pow (R := ℤ) (1 : Fin 2) p)
-    have h2 : (((X 0 : MvPolynomial (Fin 2) ℤ) + X 1) ^ p).IsHomogeneous p := by
-      simpa using ((isHomogeneous_X (R := ℤ) (0 : Fin 2)).add (isHomogeneous_X (R := ℤ) (1 : Fin 2))).pow p
-    rw [← mem_homogeneousSubmodule] at h1 h2 ⊢
-    exact Submodule.sub_mem _ h1 h2
-  intro d hd
-  apply hR
-  rw [← p_mul_wittAddCarry, ← map_natCast (C : ℤ →+* MvPolynomial (Fin 2) ℤ) p, coeff_C_mul]
-  exact mul_ne_zero (by exact_mod_cast hp.out.ne_zero) hd
-
-theorem pderiv_zero_wittAddCarry :
-    pderiv 0 (wittAddCarry p) = (X 0 : MvPolynomial (Fin 2) ℤ) ^ (p - 1) - ((X 0 : MvPolynomial (Fin 2) ℤ) + X 1) ^ (p - 1) := by
-  apply mul_left_cancel₀ (natCast_prime_ne_zero p _)
-  have h := congrArg (pderiv (0 : Fin 2)) (p_mul_wittAddCarry p)
-  simp [Derivation.leibniz_pow, pderiv_X, Pi.single_apply, nsmul_eq_mul] at h
-  linear_combination h
-
-theorem pderiv_one_wittAddCarry :
-    pderiv 1 (wittAddCarry p) = (X 1 : MvPolynomial (Fin 2) ℤ) ^ (p - 1) - ((X 0 : MvPolynomial (Fin 2) ℤ) + X 1) ^ (p - 1) := by
-  apply mul_left_cancel₀ (natCast_prime_ne_zero p _)
-  have h := congrArg (pderiv (1 : Fin 2)) (p_mul_wittAddCarry p)
-  simp [Derivation.leibniz_pow, pderiv_X, Pi.single_apply, nsmul_eq_mul] at h
-  linear_combination h
-
-end CarryProperties
-
 section Shape
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type} [Field K] [CharP K p] {a : ℕ}
-
-theorem levelZero_eval_intPolynomial_pair (c : MvPolynomial (Fin 2) ℤ) (g h : MvPolynomial (Fin 3) K) :
-    lv0 K (eval₂Hom (Int.castRingHom _) ![g, h] c) = eval₂Hom (Int.castRingHom _) ![lv0 K g, lv0 K h] c :=
-  ringHom_eval₂Hom_two (lv0 K).toRingHom c g h
 
 def WittShape (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (a e : ℕ)
     (f : MvPolynomial (Fin 3) (WittVector p K)) : Prop :=
@@ -194,25 +59,6 @@ theorem wittShape_C (c : WittVector p K) : WittShape p K a 0 (C c) := by
   · simp [lv0, hp.out.ne_zero]
   · intro j
     simp [hp.out.ne_zero]
-
-theorem WittShape.add {e : ℕ} {g h : MvPolynomial (Fin 3) (WittVector p K)} (hg : WittShape p K a e g)
-    (hh : WittShape p K a e h) : WittShape p K a e (g + h) := by
-  obtain ⟨hg0, C1, hC1, hg1, hg2, hg3⟩ := hg
-  obtain ⟨hh0, C2, hC2, hh1, hh2, hh3⟩ := hh
-  refine ⟨by rw [map_add]; exact hg0.add hh0,
-    C1 + C2 + eval₂Hom (Int.castRingHom _) ![MvPolynomial.map wittReduction g, MvPolynomial.map wittReduction h]
-      (wittAddCarry p), ?_, ?_, ?_, ?_⟩
-  · exact (hC1.add hC2).add (isWeightedHomogeneous_eval₂Hom_two (wittAddCarry_isHomogeneous p) hg0 hh0)
-  · rw [eval₂_add, WittVector.add_coeff_zero, hg1, hh1, map_add, map_add]
-  · rw [eval₂_add, coeff_one_add, hg1, hh1, hg2, hh2, map_add (MvPolynomial.map wittReduction), ← levelZero_eval_intPolynomial_pair]
-    simp only [map_add, add_pow_char, add_mul, Finset.sum_add_distrib]
-    ring
-  · intro j
-    rw [map_add (MvPolynomial.map wittReduction), map_add, map_add, hg3, hh3, pderiv_eval₂Hom_two,
-      pderiv_zero_wittAddCarry, pderiv_one_wittAddCarry]
-    simp only [map_sub, map_pow, map_add, coe_eval₂Hom, eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, add_pow_char]
-    ring
 
 theorem WittShape.mul {e₁ e₂ : ℕ} {g h : MvPolynomial (Fin 3) (WittVector p K)} (hg : WittShape p K a e₁ g)
     (hh : WittShape p K a e₂ h) : WittShape p K a (e₁ + e₂) (g * h) := by

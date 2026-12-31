@@ -27,25 +27,7 @@ theorem integral_comp_ceil {δ : ℝ} (hδ : 0 < δ) (f : ℤ → ℝ) (s : Fins
   rw [integral_indicator_const _ measurableSet_Ioc, Real.volume_real_Ioc_of_le (by nlinarith), smul_eq_mul]
   ring
 
-theorem iInf_finset_sup_comp {α β L C : Type*} [SemilatticeSup L] [OrderBot L] [CompleteLattice C] (Φ : L → C)
-    (f : β → L) {e : α → β} (he : Function.Surjective e) :
-    ⨅ s : Finset α, Φ (s.sup fun a => f (e a)) = ⨅ s : Finset β, Φ (s.sup f) := by
-  classical
-  obtain ⟨e', he'⟩ := he.hasRightInverse
-  refine le_antisymm (le_iInf fun s => iInf_le_of_le (s.image e') (le_of_eq ?_))
-    (le_iInf fun s => iInf_le_of_le (s.image e) (le_of_eq ?_))
-  · simp only [Finset.sup_image, Function.comp_def, he' _]
-  · simp only [Finset.sup_image, Function.comp_def]
-
 variable {L : Type} [RkLat L] {y z : Fil L} {δ R R' : ℝ}
-
-theorem Fil.box_step_comp {y' z' : Fil L} {φ ψ : ℝ → ℝ} (θ : ℝ ≃o ℝ) (hφ : Function.Surjective φ)
-    (hy : ∀ a, y'.step a = y.step (φ a)) (hz : ∀ b, z'.step b = z.step (ψ b))
-    (h : ∀ c a, ψ (c - a) = θ c - φ a) (c : ℝ) : (y' ⊞₂ z').step c = (y ⊞₂ z).step (θ c) := by
-  rw [Fil.box_step, Fil.box_step]
-  refine θ.surjective.iInf_congr θ fun c' => ?_
-  simp only [Set.mem_Iio, θ.lt_iff_lt, hy, hz, h]
-  exact iInf_congr fun _ => (hφ.iSup_comp fun a => y.step a ⊓ z.step (θ c' - a)).symm
 
 namespace Mesh
 
@@ -91,10 +73,6 @@ theorem box_step_ceil (hδ : 0 < δ) (hy : Mesh y δ R) (hz : Mesh z δ R') (c :
     exact iInf₂_le_of_le c' h₂ (by rw [this])
   · exact sub_le_sub_right (Int.ceil_mono (div_le_div_of_nonneg_right (le_of_lt hc') hδ.le)) j
 
-theorem zero : Mesh (0 : Fil L) 1 0 := by
-  refine ⟨fun a => ?_, by simp [Fil.zero_step], fun a ha => by simp [Fil.zero_step, ha]⟩
-  have : ((⌈a⌉ : ℤ) : ℝ) ≤ 0 ↔ a ≤ 0 := by rw [Int.cast_nonpos, Int.ceil_nonpos]
-  simp [Fil.zero_step, this]
 end Mesh
 
 theorem exists_comparator_bound {x : ℝ} (hx : 1 ≤ x) :

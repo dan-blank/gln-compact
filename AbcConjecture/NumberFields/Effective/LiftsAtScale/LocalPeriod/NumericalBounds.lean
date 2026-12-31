@@ -86,7 +86,6 @@ namespace Num
 variable {s : Sc} {n C₀ p : ℕ} (h : AbcNumberFields.LiftsT.Num s n C₀ p)
 include h
 theorem _root_.AbcNumberFields.LiftsT.Num.two_le_J : 2 ≤ s.J := by linarith [h.J_ge]
-theorem _root_.AbcNumberFields.LiftsT.Num.lam_pos : 0 < s.lam := by linarith [h.t_ge, h.lam_ge]
 theorem _root_.AbcNumberFields.LiftsT.Num.log_card_P [NeZero p] : Real.log (Fintype.card (ZMod (p ^ n))) ≤ s.J := by
   rw [ZMod.card]
   exact h.log_P.trans h.sq_le

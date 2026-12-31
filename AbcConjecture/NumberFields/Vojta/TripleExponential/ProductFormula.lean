@@ -32,31 +32,6 @@ def ImplicitAt {γ σ ν ζ φ : Type} (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (p : 
         ev (Kb p) _ (fun l => x (.inl l)) (bar p (fun _ : σ => n) _ h) =
           ∑ i, ev (Kb p) _ (fun l => x (.inl l)) (A i) * q i
 
-def ProductPower (q : ℕ → Prop) : Prop :=
-  ∀ (γ σ ν ζ φ : Type) [Fintype γ] [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] (𝒜 : Cover γ (σ ⊕ ν) ζ φ)
-    (I : Ideal (MvPolynomial γ ℤ)) (n k e d g Q : ℕ) (δ C r : ℝ), q 𝒜.W.natDegree → 0 < n → n + card σ + d ≤ a →
-    𝒜.Etale I → (∀ (p : ℕ) [Fact p.Prime], k < p → ∀ c, Satisfies I c → ImplicitAt 𝒜 p n k e c) →
-    k + e + card γ + card ν + card ζ + card φ ≤ g → CoverSize g 𝒜 → 1 ≤ g * δ → C ≤ g → 1 ≤ (Q + 1) * r →
-      ∃ ρ : ℝ, 1 ≤ (Q + 2) ^ G g * ρ ∧ ConclusionAt 𝒜 I d e δ C r ρ
-
-def CalcOPower : Prop := ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s y k : ℕ),
-  d + card ι + card κ + n + s ≤ y → y ≤ k → 0 < n → NumberFieldCalculus d ι κ n s k ((k + 2) ^ G y) ((k + 2) ^ G y)
-
-def WidePower : Prop := ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), 0 < n → 0 < k →
-  ∃ ρ : ℝ, 1 ≤ (k + 2) ^ G (d + card ι + card κ + n + s) * ρ ∧
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-  ∀ (J : ℝ) (z : ι → 𝓞 F) (r : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (g : ℕ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : ℤ),
-    lD F ≤ ρ * J → (∀ l, lh (z l) ≤ τ l * J ∧ τ l ≤ k) →
-    (∀ i, (r i).totalDegree ≤ k ∧ (∀ a, lh ((r i).coeff a) ≤ ρ * J) ∧ eval z (r i) = 0) →
-    (∀ j < s, g j ≤ k ∧ 0 ≤ γ j ∧ γ j + 1 / k ≤ g j * (lp (Algebra.norm ℤ (z (u j))) / J)) → M ≠ 0 → lp M ≤ k * J →
-    ∃ (p : ℕ) (_ : Fact p.Prime) (σ : Fin d → (𝓞 F →+* WittVector p (JetTheory.Kb p))), ¬ (p : ℤ) ∣ M ∧ k < p ∧
-      (∀ x, ∏ i, σ i x = ((Algebra.norm ℤ x : ℤ) : WittVector p (JetTheory.Kb p))) ∧
-      ∀ Q ∈ null (ι := ι × Fin d) (κ := κ × Fin d) (φ := Unit) p (JetTheory.Kb p) n k
-        (fun q => eval₂ ((WittVector.map C).comp (σ q.2))
-          (fun l => uni p (fun _ : ι × Fin d => n) (JetTheory.Kb p) (l, q.2)) (r q.1))
-        (fun q => τ q.1) γ (fun j _ => (∏ i, bar p _ _ (X (u j, i))) ^ g j) s,
-        ev (JetTheory.Kb p) (fun _ : ι × Fin d => n) (fun q => σ q.2 (z q.1)) Q = 0
-
 def StagesPower : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fintype β] [Fintype σ]
   (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ) (e : σ → α) (u : α) (n k d b a' κ E g Q : ℕ)
   (r : ℝ), card σ + d ≤ a → 0 < n → n + k + d + b + a' + κ + E + card γ + card α + card β + card σ ≤ g → Bounded g den →
@@ -123,32 +98,11 @@ end Covers
 
 def Leaf (P : (ℕ → ℕ) → Prop) : Prop := ∀ a G G', Step a G G' → P G'
 
-structure PolynomialLeaves : Prop where
-  height : Leaf QuotHeight
-  special : Leaf SpecializeBoundWith
-  residue : Leaf SmallResidueWith
-  short : Leaf ShortMultiplesOWith
-  algebra : Leaf StagesAlgebraWith
-  killable : Leaf FamilyRetractionWith
-  merge : Leaf MergeWith
-  system : Leaf SystemExistsWith
-  weights : Leaf WeightSumWith
-  base : Leaf BaseExistsWith
-  deform : Leaf DeformationWith
-  input : Leaf InputImplicit
-
-def WidePowerOf : Prop := ∀ a G G', Step a G G' → CalcOPower G → WidePower G'
-def StagesPowerOf : Prop := ∀ a G G', Step a G G' → (∀ b Q, G (b + Q) ≤ (Q + 2) ^ G b) → WidePower G →
-  StagesAlgebraWith G → ShortMultiplesOWith G → SpecializeBoundWith G → StagesPower a G'
 def MasterPowerOf : Prop := ∀ a G G', Step a G G' → FamilyRetractionWith G → SpecializeBoundWith G → StagesPower a G →
   MasterPower a G'
-def RationalPowerOf : Prop := ∀ a G G', Step a G G' → MasterPower a G → MergeWith G → SystemExistsWith G →
-  InputImplicit G → SpecializeBoundWith G → QuotHeight G → ProductPower a G' (· = 1)
 def RootJetsPowerOf : Prop := ∀ a G G', Step a G G' → RootJetsPower a G'
 def TraceImplicitOf : Prop := ∀ a G G', Step a G G' → RootJetsPower a G → TraceImplicit a G'
 def ImplicitDescendsOf : Prop := ∀ a G G', Step a G G' → TraceImplicit a G → ImplicitDescends a G'
-def CoverPowerOf : Prop := ConclusionAtLifts → ∀ a G G', Step a G G' → WeightSumWith G → BaseExistsWith G →
-  ImplicitDescends a G → ProductPower a G (· = 1) → ProductPower a G' fun _ => True
 def PolyDominatingIterateGrowth : Prop := ∀ a i b Q, (fair a)^[i + 1] (b + Q) ≤ (Q + 2) ^ (fair a)^[i + 1] b
 
 end AbcNumberFields.V.Four

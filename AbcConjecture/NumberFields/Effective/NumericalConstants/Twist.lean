@@ -1,7 +1,6 @@
 module
 
 public import AbcConjecture.Foundations.Places.FiltrationHeights
-public import AbcConjecture.Foundations.Places.TwistBound
 public import AbcConjecture.Foundations.Places.TwistBound.GridBound
 public import AbcConjecture.NumberFields.Effective.NumericalConstants.ReductionLaws
 

@@ -34,8 +34,6 @@ open MonObj in
 instance (A : AbelianVariety F) {R : Type} [CommRing R] (i : F →+* R) : AddCommGroup (A.points i) :=
   inferInstanceAs (AddCommGroup (Additive (specOver i ⟶ A.toOver)))
 
-def dim (A : AbelianVariety F) : ℕ := ((topologicalKrullDim A.toOver.left).unbotD 0).toNat
-
 instance (A : AbelianVariety F) : IsIntegral A.toOver.left :=
   GeometricallyIntegral.isIntegral_of_subsingleton A.toOver.hom
 

@@ -46,7 +46,6 @@ public import AbcConjecture.NumberFields.ThetaHeights.SmoothThetaFamily.SiegelAc
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Statements.Main
 public import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Transformation.ThetaFunctionTransformation
 public import AbcConjecture.NumberFields.ThetaHeights.SiegelRelations.Statements.Main
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaBicone.CongruenceSubgroup.LevelTwoElementaryMatrices
 public import AbcConjecture.NumberFields.ThetaHeights.SmoothThetaFamily.NowhereZeroQuasiPeriodic
 public import AbcConjecture.NumberFields.ThetaHeights.SmoothThetaFamily.ThetaFunctionDifferentiable
 public import AbcConjecture.NumberFields.ThetaHeights.SmoothThetaFamily.SiegelFixedFiniteOrder

@@ -11,9 +11,6 @@ namespace AbcNumberFields.V.EffectiveHeightInequalities
 open AbcVojtaHyperbolicity NumberField Height MvPolynomial Module
 open AbcNumberFields.SharpDiscriminant.Core (Model)
 
-def CalcOWith (G : ℕ → ℕ) : Prop := ∀ (d : ℕ) (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ), Fintype.card ι ≤ k →
-  Fintype.card κ ≤ k → d ≤ k → 0 < n → n ≤ k → s ≤ k → NumberFieldCalculus d ι κ n s k (G k) (G k)
-
 def ModelBounded (g : ℕ) {γ Φ B : Type} [Fintype γ] [Fintype Φ] [Fintype B] {s : ℕ} (𝓜 : Model γ s Φ B) : Prop :=
   s + Fintype.card γ + Fintype.card Φ + Fintype.card B ≤ g ∧ Bounded g 𝓜.dl ∧ BoundedPoly g 𝓜.W ∧
     (∀ f, BoundedPoly g (𝓜.el f)) ∧ ∀ β, Bounded g (𝓜.P β)
@@ -53,12 +50,5 @@ def TangentQuot (G : ℕ → ℕ) : Prop :=
     (∀ i, Bounded g (ρ i)) → Tangent ρ x v → (∀ v', Tangent ρ x v' → v' = v) ∧ (∀ s l, QuotOfSize (G g) x (v s l)) ∧
       ∀ I, QuotOfSize (G g) x (tangentJac x v I)
 
-def atSum (G : ℕ → ℕ) (g d : ℕ) : ℕ := G (g + d)
-
-def baseBound (B integralCoordDegreeBound : ℕ → ℕ) (k : ℕ) : ℕ :=
-  (k + 2) ^ (k + 2) + ∑ j ∈ Finset.range (k + 1), (B (integralCoordDegreeBound j) + 1) * (integralCoordDegreeBound j + 1)
-
-def BaseOf : Prop := ∀ B integralCoordDegreeBound : ℕ → ℕ, CalcWith B → CalcOOf integralCoordDegreeBound →
-  Good (baseBound B integralCoordDegreeBound) ∧ CalcOWith (baseBound B integralCoordDegreeBound)
 def TangentQuotOf : Prop := ∀ G G', Lift G G' → TangentQuot G'
 end AbcNumberFields.V.EffectiveHeightInequalities

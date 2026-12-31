@@ -1,5 +1,9 @@
 import AbcConjecture.NumberFields.Statement.Explicit
-import AbcConjecture.NumberFields.Plan.Final
+import AbcConjecture.NumberFields.Plan.Part01
+import AbcConjecture.NumberFields.IntegralCoordinates.Defs
+import AbcConjecture.NumberFields.FieldSide.Statements
+import AbcConjecture.NumberFields.Effective.Correspondence.Constants
+import AbcConjecture.NumberFields.Effective.Certificate.Defs
 
 namespace AbcNumberFields.E
 open UniformInequality AbcVojtaHyperbolicity
@@ -48,8 +52,6 @@ theorem Below.add (ha : Below h y c a) (hb : Below h y c' b) : Below h y (max c 
     ((Nat.add_le_add (ha.mono (le_max_left c c')) (hb.mono (le_max_right c c'))).trans ?_)
   rw [sq, ← two_mul]
   exact Nat.mul_le_mul_right _ (Nat.le_self_pow (Nat.two_pow_pos _).ne' 2)
-theorem Below.exp (ha : Below h y c a) : Below (h + 1) y c (2 ^ a) := Nat.pow_le_pow_right two_pos ha
-theorem Below.up (ha : Below h y c a) : Below (h + 1) y c a := ha.exp.of_le Nat.lt_two_pow_self.le
 theorem Below.rebase (ha : Below h y c a) : Below h (y + c) 0 a := ha
 variable (hy : 20 ≤ y) {k : ℕ} (hk : Below h y 0 k)
 include hy hk

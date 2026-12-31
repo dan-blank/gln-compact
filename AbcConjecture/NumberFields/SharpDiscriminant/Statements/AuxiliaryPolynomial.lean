@@ -36,27 +36,6 @@ structure Edge {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} (Φ : Deg K R s
   hu' : u' * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some i₀) P) = 1
 def Edge.M {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} {Φ : Deg K R s H} {g : ℕ} {y : R} {ξ : Fin s → R} (E : Edge p K Φ g y ξ) : R := -(E.u * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv (some E.i₀) E.P))
 def Edge.M' {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} {Φ : Deg K R s H} {g : ℕ} {y : R} {ξ : Fin s → R} (E : Edge p K Φ g y ξ) : R := -(E.u' * ev0 p K (fun o : Option (Fin s) => o.elim y ξ) (pderiv none E.P))
-structure Tree {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} (Φ : Deg K R s H) (g : ℕ) (B : Type) where
-  ξ : B → Fin s → R
-  ξ' : B → Fin s → R
-  inv : ∀ β i, ξ β i * ξ' β i = 1 ∧ ξ β i ∈ Φ.F 1 ∧ ξ' β i ∈ Φ.F 1
-  root : B
-  par : B → B
-  rk : B → ℕ
-  rk_le : ∀ β, rk β ≤ s
-  rk_root : rk root = 0
-  pos : B → Fin s
-  E : ∀ β, β ≠ root → Edge p K Φ g (ξ (par β) (pos β)) (ξ β)
-  step : ∀ β h, rk (par β) < rk β ∧ (E β h).i₀ = pos β ∧ ∀ i ≠ pos β, ξ (par β) i = ξ β i
-  jac : B → R
-  jac_root : jac root = 1
-  jac_step : ∀ β h, jac β = jac (par β) * (E β h).M
-structure Tree.Pt {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} {Φ : Deg K R s H} {g : ℕ} {B : Type} (𝒯 : Tree p K Φ g B) (m : ℕ) (A : Type) [CommRing A] [Algebra K A] where
-  f : R →ₐ[K] A
-  x : B → Fin s → WittVector p A
-  lev : ∀ β i, (x β i).coeff 0 = f (𝒯.ξ β i)
-  same : ∀ β ≠ 𝒯.root, ∀ i ≠ 𝒯.pos β, ∀ j ≤ m, (x (𝒯.par β) i).coeff j = (x β i).coeff j
-  rel : ∀ β h, ∀ j ≤ m, (evW p K (fun o : Option (Fin s) => o.elim (x (𝒯.par β) (𝒯.pos β)) (x β)) (𝒯.E β h).P).coeff j = 0
 def chartZ (R : Type) [CommRing R] {s : ℕ} (m : ℕ) (e : Fin s → ℤ) (i₀ : Fin s) : JetPolynomial₂ R s m →ₐ[R] JetPolynomial₂ R s m :=
   aeval fun v => ((vec p (A := JetPolynomial₂ R s m) 1 (fun j => X (i₀, j)) ^ (e v.1 % (p : ℤ) ^ m).toNat *
     (if v.1 = i₀ then 1 else vec p (A := JetPolynomial₂ R s m) 1 fun j => X (v.1, j)) : WittVector p (JetPolynomial₂ R s m))).coeff (v.2 + 1)

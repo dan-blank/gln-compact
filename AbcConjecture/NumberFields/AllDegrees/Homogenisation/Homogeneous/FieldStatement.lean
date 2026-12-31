@@ -24,18 +24,6 @@ def HomogenisedHypotheses : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι
     0 ≤ gam' k γ j ∧ gam' k γ j + 1 / (kH k : ℝ) ≤ g j * (logNorm (z (u j)) / (scH k * J)) ∧ γ j ≤ (k : ℝ) ^ 2 / 4) ∧
   mulProdPlaceValues s z u M ≠ 0 ∧ logNorm (mulProdPlaceValues s z u M) ≤ kH k * (scH k * J)
 
-def HomogenisedPointBounds : Prop := ThresholdLaws → ∀ (F : Type) [Field F] [NumberField F] (ι : Type) [Fintype ι] (n s k : ℕ),
-  Fintype.card ι ≤ k → 0 < n → n ≤ k → s ≤ k →
-  ∀ (Q' : ℕ) (J : ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) (τ : ι → ℝ) (q : ℕ) (c : ℕ → 𝓞 F),
-    threshold ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) F ≤ J → (∀ l, lh (z l) ≤ τ l * J ∧ τ l ≤ 1 / 4) →
-    (∀ j < s, z (u j) ≠ 0 ∧ ∀ φ : F →+* ℂ, house (z (u j) : F) ≤ 3 * ‖φ (z (u j))‖) →
-    q.Prime → (q : ℝ) ≤ 2 * (scH k * J) ^ 10 →
-    (∀ j < s, ∀ w : InfinitePlace F,
-      w (((q : 𝓞 F) ^ (iQ n k q J + expo q (z (u j)) + 1) - c j * z (u j) : 𝓞 F) : F) ≤ radius F * w (z (u j) : F)) →
-  (∀ l : Tw' ι Unit s, homogenisedDenominatorExp n k q J τ z u l * Real.log q ≤ homogenisedWeights n k τ u l * (scH k * J) ∧
-    Q' * (lh (homogenisedNumerators n k q J z u c l) - homogenisedDenominatorExp n k q J τ z u l * Real.log q) ≤ scH k * J) ∧
-  (kH k : ℝ) * (Q' + 1) * Real.log q ≤ scH k * J
-
 def HomogenisedRelationsVanish₂ : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
   ∀ (Qc Q' : ℕ) (J : ℝ) (z : ι → 𝓞 F) (ρ : κ → MvPolynomial ι (𝓞 F)) (u : ℕ → ι) (τ : ι → ℝ) (q : ℕ)

@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.Laws.CurveStatement
-import AbcConjecture.Foundations.Places.FiberBounds.Contact
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section

@@ -2,7 +2,6 @@ import AbcConjecture.NumberFields.Vojta.PlaceClasses.Main
 import AbcConjecture.NumberFields.Vojta.PolynomialModel.Statement
 import AbcConjecture.NumberFields.Vojta.Cover.Statement
 import AbcConjecture.NumberFields.Vojta.SmallRelationDescent.Statement
-import AbcConjecture.NumberFields.Superelliptic.Statement
 
 noncomputable section
 namespace AbcNumberFields.Free

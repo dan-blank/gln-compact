@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.Foundations.JetTheory.Lifts.Induction.BaseCase
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity
 import AbcConjecture.Foundations.Places.Words
 public import AbcConjecture.NumberFields.Effective.Lifts.Scale
 public import AbcConjecture.NumberFields.Effective.Lifts.Chain.Basic
@@ -11,7 +10,6 @@ public import AbcConjecture.NumberFields.Effective.Lifts.CutAtPrime
 public import AbcConjecture.NumberFields.Effective.Lifts.LocalPeriod
 public import AbcConjecture.NumberFields.Effective.Lifts.Operations
 public import AbcConjecture.NumberFields.Effective.Lifts.Statement
-public import AbcConjecture.Foundations.JetTheory.Lifts.Induction.ClippedMean
 
 @[expose] public section
 open Filter Topology MeasureTheory

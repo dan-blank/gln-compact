@@ -19,7 +19,4 @@ def modularSub (g M : ℕ) : Subalgebra ℚ (BaseField g) :=
 def modularField (g M : ℕ) : Subfield (BaseField g) :=
   Subfield.closure (modularSub g M : Set (BaseField g))
 
-def chiCombinationForm (M : ℕ) (n : (Characteristic g 2 → Characteristic g M) → ℤ) : BaseRing g :=
-  ∑ σ, (n σ : BaseRing g) * (transversalElement M σ).1
-
 end AbcNumberFields.ThetaHeights

@@ -61,10 +61,6 @@ def DescentStep : Prop := ∀ (d a c : ℕ) (G : Fin d → ℕ), ∃ k : ℕ, �
   ∀ j : Fin d, F (j + 1) ∈ weightedDegreeLE p _ K 1 k ∧
     F (j + 1) ∈ (Submodule.span K {(∏ i, w i) ^ G j} ⊔ I ⊔ Submodule.span K {F j}) * weightedDegreeLE p _ K 1 k
 
-def Prescribed : Prop := ∀ (F : Type) [Field F] [NumberField F] (I : Ideal (𝓞 F)), I ≠ ⊥ →
-  ∀ t : InfinitePlace F → ℝ, Real.log (Ideal.absNorm I) ≤ ∑ w : InfinitePlace F, w.mult * t w →
-    ∃ u ∈ I, u ≠ 0 ∧ ∀ w : InfinitePlace F, |Real.log (w (u : F)) - t w| ≤ 2 * finrank ℚ F * lD F
-
 def CommonDenominator : Prop := ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] (x : ι → F),
   ∃ (N : ℕ) (y : ι → 𝓞 F), 0 < N ∧ Real.log N ≤ finrank ℚ F * ∑ i, ht (x i) ∧
     ∀ i, (y i : F) = N * x i ∧ lh (y i) ≤ 2 * finrank ℚ F * ∑ i, ht (x i)

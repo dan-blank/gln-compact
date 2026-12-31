@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.Foundations.JetTheory.Lifts.Doubling.Fiber
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Scale
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.LocalPeriod
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Doubling.Fiber

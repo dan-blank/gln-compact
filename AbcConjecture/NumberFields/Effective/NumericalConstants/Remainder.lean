@@ -1,13 +1,10 @@
 module
 
 public import AbcConjecture.Foundations.Places.FiberBounds.SectionHeight
-public import AbcConjecture.Foundations.Places.FiberBounds.NodeFibers
 public import AbcConjecture.Foundations.Places.FiberBounds.NodeFibers.Sum
-public import AbcConjecture.Foundations.Places.FiberBounds.Contact
 public import AbcConjecture.Foundations.Places.FiberBounds.Contact.Fiber
 public import AbcConjecture.Foundations.Places.FiberBounds.Contact.TorsionSum
 public import AbcConjecture.Foundations.Places.FiberBounds.PointEvaluation
-public import AbcConjecture.Foundations.Places.FiberBounds.AbcPointBound
 public import AbcConjecture.Foundations.Places.FiberBounds.AbcPointBound.LowerBound
 public import AbcConjecture.Foundations.Places.VolumeMonotonicity
 public import AbcConjecture.Foundations.Places.VolumeMonotonicity.Tower

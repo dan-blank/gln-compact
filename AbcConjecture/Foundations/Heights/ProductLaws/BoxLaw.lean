@@ -64,9 +64,6 @@ theorem pi_unit_map (ν : Measure α) [IsProbabilityMeasure ν] :
     (Measure.pi fun _ : Unit => ν).map (fun x => x ()) = ν :=
   (measurePreserving_eval (fun _ : Unit => ν) ()).map_eq
 
-theorem map_const_unit (ν : Measure α) [IsProbabilityMeasure ν] :
-    ν.map (fun x (_ : Unit) => x) = Measure.pi fun _ : Unit => ν :=
-  (measurePreserving_funUnique ν Unit).symm.map_eq
 end Pi
 
 section Box

@@ -11,14 +11,6 @@ open AbcNumberFields.V.EffSharp.Adjunction (subst RelativeLift)
 
 namespace SheetAtPointGeneric
 
-theorem evalAt_algebraMap {γ ι S : Type} [CommRing S] [Algebra ℚ S] (c : γ → ℚ) (t : ι → S)
-    (f : MvPolynomial (γ ⊕ ι) ℤ) : evalAt (algebraMap ℚ S ∘ c) t f = aeval t (subst c f) := by
-  induction f using MvPolynomial.induction_on with
-  | C a => simp [evalAt, subst]
-  | add p q hp hq => simp only [subst, map_add] at *; rw [hp, hq]
-  | mul_X p k hp =>
-    rcases k with k | k <;> simp [evalAt, subst] at hp ⊢ <;> rw [hp]
-
 theorem totalDegree_subst_le {γ ι F : Type} [CommRing F] (c : γ → F) (q : MvPolynomial (γ ⊕ ι) ℤ) :
     (subst c q).totalDegree ≤ q.totalDegree := by
   have hf : ∀ i, (Sum.elim (fun k => C (c k)) X i : MvPolynomial ι F).totalDegree ≤ 1 := by

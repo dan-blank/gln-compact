@@ -32,13 +32,8 @@ def stepFactor (κ δ : ℕ) (i : Fin d) : MvPolynomial (FieldLetter r × Fin d)
 def stageForm (h : MvPolynomial (Fin 2) K) (κ δ j : ℕ) : MvPolynomial (FieldLetter r × Fin d) K :=
   (∏ i ∈ Finset.univ.filter (fun i : Fin d => j ≤ (i : ℕ)), binFormAt K d r h i) *
     ∏ i ∈ Finset.univ.filter (fun i : Fin d => (i : ℕ) < j), stepFactor K d r κ δ i
-def relAt (j : Fin 7) (i : Fin d) : MvPolynomial (FieldLetter r × Fin d) K :=
-  rename (fun y => (y, i)) (map (Int.castRingHom K) (rel r j))
 end
 
 def flatExp (r s l m : ℕ) : ℕ := TT m * ((r - 1) * l - s * r)
 def koszulDeg (r s l m : ℕ) : ℕ := 3 * (6 * r ^ 4) * (2 * TT m * (l + s))
-def monoExpC (d κ δ : ℕ) (i : Fin d) : ℕ := δ + ∑ i' ∈ Finset.univ.erase i, stepExp d κ i'
-def monoExpM (d κ : ℕ) (i : Fin d) : ℕ := stepExp d κ i
-
 end AbcNumberFields.A

@@ -33,11 +33,6 @@ def chart (b : Fin (P.M + 1)) : Subalgebra ℚ P.K := Algebra.adjoin ℚ (Set.ra
 
 noncomputable def logJacobian (u : Fin P.n → P.K) : P.K := (Matrix.of fun i j => P.der j (u i) / u i).det
 
-noncomputable def truncCount {F : Type} [Field F] [NumberField F] (y : Fin (P.M + 1) → F) : ℝ :=
-  (∑ᶠ (v : HeightOneSpectrum (𝓞 F))
-    (_ : ∀ j, ∃ b, v.valuation F (aeval y (P.g j)) < v.valuation F (y b) ^ P.deg j),
-      log (Ideal.absNorm v.asIdeal)) / finrank ℚ F
-
 end Pair
 
 end AbcVojtaHyperbolicity

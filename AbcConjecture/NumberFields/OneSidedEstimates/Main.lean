@@ -1,9 +1,5 @@
-import AbcConjecture.NumberFields.OneSidedEstimates.Calculus
+import AbcConjecture.NumberFields.SharpBound.Main
 import AbcConjecture.NumberFields.Effective.LinearLifts.Statement
-
-namespace AbcNumberFields.OneSided
-def linearBound (n m : ℕ) : ℕ := ((100 * m ^ 3) ^ 200 * 3 ^ (100 * n ^ 2)) ^ (E.LiftsS.linearOrder n * 530)
-end AbcNumberFields.OneSided
 
 noncomputable section
 namespace AbcNumberFields.OneSided
@@ -15,6 +11,4 @@ def LinearLevel : Prop := ∀ {A : Arith} (d : Degree A), d.HeightLaws 2000 → 
     Big n (linearOrder n) (linearOrder n * 530) S.c₀ J t ∧ S.sizes = 𝔖
 def LinearScale : Prop := ∀ (n : ℕ) (Q J : ℝ), 0 < n → 1 ≤ Q → (Q * 3 ^ (100 * n ^ 2)) ^ (linearOrder n * 530) ≤ J →
   ∃ t : ℝ, Q ≤ t ∧ t ^ (linearOrder n * 530) ≤ J ∧ 5 * (2 * Real.log J + 4) ^ n ≤ √t
-def TowerBound : Prop := ∀ j : ℕ, 2 ≤ j → Sharp.heightBound (calcBound linearBound) j ≤ AbcVojtaHyperbolicity.tower 2 (12 * j + 65)
-
 end AbcNumberFields.OneSided

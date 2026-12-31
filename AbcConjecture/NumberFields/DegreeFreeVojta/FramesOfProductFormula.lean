@@ -1,6 +1,7 @@
 import AbcConjecture.NumberFields.DegreeFreeVojta.LargeDiscriminantProductFormula
 import AbcConjecture.NumberFields.Vojta.Charts.Statement
-import AbcConjecture.NumberFields.UniformHeightBounds.Frames
+import AbcConjecture.NumberFields.UniformHeightBounds.Stages
+import AbcConjecture.NumberFields.Vojta.GaussMap.Statement
 
 noncomputable section
 namespace AbcNumberFields.Free

@@ -224,36 +224,4 @@ end Main
 
 end AuxP
 
-open AuxP in
-theorem exists_aux (n q : ℕ) : ∃ c : ℕ, ∀ l : ℕ, ∃ m : ℕ, ∀ (p : ℕ) [Fact p.Prime] (T : ℕ),
-    (m + 1) * (m + 2) * p ^ m ≤ T → ∀ (k : Type) [Field k] [CharP k p]
-      (B' : Fin q → Matrix (Fin n) (Fin n) (WittVector p k)),
-      ∃ P, Aux B' m (l * T) ((l + c) * T) T P := by
-  classical
-  obtain ⟨c, hc⟩ := count n (q + 1)
-  refine ⟨c, fun l => ?_⟩
-  obtain ⟨m, hm⟩ := hc l
-  refine ⟨m, fun p _ T hT k _ _ B' => ?_⟩
-  obtain ⟨x, hx0, hx1, hx⟩ := hm p (Fact.out : p.Prime).pos T hT
-  obtain ⟨u, hu0, hu⟩ := exists_kernel (A := Mon n m) (C := Option (Fin q) × Cond p n m l c T)
-    (k := k) (fun a => a.wt (jetSigmaWeight p)) (fun cc => lev p n m l c T cc.2) hx0 hx1
-    (by rw [tsum_lev]; simpa [mass] using hx)
-    (fun cc a' => mat p n m l c T (cc.1.elim 1 B') cc.2 a')
-    (fun cc a' h => mat_le _ cc.2 a' h)
-  have hnone : ∀ cc, (u.sum fun a t => t * mat p n m l c T (1 : Matrix (Fin n) (Fin n)
-      (WittVector p k)) cc a) = 0 := fun cc => hu (none, cc)
-  have hsome : ∀ b cc, (u.sum fun a t => t * mat p n m l c T (B' b) cc a) = 0 :=
-    fun b cc => hu (some b, cc)
-  refine ⟨poly u, poly_ne hu0, poly_supported u, ?_, fun b i => up_of (hsome b) i,
-    fun b e i0 i => weightGe_act_chart (B' b) e i0 i (lo_of (hsome b) i),
-    fun b e i0 => pole_of (hsome b) e i0⟩
-  intro d hd
-  obtain ⟨a, rfl⟩ := exists_emb_of_mem (poly_supported u) hd
-  have hup : ∀ i, a.wt (jetTowerWeight p i) ≤ (l + c) * T := fun i => by
-    have := up_of hnone i (emb a) (by rwa [act_one, ev_uni])
-    rwa [weight_emb] at this
-  rw [weight_emb, wt_wdeg_eq_sum_jetTowerWeight]
-  calc ∑ i, a.wt (jetTowerWeight p i) ≤ ∑ _i : Fin n, (l + c) * T := Finset.sum_le_sum fun i _ => hup i
-    _ = n * ((l + c) * T) := by simp
-
 end WittJetsTheory

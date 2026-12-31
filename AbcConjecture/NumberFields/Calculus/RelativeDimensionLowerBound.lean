@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Calculus.RelativeDimensionStatements
+import AbcConjecture.NumberFields.Calculus.Defs
 import AbcConjecture.Foundations.WittJets.WittPolynomials.Filtrations
 import AbcConjecture.Foundations.WittJets.WittPolynomials.HopfTaylorExpansion
 
@@ -7,36 +7,6 @@ noncomputable section
 namespace AbcNumberFields.BlockC
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial
 open AbcFoundations.WittJets (LatticeWord relativeFinrank)
-
-section
-variable {ι V : Type} [Fintype ι] [DecidableEq ι] {p : ℕ} [Fact p.Prime] {dep : ι → ℕ} {N : ℝ}
-  {y : V → ι → ℤ}
-
-theorem eval_mirror_le_dualAnnihilator₂ (x : LatticeWord (Letter ι V)) :
-    x.eval (mir p dep N y) ≤ (WordSpace₂ p dep N y x).dualAnnihilator := by
-  induction x with
-  | atom a =>
-    cases a <;> exact le_rfl
-  | sup x x' hx hx' =>
-    show x.eval (mir p dep N y) ⊔ x'.eval (mir p dep N y) ≤ (WordSpace₂ p dep N y x ⊓ WordSpace₂ p dep N y x').dualAnnihilator
-    exact sup_le (hx.trans (Submodule.dualAnnihilator_anti inf_le_left))
-      (hx'.trans (Submodule.dualAnnihilator_anti inf_le_right))
-  | inf x x' hx hx' =>
-    show x.eval (mir p dep N y) ⊓ x'.eval (mir p dep N y) ≤ (WordSpace₂ p dep N y x ⊔ WordSpace₂ p dep N y x').dualAnnihilator
-    rw [Submodule.dualAnnihilator_sup_eq]
-    exact inf_le_inf hx hx'
-
-theorem map_wordSubmodule_le_perp_mirror (x : LatticeWord (Letter ι V)) :
-    (WordSpace₂ p dep N y x).map (PolynomialsDegreeLT p dep (JetTheory.Kb p) N).subtype ≤
-      annihilatedPolynomials p dep (JetTheory.Kb p) N (x.eval (mir p dep N y)) := by
-  have h := le_iff_perp_le_perp.1 (eval_mirror_le_dualAnnihilator₂ (p := p) (dep := dep) (N := N) (y := y) x)
-  refine le_trans ?_ h
-  have e : (WordSpace₂ p dep N y x).dualAnnihilator =
-      ann p dep (JetTheory.Kb p) N ((WordSpace₂ p dep N y x).map (PolynomialsDegreeLT p dep (JetTheory.Kb p) N).subtype) := by
-    rw [ann, Submodule.comap_map_eq_of_injective (PolynomialsDegreeLT p dep (JetTheory.Kb p) N).injective_subtype]
-  rw [e, perp_ann_eq_inf]
-  exact le_inf le_rfl (Submodule.map_subtype_le _ _)
-end
 
 section
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {p : ℕ} [Fact p.Prime] {dep : ι → ℕ} {N : ℝ}
@@ -69,24 +39,5 @@ theorem relativeDim_ge_of_eval_ne_zero {b : Submodule K (TruncatedDistribution p
   rw [relativeFinrank, le_sub_iff_add_le]
   exact_mod_cast this
 end
-
-theorem eval_mirror_full_letter {ι V : Type} [Fintype ι] [DecidableEq ι] {p : ℕ} [Fact p.Prime] {dep : ι → ℕ} {N : ℝ}
-    {y : V → ι → ℤ} (v : V) (θ : ℝ) :
-    (LatticeWord.atom (Letter.t v Finset.univ θ) : LatticeWord (Letter ι V)).eval (mir p dep N y) =
-      ann p dep (JetTheory.Kb p) N (indGt dep (JetTheory.Kb p) (auxiliaryPoint p (JetTheory.Kb p) (y v)) (towerIndicator Finset.univ) (θ * N)) :=
-  rfl
-
-theorem c1e : C1e := by
-  intro ι V _ _ p _ dep N y v θ x' F hF _ hG
-  have hb : ∀ Q ∈ weightedDegreeLT p dep (JetTheory.Kb p) 1 (θ * N),
-      F * Q ∈ annihilatedPolynomials p dep (JetTheory.Kb p) N (x'.eval (mir p dep N y)) := by
-    intro Q hQ
-    obtain ⟨h, hA⟩ := hG Q hQ
-    have hm := Submodule.mem_map_of_mem (f := (PolynomialsDegreeLT p dep (JetTheory.Kb p) N).subtype) hA
-    exact map_wordSubmodule_le_perp_mirror x' hm
-  have key := relativeDim_ge_of_eval_ne_zero (N := N) (b := x'.eval (mir p dep N y)) (θ := θ * N) hF hb
-  rw [← eval_mirror_full_letter (N := N) (y := y) v θ] at key
-  rw [dr]
-  exact div_le_div_of_nonneg_right key (Nat.cast_nonneg _)
 
 end AbcNumberFields.BlockC

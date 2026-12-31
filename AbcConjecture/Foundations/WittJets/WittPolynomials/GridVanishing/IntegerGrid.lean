@@ -102,32 +102,4 @@ theorem eq_zero_of_grid [CharP K p] {D : ℕ} (hD : D < p) {H : MvPolynomial (Fi
       omega
     simpa [hkx] using this
 
-theorem grid (d n M : ℕ) : ∃ B : ℕ, ∀ (p : ℕ) [Fact p.Prime], B < p →
-    ∀ (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (N θ : ℝ) (Q : O K fun _ : Fin d => n),
-      0 < θ → N ≤ M * θ → Q ∈ weightedDegreeLE p _ K 1 N →
-      (∀ ω : Fin d → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ B) → Q ∈ indGt _ K (auxiliaryPoint p K ω) 1 θ) → Q = 0 := by
-  obtain ⟨D, hD⟩ := WittJetsTheory.exists_weightedDegreeLe_constantCoeff_eq_zero (n * d) M
-  refine ⟨D, fun p _ hDp K _ _ _ N θ Q hθ hN hQ hω => ?_⟩
-  by_contra hQ0
-  have hq : (0 : ℝ) ≤ (p : ℝ) ^ n / p := by positivity
-  have hNs : ⌊N * ((p : ℝ) ^ n / p)⌋₊ ≤ M * (⌊θ * ((p : ℝ) ^ n / p)⌋₊ + 1) := by
-    refine Nat.floor_le_of_le ?_
-    have h1 := (Nat.lt_floor_add_one (θ * ((p : ℝ) ^ n / p))).le
-    calc N * ((p : ℝ) ^ n / p) ≤ M * θ * ((p : ℝ) ^ n / p) := mul_le_mul_of_nonneg_right hN hq
-      _ = M * (θ * ((p : ℝ) ^ n / p)) := mul_assoc _ _ _
-      _ ≤ _ := by
-        push_cast
-        exact mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg M)
-  obtain ⟨H, hH, hHw, hHτ⟩ := hD (WittJetsTheory.shifts_witt (p := p) (n := d) (k := K)) (rename vl Q) _ _
-    (fun h => hQ0 (rename_injective vl injective_vl_constDepth (by simpa using h))) (rename_supported Q) (weightLe_rename hQ)
-    (Nat.succ_pos _) hNs
-  obtain ⟨H₀, rfl, hdeg⟩ := WittJetsTheory.ModPAux.level_zero hDp hHw
-  refine hH ?_
-  rw [eq_zero_of_grid hDp hdeg fun ω h => ?_, map_zero]
-  have h2 := hHτ (WittJetsTheory.trans (auxiliaryPoint p K ω)) (WittJetsTheory.tri_trans _) (WittJetsTheory.comm_trans _) (by
-    rw [trans_rename]
-    exact weightGe_rename hθ (hω ω h))
-  rw [WittJetsTheory.constantCoeff_trans, WittJetsTheory.ev, aeval_rename] at h2
-  simpa [Function.comp_def, coeff_zero_integerPoint, aeval_eq_eval] using h2
-
 end AbcFoundations.WittJets.WittPolynomials.GridSpan

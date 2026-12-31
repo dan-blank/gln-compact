@@ -19,47 +19,6 @@ theorem map_ofCoeff {R S : Type} [CommRing R] [Algebra ℚ R] [CommRing S] [Alge
     {d : ℕ} (t : Fin d → R) : (ofCoeff t).map f = ofCoeff (fun l => f (t l)) := by
   simp [ofCoeff, Polynomial.map_sum]
 
-theorem embeddings_mul_leftMulMatrix {F L : Type} [Field F] [NumberField F] [Field L] [CharZero L] {d : ℕ}
-    (σ : Fin d → (F →ₐ[ℚ] L)) (e : Module.Basis (Fin d) ℚ F) (x : F) :
-    (Matrix.of fun i j => σ i (e j)) * (Algebra.leftMulMatrix e x).map (algebraMap ℚ L) =
-      Matrix.diagonal (fun i => σ i x) * Matrix.of fun i j => σ i (e j) := by
-  ext i j
-  have h : σ i (x * e j) = ∑ k, σ i (e k) * algebraMap ℚ L (e.repr (x * e j) k) := by
-    conv_lhs => rw [← e.sum_repr (x * e j)]
-    rw [map_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [Algebra.smul_def, map_mul, AlgHom.commutes, mul_comm]
-  rw [Matrix.mul_apply, Matrix.diagonal_mul, Matrix.of_apply, ← map_mul, h]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [Matrix.of_apply, Matrix.map_apply, Algebra.leftMulMatrix_apply, LinearMap.toMatrix_apply]
-  rfl
-
-theorem det_embeddings_ne_zero {F L : Type} [Field F] [NumberField F] [Field L] [CharZero L] [IsAlgClosed L]
-    {d : ℕ} (σ : Fin d ≃ (F →ₐ[ℚ] L)) (e : Module.Basis (Fin d) ℚ F) :
-    (Matrix.of fun i j => σ i (e j)).det ≠ 0 := by
-  have hT : (Matrix.of fun i j => σ i (e j)) = (Algebra.embeddingsMatrixReindex ℚ L e σ).transpose := by
-    ext i j
-    rfl
-  rw [hT, Matrix.det_transpose]
-  intro h0
-  have h := Algebra.discr_eq_det_embeddingsMatrixReindex_pow_two ℚ L e σ
-  rw [h0, zero_pow two_ne_zero, ← map_zero (algebraMap ℚ L)] at h
-  exact Algebra.discr_not_zero_of_basis ℚ e ((algebraMap ℚ L).injective h)
-
-theorem charpoly_map_eq_prod {F L : Type} [Field F] [NumberField F] [Field L] [CharZero L] [IsAlgClosed L]
-    {d : ℕ} (σ : Fin d ≃ (F →ₐ[ℚ] L)) (x : F) (hd : Module.finrank ℚ F = d) :
-    (Algebra.lmul ℚ F x).charpoly.map (algebraMap ℚ L) = ∏ i, (X - C (σ i x)) := by
-  let e : Module.Basis (Fin d) ℚ F := Module.finBasisOfFinrankEq ℚ F hd
-  have hQ : IsUnit (Matrix.of fun i j => σ i (e j)).det := (det_embeddings_ne_zero σ e).isUnit
-  have hM : (Algebra.leftMulMatrix e x).map (algebraMap ℚ L) =
-      (Matrix.of fun i j => σ i (e j))⁻¹ *
-        (Matrix.diagonal (fun i => σ i x) * Matrix.of fun i j => σ i (e j)) := by
-    rw [← embeddings_mul_leftMulMatrix (fun i => σ i) e x, ← Matrix.mul_assoc,
-      Matrix.nonsing_inv_mul _ hQ, Matrix.one_mul]
-  rw [← LinearMap.charpoly_toMatrix (Algebra.lmul ℚ F x) e, ← Algebra.leftMulMatrix_apply,
-    ← Matrix.charpoly_map, hM, Matrix.charpoly_mul_comm, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hQ,
-    Matrix.mul_one, Matrix.charpoly_diagonal]
-
 theorem roots_prod_fin {R : Type} [CommRing R] [IsDomain R] {d : ℕ} (v : Fin d → R) :
     (∏ i, (X - C (v i))).roots = Multiset.map v Finset.univ.val := by
   have h := roots_multiset_prod_X_sub_C (Multiset.map v Finset.univ.val)

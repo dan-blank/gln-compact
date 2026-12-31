@@ -48,40 +48,4 @@ def FirstStage : Prop := SizeBounds → BarRelMem → CopyMapFacts → FlatDiv �
     (conjugateCoordStage p (AbcFoundations.JetTheory.Kb p) d r m k τ (gam d r s l m κ τ) (gg d s l m κ) 1 ⊔
       relIdealConj p (AbcFoundations.JetTheory.Kb p) d r m k) * weightedDegreeLE p (depEmb d r m) _ 1 ((kA d r s l m κ / 2 : ℕ) : ℝ)
 
-def LevelZeroForms : Prop := ∀ (K : Type) [Field K] (d r : ℕ) (h : MvPolynomial (Fin 2) K) (δ G : ℕ) (i : Fin d),
-  h ≠ 0 → h.IsHomogeneous δ →
-  ∃ Q₁ Q₂ Q₃ Q₄ : MvPolynomial (FieldLetter r × Fin d) K, Q₁.totalDegree ≤ 2 * G ∧ Q₂.totalDegree ≤ G + δ ∧
-    Q₃.totalDegree ≤ 3 * G + δ ∧ Q₄.totalDegree ≤ 3 * G + δ ∧
-    X (FieldLetter.c, i) ^ δ * X (FieldLetter.m, i) ^ G =
-      binFormAt K d r h i * Q₁ + X (FieldLetter.c, i) ^ G * Q₂ + relAt K d r 4 i * Q₃ + relAt K d r 5 i * Q₄
-
-def StageStep : Prop := BarRelMem → CopyMapFacts → LevelZeroForms →
-  ∀ (s l m κ d r k : ℕ), 1 ≤ d → 2 ≤ r → 2 * s + 1 ≤ l → kA d r s l m κ ≤ k →
-  ∀ (p : ℕ) [Fact p.Prime], k < p →
-  ∀ (h : MvPolynomial (Fin 2) (AbcFoundations.JetTheory.Kb p)) (δ : ℕ), h ≠ 0 → h.IsHomogeneous δ → δ ≤ κ → ∀ j < d,
-  bar p (depEmb d r m) _ (stageForm (AbcFoundations.JetTheory.Kb p) d r h κ δ (j + 1)) ∈
-    (Submodule.span (AbcFoundations.JetTheory.Kb p) {(∏ i, bar p (depEmb d r m) _ (X (FieldLetter.c, i))) ^ GG d κ (j + 1)} ⊔
-      relIdealConj p (AbcFoundations.JetTheory.Kb p) d r m k ⊔
-      Submodule.span (AbcFoundations.JetTheory.Kb p) {bar p (depEmb d r m) _ (stageForm (AbcFoundations.JetTheory.Kb p) d r h κ δ j)}) *
-    weightedDegreeLE p (depEmb d r m) _ 1 ((kA d r s l m κ / 2 : ℕ) : ℝ)
-
-def StageFormDeg : Prop := ∀ (s l m κ d r : ℕ), 1 ≤ d → 2 ≤ r → ∀ (p : ℕ) [Fact p.Prime]
-  (h : MvPolynomial (Fin 2) (AbcFoundations.JetTheory.Kb p)) (δ : ℕ), h.IsHomogeneous δ → δ ≤ κ →
-  ∀ τ : FieldLetter r → ℝ, (∀ x, 0 ≤ τ x) → ∀ j, 1 ≤ j → j ≤ d →
-  bar p (depEmb d r m) _ (stageForm (AbcFoundations.JetTheory.Kb p) d r h κ δ j) ∈ weightedDegreeLE p (depEmb d r m) _ 1 (kA d r s l m κ : ℝ) ∧
-  bar p (depEmb d r m) _ (stageForm (AbcFoundations.JetTheory.Kb p) d r h κ δ j) ∈
-    weightedDegreeLE p (depEmb d r m) _ (fun x => τ x.1) (gam d r s l m κ τ j)
-
-def StageChain : Prop := ∀ (p : ℕ) [Fact p.Prime] (d r m k kk : ℕ) (τ : FieldLetter r → ℝ) (γ : ℕ → ℝ) (g : ℕ → ℕ)
-  (F : ℕ → O (AbcFoundations.JetTheory.Kb p) (depEmb d r m)), 1 ≤ d → 2 * kk ≤ k →
-  F 0 ∈ (conjugateCoordStage p (AbcFoundations.JetTheory.Kb p) d r m k τ γ g 1 ⊔ relIdealConj p (AbcFoundations.JetTheory.Kb p) d r m k) *
-    weightedDegreeLE p (depEmb d r m) _ 1 (kk : ℝ) →
-  (∀ j < d, F (j + 1) ∈ (Submodule.span (AbcFoundations.JetTheory.Kb p) {(∏ i, bar p (depEmb d r m) _ (X (FieldLetter.c, i))) ^ g (j + 1)} ⊔
-      relIdealConj p (AbcFoundations.JetTheory.Kb p) d r m k ⊔ Submodule.span (AbcFoundations.JetTheory.Kb p) {F j}) * weightedDegreeLE p (depEmb d r m) _ 1 (kk : ℝ)) →
-  (∀ j, 1 ≤ j → j ≤ d → F j ∈ weightedDegreeLE p (depEmb d r m) _ 1 (k : ℝ) ∧ F j ∈ weightedDegreeLE p (depEmb d r m) _ (fun x => τ x.1) (γ j)) →
-  F d ∈ conjugateCoordStage p (AbcFoundations.JetTheory.Kb p) d r m k τ γ g (d + 1)
-
-def StageFormLast : Prop := ∀ (K : Type) [Field K] (d r κ δ : ℕ) (h : MvPolynomial (Fin 2) K),
-  stageForm K d r h κ δ d = ∏ i, X (FieldLetter.c, i) ^ monoExpC d κ δ i * X (FieldLetter.m, i) ^ monoExpM d κ i
-
 end AbcNumberFields.A

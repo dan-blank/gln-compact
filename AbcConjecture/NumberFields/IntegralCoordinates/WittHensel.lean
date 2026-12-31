@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.IntegralCoordinates.ChangeOfTowers
+public import AbcConjecture.NumberFields.IntegralCoordinates.Defs
 
 @[expose] public section
 
@@ -97,39 +97,5 @@ theorem complete : IsAdicComplete (Ideal.span {(p : WittVector p k)}) (WittVecto
 end Witt
 
 end HenselWittAux
-
-open AbcFoundations HenselWittAux in
-theorem hensel_witt : HenselWitt := by
-  intro p _ f a hmon hroot hder
-  haveI : CharP (JetTheory.Kb p) p := inferInstance
-  haveI : PerfectRing (JetTheory.Kb p) p := inferInstance
-  haveI := complete p (k := JetTheory.Kb p)
-  haveI := IsAdicComplete.henselianRing (WittVector p (JetTheory.Kb p)) (Ideal.span {(p : WittVector p (JetTheory.Kb p))})
-  have c0 : ∀ x : WittVector p (JetTheory.Kb p), ∀ g : Polynomial ℤ,
-      (Polynomial.aeval x g).coeff 0 = Polynomial.aeval (x.coeff 0) g := by
-    intro x g
-    have := Polynomial.hom_eval₂ g (algebraMap ℤ (WittVector p (JetTheory.Kb p)))
-      (WittVector.constantCoeff (p := p) (R := JetTheory.Kb p)) x
-    rw [Polynomial.aeval_def, Polynomial.aeval_def]
-    convert this using 2
-    all_goals first | rfl | exact RingHom.ext_int _ _
-  have h1 : ∀ z : WittVector p (JetTheory.Kb p), z ∈ Ideal.span {(p : WittVector p (JetTheory.Kb p))} ↔ z.coeff 0 = 0 := by
-    intro z
-    rw [Ideal.mem_span_singleton, ← pow_one (p : WittVector p (JetTheory.Kb p)), dvdIff]
-    exact ⟨fun h => h 0 Nat.one_pos, fun h i hi => by rw [Nat.lt_one_iff.mp hi]; exact h⟩
-  set F := f.map (algebraMap ℤ (WittVector p (JetTheory.Kb p))) with hF
-  obtain ⟨α, hαr, hα⟩ := HenselianRing.is_henselian F (hmon.map _) (WittVector.teichmuller p a) (by
-      rw [h1, hF, Polynomial.eval_map_algebraMap, c0, WittVector.teichmuller_coeff_zero]
-      exact hroot) (by
-      rw [hF, Polynomial.derivative_map, Polynomial.eval_map_algebraMap]
-      refine IsUnit.map _ (WittVector.isUnit_of_coeff_zero_ne_zero _ ?_)
-      rw [c0, WittVector.teichmuller_coeff_zero]
-      exact hder)
-  refine ⟨α, ?_, ?_⟩
-  · have := hαr
-    rwa [Polynomial.IsRoot, hF, Polynomial.eval_map_algebraMap] at this
-  · have := (subIff p 1 α (WittVector.teichmuller p a)).1 (fun i hi => by
-      rw [Nat.lt_one_iff.mp hi]; exact (h1 _).1 hα) 0 Nat.one_pos
-    rw [this, WittVector.teichmuller_coeff_zero]
 
 end AbcNumberFields

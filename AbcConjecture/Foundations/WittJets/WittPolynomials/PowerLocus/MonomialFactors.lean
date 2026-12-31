@@ -77,22 +77,6 @@ theorem dLt_of_dLe (hQ : Q ∈ weightedDegreeLE p dep K ω γ) (hγ : γ < γ') 
 theorem dGt_mul (hω : ∀ l, 0 ≤ ω l) (hQ : Q ∈ weightedDegreeGT p dep K ω γ) (R : O K dep) : Q * R ∈ weightedDegreeGT p dep K ω γ := by
   simpa using dGt_mul_dGe hQ (mem_dGe.2 fun a _ => deg_nonneg hω a : R ∈ weightedDegreeGE p dep K ω 0)
 
-theorem dLt_of_X_pow_mul {v : Var dep} {k : ℕ} (hQ : X v ^ k * Q ∈ weightedDegreeLT p dep K ω γ) :
-    Q ∈ weightedDegreeLT p dep K ω (γ - k * (ω v.1.1 * dv p v)) := by
-  refine mem_dLt.2 fun a ha => ?_
-  have hm : Finsupp.single v k + a ∈ (X v ^ k * Q).support := by
-    rw [mem_support_iff, X_pow_eq_monomial, coeff_monomial_mul, one_mul]
-    exact mem_support_iff.1 ha
-  have := mem_dLt.1 hQ _ hm
-  rw [deg_add, deg_single] at this
-  linarith
-
-theorem X_pow_dvd {σ : Type} {A : MvPolynomial σ K} {v : σ} {k : ℕ} (hA : ∀ a ∈ A.support, k ≤ a v) :
-    X v ^ k ∣ A := by
-  rw [A.as_sum, X_pow_eq_monomial]
-  refine Finset.dvd_sum fun a ha => monomial_dvd_monomial.2 ⟨Or.inr ?_, one_dvd _⟩
-  exact Finsupp.single_le_iff.2 (hA a ha)
-
 theorem zero_le_towerIndicator [DecidableEq ι] (T : Finset ι) (l : ι) : 0 ≤ towerIndicator T l := by
   unfold towerIndicator; split_ifs <;> norm_num
 

@@ -1,6 +1,6 @@
 module
 public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.IntegralClosure
-public import AbcConjecture.NumberFields.SharpDiscriminant.ExplicitBounds.DescentBounds
+public import AbcConjecture.NumberFields.UniformInequality.ExplicitBounds
 
 @[expose] public section
 

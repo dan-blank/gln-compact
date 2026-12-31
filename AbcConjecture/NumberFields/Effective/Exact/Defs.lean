@@ -1,7 +1,6 @@
 import AbcConjecture.NumberFields.Effective.FiltrationSteps.Defs
 import AbcConjecture.Foundations.Places.FiltrationHeights
 import AbcConjecture.Foundations.Places.MergeDefects
-import AbcConjecture.Foundations.Places.FiberBounds.Contact
 import AbcConjecture.Foundations.Places.FiberBounds.PointEvaluation
 import AbcConjecture.Foundations.HarderNarasimhan.FrobeniusContact.HasseDerivatives
 import AbcConjecture.Foundations.JetTheory.Projections

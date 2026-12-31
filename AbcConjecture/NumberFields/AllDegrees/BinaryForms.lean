@@ -17,7 +17,4 @@ def formRelation {R : Type} [CommRing R] (r K : ℕ) (G : MvPolynomial (Fin 2) R
     X (.inl 7) - X (.inl 0) ^ K * ∏ j, X (.inr j) ^ (ex r j - 1),
     X (.inl 8) * X (.inl 0) + X (.inl 9) * X (.inl 1) - C M]
 
-def formError (q r : ℕ) (F : Type) [Field F] [NumberField F] (H : ℝ) : ℝ :=
-  100 * ((q : ℝ) + r) ^ 5 * (H + (1 + Real.log (finrank ℚ F) + logRootDisc F))
-
 end AbcNumberFields.DegreeFree

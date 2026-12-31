@@ -1,6 +1,6 @@
 import AbcConjecture.NumberFields.Foundations.LiouvilleRule
 import AbcConjecture.Foundations.WittJets.Definitions.LimitStructures
-import AbcConjecture.Foundations.WittJets.Definitions.Exact
+import AbcConjecture.Foundations.WittJets.Definitions.ExactModules
 
 open Filter Topology
 open scoped NNReal BigOperators

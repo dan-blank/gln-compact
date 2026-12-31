@@ -159,35 +159,6 @@ theorem mu_step {i j : ℕ} (h : i < j) (hj : j ≤ s) : muC k s j + 2 * thC k s
   unfold muC
   linarith
 
-theorem th_big (hs : s ≤ k) : 3 ≤ thC k s * szC k := by
-  have hk0 : (0 : ℝ) < k := Nat.cast_pos.2 hk
-  have e : thC k s = 1 / ((960 * (k ^ 2 + k) * k ^ 4 * (12 * k ^ 4) ^ (s - 1) : ℕ) : ℝ) := by
-    have e1 : eC k / (k : ℝ) ^ 2 = 1 / (12 * (k : ℝ) ^ 4) := by rw [eC]; field_simp
-    rw [th_eq hk, cC, if_neg one_ne_zero, e1, qC, one_div_pow]
-    push_cast
-    field_simp
-    ring
-  have ha : k < 2 ^ k := Nat.lt_two_pow_self
-  have key : 3 * (960 * (k ^ 2 + k) * k ^ 4 * (12 * k ^ 4) ^ (s - 1)) ≤ szC k := by
-    obtain ⟨a, hb⟩ : ∃ a, a = 2 ^ k := ⟨_, rfl⟩
-    have h4 : k ^ 4 ≤ a ^ 4 := Nat.pow_le_pow_left (hb ▸ ha.le) 4
-    have h2 : k ^ 2 + k ≤ 2 * a ^ 2 := by rw [← hb] at ha; nlinarith
-    have h5 : (12 * k ^ 4) ^ (s - 1) ≤ (16 * a ^ 4) ^ k :=
-      (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by rw [hb]; positivity) (by omega))
-    have h6 : 3 * (960 * (k ^ 2 + k) * k ^ 4 * (12 * k ^ 4) ^ (s - 1)) ≤ 4096 * (2 * a ^ 2) * a ^ 4 * (16 * a ^ 4) ^ k := by
-      rw [← mul_assoc, ← mul_assoc, ← mul_assoc]
-      exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (by norm_num) h2) h4) h5
-    have h7 : 4096 * (2 * a ^ 2) * a ^ 4 * (16 * a ^ 4) ^ k = 2 ^ (13 + k * 2 + k * 4 + (4 + k * 4) * k) := by
-      rw [pow_add, pow_add, pow_add, pow_mul, pow_mul, pow_mul, pow_add, pow_mul, ← hb]
-      ring
-    refine h6.trans (h7.le.trans (Nat.pow_le_pow_right two_pos ?_))
-    have h8 : 2 ^ (k * 2 + 5) ≤ 2 ^ 2 ^ (k + 4) := Nat.pow_le_pow_right two_pos (by rw [pow_add]; omega)
-    refine le_trans ?_ h8
-    rw [pow_add, pow_mul, ← hb]
-    rw [← hb] at ha
-    nlinarith
-  rw [e, one_div, inv_mul_eq_div, le_div_iff₀ (by positivity)]
-  exact_mod_cast key
 end Num
 
 end AbcNumberFields.BlockC.Claim

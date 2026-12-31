@@ -80,10 +80,6 @@ def LiftBasic : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums →
       L.Lift z (w ∘ f) (fun q => a (f q.1, q.2)) D c) ∧
     ∀ {𝒜' : Type} [Fintype 𝒜'] [DecidableEq 𝒜'] (f : 𝒜 → 𝒜') (z' : 𝒜' → ℝ) (w' : σ → 𝒜' → A.O), Function.Injective f →
       z' ∘ f = z → (∀ α v, form w' α v = form w α (v ∘ f)) → L.Lift z' w' a D c
-def LiftSum : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {𝒜' σ' : Type} [Fintype 𝒜']
-  [DecidableEq 𝒜'] [Fintype σ'] [DecidableEq σ'] (z : 𝒜 → ℝ) (z' : 𝒜' → ℝ) (w : σ → 𝒜 → A.O) (w' : σ' → 𝒜' → A.O) a a'
-  (D D' : ℝ) (c c' : ℕ), 0 ≤ D → 0 ≤ D' → L.Ok (Sum.elim z z') (blockWeights a a') (D + D') (c + c') → L.Lift z w a D c →
-  L.Lift z' w' a' D' c' → L.Lift (Sum.elim z z') (blockRows w w') (blockWeights a a') (D + D') (c + c' + 1)
 def HalfLabels : Prop := ∀ {X : Type} [MetricSpace X] [HCone X] [Hadamard X] (y z : X) (r e : ℝ), nrm z = r → dist y z ≤ e →
   0 < r → 2 * e ≤ r → dist ((2 : ℝ≥0)⁻¹ • y) z ≤ r - nrm y / 2 + e ^ 2 / r
 def LiftSharp : Prop := ∀ {A : Host} {n : ℕ} (L : LiftScale A n), L.Nums → ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜] (z z' : 𝒜 → ℝ) (w : 𝒜 → A.O) (j : Fin n)

@@ -62,18 +62,6 @@ theorem isWeightedHomogeneous_rename_wittPolynomial (δ ε : ℕ) (b : Fin 2) (n
   simp only [pairWeight]
   rw [zero_add, smul_eq_mul, mul_left_comm, ← pow_add, Nat.sub_add_cancel hi']
 
-theorem wittAdd_isWeightedHomogeneous (δ n : ℕ) :
-    IsWeightedHomogeneous (pairWeight p δ δ) (WittVector.wittAdd p n) (δ * p ^ n) := by
-  refine isWeightedHomogeneous_of_bind₁_wittPolynomial p (pairWeight p δ δ) δ (WittVector.wittAdd p)
-    (fun n => rename (Prod.mk 0) (wittPolynomial p ℤ n) + rename (Prod.mk 1) (wittPolynomial p ℤ n))
-    (fun n => ?_) (fun n => ?_) n
-  · change bind₁ (wittStructureInt p (X 0 + X 1)) (wittPolynomial p ℤ n) = _
-    rw [wittStructureInt_prop, map_add, bind₁_X_right, bind₁_X_right]
-  · have h0 := isWeightedHomogeneous_rename_wittPolynomial p δ δ 0 n
-    have h1 := isWeightedHomogeneous_rename_wittPolynomial p δ δ 1 n
-    rw [ite_self] at h0 h1
-    exact h0.add h1
-
 theorem wittMul_isWeightedHomogeneous (δ ε n : ℕ) :
     IsWeightedHomogeneous (pairWeight p δ ε) (WittVector.wittMul p n) ((δ + ε) * p ^ n) := by
   refine isWeightedHomogeneous_of_bind₁_wittPolynomial p (pairWeight p δ ε) (δ + ε) (WittVector.wittMul p)
@@ -105,21 +93,6 @@ theorem totalDegree_aeval_le {τ σ k : Type} [CommRing k] (F : MvPolynomial τ 
 variable {p} {σ k : Type} [CommRing k]
 
 def JetSizeLe (δ : ℕ) (x : WittVector p (MvPolynomial σ k)) : Prop := ∀ i, (x.coeff i).totalDegree ≤ δ * p ^ i
-
-omit [Fact p.Prime] in
-theorem JetSizeLe.mono {δ δ' : ℕ} {x : WittVector p (MvPolynomial σ k)} (h : JetSizeLe δ x) (hδ : δ ≤ δ') :
-    JetSizeLe δ' x :=
-  fun i => (h i).trans (Nat.mul_le_mul_right _ hδ)
-
-theorem JetSizeLe.add {δ : ℕ} {x y : WittVector p (MvPolynomial σ k)} (hx : JetSizeLe δ x) (hy : JetSizeLe δ y) :
-    JetSizeLe δ (x + y) := by
-  intro i
-  rw [WittVector.add_coeff]
-  refine totalDegree_aeval_le _ _ (pairWeight p δ δ) (wittAdd_isWeightedHomogeneous p δ i) ?_
-  rintro ⟨b, l⟩
-  fin_cases b
-  · simpa [pairWeight] using hx l
-  · simpa [pairWeight] using hy l
 
 theorem JetSizeLe.mul {δ ε : ℕ} {x y : WittVector p (MvPolynomial σ k)} (hx : JetSizeLe δ x) (hy : JetSizeLe ε y) :
     JetSizeLe (δ + ε) (x * y) := by

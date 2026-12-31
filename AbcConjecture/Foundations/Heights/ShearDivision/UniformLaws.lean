@@ -242,13 +242,6 @@ theorem totalVariation_divLaw_boxLaw_le (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
     funext fun x => Int.mul_ediv_add_emod x u
   rwa [this, Measure.map_id]
 
-theorem totalVariation_boxLaw_ediv_le (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
-    tv ((boxLaw z).map fun x => x / (u : ℤ)) (boxLaw (z - Real.log u)) ≤ 2 * u / Real.exp z := by
-  have := resLaw_prob (u := u) (by exact_mod_cast hu)
-  have h := (totalVariation_map_le _ _ Prod.fst).trans (totalVariation_boxLaw_divLaw_le z hu)
-  rwa [Measure.map_map Measurable.of_discrete Measurable.of_discrete, Measure.map_fst_prod, measure_univ,
-    one_smul] at h
-
 theorem totalVariation_boxLaw_emod_le (z : ℝ) {u : ℕ} (hu : 1 ≤ u) :
     tv ((boxLaw z).map fun x => x % (u : ℤ)) (resLaw u) ≤ 2 * u / Real.exp z := by
   have := resLaw_prob (u := u) (by exact_mod_cast hu)

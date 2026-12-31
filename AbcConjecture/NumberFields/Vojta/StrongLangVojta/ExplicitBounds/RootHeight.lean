@@ -2,7 +2,6 @@ module
 public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.ExplicitBounds.HeightStatement
 public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.RootHeight
 public import AbcConjecture.NumberFields.Vojta.StrongLangVojta.LogCoordinateHeightSum
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 
 @[expose] public section
 

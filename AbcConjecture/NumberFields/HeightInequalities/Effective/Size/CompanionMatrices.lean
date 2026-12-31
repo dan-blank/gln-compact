@@ -32,11 +32,6 @@ theorem bounded_mono {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (h : g �
     Bounded g' P :=
   ⟨hP.1.trans h, hP.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩
 
-theorem bounded_one {σ : Type} (g : ℕ) : Bounded g (1 : MvPolynomial σ ℤ) := by
-  refine ⟨by simp, ?_⟩
-  rw [MvPolynomial.support_one]
-  simpa using Nat.one_le_two_pow
-
 end AddMulMatrices
 
 end AbcNumberFields.V.EffectiveHeightInequalities.Size

@@ -23,9 +23,6 @@ def BaseExistsWith : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype ζ] [Fintype �
   (τ : MvPolynomial (Fin 𝒜.W.natDegree) ℤ), M + card ζ + card φ ≤ g → CoverSize g 𝒜 → Bounded g τ →
     ∃ ℬ, CoverSize (G g) ℬ ∧ IsBase 𝒜 M τ ℬ
 
-def ConclusionAtLifts : Prop := ∀ (γ σ ν ζ φ : Type) (𝒜 : Cover γ (σ ⊕ ν) ζ φ) (I : Ideal (MvPolynomial γ ℤ))
-  (M E : ℕ) τ ℬ (d e : ℕ) (δ C r ρ : ℝ), 0 < E → 𝒜.Etale I → IsWeightSum E τ → IsBase 𝒜 M τ ℬ →
-    ConclusionAt ℬ I d e δ C r ρ → ConclusionAt 𝒜 I d e δ C r ρ
 end Covers
 
 open MvPolynomial

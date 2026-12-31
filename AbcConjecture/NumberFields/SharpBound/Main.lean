@@ -25,23 +25,8 @@ noncomputable section
 namespace AbcNumberFields.Sharp
 open E AbcFoundations
 
-def MachineBelow (F : ℕ → ℕ → ℕ → ℕ) : Prop := ∀ (T : Template) (b : ℕ), T.IsWellFormedTemplate → (∀ l, T.τ l ≤ 1) →
-  Fintype.card T.ι * T.n ≤ b → HoldsQ T (F b T.n T.k) (F b T.n T.k)
-def ShapesBelow (C : ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ], ℕ → ℕ → ℕ → ℕ → ℕ → Prop)
-    (F : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
-  ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s a k : ℕ), Fintype.card ι ≤ a → Fintype.card κ ≤ a →
-    Fintype.card φ ≤ a → 0 < a → a ≤ k → 0 < n → n ≤ k → s ≤ k → C ι κ φ n s k (F a s n k) (F a s n k)
-
-def MachineOf : Prop := Three.LevelExists → MachineBelow machineBound
-def LocalOf : Prop := Elimination.SpanWith Elimination.gridBound → ∀ F, MachineBelow F → ShapesBelow CalcQ (localBound F)
-def HomogOf : Prop := ∀ F, ShapesBelow CalcQ F → ShapesBelow Calc (homogBound F)
-
-def RoomSharp : Prop := ∀ h t : ℕ, 1000 ≤ t →
-  Auxiliary.Room 3 (2 ^ h) (10 * t * (2 * h + 5)) (5 * t) (2 * (10 * t * (2 * h + 5)) + 77 * t) (20 * t / Real.log 2)
 def Parameters : Prop := ∀ j : ℕ, 2 ≤ j → Gap j (classes j) (depth j) (gainDegree j) (auxDegree j) ∧ 1000 ≤ unit j ∧
   3 * classes j + 5 ≤ size j ∧ depth j + 1 ≤ size j
-def RadicalOf : Prop := RoomSharp → Parameters → CertificateOfRoom → HeightBoundOfSmallRadical →
-  ∀ B, ShapesBelow Calc B → ∀ j, 2 ≤ j → RadicalAbove j (heightBound B j)
 def TowerBound : Prop := ∀ j : ℕ, 2 ≤ j → heightBound calcBound j ≤ AbcVojtaHyperbolicity.tower 2 (36 * j + 107)
 
 end AbcNumberFields.Sharp

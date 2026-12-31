@@ -51,45 +51,5 @@ def GamRedLaw : Prop := ∀ {k} (E : IntegerNodeData A k) (e : ℕ), e ≤ 2 * E
       ∑ v, d.D (E.z v) + C * E.RR ^ 2 * Real.log (2 * E.H * E.RR)) ∧
     ∀ P (E' : HarderNarasimhan.Data (A.res P).M k), E.IsRed P E' → FiniteLengthSystem.lg (E'.Gam e) - FiniteLengthSystem.lg (E.Gam e) ≤ δ P
 
-private theorem margin_mono {C C' : ℝ} (h : C ≤ C') (H m : ℕ) :
-    C * m ^ 2 * Real.log (2 * H * m) ≤ C' * m ^ 2 * Real.log (2 * H * m) := by
-  have log : 0 ≤ Real.log (2 * H * m) := by exact_mod_cast Real.log_natCast_nonneg (2 * H * m)
-  gcongr
-
-theorem gamLaw : ∀ᶠ C in atTop, d.GamLaw C := by
-  filter_upwards [eventually_ge_atTop 90] with C hC k E ν e he
-  linarith [SectionHeight.gam_large E d ν he, margin_mono hC E.H e]
-
-private theorem sum_tau_le {C : ℝ} (hC : 90 ≤ C) {k : ℕ} (E : IntegerNodeData A k) (hR : 1 ≤ E.RR) {e : ℕ}
-    (he : e ≤ 2 * E.RR + 1) (s : Finset Nat.Primes) :
-    ∑ P ∈ s, A.tauAt P (SectionHeight.gt E e) (SectionHeight.src E e) * Real.log P ≤
-      ∑ v, d.D (E.z v) + C * E.RR ^ 2 * Real.log (2 * E.H * E.RR) := by
-  have law := SectionHeight.gam_small E d hR he s
-  rw [Finset.sum_neg_distrib] at law
-  linarith [d.nonpos _ (word_Gam E.toData E.fin e), margin_mono hC E.H E.RR]
-
-theorem gamRedLaw : ∀ᶠ C in atTop, d.GamRedLaw C := by
-  filter_upwards [eventually_ge_atTop 90] with C hC k E e he hR
-  refine ⟨?_, fun P => A.tauAt P (SectionHeight.gt E e) (SectionHeight.src E e), fun _ => ENNReal.toReal_nonneg,
-    d.sum_tau_le hC E hR he, fun P E' h => SectionHeight.length_Gamma_sub_le_tauAt E d h e⟩
-  have law := SectionHeight.gam_small E d hR he ∅
-  rw [Finset.sum_empty, add_zero] at law
-  linarith [margin_mono hC E.H E.RR]
-
-theorem goodReductionLaw : ∀ᶠ C in atTop, d.GoodReductionLaw C := by
-  filter_upwards [eventually_ge_atTop 90] with C hC k E
-  refine ⟨SectionHeight.exc E, SectionHeight.excess_nonneg₂ E, fun s => ?_, fun P E' h =>
-    ⟨fun p p' hp hp' => SectionHeight.nrm_sq_red E h hp hp', fun p hp => SectionHeight.dist_sq_red E h hp⟩⟩
-  have each := Finset.sum_le_sum fun P (_ : P ∈ s) =>
-    mul_le_mul_of_nonneg_right (SectionHeight.excess_le_sum_tauAt E d P) (Real.log_natCast_nonneg P)
-  simp only [Finset.sum_mul] at each
-  rw [Finset.sum_comm] at each
-  refine each.trans ((Finset.sum_le_card_nsmul _ _ _ fun j hj => d.sum_tau_le hC E ?_ ?_ s).trans_eq ?_)
-  · have := Finset.mem_range.1 hj
-    omega
-  · have := Finset.mem_range.1 hj
-    omega
-  · rw [Finset.card_range, nsmul_eq_mul, Nat.cast_mul, Nat.cast_two]
-
 end Degree
 end AbcFoundations

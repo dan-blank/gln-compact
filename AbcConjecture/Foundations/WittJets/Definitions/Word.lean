@@ -66,12 +66,6 @@ theorem All.bind {q : α → Prop} {q' : β → Prop} {g : α → LatticeWord β
   | atom a => exact h a hx
   | sup x y ih ih' => exact ⟨ih hx.1, ih' hx.2⟩
   | inf x y ih ih' => exact ⟨ih hx.1, ih' hx.2⟩
-theorem All.eval_mem {S : Set L} (hs : ∀ x ∈ S, ∀ y ∈ S, x ⊔ y ∈ S) (hi : ∀ x ∈ S, ∀ y ∈ S, x ⊓ y ∈ S) {x : LatticeWord α}
-    (hx : x.All fun a => f a ∈ S) : x.eval f ∈ S := by
-  induction x with
-  | atom a => exact hx
-  | sup x y ih ih' => exact hs _ (ih hx.1) _ (ih' hx.2)
-  | inf x y ih ih' => exact hi _ (ih hx.1) _ (ih' hx.2)
 theorem all_sups (q : α → Prop) (x₀ : LatticeWord α) (l : List (LatticeWord α)) : (sups x₀ l).All q ↔ x₀.All q ∧ ∀ x ∈ l, x.All q := by
   induction l with
   | nil => simp [sups]

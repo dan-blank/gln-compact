@@ -1,5 +1,4 @@
 module
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 public import AbcConjecture.NumberFields.Vojta.Effective.FrameInequality.Statement
 public import AbcConjecture.NumberFields.Vojta.Effective.ProductFormula.PlaceClasses
 

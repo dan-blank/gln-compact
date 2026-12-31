@@ -25,11 +25,6 @@ theorem deg_single (v : Var dep) (k : ℕ) : deg p 1 (Finsupp.single v k) = k * 
   (Finsupp.weight_single _ v k).trans (by rw [nsmul_eq_mul, Pi.one_apply, one_mul])
 
 omit [Fintype ι] [DecidableEq ι] in
-theorem self_mem {c : ℝ} (h : 0 ≤ c) (Q : O K dep) : Q ∈ DerivativeIdeal₂ p c Q := by
-  have h0 : D p K (0 : Mon dep) Q ∈ DerivativeIdeal₂ p c Q := D_mem (by rw [deg_zero]; exact h) Q
-  rwa [D_zero] at h0
-
-omit [Fintype ι] [DecidableEq ι] in
 theorem deg_one_nonneg (a : Mon dep) : 0 ≤ deg p 1 a := deg_nonneg (fun _ => zero_le_one) a
 
 theorem deg_of_tw_add {I J L : Mon dep} (h : tw p L = tw p I + tw p J) : deg p 1 L = deg p 1 I + deg p 1 J := by
@@ -58,21 +53,6 @@ theorem D_mem_of_mem {c : ℝ} {Q R : O K dep} (h : R ∈ DerivativeIdeal₂ p c
     refine Ideal.sum_mem _ fun q hq => Ideal.mul_mem_left _ _ (DI_le_DI_of_le ?_ Q (hx q.2))
     rw [← Finset.HasAntidiagonal.mem_antidiagonal.1 hq, deg_add]
     linarith [deg_one_nonneg (p := p) q.1]
-
-theorem D_pow_mem_derivativeIdeal (I : Mon dep) (k : ℕ) (Q : O K dep) : (D p K I ^ k) Q ∈ DerivativeIdeal₂ p (k * deg p 1 I) Q := by
-  induction k with
-  | zero => simpa using self_mem le_rfl Q
-  | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, Nat.cast_succ, add_mul, one_mul]
-    exact D_mem_of_mem ih I
-
-theorem D_pow_dEq (I : Mon dep) (k : ℕ) {Q : O K dep} {γ : ℝ} (h : Q ∈ dEq p dep K 1 γ) :
-    (D p K I ^ k) Q ∈ dEq p dep K 1 (γ - k * deg p 1 I) := by
-  induction k with
-  | zero => simpa using h
-  | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, Nat.cast_succ, add_mul, one_mul, ← sub_sub]
-    exact D_dEq I ih
 
 omit [Fintype ι] [DecidableEq ι] in
 theorem nonneg_of_dEq {Q : O K dep} {γ : ℝ} (hQ : Q ≠ 0) (h : Q ∈ dEq p dep K 1 γ) : 0 ≤ γ := by

@@ -13,9 +13,6 @@ variable {σ : Type}
 
 def CoeffDeg (e : ℕ) (p : (MvPolynomial σ ℚ)[X]) : Prop := ∀ i, (p.coeff i).totalDegree ≤ e
 
-theorem CoeffDeg.mono {e e' : ℕ} {p : (MvPolynomial σ ℚ)[X]} (h : CoeffDeg e p) (he : e ≤ e') :
-    CoeffDeg e' p := fun i => (h i).trans he
-
 theorem coeffDeg_C {e : ℕ} {a : MvPolynomial σ ℚ} (ha : a.totalDegree ≤ e) : CoeffDeg e (C a) := by
   intro i
   rw [coeff_C]

@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.SharpDiscriminant.ProductFormula.Statements
+public import AbcConjecture.NumberFields.SharpDiscriminant.Statements.RationalSystems
 
 @[expose] public section
 

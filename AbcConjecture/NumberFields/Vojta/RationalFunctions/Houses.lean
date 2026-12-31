@@ -1,6 +1,5 @@
 import AbcConjecture.NumberFields.Vojta.RationalFunctions.Statement
 import AbcConjecture.NumberFields.FieldSide.HouseCalculus
-import AbcConjecture.NumberFields.FieldSide.MinkowskiIdealLattice
 import AbcConjecture.NumberFields.FieldSide.ApproximateUnit
 import AbcConjecture.NumberFields.FieldSide.FractionHeight
 

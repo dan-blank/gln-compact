@@ -7,9 +7,6 @@ open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberF
 open AbcFoundations.WittJets (LatticeWord relativeFinrank)
 open UniformInequality
 
-def TemplateOnePlace : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ) (x : Idx ι Unit s k),
-  OnePlace (indexedTemplate ι κ Unit n s k x)
-
 def SlowAtGrid : Prop := ∀ (F : Type) [Field F] [NumberField F] (ι : Type) [Fintype ι] (k Q B : ℕ) (J : ℝ)
     (ρ : MvPolynomial ι (𝓞 F)) (x : ι → ℕ), Fintype.card ι ≤ k → 0 < Q → (∀ m, x m ≤ B) → SlowOver k Q J ρ →
   lh (eval (fun m => (x m : 𝓞 F)) ρ) ≤ J / Q + (k + 1) * Real.log ((B + 2) * (k + 1))

@@ -49,24 +49,9 @@ private theorem ordGe_mono {Q : O K (constDepth 3 (m + 1))} (h : Q ∈ ordGe p K
     Q ∈ ordGe p K m s' :=
   mem_ordGe.2 fun a ha => hs.trans (mem_ordGe.1 h a ha)
 
-omit [Fact p.Prime] in
-private theorem ordGe_of_nonpos (Q : O K (constDepth 3 (m + 1))) (hs : s ≤ 0) : Q ∈ ordGe p K m s :=
-  mem_ordGe.2 fun _ _ => hs.trans (by positivity)
-
-omit [Fact p.Prime] in
-private theorem ordGe_mul {Q R : O K (constDepth 3 (m + 1))} (h : Q ∈ ordGe p K m s) (h' : R ∈ ordGe p K m s') :
-    Q * R ∈ ordGe p K m (s + s') := by
-  refine mem_ordGe.2 fun a ha => ?_
-  obtain ⟨b, hb, c, hc, rfl⟩ := support_mul_add ha
-  rw [Finsupp.add_apply, Nat.cast_add, add_div]
-  exact add_le_add (mem_ordGe.1 h b hb) (mem_ordGe.1 h' c hc)
-
 private theorem dLe_mono {ι : Type} {dep : ι → ℕ} {ω : ι → ℝ} {γ γ' : ℝ} {Q : O K dep}
     (h : Q ∈ weightedDegreeLE p dep K ω γ) (hγ : γ ≤ γ') : Q ∈ weightedDegreeLE p dep K ω γ' :=
   mem_dLe.2 fun a ha => (mem_dLe.1 h a ha).trans hγ
-
-private theorem one_mem_dLe {ι : Type} {dep : ι → ℕ} {ω : ι → ℝ} : (1 : O K dep) ∈ weightedDegreeLE p dep K ω 0 := by
-  simpa using dLe_pow (p := p) (ω := ω) (γ := 0) (Q := (0 : O K dep)) (zero_mem _) 0
 
 private theorem deg_one_nonneg {ι : Type} {dep : ι → ℕ} (a : Mon dep) : 0 ≤ deg p 1 a :=
   deg_nonneg (fun _ => zero_le_one) a
@@ -74,22 +59,6 @@ private theorem deg_one_nonneg {ι : Type} {dep : ι → ℕ} (a : Mon dep) : 0 
 private theorem valGe_mono {v : Fin 3} {e : ℕ} {g g' : ℝ} (h : P ∈ valGe p K m v e g) (hg : g' ≤ g) :
     P ∈ valGe p K m v e g' :=
   mem_valGe.2 fun I => ordGe_mono (mem_valGe.1 h I) (by linarith)
-
-private theorem valGe_zero (v : Fin 3) (e : ℕ) (P : O K (constDepth 2 (m + 1))) : P ∈ valGe p K m v e 0 := by
-  refine mem_valGe.2 fun I => ordGe_of_nonpos _ ?_
-  have : 0 ≤ ((e : ℝ) + m + 1) * deg p 1 I := mul_nonneg (by positivity) (deg_one_nonneg I)
-  linarith
-
-theorem valGe_mul {v : Fin 3} {e : ℕ} {g g' : ℝ} (h : P ∈ valGe p K m v e g) (h' : P' ∈ valGe p K m v e g') :
-    P * P' ∈ valGe p K m v e (g + g') := by
-  refine mem_valGe.2 fun I => ?_
-  rw [D_mul, map_sum]
-  refine Submodule.sum_mem _ fun q hq => ?_
-  have hI : deg p 1 I = deg p 1 q.1 + deg p 1 q.2 := by
-    rw [← deg_add, Finset.HasAntidiagonal.mem_antidiagonal.1 hq]
-  rw [map_mul]
-  refine ordGe_mono (ordGe_mul (mem_valGe.1 h q.1) (mem_valGe.1 h' q.2)) (le_of_eq ?_)
-  rw [hI]; ring
 
 theorem valGe_D {v : Fin 3} {e : ℕ} {g : ℝ} (h : P ∈ valGe p K m v e g) (I : Mon (constDepth 2 (m + 1))) :
     D p K I P ∈ valGe p K m v e (g - (e + m + 1) * deg p 1 I) := by
@@ -104,18 +73,6 @@ theorem valGe_D {v : Fin 3} {e : ℕ} {g : ℝ} (h : P ∈ valGe p K m v e g) (I
     exact Finset.sum_congr rfl fun l _ => by ring
   rw [hdeg]; ring
 
-theorem one_mem_polynomialClass : (1 : O K (constDepth 2 (m + 1))) ∈ PolynomialClass p K m r l 0 s := by
-  refine mem_polynomialClass.2 ⟨fun i => ?_, fun v e _ _ => ?_⟩
-  · rw [zero_mul]; exact one_mem_dLe
-  · rw [zero_mul]; exact valGe_zero v e 1
-
-theorem mul_mem_polynomialClass (h : P ∈ PolynomialClass p K m r l T s) (h' : P' ∈ PolynomialClass p K m r l T' s) : P * P' ∈ PolynomialClass p K m r l (T + T') s := by
-  obtain ⟨hd, hv⟩ := mem_polynomialClass.1 h
-  obtain ⟨hd', hv'⟩ := mem_polynomialClass.1 h'
-  refine mem_polynomialClass.2 ⟨fun i => ?_, fun v e he her => ?_⟩
-  · rw [add_mul]; exact dLe_mul (hd i) (hd' i)
-  · rw [add_mul]; exact valGe_mul (hv v e he her) (hv' v e he her)
-
 theorem D_mem_polynomialClass_succ (h : P ∈ PolynomialClass p K m r l T s) {I : Mon (constDepth 2 (m + 1))} (hI : 2 * (m + 1) * deg p 1 I ≤ T) :
     D p K I P ∈ PolynomialClass p K m r l T (s + 1) := by
   obtain ⟨hd, hv⟩ := mem_polynomialClass.1 h
@@ -129,18 +86,6 @@ theorem D_mem_polynomialClass_succ (h : P ∈ PolynomialClass p K m r l T s) {I 
     have h1 : (e : ℝ) + m + 1 ≤ 2 * (m + 1) * e := by nlinarith
     have h2 : ((e : ℝ) + m + 1) * deg p 1 I ≤ 2 * (m + 1) * e * deg p 1 I := mul_le_mul_of_nonneg_right h1 hI0
     have h3 : 2 * (m + 1) * deg p 1 I * e ≤ T * e := mul_le_mul_of_nonneg_right hI (by linarith)
-    linarith
-
-theorem polynomialClass_le_rescale_succ (hl : 0 ≤ l) (hs : 0 ≤ s) (h0 : 0 ≤ T') (hT : T' ≤ T) (hd : (T - T') * l ≤ T) :
-    PolynomialClass p K m r l T' s ≤ PolynomialClass p K m r l T (s + 1) := by
-  intro P h
-  obtain ⟨hdeg, hv⟩ := mem_polynomialClass.1 h
-  refine mem_polynomialClass.2 ⟨fun i => dLe_mono (hdeg i) ?_, fun v e he her => valGe_mono (hv v e he her) ?_⟩
-  · have : T' * (l + s) ≤ T * (l + s) := mul_le_mul_of_nonneg_right hT (by linarith)
-    linarith
-  · have he' : (1 : ℝ) ≤ e := by exact_mod_cast he
-    have h1 : (T - T') * l * (e - 1) ≤ T * (e - 1) := mul_le_mul_of_nonneg_right hd (by linarith)
-    have h2 : 0 ≤ (T - T') * s * e := mul_nonneg (mul_nonneg (by linarith) hs) (by linarith)
     linarith
 
 theorem polynomialClass_le_weightedDegreeLE : PolynomialClass p K m r l T s ≤ weightedDegreeLE p _ K 1 (2 * (T * (l + s))) := by
@@ -249,29 +194,5 @@ theorem exists_isobaric_mem_polynomialClass (h : P ∈ PolynomialClass p K m r l
   · refine valGe_part (P' := P - P₁) ?_ (fun a ha => (hsupp a ha).1) hrest
     rw [add_sub_cancel]
     exact hv v e he her
-
-theorem polyClassMulDegLe_mul (h : P ∈ PolyClassMulDegLe p K m r l T s δ) (h' : P' ∈ PolyClassMulDegLe p K m r l T' s δ') :
-    P * P' ∈ PolyClassMulDegLe p K m r l (T + T') s (δ + δ') := by
-  have hmul : PolyClassMulDegLe p K m r l T s δ * PolyClassMulDegLe p K m r l T' s δ' ≤ PolyClassMulDegLe p K m r l (T + T') s (δ + δ') := by
-    rw [PolyClassMulDegLe, PolyClassMulDegLe, Submodule.span_mul_span]
-    refine Submodule.span_mono ?_
-    rintro _ ⟨_, ⟨Q, hQ, A, hA, rfl⟩, _, ⟨Q', hQ', A', hA', rfl⟩, rfl⟩
-    exact ⟨Q * Q', mul_mem_polynomialClass hQ hQ', A * A', dLe_mul hA hA', by ring⟩
-  exact hmul (Submodule.mul_mem_mul h h')
-
-theorem polyClassMulDegLe_pow (h : P ∈ PolyClassMulDegLe p K m r l T s δ) (k : ℕ) : P ^ k ∈ PolyClassMulDegLe p K m r l (k * T) s (k * δ) := by
-  induction k with
-  | zero =>
-    rw [pow_zero, Nat.cast_zero, zero_mul, zero_mul]
-    exact Submodule.subset_span ⟨1, one_mem_polynomialClass, 1, one_mem_dLe, (mul_one 1).symm⟩
-  | succ k ih =>
-    rw [pow_succ, Nat.cast_succ, add_mul, add_mul, one_mul, one_mul]
-    exact polyClassMulDegLe_mul ih h
-
-theorem polyClassMulDegLe_mono (h : PolynomialClass p K m r l T s ≤ PolynomialClass p K m r l T' s') (hδ : δ ≤ δ') :
-    PolyClassMulDegLe p K m r l T s δ ≤ PolyClassMulDegLe p K m r l T' s' δ' := by
-  refine Submodule.span_mono ?_
-  rintro _ ⟨Q, hQ, A, hA, rfl⟩
-  exact ⟨Q, h hQ, A, dLe_mono hA hδ, rfl⟩
 
 end AbcFoundations.WittJets.WittPolynomials

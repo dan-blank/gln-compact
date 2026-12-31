@@ -46,8 +46,6 @@ def cofactor (E : Fin g → ν) (i j : Fin g) : K :=
 
 def field (E : Fin g → ν) (i : Fin g) : Derivation B K K := ∑ j, P.cofactor E i j • P.deriv j
 
-def jacobian (c : ι) (I : Fin g → ι) : K := P.volume * (Matrix.of fun i j => P.deriv j (y (I i) / y c)).det
-
 def Faithful (c : ι) : Prop :=
   ∀ (m : ℕ) (u v : Fin m → chart B y c), (∀ j, ∑ i, (u i : K) * P.deriv j (v i) = 0) →
     ∑ i, u i • KaehlerDifferential.D B (chart B y c) (v i) = 0

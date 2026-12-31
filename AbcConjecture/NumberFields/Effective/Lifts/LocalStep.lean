@@ -8,7 +8,6 @@ public import AbcConjecture.NumberFields.Effective.Lifts.Scale
 public import AbcConjecture.NumberFields.Effective.Lifts.Splitting.Local
 public import AbcConjecture.NumberFields.Effective.Lifts.Splitting.Translation
 public import AbcConjecture.NumberFields.Effective.Lifts.Splitting.NumericalBounds
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalStep
 
 @[expose] public section
 open Filter Topology MeasureTheory

@@ -51,17 +51,6 @@ theorem logHouse_pow_le₂ (x : 𝓞 F) (n : ℕ) : lh (x ^ n) ≤ n * lh x := b
     push_cast
     linarith [logHouse_mul_le₂ (x ^ n) x]
 
-section Form
-variable {R : Type} [CommRing R] {r : ℕ}
-
-abbrev pointLetters (r : ℕ) : Fin 2 → Letter r := ![Letter.numer, Letter.denom]
-
-theorem pointLetters_injective : Function.Injective (pointLetters r) := by
-  intro i j h
-  fin_cases i <;> fin_cases j <;> simp_all
-
-end Form
-
 end RelationCoeff
 
 end AbcNumberFields.BinaryForm

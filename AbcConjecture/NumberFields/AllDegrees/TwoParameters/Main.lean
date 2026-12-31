@@ -2,22 +2,12 @@ import AbcConjecture.NumberFields.AllDegrees.TwoParameters.WittPointRules
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.AdicCalculus
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.Homogenisation
 import AbcConjecture.NumberFields.AllDegrees.TwoParameters.BalancedPlaces
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.RelationSize
-import AbcConjecture.NumberFields.BinaryForm.Certificate.ExponentsStatement
-import AbcConjecture.NumberFields.BinaryForm.Certificate.ClassStatement
-import AbcConjecture.NumberFields.BinaryForm.Certificate.AuxiliaryPolynomialStatement
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.LocalAlgebra.StagesStatement
-import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.FirstStage
+import AbcConjecture.NumberFields.BinaryForm.RelationCoefficients
 import AbcConjecture.NumberFields.AllDegrees.BinaryForms.LocalAlgebra.HighPart
-import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.TaylorLowPartDegree
-import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.FirstStageOneCopy
 import Mathlib.RingTheory.Coprime.Lemmas
 import AbcConjecture.NumberFields.SharpDiscriminant.ExplicitBounds.WittHenselJets
 import AbcConjecture.NumberFields.SharpDiscriminant.RationalSystems.ClearDenominator
-import AbcConjecture.NumberFields.BinaryForm.AlgebraAtPrime.TeichmullerScaling
 import AbcConjecture.NumberFields.AllDegrees.BinaryForms.LocalAlgebra.BetaSideDegrees
-import AbcConjecture.NumberFields.AllDegrees.BinaryForms.PointElements.Statement
-import AbcConjecture.NumberFields.BinaryForm.NumberField.Assembly
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 import AbcConjecture.NumberFields.AllDegrees.GeometryOfNumbers.BalancedElement
@@ -26,7 +16,7 @@ import AbcConjecture.NumberFields.AllDegrees.GeometryOfNumbers.SmallRemainder
 open scoped NNReal BigOperators
 noncomputable section
 namespace AbcNumberFields.DegreeFree.Two
-open NumberField Module MvPolynomial BinaryForm BinaryForm.Cert
+open NumberField Module MvPolynomial BinaryForm
 
 theorem one_le_slopeExp {n : ℕ} (hn : 0 < n) : 1 ≤ slopeExp n :=
   Nat.mul_pos (by omega) (pow_pos (by unfold E.LiftsS.linearOrder; omega) 2)

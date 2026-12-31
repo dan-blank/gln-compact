@@ -37,10 +37,6 @@ theorem dist_comp_left_sq {φ : ℝ → ℝ} (h : Lev φ) (x y : Fil L) :
   rw [dist_sq, law2_comp, integral_map (by fun_prop) (by fun_prop)]
   rfl
 
-theorem dist_addConst_le (x : Fil L) (c d : ℝ) : dist (x.addConst c) (x.addConst d) ≤ |c - d| * √(mass L) :=
-  dist_le_of_le (abs_nonneg _) (fun a => x.anti (by linarith [le_abs_self (c - d)]))
-    fun a => x.anti (by linarith [neg_abs_le (c - d)])
-
 theorem norm_box_sq_eq_inner (x y : Fil L) : nrm (x ⊞₂ y) ^ 2 = ip (x ⊞₂ y) x + ip (x ⊞₂ y) y := by
   have h₁ := dist_box_self x y
   have h₂ := dist_box_self y x
@@ -142,13 +138,6 @@ theorem smul (hx : IsLim U x z) {t : I → ℝ≥0} {τ : ℝ≥0} (ht : Tendsto
   refine fixed.of_dist ?_
   simpa only [HCone.dist_ray, sub_self, abs_zero, zero_mul, nrm] using
     ((NNReal.tendsto_coe.2 ht).const_sub (τ : ℝ)).abs.mul hx.tendsto_nrm
-
-theorem addConst (hx : IsLim U x z) {c : I → ℝ} {γ : ℝ} (hc : Tendsto c 𝒰 (𝓝 γ)) :
-    IsLim U (fun i => (x i).addConst (c i)) (z.addConst γ) := by
-  have fixed : IsLim U (fun i => (x i).addConst γ) (z.addConst γ) := by
-    simpa only [box_const] using hx.box (const U γ)
-  refine fixed.of_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => dist_addConst_le _ _ _) ?_)
-  simpa only [sub_self, abs_zero, zero_mul] using (hc.const_sub γ).abs.mul U.tendsto_mass.sqrt
 
 theorem mapVal {L' : I → Type u} [∀ i, RkLat (L' i)] {N' : Type u} [RkLat N'] (U' : RkLat.IsUltra 𝒰 L' N')
     (f : ∀ i, L i →o L' i) (hv : ∀ i a, val (f i a) = val a) (ht : ∀ i, f i ⊤ = ⊤) (F : N →o N')

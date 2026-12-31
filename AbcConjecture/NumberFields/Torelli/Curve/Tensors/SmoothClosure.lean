@@ -24,10 +24,6 @@ theorem eventually_nhdsNE_of_loc (P : S.C) {r : S.C → Prop} (h : ∀ᶠ u in �
     ∀ᶠ Q in 𝓝[≠] P, r Q := by
   rw [← map_loc_nhdsNE P]; exact h
 
-theorem basic_merAt_loc {x : S.C → ℂ} {u : ℂ} (hu : u ∈ (chartAt ℂ P).target) :
-    S.IsMeromorphicTensorAt p x (S.loc P u) ↔ MeromorphicAt (S.rd p 0 x P) u :=
-  (param_loc P).merAt_iff hu
-
 theorem surfaceContDiffAt_loc_iff {x : S.C → ℂ} {u : ℂ} (hu : u ∈ (chartAt ℂ P).target) :
     S.SurfaceContDiffAt n p q x (S.loc P u) ↔ ContDiffAt ℝ n (S.rd p q x P) u :=
   (param_loc P).surfaceContDiffAt_iff_contDiffAt_pull hu
@@ -103,16 +99,6 @@ theorem HolAt.fun_mul (h : S.HolAt 0 a P) (h' : S.HolAt p b P) : S.HolAt p (fun 
 theorem HolAt.inv (h : S.HolAt p a P) (h0 : a P ≠ 0) : S.HolAt (-p) (fun Q => (a Q)⁻¹) P := by
   unfold HolAt; rw [chartCoeff_inv_type_zero]; exact AnalyticAt.inv h (by rw [chartCoeff_center]; exact h0)
 
-theorem IsMeromorphicTensorAt.eventually (h : S.IsMeromorphicTensorAt p a P) : ∀ᶠ Q in 𝓝 P, S.IsMeromorphicTensorAt p a Q := by
-  apply basic_ev_of P
-  have h1 := MeromorphicAt.eventually_analyticAt h
-  rw [eventually_nhdsWithin_iff] at h1
-  filter_upwards [h1, basic_tgt P] with u hu hu'
-  refine (basic_merAt_loc hu').2 ?_
-  by_cases e : u = S.pt P
-  · rw [e]; exact h
-  · exact (hu e).meromorphicAt
-
 theorem IsMeromorphicTensorAt.congr (h : S.IsMeromorphicTensorAt p a P) (e : a =ᶠ[𝓝 P] b) : S.IsMeromorphicTensorAt p b P :=
   MeromorphicAt.congr h ((chartCoeff_congr e).filter_mono nhdsWithin_le_nhds)
 
@@ -144,11 +130,6 @@ theorem IsMeromorphicTensorAt.fun_mul (h : S.IsMeromorphicTensorAt 0 a P) (h' : 
 theorem IsMeromorphicTensorAt.inv (h : S.IsMeromorphicTensorAt p a P) : S.IsMeromorphicTensorAt (-p) (fun Q => (a Q)⁻¹) P := by
   unfold IsMeromorphicTensorAt; rw [chartCoeff_inv_type_zero]; exact MeromorphicAt.inv h
 
-theorem SurfaceContDiffAt.eventually (h : S.SurfaceContDiffAt n p q a P) : ∀ᶠ Q in 𝓝 P, S.SurfaceContDiffAt n p q a Q := by
-  apply basic_ev_of P
-  filter_upwards [ContDiffAt.eventually h (by simp), basic_tgt P] with u hu hu'
-  exact (surfaceContDiffAt_loc_iff hu').2 hu
-
 theorem SurfaceContDiffAt.congr (h : S.SurfaceContDiffAt n p q a P) (e : a =ᶠ[𝓝 P] b) : S.SurfaceContDiffAt n p q b P :=
   ContDiffAt.congr_of_eventuallyEq h (chartCoeff_congr e).symm
 
@@ -176,9 +157,6 @@ theorem SurfaceContDiffAt.mul (h : S.SurfaceContDiffAt n p q a P) (h' : S.Surfac
 
 theorem SurfaceContDiffAt.fun_mul (h : S.SurfaceContDiffAt n 0 0 a P) (h' : S.SurfaceContDiffAt n p q b P) : S.SurfaceContDiffAt n p q (fun Q => a Q * b Q) P := by
   unfold SurfaceContDiffAt; rw [chartCoeff_function_mul]; exact ContDiffAt.mul h h'
-
-theorem SurfaceContDiffAt.inv (h : S.SurfaceContDiffAt n p q a P) (h0 : a P ≠ 0) : S.SurfaceContDiffAt n (-p) (-q) (fun Q => (a Q)⁻¹) P := by
-  unfold SurfaceContDiffAt; rw [chartCoeff_inv]; exact ContDiffAt.inv h (by rw [chartCoeff_center]; exact h0)
 
 theorem SmoothAt.eventually (h : S.SmoothAt p q a P) : ∀ᶠ Q in 𝓝 P, S.SmoothAt p q a Q := by
   apply basic_ev_of P

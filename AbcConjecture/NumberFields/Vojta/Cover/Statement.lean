@@ -56,9 +56,6 @@ def TraceForm : Prop := ∀ N M n k : ℕ, 0 < n → ∃ E k' : ℕ, 0 < E ∧ �
     (∀ i w, ε i ^ M * Z i w = ∑ j, x (a w j) * ε i ^ (M - j)) → R ∈ weightedDegreeLE p _ K 1 k → (∀ i, y = ev K _ (Z i) R) →
     (∑ i, weight ε i ^ E).coeff 0 ^ p ^ (n - 1) * y ∈ jetSpan p K n x k'
 
-def WeightSum : Prop := ∀ N E : ℕ, ∃ τ : MvPolynomial (Fin N) ℤ, ∀ (S : Type) [CommRing S] (ε : Fin N → S),
-  MvPolynomial.aeval (fun j : Fin N => (∏ i, (X - C (ε i))).coeff j) τ = ∑ i, weight ε i ^ E
-
 def Expansion : Prop := ∀ (S : Type) [CommRing S] [IsDomain S] (N : ℕ) (Θ : Fin N → S) (ϑ u : S),
   let W := ∏ i, (X - C (Θ i))
   let η := W.eval ϑ * u

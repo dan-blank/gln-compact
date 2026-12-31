@@ -160,9 +160,5 @@ theorem comp_sum_assoc (φ ψ : ℝ → ℝ) (hφ : Lev φ) (hψ : Lev ψ) (h : 
   · simp only [mean_sum, mean_comp, Pi.add_apply]
     rw [integral_add (integrable_lev hφ V) (integrable_lev hψ V), add_assoc]
 
-theorem comp_sum_comp (φ ψ : ℝ → ℝ) (hφ : Lev φ) (hψ : Lev ψ) (h : Lev (φ + ψ)) (x : Fil L) :
-    sum (comp φ hφ x) (comp ψ hψ x) = comp (φ + ψ) h x := by
-  simpa only [sum_const, addConst_zero] using comp_sum_assoc φ ψ hφ hψ h x (const 0)
-
 end Fil.FilGeometry
 end AbcFoundations

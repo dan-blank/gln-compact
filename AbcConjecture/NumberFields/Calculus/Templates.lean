@@ -106,8 +106,6 @@ def indexedTemplate (x : Idx ι φ s k) : Template where
   small := {v | ∀ i, v ≠ .inr (.inl i)}
   rules := (List.finRange s).map fun i => ruleAt κ n x i (partialMeetWord κ n x i)
 
-open Classical in
-def templateList : List Template := (Finset.univ : Finset (Idx ι φ s k)).toList.map (indexedTemplate ι κ φ n s k)
 end tpl
 
 section vals

@@ -51,75 +51,20 @@ theorem ev_J (c : ℝ) (a : ℕ) : ∀ᶠ s : Sc in adm, c * s.lam ^ a ≤ s.J :
     _ = s.lam ^ (a + 1) := by ring
     _ ≤ s.J := h.2.2
 theorem ev_J_ge (c : ℝ) : ∀ᶠ s : Sc in adm, c ≤ s.J := by simpa using ev_J c 0
-theorem ev_pos : ∀ᶠ s : Sc in adm, 2 ≤ s.t ∧ s.t ≤ s.lam ∧ s.lam ≤ s.J := by
-  filter_upwards [ev_t 2, ev_adm 1] with s h2 h
-  exact ⟨h2, by simpa using h.2.1, by simpa using h.2.2⟩
 private theorem mul_pow_mul_inv_pow_le {c x : ℝ} (hx : 0 < x) (hc : c ≤ x) (b a : ℕ) :
     c * x ^ b * x⁻¹ ^ (a + b + 1) ≤ x⁻¹ ^ a :=
   calc c * x ^ b * x⁻¹ ^ (a + b + 1) ≤ x * x ^ b * x⁻¹ ^ (a + b + 1) := by gcongr
     _ = (x * x⁻¹) ^ (b + 1) * x⁻¹ ^ a := by ring
     _ = x⁻¹ ^ a := by rw [mul_inv_cancel₀ hx.ne', one_pow, one_mul]
-theorem eventually_mul_pow_mul_error_le (c : ℝ) (b a : ℕ) : ∀ᶠ s : Sc in adm, c * s.t ^ b * s.er (a + b + 1) ≤ s.er a := by
-  filter_upwards [ev_t c, ev_t 1] with s hc h1
-  exact mul_pow_mul_inv_pow_le (one_pos.trans_le h1) hc b a
 theorem eventually_mul_pow_mul_tinyError_le (c : ℝ) (b a : ℕ) : ∀ᶠ s : Sc in adm, c * s.lam ^ b * s.ti (a + b + 1) ≤ s.ti a := by
   filter_upwards [ev_lam_ge c, ev_lam_ge 1] with s hc h1
   exact mul_pow_mul_inv_pow_le (one_pos.trans_le h1) hc b a
-theorem eventually_mul_tinyError_le_error (c : ℝ) (a : ℕ) : ∀ᶠ s : Sc in adm, c * s.ti 1 ≤ s.er a := by
-  filter_upwards [ev_lam c a, ev_t 1, ev_lam_ge 1] with s hc ht hl
-  have hta : 0 < s.t ^ a := by positivity
-  rw [Sc.ti, Sc.er, pow_one, inv_pow, ← div_eq_mul_inv, ← one_div, div_le_div_iff₀ (by positivity) hta, one_mul]
-  exact hc
-theorem ev_one_le (a : ℕ) : ∀ᶠ s : Sc in adm, 1 ≤ s.er a * s.lam := by
-  filter_upwards [ev_lam 1 a, ev_t 1] with s hc ht
-  rw [Sc.er, inv_pow, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
-  exact hc
 theorem eventually_error_pos_antitone : ∀ᶠ s : Sc in adm, (∀ a, 0 < s.er a) ∧ Antitone s.er ∧ (∀ a, 0 < s.ti a) ∧ Antitone s.ti := by
   filter_upwards [ev_t 1, ev_lam_ge 1] with s ht hl
   refine ⟨fun a => by unfold Sc.er; positivity, fun a b hab => ?_, fun a => by unfold Sc.ti; positivity,
     fun a b hab => ?_⟩
   · exact pow_le_pow_of_le_one (by positivity) (inv_le_one_of_one_le₀ ht) hab
   · exact pow_le_pow_of_le_one (by positivity) (inv_le_one_of_one_le₀ hl) hab
-theorem ev_Del (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) : ∀ᶠ s : Sc in adm, 20 * s.t ≤ s.Del n C₀ ∧
-    s.Del n C₀ ≤ ((n + 4) * C₀ + 21) * s.t ∧ (2 * s.J ^ C₀) ^ (n + 3) * s.J ^ 20 ≤ s.base n C₀ := by
-  filter_upwards [ev_J_ge 2, ev_J_ge (2 ^ (n + 3)), ev_t 0] with s h2 hn ht
-  set N := (n + 4) * C₀ + 20 with hN
-  have hJ : 0 < s.J := by linarith
-  have hJN : 1 ≤ s.J ^ N := one_le_pow₀ (by linarith)
-  have hlow : s.J ^ N ≤ s.base n C₀ := Nat.le_ceil _
-  have hup : (s.base n C₀ : ℝ) ≤ s.J ^ (N + 1) :=
-    calc (s.base n C₀ : ℝ) ≤ s.J ^ N + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-      _ ≤ s.J ^ N * 2 := by linarith
-      _ ≤ s.J ^ N * s.J := by gcongr
-      _ = s.J ^ (N + 1) := (pow_succ _ _).symm
-  refine ⟨?_, ?_, le_trans ?_ hlow⟩
-  · calc 20 * s.t ≤ (N : ℝ) * s.t := by gcongr; exact_mod_cast Nat.le_add_left _ _
-      _ = Real.log (s.J ^ N) := (Real.log_pow _ _).symm
-      _ ≤ s.Del n C₀ := Real.log_le_log (by positivity) hlow
-  · calc s.Del n C₀ ≤ Real.log (s.J ^ (N + 1)) := Real.log_le_log (by linarith) hup
-      _ = ((n + 4) * C₀ + 21) * s.t := by rw [Real.log_pow, hN, Sc.t]; push_cast; ring
-  · have hC : (2 : ℝ) ^ (n + 3) ≤ s.J ^ C₀ := hn.trans (le_self_pow₀ (by linarith) (by omega))
-    calc (2 * s.J ^ C₀) ^ (n + 3) * s.J ^ 20 = 2 ^ (n + 3) * ((s.J ^ C₀) ^ (n + 3) * s.J ^ 20) := by ring
-      _ ≤ s.J ^ C₀ * ((s.J ^ C₀) ^ (n + 3) * s.J ^ 20) := by gcongr
-      _ = s.J ^ N := by rw [hN]; ring
-theorem adm_link {p : Sc → Prop} (h : ∀ᶠ s in adm, p s) : ∃ b₀ : ℕ, ∀ b ≥ b₀, ∀ᶠ J : ℝ in atTop,
-    ∀ l : ℝ, Real.log J ^ b / 2 ≤ l → l ≤ Real.log J ^ b → p ⟨J, l⟩ := by
-  obtain ⟨C, hC⟩ := eventually_adm.1 h
-  refine ⟨C + 1, fun b hb => ?_⟩
-  have hsmall : ∀ᶠ J : ℝ in atTop, Real.log J ^ (b * C) ≤ J := by
-    filter_upwards [(Real.isLittleO_pow_log_id_atTop (n := b * C)).eventuallyLE, eventually_ge_atTop 0] with J hJ h0
-    simpa [abs_of_nonneg h0] using (le_abs_self _).trans hJ
-  filter_upwards [hsmall, Real.tendsto_log_atTop.eventually_ge_atTop (C : ℝ),
-    Real.tendsto_log_atTop.eventually_ge_atTop 2] with J hJ hCJ h2 l hl hl'
-  have hpow : Real.log J ^ C ≤ l :=
-    calc Real.log J ^ C = Real.log J ^ C * 2 / 2 := by ring
-      _ ≤ Real.log J ^ C * Real.log J / 2 := by gcongr
-      _ ≤ Real.log J ^ b / 2 := by rw [← pow_succ]; gcongr; linarith
-      _ ≤ l := hl
-  refine hC _ ⟨hCJ, hpow, ?_⟩
-  calc l ^ C ≤ (Real.log J ^ b) ^ C := pow_le_pow_left₀ (le_trans (by positivity) hpow) hl' C
-    _ ≤ J := by rwa [← pow_mul]
-
 def PrimeWindow₂ (C₀ : ℕ) (J : ℝ) : Type := {p : Nat.Primes // J ^ C₀ ≤ (p : ℕ) ∧ ((p : ℕ) : ℝ) ≤ 2 * J ^ C₀}
 theorem PrimeWindow₂.val_injective (C₀ : ℕ) (J : ℝ) : Function.Injective fun p : PrimeWindow₂ C₀ J => p.1.1 :=
   fun _ _ h => Subtype.ext (Subtype.ext h)
@@ -239,8 +184,4 @@ theorem eventually_pow_nine_le_primeCount {C₀ : ℕ} (h : 10 ≤ C₀) : ∀�
     linarith
   have hten : s.J ^ 10 ≤ 2 * m := by linarith [pow_le_pow_right₀ h1 h]
   exact (Scale.pow_nine_le_card hJ hten).trans (by exact_mod_cast Finset.card_le_card hsub)
-theorem eventually_primeCount_pos {C₀ : ℕ} (h : 10 ≤ C₀) : ∀ᶠ s : Sc in adm, 0 < nP C₀ s.J := by
-  filter_upwards [eventually_pow_nine_le_primeCount h, ev_J_ge 1] with s hs h1
-  exact_mod_cast (one_pos.trans_le (one_le_pow₀ h1)).trans_le hs
-
 end AbcFoundations.JetTheory

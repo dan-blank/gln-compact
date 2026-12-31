@@ -1,5 +1,4 @@
 module
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 public import AbcConjecture.NumberFields.Vojta.RationalFunctions.TowerRelations
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.Size.CompanionMatrices
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.VojtaInequality.Hypersurface
@@ -43,34 +42,6 @@ theorem bounded_sub {τ : Type} {g : ℕ} {P Q : MvPolynomial τ ℤ} (hP : Boun
     Bounded (g + 1) (P - Q) := by
   rw [sub_eq_add_neg]
   exact bounded_add hP (bounded_neg hQ)
-
-theorem bounded_liftedRel {γ α β σ μ : Type} (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPolynomial (γ ⊕ α) ℤ)
-    (e : σ → α) (u : α) (a E g : ℕ) (mon : μ → σ →₀ ℕ) (hg : 1 ≤ g) (hden : Bounded g den)
-    (hnum : ∀ l, Bounded g (num l)) (ha : a ≤ g) (hE : E ≤ g) (hmon : ∀ i, (mon i).degree ≤ g)
-    (q : β ⊕ Bool ⊕ μ × μ) : Bounded (2 * g + 4) (liftedRel den num e u a E mon q) := by
-  rcases q with l | b | ⟨b, i⟩
-  · simp only [liftedRel]
-    exact bounded_mono (by omega) (bounded_sub (bounded_mul (bounded_rename _ hden) (bounded_X _))
-      (bounded_mono (by omega) (bounded_rename _ (hnum l))))
-  · cases b
-    · simp only [liftedRel]
-      exact bounded_mono (by omega) (bounded_sub (bounded_mono (by omega : 1 ≤ 1 + g) (bounded_X _))
-        (bounded_mul (bounded_X _) (bounded_rename _ hden)))
-    · simp only [liftedRel]
-      rw [X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul_monomial, one_mul]
-      have hm := bounded_monomial ((Finsupp.single (Sum.inr (Sum.inl (Sum.inl u)) : γ ⊕ Extended α β μ) a) +
-        Finsupp.single (Sum.inr (Sum.inr (Sum.inl 1))) E)
-      rw [map_add, Finsupp.degree_single, Finsupp.degree_single] at hm
-      exact bounded_mono (by omega) (bounded_sub (bounded_mono (by omega : 1 ≤ 2 * g + 3) (bounded_X _))
-        (bounded_mono (by omega : a + E ≤ 2 * g + 3) hm))
-  · simp only [liftedRel]
-    have h1 := bounded_mul (bounded_X (Sum.inr (Sum.inr (Sum.inr (Sum.inl b))) : γ ⊕ Extended α β μ))
-      (bounded_rename (Sum.inr ∘ Sum.inl ∘ Sum.inl ∘ e) (bounded_monomial (mon i)))
-    have h2 := bounded_mul (bounded_X (Sum.inr (Sum.inr (Sum.inl 3)) : γ ⊕ Extended α β μ))
-      (bounded_X (Sum.inr (Sum.inr (Sum.inr (Sum.inr (b, i, false)))) : γ ⊕ Extended α β μ))
-    have h3 := bounded_add (bounded_mono (by have := hmon i; omega : 1 + (mon i).degree ≤ g + 1) h1)
-      (bounded_mono (by omega : 1 + 1 ≤ g + 1) h2)
-    exact bounded_mono (by omega) (bounded_sub (bounded_mono (by omega : 1 ≤ g + 1 + 1) (bounded_X _)) h3)
 
 end StagesWithOfParts
 

@@ -55,7 +55,4 @@ def ThetaSymmetry.pullback {M : ℕ} (Γ : ThetaSymmetry g M) : BaseRing g →�
 def ReducesTo (g M : ℕ) (c : ℝ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, Siegel τ → ∃ Γ : ThetaSymmetry g M, SiegelSet c (Γ.act τ)
 
-def ExactReduction : Prop :=
-  ∀ g : ℕ, ∃ c : ℝ, 0 < c ∧ ∀ M : ℕ, 0 < M → 4 ∣ M → ReducesTo g M c
-
 end AbcNumberFields.ThetaHeights

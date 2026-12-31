@@ -1,5 +1,6 @@
 module
-public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.Degree
+public import AbcConjecture.NumberFields.ThetaHeights.ThetaCone.FractionField
+public import AbcConjecture.NumberFields.ThetaHeights.ThetaRing.Forms
 
 @[expose] public section
 
@@ -42,8 +43,6 @@ def allGen : P.Index → BaseField g := Sum.elim (thetaField M) P.gen
 
 def ideal : Ideal (MvPolynomial P.Index ℤ) :=
   RingHom.ker (aeval P.allGen : MvPolynomial P.Index ℤ →ₐ[ℤ] BaseField g)
-
-def ring : Subalgebra ℚ (BaseField g) := Algebra.adjoin ℚ (Set.range P.allGen)
 
 end ThetaPresentation
 

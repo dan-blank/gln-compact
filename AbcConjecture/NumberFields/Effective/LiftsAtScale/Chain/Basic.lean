@@ -20,11 +20,6 @@ variable {s : Sc} (h : AbcNumberFields.LiftsT.Large s)
 include h
 theorem _root_.AbcNumberFields.LiftsT.Large.lN : (s.lN : ℝ) = s.lam := Real.coe_toNNReal _ h.lam_pos.le
 theorem _root_.AbcNumberFields.LiftsT.Large.eta_le : 0 < (AbcNumberFields.LiftsT.eta s) ∧ (AbcNumberFields.LiftsT.eta s) ≤ 1 := ⟨h.scaleError_pos 2, h.er_le_er_of_le (Nat.zero_le 2)⟩
-theorem _root_.AbcNumberFields.LiftsT.Large.hiN_le_two_mul_lam : (hiN (AbcNumberFields.LiftsT.eta s) s.lam : ℝ) ≤ 2 * s.lam := by
-  have := h.eta_le
-  have := h.lam_pos
-  rw [hiN, hi, Real.coe_toNNReal _ (by nlinarith)]
-  nlinarith
 theorem _root_.AbcNumberFields.LiftsT.Large.wd_le : wd (AbcNumberFields.LiftsT.eta s) ≤ (AbcNumberFields.LiftsT.eta s) := by
   obtain ⟨h₀, h₁⟩ := h.eta_le
   refine (Real.log_le_sub_one_of_pos (div_pos (by linarith) (by linarith))).trans ?_
@@ -39,11 +34,6 @@ theorem _root_.AbcNumberFields.LiftsT.eventually_fit_coord_atScale (n : ℕ) (h�
     AbcNumberFields.LiftsT.ev_base_Chain n (C₀ := C₀) (by omega)] with s hfit hb k l hk
   refine hfit _ _ (le_trans ?_ (sz_mono hb hk)) (unif_name (s.two_le_sz n C₀ k) l)
   simp [Sc.sz]
-theorem _root_.AbcNumberFields.LiftsT.ev_hat_name (n : ℕ) (h₀ : 10 ≤ C₀)
-    [AbcNumberFields.LiftsT.Bd (n : ℝ)] : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ k l, 1 ≤ k → ∀ p : PrimeWindow₂ C₀ s.J,
-    ∃ E : NameSampleSpace → ZMod ((p.1 : ℕ) ^ n), Hat s E (iv (coord (s.sz n C₀ k) l)) := by
-  filter_upwards [AbcNumberFields.LiftsT.eventually_fit_coord_atScale n h₀,
-    AbcNumberFields.LiftsT.Fit_hat] with s hfit hat k l hk using hat (hfit k l hk)
 theorem _root_.AbcNumberFields.LiftsT.ev_nrm_G (n : ℕ)
     [AbcNumberFields.LiftsT.Bd (n : ℝ)] : ∀ᶠ s : Sc in AbcNumberFields.LiftsT.adm, ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p}
     (T : Tower W n s.lam (AbcNumberFields.LiftsT.eta s)), ∀ j ≤ n, ∀ E, Unif E → nrm (T.G j E) ≤ 1 := by

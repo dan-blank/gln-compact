@@ -41,9 +41,6 @@ structure Scale : Type 1 where
 def Scale.Mem (𝒮 : Scale) {M : ℕ} (P : ℕ → Set (Fin (M + 1) → ℚ)) (x : Fin (M + 1) → 𝒮.𝔸.L) : Prop :=
   ∀ᶠ i in 𝒮.U, (fun a => 𝒮.𝔸.val i (x a)) ∈ P i
 
-def Scale.support (𝒮 : Scale) {γ : Type} [Fintype γ] (g : γ → 𝒮.𝔸.L) (V : Finset (γ → ℚ)) (i : ℕ) (w : Place) : ℝ :=
-  ⨆ η : V, ∑ a, (η.1 a : ℝ) * log (absAt w (𝒮.𝔸.val i (g a)))
-
 structure System extends Scale where
   M : ℕ
   q : ℕ

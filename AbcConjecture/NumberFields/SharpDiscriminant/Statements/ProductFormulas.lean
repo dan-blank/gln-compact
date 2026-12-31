@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.Foundations.UniformReduction
+public import AbcConjecture.NumberFields.Foundations.NumberFieldDefs
 
 @[expose] public section
 
@@ -37,21 +37,6 @@ structure Alg (γ ι η ζ φ : Type) where
   isCoarse₂ : φ → Bool
   inf : φ
   monic : W.Monic ∧ ∀ f i, (mz f i).Monic
-namespace Alg
-variable {γ σ ν η ζ φ : Type} (𝒜 : Alg γ (σ ⊕ ν) η ζ φ) (c : γ → ℤ)
-def Holds : Prop := ∀ (S : Type) [CommRing S] (x : σ ⊕ ν → S) (Θ : S), IsUnit (evB c x 𝒜.D) → evP c x Θ 𝒜.W = 0 →
-  IsUnit (evP c x Θ (Polynomial.derivative 𝒜.W)) ∧ ∀ f i, evP c x (evP c x Θ (𝒜.th f i)) (𝒜.mz f i) = 0
-def Form (p : ℕ) [Fact p.Prime] (n : ℕ) (f : φ) (Q₀ : O (JetTheory.Kb p) fun _ : σ => n)
-    (R : O (JetTheory.Kb p) fun _ : η ⊕ ζ => n) : Prop :=
-  ∀ (S : Type) [CommRing S] [Algebra (JetTheory.Kb p) S] (x : Pt p (σ ⊕ ν) S) (Θ : WittVector p S) (Y : η → S)
-    (Z : Pt p ζ S) (β : S), IsUnit ((evB c x 𝒜.D).coeff 0) → Eqn n (evP c x Θ 𝒜.W) 0 →
-    (∀ i, (evB c x 𝒜.D).coeff 0 * Y i = (evP c x Θ (𝒜.y f i)).coeff 0) →
-    (∀ i, Eqn n (evB c x 𝒜.D * Z i) (evP c x (evP c x Θ (𝒜.th f i)) (𝒜.zz f i))) →
-    (evB c x 𝒜.D).coeff 0 * β = (evP c x Θ (𝒜.be f)).coeff 0 →
-    ev (JetTheory.Kb p) _ (fun l => x (.inl l)) Q₀ =
-      β ^ p ^ (n - 1) * ev (JetTheory.Kb p) _ (Sum.elim (fun i => WittVector.teichmuller p (Y i)) Z) R
-variable {L : Type} [Field L] [NumberField L] (t : σ ⊕ ν → ℚ) (ϑ : L)
-end Alg
 structure Model (γ : Type) (s : ℕ) (Φ B : Type) where
   dl : MvPolynomial (γ ⊕ Fin s) ℤ
   W : Polynomial (MvPolynomial (γ ⊕ Fin s) ℤ)

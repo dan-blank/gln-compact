@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.Vojta.EffectiveSharp.RationalAdjunction
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.PolynomialBounds.PolynomialSizes
 public import AbcConjecture.NumberFields.HeightInequalities.Effective.Size.LowestCoefficientVanishes
 
@@ -32,12 +31,6 @@ theorem coeff_subst {π ι F : Type} [CommRing F] (p : π → F) (Q : MvPolynomi
   rw [subst_eq_map, coeff_map]
   rfl
 
-theorem coeff_coeff_sumAlgEquiv {R S₁ S₂ : Type} [CommSemiring R] (V : MvPolynomial (S₁ ⊕ S₂) R)
-    (β : S₁ →₀ ℕ) (γ : S₂ →₀ ℕ) :
-    ((sumAlgEquiv R S₁ S₂ V).coeff β).coeff γ = V.coeff (Finsupp.sumElim β γ) := by
-  simp [sumAlgEquiv, AddMonoidAlgebra.curryAlgEquiv, AddMonoidAlgebra.curryRingEquiv,
-    AddMonoidAlgebra.curryAddEquiv]
-
 theorem paramSplit_coeff_eq_zero {π ι : Type} (Q : MvPolynomial (π ⊕ ι) ℤ) (m : ι →₀ ℕ) (i : ι)
     (hm : Q.totalDegree < m i) : (paramSplit Q).coeff m = 0 := by
   ext γ
@@ -54,38 +47,10 @@ theorem bounded_paramSplit_coeff {π ι : Type} {g : ℕ} {Q : MvPolynomial (π 
     (m : ι →₀ ℕ) : Bounded g ((paramSplit Q).coeff m) :=
   BoundedLaws.bounded_coeff_sumAlgEquiv (BoundedLaws.bounded_rename hQ _) m
 
-def jacobianOff {ι F : Type} [CommRing F] (T : Finset ι) (q : ι → MvPolynomial ι F) :
-    Matrix {i // i ∉ T} {i // i ∉ T} (MvPolynomial ι F) :=
-  Matrix.of fun i j => pderiv (j : ι) (q i)
-
 theorem sum_eq_sum_off {ι F : Type} [Fintype ι] [DecidableEq ι] [AddCommMonoid F] (T : Finset ι)
     (f : ι → F) (hf : ∀ l ∈ T, f l = 0) : ∑ l, f l = ∑ j : {i // i ∉ T}, f j := by
   rw [← Fintype.sum_subtype_add_sum_subtype (fun l => l ∈ T) f]
   simp [hf]
-
-theorem exists_derivations {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] (T : Finset ι)
-    (q : ι → MvPolynomial ι F) : ∃ D : {i // i ∉ T} → Derivation ℤ (MvPolynomial ι F) (MvPolynomial ι F),
-      ∀ k j : {i // i ∉ T}, D k (q j) = if k = j then (jacobianOff T q).det else 0 := by
-  refine ⟨fun k => ∑ l, (jacobianOff T q).adjugate l k • (pderiv (l : ι)).restrictScalars ℤ, fun k j => ?_⟩
-  have h := congrFun (congrFun (Matrix.mul_adjugate (jacobianOff T q)) j) k
-  rw [Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply] at h
-  change (∑ l, (jacobianOff T q).adjugate l k • (pderiv (l : ι)).restrictScalars ℤ) (q j) = _
-  rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
-  by_cases hkj : k = j
-  · subst hkj
-    simpa [jacobianOff, mul_comm] using h
-  · simpa [jacobianOff, mul_comm, hkj, Ne.symm hkj] using h
-
-theorem eval_map_sumAlgEquiv {N R ι F : Type} [CommRing F] (z : N → MvPolynomial ι F) (e : R → ι)
-    (W : MvPolynomial (N ⊕ R) F) :
-    eval z (map (rename e).toRingHom (sumAlgEquiv F N R W)) = aeval (Sum.elim z fun r => X (e r)) W := by
-  induction W using MvPolynomial.induction_on with
-  | C a => simp
-  | add P Q hP hQ => simp only [map_add, hP, hQ]
-  | mul_X P n hP =>
-    simp only [map_mul, hP]
-    congr 1
-    rcases n with n | r <;> simp
 
 def exponent {κ : Type} [Fintype κ] [DecidableEq κ] {D : ℕ} (β : κ → Fin (D + 1)) : κ →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun j => (β j : ℕ)

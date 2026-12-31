@@ -1,5 +1,9 @@
 import AbcConjecture.NumberFields.Effective.Correspondence.Constants
-import AbcConjecture.Foundations.WittJets.LengthDimension
+import AbcConjecture.Foundations.WittJets.LengthDimension.Main
+import AbcConjecture.Foundations.WittJets.LengthDimension.BlockWords
+import AbcConjecture.Foundations.WittJets.LengthDimension.BlockProducts.PolynomialFamilies
+import AbcConjecture.Foundations.WittJets.LengthDimension.BlockProducts.CellIdempotents
+import AbcConjecture.Foundations.WittJets.LevelOperators.WittAction
 
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators

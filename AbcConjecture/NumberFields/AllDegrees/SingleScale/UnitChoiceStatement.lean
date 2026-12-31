@@ -53,21 +53,8 @@ structure Pre (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ r : ℕ) (J
   sizes : S₀.sizes = baseSizes Q p r J t
   count : 30 * (r + 1) ^ n * (p + 1) ^ n ≤ U
 
-def SizesAdmissible : Prop := ∀ (F : Type) [Field F] [NumberField F] (n Q U p j₀ r : ℕ) (J t : ℝ), Params F n Q U p j₀ J t →
-  30 * (r + 1) ^ n * (p + 1) ^ n ≤ U → (∀ z ∈ baseSizes Q p r J t, t ^ 2 ≤ z ∧ z ≤ 2 * J ∧ z ≤ J / (U : ℝ) ^ 4) ∧
-    100 * (n : ℝ) * (baseSizes Q p r J t).card ≤ t ^ 3
 def WindowExists : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (ξ : ∀ P : Nat.Primes, CombOver (p := P) (A.A₀.res P) n),
   Laws A 2000 → 0 ≤ S₀.κ' → (∀ P ∈ S₀.W, Continued (S₀.ζ' P) (ξ P) S₀.κ' S₀.lam) → ∃ S : Window A n, Over S₀ S
-def PreBounds : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ r : ℕ) (J t : ℝ),
-  Pre S₀ S b C Q U p j₀ r J t → t ^ 20 ≤ (S.lam : ℝ) ∧ (S.lam : ℝ) * t ^ 29 ≤ J ^ (1 / 10 : ℝ) ∧ Real.exp (-t) ≤ J⁻¹ ∧
-    r + 1 ≤ U ∧ S.mg ≤ J ^ (3 / 5 : ℝ) ∧ 0 ≤ S.lost ∧ S.lost ≤ 24 * J ^ 5 ∧ S.tr ≤ 1 / t ∧ J ^ 8 ≤ S.card ∧
-    J ^ (1 / 5 : ℝ) ≤ S.Rm ∧ (S.Rm : ℝ) ≤ J ^ (1 / 4 : ℝ) ∧ 11 * n + 20 ≤ t
-def BaseLifts : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ r : ℕ) (J t : ℝ),
-  Pre S₀ S b C Q U p j₀ r J t → ∀ z ∈ baseSizes Q p r J t, (mkLift S U r J t).Base z
 def ScaleUnitInequalities : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ : ℕ) (J t : ℝ)
   (G : Generators A.F n (U ^ 13) (generatorSize A.F n (U ^ 13))), Pre S₀ S b C Q U p j₀ G.r J t → (mkCtx S Q U j₀ J t G).Nums
-def ScaleVariableLifts : Prop := ∀ {A : Host} {n : ℕ} (S₀ : Lev A.d₀ n) (S : Window A n) (b C Q U p j₀ : ℕ) (J t : ℝ)
-  (G : Generators A.F n (U ^ 13) (generatorSize A.F n (U ^ 13))), Pre S₀ S b C Q U p j₀ G.r J t →
-  (mkCtx S Q U j₀ J t G).HasOne ∧ (mkCtx S Q U j₀ J t G).Express
-
 end AbcNumberFields.DegreeFree.Layer

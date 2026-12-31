@@ -94,37 +94,6 @@ theorem win {η l : ℝ} (h0 : 0 < η) (h4 : η < 1 / 4) (hl : 0 ≤ l) : Window
         · exact hexp.trans (by gcongr)
     _ = _ := by ring
 
-theorem eventually_windowParameterBounds : ∀ᶠ s : Sc in adm, WindowParameterBounds s.eta s.lam := by
-  filter_upwards [ev_t 3, ev_lam_ge 0] with s ht hl
-  have h : s.t⁻¹ ≤ 1 / 3 := by rw [one_div]; gcongr
-  have h0 : 0 < s.t⁻¹ := by positivity
-  refine win (by change 0 < s.t⁻¹ ^ 2; positivity) ?_ hl
-  change s.t⁻¹ ^ 2 < _
-  nlinarith
-
-theorem ev_sqrt_wd : ∀ᶠ s : Sc in adm, s.t⁻¹ / 2 ≤ √(wd s.eta) ∧ √(wd s.eta) ≤ s.t⁻¹ := by
-  filter_upwards [eventually_windowParameterBounds, ev_t 1] with s h ht
-  have h0 : 0 < s.t⁻¹ := by positivity
-  have e : s.eta = s.t⁻¹ ^ 2 := rfl
-  refine ⟨Real.le_sqrt_of_sq_le ?_, Real.sqrt_le_iff.2 ⟨h0.le, e ▸ h.wd_le⟩⟩
-  have := h.wd_ge
-  rw [e] at this ⊢
-  nlinarith
-
-theorem ev_slope : ∀ᶠ s : Sc in adm, 0 ≤ (1 + 3 / √s.t) * lo s.eta s.lam * wd s.eta ∧
-    (1 + 3 / √s.t) * lo s.eta s.lam * wd s.eta ≤ s.lam := by
-  filter_upwards [eventually_windowParameterBounds, ev_t 1, ev_lam_ge 0] with s h ht hl
-  have h₁ : 1 ≤ √s.t := Real.one_le_sqrt.2 ht
-  have h₂ : 3 / √s.t ≤ 3 := div_le_self (by norm_num) h₁
-  have h₃ : 0 ≤ lo s.eta s.lam := by linarith [h.lo_ge]
-  have h₄ : 0 ≤ wd s.eta := by linarith [h.wd_ge, h.pos]
-  refine ⟨by positivity, ?_⟩
-  calc (1 + 3 / √s.t) * lo s.eta s.lam * wd s.eta ≤ (1 + 3) * s.lam * (1 / 4) := by
-        gcongr
-        · exact h.lo_le
-        · linarith [h.wd_le, h.small]
-    _ = s.lam := by ring
-
 section Ga
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResData p} {n j : ℕ} {lam η α : ℝ} (T : Tower W n lam η)
 

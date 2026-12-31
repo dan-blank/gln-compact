@@ -43,11 +43,9 @@ def IntoTorus : Prop := ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq �
 def TowerNumbers : Prop := ∀ g : ℕ, let Z := ((fair (2 ^ (20000 * (g + 1) ^ 4 + 1)))^[9 ^ 9])^[3 * (g + 1) + 3] (2 * 2 ^ 2 ^ g)
   2 ^ Z ^ (2 * g + 5) ≤ tower 3 (10 ^ 15 * (g + 1) ^ 5)
 
-def NextLocusOf : Prop := Descent.Cut → ∀ a G G', Step a G G' → NextLocus a G'
 def IsolatedHeightOf : Prop := ∀ a G G', Step a G G' → Lang.RootHeight G → EtaleParameters a G → IsolatedHeight a G'
 def TorusViolatorOf : Prop := ∀ a G, IsMonotoneDominating a G → (NormalFields a G fun g => 2 ^ G g) → TorusInequality a G → NextLocus a G →
   IsolatedHeight a G → TorusViolator a G
-def GainOfFramesOf : Prop := Sharp.Limit.PrimePlaces → Sharp.End.RankOneDet → GainOfFrames
 def FramesRatOf : Prop := PolyDominatingIterateLaws → Slow.FrameSumLe → Leaf QuotHeight → Leaf TangentQuot → GainOfFrames → IntoTorus →
   TowerNumbers → (∀ a, TorusViolator a (fair a)^[9 ^ 9]) → FramesRatTower
 end AbcNumberFields.V.Four

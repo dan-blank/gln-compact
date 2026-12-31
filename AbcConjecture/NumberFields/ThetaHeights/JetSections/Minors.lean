@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.ThetaHeights.JetSections.JetLifts
+public import AbcConjecture.NumberFields.ThetaHeights.JetSections.SmoothFamilies
 
 @[expose] public section
 

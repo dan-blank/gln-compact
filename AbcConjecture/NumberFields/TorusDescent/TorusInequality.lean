@@ -7,11 +7,6 @@ noncomputable section
 namespace AbcNumberFields.TorusTowers
 open MvPolynomial NumberField AbcFoundations.WittJets.WittPolynomials AbcNumberFields.V AbcNumberFields.V.Four AbcNumberFields.V.EffectiveHeightInequalities
 
-theorem hasRelation_mono {σ : Type} {e e' : ℕ} {h h' : ℝ} {t : σ → ℚ} (H : HasRelation e h t) (he : e ≤ e') (hh : h ≤ h') :
-    HasRelation e' h' t :=
-  let ⟨P, h₁, h₂, h₃, h₄⟩ := H
-  ⟨P, h₁, h₂.trans he, fun a => (h₃ a).trans hh, h₄⟩
-
 theorem exists_gainOrder {r K k l y : ℕ} (hr : 0 < r) (hK : r ≤ K) (hk : 0 < k) (hl : 100 * k * (K + 1) ^ 2 * (y + K + 1) ≤ l) :
     ∃ l', l' + (r - 1) * (l + 10 * K + 10 + 1) = r * (l - y - 4) ∧ l' ≤ l + 10 * K + 10 ∧
       2 * k * (K * (l + 10 * K + 10 - l') + 4 * (K + 1) ^ 2) ≤ l' ∧ 10 * K + 10 ≤ l := by

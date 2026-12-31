@@ -15,35 +15,13 @@ structure IsJet (p : ℕ) {A K : Type*} [CommRing A] [CommRing K] (π : A →+* 
 
 variable {p : ℕ} {A A' K K' : Type*} [CommRing A] [CommRing A'] [CommRing K] [CommRing K']
 
-theorem map_carry (φ : K →+* K') (a b : K) : φ (carry p a b) = carry p (φ a) (φ b) := by
-  simp [carry]
-
 namespace IsJet
 
 variable {π : A →+* K} {ε ε' : K} {δ δ' : A → K}
 
-theorem add (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
-    IsJet p π (ε + ε') fun a => δ a + δ' a :=
-  ⟨fun a b => by rw [h.map_add, h'.map_add]; ring, fun a b => by rw [h.map_mul, h'.map_mul]; ring⟩
-
 theorem sub (h : IsJet p π ε δ) (h' : IsJet p π ε' δ') :
     IsJet p π (ε - ε') fun a => δ a - δ' a :=
   ⟨fun a b => by rw [h.map_add, h'.map_add]; ring, fun a b => by rw [h.map_mul, h'.map_mul]; ring⟩
-
-theorem sum {ι : Type*} (s : Finset ι) (t w : ι → K) (γ : ι → A → K)
-    (h : ∀ i ∈ s, IsJet p π (w i) (γ i)) :
-    IsJet p π (∑ i ∈ s, t i * w i) fun a => ∑ i ∈ s, t i * γ i a := by
-  refine ⟨fun a b => ?_, fun a b => ?_⟩
-  · rw [Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun i hi => by rw [(h i hi).map_add]; ring
-  · rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun i hi => by rw [(h i hi).map_mul]; ring
-
-theorem comp (h : IsJet p π ε δ) (ψ : A' →+* A) : IsJet p (π.comp ψ) ε fun a => δ (ψ a) :=
-  ⟨fun a b => by rw [ψ.map_add, h.map_add]; rfl, fun a b => by rw [ψ.map_mul, h.map_mul]; rfl⟩
-
-theorem map (h : IsJet p π ε δ) (φ : K →+* K') : IsJet p (φ.comp π) (φ ε) fun a => φ (δ a) :=
-  ⟨fun a b => by simp [h.map_add, map_carry], fun a b => by simp [h.map_mul]⟩
 
 end IsJet
 

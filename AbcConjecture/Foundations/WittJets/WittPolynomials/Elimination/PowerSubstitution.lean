@@ -34,13 +34,6 @@ theorem up_apply_of_not_mem (a : σ →₀ ℕ) {w : τ} (hw : w ∉ Set.range f
   | add a b ha hb => rw [map_add, Finsupp.add_apply, ha, hb]
   | single u k => rw [up_single, Finsupp.single_apply, ite_eq_right fun h => hw ⟨u, h⟩]
 
-theorem up_injective (hf : Function.Injective f) (he : ∀ v, e v ≠ 0) : Function.Injective (up f e) := by
-  intro a b h
-  ext v
-  have := DFunLike.congr_fun h (f v)
-  rw [up_apply hf, up_apply hf] at this
-  exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (he v)) this
-
 theorem exists_up [Finite σ] (hf : Function.Injective f) {b : τ →₀ ℕ} (h0 : ∀ w ∉ Set.range f, b w = 0)
     (hd : ∀ v, e v ∣ b (f v)) : ∃ a, up f e a = b := by
   choose a ha using hd

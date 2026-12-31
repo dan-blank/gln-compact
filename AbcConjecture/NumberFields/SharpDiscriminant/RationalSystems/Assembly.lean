@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.SharpDiscriminant.RationalSystems.RetractionStatements
-public import AbcConjecture.NumberFields.SharpDiscriminant.ProductFormula.Statements
 
 @[expose] public section
 

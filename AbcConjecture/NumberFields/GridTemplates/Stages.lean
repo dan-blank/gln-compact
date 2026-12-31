@@ -10,14 +10,6 @@ open AbcNumberFields.E AbcNumberFields.E.Homog
 
 variable [Size]
 
-def C2 : Prop := ∀ (d n M : ℕ) (p : ℕ) [Fact p.Prime], Size.grid d n M < p →
-    ∀ (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (ι : Type) [Fintype ι] [DecidableEq ι] (dep : ι → ℕ)
-      (Ξ : ι → MvPolynomial (Fin d) ℤ) (e₀ : ℕ) (T : Finset ι) (N θ θ' : ℝ) (Q : O K dep),
-      (∀ l, dep l ≤ n) → (∀ l, (Ξ l).totalDegree ≤ e₀) → 0 < θ → e₀ * N ≤ M * θ → Q ∈ weightedDegreeLE p dep K 1 N →
-      (∀ ω : Fin d → ℤ, (∀ i, 0 ≤ ω i ∧ ω i ≤ Size.grid d n M) →
-        Q ∈ indGt dep K (auxiliaryPoint p K fun l => eval ω (Ξ l)) (towerIndicator T) (θ' + θ)) →
-      ∀ z : Fin d → ℤ, Q ∈ indGt dep K (auxiliaryPoint p K fun l => eval z (Ξ l)) (towerIndicator T) θ'
-
 def C9Y : Prop := C1f → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →
   ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (p : ℕ) [Fact p.Prime] (N : ℝ)
@@ -73,21 +65,6 @@ def C8f : Prop := ∀ (ι φ : Type) [Fintype ι] [Fintype φ] (s k : ℕ), Fint
     (∀ j < s, (∀ f, g j f ≤ k ∧ 0 ≤ dpt j f ∧ dpt j f ≤ 1 / 4) ∧ 0 ≤ γ j ∧ γ j + 1 / k ≤ ∑ f, g j f * dpt j f) →
     ∃ x : Idx ι φ s k, IndexFitsDatum x g τ γ ∧ Gap x (fun i f => dpt i f) ∧
       ∀ (i : Fin s) (f : φ), x.2.2.2 i f = true ↔ (1 ≤ g i f ∧ 1 / (Size.sz k : ℝ) ≤ dpt i f)
-
-def C9 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → Large ι κ φ n s k →
-  ∀ (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ) (x : Idx ι φ s k) (p : ℕ) [Fact p.Prime] (N : ℝ)
-    (y' : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ),
-    IndexFitsDatum x g τ γ → (∀ i, (ρ i).totalDegree ≤ k) → (∀ j, j < s → ∀ f, (u j f).totalDegree ≤ k) →
-    Size.sz k < p → (Size.sz k : ℝ) ≤ N → N ^ 3 ≤ p → Cong p n y' (yv (s := s) (k := k) n z ρ u) →
-    ∀ (i : Fin s) (P : Fin (mC k s (i + 1) N) → O (JetTheory.Kb p) (fun _ : ι => n)),
-      (∀ a, P a ∈ newS p n k (fun c => aeval (uni p (fun _ : ι => n) (JetTheory.Kb p)) (ρ c)) τ γ
-          (fun j f => bar p _ _ (MvPolynomial.map (Int.castRingHom _) (u j f)) ^ g j f) i) →
-      ∀ R : O (JetTheory.Kb p) (templateDepth ι κ φ n s), R ∈ weightedDegreeLE p _ _ (towerIndicator (StageTowers κ i)) (muC k s (i + 1) * N) →
-        R ∈ weightedDegreeLE p _ _ 1 (nuC k s (i + 1) * N) →
-        ∃ h : (∏ a, emb (κ := κ) (φ := φ) (s := s) p n (P a)) * R ∈ PolynomialsDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) N,
-          (⟨_, h⟩ : PolynomialsDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) N) ∈ WordSpace₂ p (templateDepth ι κ φ n s) N y' (Kw κ n x i)
 
 def C9c : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →

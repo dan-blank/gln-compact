@@ -36,7 +36,4 @@ def SiegelSet (c : ℝ) (τ : Matrix (Fin g) (Fin g) ℂ) : Prop :=
 def InQuarterClass {M : ℕ} (c : Characteristic g M) (s : Characteristic g 2) : Prop :=
   ∀ j, (c.1 j : ℕ) % (M / 2) = s.1 j * (M / 4) ∧ (c.2 j : ℕ) % (M / 2) = s.2 j * (M / 4)
 
-def transversalProduct (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (σ : Characteristic g 2 → Characteristic g M) : ℂ :=
-  ∏ s, thetaConstant M τ (σ s)
-
 end AbcNumberFields.ThetaHeights

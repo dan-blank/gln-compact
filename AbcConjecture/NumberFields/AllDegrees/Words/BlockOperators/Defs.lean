@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.AllDegrees.WittPointCorrespondence
-import AbcConjecture.Foundations.WittJets.LengthDimension.JointProduct
 import AbcConjecture.Foundations.WittJets.LengthDimension.BlockProducts.BlockOperators
 
 open scoped NNReal BigOperators

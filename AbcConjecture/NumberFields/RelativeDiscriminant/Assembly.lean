@@ -29,8 +29,7 @@ import AbcConjecture.NumberFields.TorusDescent.Pivots
 import AbcConjecture.NumberFields.HeightInequalities.Effective.PolynomialBounds.CuttingFreeCoordinate
 import AbcConjecture.NumberFields.HeightInequalities.CurveHeights.BalancedDenominator
 import AbcConjecture.NumberFields.HeightInequalities.Towers.Fibre.Main
-import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.SymbolIntegrality
-import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.Roots
+import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.SymbolDegrees
 import Mathlib.NumberTheory.Ostrowski
 import Mathlib.Topology.Algebra.Ring.Basic
 import AbcConjecture.NumberFields.HeightInequalities.Effective.GenericPoint.RelativeLift
@@ -65,13 +64,5 @@ theorem monomialFormula_of_stages (s : FormulaStages) (a : ℕ) : From (level a 
       (sectionTaylorOf_holds clear a _ _ (up 1 3 (by norm_num))
         (PolynomialLeaves.deform_holds a _ _ (up 0 1 (by norm_num))))
       (eliminationPowerOf_holds clear Elimination.elim a _ _ (up 0 3 (by norm_num))))
-
-theorem RelativeAt.mono {r n C E C' E' : ℕ} (h : RelativeAt r n C E) (hC : C ≤ C') (hE : E ≤ E') :
-    RelativeAt r n C' E' := fun k F _ _ _ _ _ hr x h₀ h₁ => by
-  have low := (Two.levelLaws E' k).2.2.2.1 C E hE
-  have high := (Two.levelLaws E' k).2.1 C C' hC
-  have := h k F hr x h₀ h₁
-  unfold Two.level logRootDisc at low high
-  linarith
 
 end AbcNumberFields.Relative

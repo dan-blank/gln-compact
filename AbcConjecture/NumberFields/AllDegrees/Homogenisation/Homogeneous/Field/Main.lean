@@ -15,8 +15,6 @@ namespace AbcNumberFields.DegreeFree.Homog
 
 theorem hPre : HomogenisedHypotheses := hPre_of houseLaws weightLaws prePlaces
 
-theorem hVal : HomogenisedPointBounds := hVal_of valNumbers houseLaws valOld quotientTowerValuesSmall_holds remainderTowerValuesSmall_holds
-
 theorem hRel : HomogenisedRelationsVanish₂ := hRel_of relSlow relVanish
 
 theorem mapRel : MapRel := mapRel_of mapHom mapWeight

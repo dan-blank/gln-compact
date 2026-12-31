@@ -42,11 +42,6 @@ def HasSlopeDegreeLECost {R : Type} [CommRing R] [Algebra K R] {s H : ℕ} (Φ :
     (Q : JetPolynomial₂ R s m) : Prop :=
   ∀ b, (slopeDegreeSlackCost p g α i₀ x b < 0 → Q.coeff b = 0) ∧ Q.coeff b ∈ Φ.F (slopeDegreeSlackCost p g α i₀ x b).toNat
 
-def SlopeDegreeCostFiltrationLaws : Prop := ∀ (s H m g α : ℕ) (R : Type) [CommRing R] [Algebra K R] (Φ : Deg K R s H) (i₀ : Fin s),
-  ∃ Ψ : Fil (JetPolynomial₂ R s m), Monotone Ψ.F ∧ (∀ x Q, Q ∈ Ψ.F x ↔ HasSlopeDegreeLECost p K Φ g α i₀ x Q) ∧
-    (∀ (D : ℕ) r, r ∈ Φ.F D → C r ∈ Ψ.F D) ∧
-    ∀ v : Fin s × Fin m, X v ∈ Ψ.F ((α * ((v.2 : ℕ) + 1) - exchangeRadius g i₀ v.1 : ℤ) * (p : ℤ) ^ ((v.2 : ℕ) + 1))
-
 def HenselBall : Prop := ∀ (s g H m : ℕ) (R : Type) [CommRing R] [Algebra K R] (Φ : Deg K R s H) (y : R)
   (ξ : Fin s → R) (E : Edge p K Φ g y ξ), 0 < g → ∃ η : Fin m → JetPolynomial₂ R s m,
     (∀ α ≥ 8 * g, ∀ j : Fin m, HasSlopeDegreeLECost p K Φ g α E.i₀ ((α * ((j : ℕ) + 1) - 4 * g : ℤ) * (p : ℤ) ^ ((j : ℕ) + 1))
@@ -55,24 +50,6 @@ def HenselBall : Prop := ∀ (s g H m : ℕ) (R : Type) [CommRing R] [Algebra K 
       Y.coeff 0 = f y → (∀ i, (x i).coeff 0 = f (ξ i)) →
       (∀ j ≤ m, (evW p K (fun o : Option (Fin s) => o.elim Y x) E.P).coeff j = 0) →
       ∀ j : Fin m, Y.coeff ((j : ℕ) + 1) = eval₂ f.toRingHom (fun v => (x v.1).coeff ((v.2 : ℕ) + 1)) (η j)
-
-def HenselBallOf : Prop := WittBall p → TaylorBound → TopCoeffLinear p → SlopeDegreeCostFiltrationLaws p K → HenselBall p K
-
-def Shell {s m : ℕ} (l y w₀ : ℕ) (b : Fin s × Fin m →₀ ℕ) : Prop :=
-  (∀ i, |(Finsupp.weight (wD p i) b : ℤ) - l * p ^ m| ≤ y * p ^ m) ∧
-    Finsupp.weight (wW p) b ≤ w₀ ∧ w₀ ≤ Finsupp.weight (wW p) b + y * p ^ m
-
-def exchange {R : Type} [CommRing R] {s m : ℕ} (i₀ : Fin s) (η : Fin m → JetPolynomial₂ R s m) (M' : R) (N : ℕ)
-    (Q : JetPolynomial₂ R s m) : JetPolynomial₂ R s m :=
-  C (M' ^ N) * aeval (fun v : Fin s × Fin m => if v.1 = i₀ then η v.2 else X v) Q
-
-def ExchangeBound : Prop := ∀ (s H m g l c w₀ D : ℕ) (R : Type) [CommRing R] [Algebra K R] (Φ : Deg K R s H)
-  (i₀ : Fin s) (M M' : R) (η : Fin m → JetPolynomial₂ R s m) (Q : JetPolynomial₂ R s m), M * M' = 1 → M ∈ Φ.F g → M' ∈ Φ.F g →
-  (∀ α ≥ 8 * g, ∀ j : Fin m, HasSlopeDegreeLECost p K Φ g α i₀ ((α * ((j : ℕ) + 1) - 4 * g : ℤ) * (p : ℤ) ^ ((j : ℕ) + 1))
-    (C (M' ^ p ^ ((j : ℕ) + 1)) * η j)) →
-  (∀ b ∈ Q.support, Shell p l c w₀ b) → (∀ b, Q.coeff b ∈ Φ.F D) →
-  WeightedDegreeLe (wW p) w₀ (exchange i₀ η M' (l * p ^ m) Q) ∧
-    ∀ y ≥ c, ∀ b, Shell p l y w₀ b → (exchange i₀ η M' (l * p ^ m) Q).coeff b ∈ Φ.F (D + 25 * g * s * y * p ^ m)
 
 def ChartSubst : Prop := ∀ (s m : ℕ) (R : Type) [CommRing R] [Algebra K R] (e : Fin s → ℤ) (i₀ : Fin s) (Q : JetPolynomial₂ R s m),
   (∀ N, WeightedDegreeLe (wW p) N Q → WeightedDegreeLe (wW p) N (chartZ p R m e i₀ Q)) ∧
@@ -110,23 +87,5 @@ def SequentialKernel : Prop := ∀ (U R ι : Type) [AddCommGroup U] [Module K U]
   [Module K R] [Fintype ι] (st : ι → ℕ) (f : ι → U →ₗ[K] R) (W : ι → Submodule K R), (∀ n, Module.Finite K (W n)) →
   (∀ n u, (∀ n', st n' < st n → f n' u = 0) → f n u ∈ W n) →
   ∑ n, Module.finrank K (W n) < Module.finrank K U → ∃ u ≠ 0, ∀ n, f n u = 0
-
-def frameExpansion {R : Type} [CommRing R] [Algebra K R] {s H g m : ℕ} {Φ : Deg K R s H} {B : Type}
-    [DecidableEq B] (𝒯 : Tree p K Φ g B) (η : B → Fin m → JetPolynomial₂ R s m) (N : ℕ) (Q₀ : JetPolynomial₂ R s m) :
-    ℕ → B → JetPolynomial₂ R s m
-  | 0, _ => Q₀
-  | n + 1, β => if h : β = 𝒯.root then Q₀ else
-      exchange (𝒯.pos β) (η β) (𝒯.E β h).M' N (frameExpansion 𝒯 η N Q₀ n (𝒯.par β))
-
-def ExpansionIdentity : Prop := ∀ (s g H m N : ℕ) (B R : Type) [DecidableEq B] [CommRing R] [Algebra K R]
-  (Φ : Deg K R s H) (𝒯 : Tree p K Φ g B) (η : B → Fin m → JetPolynomial₂ R s m),
-  (∀ β (h : β ≠ 𝒯.root) (A : Type) [CommRing A] [Algebra K A] (f : R →ₐ[K] A) (Y : WittVector p A)
-      (x : Fin s → WittVector p A), Y.coeff 0 = f (𝒯.ξ (𝒯.par β) (𝒯.pos β)) → (∀ i, (x i).coeff 0 = f (𝒯.ξ β i)) →
-      (∀ j ≤ m, (evW p K (fun o : Option (Fin s) => o.elim Y x) (𝒯.E β h).P).coeff j = 0) →
-      ∀ j : Fin m, Y.coeff ((j : ℕ) + 1) = eval₂ f.toRingHom (fun v => (x v.1).coeff ((v.2 : ℕ) + 1)) (η β j)) →
-  ∀ (Q₀ : JetPolynomial₂ R s m) (A : Type) [CommRing A] [Algebra K A] (z : 𝒯.Pt p K m A) (β : B),
-    eval₂ z.f.toRingHom (fun v => (z.x 𝒯.root v.1).coeff ((v.2 : ℕ) + 1)) Q₀ =
-      z.f (𝒯.jac β) ^ N *
-        eval₂ z.f.toRingHom (fun v => (z.x β v.1).coeff ((v.2 : ℕ) + 1)) (frameExpansion p K 𝒯 η N Q₀ (𝒯.rk β) β)
 
 end AbcNumberFields.SharpDiscriminant.Aux

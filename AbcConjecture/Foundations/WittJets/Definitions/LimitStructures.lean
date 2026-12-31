@@ -16,16 +16,8 @@ abbrev RelativeDimensionFunction := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), ℝ 
   LatticeWord (Letter (Pt (ZMod (p ^ n)))) → LatticeWord (Letter (Pt (ZMod (p ^ n)))) → ℝ
 abbrev ExactnessPredicate := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheory.ResData p) (n : ℕ), Comb W n → ℝ → Prop
 
-def one : Finset (Fin 7) := {0, 1, 4, 5, 6}
 def sig {A : Type} [CommRing A] (v : Fin 3) (e : ℕ) (z : Fin 3 → A) : Pt A :=
   ![![z 1 ^ e * z 2, z 0, z 1 ^ e * z 2 - z 0] v, ![z 0, z 1 ^ e * z 2, z 0] v, 0, 0, z 1, z 2, z 1]
-def sigmaLocusPoint {A : Type} [CommRing A] (v : Fin 3) (z : Fin 2 → A) : Pt A :=
-  ![z 0, z 1, z 0, z 1, 0, 0, ![z 0, z 1, z 0 + z 1] v]
-def grid (d B : ℕ) : List (Fin d → ℤ) :=
-  (Finset.univ : Finset (Fin d → Fin (B + 1))).toList.map fun z i => ((z i : ℕ) : ℤ)
-def up (A : Type) [IntCast A] (x : LatticeWord (Letter (Pt ℤ))) : LatticeWord (Letter (Pt A)) :=
-  x.map (Letter.map fun z l => (z l : A))
-
 structure Cst where
   n : ℕ
   r₀ : ℕ
@@ -42,39 +34,8 @@ structure Cst where
 namespace Cst
 variable (c : Cst)
 def wH : Fin 7 → ℝ≥0 := ![0, 0, 0, 0, 1, 1, 1]
-def w₁ : Fin 7 → ℝ≥0 := ![c.τa, c.τb, 0, 0, 0, 0, 0]
-def w₂ : Fin 7 → ℝ≥0 := ![c.τa, c.τb, c.τa, c.τb, 0, 0, 0]
 def h {V : Type} : LatticeWord (Letter V) := .atom (.c wH c.θ)
-def o (γ : ℝ) : LatticeWord (Letter (Pt ℤ)) := .atom (.t 0 {6} γ)
-def a (v : Fin 3) (e : ℕ) : LatticeWord (Letter (Pt ℤ)) :=
-  .sups (.atom (.t (sig v e 0) one (5 * c.θ))) ((grid 3 c.B).map fun z => .atom (.t (sig v e z) one (5 * c.θ)))
-def d (v : Fin 3) : LatticeWord (Letter (Pt ℤ)) :=
-  .sups (.atom (.t (sigmaLocusPoint v 0) Finset.univ (3 * c.θ)))
-    ((grid 2 c.B).map fun z => .atom (.t (sigmaLocusPoint v z) Finset.univ (3 * c.θ)))
-open Classical in
-def types : Finset (Fin 3 × ℕ) := (Finset.univ ×ˢ Finset.Icc 1 (c.r₀ ^ 2)).filter fun q => 0 < c.g q.2
-def k₁ : LatticeWord (Letter (Pt ℤ)) :=
-  .sups (c.h ⊔ .atom (.c c.w₁ c.γ₁)) (c.types.toList.map fun q => c.a q.1 q.2 ⊓ o (c.g q.2 + 4 * c.θ))
-def k₂ : LatticeWord (Letter (Pt ℤ)) :=
-  .sups (c.h ⊔ .atom (.c c.w₂ c.γ₂)) ([1, 2].map fun v => c.k₁ ⊓ c.d v ⊓ o (c.g₂ + 2 * c.θ))
-
-structure Facts (D : RelativeDimensionFunction) (p : ℕ) [Fact p.Prime] (N : ℝ) : Prop where
-  free : ∀ (z z' : Pt (ZMod (p ^ c.n))) (T T' : Finset (Fin 7)) θ', T ⊆ T' → (∀ l ∈ T, z l = z' l) → 0 ≤ θ' →
-    D p c.n N (.atom (.t z T' θ')) (.atom (.t z' T θ')) = 0
-  atom_transfer : ∀ (z z' : Pt (ZMod (p ^ c.n))) (T T' : Finset (Fin 7)) θ', T ⊆ T' → (∀ l ∈ T, (l : ℕ) < 4 → z l = z' l) →
-    0 ≤ θ' → D p c.n N (.atom (.t z T' θ')) (.atom (.t z' T (θ' + c.θ)) ⊔ c.h) = 0
-  span₁ : ∀ q ∈ c.types, ∀ z, D p c.n N (.atom (.t (sig q.1 q.2 z) one (4 * c.θ))) (up _ (c.a q.1 q.2)) = 0
-  span₂ : ∀ v z, D p c.n N (.atom (.t (sigmaLocusPoint v z) Finset.univ (2 * c.θ))) (up _ (c.d v)) = 0
-  diagonal_bound : ∀ x y : ZMod (p ^ c.n), IsUnit y → IsUnit (x + y) →
-    c.ph ≤ D p c.n N (.atom (.t ![x, y, x, y, 0, 0, 0] Finset.univ c.θ)) (up _ c.k₂)
 end Cst
-
-def AlgFor (D : RelativeDimensionFunction) : Prop :=
-  ∃ C : ℝ, ∀ (r₀ : ℕ) (L : ℝ) (τa τb : ℝ≥0), 1 ≤ r₀ → τa ≤ 3 / 5 → 1 / 2 ≤ τb → τb ≤ 3 / 5 →
-    ∃ (c : Cst) (T Λ N₀ P₀ : ℝ), c.r₀ = r₀ ∧ c.τa = τa ∧ c.τb = τb ∧ 0 < c.n ∧ 0 < T ∧ L ≤ Λ ∧ 0 < c.θ ∧ 0 < c.ph ∧
-      (∀ e : ℕ, 1 ≤ e → e ≤ r₀ ^ 2 → T * ((e - 1) * Λ - C * e) ≤ c.g e) ∧
-      0 ≤ c.γ₁ ∧ c.γ₁ ≤ T * ((τa + τb) * Λ + C) ∧ 0 ≤ c.γ₂ ∧ c.γ₂ < c.g₂ ∧
-      ∀ (p : ℕ) [Fact p.Prime] (N : ℝ), P₀ ≤ p → N₀ ≤ N → N ^ 3 ≤ p → c.Facts D p N
 
 def RelLengthDimensionComparison (X : ExactnessPredicate) (D : RelativeDimensionFunction) : Prop :=
   ∀ (n : ℕ) {V : Type} (𝒲 : List (LatticeWord (Letter V) × LatticeWord (Letter V))) (η : ℝ), 0 < n →

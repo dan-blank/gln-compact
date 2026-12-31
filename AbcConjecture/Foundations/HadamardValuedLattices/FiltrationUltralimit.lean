@@ -53,9 +53,6 @@ theorem lim_box (hx : Fil.UniformlySquareIntegrable 𝒰 x) (hy : Fil.UniformlyS
   U.lim_eq ((U.isLim hx).box (U.isLim hy))
 theorem lim_smul (hx : Fil.UniformlySquareIntegrable 𝒰 x) {t : I → ℝ≥0} {τ : ℝ≥0} (ht : Tendsto t 𝒰 (𝓝 τ)) :
     Fil.UniformlySquareIntegrable 𝒰 (fun i => t i • x i) ∧ U.lim (fun i => t i • x i) = τ • U.lim x := U.lim_eq ((U.isLim hx).smul ht)
-theorem lim_addConst (hx : Fil.UniformlySquareIntegrable 𝒰 x) {c : I → ℝ} {γ : ℝ} (hc : Tendsto c 𝒰 (𝓝 γ)) :
-    Fil.UniformlySquareIntegrable 𝒰 (fun i => (x i).addConst (c i)) ∧
-      U.lim (fun i => (x i).addConst (c i)) = (U.lim x).addConst γ := U.lim_eq ((U.isLim hx).addConst hc)
 theorem lim_ind (S : ∀ i, L i) :
     Fil.UniformlySquareIntegrable 𝒰 (fun i => Fil.ind (S i)) ∧ U.lim (fun i => Fil.ind (S i)) = Fil.ind (U.cls S) :=
   U.lim_eq (.ind U S)

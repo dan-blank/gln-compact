@@ -133,11 +133,4 @@ theorem CurveStages.all (h : CurveStages) : UptoEnergy :=
   have uEnergy : UptoEnergy := ⟨uHyper, @h.sEnergy uHyper⟩
   uEnergy
 
-theorem CurveStages.out (h : CurveStages) (t : HasTheta) : ZeroSum ∧ Integral ∧ SumOne ∧ Split ∧ CycleOrth ∧ Simple ∧
-    Riemann ∧ OneCurve ∧ NotProduct ∧ Albanese ∧ TorelliLaw ∧ SymLaws ∧ Hyper ∧ EnergyBound ∧ SeesForm :=
-  have := h.all
-  ⟨Curve.zeroSum, Curve.integral t, Curve.sumOne t, Curve.split t, Curve.cycleOrth, Curve.simple, Curve.riemann,
-    Curve.oneCurve t, Curve.notProduct t, Curve.albanese t, Curve.torelliLaw t, Curve.symLaws t, Curve.hyper,
-    Curve.energyBound, Curve.seesForm⟩
-
 end AbcNumberFields.Torelli

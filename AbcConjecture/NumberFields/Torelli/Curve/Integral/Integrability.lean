@@ -109,11 +109,6 @@ theorem AreaIntegrable.fun_mul (hi : S.AreaIntegrable h) (ha : AEStronglyMeasura
     S.AreaIntegrable fun P => a P * h P := by
   rw [AreaIntegrable, integralC_dens_fun_mul]; exact MeasureTheory.Integrable.bdd_mul hi ha (ae_of_all _ hA)
 
-theorem AreaIntegrable.mono (hi : S.AreaIntegrable h) (hk : AEStronglyMeasurable (S.dens k) S.area)
-    (e : ∀ᶠ P in cofinite, ‖k P‖ ≤ ‖h P‖) : S.AreaIntegrable k :=
-  MeasureTheory.Integrable.mono hi hk (ae_of_cofinite (e.mono fun P hP => by
-    rw [integralC_norm_dens, integralC_norm_dens]; exact mul_le_mul_of_nonneg_right hP (wt_pos P).le))
-
 theorem int_zero : S.int (fun _ => 0) = 0 := by simp [int, dens_eq]
 
 theorem int_add (hi : S.AreaIntegrable h) (hk : S.AreaIntegrable k) : S.int (fun P => h P + k P) = S.int h + S.int k := by

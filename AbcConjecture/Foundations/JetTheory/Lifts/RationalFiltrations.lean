@@ -36,38 +36,6 @@ private theorem ev_most {C₀ : ℕ} (h₀ : 10 ≤ C₀) (b c : ℕ) : ∀ᶠ s
 
 variable (hA : HeightLaws d C) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include hA
-private theorem party_exists_isRat_near_partitionFiltration (c : ℕ) : ∀ᶠ s : Sc in adm, ∀ x : LeveledPartitionParty Name, x.Plus → nrm (A.F x) ^ 2 ≤ s.t ^ 2 →
-    ∃ w, IsRat d w (s.t ^ 2) (s.lam ^ 1) ∧ dist w (A.F x) ≤ s.ti c := by
-  filter_upwards [eventually_dist_clip_le₂ (c + 1), eventually_mul_tinyError_succ_le 2 c, ev_t 121, ev_lam 1 2, ev_lam (2 * C) 1, ev_lam_ge 1]
-    with s clip ⟨δ₀, δ₁, δ₂⟩ ht hl hC hl₁ x hx norm
-  have hn : nrm (A.F x) ≤ s.t := (pow_le_pow_iff_left₀ (nrm_nonneg _) (by linarith) two_ne_zero).1 norm
-  obtain ⟨a, ha⟩ : ∃ a : ℝ≥0, (a : ℝ) = s.t ^ 2 - 1 := ⟨⟨_, by nlinarith⟩, rfl⟩
-  have far : 10 * √s.t * nrm (A.F x) ≤ a := by
-    have root : 11 ≤ √s.t := Real.le_sqrt_of_sq_le (by linarith)
-    have sq : √s.t * √s.t = s.t := Real.mul_self_sqrt (by linarith)
-    calc 10 * √s.t * nrm (A.F x) ≤ 10 * √s.t * s.t := by gcongr
-      _ ≤ (s.t - 1) * s.t := by gcongr; nlinarith
-      _ ≤ a := by nlinarith
-  have tail := clip (A.F x) a (party_subG_F_of_plus hx) (by linarith [le_self_pow₀ hl₁ (c.add_one_ne_zero)]) far
-  obtain ⟨fin, height⟩ := hA.partitionHeightBound x _ 0 δ₀ a hx
-  have near : dist (((A.F x).round _ 0 δ₀).clip a) (A.F x) ≤ s.ti c := by
-    have lip := (Fil.lipschitzWith_one_clip a).dist_le_mul (A.F x) ((A.F x).round _ 0 δ₀)
-    have round := Fil.dist_round (θ := 0) δ₀ (A.F x)
-    rw [mass_arith A, Real.sqrt_one, mul_one] at round
-    rw [NNReal.coe_one, one_mul] at lip
-    rw [dist_comm] at tail
-    linarith [dist_triangle_left (((A.F x).round _ 0 δ₀).clip a) (A.F x) ((A.F x).clip a)]
-  obtain ⟨ctr, mean⟩ := dist_centered_le (mass_arith A) (((A.F x).round _ 0 δ₀).clip a) (A.toLeveledPartitionPartyModel.mean_F hx).1
-  refine ⟨_, (IsRat.ctr hA fin (inRange_clip_self a _)).mono (by linarith) (height.trans ?_), ctr.trans near⟩
-  have := mul_le_mul_of_nonneg_left (show nrm (A.F x) + s.ti (c + 1) ≤ 2 * s.t by linarith) hA.nonneg
-  rw [pow_one] at hC ⊢
-  linarith
-theorem op_F (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm, ∀ {Γ : Type} (Z : NameSampleSpace → Γ), Loc Z → H Z ≤ s.t ^ 2 →
-    ∃ w, IsRat d w (s.t ^ 2) (s.lam ^ C') ∧ dist w (FZ A.toLeveledPartitionPartyModel Z) ≤ s.ti c :=
-  ⟨1, (party_exists_isRat_near_partitionFiltration hA c).mono fun _ h _ _ hZ hH => h _ (plus_F hZ) ((norm_sq_varFiltration hZ).trans_le hH)⟩
-theorem exists_isRat_near_negCoordinateFiltration (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm, ∀ I : Finset Name, H (CoordinateRestriction₂ I) ≤ s.t ^ 2 →
-    ∃ w, IsRat d w (s.t ^ 2) (s.lam ^ C') ∧ dist w (negCoordinateFiltration A.toLeveledPartitionPartyModel I) ≤ s.ti c :=
-  ⟨1, (party_exists_isRat_near_partitionFiltration hA c).mono fun _ h I hH => h _ (plus_negCoordinatePartition I) ((subGaussian_negCoordinateFiltration I).2.trans_le hH)⟩
 include h₀
 private theorem ev_pair (c : ℕ) : ∀ᶠ s : Sc in adm, ∀ (y z : A.M.F) (R R' B B' : ℝ), IsRat d y R B → IsRat d z R' B' →
     R ≤ s.lam ^ c → R' ≤ s.lam ^ c → B ≤ s.J ^ 3 → B' ≤ s.J ^ 3 → ∃ y' z' : A.M.F,
@@ -173,38 +141,4 @@ theorem exists_isRat_near_boxMean (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in adm
     exact (mul_le_mul_of_nonneg_right hN (pos _).le).trans small
   · rw [Arith.reduceFil_smul]
     exact (HCone.dist_smul _ _ _).trans_le (mean _ hp)
-theorem op_dist (c : ℕ) : ∀ᶠ s : Sc in adm, ∀ (y z : A.M.F) (R B : ℝ), IsRat d y R B → IsRat d z R B →
-    R ≤ s.lam ^ c → B ≤ s.J ^ 3 →
-    Most (s.ti c) fun p : PrimeWindow₂ C₀ s.J => dist y z ≤ dist (A.reduceFiltration p.1 y) (A.reduceFiltration p.1 z) + s.ti c := by
-  filter_upwards [ev_pair hA h₀ c, eventually_mul_tinyError_succ_le 9 c] with s pair ⟨δ₀, δ₁, _⟩ y z R B hy hz hR hB
-  obtain ⟨y', z', ny, nz, -, -, -, most⟩ := pair y z R R B B hy hz hR hR hB hB
-  refine most.mono (by linarith) fun p hp => ?_
-  linarith [hp.2, lipschitz_dist_reduction_le p.1 y' y, lipschitz_dist_reduction_le p.1 z' z, dist_triangle4_left y' z' y z,
-    dist_triangle4_right (A.reduceFiltration p.1 y') (A.reduceFiltration p.1 z') (A.reduceFiltration p.1 y) (A.reduceFiltration p.1 z)]
-theorem op_fib (c : ℕ) : ∀ᶠ s : Sc in adm, ∀ {k : ℕ} (E : Arith.IntegerNodeData A k), (E.RR : ℝ) ≤ s.lam ^ c →
-    Real.log (2 * E.H * E.RR) ≤ s.lam ^ c → ∑ v, d.D (E.z v) ≤ s.J ^ 4 →
-    Most (s.ti c) fun p : PrimeWindow₂ C₀ s.J => ∀ E' : HarderNarasimhan.Data (A.res p.1).M k, E.IsRed p.1 E' →
-      ∀ x : ℤ × ℤ, E'.Off (x.1, x.2) →
-      dist (A.reduceFiltration p.1 (E.fib (qq x))) (E'.fib (x.1, x.2)) ≤ s.ti c := by
-  filter_upwards [ev_most h₀ (c + 1) c, ev_lam_ge 4, ev_J 4 c, ev_J C (3 * c), ev_J_ge 1, eventually_error_pos_antitone]
-    with s most hl hc hC hJ ⟨_, _, pos, _⟩ k E hR hlog hD
-  obtain ⟨exc, exc₀, sum, loc⟩ := hA.goodReduction E
-  have C₀' := hA.nonneg
-  have margin : C * E.RR ^ 2 * Real.log (2 * E.H * E.RR) ≤ s.J ^ 4 :=
-    calc C * E.RR ^ 2 * Real.log (2 * E.H * E.RR) ≤ C * E.RR ^ 2 * s.lam ^ c := by gcongr
-      _ ≤ C * (s.lam ^ c) ^ 2 * s.lam ^ c := by gcongr
-      _ = C * s.lam ^ (3 * c) := by ring
-      _ ≤ s.J ^ 4 := hC.trans (le_self_pow₀ hJ four_ne_zero)
-  refine (most exc exc₀ fun T => (sum T).trans ?_).mono le_rfl fun p hp E' red x off => ?_
-  · calc 2 * E.RR * (∑ v, d.D (E.z v) + C * E.RR ^ 2 * Real.log (2 * E.H * E.RR))
-        ≤ 2 * E.RR * (2 * s.J ^ 4) := by gcongr; linarith
-      _ = 4 * E.RR * s.J ^ 4 := by ring
-      _ ≤ s.J * s.J ^ 4 := by gcongr; linarith
-      _ = s.J ^ 5 := by ring
-      _ ≤ s.J ^ 6 := pow_le_pow_right₀ hJ (by norm_num)
-  · refine (pow_le_pow_iff_left₀ dist_nonneg (pos c).le two_ne_zero).1 (((loc p.1 E' red).2 x off).trans ?_)
-    refine le_trans (mul_le_mul_of_nonneg_right ?_ (exc₀ _)) hp
-    rw [pow_succ, mul_comm]
-    gcongr
-
 end AbcFoundations.JetTheory

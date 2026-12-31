@@ -5,7 +5,6 @@ import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.MeetProjection
 import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity.CombinedBounds
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Scale
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.LocalPeriod.MeetProjection
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity
 
 @[expose] public section
 open Filter Topology MeasureTheory

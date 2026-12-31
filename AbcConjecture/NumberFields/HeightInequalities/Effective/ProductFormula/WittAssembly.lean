@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.Vojta.Effective.ProductFormula.RationalFunctions
-import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 import AbcConjecture.NumberFields.Vojta.RationalFunctions.Lemmas
 import AbcConjecture.NumberFields.Vojta.RationalFunctions.Houses
 

@@ -58,50 +58,10 @@ def MasterOWith : Prop := ∀ (γ α β σ : Type) [Fintype γ] [Fintype α] [Fi
       Family p _ n (specialize (s ∘ c) den) (fun l => specialize (s ∘ c) (num l)) e u τ γ' κ k) →
     HasForm κ (r * J) fun i => z (.inl (e i))
 
-def DescentStepWith : Prop := ∀ (d a c : ℕ) (Γ : Fin d → ℕ), ∃ k ≤ G (d + a + c + ∑ i, Γ i),
-  ∀ (p : ℕ) [Fact p.Prime] (K ι : Type) [Field K] (n : ℕ)
-  (I : Submodule K (Jet K n ι)) (g : Jet K n ι) (h ℓ t w v : Fin d → Jet K n ι), g ∈ weightedDegreeLE p _ K 1 c →
-  (∀ i, h i ∈ weightedDegreeLE p _ K 1 c ∧ ℓ i ∈ weightedDegreeLE p _ K 1 c ∧ t i ∈ weightedDegreeLE p _ K 1 c ∧ w i ∈ weightedDegreeLE p _ K 1 c ∧ v i ∈ weightedDegreeLE p _ K 1 c ∧
-    ℓ i - (t i * h i + w i * v i) ∈ I) →
-  let F : ℕ → Jet K n ι := fun j => g * ∏ i : Fin d,
-    if (i : ℕ) < j then ℓ i ^ (a + Γ i) * ∏ i' ∈ Finset.univ.erase i, w i' ^ Γ i else h i ^ a
-  ∀ j : Fin d, F (j + 1) ∈ weightedDegreeLE p _ K 1 k ∧
-    F (j + 1) ∈ (Submodule.span K {(∏ i, w i) ^ Γ j} ⊔ I ⊔ Submodule.span K {F j}) * weightedDegreeLE p _ K 1 k
-
-def ShortMultiplesOWith : Prop := ∀ (d : ℕ) (μ : Type) [Fintype μ] [DecidableEq μ], ∃ C : ℝ, C ≤ G (d + card μ) ∧
-  ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (y : μ → 𝓞 F) (w : ℕ) (L Y : ℝ), 0 ≤ L →
-  (∀ i, lh (y i) ≤ Y) → L + Y + C * lD F ≤ Real.log w →
-  (∀ c : μ → 𝓞 F, (∀ i, lh (c i) ≤ L) → ∑ i, c i * y i = 0 → c = 0) →
-    ∃ (t : μ → 𝓞 F) (v : μ → μ → 𝓞 F), (Matrix.of fun b i => t b * y i + (w : 𝓞 F) * v b i).det ≠ 0 ∧ ∀ b i,
-      lh (t b * y i + (w : 𝓞 F) * v b i) ≤ Real.log w - L / 2 + C * lD F ∧
-      lh (t b) ≤ 2 * Real.log w ∧ lh (v b i) ≤ 2 * Real.log w
-
 def SpecializeBoundWith : Prop := ∀ (γ α : Type) (f : MvPolynomial (γ ⊕ α) ℤ) (g : ℕ), Bounded g f →
   (∀ (R : Type) [CommRing R] (c : γ → R), (specialize c f).totalDegree ≤ g) ∧
   ∀ (F : Type) [Field F] [NumberField F] (c : γ → 𝓞 F) (L : ℝ), 1 ≤ L → (∀ j, lh (c j) ≤ L) →
     (∀ a, lh ((specialize c f).coeff a) ≤ G g * L) ∧ ∀ x : α → 𝓞 F, (∀ l, lh (x l) ≤ L) → lh (evalAt c x f) ≤ G g * L
-
-def SmallResidueWith : Prop := ∀ (F : Type) [Field F] [NumberField F] (x : 𝓞 F) (m : ℤ), m ≠ 0 →
-  ∃ y : 𝓞 F, (m : 𝓞 F) ∣ x - y ∧ lh y ≤ lp m + G (finrank ℚ F) * lD F
-
-def StagesAlgebraWith : Prop := ∀ (d N n k a a' κ E : ℕ), 0 < n → ∃ c₀ ≤ G (d + N + n + k + a + a' + κ + E),
-  ∀ Γ : ℕ → ℕ, ∀ k' ≥ G (d + N + n + k + a + a' + κ + E + ∑ j ∈ Finset.range d, Γ j),
-  ∀ (p : ℕ) [Fact p.Prime] (K α β σ μ : Type) [Field K] [CharP K p] [Fintype α] [Fintype β] [Fintype μ] [DecidableEq μ]
-    (den : Fin d → MvPolynomial α (WittVector p K)) (num : Fin d → β → MvPolynomial α (WittVector p K)) (e : σ → α)
-    (u : α) (mon : μ → σ →₀ ℕ) (τ : Extended α β μ → ℝ) (γ' t s : ℝ) (γ : ℕ → ℝ),
-    (∀ i, (den i).totalDegree ≤ N) → Function.Injective mon → (∀ b, Finsupp.degree b = κ → b ∈ Set.range mon) →
-    (∀ l, 0 ≤ τ l ∧ τ l ≤ t) → (∀ b i, τ (.inr (.inr (.inr (b, i, true)))) ≤ s) →
-    (∀ i, Killable p K n (den i) (num i) e u (τ ∘ .inl) γ' a a' κ E k) →
-    d * (γ' + E * τ (.inr (.inl 1))) ≤ γ 0 →
-    (∀ j < d, c₀ * t + ∑ i ∈ Finset.range (j + 1), ((a' + Γ i) * s + Γ i * (d - 1) * τ (.inr (.inl 3))) ≤ γ (j + 1)) →
-    ∀ x : Pt p (Extended α β μ × Fin d) K,
-      (∀ Q ∈ null (ι := Extended α β μ × Fin d) (κ := (β ⊕ Bool ⊕ μ × μ) × Fin d) (φ := Unit) p K n k'
-        (fun q => eval₂ (WittVector.map C) (fun l => uni p (fun _ : Extended α β μ × Fin d => n) K (l, q.2))
-          (extendedRel (den q.2) (num q.2) e u a E mon q.1)) (fun q => τ q.1) γ
-        (fun j _ => (∏ i, bar p _ K (X (.inr (.inl (if j = 0 then 2 else 3)), i))) ^ (if j = 0 then 1 else Γ (j - 1)))
-        (d + 1), ev K _ x Q = 0) →
-      ∃ i, (x (.inr (.inl 1), i) * eval (fun l => x (.inl (.inl l), i)) (den i) * x (.inr (.inl 3), i) *
-        (Matrix.of fun b j => x (.inr (.inr (.inr (b, j, true))), i)).det).coeff 0 = 0
 
 def MergeWith : Prop := ∀ (ζ φ : Type) [Fintype ζ] [Fintype φ] (d A g : ℕ) (C : ℝ), card ζ + card φ + d + A ≤ g →
   C ≤ g → ∃ N ≤ G g,
@@ -134,10 +94,8 @@ def InputExistsWith : Prop := ∀ (γ σ ν ζ φ : Type) [Fintype σ] [Fintype 
     ∀ k'' ≥ G g, Family p _ n (specialize c' den) (fun l => specialize c' (num l)) Free.coordinate (.inr (.inr 0)) τ
       (τ (.inl (.inr (.inr 1))) + s' + (n * k : ℕ) * s) e k''
 
-def StagesAlgebraWithOf : Prop := RationalSystemLocalFacts → ∀ G G', Lift G G' → DescentStepWith G → StagesAlgebraWith G'
 def MasterOWithOf : Prop := ∀ G G', Lift G G' → FamilyRetractionWith G → SpecializeBoundWith G → StagesWith G →
   MasterOWith G'
-def MergeWithOf : Prop := Prescribed → CommonDenominator → ∀ G G', Lift G G' → SmallResidueWith G → MergeWith G'
 def BoundedAssemblyReduction : Prop := CommonDenominator → ∀ G G', Lift G G' → MasterOWith G → MergeWith G →
   SystemExistsWith G → InputExistsWith G → SpecializeBoundWith G → QuotHeight G → ProductFormulaWith G' (· = 1)
 

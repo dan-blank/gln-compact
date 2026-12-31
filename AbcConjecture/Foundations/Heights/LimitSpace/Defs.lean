@@ -28,7 +28,6 @@ def LimitPlaceIndex.Disj (R : Regime) : LimitPlaceIndex → LimitPlaceIndex → 
 
 def gram (σ : Type) [DecidableEq σ] (n : ℕ) (κ : ℝ) (p q : σ × Fin n) : ℝ :=
   if p.1 = q.1 then (min (p.2 : ℕ) q.2 + 1) * κ else 0
-def wt (n i : ℕ) (j : Fin n) : ℝ≥0 := if (j : ℕ) + 1 = n then i else 1
 def top (n : ℕ) (t : ℝ≥0) (j : Fin n) : ℝ≥0 := if (j : ℕ) + 1 = n then t else 0
 def mass (n : ℕ) (κ : ℝ) (a : Fin n → ℝ≥0) : ℝ := ∑ j, (a j : ℝ) * ((j : ℕ) + 1) * κ
 
@@ -104,7 +103,6 @@ namespace LimData
 variable {R : Regime} (W : LimData R)
 
 def ζ (t : ℝ≥0) (Z : IntVariableSeq) : W.X := W.K (fun _ : Unit => Z) fun p => top R.n t p.2
-def z2 : ℝ := R.n * W.κ
 def cd (𝔭 : LimitPlaceIndex) (z x : W.X) : ℝ := W.auxiliaryFunction₃ 𝔭 z (W.ν 𝔭 x) - ip x z
 def Clean (𝔭 : LimitPlaceIndex) (S : Set W.X) : Prop := ∀ x ∈ S, ∀ z ∈ S, W.cd 𝔭 z x = 0
 def SClean (𝔭 : LimitPlaceIndex) (𝔖 : Set (ℕ → ℝ)) : Prop :=
@@ -114,9 +112,6 @@ def Step (𝔭 : LimitPlaceIndex) (𝔖 : Set (ℕ → ℝ)) (w w' : ℕ → ℝ
     (∀ δ, δ ≠ α → δ ≠ γ → z δ ∈ 𝔖) → Interlace (fun j => a (α, j)) (fun j => a (γ, j)) →
     W.ν 𝔭 (W.K (Function.update Z α (Z α + 𝔭.mult • Z γ)) a) = W.ν 𝔭 (W.K Z a)
 
-def Ladder (𝔭 : LimitPlaceIndex) (𝔖 : Set (ℕ → ℝ)) (r : ℕ) (z : ℕ → ℕ → ℝ) : Prop :=
-  (∀ α ≤ r, z α ∈ 𝔖 ∧ R.IsSize (z α)) ∧ ∀ α < r, W.Step 𝔭 𝔖 (z α) (z (α + 1)) ∧
-    ∀ᶠ i in (R.U : Filter ℕ), R.J i * 𝔭.mult i * Real.exp (z (α + 1) i) ≤ Real.exp (z α i)
 def Good (𝔖 : Set (ℕ → ℝ)) (P : ℕ → ℕ) : Prop :=
   W.SClean (.fin P) 𝔖 ∧
   (∀ (Z : Fin 2 → IntVariableSeq) z, R.Config Z z → (∀ α, z α ∈ 𝔖) →
@@ -197,12 +192,6 @@ structure Datum (R : Regime) where
   unif : ∀ Q : ι → ℕ → ℕ, (∀ k i, 1 ≤ Q k i) → (∀ k, R.Exp (cst (Q k)) ∧ (LimitPlaceIndex.fin (Q k)).depth R < t k) →
     R.UnifRes Z fun α => Q (blk α)
 attribute [instance] Datum.fσ Datum.fι Datum.dι
-noncomputable def Lam (d : Datum R) (x : W.X) : ℝ :=
-  ∑ k, d.t k * ip x (W.K (fun α : {α // d.blk α = k} => d.Z α) fun p => top R.n 1 p.2)
-
 end LimitHeightInequalities
-
-noncomputable def eps (n r : ℕ) : ℝ := √(32 * n / r + 64 * n ^ 2 / r ^ 2)
-noncomputable def eps' (n r : ℕ) : ℝ := 3 * √(8 * eps n r + 4 * eps n r ^ 2)
 
 end AbcFoundations.Heights

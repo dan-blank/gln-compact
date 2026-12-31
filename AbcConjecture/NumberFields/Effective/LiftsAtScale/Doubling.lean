@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.Foundations.JetTheory.Lifts.InductionStages
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalPeriodicity
 import AbcConjecture.Foundations.JetTheory.Lifts.Doubling.Depth
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Scale
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Doubling.Step

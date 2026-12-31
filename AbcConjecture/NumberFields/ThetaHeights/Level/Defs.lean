@@ -49,12 +49,6 @@ theorem ClassMomentGood.mono {g M : ℕ} {c δ δ' : ℝ} (h : ClassMomentGood g
   refine (h τ hτ v hv s hs).trans ?_
   gcongr
 
-theorem AnalyticGood.mono {g g' M : ℕ} {c c' : ℝ} (h : AnalyticGood g c M) (hg : g' ≤ g) (hc : c ≤ c') :
-    AnalyticGood g' c' M := by
-  intro g'' hg''
-  obtain ⟨h₁, h₂⟩ := h g'' (hg''.trans hg)
-  exact ⟨fun τ hτ => h₁ τ (SiegelSet.anti hc hτ), fun τ hτ => h₂ τ (SiegelSet.anti hc hτ)⟩
-
 theorem two_le_detDenom (g : ℕ) : 2 ≤ detDenom g := by
   unfold detDenom
   have h₁ := (siegelDim g + 1).factorial_pos

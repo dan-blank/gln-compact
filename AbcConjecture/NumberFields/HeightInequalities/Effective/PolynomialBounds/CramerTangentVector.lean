@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.Vojta.Effective.Defs
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.PolynomialSize
 public import AbcConjecture.NumberFields.SharpDiscriminant.StateDescent.ExchangeRelations
 

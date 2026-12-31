@@ -27,24 +27,12 @@ structure Chart : Type 1 extends Fibration where
 
 attribute [instance] Chart.fintypeγ Chart.fintypeι
 
-def bound (Λ : ℝ) (w : Option Nat.Primes) : ℝ := w.elim (Real.exp Λ) fun _ => 1
-
 namespace Chart
 variable (X : Chart)
 
 def y : Fin X.m ⊕ Fin X.s → X.K := Sum.elim (X.c ∘ X.j) X.T
 
 def Size (g : ℕ) : Prop := Sized g X.toFibration X.y X.c X.w
-
-def row {κ : Type} (v : κ → Derivation ℚ X.K X.K) (f : X.K) : κ → ℚ := fun a => X.z.val (v a f / f)
-
-structure Extension (X X' : Chart) where
-  j : X.K →+* X'.K
-  e : Fin X.s ↪ Fin X'.s
-  coord : ∀ i, X'.T (e i) = j (X.T i)
-  const : ∀ x ∈ X.κ, j x ∈ X'.κ
-  size : ∀ g x, AlgOfSize g X.y x → AlgOfSize g X'.y (j x)
-  val : ∀ x ∈ X.z.A, j x ∈ X'.z.A ∧ X'.z.val (j x) = X.z.val x
 
 end Chart
 

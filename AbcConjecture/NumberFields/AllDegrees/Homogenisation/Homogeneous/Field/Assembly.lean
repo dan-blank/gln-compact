@@ -21,26 +21,6 @@ theorem hPre_of (hH : HouseLaws) (hW : WeightLaws) (hP : PrePlaces) : Homogenise
   exact ⟨hτ0, (hW ι n s k τ u hn hnk fun l => ⟨hτ0 l, (hz l).2⟩).2.1,
     hP hH F ι n s k hn hnk hs J z u g τ γ M hJ hz hu hM hMJ⟩
 
-theorem hVal_of (hN : ValNumbers) (hH : HouseLaws) (hO : OriginalTowerValuesSmall) (hVE : QuotientTowerValuesSmall) (hSC : RemainderTowerValuesSmall) : HomogenisedPointBounds := by
-  intro hT F _ _ ι _ n s k _ hn hnk _ Q' J z u τ q c hJ hz hbal hq hq2 hc
-  have hk : 1 ≤ k := le_trans hn hnk
-  obtain ⟨hJ0, -, hkey, heta, hQq, hQr⟩ := hN hT F k Q' q J hk hJ hq hq2
-  have hz' : ∀ l, lh (z l) ≤ τ l * J ∧ 0 ≤ τ l ∧ τ l ≤ 1 / 4 :=
-    fun l => ⟨(hz l).1, weight_nonneg hJ0 (hz l).1, (hz l).2⟩
-  have hO' := hO F ι n s k hn hnk Q' J z u τ q c hJ0 hq heta hz'
-  have hVE' := hVE hH F ι n s k hn hnk Q' J z u τ q c hJ0 hq heta hQq hz' (fun j => (hbal j j.2).1)
-  have hSC' := hSC hH F ι n s k hn hnk Q' J z u τ q c hJ0 hq heta hQq hQr hz' (fun j => hbal j j.2)
-    (fun j => hc j j.2)
-  refine ⟨?_, hkey⟩
-  rintro (l | ⟨⟩ | ⟨⟨j, ⟨⟩⟩, a⟩)
-  · exact hO'.1 l
-  · exact hO'.2
-  · fin_cases a
-    · exact hVE' j 0 (Or.inl rfl)
-    · exact hVE' j 1 (Or.inr rfl)
-    · exact hSC' j 2 (Or.inl rfl)
-    · exact hSC' j 3 (Or.inr rfl)
-
 theorem hRel_of (hS : RelSlow) (hV : RelVanish) : HomogenisedRelationsVanish₂ := by
   intro F _ _ ι κ _ _ n s k _ _ hn hnk _ Qc Q' J z ρ u τ q c hJ hQ hτ hρ hq
   obtain ⟨hvan, hpl⟩ := hV F ι κ n s k J z ρ u τ q c hq fun i => (hρ i).2

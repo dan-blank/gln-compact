@@ -143,17 +143,6 @@ theorem mostPrimes_mul_pow_le_exp : ∀ᶠ p in R.mostP, R.J p.1 * (((p.2 : ℕ)
         rw [LogScaleSq, sq]
         exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hl hl0)
 
-theorem mul_le_exp_of_sz_lt {z : ℕ → ℝ} (hz : R.IsSize z) {Q : ℕ → ℕ} (h1 : ∀ i, 1 ≤ Q i) (hQ : R.Exp (cst Q))
-    (h : R.sz (fun i => Real.log (Q i)) < R.sz z) : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Q i ≤ Real.exp (z i) := by
-  have hlog : Tendsto (fun i => Real.log (R.J i) / R.J i) (R.U : Filter ℕ) (𝓝 0) :=
-    Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendsto_J
-  have h₁ := hlog.add hQ.tendsto_log.1
-  rw [zero_add] at h₁
-  filter_upwards [h₁.eventually_lt hz.tendsto h, eventually_J_pos] with i hi hJ
-  have hQ0 : (0 : ℝ) < Q i := by exact_mod_cast h1 i
-  rw [← add_div, div_lt_div_iff_of_pos_right hJ, ← Real.log_mul hJ.ne' hQ0.ne'] at hi
-  exact ((Real.log_lt_iff_lt_exp (mul_pos hJ hQ0)).1 hi).le
-
 theorem mostPrimes_isUnit {u : IntegerSeq} (hu : R.Exp u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
     ∀ᶠ p in R.mostP, IsUnit (u p.1 : ZMod ((p.2 : ℕ) ^ R.n)) := by
   filter_upwards [R.mostPrimes_not_dvd u hu h0] with p hp

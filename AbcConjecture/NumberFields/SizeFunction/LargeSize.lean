@@ -24,22 +24,6 @@ theorem inv_theta_le (hk : 1 ≤ k) (hs : s ≤ a) :
         Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h₁ (by omega)) h₂) h₃
     _ = _ := by rw [← pow_mul, ← pow_add, ← pow_add, ← pow_add, add_comm _ (4 * a)]
 
-theorem grid_le {d n : ℕ} (hk : 1 ≤ k) (hs : s ≤ a) (hd : d ≤ a) (hn : n ≤ a) :
-    gB d n k s ≤ (2 * k + 2) ^ ((4 * a + 14) * 3 ^ (a * a)) := by
-  have h₁ : gB d n k s ≤ iteratedQuadraticBound (a * a) (gM k s) := c2b.1 (n * d) (a * a) _ _ (Nat.mul_le_mul hn hd) le_rfl
-  have h₂ : 8 * gM k s + 8 ≤ (2 * k + 2) ^ (4 * a + 14) := by
-    have hX := Nat.mul_le_mul_left k (inv_theta_le hk hs)
-    have h1 : 1 ≤ (2 * k + 2) ^ (4 * a + 11) := Nat.one_le_pow _ _ (by omega)
-    have h3 : 8 * k + 8 ≤ (2 * k + 2) ^ 3 := by
-      have : (2 * k + 2) ^ 3 = 8 * k + 8 + (8 * k ^ 3 + 24 * k ^ 2 + 16 * k) := by ring
-      omega
-    rw [bound_gM k s hk, show 4 * a + 14 = 3 + (4 * a + 11) by ring, pow_add]
-    refine le_trans ?_ (Nat.mul_le_mul_right _ h3)
-    rw [add_mul, mul_assoc 8 k]
-    omega
-  rw [pow_mul]
-  exact (h₁.trans (c2b.2 _ _)).trans (Nat.pow_le_pow_left h₂ _)
-
 theorem accumulatedError_le_pow (hk : 1 ≤ k) (hs : s ≤ a) : rB k s s ≤ ((2 * k + 2 : ℕ) : ℝ) ^ (4 * (a + 1) + (4 * a + 11)) := by
   have hkR : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have he : (k : ℝ) ^ 2 / (3 * eC k) = 4 * (k : ℝ) ^ 4 := by unfold eC; field_simp; ring

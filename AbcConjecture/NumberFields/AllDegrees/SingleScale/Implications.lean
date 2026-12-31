@@ -21,7 +21,6 @@ def SlopeTopOf : Prop := Transfer → SymDouble → SlopeTop
 def MidpointOf : Prop := Midpoint
 def RepBlockOf : Prop := ExactPointLaws → RepresentativeMoveLaws → RepBlock
 def HalfLabelsOf : Prop := HalfLabels
-def LiftSharpOf : Prop := PairCountingLaws → HouseFacts → ExactPointLaws → RepresentativeMoveLaws → BoxFacts → FibreRed → HalfLabels → Finish → LiftSharp
 def LeafBoundsOf : Prop := LeafBounds
 def WindowExistsOf : Prop := PairCount → WindowExists
 end AbcNumberFields.DegreeFree.Layer

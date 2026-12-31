@@ -1,5 +1,5 @@
-import AbcConjecture.NumberFields.HeightInequalities.Relative.SlopeDeterminantBound.Statements
-import AbcConjecture.NumberFields.HeightInequalities.Relative.Roots
+import AbcConjecture.NumberFields.RelativeDiscriminant.Symbols
+import AbcConjecture.NumberFields.TorusDescent.SymbolSlopeBound
 import AbcConjecture.NumberFields.RelativeDiscriminant.RationalCoverProductFormula
 import AbcConjecture.NumberFields.RelativeDiscriminant.RationalCoverConstruction
 import AbcConjecture.NumberFields.RelativeDiscriminant.RationalCoverSizes

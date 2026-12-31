@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.Foundations.JetTheory.Lifts.InductionStages
-public import AbcConjecture.Foundations.JetTheory.Lifts.LocalStep
 import AbcConjecture.Foundations.JetTheory.Lifts.PrimeCounting.MarkovInequality
 import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve.Projections
 import AbcConjecture.Foundations.JetTheory.Lifts.RationalCurve.Construction

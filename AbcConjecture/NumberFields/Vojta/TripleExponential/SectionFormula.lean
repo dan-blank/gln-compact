@@ -135,24 +135,10 @@ def MonomialCover : Prop := ∀ (γ Φ η ψ ζ : Type) [Fintype γ] [Fintype Φ
         (∀ f i, evalRoot c x ϑ (𝒜.z f i) / evalAt c x 𝒜.D = 𝒞.entryTop 𝓜.inv v u f i) ∧
         ∀ f, evalRoot c x ϑ (𝒜.β f) / evalAt c x 𝒜.D = 𝒞.gainTop b D v u f
 
-def MonomialFormula : Prop := ∀ (γ Φ η ψ ζ : Type) [Fintype γ] [Fintype Φ] [Fintype η] [Fintype ψ] [Fintype ζ] (s : ℕ)
-  (𝓜 : Model γ s Φ Unit) I (𝒞 : Classes Φ η ψ ζ) (n g Q : ℕ), Valid g 𝓜 I → 𝒞.Size g → 0 < s → 0 < n →
-  (∀ (p : ℕ) [Fact p.Prime], g < p → ∀ c, Satisfies I c → GenericSections 𝓜 𝒞 p n c g) →
-  ∀ (F : Type) [Field F] [NumberField F], n + s + finrank ℚ F ≤ a → ∀ (J : ℝ) (c : γ → F) (t : Fin s → F) (ϑ : F)
-    (v : Φ → F) (u : η → Fˣ) (f₀ : InfinitePlace F → ψ) (f₁ : FinitePlace F → ψ),
-    (Q + 2) ^ G g * (1 + Real.log |(discr F : ℝ)|) ≤ J → (∀ j, (Q + 2) ^ G g * ht (c j) ≤ J) → Satisfies I c →
-    IsPoint 𝓜 c t ϑ v → (∀ f, ht (v f) ≤ g * J) → (∀ j, ht (u j : F) ≤ g * J) →
-    (∀ (w : InfinitePlace F) i, w (𝒞.entry v u (f₀ w) i) ≤ 1) →
-    (∀ (w : FinitePlace F) i, w (𝒞.entry v u (f₁ w) i) ≤ 1) →
-    J ≤ g * orderSum (𝒞.gain v u) f₀ f₁ → HasRelation (G g) (J / (Q + 1)) t
-
 def JetCoordinatesOf : Prop := ∀ a G G', Step a G G' → RootJetsPower a G → JetCoordinates a G'
 def OneSectionOf : Prop := Components → GenericVanishing → OneSection
 def JetNormOf : Prop := ∀ a G G', Step a G G' → JetCoordinates a G → JetNorm a G'
 def SectionTaylorOf : Prop := ClearRing → ∀ a G G', Step a G G' → DeformationWith G → SectionTaylor G'
 def MonomialFamilyOf : Prop := OneSection → ∀ a G G', Step a G G' → JetCoordinates a G → JetNorm a G →
   SectionTaylor G → EliminationPower a G → MonomialFamily a G'
-def MonomialFormulaOf : Prop := Types.LocalSizes → ∀ a G G', Step a G G' → MonomialFamily a G → MonomialCover G →
-  (ProductPower a G fun _ => True) → MonomialFormula a G'
-
 end AbcNumberFields.V.Four

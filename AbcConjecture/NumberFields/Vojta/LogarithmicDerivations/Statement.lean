@@ -19,6 +19,4 @@ structure Spot (K : Type) [Field K] : Type 1 where
 
 attribute [instance] Spot.field
 
-def Spot.size {K : Type} [Field K] (σ : Spot K) (g : K) : ℝ := σ.w (σ.z.val g)
-
 end AbcNumberFields.V.Extend

@@ -51,12 +51,6 @@ def FiniteValues : Prop := ∀ (F : Type) [Field F] [NumberField F] (w : FiniteP
   2 ≤ Ideal.absNorm w.maximalIdeal.asIdeal ∧
     ∀ x : F, x ≠ 0 → ∃ e : ℤ, w x = (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) ^ (-e)
 
-def PrimeBelow : Prop := ∀ (F : Type) [Field F] [NumberField F], ∃ q : FinitePlace F → ℕ,
-  (∀ w, (q w).Prime ∧ q w ≤ Ideal.absNorm w.maximalIdeal.asIdeal ∧ w (q w : F) ≤ (q w : ℝ)⁻¹ ∧
-    (∀ q' : ℕ, q'.Prime → q' ≠ q w → w (q' : F) = 1) ∧
-    (¬ (q w : ℤ) ∣ discr F → w (q w : F) = (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ)⁻¹)) ∧
-  ∀ (m : ℕ) (S : Finset (FinitePlace F)), m ≠ 0 → ∑ w ∈ S, -Real.log (w (m : F)) ≤ finrank ℚ F * Real.log m
-
 def Uniformiser : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : FinitePlace F → ℝ) (A : ℕ), 0 < A →
   (Function.support n).Finite → (∀ w, n w = 0 ∨ Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) ≤ n w) →
   ∃ (u : ℕ) (S : Finset (FinitePlace F)), u ≠ 0 ∧ Real.log u ≤ 2 * ∑ᶠ w, n w ∧
@@ -67,7 +61,5 @@ def Uniformiser : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : FinitePl
 
 def HeightNat : Prop := ∀ (F : Type) [Field F] [NumberField F] (m : ℕ), m ≠ 0 →
   ht (m : F) ≤ Real.log m ∧ ht (m : F)⁻¹ ≤ Real.log m
-
-def UniformiserOf : Prop := PrimeBelow → Uniformiser
 
 end AbcNumberFields.V.Types

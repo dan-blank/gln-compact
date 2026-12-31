@@ -96,44 +96,4 @@ theorem forms_X {δ M : ℕ} {h F : MvPolynomial (Fin 2) K} (h0 : h ≠ 0) (hh :
     · obtain ⟨q₁, q₂, h₁, h₂, e'⟩ := forms_coprime hc hr hr0 hXF G (by omega)
       exact ⟨q₁, q₂, by convert h₁ using 1; omega, by convert h₂ using 1; omega, by rw [e', ← e]⟩
 
-theorem forms_b {h : MvPolynomial (Fin 2) K} {δ G G' : ℕ} (h0 : h ≠ 0) (hh : h.IsHomogeneous δ)
-    (h1 : δ ≤ G') (h2 : δ + G ≤ 2 * G') :
-    ∃ q₁ q₂ : MvPolynomial (Fin 2) K, q₁.IsHomogeneous (2 * G' - δ) ∧ q₂.IsHomogeneous (2 * G' - G) ∧
-      (X 1 * (X 0 + X 1)) ^ G' = h * q₁ + X 1 ^ G * q₂ := by
-  have hl : (X 0 + X 1 : MvPolynomial (Fin 2) K).IsHomogeneous 1 :=
-    (isHomogeneous_X K 0).add (isHomogeneous_X K 1)
-  have hF := (isHomogeneous_X_pow (R := K) (1 : Fin 2) (G' - δ)).mul (hl.pow G')
-  obtain ⟨q₁, q₂, h₁, h₂, e⟩ := forms_X h0 hh hF (G := G) (by omega)
-  refine ⟨q₁, q₂, by convert h₁ using 1; omega, by convert h₂ using 1; omega, ?_⟩
-  rw [← e, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' h1, mul_pow]
-
-variable (K) in
-def swapBC : MvPolynomial (Fin 2) K →ₐ[K] MvPolynomial (Fin 2) K := aeval ![-X 0, X 0 + X 1]
-
-theorem swapBC_swapBC (f : MvPolynomial (Fin 2) K) : swapBC K (swapBC K f) = f := by
-  have : (swapBC K).comp (swapBC K) = AlgHom.id K _ := algHom_ext fun i => by
-    fin_cases i <;> simp [swapBC]
-  exact DFunLike.congr_fun this f
-
-theorem swapBC_hom {f : MvPolynomial (Fin 2) K} {n : ℕ} (hf : f.IsHomogeneous n) :
-    (swapBC K f).IsHomogeneous n := by
-  have := hf.aeval (![-X 0, X 0 + X 1] : Fin 2 → MvPolynomial (Fin 2) K) (n := 1) fun i => by
-    fin_cases i
-    · exact (isHomogeneous_X K 0).neg
-    · exact (isHomogeneous_X K 0).add (isHomogeneous_X K 1)
-  simpa [swapBC] using this
-
-theorem forms_c {h : MvPolynomial (Fin 2) K} {δ G G' : ℕ} (h0 : h ≠ 0) (hh : h.IsHomogeneous δ)
-    (h1 : δ ≤ G') (h2 : δ + G ≤ 2 * G') :
-    ∃ q₁ q₂ : MvPolynomial (Fin 2) K, q₁.IsHomogeneous (2 * G' - δ) ∧ q₂.IsHomogeneous (2 * G' - G) ∧
-      (X 1 * (X 0 + X 1)) ^ G' = h * q₁ + (X 0 + X 1) ^ G * q₂ := by
-  have h0' : swapBC K h ≠ 0 := fun e => h0 (by rw [← swapBC_swapBC h, e, map_zero])
-  obtain ⟨q₁, q₂, h₁, h₂, e⟩ := forms_b h0' (swapBC_hom hh) h1 h2
-  refine ⟨swapBC K q₁, swapBC K q₂, swapBC_hom h₁, swapBC_hom h₂, ?_⟩
-  have hb : swapBC K (X 1) = X 0 + X 1 := by simp [swapBC]
-  have hc : swapBC K (X 0 + X 1) = X 1 := by simp [swapBC]
-  have := congrArg (swapBC K) e
-  rw [map_pow, map_mul, hc, hb, map_add, map_mul, map_mul, map_pow, hb, swapBC_swapBC] at this
-  rw [← this, mul_comm]
-
 end AbcFoundations.WittJets.WittPolynomials.DiagonalLocus

@@ -54,45 +54,6 @@ theorem D_clip_le (h : A.Fin' y) (a : ℝ≥0) : d.D (y.clip a) ≤ d.D y := by
   · exact (d.nonpos _ (h.2 b)).trans_eq d.deg_top.symm
   · exact le_rfl
   · exact (d.nonpos _ (h.2 b)).trans_eq d.deg_bot.symm
-theorem party_eventually_heightBound : ∀ᶠ C in atTop, d.PartyHeightBound C := by
-  filter_upwards [eventually_ge_atTop ((3 + 4 * √normalM4) * Real.pi)] with C hC x δ θ hδ a hx
-  have fin : A.Fin' (((A.F x).round δ θ hδ).clip a) := by
-    refine ⟨Fil.finite_range_step_clip_round₂ _ θ hδ a, fun b => ?_⟩
-    rw [Fil.step_clip_eq_ite]
-    split_ifs
-    exacts [word_top, word_step ⟨x, _, hx, rfl⟩, word_bot]
-  have hs : 0 < x.norm + δ := add_pos_of_nonneg_of_pos x.norm_nonneg hδ
-  have bound : ∀ b, -d.deg ((((A.F x).round δ θ hδ).clip a).step b) ≤
-      (3 + 4 * √normalM4) * (1 + (b / (x.norm + δ)) ^ 2)⁻¹ := fun b => by
-    rw [Fil.step_clip_eq_ite]
-    split_ifs
-    · rw [d.deg_top, neg_zero]; positivity
-    · refine (neg_le.1 (d.step _ ⟨x, _, hx, rfl⟩)).trans ?_
-      rw [A.toLeveledPartitionPartyModel.length_step_of_plus hx]
-      refine binEntropy_normalTail_le x.norm_nonneg hδ (abs_le.2 ⟨?_, ?_⟩)
-      · have := Int.le_ceil ((b - θ) / δ)
-        rw [div_le_iff₀ hδ] at this
-        linarith
-      · have := Int.ceil_lt_add_one ((b - θ) / δ)
-        rw [← sub_lt_iff_lt_add, lt_div_iff₀ hδ] at this
-        linarith
-    · rw [d.deg_bot, neg_zero]; positivity
-  refine ⟨fin, ?_⟩
-  have le := integral_mono (d.integrable_deg fin).neg ((integrable_inv_one_add_div_sq hs).const_mul _) bound
-  rw [integral_const_mul, integral_inv_one_add_div_sq hs] at le
-  rw [D, ← integral_neg, (A.toLeveledPartitionPartyModel.mean_F hx).2]
-  exact le.trans (by nlinarith)
-theorem boxLaw : ∀ᶠ C in atTop, d.BoxLaw C := by
-  filter_upwards [eventually_ge_atTop 96] with C hC y z δ R hδ hR fy fz hy hz
-  have h := d.merge_integral hδ hR fy fz hy hz d.deg d.deg_bot d.deg_top (fun ℓ => Real.log ℓ) 1
-    (fun ℓ => by rw [one_mul, abs_of_nonneg (Real.log_natCast_nonneg _)]) 4 (by norm_num)
-    fun S S' hS hS' => by simpa using d.sup_le hS hS'
-  have pos : 0 ≤ R * Real.log (2 * R / δ) :=
-    mul_nonneg (hδ.le.trans hR) (Real.log_nonneg ((one_le_div hδ).2 (by linarith)))
-  have := mul_le_mul_of_nonneg_right hC pos
-  simp only [colInf, D]
-  linarith
-
 include d in
 theorem col_at (hδ : 0 < δ) (fy : A.Fin' y) (fz : A.Fin' z) (hy : Mesh y δ R) (hz : Mesh z δ R)
     (ℓ : Nat.Primes) (n : A.X ℓ) (hn : (A.pl ℓ).vol n = 0) :

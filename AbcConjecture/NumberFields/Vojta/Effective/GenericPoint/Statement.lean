@@ -24,9 +24,4 @@ def IsSmallSetOfBoundedSize (g : ℕ) {τ K : Type} [Field K] (y : τ → K) (S 
 
 variable (G : ℕ → ℕ)
 
-def TangentBasis : Prop := ∀ (σ ν K : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Field K]
-  [CharZero K] (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ) (x : σ ⊕ ν → K), gen x = ⊤ → (∀ i, aeval x (ρ i) = 0) →
-  (Matrix.of fun i j => aeval x (pderiv (.inr j) (ρ i))).det ≠ 0 → AlgebraicIndependent ℚ (x ∘ .inl) →
-    ∃ der : Basis σ K (Derivation ℚ K K), Tangent ρ x fun s l => der s (x l)
-
 end AbcNumberFields.V.EffectiveHeightInequalities.Field

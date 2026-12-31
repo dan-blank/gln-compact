@@ -90,27 +90,6 @@ theorem null_pow (m : ℕ → ℕ) {Z : Submodule (JetTheory.Kb p) (O (JetTheory
       linarith
 end Null
 
-section Words
-variable {L V : Type} [Fintype L] [DecidableEq L] (p : ℕ) [Fact p.Prime] (dep : L → ℕ) (N : ℝ) (y : V → L → ℤ)
-
-def AA (w : LatticeWord (Letter L V)) : Submodule (JetTheory.Kb p) (O (JetTheory.Kb p) dep) :=
-  (WordSpace₂ p dep N y w).map (PolynomialsDegreeLT p dep (JetTheory.Kb p) N).subtype
-variable {p dep N y}
-theorem mem_wordSubmodule_iff {w : LatticeWord (Letter L V)} {Q : O (JetTheory.Kb p) dep} : Q ∈ AA p dep N y w ↔
-    ∃ h : Q ∈ PolynomialsDegreeLT p dep (JetTheory.Kb p) N, (⟨Q, h⟩ : PolynomialsDegreeLT p dep (JetTheory.Kb p) N) ∈ WordSpace₂ p dep N y w :=
-  ⟨fun ⟨x, hx, e⟩ => e ▸ ⟨x.2, hx⟩, fun ⟨h, hx⟩ => ⟨⟨Q, h⟩, hx, rfl⟩⟩
-theorem wordSubmodule_inf_eq_sup (w w' : LatticeWord (Letter L V)) : AA p dep N y (w ⊓ w') = AA p dep N y w ⊔ AA p dep N y w' :=
-  Submodule.map_sup _ _ _
-theorem mem_wordSubmodule_sups {w : LatticeWord (Letter L V)} {l : List (LatticeWord (Letter L V))} {Q : O (JetTheory.Kb p) dep}
-    (h : Q ∈ AA p dep N y w) (hl : ∀ x ∈ l, Q ∈ AA p dep N y x) : Q ∈ AA p dep N y (.sups w l) := by
-  induction l with
-  | nil => exact h
-  | cons x l ih =>
-    obtain ⟨h1, h2⟩ := mem_wordSubmodule_iff.1 (hl x List.mem_cons_self)
-    obtain ⟨h0, h3⟩ := mem_wordSubmodule_iff.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
-    exact mem_wordSubmodule_iff.2 ⟨h1, h2, h3⟩
-end Words
-
 section Tpl
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {p : ℕ} [Fact p.Prime]
 
@@ -139,18 +118,6 @@ theorem indicator_stageTowers_mono {i j : Fin s} (h : j ≤ i) (l : TemplateTowe
   split_ifs with h1 h2
   exacts [le_rfl, absurd (sub h1) h2, zero_le_one, le_rfl]
 
-theorem stageWord_le_partialMeetWord {N : ℝ} {y : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ} (x : Idx ι φ s k) (j : Fin s) {i : ℕ}
-    (h : (j : ℕ) < i) : AA p (templateDepth ι κ φ n s) N y (Kw κ n x j) ≤ AA p (templateDepth ι κ φ n s) N y (partialMeetWord κ n x i) := by
-  induction i, h using Nat.le_induction with
-  | base =>
-    rw [partialMeetWord, dif_pos j.2, wordSubmodule_inf_eq_sup]
-    exact le_sup_right
-  | succ i _ ih =>
-    rw [partialMeetWord]
-    split_ifs
-    · rw [wordSubmodule_inf_eq_sup]
-      exact le_sup_of_le_left ih
-    · exact ih
 end Tpl
 
 end Claim

@@ -12,12 +12,6 @@ structure Curve (Ω : Type) [Field Ω] [Algebra Qb Ω] where
   d : Derivation Qb Ω Ω
   d_t : d t = 1
 
-namespace Curve
-variable {Ω : Type} [Field Ω] [Algebra Qb Ω] (C : Curve Ω)
-
-def Over (v : Place Ω) (b : Qb) (e : ℕ) : Prop := 0 < e ∧ v.1 (C.t - algebraMap Qb Ω b) = exp (-e : ℤ)
-end Curve
-
 section Model
 variable {K : Type} [Field K] [NumberField K]
 

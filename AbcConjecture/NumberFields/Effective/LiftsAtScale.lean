@@ -3,7 +3,7 @@ module
 public import AbcConjecture.Foundations.WittJets.ExactJets.Lifts
 public import AbcConjecture.Foundations.JetTheory.Lifts.InductionStages
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Statement
-public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Chain.Part02
+public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Chain.Basic
 public import AbcConjecture.NumberFields.Effective.LiftsAtScale.Doubling
 
 @[expose] public section
@@ -13,30 +13,6 @@ open scoped NNReal ENNReal BigOperators
 noncomputable section
 namespace AbcNumberFields.LiftsT
 open AbcFoundations AbcFoundations.JetTheory AbcFoundations.WittJets HCone
-
-section Levels
-variable [K : LiftLevelAtScale] {A : Arith} {d : Degree A} {C : ℝ} {n C₀ : ℕ}
-
-theorem lift_mono {a a' c c' : ℕ} (ha : a' ≤ a) (hc : c ≤ c') : ∀ᶠ s : Sc in adm,
-    (AbcNumberFields.LiftsT.er s) a ≤ (AbcNumberFields.LiftsT.er s) a' ∧ s.lam ^ c ≤ s.lam ^ c' := by
-  filter_upwards [eventually_er_ti_pos_antitone_atScale, ev_pos] with s h₁ h₂
-  exact ⟨h₁.2.1 ha, pow_le_pow_right₀ (by linarith [h₂.1, h₂.2.1]) hc⟩
-
-theorem SmallLifts.mono {j a a' c c' : ℕ} (h : SmallLifts d n C₀ j a c) (ha : a' ≤ a) (hc : c ≤ c') :
-    SmallLifts d n C₀ j a' c' := by
-  filter_upwards [h, lift_mono ha hc] with s H m 𝒮 V hV hb
-  obtain ⟨y, hy, hl⟩ := H 𝒮 V hV hb
-  exact ⟨y, hy.mono le_rfl m.2, hl.mono m.1 m.1⟩
-
-theorem SizedLifts.mono {C₁ : ℝ} {j a c c' : ℕ} (h : SizedLifts d n C₀ C₁ j a c) (hc : c ≤ c') :
-    SizedLifts d n C₀ C₁ j a c' := by
-  filter_upwards [h, lift_mono (le_refl a) hc] with s H m 𝒮 z h₁ h₂ L hL
-  obtain ⟨y, hy, hl⟩ := H 𝒮 z h₁ h₂ L hL
-  exact ⟨y, hy.mono le_rfl (by linarith [m.2]), hl⟩
-
-variable [Bd (n : ℝ)] [Bd (C₀ : ℝ)] [Bd C]
-
-end Levels
 
 open Classical in
 def LiftsAt {A : Arith} (d : Degree A)

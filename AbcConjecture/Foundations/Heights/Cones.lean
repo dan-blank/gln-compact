@@ -101,33 +101,10 @@ theorem dist_smul_smul (s t : ℝ≥0) (x : X) : dist (s • x) (t • x) = |(s 
   rw [← sq_eq_sq₀ dist_nonneg (by positivity), mul_pow, sq_abs, dist_sq, nrm_sq]
   simp only [ip_smul, cone_inner_smul_right]
   ring
-theorem lipschitz_cone_inner_sub_le_norm_mul_dist (x y y' : X) : ip x y - ip x y' ≤ nrm x * dist y y' := by
-  have far : ∀ t : ℝ≥0, t * (2 * (ip x y - ip x y' - nrm x * dist y y')) ≤
-      ip y y + 2 * nrm y * dist y y' + dist y y' ^ 2 := fun t => by
-    have h₁ := pow_le_pow_left₀ dist_nonneg (dist_triangle (t • x) y y') 2
-    have h₂ : dist (t • x) y ≤ t * nrm x + nrm y := nrm_smul t x ▸ dist_triangle_right (t • x) y 0
-    have h₃ := mul_le_mul_of_nonneg_right h₂ (dist_nonneg (x := y) (y := y'))
-    have h₄ : 0 ≤ ip y' y' := nrm_sq y' ▸ sq_nonneg _
-    rw [add_sq, dist_sq (t • x) y, dist_sq (t • x) y', ip_smul t x y, ip_smul t x y'] at h₁
-    linarith
-  by_contra h
-  have hpos : 0 < 2 * (ip x y - ip x y' - nrm x * dist y y') := by linarith
-  obtain ⟨t, ht⟩ := exists_nat_gt
-    ((ip y y + 2 * nrm y * dist y y' + dist y y' ^ 2) / (2 * (ip x y - ip x y' - nrm x * dist y y')))
-  rw [div_lt_iff₀ hpos] at ht
-  exact absurd (far t) (not_le.2 ht)
 theorem box_lip₂ (x x' y y' : X) : dist (x ⊞ y) (x' ⊞ y') ≤ dist x x' + dist y y' := by
   refine (dist_triangle _ (x' ⊞ y) _).trans (add_le_add ?_ (box_lip x' y y'))
   rw [box_comm x y, box_comm x' y]
   exact box_lip y x x'
-theorem dist_box_le (x y : X) : dist x (x ⊞ y) ≤ nrm y := by
-  simpa only [box_zero, dist_comm (0 : X) y] using box_lip x 0 y
-theorem cn (z x y : X) : dist z ((1 / 2 : ℝ≥0) • (x ⊞ y)) ^ 2 ≤
-    (dist z x ^ 2 + dist z y ^ 2) / 2 - dist x y ^ 2 / 4 := by
-  have h := inner_add_le_box z x y
-  simp only [dist_sq, ip_smul, cone_inner_smul_right, norm_box]
-  push_cast
-  linarith
 theorem continuous_cone_inner : Continuous fun p : X × X => ip p.1 p.2 := by
   simp only [cone_inner_eq_polarization]
   fun_prop
@@ -151,8 +128,6 @@ structure FlatChart (X : Type*) [BoxCone X] (ι : Type*) [Fintype ι] (Γ : ι �
 
 namespace FlatChart
 variable {X : Type*} [BoxCone X] {ι : Type*} [Fintype ι] {Γ : ι → ι → ℝ} (c : FlatChart X ι Γ)
-theorem comb_zero : c.comb 0 = 0 := by
-  rw [← BoxCone.zero_smul' (c.comb 0), ← c.comb_smul, smul_zero]
 theorem dist_comb_sq (a b : ι → ℝ≥0) :
     dist (c.comb a) (c.comb b) ^ 2 = ∑ i, ∑ j, ((a i : ℝ) - b i) * Γ i j * (a j - b j) := by
   rw [BoxCone.dist_sq, two_mul]
@@ -168,24 +143,6 @@ theorem continuous_comb : Continuous c.comb := by
   rw [h]
   exact (by fun_prop : Continuous fun a : ι → ℝ≥0 =>
     √(∑ i, ∑ j, ((a i : ℝ) - b i) * Γ i j * (a j - b j))).tendsto' b 0 (by simp)
-theorem inner_comb_sum {κ : Type*} [Fintype κ] (b : κ → ℝ≥0) (e : κ → ι → ℝ≥0) (a : ι → ℝ≥0) :
-    ip (c.comb (∑ k, b k • e k)) (c.comb a) = ∑ k, b k * ip (c.comb (e k)) (c.comb a) := by
-  simp only [c.innerComb, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, NNReal.coe_sum, NNReal.coe_mul,
-    Finset.sum_mul, Finset.mul_sum, mul_assoc]
-  exact (Finset.sum_congr rfl fun i _ => Finset.sum_comm).trans Finset.sum_comm
-theorem exists_span {κ : Type*} [Fintype κ] [DecidableEq κ] (e : κ → ι → ℝ≥0) :
-    ∃ c' : FlatChart X κ fun k l => ip (c.comb (e k)) (c.comb (e l)),
-      (∀ b, c'.comb b = c.comb (∑ k, b k • e k)) ∧ ∀ k, c'.comb (Pi.single k 1) = c.comb (e k) := by
-  refine ⟨⟨fun b => c.comb (∑ k, b k • e k), fun a b => ?_, fun t a => ?_, fun a b => ?_⟩, fun _ => rfl, fun k => ?_⟩
-  · simp only [← c.comb_add, Pi.add_apply, add_smul, Finset.sum_add_distrib]
-  · simp only [← c.comb_smul, Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum]
-  · rw [c.inner_comb_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [BoxCone.ip_comm, c.inner_comb_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [BoxCone.ip_comm]
-    ring
-  · simp [Pi.single_apply]
 end FlatChart
 
 end AbcFoundations.Heights

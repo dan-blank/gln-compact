@@ -24,10 +24,6 @@ theorem LevelGood.analyticGood {g M : ℕ} {c : ℝ} (h : LevelGood g c M) : Ana
 theorem ReducesTo.anti {g M : ℕ} {c c' : ℝ} (h : ReducesTo g M c) (hc : c' ≤ c) : ReducesTo g M c' :=
   fun τ hτ => (h τ hτ).imp fun _ hΓ => SiegelSet.anti hc hΓ
 
-theorem LevelGood.mono {g g' M : ℕ} {c : ℝ} (h : LevelGood g c M) (hg : g' ≤ g) : LevelGood g' c M := by
-  obtain ⟨hc, hM, h4, hr, ha, ha2⟩ := h
-  exact ⟨hc, hM, h4, fun g'' hg'' => hr g'' (hg''.trans hg), ha.mono hg le_rfl, ha2.mono hg le_rfl⟩
-
 theorem analyticGood_of_le {g D M : ℕ} (hD : 0 < D) (hM : levelAt g D ≤ M) : AnalyticGood g (1 / D) M := by
   intro g' hg'
   have hpow : 3 ^ (g' + 16 * g' * D ^ 2) ≤ 3 ^ (g + 16 * g * D ^ 2) :=

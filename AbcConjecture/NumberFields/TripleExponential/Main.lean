@@ -18,9 +18,5 @@ noncomputable section
 namespace AbcNumberFields.Three
 open E UniformInequality AbcFoundations Tower Elimination E.LiftsP
 
-def LevelExists : Prop := ∀ {A : Arith} (d : Degree A), d.HeightLaws 2000 → ∀ (n : ℕ) (J t : ℝ) (𝔖 : Finset ℝ), 0 < n →
-  10 ^ 6 * ((mW 2000 n : ℝ) + 1) ^ 3 ≤ t → t ^ scaleOrder n ≤ J → Real.log J ≤ t → (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) →
-  100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 → ∃ S : Lev d n, Num S (liftOrder n) J t ∧
-    Big n (liftOrder n) (liftOrder n * heightOrder n) S.c₀ J t ∧ S.sizes = 𝔖
 def TowerBound : Prop := ∀ d t : ℕ, Three.fieldBound Three.calcBound d t < AbcVojtaHyperbolicity.tower 2 (5 * 10 ^ 5 * 2 ^ d * (t + 2) - 1)
 end AbcNumberFields.Three

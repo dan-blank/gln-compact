@@ -28,9 +28,6 @@ noncomputable def _root_.AbcFoundations.Arith.withFrobenius (A : Arith) : Arith 
 theorem frobeniusLaw_withFrobenius (A : Arith) : FrobeniusLaw A.withFrobenius :=
   fun P _ _ _ _ t S => (exists_frobeniusArithReduction A P).choose_spec t S
 
-def _root_.AbcFoundations.Degree.withFrobenius {A : Arith} (d : Degree A) : Degree A.withFrobenius :=
-  { d with }
-
 theorem existsFrobeniusArith : ExistsFrobeniusArith := fun ⟨A⟩ => ⟨A.withFrobenius, frobeniusLaw_withFrobenius A⟩
 
 end AbcNumberFields.DegreeFree

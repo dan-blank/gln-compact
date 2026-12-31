@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.Vojta.Effective.ProductFormula.RationalFunctions
-public import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 
 @[expose] public section
 

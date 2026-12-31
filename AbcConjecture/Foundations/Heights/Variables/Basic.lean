@@ -217,13 +217,6 @@ private theorem tendsto_sz {z : ℕ → ℝ} {c : ℝ} (h0 : ∀ᶠ i in (R.U : 
     tendsto_lim (C := c) (hb.mono fun i hi => (abs_of_nonneg hi.1).trans_le hi.2)
   exact ⟨ht, ge_of_tendsto ht (hb.mono fun _ hi => hi.1), le_of_tendsto ht (hb.mono fun _ hi => hi.2)⟩
 
-theorem IsSize.nonneg {z} (h : R.IsSize z) : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ z i :=
-  h.1.mono fun _ hi => (sq_nonneg _).trans hi
-theorem IsSize.tendsto {z} (h : R.IsSize z) : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.sz z)) :=
-  (tendsto_sz h.nonneg h.2.choose_spec.2).1
-theorem IsSize.sz_nonneg {z} (h : R.IsSize z) : 0 ≤ R.sz z ∧ R.sz z < 2 :=
-  ⟨(tendsto_sz h.nonneg h.2.choose_spec.2).2.1,
-    (tendsto_sz h.nonneg h.2.choose_spec.2).2.2.trans_lt h.2.choose_spec.1⟩
 theorem isSize_of_tendsto {z : ℕ → ℝ} {t : ℝ} (h0 : ∀ᶠ i in (R.U : Filter ℕ), R.LogScaleSq i ≤ z i) (ht : t < 2)
     (h : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) : R.IsSize z ∧ R.sz z = t := by
   refine ⟨⟨h0, (t + 2) / 2, by linarith, ?_⟩, lim_eq h⟩
@@ -278,7 +271,6 @@ theorem exp_const (c : ℤ) : R.Exp fun _ => c := by
 
 theorem negligible_zero₂ : R.IsNegligible₂ fun _ => 0 := isBigO_zero _ _
 theorem IsNegligible₂.add {δ δ' : ℕ → ℝ} (h : R.IsNegligible₂ δ) (h' : R.IsNegligible₂ δ') : R.IsNegligible₂ fun i => δ i + δ' i := IsBigO.add h h'
-theorem IsNegligible₂.const_mul {δ : ℕ → ℝ} (h : R.IsNegligible₂ δ) (c : ℝ) : R.IsNegligible₂ fun i => c * δ i := IsBigO.const_mul_left h c
 theorem IsNegligible₂.sum {δ : σ → ℕ → ℝ} (h : ∀ α, R.IsNegligible₂ (δ α)) : R.IsNegligible₂ fun i => ∑ α, δ α i :=
   IsBigO.fun_sum fun α _ => h α
 theorem IsNegligible₂.mono' {δ δ' : ℕ → ℝ} (h : R.IsNegligible₂ δ') (h0 : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ δ i)
@@ -336,12 +328,6 @@ theorem Config.hasSize {Z : σ → IntVariableSeq} {z} (h : R.Config Z z) (α : 
 theorem HasSize.negligible_law_boxLaw {Z z} (h : R.HasSize Z z) : R.IsNegligible₂ fun i => tv (UniformNameMeasure.map (Z i)) (boxLaw (z i)) := by
   simpa only [ProductLaws.pi_unit_map] using Config.negligible_map_config h fun _ x => x ()
 
-theorem hasSize_of_law {Z : IntVariableSeq} {z} (l : ∀ i, Loc (Z i)) (hz : R.IsSize z)
-    (h : R.IsNegligible₂ fun i => tv (UniformNameMeasure.map (Z i)) (boxLaw (z i))) : R.HasSize Z z := by
-  refine ⟨fun _ => l, fun _ => hz, h.mono (fun _ => totalVariation_nonneg _ _) fun i => ?_⟩
-  have := totalVariation_map_le (UniformNameMeasure.map (Z i)) (boxLaw (z i)) fun x (_ : Unit) => x
-  rwa [Measure.map_map Measurable.of_discrete (loc_measurable (l i)), ProductLaws.map_const_unit] at this
-
 theorem HasSize.below {Z z} (h : R.HasSize Z z) : R.Below Z fun i => Real.exp (z i) := by
   refine h.negligible_law_boxLaw.mono (fun _ => measureReal_nonneg) fun i => ?_
   have := abs_sub_le_totalVariation (UniformNameMeasure.map (Z i)) (boxLaw (z i)) {x | Real.exp (z i) < |(x : ℝ)|}
@@ -365,11 +351,6 @@ theorem NearlyIndependent.comp {Z : IntVariableSeq} {V : σ → IntVariableSeq} 
   rwa [Measure.map_map Measurable.of_discrete ((loc_measurable (l i)).prodMk (tuple_measurable (l' · i))),
     ← Measure.map_prod_map _ _ measurable_id Measurable.of_discrete, Measure.map_id,
     Measure.map_map Measurable.of_discrete (tuple_measurable (l' · i))] at this
-theorem nInd_of_indepFun {Z : IntVariableSeq} {V : σ → IntVariableSeq} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i))
-    (h : ∀ i, ProbabilityTheory.IndepFun (Z i) (fun ω α => V α i ω) UniformNameMeasure) : R.NearlyIndependent Z V := by
-  refine negligible_zero₂.congr' (Eventually.of_forall fun i => ?_)
-  rw [(ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map (loc_measurable (l i)).aemeasurable
-    (tuple_measurable (l' · i)).aemeasurable).1 (h i), totalVariation_self]
 theorem Config.option {V : σ → IntVariableSeq} {v} (h : R.Config V v) {Z z} (hZ : R.HasSize Z z) (hi : R.NearlyIndependent Z V) :
     R.Config (fun o : Option σ => o.elim Z V) fun o => o.elim z v := by
   refine ⟨?_, ?_, (IsNegligible₂.add hi (hZ.negligible_law_boxLaw.add h.2.2)).mono (fun _ => totalVariation_nonneg _ _) fun i => ?_⟩
@@ -401,10 +382,6 @@ private theorem fresh_exact {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α
   refine ⟨fun β i => W i β, ⟨fun β i => hl i β, hw, ?_⟩, hlaw, hi⟩
   simpa only [hlaw, totalVariation_self] using negligible_zero₂
 
-theorem fresh {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w : ℕ → ℝ} (hw : R.IsSize w) :
-    ∃ W : IntVariableSeq, R.HasSize W w ∧ ∀ i, ProbabilityTheory.IndepFun (W i) (fun ω α => Z α i ω) UniformNameMeasure := by
-  obtain ⟨W, hW, -, hi⟩ := fresh_exact h (w := fun _ : Unit => w) fun _ => hw
-  exact ⟨W (), hW.hasSize (), fun i => (hi i).comp (measurable_pi_apply ()) measurable_id⟩
 theorem fresh_config {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β, R.IsSize (w β)) :
     ∃ W : τ → IntVariableSeq, R.Config W w ∧
       (∀ i, ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) UniformNameMeasure) ∧
@@ -432,21 +409,6 @@ theorem fresh_config {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w
   · funext s
     cases s <;> rfl
 
-private def fixLetters (I : Finset Name) : Subgroup GG where
-  carrier := {k | ∀ ω, ∀ m ∈ I, k.1 ω m = ω m}
-  one_mem' _ _ _ := rfl
-  mul_mem' {_ k'} hk hk' ω m hm := (hk (k'.1 ω) m hm).trans (hk' ω m hm)
-  inv_mem' {k} hk ω m hm := (hk (k.1.symm ω) m hm).symm.trans (congrFun (k.1.apply_symm_apply ω) m)
-
-theorem IndepGroups.subgroup {ι : Type} {H : ι → Set GroupSeq} (h : IndepGroups H) (a : ι) :
-    ∃ K : Subgroup GroupSeq, (K : Set GroupSeq) = H a := by
-  obtain ⟨g, I, -, hH⟩ := h
-  refine ⟨(Subgroup.pi Set.univ fun i => fixLetters (I a i)).comap (MulAut.conj g⁻¹).toMonoidHom, ?_⟩
-  rw [hH]
-  ext k
-  simp only [SetLike.mem_coe, Subgroup.mem_comap, Subgroup.mem_pi, Set.mem_univ, forall_const, MulEquiv.coe_toMonoidHom,
-    MulAut.conj_apply, inv_inv]
-  rfl
 end Regime
 
 end AbcFoundations.Heights

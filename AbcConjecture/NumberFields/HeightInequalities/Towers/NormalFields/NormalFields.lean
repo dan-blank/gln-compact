@@ -210,11 +210,6 @@ theorem size_le {a : ℕ} {G G' : ℕ → ℕ} (h : Step a G G') (g k m r s : �
       _ ≤ u ^ 5 := Nat.pow_le_pow_right (by omega) (by norm_num)
       _ ≤ G' g := huPowMono.trans (h1.trans h2)
 
-theorem hasRelation_mono {ι : Type} {e e' : ℕ} {R R' : ℝ} {t : ι → ℚ} (he : e ≤ e') (hR : R ≤ R')
-    (h : HasRelation e R t) : HasRelation e' R' t := by
-  obtain ⟨H, hH, hd, hc, hz⟩ := h
-  exact ⟨H, hH, hd.trans he, fun α => (hc α).trans hR, hz⟩
-
 theorem exceptional_mono {ι F : Type} [CommRing F] {e e' : ℕ} {t : ι → F} (he : e ≤ e')
     (h : Exceptional e t) : Exceptional e' t := by
   obtain ⟨H, hH, hb, hz⟩ := h
@@ -227,8 +222,5 @@ theorem sheet_size_mono (𝒮 : Sheet γ s (σ ⊕ Fin r)) (ρ : Fin r → MvPol
   have hP : ∀ q : Polynomial (MvPolynomial (γ ⊕ Fin s) ℤ), BoundedPoly g q → BoundedPoly g' q :=
     fun q hq => ⟨hq.1.trans hg, fun k => BoundedLaws.bounded_mono hg (hq.2 k)⟩
   exact ⟨hγ.trans hg, hP _ hW, hP _ hB, fun l => hP _ (hA l), fun i => BoundedLaws.bounded_mono hg (hρ i)⟩
-
-theorem ht_nonneg (q : ℚ) : 0 ≤ ht q :=
-  div_nonneg (Height.zero_le_logHeight₁ q) (Nat.cast_nonneg _)
 
 end AbcNumberFields.Extra.Towers.Normal.NormalFields

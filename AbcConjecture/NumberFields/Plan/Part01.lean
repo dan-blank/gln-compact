@@ -4,11 +4,7 @@ import AbcConjecture.NumberFields.UniformInequality.ExplicitBounds
 
 namespace AbcNumberFields.E
 open UniformInequality
-def preF (m : ℕ) : ℕ := 2 ^ 2 ^ (100000 * m + 100000)
-def mqF (D P : ℕ → ℕ) (k : ℕ) : ℕ := P (2 * k * D (20 * k ^ 4))
-def cqF (F : ℕ → ℕ) (k : ℕ) : ℕ := (F (BlockC.szC k) + 1) * BlockC.szC k
 def hgF (F : ℕ → ℕ) (k : ℕ) : ℕ := (10 ^ 4 * k ^ 8 * (F (1000 * k ^ 8) + 1)) ^ 2
-def calcF (D P : ℕ → ℕ) : ℕ → ℕ := hgF (cqF (mqF D P))
 end AbcNumberFields.E
 
 open scoped NNReal BigOperators
@@ -28,38 +24,9 @@ structure ValQ (T : Template) (Q : ℕ) (J : ℝ) (q : ℕ) (y : T.V → T.ι �
 def Reps {α : Type} (q : ℕ) (m : ℤ) (y : α → ℤ) (e : α → ℕ) (y' : α → ℤ) : Prop :=
   ∀ l, (q : ℤ) ^ e l * y' l ≡ y l [ZMOD m]
 
-def HoldsQ (T : Template) (J₀ Q : ℕ) : Prop :=
-  ∀ J : ℝ, J₀ ≤ J → ∀ M : ℤ, M ≠ 0 → lp M ≤ T.k * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
-    ∀ y e, ValQ T Q J q y e → ∃ (p : ℕ) (_ : Fact p.Prime) (N : ℝ), ¬ (p : ℤ) ∣ q * M ∧ T.k < p ∧ T.k ≤ N ∧ N ^ 3 ≤ p ∧
-      ∀ y', (∀ v, Reps q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) → T.RulesAt p N y' fun v l => lp (y v l) / J
-def MachineQAt (F : ℕ → ℕ) : Prop := ∀ T : Template, T.IsWellFormedTemplate → (∀ l, T.τ l ≤ 1) → HoldsQ T (F T.k) (F T.k)
-
-def DicAt (F : ℕ → ℕ) : Prop :=
-  ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n k : ℕ), Nonempty ι → (∀ l, 0 < dep l ∧ dep l ≤ n) →
-    Fintype.card ι ≤ k → n ≤ k → ∃ s : Scale, s.A ≤ F k ∧ s.ε ≤ 1 ∧ s.N ≤ 1 ∧ 1 ≤ F k * s.N ∧
-    ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : JetTheory.ResData p) (ζ : Comb W n) (σ : ℝ)
-      (E : G.BlockVariableName dep → JetTheory.NameSampleSpace → ZMod (p ^ n)) {V : Type} (y : V → ι → ℤ),
-      WittJets.Exact ζ (σ ^ 2) → JetTheory.Unif (fun ω α => E α ω) → F k ≤ σ → σ ^ 3 ≤ p →
-      1 ≤ F k * G.relLengthModPrime s ζ E σ ∧ ∀ x x' : LatticeWord (Letter ι V), x.All (Letter.IsBoundedAdmissibleLetter k) → x'.All (Letter.IsBoundedAdmissibleLetter k) →
-        WittJets.AutomorphicFormDictionary.wordSize₂ x + WittJets.AutomorphicFormDictionary.wordSize₂ x' ≤ k →
-        |ValLat.rel (G.evP s ζ E σ y x) (G.evP s ζ E σ y x') - G.relLengthModPrime s ζ E σ * dr p dep (s.N * σ) y x x'| ≤
-          1 / k * G.relLengthModPrime s ζ E σ
-
 def RulesFor (T : Template) (len : LatticeWord (Letter T.ι T.V) → LatticeWord (Letter T.ι T.V) → ℝ) (dp : T.V → T.ι → ℝ) (e : ℝ) : Prop :=
   ∀ r ∈ T.rules, ((r.pl.map fun f => dp r.z f.ϖ * f.g).sum - r.γ) * len r.S (r.K T.o) ≤
     (r.pl.map fun f => dp r.z f.ϖ * f.g * (len r.S f.P + len r.S (.atom (.t r.z {f.ϖ} r.θ)))).sum + e
-
-def PreQAt (T : Template) (s : Scale) (m Q : ℕ) (J : ℝ) : Prop :=
-  ∀ M : ℤ, M ≠ 0 → lp M ≤ m * J → ∃ q : ℕ, q.Prime ∧ ¬ (q : ℤ) ∣ M ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
-    ∀ y e, ValQ T Q J q y e → ∃ (p : ℕ) (_ : Fact p.Prime) (_ : NeZero p) (W : JetTheory.ResData p) (ζ : Comb W T.n) (σ : ℝ)
-      (E : G.BlockVariableName T.dep → JetTheory.NameSampleSpace → ZMod (p ^ T.n)), ¬ (p : ℤ) ∣ q * M ∧ WittJets.Exact ζ (σ ^ 2) ∧
-      JetTheory.Unif (fun ω α => E α ω) ∧ m ≤ σ ∧ σ ^ 3 ≤ p ∧
-      ∀ y', (∀ v, Reps q ((p : ℤ) ^ T.n) (y v) (e v) (y' v)) →
-        RulesFor T (fun x x' => ValLat.rel (G.evP s ζ E σ y' x) (G.evP s ζ E σ y' x')) (fun v l => lp (y v l) / J) (1 / m)
-def PreQ (F : ℕ → ℕ) : Prop := ∀ (T : Template) (s : Scale) (m : ℕ), T.IsWellFormedTemplate →
-  (∀ l, T.τ l ≤ 1) → T.k ≤ m →
-  s.A ≤ m → s.ε ≤ 1 → s.N ≤ 1 → 1 ≤ m * s.N → ∀ J : ℝ, F m ≤ J → PreQAt T s m (F m) J
-def MachineQOf : Prop := ∀ D P : ℕ → ℕ, DicAt D → PreQ P → MachineQAt (mqF D P)
 
 def CalcQ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k J₀ Q : ℕ) : Prop :=
   ∀ (J : ℝ) (pl : ℕ → φ → ι) (w : ℕ → φ → ℤ) (g : ℕ → φ → ℕ) (τ : ι → ℝ) (γ : ℕ → ℝ) (M : ℤ), J₀ ≤ J →
@@ -76,6 +43,5 @@ def CalcQ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k J₀ Q
 def CalcQWith (F : ℕ → ℕ) : Prop :=
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ), Fintype.card ι ≤ k → Fintype.card κ ≤ k →
     Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k → CalcQ ι κ φ n s k (F k) (F k)
-def CalcQOf : Prop := ∀ F : ℕ → ℕ, MachineQAt F → CalcQWith (cqF F)
 def Homog : Prop := ∀ F : ℕ → ℕ, CalcQWith F → CalcWith (hgF F)
 end AbcNumberFields.E

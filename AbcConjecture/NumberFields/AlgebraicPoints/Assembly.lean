@@ -12,7 +12,6 @@ import AbcConjecture.NumberFields.RelativeDiscriminant.ChartModel
 import AbcConjecture.NumberFields.RelativeDiscriminant.TorusChartEstimate
 import AbcConjecture.NumberFields.HeightInequalities.Relative.ArcRoots
 import AbcConjecture.NumberFields.HeightInequalities.Relative.PlacesOver
-import AbcConjecture.NumberFields.RelativeDiscriminant.EtaleFormalArc
 import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
@@ -27,7 +26,6 @@ import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.RingTheory.Trace.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import AbcConjecture.NumberFields.RelativeDiscriminant.StateSystem.Defs
-import AbcConjecture.NumberFields.HeightInequalities.Towers.Symbols.SlopeBoundStatements
 import AbcConjecture.NumberFields.AlgebraicPoints.PairStatements
 import AbcConjecture.NumberFields.HeightInequalities.Effective.GenericPoint.RelativeLift
 import AbcConjecture.NumberFields.HeightInequalities.Towers.Descent.DescentRatios
@@ -51,7 +49,6 @@ import AbcConjecture.NumberFields.Vojta.Bertini.DiscretePole
 import AbcConjecture.NumberFields.Vojta.Effective.Polynomials.MinimalPolynomialDegree
 import AbcConjecture.NumberFields.Vojta.TripleExponential.Main
 import AbcConjecture.NumberFields.Vojta.TripleExponential.Jets.GrowthFunctions
-import AbcConjecture.NumberFields.Vojta.TripleExponential.RationalPoints
 import AbcConjecture.NumberFields.Vojta.GaussMap.PlacesBound
 import AbcConjecture.NumberFields.Vojta.SharpDiscriminant.FrameInequality.RankOneDeterminant
 import AbcConjecture.NumberFields.Vojta.SmallRelationDescent.FrameSumBound

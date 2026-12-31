@@ -12,9 +12,6 @@ open HCone
 
 variable {A : Arith} (d : Degree A) (n C₀ : ℕ)
 
-def SmallLifts (j a c : ℕ) : Prop := ∀ᶠ s : Sc in adm, ∀ (𝒮 : Fam A n C₀ s) (V : NameSampleSpace → ℤ), Fit s n C₀ V →
-  (∀ ω, |(V ω : ℝ)| ≤ s.sz n C₀ (ex n j)) →
-  ∃ y, IsRat d y (s.t + 1) (s.lam ^ c) ∧ IsLift 𝒮 (s.er a) (s.er a) y (fun p => (𝒮 p).T.G j) V
 variable {n C₀}
 abbrev BoxAtLevel (s : Sc) (n C₀ j : ℕ) := Box (s.sz n C₀ (ex n j + 1)) (s.sz n C₀ (ex n j))
 structure Seed {s : Sc} (𝒮 : Fam A n C₀ s) {j : ℕ} (B : BoxAtLevel s n C₀ j) (G : A.M.F) (ε D : ℝ) : Prop where
@@ -38,16 +35,10 @@ def Three (j a c : ℕ) : Prop := ∀ᶠ s : Sc in adm, ∀ 𝒮 : Fam A n C₀ 
   IsRat d y (s.lam ^ 4) (s.lam ^ c) ∧ Most (s.er a) fun p => ∃ yh, Mid (𝒮 p).T j (s.er a * s.lam) yh ∧
     ∀ E, Hat s E (iv (coord (s.sz n C₀ (ex n (j + 1) + 1)) l)) →
       dist (A.reduceFiltration p.1 y) ((𝒮 p).inc (yh E)) ≤ s.er a * s.lam
-def Four (j a c : ℕ) : Prop := ∀ᶠ s : Sc in adm, ∀ 𝒮 : Fam A n C₀ s, ∃ (l : ℕ) (y : A.M.F),
-  IsRat d y (s.lam ^ 5) (s.lam ^ c) ∧
-    IsLift 𝒮 (s.er a) (s.er a * s.lam) y (fun p => (𝒮 p).T.q j) (iv (coord (s.sz n C₀ (ex n (j + 1) + 1)) l))
 variable {n C₀}
 def AtSize {s : Sc} (𝒮 : Fam A n C₀ s) (x : ∀ p : PrimeWindow₂ C₀ s.J, (NameSampleSpace → ZMod ((p.1 : ℕ) ^ n)) → (𝒮 p).W.M.F)
     (z ε D : ℝ) : Prop :=
   ∀ L, HasSize s.J z L → ∃ y, IsRat d y (s.t + 1) D ∧ IsLift 𝒮 ε ε y x L
 def Sc.slope (s : Sc) : ℝ := (1 + 3 / √s.t) * lo s.eta s.lam * wd s.eta
 variable (n C₀)
-def SizedLifts (C₁ : ℝ) (j a c : ℕ) : Prop := ∀ᶠ s : Sc in adm, ∀ (𝒮 : Fam A n C₀ s) (z : ℝ), 10 * s.Del n C₀ ≤ z →
-  z ≤ C₁ * s.J → AtSize d 𝒮 (fun p => (𝒮 p).T.G j) z (s.er a) (s.slope * j * z + s.lam ^ c)
-
 end AbcFoundations.JetTheory

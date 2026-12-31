@@ -82,7 +82,6 @@ def Fin' (y : B.M.F) : Prop := (Set.range y.step).Finite ∧ ∀ a, B.toLeveledP
 abbrev X (ℓ : Nat.Primes) := (B.pl ℓ).T.toNormSys.X
 instance (ℓ : Nat.Primes) : MulAction (GG Name) (B.X ℓ) := (B.actT ℓ).mulAction
 instance (ℓ : Nat.Primes) : IsIsometricSMul (GG Name) (B.X ℓ) := ⟨(B.actT ℓ).isometry_mvX⟩
-abbrev mvS (g : GG Name) (T : B.M.Sub Unit) : B.M.Sub Unit := (B.act.hom g).app Unit T
 def supDef (ℓ : Nat.Primes) (S S' : B.M.Sub ι) : ℝ := ((B.pl ℓ).T.rel (B.bar ℓ (S ⊔ S')) (B.bar ℓ S ⊔ B.bar ℓ S')).toReal
 def iota (S S' : B.M.Sub Unit) : ℝ := ∑' ℓ : Nat.Primes, Real.log ℓ * B.supDef ℓ S S'
 def iotaOff (q : Nat.Primes) (S S' : B.M.Sub Unit) : ℝ := B.iota S S' - Real.log q * B.supDef q S S'

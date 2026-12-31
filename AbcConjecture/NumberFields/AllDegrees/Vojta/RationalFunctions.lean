@@ -68,19 +68,6 @@ def CommonPlace : Prop := ∀ (F : Type) [Field F] [NumberField F] (φ : Type) [
     (∀ a ∈ U :: μ :: (Finset.univ.toList.map g), lh a ≤ ∑ f, ht (x f) + (Fintype.card φ + 5) * fieldError F) ∧
     (M : F) = U * (∑ f, g f * x f + μ) ∧ ∀ (w : FinitePlace F) f, w (U * x f) ≤ 1
 
-def Merge : Prop := ∀ (ζ φ : Type) [Fintype ζ] [Fintype φ] (A : ℕ) (C : ℝ), ∃ N : ℕ,
-  ∀ (F : Type) [Field F] [NumberField F] (J : ℝ) (z : φ → ζ → F) (β : φ → F)
-    (a : InfinitePlace F → φ) (b : FinitePlace F → φ), fieldError F ≤ J → (∀ f i, ht (z f i) ≤ C * J) →
-    (∀ f, β f ≠ 0 ∧ ht (β f) ≤ C * J) → (∀ (w : FinitePlace F) i, w (z (b w) i) ≤ 1) →
-    (∀ (v : InfinitePlace F) i, v (z (a v) i) ≤ 1) →
-    ∃ (n : φ → Bool → 𝓞 F) (w : φ → Bool → ζ → 𝓞 F) (y g : φ → 𝓞 F) (U M μ : 𝓞 F) (ν ν' : ℝ),
-      (∀ f s, n f s ≠ 0 ∧ lh (n f s) ≤ ν ∧ ∀ i, (w f s i : F) = n f s * z f i ∧ lh (w f s i) ≤ ν) ∧
-      (∀ f, lh (y f) ≤ ν' ∧ lh (g f) ≤ N * J) ∧ ν ≤ N * J ∧ ν' ≤ N * J ∧ U ≠ 0 ∧ lh U ≤ N * J ∧ M ≠ 0 ∧
-      lh M ≤ N * fieldError F ∧ lh μ ≤ N * J ∧ ∑ f, (y f : F) * n f true ^ A / β f ≠ 0 ∧
-      (M : F) * ∑ f, (y f : F) * n f true ^ A / β f =
-        U * (∑ f, (g f : F) * n f false ^ A / β f + μ * ∑ f, (y f : F) * n f true ^ A / β f) ∧
-      ν' + A * ν + orderSum β a b / finrank ℚ F ≤ logNorm U + N * fieldError F
-
 def CancelPlaceOf : Prop := IdealCovering → CancelPlace
 def SmallDifferentOf : Prop := BalancedElement → SmallDifferent
 def DenominatorsOf : Prop := BalancedElement → Denominators

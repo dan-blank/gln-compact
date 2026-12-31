@@ -2,7 +2,9 @@ module
 public import AbcConjecture.Preliminaries.WittJets.OrderEstimate
 public import AbcConjecture.Preliminaries.WittJets.ChartWeights
 public import AbcConjecture.Preliminaries.WittJets.AuxiliaryPolynomial
-public import AbcConjecture.Preliminaries.WittJets.BoundedDegree
+public import AbcConjecture.Preliminaries.WittJets.HighMultiplicityFactors
+public import AbcConjecture.Preliminaries.WittJets.HasseDerivatives
+public import AbcConjecture.Preliminaries.WittJets.Elimination
 public import AbcConjecture.Preliminaries.WittJets.Shift
 
 @[expose] public section

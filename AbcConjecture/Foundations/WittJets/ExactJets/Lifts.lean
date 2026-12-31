@@ -1,15 +1,13 @@
 module
 public import AbcConjecture.Foundations.WittJets.ExactJets.Exactness
-public import AbcConjecture.Foundations.JetTheory.Lifts.RationalLiftsStatement
 public import AbcConjecture.Foundations.JetTheory.Lifts.Tower
 import AbcConjecture.Foundations.WittJets.ExactJets.Lifts.LevelFiltration
 import AbcConjecture.Foundations.JetTheory.AlgebraicClosureModels
 import AbcConjecture.Foundations.JetTheory.WindowStep.RaisingLevel
 import AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers.WindowProperties
-import AbcConjecture.Foundations.JetTheory.Lifts.Induction
+import AbcConjecture.Foundations.JetTheory.Lifts.Induction.Periodicity
 import AbcConjecture.Foundations.JetTheory.Lifts.Doubling
 import all AbcConjecture.Foundations.JetTheory.Lifts.WindowTowers
-import all AbcConjecture.Foundations.JetTheory.Lifts
 
 @[expose] public section
 open Filter
@@ -109,50 +107,5 @@ theorem exists_jets_hasExact (W : ResData p) (n : ℕ) (η : ℝ) (Λ : Finset �
   exact ⟨𝒥', ⟨hK', ex.inc c e'⟩, fun l => ⟨⟨c.W', c.φ, c.lg Unit, c.g, c.F, tower (T l) (h l l.2)⟩,
     fun j E hE => (e' _ _).trans (congrArg c.inc (e l j E hE))⟩⟩
 end Prime
-
-theorem lifts_hasExact {A : Arith} (d : Degree A) {C} (h : d.HeightLaws C) :
-    LiftsWith d fun p _ _ _ 𝒥 => HasExact (p := p) 𝒥 := by
-  intro n C₀ C₁ h₀
-  obtain ⟨c, hc⟩ := sizedLifts_unif (n := n) h h₀ C₁
-  obtain ⟨b₀, hb⟩ := adm_link (hc.and ((ev_Del n (C₀ := C₀) (by omega)).and (ev_pos.and (ev_J 2 1))))
-  refine ⟨b₀, fun b hb₀ => ⟨max (b * c) (10 * ((n + 4) * C₀ + 21)), ?_⟩⟩
-  filter_upwards [hb b hb₀, eventually_ge_atTop (7 : ℝ), Real.tendsto_log_atTop.eventually_ge_atTop 3]
-    with J H hJ ht Λ hΛ hd
-  have hη : (0 : ℝ) < (Real.log J)⁻¹ ^ 2 := by positivity
-  have hη' : (Real.log J)⁻¹ ^ 2 < 1 / 4 := by
-    rw [inv_pow, inv_lt_comm₀ (by positivity) (by norm_num)]; nlinarith
-  have hJC : J ≤ J ^ C₀ := le_self_pow₀ (by linarith) (by omega)
-  have ex := fun (p : Nat.Primes) (h₁ : J ^ C₀ ≤ (p : ℕ)) (_ : ((p : ℕ) : ℝ) ≤ 2 * J ^ C₀) =>
-    exists_jets_hasExact (p := p) (A.res p) n _ Λ hη hη' (fun l hl => by
-      obtain ⟨-, -, ⟨k₁, k₂, -⟩, k₃⟩ := H l (hΛ l hl).1 (hΛ l hl).2
-      exact ⟨k₁.trans k₂, by simp only [pow_one] at k₃; linarith⟩) hd
-      (by exact_mod_cast (hJ.trans hJC).trans h₁)
-  choose 𝒥 hKN S hS using ex
-  refine ⟨𝒥, hKN, fun l j z L hz hz' hL => ?_⟩
-  obtain ⟨hT, ⟨-, hD, -⟩, ⟨k₁, k₂, -⟩, -⟩ := H l (hΛ l l.2).1 (hΛ l l.2).2
-  have hz₀ : 10 * Sc.Del ⟨J, l⟩ n C₀ ≤ z := by
-    refine le_trans ?_ hz
-    have : ((10 * ((n + 4) * C₀ + 21) : ℕ) : ℝ) ≤ (max (b * c) (10 * ((n + 4) * C₀ + 21)) : ℕ) := by
-      exact_mod_cast le_max_right _ _
-    have h2 := mul_le_mul_of_nonneg_right this (show 0 ≤ Real.log J by linarith)
-    simp only [Sc.t] at hD
-    push_cast at h2 ⊢
-    linarith
-  obtain ⟨y, hy, bad, hbad, hgood⟩ := hT j (fun p => S p.1 p.2.1 p.2.2 l) z hz₀ hz' L hL
-  refine ⟨y, bad, hy.fin, hy.mean, hy.range.2 _ (by simp [Sc.t]), ?_, hy.ht.trans ?_, hbad, ?_⟩
-  · exact top_le_iff.1 (hy.range.1 ▸ y.anti (by simp [Sc.t]))
-  · have h1 : (l : ℝ) ^ c ≤ Real.log J ^ max (b * c) (10 * ((n + 4) * C₀ + 21)) :=
-      (pow_le_pow_left₀ (by linarith [k₁.trans k₂]) (hΛ l l.2).2 c).trans
-        (by rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (le_max_left _ _))
-    simp only [Sc.slope, Sc.t, Sc.eta]
-    push_cast
-    nlinarith [h1]
-  · intro p h₁ h₂ hp E I hE hI hI' hpr
-    have hdep : DependsOn (fun ω => E ω ≠ rs _ L ω) (I : Set Name) := fun ω ω' hω => by
-      simp only [rs, dependsOn_iff_on.2 hI hω, dependsOn_iff_on.2 hI' hω]
-    have := hgood ⟨p, h₁, h₂⟩ hp E ⟨hE, (prob_eq_probOn hdep).trans_le hpr⟩
-    rw [hS p h₁ h₂ l j E hE]
-    have h5 : (0 : ℝ) ≤ (Real.log J)⁻¹ ^ 5 := by positivity
-    exact this.trans (by simp only [Sc.er, Sc.t]; linarith)
 
 end AbcFoundations.WittJets

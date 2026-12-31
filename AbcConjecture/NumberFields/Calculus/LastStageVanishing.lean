@@ -36,23 +36,6 @@ theorem exists_newS_of_ev_ne (p : ℕ) [Fact p.Prime] (r : Pt p κ (O (JetTheory
       exact ⟨i, Nat.lt_succ_of_lt hi, G, hG, hG0⟩
     · exact ⟨j, Nat.lt_succ_self j, b, hb, hb0⟩
 
-theorem eval_embedding_integerPoint (p : ℕ) [Fact p.Prime] (y : TemplateTower ι κ φ s → ℤ) (z : ι → ℤ)
-    (h : ∀ m, y (.inl m) ≡ z m [ZMOD (p : ℤ) ^ n]) (F : O (JetTheory.Kb p) fun _ : ι => n) :
-    ev (JetTheory.Kb p) (templateDepth ι κ φ n s) (auxiliaryPoint p (JetTheory.Kb p) y) (emb (κ := κ) (φ := φ) (s := s) p n F) =
-      ev (JetTheory.Kb p) (fun _ : ι => n) (auxiliaryPoint p (JetTheory.Kb p) z) F := by
-  unfold emb ev
-  rw [MvPolynomial.aeval_rename]
-  congr 1
-  congr 1
-  funext v
-  have ht := truncate_integerPoint_eq_of_modEq (p := p) (S := JetTheory.Kb p) (ι := Unit) (z := fun _ => y (.inl v.1.1))
-    (z' := fun _ => z v.1.1) (l := ()) (n := n) (h v.1.1)
-  exact WittTaylor.truncate_eq_iff.1 ht v.1.2 v.2
-
-private theorem templateDepth_le (hn : 0 < n) (l : TemplateTower ι κ φ s) : templateDepth ι κ φ n s l ≤ n := by
-  rcases l with m | c | jf | jm | u
-  all_goals first | exact le_rfl | exact hn
-
 end chain
 
 section constants
@@ -82,8 +65,6 @@ theorem latticeBound_mono {k s i j : ℕ} (hij : i ≤ j) : rB k s i ≤ rB k s 
   have : 0 ≤ (k : ℝ) ^ 2 / (3 * eC k) := div_nonneg (sq_nonneg _) (by have := errorConst_nonneg k; positivity)
   linarith
 
-private theorem sizeBound_pos (k : ℕ) : (0 : ℝ) < szC k := by
-  unfold szC; positivity
 end constants
 
 section count
@@ -146,81 +127,5 @@ theorem mem_dLe_of_dLt {ι : Type} [DecidableEq ι] (p : ℕ) [Fact p.Prime] (de
     intro a ha
     linarith [(mem_dLt.1 hR) a ha]
 end count
-
-section endgame
-variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ}
-
-theorem cong_true_pts (p : ℕ) [Fact p.Prime] (hn : 0 < n) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ)
-    (u : ℕ → φ → MvPolynomial ι ℤ) (y' : TemplatePoint ι s (bT ι n s k) → TemplateTower ι κ φ s → ℤ)
-    (hc : Cong p n y' (yv (s := s) (k := k) n z ρ u)) (i j : Fin s) (hij : i ≤ j) :
-    ∀ l ∈ StageTowers κ i, y' (.inr (.inl i)) l ≡ y' (.inr (.inl j)) l [ZMOD (p : ℤ) ^ templateDepth ι κ φ n s l] := by
-  intro l hl
-  have key : yv (s := s) (k := k) n z ρ u (.inr (.inl i)) l = yv (s := s) (k := k) n z ρ u (.inr (.inl j)) l := by
-    rcases l with m | c | jf | ⟨j', m⟩ | w
-    · rfl
-    · rfl
-    · rfl
-    · simp only [StageTowers, Finset.mem_filter, Finset.mem_univ, true_and] at hl
-      simp [yv, hl, le_trans hl hij]
-    · rfl
-  have h := (hc (.inr (.inl i)) l).trans (key ▸ (hc (.inr (.inl j)) l).symm)
-  exact Int.ModEq.of_dvd (pow_dvd_pow _ (templateDepth_le hn l)) h
-
-theorem lastStageVanishes_holds : LastStageVanishes := by
-  intro h1 h1e h1f h2 h9 h10 h11 ι κ φ _ _ _ n s k hι hκ hφ hn0 hnk hsk z ρ u g τ γ x p _ N y' dp dq hρ hu hp hN
-    hN3 hcong hdp hgap hrules hfit F hF
-  by_contra hne
-  obtain ⟨i, hi, G, hG, hG0⟩ := exists_newS_of_ev_ne p _ τ γ _ _ s F hF hne
-  have hs : 0 < s := by omega
-  have hk : 1 ≤ k := by omega
-  obtain ⟨h11a, hθ, -, h11d, -, h11f, -⟩ := h11 k s hk hsk
-  have hNpos : 0 < N := lt_of_lt_of_le (sizeBound_pos k) hN
-  let i' : Fin s := ⟨i, hi⟩
-  let L : Fin s := ⟨s - 1, by omega⟩
-  have hiL : i' ≤ L := Fin.le_iff_val_le_val.2 (by simp only [i', L]; omega)
-  have h9' := h9 ι κ φ n s k hι hκ hφ hn0 hnk hsk z ρ u g τ γ x p N y' hfit (fun c => (hρ c).1) hu hp hN hN3
-    hcong i' (fun _ => G) (fun _ => hG)
-  have hev : ev (JetTheory.Kb p) (templateDepth ι κ φ n s) (auxiliaryPoint p (JetTheory.Kb p) (y' (.inr (.inl L))))
-      (∏ _a : Fin (mC k s (i' + 1) N), emb (κ := κ) (φ := φ) (s := s) p n G) ≠ 0 := by
-    rw [map_prod]
-    simp only [eval_embedding_integerPoint p (y' (.inr (.inl L))) z (fun m => hcong (.inr (.inl L)) (.inl m)) G]
-    rw [Finset.prod_const]
-    exact pow_ne_zero _ hG0
-  have hE := h1e p (templateDepth ι κ φ n s) N y' (.inr (.inl L)) (thC k s) (Kw κ n x i')
-    (∏ _a : Fin (mC k s (i' + 1) N), emb (κ := κ) (φ := φ) (s := s) p n G) hev hθ
-    (fun R hR => h9' R
-      (mem_dLe_of_dLt p _ (StageTowers (ι := ι) (φ := φ) κ i') hNpos.le (theta_le_mu hθ _) hR).1
-      (mem_dLe_of_dLt p _ (StageTowers (ι := ι) (φ := φ) κ i') hNpos.le (theta_le_nu k s _) hR).2)
-  have hL : (LatticeWord.atom (Letter.t (.inr (.inl L)) Finset.univ (thC k s)) :
-      LatticeWord (Letter (TemplateTower ι κ φ s) (TemplatePoint ι s (bT ι n s k)))) = TruePointWord κ n L := by
-    simp only [TruePointWord, L, stageTowers_last hs]
-  rw [hL] at hE
-  have hC10 := h10 h1 h1f h2 h11 ι κ φ n s k hι hκ hφ hn0 hnk hsk z ρ u x p N y' dp dq hρ hu hp hN hN3 hcong
-    hdp hgap hrules i'
-  have hAw : WordSpace₂ p (templateDepth ι κ φ n s) N y' (TruePointWord κ n i') ≤ WordSpace₂ p (templateDepth ι κ φ n s) N y' (TruePointWord κ n L) := by
-    have hsub : StageTowers (ι := ι) (φ := φ) κ i' ⊆ StageTowers (ι := ι) (φ := φ) κ L := by
-      rw [show StageTowers (ι := ι) (φ := φ) κ L = Finset.univ from stageTowers_last hs]; exact Finset.subset_univ _
-    have hc1f := h1f p (templateDepth ι κ φ n s) (y' (.inr (.inl i'))) (y' (.inr (.inl L))) (StageTowers (ι := ι) (φ := φ) κ i') (StageTowers (ι := ι) (φ := φ) κ L)
-      (thC k s * N) (cong_true_pts p hn0 z ρ u y' hcong i' L hiL) hsub
-    exact fun Q hQ => hc1f hQ
-  have hC1 := h1 p (templateDepth ι κ φ n s) N y' (TruePointWord κ n L) (TruePointWord κ n i') (Kw κ n x i')
-  have hzero := hC1.2.2.2.2.1 hAw
-  have htri := hC1.2.2.2.2.2.1
-  have hcard := card_var_templateDepth_le (ι := ι) (κ := κ) (φ := φ) hι hκ hφ hnk hsk
-  have hb : (Fintype.card (Var (templateDepth ι κ φ n s)) : ℝ) ≤ N :=
-    (Nat.cast_le.2 (hcard.trans h11f)).trans hN
-  have hR := finrank_ratio (p := p) (dep := templateDepth ι κ φ n s) (K := JetTheory.Kb p) hθ hNpos hb
-  have hD := finrank_degreeLT_pos p (templateDepth ι κ φ n s) hNpos
-  have hlow : (thC k s / 2) ^ Fintype.card (Var (templateDepth ι κ φ n s)) ≤
-      (Module.finrank (JetTheory.Kb p) (weightedDegreeLT p (templateDepth ι κ φ n s) (JetTheory.Kb p) 1 (thC k s * N)) : ℝ) /
-        Module.finrank (JetTheory.Kb p) (TruncatedDistribution p (templateDepth ι κ φ n s) (JetTheory.Kb p) N) :=
-    (le_div_iff₀ (by exact_mod_cast hD)).2 hR
-  have hθ1 : thC k s / 2 ≤ 1 := by linarith [theta_le_nu k s 0]
-  have hpow : (thC k s / 2) ^ ((4 * k ^ 2 + 2 * k + 1) * k) ≤ (thC k s / 2) ^ Fintype.card (Var (templateDepth ι κ φ n s)) :=
-    pow_le_pow_of_le_one (by positivity) hθ1 hcard
-  have hrB : rB k s (i' : ℕ) / (szC k : ℝ) ≤ rB k s s / (szC k : ℝ) :=
-    div_le_div_of_nonneg_right (latticeBound_mono (by simp only [i']; omega)) (sizeBound_pos k).le
-  linarith
-end endgame
 
 end AbcNumberFields.BlockC

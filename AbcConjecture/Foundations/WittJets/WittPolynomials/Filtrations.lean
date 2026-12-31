@@ -26,12 +26,6 @@ private theorem deg_eq_sum (ω : ι → ℝ) (a : Mon dep) :
   simp only [deg, Finsupp.weight_apply, Finsupp.sum, nsmul_eq_mul]
 
 omit [Fact p.Prime] in
-private theorem deg_add_weights (ω₁ ω₂ : ι → ℝ) (a : Mon dep) :
-    deg p (fun l => ω₁ l + ω₂ l) a = deg p ω₁ a + deg p ω₂ a := by
-  simp only [deg_eq_sum, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun v _ => by ring
-
-omit [Fact p.Prime] in
 private theorem tw_zero [DecidableEq ι] (l : ι) : tw p (0 : Mon dep) l = 0 := map_zero _
 
 omit [Fact p.Prime] in
@@ -102,10 +96,6 @@ theorem dLe_mul (h : Q ∈ weightedDegreeLE p dep K ω γ) (h' : R ∈ weightedD
   intro a ha
   obtain ⟨b, hb, c, hc, rfl⟩ := support_mul_add ha
   exact (deg_add ω b c).trans_le (add_le_add (mem_dLe.1 h b hb) (mem_dLe.1 h' c hc))
-theorem dLe_mul_dLt (h : Q ∈ weightedDegreeLE p dep K ω γ) (h' : R ∈ weightedDegreeLT p dep K ω γ') : Q * R ∈ weightedDegreeLT p dep K ω (γ + γ') := by
-  intro a ha
-  obtain ⟨b, hb, c, hc, rfl⟩ := support_mul_add ha
-  exact (deg_add ω b c).trans_lt (add_lt_add_of_le_of_lt (mem_dLe.1 h b hb) (mem_dLt.1 h' c hc))
 theorem dGe_mul (h : Q ∈ weightedDegreeGE p dep K ω γ) (h' : R ∈ weightedDegreeGE p dep K ω γ') : Q * R ∈ weightedDegreeGE p dep K ω (γ + γ') := by
   intro a ha
   obtain ⟨b, hb, c, hc, rfl⟩ := support_mul_add ha
@@ -233,14 +223,6 @@ theorem indGt_congr {y y' : Pt p ι K}
     (h : ∀ l, ω l ≠ 0 → WittVector.truncate (dep l) (y l) = WittVector.truncate (dep l) (y' l)) :
     indGt dep K y ω γ = indGt dep K y' ω γ := by
   exact le_antisymm (indGt_le_of_truncate h) (indGt_le_of_truncate fun l hl => (h l hl).symm)
-theorem indGt_drop {y : Pt p ι K} {ω₁ ω₂ : ι → ℝ} (h₂ : ∀ l, 0 ≤ ω₂ l) (hω : ∀ l, ω l ≤ ω₁ l + ω₂ l)
-    (h : Q ∈ indGt dep K y ω (γ + γ')) (h' : Q ∈ weightedDegreeLT p dep K ω₂ γ') : Q ∈ indGt dep K y ω₁ γ := by
-  refine mem_indGt_tr.2 (mem_dGt.2 fun a ha => ?_)
-  have h1 : γ + γ' < deg p ω a := mem_dGt.1 (mem_indGt_tr.1 h) a ha
-  have h2 : deg p ω₂ a < γ' := mem_dLt.1 (tr_dLt h₂ y h') a ha
-  have h3 : deg p ω a ≤ deg p ω₁ a + deg p ω₂ a := (deg_mono hω a).trans_eq (deg_add_weights ω₁ ω₂ a)
-  linarith
-
 variable (p) in
 def wtN (n : ℕ) (T : Finset ι) (v : Var dep) : ℕ := if v.1.1 ∈ T then p ^ (v.1.2 + (n - dep v.1.1)) else 0
 
@@ -368,19 +350,6 @@ def annihilatedPolynomials (N : ℝ) (b : Submodule K (TruncatedDistribution p d
 
 theorem perp_ann_eq_inf (M : Submodule K (O K dep)) : annihilatedPolynomials p dep K N (ann p dep K N M) = M ⊓ PolynomialsDegreeLT p dep K N := by
   rw [annihilatedPolynomials, ann, Subspace.dualAnnihilator_dualCoannihilator_eq, Submodule.map_comap_subtype, inf_comm]
-theorem perp_sup_eq_inf (a b : Submodule K (TruncatedDistribution p dep K N)) : annihilatedPolynomials p dep K N (a ⊔ b) = annihilatedPolynomials p dep K N a ⊓ annihilatedPolynomials p dep K N b := by
-  rw [annihilatedPolynomials, Submodule.dualCoannihilator_sup_eq, Submodule.map_inf _ (PolynomialsDegreeLT p dep K N).injective_subtype]
-  rfl
-
-private theorem dualCoannihilator_inf {V : Type} [AddCommGroup V] [Module K V] [Module.Finite K V]
-    (a b : Submodule K (Module.Dual K V)) :
-    (a ⊓ b).dualCoannihilator = a.dualCoannihilator ⊔ b.dualCoannihilator := by
-  rw [← Subspace.dualAnnihilator_inj, Submodule.dualAnnihilator_sup_eq]
-  simp only [Subspace.dualCoannihilator_dualAnnihilator_eq]
-
-theorem annihilatedPolynomials_inf (a b : Submodule K (TruncatedDistribution p dep K N)) : annihilatedPolynomials p dep K N (a ⊓ b) = annihilatedPolynomials p dep K N a ⊔ annihilatedPolynomials p dep K N b := by
-  rw [annihilatedPolynomials, dualCoannihilator_inf, Submodule.map_sup]
-  rfl
 theorem le_iff_perp_le_perp {a b : Submodule K (TruncatedDistribution p dep K N)} : a ≤ b ↔ annihilatedPolynomials p dep K N b ≤ annihilatedPolynomials p dep K N a := by
   rw [annihilatedPolynomials, annihilatedPolynomials, Submodule.map_le_map_iff_of_injective (PolynomialsDegreeLT p dep K N).injective_subtype,
     ← Subspace.dualAnnihilator_le_dualAnnihilator_iff (W := a.dualCoannihilator), Subspace.dualCoannihilator_dualAnnihilator_eq,

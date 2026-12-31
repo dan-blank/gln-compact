@@ -5,10 +5,8 @@ public import AbcConjecture.Foundations.Heights.Transfer.GoodPrimes
 public import AbcConjecture.Foundations.Heights.Transfer.TwistBound
 public import AbcConjecture.Foundations.Heights.Transfer.LimitCone02
 public import AbcConjecture.Foundations.Heights.Transfer.TilingLaws
-public import AbcConjecture.Foundations.JetTheory.Lifts
 public import AbcConjecture.Foundations.Heights.Variables.Shear
-public import AbcConjecture.Foundations.Heights.LimitSpace.RealShear
-public import AbcConjecture.Foundations.Heights.Variables.Sizes
+public import AbcConjecture.Foundations.Heights.RealPlaceMaps.ElementaryMaps
 public import AbcConjecture.Foundations.Heights.LimitSpace.Defs
 public import AbcConjecture.Foundations.Statement.RingIdentity
 public import AbcConjecture.Foundations.JetTheory

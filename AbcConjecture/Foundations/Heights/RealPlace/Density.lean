@@ -109,8 +109,6 @@ theorem isometry_g (g : GroupSeq) : Isometry fun x : S.X => g • x := Isometry.
   have e : ∀ x z : S.X, BoxCone.ip (g • x) (g • z) = BoxCone.ip x z := fun x z => S.inner_ultralimitSMul g x.1 z.1
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, BoxCone.dist_sq, BoxCone.dist_sq, e, e, e]
 
-theorem LimPlace.Laws.continuous_ν {v : S.LimPlace} (h : v.Laws) : Continuous v.ν :=
-  (LipschitzWith.of_dist_le' (K := 1) fun x y => by simpa using h.ν_lip x y).continuous
 end Setup
 
 end AbcFoundations.Heights

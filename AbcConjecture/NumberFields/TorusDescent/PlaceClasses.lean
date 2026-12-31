@@ -158,15 +158,7 @@ def ChartModel (a : ℕ) (G : ℕ → ℕ) : Prop := ∀ (σ γ' : Type) [Fintyp
     (𝒩.name.map fun o => o.elim 0 v) = columnsAt ε x V A ν ∧
     ∀ κ : Chart σ s 𝓛.s r, κ.Regular (columnsAt ε x V A ν) W → κ ∈ Set.range 𝒩.chart
 
-def IntegerRelation : Prop := ∀ (s e m : ℕ) (J : ℝ) (t : Fin s → ℚ), 0 ≤ J →
-  HasRelation e (J / ((m * (e + 1) ^ s : ℕ) + 1)) t → SharpDiscriminant.Core.Rel e m J t
-
-def ChartChoiceOf : Prop := Pivots → PivotColumns → ChartChoice
 def ChartSectionsOf : Prop :=
   Cover.SpanLaws → PivotColumns → TorusAuxiliary → GenericSlides → TensorSection → ChartSections
 def ChartModelOf : Prop := BoundedLaws → PolyDominatingIterateLaws → ∀ a G G', Four.Step a G G' → ModelAtPoint a G → ChartModel a G'
-def TorusInequalityOf : Prop := PolyDominatingIterateLaws → ChartChoice → ChartSections → ∀ a G G', Four.Step a G G' → ChartModel a G →
-  MonomialFormula a G → TorusInequality a G'
-def TorusOf : Prop := PolyDominatingIterateLaws → IntegerRelation → (∀ a, TorusInequality a (fair a)^[9 ^ 8]) → TorusWith
-
 end AbcNumberFields.TorusTowers

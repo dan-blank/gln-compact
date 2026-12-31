@@ -34,8 +34,6 @@ def Λ (W : ScaleData d n) : Finset ℝ := windows (1 / 2) (eta W.J) (Real.log W
 end ScaleData
 
 def T0 : ℝ := 10 ^ 30
-def big {A : Arith} (d : Degree A) (n : ℕ) : Filter (ScaleData d n) := Filter.principal {W | T0 ≤ W.t}
-
 class Bd (Q x : ℝ) (w : outParam ℤ) : Prop where
   le : |x| ≤ Q ^ w
 

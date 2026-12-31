@@ -153,13 +153,6 @@ theorem pull_congr {φ : ℂ → S.C} (h : ψ =ᶠ[𝓝 z] φ) : S.pull p q a ψ
     unfold jac; rw [e]; exact (Filter.EventuallyEq.fun_comp hu (chartAt ℂ (φ u))).deriv_eq
   simp only [pull, e, hj]
 
-theorem Param.comp (h : S.Param ψ U) {τ : ℂ → ℂ} {V : Set ℂ} (hV : IsOpen V) (ha : AnalyticOnNhd ℂ τ V)
-    (hi : InjOn τ V) (hm : MapsTo τ V U) : S.Param (ψ ∘ τ) V where
-  isOpen := hV
-  inj := h.inj.comp hi hm
-  cont := h.cont.comp ha.continuousOn hm
-  an z hz := (h.an (τ z) (hm hz)).comp (ha z hz)
-
 theorem basic_param_inv (h : S.Param ψ U) (hz : z ∈ U) : ∃ g : S.C → ℂ, ContinuousAt g (ψ z) ∧ g (ψ z) = z ∧
     (∀ᶠ u in 𝓝 z, g (ψ u) = u) ∧ (∀ᶠ w in 𝓝 (ψ z), ψ (g w) = w) ∧ AnalyticAt ℂ (g ∘ S.loc (ψ z)) (S.pt (ψ z)) := by
   have hQ : ψ z ∈ (chartAt ℂ (ψ z)).source := mem_chart_source ℂ _

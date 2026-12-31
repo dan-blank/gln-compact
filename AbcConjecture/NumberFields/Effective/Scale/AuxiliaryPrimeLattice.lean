@@ -50,11 +50,6 @@ def effectiveChainPartialSum (u : ℤ) (v : EffectiveVariableIndex K dep → ℤ
   | .inl x => if (x.2 : ℕ) + 1 ≤ rr K τ (G.Blk.l x.1) then
       ∑ k ∈ Finset.range ((x.2 : ℕ) + 2), u ^ ((x.2 : ℕ) + 1 - k) * v (rung K dep x.1 k) else v (.inl x)
   | .inr x => v (.inr x)
-def shT (z : ι → ℤ) : (EffectiveVariableIndex K dep → ℤ) → EffectiveVariableIndex K dep → ℤ :=
-  shA (fun β : Blk dep => base K dep τ (β, false)) (fun β => .inr (β, true)) fun β => z (G.Blk.l β)
-def shW (y : ι → ℤ) : (EffectiveVariableIndex K dep → ℤ) → EffectiveVariableIndex K dep → ℤ :=
-  shA (fun β : Blk dep => (Sum.inr (β, false) : EffectiveVariableIndex K dep)) (fun β => .inr (β, true)) fun β => y (G.Blk.l β)
-
 structure Ref where
   I : Finset Name
   I' : Finset Name
@@ -75,17 +70,6 @@ structure Ref where
 variable {K dep τ}
 def Ref.F (R : Ref K dep τ) : BlockVariableName dep → IVar := R.Z ∘ base K dep τ
 def Ref.pt (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) : A.X q := (A.pl q).nu ((m : ℝ≥0) • R.y₀)
-def Ref.auxiliaryPrimeLattice (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) (ω : ι → ℝ≥0) : A.X q := (A.pl q).nu ((m : ℝ≥0) • (R.y₀ ⊞₂ R.Θ ω))
-structure Good (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) : Prop where
-  mem : q ∈ K.S.W
-  pos : 0 < m
-  lo : K.L - K.J / (K.Q : ℝ) ^ 60 ≤ m * Real.log (q : ℕ)
-  hi : m * Real.log (q : ℕ) ≤ K.L - K.zX
-  step : ∀ (β : Blk dep) (i : ℕ), i + 1 ≤ rr K τ (G.Blk.l β) → IsCarriedByNearlyFixingElement (A := A) (q := q) R.Z ((A.pl q).nu ((m : ℝ≥0) • R.yp))
-    (fun v => Function.update v (rung K dep β (i + 1)) (v (rung K dep β (i + 1)) + ((q : ℕ) : ℤ) ^ m * v (rung K dep β i)))
-    (K.π / (K.Q : ℝ) ^ 20) (m * K.er 59)
-def Ref.Clean (R : Ref K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
-  A.col q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η
 def Ref.Ladder (R : Ref K dep τ) (q : Nat.Primes) (m : ℕ) : Prop :=
   IsCarriedByNearlyFixingElement R.Z (R.pt q m) (effectiveChainPartialSum K dep τ (((q : ℕ) : ℤ) ^ m)) (K.π / 4) (m * (2 * (K.Q : ℝ) ^ 2 * K.lam))
 end Rungs
@@ -156,7 +140,6 @@ structure Vals where
 variable {a}
 def Vals.val (V : a.Vals) (x : G.Atom dep (ι → ℤ)) : A.M.Sub Unit :=
   mvS A (a.mv x.y) ((V.x x.s x.t).step (V.lev x.s x.t x.β))
-def Vals.fine (V : a.Vals) (x : G.Atom dep (ι → ℤ)) : UniformFamilySubobject₂ A n (BlockVariableName dep) := a.stp x.y x.s x.t (V.lev x.s x.t x.β)
 end Anchor
 
 end AbcNumberFields.E.Scale

@@ -1,7 +1,5 @@
 module
 
-public import AbcConjecture.Foundations.WittJets.LiouvillePoints.Reduction
-public import AbcConjecture.Foundations.WittJets.LiouvillePoints.Congruence
 public import AbcConjecture.Foundations.WittJets.LiouvillePoints.FiltrationInterval.OneIndex
 public import AbcConjecture.Foundations.WittJets.Definitions.Word
 public import AbcConjecture.Foundations.Places.Volume

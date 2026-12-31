@@ -1,5 +1,4 @@
 import AbcConjecture.NumberFields.HeightInequalities.AlgebraicPoints.BoundsFromExplicitConstants
-import AbcConjecture.NumberFields.Vojta.Effective.Bound.Lemmas
 
 noncomputable section
 namespace AbcNumberFields.Extra.AllPoints

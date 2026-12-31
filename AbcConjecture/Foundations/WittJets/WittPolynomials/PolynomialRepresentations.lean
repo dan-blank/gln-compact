@@ -103,17 +103,4 @@ theorem D_single_pow [CharP K p] (l : ι) (i s : ℕ) (hi : i + 1 < dep l) :
   rw [map_pow, hf, hf] at hpow
   exact (PolyRep.reg_pow_apply _ p ⟨Q, hN⟩).symm.trans (by rw [hpow, PolyRep.reg_apply])
 
-theorem D_pow_mem (I : Mon dep) (k : ℕ) :
-    D p K I ^ k ∈ Submodule.span K {x | ∃ J : Mon dep, tw p J = k • tw p I ∧ x = D p K J} := by
-  induction k with
-  | zero => exact Submodule.subset_span ⟨0, by funext l; simp [tw], by rw [pow_zero, D_zero]⟩
-  | succ k ih =>
-    rw [pow_succ]
-    refine PolyRep.mul_mem_span (s' := {D p K I}) ?_ ih (Submodule.subset_span rfl)
-    rintro _ ⟨J, hJ, rfl⟩ _ rfl
-    rw [D_comp]
-    refine Submodule.sum_mem _ fun L hL => Submodule.smul_mem _ _ (Submodule.subset_span ⟨L, ?_, rfl⟩)
-    rw [succ_nsmul, ← hJ]
-    simpa using hL
-
 end AbcFoundations.WittJets.WittPolynomials

@@ -53,8 +53,6 @@ theorem law2_box (x y : Fil L) : law2 x (x ⊞₂ y) = (law2 x y).map fun p => (
 theorem box_const (x : Fil L) (c : ℝ) : x ⊞₂ const c = x.addConst c := by rw [box_eq_sum, FilGeometry.sum_const]
 theorem addConst_box (x y : Fil L) (c : ℝ) : x.addConst c ⊞₂ y = (x ⊞₂ y).addConst c := by
   rw [box_eq_sum, box_eq_sum, FilGeometry.addConst_sum]
-theorem comp_box_comp (φ ψ : ℝ → ℝ) (hφ : Lev φ) (hψ : Lev ψ) (h : Lev (φ + ψ)) (x : Fil L) :
-    comp φ hφ x ⊞₂ comp ψ hψ x = comp (φ + ψ) h x := by rw [box_eq_sum, FilGeometry.comp_sum_comp]
 theorem comp_box_assoc (φ ψ : ℝ → ℝ) (hφ : Lev φ) (hψ : Lev ψ) (h : Lev (φ + ψ)) (V x : Fil L) :
     comp φ hφ V ⊞₂ (comp ψ hψ V ⊞₂ x) = comp (φ + ψ) h V ⊞₂ x := by
   rw [box_eq_sum, box_eq_sum, box_eq_sum, FilGeometry.comp_sum_assoc]

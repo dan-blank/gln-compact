@@ -12,9 +12,6 @@ def Preserves (κ : IntermediateField ℚ K) (d : Derivation ℚ K K) : Prop := 
 
 def Annihilates (κ : IntermediateField ℚ K) (d : Derivation ℚ K K) : Prop := ∀ x ∈ κ, d x = 0
 
-noncomputable def logJacobian {ι : Type} [Fintype ι] [DecidableEq ι] (d : ι → Derivation ℚ K K) (u : ι → K) : K :=
-  (Matrix.of fun i j => d j (u i) / u i).det
-
 def IsDual (κ : IntermediateField ℚ K) {ι : Type} [DecidableEq ι] (D : ι → Derivation ℚ K K) (T : ι → K) : Prop :=
   (∀ i, Annihilates κ (D i)) ∧ ∀ i j, D i (T j) = if i = j then 1 else 0
 end Defs

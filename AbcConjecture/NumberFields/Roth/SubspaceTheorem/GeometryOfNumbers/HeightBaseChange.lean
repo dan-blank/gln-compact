@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.Roth.SubspaceTheorem.GeometryOfNumbers.Defs
+public import AbcConjecture.NumberFields.Roth.SubspaceTheorem.Statement
 
 @[expose] public section
 

@@ -40,7 +40,4 @@ def WeightLaws : Prop := ∀ (K : Type) [Field K] (a : ℕ),
   (∀ (n : ℤ) (h : K[X]) (u : K[X][X]), h ≠ 0 → (HasWeightedDegreeLE a (n + h.natDegree) (C h * u) ↔ HasWeightedDegreeLE a n u)) ∧
   (∀ (j : ℕ) (e : ℕ), HasWeightedDegreeLE a (j + a * e : ℕ) (C (X ^ j) * X ^ e : K[X][X]))
 
-def WeightOfFactor : Prop := ∀ (K : Type) [Field K] (a N : ℕ) (G G₁ G₂ : K[X][X]), G = G₁ * G₂ → G₁.Monic → G₂.Monic →
-  G.natDegree = N → HasWeightedDegreeLE a (a * N : ℕ) G → HasWeightedDegreeLE a (a * G₁.natDegree : ℕ) G₁ ∧ HasWeightedDegreeLE a (a * G₂.natDegree : ℕ) G₂
-
 end AbcNumberFields.D

@@ -1,4 +1,4 @@
-import AbcConjecture.NumberFields.Foundations.UniformReduction
+import AbcConjecture.NumberFields.Foundations.NumberFieldDefs
 
 open scoped NNReal BigOperators
 noncomputable section

@@ -27,6 +27,4 @@ def GaussWith (e : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
 
 def Gauss : Prop := ∃ e C, GaussWith e C
 
-def GaussEff : Prop := ∃ e C, Computable e ∧ Computable₂ C ∧ GaussWith e C
-
 end GaussHyp

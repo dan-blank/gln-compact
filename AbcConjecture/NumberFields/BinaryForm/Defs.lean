@@ -9,18 +9,6 @@ namespace AbcNumberFields.BinaryForm
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberField AbcNumberFields.UniformInequality IsDedekindDomain
 open AbcFoundations.WittJets.PrimeClasses (ex)
 
-section Target
-variable {F : Type} [Field F] [NumberField F]
-
-def formEval {R : Type} [CommRing R] (G : MvPolynomial (Fin 2) R) (a b : R) : R := eval ![a, b] G
-
-def truncatedRadical (q : ℕ) (G : MvPolynomial (Fin 2) (𝓞 F)) (a b : 𝓞 F) : ℝ :=
-  (∑ᶠ (v : HeightOneSpectrum (𝓞 F))
-      (_ : v.intValuation (formEval G a b) < max (v.intValuation a) (v.intValuation b) ^ q),
-    Real.log (Ideal.absNorm v.asIdeal)) / Module.finrank ℚ F
-
-end Target
-
 abbrev Letter (r : ℕ) : Type := Fin 9 ⊕ Fin (r ^ 2 + 1)
 
 namespace Letter
@@ -94,38 +82,5 @@ def formClassO {q : ℕ} (θ : Fin q → WittVector p K) (r : ℕ) (l T s δ : �
   Submodule.span K {x | ∃ P ∈ formClass p K m θ r l T s, ∃ A ∈ weightedDegreeLE p _ K 1 δ, x = P * A}
 
 end Certificate
-
-def RootCertificate (q s l m κ : ℕ) : Prop :=
-  ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [Infinite K] [CharP K p] (θ : Fin q → WittVector p K) (r : ℕ),
-    Function.Injective (fun v => (θ v).coeff 0) → r < p → κ < p →
-    ∃ (h : MvPolynomial (Fin 2) K) (δ : ℕ), h ≠ 0 ∧ h.IsHomogeneous δ ∧ δ ≤ κ ∧
-      bar p _ K h ∈ formClassO p K m θ r l (8 * (m + 1) ^ 2 : ℕ) s δ
-
-section Stages
-variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d r m : ℕ)
-
-abbrev depConj : Letter r × Fin d → ℕ := fun _ => m + 1
-
-def relPoint (ρ : Fin d → Fin 5 → MvPolynomial (Letter r) (WittVector p K)) :
-    Pt p (Fin 5 × Fin d) (O K (depConj d r m)) :=
-  fun x => eval₂ (WittVector.map (C : K →+* O K (depConj d r m))) (fun y => uni p (depConj d r m) K (y, x.2)) (ρ x.2 x.1)
-
-end Stages
-
-structure LocalData (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d q : ℕ) where
-  lead : Fin d → WittVector p K
-  root : Fin d → Fin q → WittVector p K
-  unitConst : Fin d → Fin 3 → WittVector p K
-  lead_unit : ∀ i, IsUnit (lead i)
-  root_distinct : ∀ i, Function.Injective fun v => (root i v).coeff 0
-  const_unit : ∀ i c, IsUnit (unitConst i c)
-
-def LocalData.form {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {d q : ℕ} (L : LocalData p K d q) (i : Fin d) :
-    MvPolynomial (Fin 2) (WittVector p K) :=
-  C (L.lead i) * ∏ v, (X 1 - C (L.root i v) * X 0)
-
-def LocalData.relations {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {d q : ℕ} (L : LocalData p K d q) (r K' : ℕ)
-    (i : Fin d) : Fin 5 → MvPolynomial (Letter r) (WittVector p K) :=
-  relation (WittVector p K) r K' (L.form i) (L.unitConst i 0) (L.unitConst i 1) (L.unitConst i 2)
 
 end AbcNumberFields.BinaryForm

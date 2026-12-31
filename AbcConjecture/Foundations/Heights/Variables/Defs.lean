@@ -94,10 +94,6 @@ def IndepRes {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) : Prop :=
 
 def NearlyIndependent {τ : Type} [Fintype τ] (Z : IntVariableSeq) (V : τ → IntVariableSeq) : Prop :=
   R.IsNegligible₂ fun i => tv (UniformNameMeasure.map fun ω => (Z i ω, fun β => V β i ω)) ((UniformNameMeasure.map (Z i)).prod (UniformNameMeasure.map fun ω β => V β i ω))
-def Congr (Q : ℕ → ℕ) (Z Z' : IntVariableSeq) : Prop := R.IsNegligible₂ fun i => UniformNameMeasure.real {ω | ¬ Z i ω ≡ Z' i ω [ZMOD Q i]}
-def JointlyUniformResidues {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) (t : σ → ℝ) : Prop :=
-  ∀ Q : σ → ℕ → ℕ, (∀ α i, 1 ≤ Q α i) → (∀ α, R.Exp (cst (Q α))) →
-    (∀ α, Q α = 1 ∨ R.sz (fun i => Real.log (Q α i)) < t α) → R.UnifRes Z Q
 def Hat {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → IntVariableSeq)
     (E : ∀ p : ℕ × Nat.Primes, σ → NameSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)) : Prop :=
   (∀ᶠ p in R.mostP, Unif fun ω α => E p α ω) ∧

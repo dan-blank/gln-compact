@@ -22,13 +22,6 @@ theorem negligible_const_div (C : ℝ) : R.IsNegligible₂ fun i => C / R.J i :=
 
 theorem eventually_J_pos : ∀ᶠ i in (R.U : Filter ℕ), 0 < R.J i := tendsto_J.eventually_gt_atTop 0
 
-theorem negligible_div_exp {z : ℕ → ℝ} {u : ℕ → ℕ} (hu : ∀ᶠ i in (R.U : Filter ℕ), R.J i * u i ≤ Real.exp (z i)) :
-    R.IsNegligible₂ fun i => 2 * u i / Real.exp (z i) := by
-  refine isBigO_of_nonneg_of_le (negligible_const_div 2) (fun i => by positivity) ?_
-  filter_upwards [hu, eventually_J_pos] with i h hJ
-  rw [div_le_div_iff₀ (Real.exp_pos _) hJ]
-  linarith
-
 theorem map_comp {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α] {Z : NameSampleSpace → α}
     (l : Loc Z) (f : α → β) : (UniformNameMeasure.map Z).map f = UniformNameMeasure.map fun ω => f (Z ω) :=
   Measure.map_map Measurable.of_discrete (loc_measurable l)
@@ -94,39 +87,6 @@ theorem totalVariation_joint_shear_le {Z : NameSampleSpace → ℤ} {V : NameSam
   · rw [map_measureReal_apply (loc_measurable l') MeasurableSet.of_discrete]
     rfl
 
-theorem totalVariation_joint_map_fst_le {α γ : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α] [Countable α]
-    [MeasurableSpace γ] [DiscreteMeasurableSpace γ] [Countable γ] {Z : NameSampleSpace → α} {V : NameSampleSpace → β} (l : Loc Z) (l' : Loc V)
-    (p : Measure α) [IsProbabilityMeasure p] (p' : Measure γ) [IsProbabilityMeasure p'] (f : α → γ) :
-    tv (UniformNameMeasure.map fun ω => (f (Z ω), V ω)) (p'.prod (UniformNameMeasure.map V)) ≤
-      tv (UniformNameMeasure.map fun ω => (Z ω, V ω)) (p.prod (UniformNameMeasure.map V)) + tv (p.map f) p' := by
-  refine (totalVariation_triangle _ _ _).trans (add_le_add (totalVariation_comp_le (l.pair l') (Prod.map f id) (p.prod (UniformNameMeasure.map V))) ?_)
-  rw [← Measure.map_prod_map _ _ Measurable.of_discrete measurable_id, Measure.map_id]
-  simpa using totalVariation_prod_le (p.map f) p' (UniformNameMeasure.map V) (UniformNameMeasure.map V)
-
-theorem totalVariation_joint_quot_rem_le {W X : NameSampleSpace → ℤ} {V : NameSampleSpace → β} (lW : Loc W) (l : Loc X) (l' : Loc V) (x : ℝ) {Q : ℕ}
-    (hQ : 1 ≤ Q) (hi : IndepFun W (fun ω => (X ω, V ω)) UniformNameMeasure) :
-    tv (UniformNameMeasure.map fun ω => ((W ω / (Q : ℤ), X ω % (Q : ℤ)), V ω)) ((divLaw x Q).prod (UniformNameMeasure.map V)) ≤
-      (tv (UniformNameMeasure.map W) (boxLaw x) + 2 * Q / Real.exp x) +
-        (tv (UniformNameMeasure.map fun ω => (X ω, V ω)) ((boxLaw x).prod (UniformNameMeasure.map V)) + 2 * Q / Real.exp x) := by
-  have := resLaw_prob (u := Q) (by exact_mod_cast hQ)
-  have lW' : Loc fun ω => W ω / (Q : ℤ) := lW.comp (· / (Q : ℤ))
-  have lX' : Loc fun ω => (X ω % (Q : ℤ), V ω) := (l.comp (· % (Q : ℤ))).pair l'
-  have hi' : IndepFun (fun ω => W ω / (Q : ℤ)) (fun ω => (X ω % (Q : ℤ), V ω)) UniformNameMeasure :=
-    hi.comp (φ := (· / (Q : ℤ))) (ψ := Prod.map (· % (Q : ℤ)) id) Measurable.of_discrete Measurable.of_discrete
-  have h₁ := totalVariation_comp_le (lW'.pair lX') MeasurableEquiv.prodAssoc.symm
-    ((boxLaw (x - Real.log Q)).prod ((resLaw Q).prod (UniformNameMeasure.map V)))
-  rw [← Measure.prodAssoc_prod, MeasurableEquiv.map_symm_map, Measure.prodAssoc_prod] at h₁
-  refine le_trans h₁ ?_
-  rw [show UniformNameMeasure.map (JetTheory.pair _ _) = _ from hi'.map_prod_eq_prod_map_map (loc_measurable lW').aemeasurable
-    (loc_measurable lX').aemeasurable]
-  refine (totalVariation_prod_le _ _ _ _).trans (add_le_add ?_ ?_)
-  · exact (totalVariation_triangle _ _ _).trans (add_le_add (totalVariation_comp_le lW (· / (Q : ℤ)) _) (totalVariation_boxLaw_ediv_le x hQ))
-  · exact (totalVariation_joint_map_fst_le l l' _ _ (· % (Q : ℤ))).trans (add_le_add le_rfl (totalVariation_boxLaw_emod_le x hQ))
 end Index
-
-theorem config_pair {X Y : IntVariableSeq} {x y} (hX : R.HasSize X x) (hY : R.HasSize Y y) (h : R.NearlyIndependent X fun _ : Unit => Y) :
-    R.Config ![X, Y] ![x, y] := by
-  have := (Config.option hY hX h).comp ⟨![none, some ()], by decide⟩
-  convert this using 1 <;> funext a <;> fin_cases a <;> rfl
 
 end AbcFoundations.Heights.ShearDivision

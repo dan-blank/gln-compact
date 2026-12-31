@@ -13,17 +13,6 @@ def C2 : Prop := ∀ (A : Arith) (k : ℕ) (E : IntegerNodeData A k) (s : ℤ) (
   E.Gam (j + 1) ≤ img (HarderNarasimhan.formMat !![1, -s; 0, 1] (j + 1))
     (HarderNarasimhan.directSumSub fun i : Fin (j + 1) => (E.fib ((s : ℚ), 1)).step ((E.RR : ℝ) - j - (i : ℕ) * k))
 
-def C3 : Prop := ∀ (A : Arith) (k : ℕ) (E : IntegerNodeData A k) (ℓ : Nat.Primes) (s : ℤ) (j : ℕ), 2 ≤ k → s ≠ 0 → E.Off ((s : ℚ), 1) →
-  (A.bar ℓ (E.Gam (j + 1))).map (Contact.ev 0 (j + 1)) ≤
-    (A.pl ℓ).T.pw (((E.RR : ℝ) - j) / k * padicValInt ℓ s)
-      ((A.pl ℓ).joinMap ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.fib ((s : ℚ), 1))).pt.1
-
-def C4 : Prop := ∀ (A : Arith) (_ : Degree A) (k : ℕ) (E : IntegerNodeData A k) (ℓ : Nat.Primes) (s : ℤ), 2 ≤ k → s ≠ 0 →
-  E.Off (0, 1) → E.Off ((s : ℚ), 1) →
-  dist ((A.pl ℓ).nu ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.fib (0, 1)))
-    ((A.pl ℓ).nu ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.fib ((s : ℚ), 1))) ^ 2 ≤
-    8 * ((padicValInt ℓ s : ℝ) * E.RR / k) * Contact.evalZeroTorsion E ℓ
-
 def C5 : Prop := ∀ (A : Arith) (k : ℕ) (E : IntegerNodeData A k) (ℓ : Nat.Primes) (s u : ℤ) (j G : ℕ), 2 ≤ k → s ≠ 0 → u ∣ s →
   E.Off (0, 1) → E.Off ((s : ℚ), 1) →
   (A.pl ℓ).T.rel (A.bar ℓ ((E.fib (0, 1)).step ((E.RR : ℝ) - j)))

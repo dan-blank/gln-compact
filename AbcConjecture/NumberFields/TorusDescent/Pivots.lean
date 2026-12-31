@@ -1,6 +1,5 @@
 module
 public import AbcConjecture.NumberFields.TorusDescent.PlaceClasses
-public import AbcConjecture.NumberFields.SharpDiscriminant.ProductFormula.Statements
 
 @[expose] public section
 

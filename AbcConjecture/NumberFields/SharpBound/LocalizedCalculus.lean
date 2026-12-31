@@ -5,7 +5,6 @@ import AbcConjecture.NumberFields.GridTemplates.FittingTemplate
 import AbcConjecture.NumberFields.GridTemplates.WellFormed
 import AbcConjecture.NumberFields.GridTemplates.Weights
 import AbcConjecture.NumberFields.GridTemplates.ValueLemmas
-import AbcConjecture.NumberFields.SizeFunction.Statements
 import AbcConjecture.NumberFields.SizeFunction.LargeSize
 
 namespace AbcNumberFields.Sharp

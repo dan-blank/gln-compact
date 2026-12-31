@@ -57,12 +57,6 @@ private def colAt (y z : A.M.F) (c : ℝ) : ℝ≥0∞ :=
 
 private theorem col_eq (y z : A.M.F) : A.col ℓ y z = ∫ c, (colAt ℓ y z c).toReal := rfl
 
-private theorem colAt_comp {y' z' : A.M.F} {φ ψ : ℝ → ℝ} (θ : ℝ ≃o ℝ) (hφ : Function.Surjective φ)
-    (hy : ∀ a, y'.step a = y.step (φ a)) (hz : ∀ b, z'.step b = z.step (ψ b))
-    (h : ∀ c a, ψ (c - a) = θ c - φ a) (c : ℝ) : colAt ℓ y' z' c = colAt ℓ y z (θ c) := by
-  simp only [colAt, Fil.box_step_comp θ hφ hy hz h, hy, hz, h]
-  exact iInf_finset_sup_comp _ (fun a => A.bar ℓ (y.step a ⊓ z.step (θ c - a))) hφ
-
 private theorem colAt_mesh (hδ : 0 < δ) (hy : Mesh y δ R) (hz : Mesh z δ R) (c : ℝ) : colAt ℓ y z c =
     (mergeNetworkOutputWire ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) ⌈c / δ⌉).ind ℓ := by
   classical
@@ -94,22 +88,6 @@ private theorem ind_outWire_eq (hδ : 0 < δ) (hy : Mesh y δ R) (hz : Mesh z δ
       (A.pl ℓ).T.rel (A.bar ℓ ((y ⊞₂ z).step (i * δ))) ((Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊).sup fun j =>
         A.bar ℓ (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ))) := by
   rw [MergeNetworkEntryWire.ind, mergeNetworkOutputWire_fst, mergeNetworkOutputWire_snd, hy.box_step hδ hz, Merge.conv]
-
-theorem col_addConst (y z : A.M.F) (c c' : ℝ) : A.col ℓ (y.addConst c) (z.addConst c') = A.col ℓ y z := by
-  have h := colAt_comp ℓ (y := y) (z := z) (OrderIso.subRight (c + c')) (Equiv.subRight c).surjective
-    (y.addConst_step c) (z.addConst_step c') fun a b => by simp; ring
-  simp only [col_eq, h]
-  exact integral_sub_right_eq_self (fun a => (colAt ℓ y z a).toReal) (c + c')
-
-theorem col_smul (ξ : ℝ≥0) (y z : A.M.F) : A.col ℓ (ξ • y) (ξ • z) = ξ * A.col ℓ y z := by
-  rcases eq_or_ne ξ 0 with rfl | hξ
-  · rw [HCone.zero_smul', HCone.zero_smul', col_eq_sum_ind ℓ one_pos Mesh.zero Mesh.zero]
-    simp
-  have hpos : (0 : ℝ) < ξ := NNReal.coe_pos.2 hξ.pos
-  have h := colAt_comp ℓ (y := y) (z := z) (OrderIso.divRight₀ (ξ : ℝ) hpos)
-    (OrderIso.divRight₀ (ξ : ℝ) hpos).surjective (Fil.smul_step hξ y) (Fil.smul_step hξ z) fun a b => sub_div a b _
-  simp only [col_eq, h]
-  exact (Measure.integral_comp_div (fun a => (colAt ℓ y z a).toReal) ξ).trans (by rw [abs_of_pos hpos, smul_eq_mul])
 
 theorem col_eq_sum (hδ : 0 < δ) (hy : Mesh y δ R) (hz : Mesh z δ R) :
     A.col ℓ y z = δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),

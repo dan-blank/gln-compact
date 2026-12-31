@@ -167,9 +167,6 @@ theorem Sys.sums_top [kit : DivisorClassSystemLemmas] : ∀ {X : Type} {A : Type
 theorem Sys.symm [kit : DivisorClassSystemLemmas] : ∀ {X : Type} {A : Type} [AddCommGroup A] {g : ℕ} (M : Sys X A (g + 1)) (a : A),
     a ∈ sums M.φ g ↔ M.k - a ∈ sums M.φ g :=
   @DivisorClassSystemLemmas.Sys_symm kit
-theorem Sys.unique [kit : DivisorClassSystemLemmas] : ∀ {X : Type} {A : Type} [AddCommGroup A] {g : ℕ} (M : Sys X A (g + 1)) {T T' : Multiset X} (h : M.h T.card (T.map M.φ).sum = 1) (hc : T'.card = T.card) (hs : (T'.map M.φ).sum = (T.map M.φ).sum),
-    T' = T :=
-  @DivisorClassSystemLemmas.Sys_unique kit
 theorem Sys.meet [kit : DivisorClassSystemLemmas] : ∀ {X : Type} {A : Type} [AddCommGroup A] {g : ℕ} (M : Sys X A (g + 1)) {T : Multiset X} (hc : T.card = g + 1),
     (∀ P, (T.map M.φ).sum - M.φ P ∈ sums M.φ g) ∨
     (M.h (g + 1) (T.map M.φ).sum = 1 ∧ ∀ P, (T.map M.φ).sum - M.φ P ∈ sums M.φ g ↔ P ∈ T) :=
@@ -237,12 +234,6 @@ theorem Surf.const_of_del [kit : SurfaceFibreLemmas] : ∀ {S : Surf} {x : S.C �
 theorem Surf.LogFn.surfaceContDiffAt_two_of_logFn [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {P : S.C} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m) (h0 : m P = 0),
     S.SurfaceContDiffAt 2 0 0 h P :=
   @LogSingularFunctionLemmas.Surf_LogFn_contDiffAt kit
-theorem Surf.LogFn.add [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n) (e : ∀ P, m P + n P = 0 → m P = 0),
-    S.LogFn (fun P => h P + k P) (m + n) :=
-  @LogSingularFunctionLemmas.Surf_LogFn_add kit
-theorem Surf.LogFn.const_mul [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {m : S.C →₀ ℂ} (hh : S.LogFn h m) (r : ℂ),
-    S.LogFn (fun P => r * h P) (r • m) :=
-  @LogSingularFunctionLemmas.Surf_LogFn_const_mul kit
 theorem Surf.LogFn.intble_lap [kit : LogSingularFunctionLemmas] : ∀ {S : Surf} {h : S.C → ℂ} {k : S.C → ℂ} {m : S.C →₀ ℂ} {n : S.C →₀ ℂ} (hh : S.LogFn h m) (hk : S.LogFn k n),
     S.AreaIntegrable fun P => h P * S.lap k P :=
   @LogSingularFunctionLemmas.Surf_LogFn_integrable_laplacian kit
@@ -282,9 +273,6 @@ theorem Level.dense [kit : ThetaLevelLemmas] : ∀ {W : Type} [NormedAddCommGrou
 theorem Level.neg [kit : ThetaLevelLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} {n : ℕ} {s : W → ℂ} (h : Level Λ n s),
     Level Λ n fun z => s (-z) :=
   @ThetaLevelLemmas.Level_neg kit
-theorem Level.shift [kit : ThetaLevelLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} {n : ℕ} {s : W → ℂ} (h : Level Λ n s) (e : W),
-    Level Λ n fun z => exp (π * I * n * sy e z) * s (z - e) :=
-  @ThetaLevelLemmas.Level_shift kit
 theorem Level.restrict [kit : ThetaLevelLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} {n : ℕ} {s : W → ℂ} (h : Level Λ n s) (K : Submodule ℂ W) {w : W} (hw : w ∈ Kᗮ) (h0 : ∃ y ∈ K, s (y + w) ≠ 0),
     Level (Λ.comap K.subtype.toAddMonoidHom) n fun y : K => s (y + w) :=
   @ThetaLevelLemmas.Level_restrict kit
@@ -338,12 +326,6 @@ theorem Curve.exists_class [kit : CurveClassLemmas] : ∀ {W : Type} [NormedAddC
 theorem Curve.minimal_iff [kit : MinimalCurveRestrictionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] (c : Curve Λ),
     c.Minimal ↔ c.MinimalIn ⊤ :=
   @MinimalCurveRestrictionLemmas.Curve_minimal_iff kit
-theorem Curve.Minimal.shift [kit : MinimalCurveRestrictionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} (h : c.Minimal) (e : W),
-    (c.shift e).Minimal :=
-  @MinimalCurveRestrictionLemmas.Curve_Minimal_shift kit
-theorem Curve.Minimal.neg [kit : MinimalCurveRestrictionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} (h : c.Minimal),
-    c.neg.Minimal :=
-  @MinimalCurveRestrictionLemmas.Curve_Minimal_neg kit
 theorem Curve.MinimalIn.deg [kit : MinimalCurveRestrictionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {K : Submodule ℂ W} (h : c.MinimalIn K),
     c.deg = Module.finrank ℂ K :=
   @MinimalCurveRestrictionLemmas.Curve_MinimalIn_deg kit
@@ -500,14 +482,6 @@ theorem Curve.zeroSum [kit : CurveZeroSumLemmas] : ZeroSum :=
 theorem Curve.integral [kit : CurveZeroSumLemmas] : ∀ (h : HasTheta),
     Integral :=
   @CurveZeroSumLemmas.Curve_integral kit
-theorem Curve.sumOne [kit : CurveSplittingLemmas] : ∀ (h : HasTheta),
-    SumOne :=
-  @CurveSplittingLemmas.Curve_sumOne kit
-theorem Curve.split [kit : CurveSplittingLemmas] : ∀ (h : HasTheta),
-    Split :=
-  @CurveSplittingLemmas.Curve_split kit
-theorem Curve.cycleOrth [kit : CurveSplittingLemmas] : CycleOrth :=
-  @CurveSplittingLemmas.Curve_cycleOrth kit
 theorem Curve.simple [kit : CurveSimpleLemmas] : Simple :=
   @CurveSimpleLemmas.Curve_simple kit
 theorem Curve.vanish [kit : RiemannVanishingLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {s : W → ℂ} {κ : W} (h : Level Λ 1 s) (hm : c.Minimal) (hκ : ∀ e Z, c.Zeros 1 s e Z → c.sum Z + κ - e ∈ Λ) {T : Multiset c.C} (hT : T.card + 1 = finrank ℂ W),
@@ -528,14 +502,6 @@ theorem Curve.Good.emb [kit : AllHolomorphicFormsLemmas] : ∀ {W : Type} [Norme
 theorem Curve.Good.forms [kit : AllHolomorphicFormsLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {s : W → ℂ} {κ : W} (hg : c.Good s κ) (h : Level Λ 1 s) (hm : c.Minimal),
     c.AllForms ⊤ :=
   @AllHolomorphicFormsLemmas.Curve_Good_forms kit
-theorem Curve.Zeros.mul [kit : AbelSufficiencyLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {n : ℕ} {s : W → ℂ} {e : W} {Z : Multiset c.C} {n' : ℕ} {χ χ' s' : W → ℂ} {Z' : Multiset c.C} (h : Sec Λ n χ s) (h' : Sec Λ n' χ' s') (a : Hol n s) (a' : Hol n' s'),
-    Sec Λ (n + n') (χ * χ') (s * s') ∧ Hol (n + n') (s * s') ∧
-      (c.Zeros n s e Z → c.Zeros n' s' e Z' → c.Zeros (n + n') (s * s') e (Z + Z')) :=
-  @AbelSufficiencyLemmas.Curve_Zeros_mul kit
-theorem Curve.Zeros.shift [kit : AbelSufficiencyLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {n : ℕ} {s : W → ℂ} {e : W} {Z : Multiset c.C} {χ : W → ℂ} (h : Sec Λ n χ s) (a : Hol n s) (d : W),
-    Sec Λ n (fun l => χ l * exp (2 * π * I * n * sy d l)) (fun z => exp (π * I * n * sy d z) * s (z - d)) ∧
-      (c.Zeros n s (e + d) Z → c.Zeros n (fun z => exp (π * I * n * sy d z) * s (z - d)) e Z) :=
-  @AbelSufficiencyLemmas.Curve_Zeros_shift kit
 theorem Curve.Good.abelIf [kit : AbelSufficiencyLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {s : W → ℂ} {κ : W} (hg : c.Good s κ) (h : Level Λ 1 s),
     c.AbelIf :=
   @AbelSufficiencyLemmas.Curve_Good_abelIf kit
@@ -560,26 +526,9 @@ theorem Curve.AllForms.mittag [kit : CurveHodgeLemmas] : ∀ {W : Type} [NormedA
 theorem Curve.Minimal.theory [kit : OneCurveLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {s : W → ℂ} [Nontrivial W] (hm : c.Minimal) (h : Level Λ 1 s),
     c.Theory ⊤ :=
   @OneCurveLemmas.Curve_Minimal_theory kit
-theorem Curve.oneCurve [kit : OneCurveLemmas] : ∀ (h : HasTheta),
-    OneCurve :=
-  @OneCurveLemmas.Curve_oneCurve kit
-theorem Curve.notProduct [kit : OneCurveLemmas] : ∀ (h : HasTheta),
-    NotProduct :=
-  @OneCurveLemmas.Curve_notProduct kit
-theorem Curve.albanese [kit : AlbaneseLemmas] : ∀ (h : HasTheta),
-    Albanese :=
-  @AlbaneseLemmas.Curve_albanese kit
 theorem Curve.Theory.sys [kit : RiemannTorelliLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} (h : c.Theory ⊤) (hm : c.Minimal) {g : ℕ} (hg : finrank ℂ W = g + 1),
     ∃ M : Sys c.C (W ⧸ Λ) (g + 1), M.φ = c.cl ∧ ∀ a D, c.IsDiv 1 a D → M.k = c.aj D :=
   @RiemannTorelliLemmas.Curve_Theory_sys kit
-theorem Curve.riemann [kit : RiemannTorelliLemmas] : Riemann :=
-  @RiemannTorelliLemmas.Curve_riemann kit
-theorem Curve.torelliLaw [kit : RiemannTorelliLemmas] : ∀ (h : HasTheta),
-    TorelliLaw :=
-  @RiemannTorelliLemmas.Curve_torelliLaw kit
-theorem Curve.symLaws [kit : CurveSymmetryLemmas] : ∀ (h : HasTheta),
-    SymLaws :=
-  @CurveSymmetryLemmas.Curve_symLaws kit
 theorem Curve.Emb.invol [kit : CurveInvolutionLemmas] : ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {Λ : AddSubgroup W} [DiscreteTopology Λ] {c : Curve Λ} {e : W} (h : c.Emb) (he : (e - ·) '' c.image ⊆ c.image),
     ∃ σ, c.Invol e σ :=
   @CurveInvolutionLemmas.Curve_Emb_invol kit
@@ -601,11 +550,4 @@ theorem Curve.Invol.even [kit : InvolutionEvenLemmas] : ∀ {W : Type} [NormedAd
       ((∀ P, P ≠ R → P ≠ σ R → 0 ≤ c.ord 0 a P) → ∃ p : Polynomial ℂ, (a =ᶠ[cofinite] fun P => p.eval (X P)) ∧
         (p ≠ 0 → c.ord 0 a R = (-p.natDegree : ℤ))) :=
   @InvolutionEvenLemmas.Curve_Invol_even kit
-theorem Curve.hyper [kit : HyperellipticLemmas] : Hyper :=
-  @HyperellipticLemmas.Curve_hyper kit
-theorem Curve.energyBound [kit : EnergyBoundLemmas] : EnergyBound :=
-  @EnergyBoundLemmas.Curve_energyBound kit
-theorem Curve.seesForm [kit : EnergyBoundLemmas] : SeesForm :=
-  @EnergyBoundLemmas.Curve_seesForm kit
-
 end AbcNumberFields.Torelli
