@@ -5,13 +5,13 @@ set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms
-open MainClauses.ArithmeticGeometry.Projector (Image)
+open MainClauses.ArithmeticGeometry.Projector.Image (exists_esymm)
 open Polynomial
 open scoped TensorProduct
 
 theorem power_sums (h₁ : MainClauses.IntegralRep.St_trace_pow) : St_power_sums := by
   intro E _ _ n b
-  choose c hc using Image.exists_esymm E b
+  choose c hc using exists_esymm (E := E) b
   refine ⟨∑ j ∈ Finset.range (n + 1), (-1) ^ j * (C (c j) * X ^ (n - j)), fun k _ ψ M hM => ?_⟩
   let f := algebraMap k (AlgebraicClosure k)
   apply Polynomial.map_injective f f.injective

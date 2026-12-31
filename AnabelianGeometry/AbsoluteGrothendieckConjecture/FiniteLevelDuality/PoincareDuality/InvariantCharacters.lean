@@ -29,7 +29,7 @@ theorem exists_invariant_character_of_normal_lt (hQ : IsPGroup p Q) (N₀ N : Su
       Subgroup.mem_map_of_mem _ hn₁N
     rw [h, Subgroup.mem_bot] at h2
     exact (QuotientGroup.eq_one_iff n₁).mp h2
-  obtain ⟨x, hxN', hxc, hxo⟩ := exists_mem_center_orderOf_eq p (hQ.to_quotient M) _ hN'
+  obtain ⟨x, hxN', hxc, hxo⟩ := exists_mem_center_orderOf_eq (p := p) (hQ.to_quotient M) _ hN'
   obtain ⟨n₀, hn₀N, hn₀x⟩ := Subgroup.mem_map.mp hxN'
   have hZn : (Subgroup.zpowers x).Normal := ⟨fun y hy g => by
     have hyc : y ∈ Subgroup.center (Q ⧸ M) := (Subgroup.zpowers_le.mpr hxc) hy

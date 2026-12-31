@@ -64,7 +64,7 @@ theorem isotypic (h₁ : St_eigenspaces) (h₂ : St_matrix_units) : St_isotypic 
   have hdim := (h₁ E k N z).1 ψ
   let o : Fin d := ⟨0, hd⟩
   have hc : ∀ a b g, u a b * (ρ g).val = (ρ g).val * u a b := fun a b => (hcomm _).2 (huD a b)
-  obtain ⟨n, I, L, hLI, hIL⟩ := exists_splitting (u o o) (by rw [hu, ite_eq_left rfl])
+  obtain ⟨n, I, L, hLI, hIL⟩ := exists_splitting (e := (u o o)) (by rw [hu, ite_eq_left rfl])
   have huI : u o o * I = I := by rw [← hIL, Matrix.mul_assoc, hLI, Matrix.mul_one]
   have hIM : ∀ g, I * (L * (ρ g).val * I) = (ρ g).val * I := fun g => by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hIL, hc, Matrix.mul_assoc, huI]

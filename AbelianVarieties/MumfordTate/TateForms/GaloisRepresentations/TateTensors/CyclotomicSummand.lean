@@ -34,7 +34,7 @@ lemma addCyclotomicSummand_level (X : GalRep K n) {C C' c ν ν' : ℝ} {N : ℕ
     have : 1 ≤ Real.log N ^ 3 := one_le_pow₀ hlog1
     nlinarith
   haveI := Lv.nf
-  have hp := isPrimitiveRoot_expTwoPiI_one_div N hN0
+  have hp := isPrimitiveRoot_expTwoPiI_one_div (N := N) hN0
   let z : Lv.L := ⟨ee (1 / (N : ℝ)), Lv.zeta⟩
   have hzc : (z : ℂ) = ee (1 / (N : ℝ)) := rfl
   have hzN : z ^ N = 1 := by

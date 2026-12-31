@@ -43,7 +43,7 @@ lemma jetNorm_map_int_le (ℓ : ℝ) (k : ℕ) (P : MvPolynomial (Fin r) ℤ) (B
     intro μ hμ
     have hμ' : μ ∈ P.support := support_map_subset _ _ hμ
     exact mem_exponentBox fun i => (monomial_le_degreeOf i hμ').trans (hP.1 i)
-  rw [jetNorm_eq_sum_of_subset ℓ hsub]
+  rw [jetNorm_eq_sum_of_subset ℓ _ _ hsub]
   calc ∑ μ ∈ exponentBox r k, house ((map (Int.castRingHom F) P).coeff μ) * Real.exp (ℓ * μ.degree)
       ≤ ∑ _μ ∈ exponentBox r k, B := Finset.sum_le_sum fun μ _ => by
         rw [coeff_map, eq_intCast, house_intCast]

@@ -70,7 +70,7 @@ theorem selfTwistReducibilityCriteria_holds : TransferCuspidality.SelfTwistReduc
     exact noHasC B hS2 (by rw [hTL.rank]; omega) hc
   · intro hS2
     have hr2 : B.rk (S 2) = 3 := by rw [hTL.rank]; norm_num
-    obtain ⟨χ, hχ, hχp⟩ := hasThree B hL (hpos 2) hS2 hr2
+    obtain ⟨χ, hχ, hχp⟩ := hasThree (B := B) hL (hpos 2) hS2 hr2
     have hchrω := hL.chr ω hω
     have hθω : B.Char (B.θ ω) := hchrω.2.1
     have hηc : B.Char (χ * B.θ ω) := (hL.chr χ hχ).2.2.2.1 _ hθω
@@ -101,14 +101,14 @@ theorem selfTwistReducibilityCriteria_holds : TransferCuspidality.SelfTwistReduc
     obtain ⟨i, hi0, hik, hc⟩ := key B hL hT hTL 2 hS2 hη hne hfix
     interval_cases i
     · exact noHasC B hS2 (by rw [hTL.rank]; norm_num) hc
-    · exact shareNo B hTL 3 1 hS3 hS1C (by norm_num) hc
+    · exact shareNo (B := B) hTL (a := 3) (b := 1) hS3 hS1C (by norm_num) hc
   · rintro hS3 ⟨η, hη, hne, hfix⟩ hS4
     have hS2 : S 2 ∈ B.C := (hTL.crit 2).mpr fun j hj hj2 => (hTL.crit 3).mp hS3 j hj (by omega)
     obtain ⟨i, hi0, hik, hc⟩ := key B hL hT hTL 3 hS3 hη hne hfix
     interval_cases i
     · exact noHasC B hS2 (by rw [hTL.rank]; norm_num) hc
-    · exact shareNo B hTL 3 1 hS3 hS1C (by norm_num) hc
-    · exact shareNo B hTL 4 2 hS4 hS2 (by norm_num) hc
+    · exact shareNo (B := B) hTL (a := 3) (b := 1) hS3 hS1C (by norm_num) hc
+    · exact shareNo (B := B) hTL (a := 4) (b := 2) hS4 hS2 (by norm_num) hc
   · rintro hS4 hS5 ⟨D, hDP, hD⟩ hS6
     have hchrω := hL.chr ω hω
     have hrD : B.rk D = 3 := by

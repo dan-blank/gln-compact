@@ -36,12 +36,12 @@ theorem cas (h1 : ConverseTheoremPreliminaries.St_r1) (h2 : ColumnDeterminantCoe
     rw [ev_apply, GeneralLinearForms.GodementJacquet.CasimirEigenvalue₂.ev2 h1 n a b (Finset.mem_filter.1 hb).2]
   have g1 : (T 1 ⟨f, hs⟩).1 x = l.esymm 1 * f x := by
     rcases Nat.lt_or_ge n 1 with h | h
-    · rw [esymm_big l 1 (by omega), zero_mul, k1]
+    · rw [esymm_big l (j := 1) (by omega), zero_mul, k1]
       exact Finset.sum_eq_zero fun a _ => absurd a.2 (by omega)
     · exact hco 1 h
   have g2 : (T 2 ⟨f, hs⟩).1 x = l.esymm 2 * f x := by
     rcases Nat.lt_or_ge n 2 with h | h
-    · rw [esymm_big l 2 (by omega), zero_mul, hT2, ← ev_apply, map_sum]
+    · rw [esymm_big l (j := 2) (by omega), zero_mul, hT2, ← ev_apply, map_sum]
       refine Finset.sum_eq_zero fun a _ => ?_
       rw [map_sum]
       refine Finset.sum_eq_zero fun b hb => ?_

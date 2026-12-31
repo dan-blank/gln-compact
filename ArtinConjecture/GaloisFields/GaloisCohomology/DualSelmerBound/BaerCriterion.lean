@@ -13,7 +13,7 @@ theorem ext_hom (n : ℕ) [NeZero n] {Y X : Type} [AddCommGroup Y] [AddCommGroup
     (h : Y →+ ZMod n) : ∃ H : X →+ ZMod n, ∀ y, H (f y) = h y := by
   let _ : Module (ZMod n) Y := AddCommGroup.zmodModule hY
   let _ : Module (ZMod n) X := AddCommGroup.zmodModule hX
-  obtain ⟨H, hH⟩ := (AbcFoundations.WittJets.Conditional.baer_zmod n).extension_property (f.toZModLinearMap n) hf (h.toZModLinearMap n)
+  obtain ⟨H, hH⟩ := (AbcFoundations.WittJets.Conditional.baer_zmod (q := n)).extension_property (f.toZModLinearMap n) hf (h.toZModLinearMap n)
   exact ⟨H.toAddMonoidHom, fun y => LinearMap.congr_fun hH y⟩
 
 theorem divide (n c : ℕ) [NeZero n] {X : Type} [AddCommGroup X] (hX : ∀ x : X, n • x = 0)

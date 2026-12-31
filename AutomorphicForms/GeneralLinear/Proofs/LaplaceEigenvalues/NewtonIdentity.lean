@@ -89,7 +89,7 @@ theorem es2 (z : ℂ) (l : Multiset ℂ) : (z ::ₘ l).esymm 2 = l.esymm 2 + z *
 
 theorem newton (l : Multiset ℂ) : l.sum ^ 2 - 2 * l.esymm 2 = (l.map (· ^ 2)).sum := by
   induction l using Multiset.induction_on with
-  | empty => simp [esymm_big 0 2 (by simp)]
+  | empty => simp [esymm_big 0 (j := 2) (by simp)]
   | cons z l ih => rw [es2, Multiset.sum_cons, Multiset.map_cons, Multiset.sum_cons, ← ih]; ring
 
 theorem fin (n : ℕ) (P Q : Fin n → Fin n → ℂ) (W : Fin n → ℂ) (φ e1 e2 s2 : ℂ) (hPQ : ∀ a, P a a = Q a a)

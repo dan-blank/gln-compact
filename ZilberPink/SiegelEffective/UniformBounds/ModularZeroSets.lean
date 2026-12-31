@@ -3,7 +3,7 @@ import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.SiegelEffective.UniformBounds.ModularFormPowers
 import ZilberPink.Siegel.GaloisConjugation.Basic
 import ZilberPink.Siegel.SpecialSubvarieties.ModularZeroSets
-open SiegelZilberPink (P1)
+open SiegelZilberPink
 set_option autoImplicit false
 
 open Matrix Complex MvPolynomial
