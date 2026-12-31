@@ -6,6 +6,7 @@
 //!   auto plan STATE KIND [...]          only writes STATE/plan.tsv
 //!   auto close STATE                    before a `drop` from a list: what has to join, or stays (closing.rs)
 //!   auto stamp LIST FOLDER            writes LIST.sums: from what text (in FOLDER) the list was made; `drop` compares it (rows.rs)
+//!   auto second TREE OUT SOURCES..  the second names (`export`, `p2m_export`, `p2m_alias`) that no word can ask for (second.rs)
 //!   auto measure STATE [NAME]           full build, then one row per folder in STATE/table/
 //!   auto wait STATE WAITING LIST RUN    before the run in STATE lands: what it held only for the price of compiling goes into the file WAITING (waiting.rs)
 //!   auto worth STATE WAITING LIST FOLDER   what waits, in groups that share their files, and which are worth a run; each group as a file in FOLDER
@@ -47,6 +48,7 @@ mod names;
 mod near;
 mod outside;
 mod rows;
+mod second;
 mod tries;
 mod simp;
 mod text;
@@ -91,8 +93,14 @@ fn command() -> Res {
     if let [what, old, new, below @ ..] = &plain[..] && what == "order" {
         return loadorder::command(old, new, below);
     }
+    if let [what, old, new, table, below @ ..] = &plain[..] && what == "reorder" {
+        return loadorder::reorder(old, new, table, below);
+    }
     if let [what, tree, files, below @ ..] = &plain[..] && what == "loads" {
         return loadorder::loads(tree, files, below);
+    }
+    if let [what, tree, out, below @ ..] = &plain[..] && what == "second" {
+        return second::command(tree, out, below);
     }
     if let [what, tree] = &plain[..] && what == "hollow" {
         return hollow::command(tree);

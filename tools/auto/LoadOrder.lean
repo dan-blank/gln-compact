@@ -140,6 +140,99 @@ theorem unchanged (look : ∀ m, gone m = false → (im' m = im m ∧ ∀ i ∈ 
 theorem left_out {acc n m s t} (h : Loads im acc [n] s) (k : Loads im acc [m] (s ++ t)) (hc : Closed im acc)
     (e : on s (s ++ t) = s ++ t) (e' : on s acc = s) : Loads im acc [n, m] (s ++ t) :=
   h.append (b := [m]) (by have := k.after (h.grows.2.2 hc); rwa [e, e'] at this)
+/-- What `Loads` says, computed; `n`: at most so many steps deep. -/
+def load (im : Nat → List Nat) : Nat → List Nat → List Nat → Option (List Nat)
+  | _, acc, [] => some acc
+  | 0, _, _ :: _ => none
+  | n + 1, acc, m :: l => if m ∈ acc then load im n acc l else (load im n acc (im m)).bind fun a => load im n (a ++ [m]) l
+
+theorem load_sound {n acc l r} (h : load im n acc l = some r) : Loads im acc l r := by
+  induction n generalizing acc l r with
+  | zero => cases l <;> simp [load] at h; subst h; exact .nil
+  | succ n ih =>
+    cases l with
+    | nil => simp [load] at h; subst h; exact .nil
+    | cons m l =>
+      simp only [load] at h
+      split at h
+      · exact .skip ‹_› (ih h)
+      · obtain ⟨a, h₁, h₂⟩ := Option.bind_eq_some_iff.1 h
+        exact .file ‹_› (ih h₁) (ih h₂)
+
+/-- **The property**: text `im'` loads what remains of text `im` in its order, for every list of files that stay. -/
+def Kept (im im' : Nat → List Nat) (gone : Nat → Bool) : Prop :=
+  ∀ l r, (∀ m ∈ l, gone m = false) → Loads im [] l r → Loads im' [] l (keep gone r)
+
+/-- The checker: one look at each file. -/
+def check (im im' : Nat → List Nat) (gone : Nat → Bool) (n : Nat) (files : List Nat) : Bool :=
+  files.all fun m => gone m || im' m == im m && (im m).all (fun i => !gone i) ||
+    match load im n [] (im m), load im' n [] (im' m) with
+    | some r, some r' => r' == keep gone r
+    | _, _ => false
+
+/-- **What the checker accepts has the property.** `files`: all that import something. -/
+theorem check_sound {n files} (all : ∀ m, m ∉ files → im m = [] ∧ im' m = []) (h : check im im' gone n files = true) : Kept im im' gone := by
+  intro l r hl k
+  refine unchanged (gone := gone) (acc := []) ?_ k (by simp [Closed]) (by simp [Closed, keep]) hl
+  intro m hg
+  by_cases hm : m ∈ files
+  · have := List.all_eq_true.1 h m hm
+    simp only [hg, Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, List.all_eq_true, Bool.not_eq_true'] at this
+    rcases this with ⟨e, he⟩ | this
+    · exact .inl ⟨e, he⟩
+    · split at this
+      · rename_i r r' h₁ h₂
+        exact .inr ⟨r, load_sound h₁, by rw [← beq_iff_eq.1 this]; exact load_sound h₂⟩
+      · simp at this
+  · exact .inl (by simp [all m hm])
+
+/-- The rule of replacement in place has the property. -/
+theorem rule_kept (new : ∀ m, gone m = false → Flat im gone (im m) (im' m)) : Kept im im' gone := by
+  intro l r hl k
+  refine same_order new k (by simp [Closed]) ?_
+  clear k
+  induction l with
+  | nil => exact .nil
+  | cons m l ih => exact .stay (hl m (by simp)) (ih fun x hx => hl x (by simp [hx]))
+
+/-- `x` stands below `f`: imported, directly or not. -/
+inductive Below (im : Nat → List Nat) (f : Nat) : Nat → Prop
+  | own {x} : x ∈ im f → Below im f x
+  | on {y x} : Below im f y → x ∈ im y → Below im f x
+
+/-- **What no import line can cure**: when `x` stands below `f`, it is loaded before `f`, whatever the lines of all other files. So where a merge puts
+`x` below `f` and the old text loaded `f` first, the old order is out of reach. -/
+theorem forced {l r a b f x} (h : Loads im [] l r) (e : r = a ++ f :: b) (k : Below im f x) : x ∈ a := by
+  have first : ∀ {acc l r}, Loads im acc l r → (∀ a f b, acc = a ++ f :: b → ∀ i ∈ im f, i ∈ a) → ∀ a f b, r = a ++ f :: b → ∀ i ∈ im f, i ∈ a := by
+    intro acc l r h
+    induction h with
+    | nil => exact id
+    | skip _ _ ih => exact ih
+    | @file acc m l r₁ r _ h₁ _ ih₁ ih₂ =>
+      intro ha
+      refine ih₂ fun a f b e i hi => ?_
+      rcases List.eq_nil_or_concat b with rfl | ⟨b, z, rfl⟩
+      · obtain ⟨rfl, e⟩ := List.append_inj' e rfl
+        obtain rfl : m = f := by simpa using e
+        exact h₁.grows.2.1 i hi
+      · have e : r₁ ++ [m] = (a ++ f :: b) ++ [z] := by simpa using e
+        exact ih₁ ha a f b (List.append_inj' e rfl).1 i hi
+  have first := first h (by simp)
+  induction k with
+  | own hx => exact first a f b e _ hx
+  | @on y x _ hx ih =>
+    obtain ⟨s, t, rfl⟩ := List.append_of_mem ih
+    exact List.mem_append_left _ (first s y (t ++ f :: b) (by simp [e]) x hx)
+
+-- 0 = P, 1 = X, 2 = G (goes, imports P), 3 = Q (X, P), 4 = U (G, Q): in its place accepted, below the others not
+private def old : Nat → List Nat | 2 => [0] | 3 => [1, 0] | 4 => [2, 3] | _ => []
+example : check old (fun | 3 => [1, 0] | 4 => [0, 3] | _ => []) (· == 2) 20 [2, 3, 4] = true := by decide
+example : check old (fun | 3 => [1, 0] | 4 => [3, 0] | _ => []) (· == 2) 20 [2, 3, 4] = false := by decide
+
+
+#print axioms LoadOrder.check_sound
+#print axioms LoadOrder.rule_kept
+#print axioms LoadOrder.forced
 
 /-! ## Files that declare nothing (lean/src/hollow.rs)
 `says m`: all that file `m` does for those that import it, in order: declarations, attributes, notation, aliases. That it is empty for a hollow file is the one

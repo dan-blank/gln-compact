@@ -61,7 +61,7 @@ fn mentions(file: &SourceFile, item: usize, wanted: &HashMap<&str, u32>) -> Vec<
     let mut before = ' ';
     for written in code.split(|c| !inside(c)).filter(|r| !r.is_empty()) {
         let start = i.start + (written.as_ptr() as usize - code.as_ptr() as usize);
-        let run: String = written.chars().filter(|c| !matches!(c, '«' | '»')).collect();
+        let run: std::borrow::Cow<str> = if written.contains(['«', '»']) { written.replace(['«', '»'], "").into() } else { written.into() };
         let mut at = 0;
         for part in run.split('.') {
             let end = at + part.len();
@@ -278,7 +278,7 @@ impl Mentions {
     /// `types`: last parts of names that can stand before a dot because a term has that type. `every`: all places of a word, not only the first.
     pub fn read(tree: &Tree, sees: &Sees, types: &HashSet<&str>, cited: &Cited, every: bool, threads: usize, theirs: &HashSet<&str>) -> Mentions {
         let files = &tree.files;
-        let (mut wanted, mut by_word): (HashMap<&str, u32>, Vec<Vec<(Place, &str)>>) = Default::default();
+        let (mut wanted, mut by_word): (HashMap<&str, u32>, Vec<Vec<(Place, &str, bool)>>) = Default::default();
         for (f, file) in files.iter().enumerate() {
             for (i, item) in file.items.iter().enumerate().filter(|&(i, _)| absent(tree, (f as u32, i as u32))) {
                 for name in &item.names {
@@ -286,19 +286,20 @@ impl Mentions {
                     if n as usize == by_word.len() {
                         by_word.push(vec![]);
                     }
-                    by_word[n as usize].push(((f as u32, i as u32), name));
+                    by_word[n as usize].push(((f as u32, i as u32), name, item.private));
                 }
             }
         }
         // All declarations with a wanted word, and the full names of all types.
-        let mut all_by_word: Vec<Vec<(Place, &str, bool)>> = vec![vec![]; by_word.len()];
+        // With each one whether it is `protected` and whether it is `private`: looking that up in its file is what costs.
+        let mut all_by_word: Vec<Vec<(Place, &str, bool, bool)>> = vec![vec![]; by_word.len()];
         let mut type_of: HashMap<&str, Vec<Place>> = HashMap::new();
         for (f, file) in files.iter().enumerate() {
             for (i, item) in file.items.iter().enumerate() {
                 let kept = file.code[item.start..item.end].split_whitespace().take(12).any(|w| w == "protected");
                 for name in &item.names {
                     if let Some(&w) = wanted.get(last_part(name)) {
-                        all_by_word[w as usize].push(((f as u32, i as u32), name, kept));
+                        all_by_word[w as usize].push(((f as u32, i as u32), name, kept, item.private));
                     }
                     if matches!(item.command, Command::Other(_)) {
                         type_of.entry(name).or_default().push((f as u32, i as u32));
@@ -313,6 +314,14 @@ impl Mentions {
             let (file, opens) = (&files[f], opened(&files[f]));
             let mut variables: Vec<Vec<&str>> = vec![vec![]];
             let mut out = Vec::with_capacity(file.items.len());
+            // Of all with this last name, those the file sees: asked once per file and word, in the order of the lists.
+            type Seen<'a> = (Vec<&'a (Place, &'a str, bool, bool)>, Vec<&'a (Place, &'a str, bool)>);
+            let mut near: HashMap<u32, Seen> = HashMap::new();
+            // What a written path can mean from other files depends only on the namespaces around it: the nearest and how many, and the wanted ones with rank, field, wide and type.
+            type Means = ((usize, usize), Vec<(Place, usize, bool, bool, Place)>);
+            let mut means: HashMap<(String, bool), Means> = HashMap::new();
+            let mut around_it: (&str, &str) = ("", "");
+            let sight = |c: Place, private: bool| c.0 == f as u32 || sees.has(f as u32, c.0) && !private;
             for (i, item) in file.items.iter().enumerate() {
                 let (place, code) = ((f as u32, i as u32), &file.code[item.start..item.end]);
                 let mut locals = Bound::default();
@@ -330,6 +339,9 @@ impl Mentions {
                     _ => locals = bound(code),
                 }
                 let space = item.names.first().and_then(|n| n.rsplit_once('.')).map_or(item.space.as_str(), |n| n.0);
+                if around_it != (space, item.space.as_str()) {
+                    (around_it, _) = ((space, item.space.as_str()), means.clear());
+                }
                 // Whether `path` can be written here for `name`: 0 no, 1 by its full name or `open`, more by a namespace around, the most by the innermost.
                 let can = |name: &str, path: &str| -> usize {
                     if !ends_at_dot(name, path) {
@@ -370,34 +382,38 @@ impl Mentions {
                     let nearest = ends.into_iter().flatten().map(|n| can(n, path)).max().unwrap_or(0);
                     // The best of all that is declared and seen here: how near, and by how many.
                     let (mut best, mut others) = (0, 0);
-                    if !m.behind && !local {
-                        for &(c, name, kept) in &all_by_word[m.word as usize] {
-                            let there = if c.0 == f as u32 { c.1 < i as u32 } else { !files[c.0 as usize].items[c.1 as usize].private && sees.has(f as u32, c.0) };
-                            let k = if there && !(kept && !path.contains('.')) { can(name, path) } else { 0 };
-                            if k > best { (best, others) = (k, 1) } else if k == best { others += 1 }
-                        }
-                    }
-                    for &(to, name) in &by_word[m.word as usize] {
-                        let target = &files[to.0 as usize].items[to.1 as usize];
-                        if to == place || to.0 != f as u32 && (target.private || !sees.has(f as u32, to.0)) {
-                            continue;
-                        }
-                        let rank = can(name, path);
-                        let named = rank > 0;
-                        let field = m.dotted && name.rsplit_once('.').is_some_and(|(t, _)| types.contains(last_part(t)));
-                        let says = Says { named, field, local, named_known: nearest > 0, field_known: ends.is_some(), nearer: rank > nearest };
-                        if (named || field) && seen.insert((to, says, if every { m.bytes.0 } else { 0 })) {
+                    let (all_near, wanted_near) = near.entry(m.word).or_insert_with(|| (all_by_word[m.word as usize].iter().filter(|c| sight(c.0, c.3)).collect(), by_word[m.word as usize].iter().filter(|c| sight(c.0, c.2)).collect()));
+                    let nearness = |kept: bool, name: &str| if kept && !path.contains('.') { 0 } else { can(name, path) };
+                    let more = |(best, others): (usize, usize), k: usize| if k > best { (k, 1) } else { (best, others + usize::from(k == best)) };
+                    let key = (m.path.clone(), m.dotted);
+                    let (elsewhere, meant) = &*means.entry(key).or_insert_with(|| {
+                        let meant = wanted_near.iter().filter_map(|&&(to, name, _)| {
+                            let (rank, field) = (can(name, path), m.dotted && name.rsplit_once('.').is_some_and(|(t, _)| types.contains(last_part(t))));
                             let rest = name.rsplit_once('.').map_or("", |n| n.0);
                             let wide = name.strip_suffix(path).is_some_and(|r| everywhere.contains(r.trim_end_matches('.'))) || everywhere.contains(rest);
-                            let sure = !m.behind && !local && rank > 1 && rank == best && others == 1 && !wide;
-                            let beaten = !m.behind && !local && best > 1 && best > rank && !wide;
-                            let at = m.at - item.start;
                             let if_type = match type_of.get(rest) {
                                 _ if wide || !field => ANY,
                                 Some(t) => if t.iter().all(|t| absent(tree, *t)) { t[0] } else { ANY },
                                 None if our_last.contains(last_part(rest)) && !theirs.contains(last_part(rest)) => NEVER,
                                 None => ANY,
                             };
+                            (rank > 0 || field).then_some((to, rank, field, wide, if_type))
+                        });
+                        (all_near.iter().filter(|c| c.0.0 != f as u32).fold((0, 0), |b, c| more(b, nearness(c.2, c.1))), meant.collect())
+                    });
+                    if !m.behind && !local {
+                        (best, others) = all_near.iter().filter(|c| c.0.0 == f as u32 && c.0.1 < i as u32).fold(*elsewhere, |b, c| more(b, nearness(c.2, c.1)));
+                    }
+                    for &(to, rank, field, wide, if_type) in meant {
+                        if to == place {
+                            continue;
+                        }
+                        let named = rank > 0;
+                        let says = Says { named, field, local, named_known: nearest > 0, field_known: ends.is_some(), nearer: rank > nearest };
+                        if seen.insert((to, says, if every { m.bytes.0 } else { 0 })) {
+                            let sure = !m.behind && !local && rank > 1 && rank == best && others == 1 && !wide;
+                            let beaten = !m.behind && !local && best > 1 && best > rank && !wide;
+                            let at = m.at - item.start;
                             edges.push(Edge { to, at: m.at as u32, word: m.bytes, says, more: sure as u8 | (beaten as u8) << 1 | ((at >= head.0 && at < head.1) as u8) << 2, if_type });
                         }
                     }

@@ -50,6 +50,9 @@ pub struct Direct {
     pub packages: Vec<String>,
     /// Only declarations below this folder are edited.
     pub block: String,
+    /// File with one path per line: these files go whole as soon as they declare nothing, whatever other commands are left in them.
+    #[serde(default)]
+    pub away: Option<String>,
     /// The whole repository: who else names something of the block, and its file of frozen statements.
     pub whole: String,
     pub frozen: Option<String>,
@@ -88,6 +91,11 @@ pub struct Direct {
 }
 
 impl Direct {
+    /// The lines of `away`.
+    pub fn away(&self) -> auto_general::Res<std::collections::HashSet<String>> {
+        Ok(self.away.as_ref().map_or(Ok(String::new()), std::fs::read_to_string)?.lines().map(String::from).collect())
+    }
+
     pub fn here(&self, file: &str) -> bool {
         self.within(file) || self.also.contains(file)
     }

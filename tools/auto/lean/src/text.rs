@@ -1,8 +1,18 @@
 //! Reading Lean source as text, where Lean itself does not say what is needed.
 use std::{collections::BTreeSet, ops::Range};
 
+/// A folder that is not text of the project: a hidden one, or a copy of these tools (gln publishes one in `tools/`; as `tools` in `export/src/git.rs`).
+pub fn apart(at: &str) -> bool {
+    at.trim_end_matches('/').rsplit('/').next().is_some_and(|n| n.starts_with('.')) || ["auto", "export"].iter().all(|t| std::fs::exists(format!("{at}/{t}/build.sh")).unwrap_or(false))
+}
+
 /// The text with comments and strings replaced by spaces: every byte and every line stays where it is.
 pub fn blank(text: &str) -> String {
+    blanked(text, true)
+}
+
+/// Comments as spaces, and if asked for strings too; every place stays.
+pub fn blanked(text: &str, strings: bool) -> String {
     let (b, mut out, mut i) = (text.as_bytes(), text.as_bytes().to_vec(), 0);
     while i < b.len() {
         let rest = &b[i..];
@@ -33,7 +43,9 @@ pub fn blank(text: &str) -> String {
         } else {
             i
         };
-        out[i..end].iter_mut().filter(|c| **c != b'\n').for_each(|c| *c = b' ');
+        if strings || b[i] != b'"' {
+            out[i..end].iter_mut().filter(|c| **c != b'\n').for_each(|c| *c = b' ');
+        }
         i = end.max(i + 1);
     }
     String::from_utf8(out).expect("whole characters are replaced")

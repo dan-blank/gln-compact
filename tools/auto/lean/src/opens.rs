@@ -9,13 +9,13 @@ use std::{collections::{BTreeMap, BTreeSet, HashMap, HashSet}, fs, ops::Range, s
 const QUOTED: [&str; 6] = ["p2m_open", "p2m_open_scoped", "p2m_reactivate", "p2m_export", "p2m_export_all", "p2m_alias"];
 
 /// One `open`, `export` or `p2m_...` command.
-struct Command<'a> {
-    word: &'a str,
+pub struct Command<'a> {
+    pub word: &'a str,
     /// From the word to the last name, or to `in`.
-    at: Range<usize>,
+    pub at: Range<usize>,
     /// Each with its place; those of a command in quotes without the quotes.
-    parts: Vec<(usize, &'a str)>,
-    within: bool,
+    pub parts: Vec<(usize, &'a str)>,
+    pub within: bool,
     quoted: bool,
 }
 
@@ -30,7 +30,7 @@ fn parts(code: &str) -> impl Iterator<Item = (usize, &str)> {
     })
 }
 
-fn commands<'a>(text: &'a str, code: &'a str) -> Vec<Command<'a>> {
+pub fn commands<'a>(text: &'a str, code: &'a str) -> Vec<Command<'a>> {
     const NEXT: [&str; 12] = ["theorem", "lemma", "def", "variable", "noncomputable", "section", "namespace", "set_option", "private", "open", "instance", "abbrev"];
     let mut out = vec![];
     let mut begin = 0;
@@ -91,7 +91,7 @@ fn commands<'a>(text: &'a str, code: &'a str) -> Vec<Command<'a>> {
 }
 
 /// A name as it is looked for: without `_root_.`, and without what a `p2m_open` hides.
-fn plain(name: &str) -> &str {
+pub fn plain(name: &str) -> &str {
     name.split('~').next().unwrap_or(name).trim_start_matches("_root_.")
 }
 
@@ -252,14 +252,16 @@ pub fn ends_of(name: &str) -> impl Iterator<Item = String> {
 
 /// What a text has given up to a line, and the namespaces and sections around it.
 #[derive(Default)]
-struct Given {
+pub struct Given {
     stack: Vec<Option<String>>,
-    names: HashSet<String>,
+    pub names: HashSet<String>,
     /// Those that are namespaces for Lean: `theorem A.b` makes A, not A.b; a structure, class or inductive makes its own name too.
     spaces: HashSet<String>,
     /// Full names of declarations only, and those of private ones.
-    exact: HashSet<String>,
-    private: HashSet<String>,
+    pub exact: HashSet<String>,
+    pub private: HashSet<String>,
+    /// The full names of the declarations in the order of the text.
+    pub new: Vec<String>,
 }
 
 fn read(text: &str) -> Given {
@@ -269,7 +271,7 @@ fn read(text: &str) -> Given {
 }
 
 impl Given {
-    fn around(&self) -> String {
+    pub fn around(&self) -> String {
         self.stack.iter().flatten().map(String::as_str).collect::<Vec<_>>().join(".")
     }
 
@@ -285,7 +287,7 @@ impl Given {
     }
 
     /// The next line, without comments and as it is.
-    fn line(&mut self, line: &str, raw: &str) {
+    pub fn line(&mut self, line: &str, raw: &str) {
         const KINDS: [&str; 14] = ["theorem", "lemma", "def", "abbrev", "instance", "structure", "class", "inductive", "opaque", "axiom", "alias", "irreducible_def", "initialize", "elab"];
         const BEFORE: [&str; 11] = ["private", "protected", "public", "noncomputable", "nonrec", "unsafe", "partial", "scoped", "meta", "local", "coinductive"];
         const SPACES: [&str; 4] = ["structure", "class", "inductive", "coinductive"];
@@ -307,6 +309,7 @@ impl Given {
             tokens(&l[i + 11..]).filter(|t| t.contains('.')).for_each(|t| {
                 for top in [true, false] {
                     let full = self.add(top, t, false);
+                    self.new.push(full.clone());
                     self.exact.insert(full);
                 }
             });
@@ -335,7 +338,8 @@ impl Given {
                     tokens(rest).next().into_iter().for_each(|t| {
                         let full = self.add(false, t, own);
                         if private { _ = self.private.insert(full.clone()) }
-                        self.exact.insert(full);
+                        self.new.push(full.clone());
+                    self.exact.insert(full);
                     });
                 }
                 break;
@@ -505,11 +509,11 @@ pub struct Spaces {
     roots: Vec<String>,
 }
 
-fn below(top: &str, out: &mut Vec<String>) {
+pub fn below(top: &str, out: &mut Vec<String>) {
     for f in fs::read_dir(top).into_iter().flatten().flatten() {
         let (path, name) = (f.path().to_string_lossy().into_owned(), f.file_name().to_string_lossy().into_owned());
         if f.path().is_dir() {
-            if !name.starts_with('.') { below(&path, out) }
+            if !crate::text::apart(&path) { below(&path, out) }
         } else if name.ends_with(".lean") {
             out.push(path);
         }
@@ -630,7 +634,10 @@ pub fn lost_but_there(d: &Direct, imports: &Imports, changed: &[Changed], now: i
         // the namespace of a `p2m_export` goes with its last word
         let names = |text: &str| {
             let words: HashSet<usize> = commands(text, &blank(text)).iter().filter(|x| x.word == "p2m_export").map(|x| x.at.start).collect();
-            all_asked(text).into_iter().filter(|x| x.1.starts_with(':') || !words.contains(&x.0)).collect::<Vec<_>>()
+            // `open X (a b)` and `open X renaming a → c` open a and b alone: the line goes with its last word though X still stands; a and b have a
+            // row of their own
+            let picks: HashSet<usize> = commands(text, &blank(text)).iter().filter(|x| !x.quoted && x.parts.iter().any(|p| matches!(p.1, "(" | "renaming"))).map(|x| x.at.start).collect();
+            all_asked(text).into_iter().filter(|x| x.1.starts_with(':') || !words.contains(&x.0) && (x.1.starts_with('=') || !picks.contains(&x.0))).collect::<Vec<_>>()
         };
         let new = count(&mut names(&c.new).into_iter().map(|x| x.1));
         let old: Vec<(usize, String)> = names(&c.left).into_iter().filter(|x| !c.free.contains(x.1.trim_start_matches(['=', ':']))).collect();

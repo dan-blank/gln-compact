@@ -57,12 +57,30 @@ pub fn rows<'a>(table: &'a str, path: &str) -> Res<Vec<Row<'a>>> {
     table.lines().map(|l| one(l).ok_or_else(|| format!("{path}: {l}").into())).collect()
 }
 
+/// The end of a declaration with its `deriving`: where that stands in the first column, also below blank lines, the list ends before it.
+/// `deriving instance .. for X` is a command of its own.
+fn with_deriving(text: &str, end: usize) -> usize {
+    let from = text.len() - text[end..].trim_start().len();
+    let mut words = text[from..].split_whitespace();
+    if words.next() != Some("deriving") || matches!(words.next(), Some("instance" | "noncomputable")) {
+        return end;
+    }
+    let mut to = from;
+    for line in text[from..].split_inclusive('\n') {
+        if to > from && !line.starts_with([' ', '\t']) && !text[..to].trim_end().ends_with(',') || line.trim().is_empty() {
+            break;
+        }
+        to += line.len();
+    }
+    from + text[from..to].trim_end().len()
+}
+
 impl Row<'_> {
     /// Without `also` and `needs`.
     pub fn edit(&self, text: &str) -> Result<Edit, Held> {
         let line = |n: usize| if n == 0 { Some(0) } else { text.match_indices('\n').nth(n - 1).map(|x| x.0 + 1) };
         let start = line(self.first - 1).unwrap_or(text.len());
-        let end = line(self.last).map_or(text.len(), |e| e - 1).max(start);
+        let end = with_deriving(text, line(self.last).map_or(text.len(), |e| e - 1).max(start));
         let names: Vec<String> = self.name.split(' ').map(String::from).collect();
         // The list is of an older text when the name is not there.
         let there = if unnamed(&self.name) { stands(text, start, end, self.kind) } else { names.iter().all(|n| text[start..end].contains(n.rsplit('.').next().unwrap_or(n))) };
@@ -115,7 +133,8 @@ pub fn edits(tree: &Tree, d: &Direct, list: &str, inside: &BTreeSet<String>) -> 
     let edited: BTreeSet<&String> = out.iter().map(|e| &e.file).collect();
     // only what is compiled may change: an emptied file also stays for one that is in the tree and cannot be compiled there
     let compiled: HashSet<&str> = there.iter().copied().filter(|f| !light.contains(*f)).collect();
-    let stay = edited.into_iter().filter(|f| closing.imported_outside(f, &compiled).is_some()).cloned().collect();
+    let away = d.away()?;
+    let stay = edited.into_iter().chain(&away).filter(|f| closing.imported_outside(f, &compiled).is_some()).cloned().collect();
     // What a declaration names must come back with it; the last part of the name is enough here.
     let mut last = HashMap::<String, Vec<usize>>::new();
     let mut whole = HashMap::<String, Vec<usize>>::new(); // one full name, several declarations: private ones, and files that never meet

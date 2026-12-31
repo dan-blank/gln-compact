@@ -257,7 +257,12 @@ impl Work<'_> {
             for file in self.plan.files.needless.iter().filter_map(|m| self.all.get(m)).filter(|f| within.is_none_or(|w| w.contains(*f)) && !texts.contains_key(*f)).collect::<Vec<_>>() {
                 texts.insert(file.clone(), old(file)?);
             }
-            gone = self.all.iter().filter(|(_, f)| !self.plan.files.stay.contains(*f) && texts.get(*f).is_some_and(|t| hollow::empty(t))).map(|x| x.0.clone()).collect();
+            let away = self.direct.away()?;
+            for file in self.all.values().filter(|f| away.contains(*f) && within.is_none_or(|w| w.contains(*f)) && !texts.contains_key(*f)).cloned().collect::<Vec<_>>() {
+                let text = old(&file)?;
+                texts.insert(file, text);
+            }
+            gone = self.all.iter().filter(|(_, f)| !self.plan.files.stay.contains(*f) && texts.get(*f).is_some_and(|t| hollow::empty(t) || away.contains(*f) && !hollow::declares(t))).map(|x| x.0.clone()).collect();
             for (_, file) in self.all.iter().filter(|x| within.is_none_or(|w| w.contains(x.1))).filter(|x| !gone.contains(x.0) && self.old[x.0].iter().any(|i| gone.contains(i))) {
                 let text = texts.remove(file).map_or_else(|| old(file), Ok)?;
                 texts.insert(file.clone(), loadorder::without_gone(&text, &gone, self.loads(old)?, |m| Ok(loadorder::header(&old(&self.all[m])?).1))?);

@@ -170,7 +170,7 @@ fn walk(at: &Path, out: &mut Vec<String>) -> Res {
     for e in std::fs::read_dir(at)? {
         let e = e?;
         let name = e.file_name();
-        if e.file_type()?.is_dir() { if name != ".git" && name != ".lake" { walk(&e.path(), out)? } } else if e.path().extension().is_some_and(|x| x == "lean") { out.push(e.path().to_str().ok_or("a file name that is no text")?.into()) }
+        if e.file_type()?.is_dir() { let own = ["auto", "export"].iter().all(|t| e.path().join(t).join("build.sh").exists()); if name != ".git" && name != ".lake" && !own { walk(&e.path(), out)? } } else if e.path().extension().is_some_and(|x| x == "lean") { out.push(e.path().to_str().ok_or("a file name that is no text")?.into()) }
     }
     Ok(())
 }

@@ -10,6 +10,16 @@ pub struct Repo {
 /// A path and the object with its text.
 pub type File = (String, String);
 
+/// The folders with a copy of these tools (gln publishes one in `tools/`), each with a `/` at its end. Their files are no text of the project: never counted, never a user of it.
+pub fn tools<'a>(paths: impl Iterator<Item = &'a str>) -> Vec<&'a str> {
+    let (mut auto, mut export) = (vec![], std::collections::HashSet::new());
+    for p in paths {
+        if let Some(d) = p.strip_suffix("auto/build.sh") { auto.push(d) } else if let Some(d) = p.strip_suffix("export/build.sh") { export.insert(d); }
+    }
+    auto.retain(|d| (d.is_empty() || d.ends_with('/')) && export.contains(d));
+    auto
+}
+
 impl Repo {
     fn command(&self, args: &[&str]) -> Command {
         let mut c = Command::new("git");
@@ -28,9 +38,11 @@ impl Repo {
 
     pub fn files(&self, revision: &str) -> Res<Vec<File>> {
         let listing = self.git(&["ls-tree", "-r", "-z", revision])?;
+        let own = tools(listing.split('\0').filter_map(|e| Some(e.split_once('\t')?.1)));
         let mut files = vec![];
         for entry in listing.split('\0').filter(|e| e.ends_with(".lean")) {
             let (data, path) = entry.split_once('\t').ok_or("ls-tree: an entry without a path")?;
+            if own.iter().any(|d| path.starts_with(d)) { continue }
             files.push((path.to_string(), data.rsplit(' ').next().ok_or("ls-tree: an entry without an object")?.to_string()));
         }
         Ok(files)

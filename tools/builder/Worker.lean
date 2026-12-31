@@ -1,6 +1,8 @@
 module
 import all Lean.Environment
 import all Lean.ScopedEnvExtension
+import all Lean.Compiler.LCNF.Specialize
+import all Lean.Meta.Match.MatcherInfo
 import all Lean.Elab.Frontend
 import all Lean.Language.Basic
 import all Lean.LibrarySuggestions.SymbolFrequency
@@ -12,6 +14,8 @@ build.py starts it, chooses the order and hands over one line per file:
 `text TAB module TAB options (k=v,...) TAB olean TAB ilean or nothing`; every file starts at once in a thread of its own; the end of the input ends the process.
 Answer: `@@ TAB module TAB ok|alone TAB cpu seconds TAB own MB TAB ms for the state TAB messages as a JSON string`. `alone`: build.py compiles it the normal way
 (`module` files, files without all of Mathlib, files above an `initialize`, every file with an error), so a failure always has the normal messages. -/
+
+abbrev Table := Array (Array EnvExtensionEntry)   -- the entries of one extension, by module
 
 structure LMod where
   name : Name
@@ -27,13 +31,15 @@ structure LBase where
   have_ : NameSet
   root : Name
   idx : Std.HashMap Name Nat
+  blank : Table   -- the table of every extension without any entry in BASE: one object for all
+  none_ : Array EnvExtensionEntry   -- and its one empty row
   scp : Std.HashMap Name (ScopedEnvExtension EnvExtensionEntry EnvExtensionEntry EnvExtensionState)
 
 initialize cache : Std.Mutex (Std.HashMap Name LMod) ← Std.Mutex.new {}
 
 def byIdx (b : LBase) (d : ModuleData) : Array (Array EnvExtensionEntry) := Id.run do
-  let mut r := Array.replicate b.idx.size #[]
-  for (n, es) in d.entries do if let some i := b.idx[n]? then r := r.set! i es
+  let mut r := Array.replicate b.idx.size b.none_
+  for (n, es) in d.entries do unless es.isEmpty do if let some i := b.idx[n]? then r := r.set! i es
   return r
 
 def load (b : LBase) (n : Name) : IO LMod := do
@@ -53,6 +59,17 @@ partial def visit (b : LBase) (n : Name) : StateT (NameSet × Array LMod) IO Uni
   let m ← load b n
   for i in m.data.imports do visit b i.module
   modify fun (s, a) => (s, a.push m)
+
+unsafe def isSame (x y : Table) : Bool := ptrAddrUnsafe x == ptrAddrUnsafe y
+unsafe def table (ext : Array (PersistentEnvExtension EnvExtensionEntry EnvExtensionEntry EnvExtensionState)) (st : Array EnvExtensionState) (j : Nat) : Table := ((ext[j]!).toEnvExtension.getStateImpl st).importedEntries
+
+/-- extensions whose state is a plain fold over all entries, with an empty list of own ones: they go on from the state they have (Kept.lean, `fold_goes_on`); Lean reads all of Mathlib's entries again.
+Not `namespacesExt`: it exports what is in the second half of its map, so what comes from other files must not land there. -/
+unsafe def goesOn (n : Name) (s : EnvExtensionState) (ms : Array (Array EnvExtensionEntry)) : Option EnvExtensionState :=
+  let go {α σ : Type} (f : σ → α → σ) : EnvExtensionState := unsafeCast (([] : List α), ms.foldl (fun x es => (unsafeCast es : Array α).foldl f x) (unsafeCast s : List α × σ).2)
+  if n == Lean.Compiler.LCNF.Specialize.specCacheExt.name then some (go Lean.Compiler.LCNF.Specialize.addEntry)
+  else if n == Lean.Meta.Match.Extension.extension.name then some (go Lean.Meta.Match.Extension.State.addEntry)
+  else none
 
 /-- what `importModules` followed by the loading of the extensions gives, as a step on top of the state of BASE; none: BASE is not among the imports -/
 unsafe def mkEnv (b : LBase) (imports : Array Import) (opts : Options) : IO (Except String Environment) := do
@@ -82,21 +99,31 @@ unsafe def mkEnv (b : LBase) (imports : Array Import) (opts : Options) : IO (Exc
     c2m := (c2m.insert `asked._own i).erase `asked._own
   let mods := ms.map fun m => ({ module := m.name, importAll := true, isExported := false, irPhases := .all, hasData := true } : EffectiveImport)
   let ext ← persistentEnvExtensionsRef.get
-  let app (st : Array EnvExtensionState) (get : LMod → Array (Array EnvExtensionEntry)) : Array EnvExtensionState := Id.run do
+  let has := Id.run do   -- which extensions have an entry in the new modules
+    let mut a := Array.replicate ext.size false
+    for h : j in [0:ext.size] do if ms.any fun m => !(m.main[j]!).isEmpty || !(m.ir[j]!).isEmpty then a := a.set! j true
+    return a
+  let plain := !ms.any (·.data.isModule)   -- then the three tables get the same rows
+  let blank := ms.foldl (fun a _ => a.push b.none_) b.blank
+  -- A copied table costs its full length in fresh memory. So the empty ones are one object, and one that equals the main table stays one object with it (Kept.lean, `shared`).
+  let app (st : Array EnvExtensionState) (get : LMod → Table) (like : Option (Array EnvExtensionState × Array EnvExtensionState)) : Array EnvExtensionState := Id.run do
     let mut st := st
     for h : j in [0:ext.size] do
       if ext[j].toEnvExtension.idx ≥ st.size then continue   -- the two side tables know only the extensions of Lean itself
-      st := ext[j].toEnvExtension.modifyStateImpl st fun s => { s with importedEntries := ms.foldl (fun a m => a.push ((get m)[j]!)) s.importedEntries }
+      let old := table ext st j
+      let new := if !has[j]! && isSame old b.blank then some blank else like.bind fun (m0, m1) => if plain && isSame old (table ext m0 j) then some (table ext m1 j) else none
+      st := ext[j].toEnvExtension.modifyStateImpl st fun s => { s with importedEntries := match new with | some t => t | none => ms.foldl (fun a m => a.push ((get m)[j]!)) s.importedEntries }
     return st
+  let main := app k.extensions (·.main) none
   let hd := { k.header with
     imports, modules := k.header.modules ++ mods, moduleName2Idx := n2i, importAllModules := k.header.importAllModules ++ mods
     moduleData := k.header.moduleData ++ ms.map (·.data), regions := k.header.regions ++ ms.flatMap (·.regions) }
-  let priv : Kernel.Environment := { k with const2ModIdx := c2m, constants := { k.constants with map₁ := cs }, header := hd, extensions := app k.extensions (·.main), irBaseExts := app k.irBaseExts (·.ir) }
+  let priv : Kernel.Environment := { k with const2ModIdx := c2m, constants := { k.constants with map₁ := cs }, header := hd, extensions := main, irBaseExts := app k.irBaseExts (·.ir) (some (k.extensions, main)) }
   let mut env : Environment := { b.env with
     base.private := priv
     base.public := { b.env.base.public with const2ModIdx := c2m, header := { hd with regions := #[] } }
     checked := .pure priv
-    serverBaseExts := app b.env.serverBaseExts (·.main)
+    serverBaseExts := app b.env.serverBaseExts (·.main) (some (k.extensions, main))
     importRealizationCtx? := none }
   for h : j in [0:ext.size] do
     unless ms.any (fun m => !(m.main[j]!).isEmpty) do continue
@@ -114,7 +141,9 @@ unsafe def mkEnv (b : LBase) (imports : Array Import) (opts : Options) : IO (Exc
             | .global a => let v ← sc.descr.ofOLeanEntry x a { env, opts }; x := sc.descr.addEntry x v
             | .scoped ns a => let v ← sc.descr.ofOLeanEntry x a { env, opts }; se := se.insert ns v
         pure (unsafeCast ({ stateStack := [{ state := sc.descr.finalizeImport x }], scopedEntries := se } : StateStack EnvExtensionEntry EnvExtensionEntry EnvExtensionState))
-      | none => e.addImportedFn s.importedEntries { env, opts }
+      | none => match goesOn e.name s.state (ms.map (·.main[j]!)) with
+        | some x => pure x
+        | none => e.addImportedFn s.importedEntries { env, opts }
     env := e.toEnvExtension.setState (asyncMode := .sync) env { s with state := new }
   return .ok { env with importRealizationCtx? := some { env := unsafeCast env, opts, realizeMapRef := (← IO.mkRef {}) } }
 
@@ -290,7 +319,23 @@ public unsafe def main (a : List String) : IO UInt32 := do
   let n2i := k.header.moduleName2Idx.fold (fun m a i => m.insert a i) (Std.HashMap.emptyWithCapacity (k.header.moduleName2Idx.size + 10000))
   let env : Environment := { env with base.private := { k with constants := { k.constants with map₁ := m1 }, header := { k.header with moduleName2Idx := n2i } } }
   let ext ← persistentEnvExtensionsRef.get
-  let b : LBase := { env, root := base, have_ := env.header.modules.foldl (fun s m => s.insert m.module) {},
+  -- same contents, fewer objects: every empty row and every empty table once, the side tables one with the main table where they are equal, the cells of the two large maps in the order of their buckets
+  let none_ : Array EnvExtensionEntry := Array.mkEmpty 0
+  let blank : Table := Array.replicate env.header.modules.size none_
+  let each (st : Array EnvExtensionState) (f : Nat → Table → Table) : Array EnvExtensionState := (Array.range ext.size).foldl (init := st) fun st j =>
+    let e := (ext[j]!).toEnvExtension; if e.idx ≥ st.size then st else e.modifyStateImpl st fun s => { s with importedEntries := f j s.importedEntries }
+  let tidy (_ : Nat) (t : Table) : Table := if t.size == blank.size && t.all (·.isEmpty) then blank else t.map fun a => if a.isEmpty then none_ else a
+  let k := env.base.private
+  let main := each k.extensions tidy
+  let alike (st : Array EnvExtensionState) : Array EnvExtensionState := each (each st tidy) fun j t =>
+    let m := table ext main j; if t.size == m.size && (t.zip m).all fun (a, b) => unsafe ptrAddrUnsafe a == ptrAddrUnsafe b then m else t
+  let again {α : Type} (m : Std.HashMap Name α) : Std.HashMap Name α := m.fold (fun m a i => m.insert a i) (Std.HashMap.emptyWithCapacity (m.inner.1.buckets.size * 3 / 4))
+  let c2m := again k.const2ModIdx
+  let env : Environment := { env with
+    base.private := { k with constants := { k.constants with map₁ := again k.constants.map₁ }, const2ModIdx := c2m, extensions := main, irBaseExts := alike k.irBaseExts }
+    base.public := { env.base.public with const2ModIdx := c2m }
+    serverBaseExts := alike env.serverBaseExts }
+  let b : LBase := { env, blank, none_, root := base, have_ := env.header.modules.foldl (fun s m => s.insert m.module) {},
                         idx := ext.foldl (fun m e => m.insert e.name m.size) {},
                         scp := (← scopedEnvExtensionsRef.get).foldl (fun m e => m.insert e.ext.name e) {} }
   let b ← Runtime.markPersistent b

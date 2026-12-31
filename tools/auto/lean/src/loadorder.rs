@@ -133,7 +133,7 @@ impl Loads {
             if n.starts_with('.') {
             } else if let Some(m) = n.strip_suffix(".lean") {
                 self.put(&format!("{name}{m}"), &fs::read_to_string(path).unwrap_or_default(), false);
-            } else if f.path().is_dir() {
+            } else if f.path().is_dir() && !crate::text::apart(&path) {
                 self.folder(&path, &format!("{name}{n}."));
             }
         }
@@ -186,9 +186,14 @@ impl Loads {
         if !self.module[m as usize] {
             return self.whole(m, o);
         }
+        self.walk(m, SHOWN | ALL | DATA, o);
+    }
+
+    /// The same for a `module` that is itself loaded as `how` says.
+    fn walk(&self, m: u32, how: u8, o: &mut Order) {
         o.clear();
         // the file, its next line, how it is loaded, and is it there for the first time?
-        let mut open = vec![(m, 0, SHOWN | ALL | DATA, false)];
+        let mut open = vec![(m, 0, how, false)];
         while let Some((n, k, how, first)) = open.last_mut() {
             let Some(&(i, line)) = self.imports[*n as usize].get(*k) else {
                 if *first { o.order.push(*n) }
@@ -220,18 +225,45 @@ impl Loads {
 /// is loaded there already is left out, and so is what the next line loads first in any case: neither changes the order.
 /// `before`: the files before any went; `lines`: the imports of a file that is gone.
 pub fn without_gone(text: &str, gone: &HashSet<String>, before: &Loads, lines: impl Fn(&str) -> Res<Vec<Import>>) -> Res<String> {
+    placed(text, gone, before, lines, true)
+}
+
+/// `once`: false opens a file that goes as often as there are ways to it, for the test.
+fn placed(text: &str, gone: &HashSet<String>, before: &Loads, lines: impl Fn(&str) -> Res<Vec<Import>>, once: bool) -> Res<String> {
     let (module, own) = header(text);
     if !own.iter().any(|i| gone.contains(&i.module())) {
         return Ok(text.into());
     }
+    let all = in_place(own, module, &|m| gone.contains(m), before, lines, true, once)?;
+    let mut out = String::new();
+    let mut at = 0;
+    for l in header(text).1 {
+        out += &text[at..l.at.start];
+        at = l.at.end;
+        for (i, new) in all.iter().filter(|x| x.0.at == l.at) {
+            out += &if *new { i.line(module) } else { text[l.at.clone()].into() };
+        }
+    }
+    Ok(out + &text[at..])
+}
+
+/// The imports of `own` that stay, and for one that is gone, in its place, what it imported; each with: is it such a new line? `at` is the line it
+/// comes from. `spare`: without what need not be there.
+fn in_place(own: Vec<Import>, module: bool, gone: &dyn Fn(&str) -> bool, before: &Loads, lines: impl Fn(&str) -> Res<Vec<Import>>, spare: bool, once: bool) -> Res<Vec<(Import, bool)>> {
     // the imports in their new order, each with: is it new, and may it be left out where it changes no order? In a `module` only what a file that
     // is gone did not show: what one import shows is not what another one shows.
     let mut all: Vec<(Import, bool, bool)> = vec![];
+    // Opened once in the same way: the second time each of its lines would only repeat one that stands before it. Without this a net of files that go
+    // costs as much as it has ways through it.
+    let mut opened: HashSet<(String, [bool; 4])> = HashSet::new();
     for i in own {
         let mut todo = vec![(i, false, false)];
         while let Some((i, new, free)) = todo.pop() {
-            if !gone.contains(&i.module()) {
+            if !gone(&i.module()) {
                 all.push((i, new, free));
+                continue;
+            }
+            if once && !opened.insert((i.module(), [i.public, i.meta, i.all, free])) {
                 continue;
             }
             let inner = lines(&i.module())?.into_iter().map(|x| {
@@ -242,7 +274,7 @@ pub fn without_gone(text: &str, gone: &HashSet<String>, before: &Loads, lines: i
         }
     }
     let mut stays = vec![true; all.len()];
-    if module {
+    if module || !spare {
         // else only the same line twice is too much
         for k in 0..all.len() {
             let shows = |a: &Import, b: &Import| a.name == b.name && a.public >= b.public && a.meta >= b.meta && a.all >= b.all;
@@ -252,9 +284,8 @@ pub fn without_gone(text: &str, gone: &HashSet<String>, before: &Loads, lines: i
     let id: Vec<Option<u32>> = all.iter().map(|i| before.index.get(&i.0.module()).copied()).collect();
     let (mut o, mut other) = (Order::new(before.names.len()), Order::new(before.names.len()));
     o.clear();
-    let is_gone: HashSet<u32> = gone.iter().filter_map(|g| before.index.get(g)).copied().collect();
     let mut k = 0;
-    while k < all.len() {
+    while spare && k < all.len() {
         let (Some(m), from) = (id[k], o.order.len()) else {
             k += 1;
             continue;
@@ -270,7 +301,7 @@ pub fn without_gone(text: &str, gone: &HashSet<String>, before: &Loads, lines: i
         before.load(m, &mut o);
         let next = (k + 1..all.len()).find(|&j| id[j].is_some_and(|j| !o.has(j)));
         if let Some(j) = next.filter(|&j| all[k..j].iter().all(|i| i.2)) {
-            let kept = |v: &[u32]| v.iter().copied().filter(|x| !is_gone.contains(x)).collect::<Vec<_>>();
+            let kept = |v: &[u32]| v.iter().copied().filter(|&x| !gone(&before.names[x as usize])).collect::<Vec<_>>();
             let mine = kept(&o.order[from..]);
             before.load(id[j].unwrap_or(m), &mut other);
             if kept(&other.order).starts_with(&mine) {
@@ -283,20 +314,7 @@ pub fn without_gone(text: &str, gone: &HashSet<String>, before: &Loads, lines: i
         }
         k += 1;
     }
-    let mut out = String::new();
-    let mut at = 0;
-    for l in header(text).1 {
-        out += &text[at..l.at.start];
-        at = l.at.end;
-        for (i, ..) in all.iter().zip(&stays).filter(|x| *x.1 && x.0.0.at == l.at).map(|x| x.0) {
-            if !gone.contains(&l.module()) {
-                out += &text[l.at.clone()];
-            } else {
-                out += &i.line(module);
-            }
-        }
-    }
-    Ok(out + &text[at..])
+    Ok(all.into_iter().zip(stays).filter(|x| x.1).map(|((i, new, _), _)| (i, new)).collect())
 }
 
 /// The files that stay and load the others in another order, each with two of them that change places; or load one more (`+`), or one less (`-`).
@@ -343,8 +361,8 @@ pub fn changed(before: &Loads, after: &Loads) -> BTreeMap<String, String> {
     out
 }
 
-/// `auto order OLD NEW [PACKAGE..]`: the same for any two texts of a repository, whoever changed them.
-pub fn command(old: &str, new: &str, below: &[String]) -> Res {
+/// Two texts of a repository with one numbering: that of the old one, with the lines of the new one.
+fn both(old: &str, new: &str, below: &[String]) -> (Loads, Loads) {
     let read = |top: &str| {
         let mut out = Loads::default();
         below.iter().for_each(|b| out.folder(b, ""));
@@ -354,7 +372,6 @@ pub fn command(old: &str, new: &str, below: &[String]) -> Res {
         out
     };
     let (before, there) = (read(old), read(new));
-    // the numbers of the old one, with the lines of the new one
     let mut after = before.clone();
     for i in 0..there.names.len() {
         let j = after.at(&there.names[i]) as usize;
@@ -366,10 +383,141 @@ pub fn command(old: &str, new: &str, below: &[String]) -> Res {
             (after.imports[i], after.ours[i]) = (vec![], false);
         }
     }
+    (before, after)
+}
+
+/// `auto order OLD NEW [PACKAGE..]`: the same for any two texts of a repository, whoever changed them.
+pub fn command(old: &str, new: &str, below: &[String]) -> Res {
+    let (before, after) = both(old, new, below);
     let out = changed(&before, &after);
     out.iter().for_each(|(m, why)| println!("{m}\t{why}"));
     let own = out.keys().filter(|m| { let i = before.index[*m] as usize; before.imports[i] != after.imports[i] }).count();
     eprintln!("{} files load the others in another order; {own} of them have other import lines", out.len());
+    Ok(())
+}
+
+/// Everything a file can be loaded for: compiled itself, or imported plainly, with `all`, with `meta`; for a file that is no `module` all are the same.
+const ASKS: [u8; 4] = [SHOWN | ALL | DATA, SHOWN | DATA, ALL | DATA, META | DATA];
+
+impl Loads {
+    /// What `m` loads, and how, for each of `ASKS`.
+    fn asked(&self, m: u32, o: &mut Order) -> Vec<Vec<(u32, u8)>> {
+        if !self.module[m as usize] {
+            self.whole(m, o);
+            return vec![o.order.iter().map(|&i| (i, 0)).collect()];
+        }
+        ASKS.iter().map(|&how| { self.walk(m, how, o); o.order.iter().map(|&i| (i, o.how[i as usize])).collect() }).collect()
+    }
+
+    /// Does `m` still load all that is in `least`, at least as much of it?
+    fn holds(&self, m: u32, least: &[Vec<(u32, u8)>], o: &mut Order) -> bool {
+        if !self.module[m as usize] {
+            self.whole(m, o);
+            return least[0].iter().all(|x| o.has(x.0));
+        }
+        ASKS.iter().zip(least).all(|(&how, l)| { self.walk(m, how, o); l.iter().all(|x| o.has(x.0) && o.how[x.0 as usize] & x.1 == x.1) })
+    }
+
+    /// How many files of `lists` (as `asked` tells them for the old text) stand before one that came earlier there.
+    fn turned(&self, m: u32, lists: &[Vec<(u32, u8)>], o: &mut Order) -> usize {
+        let mut place = HashMap::new();
+        self.asked(m, o).iter().zip(lists).map(|(new, old)| {
+            place.clear();
+            new.iter().enumerate().for_each(|(k, x)| { place.insert(x.0, k); });
+            let there: Vec<usize> = old.iter().filter_map(|x| place.get(&x.0).copied()).collect();
+            there.windows(2).filter(|w| w[0] > w[1]).count()
+        }).sum()
+    }
+
+    fn set(&mut self, m: u32, lines: &[Import]) {
+        self.imports[m as usize] = lines.iter().map(|l| (self.at(&l.module()), l.public as u8 * SHOWN | l.meta as u8 * META | l.all as u8 * ALL)).collect();
+    }
+}
+
+/// `auto reorder OLD NEW TABLE [PACKAGE..]`: the import lines with which the files of NEW load what is left of OLD in the order of OLD. OLD's lines, each
+/// file that is not loaded any more replaced in its place by its imports (`in_place`), and below them the lines of NEW that bring what OLD did not load.
+/// What a file loads stays the same set. A file whose lines are right is left alone. Written: file, why, its lines, the new ones.
+pub fn reorder(old: &str, new: &str, table: &str, below: &[String]) -> Res {
+    let (before, mut after) = both(old, new, below);
+    let text = |top: &str, m: &str| fs::read_to_string(format!("{top}/{}.lean", m.replace('.', "/"))).map_err(|e| format!("{top} {m}: {e}"));
+    let gone: HashSet<u32> = (0..before.names.len() as u32).filter(|&i| before.ours[i as usize] && !after.ours[i as usize]).collect();
+    let says = |a: &Import, b: &Import| a.name == b.name && a.public >= b.public && a.meta >= b.meta && a.all >= b.all;
+    let mut o = Order::new(after.names.len());
+    // files after what they import: what stands below is right already
+    o.clear();
+    (0..after.names.len() as u32).filter(|&i| after.ours[i as usize]).for_each(|i| after.load(i, &mut o));
+    let todo: Vec<u32> = o.order.iter().copied().filter(|&i| (i as usize) < before.names.len() && before.ours[i as usize] && after.ours[i as usize] && before.imports[i as usize] != after.imports[i as usize]).collect();
+    let (mut rows, mut count) = (String::new(), BTreeMap::<&str, usize>::new());
+    for f in todo {
+        let name = after.names[f as usize].clone();
+        let (module, now) = header(&text(new, &name)?);
+        let (was_module, then) = header(&text(old, &name)?);
+        if module != was_module {
+            *count.entry("not looked at: `module` came or went").or_default() += 1;
+            continue;
+        }
+        let least = after.asked(f, &mut o);
+        let order = before.asked(f, &mut Order::new(before.names.len()));
+        after.whole(f, &mut o);
+        let mut x = Order::new(before.names.len());
+        before.whole(f, &mut x);
+        let away: HashSet<u32> = x.order.iter().copied().filter(|&i| !o.has(i)).chain(gone.iter().copied()).collect();
+        let fewer = x.order.iter().any(|&i| !o.has(i) && !gone.contains(&i));
+        let more = o.order.iter().any(|&i| i as usize >= before.names.len() || !x.has(i));
+        let mut best = (after.turned(f, &order, &mut o), 0, now.clone());
+        let start = best.0;
+        for spare in [true, false] {
+            if best.0 == 0 {
+                break;
+            }
+            let is = |m: &str| before.index.get(m).is_some_and(|i| away.contains(i));
+            let mut lines: Vec<Import> = in_place(then.clone(), module, &is, &before, |m| Ok(header(&text(old, m)?).1), spare, true)?.into_iter().map(|x| x.0).collect();
+            for k in (1..lines.len()).rev() {
+                if lines[..k].iter().any(|l| says(l, &lines[k])) {
+                    lines.remove(k);
+                }
+            }
+            after.set(f, &lines);
+            if !after.holds(f, &least, &mut o) {
+                let first = lines.len();
+                lines.extend(now.iter().filter(|n| !lines.iter().any(|l| says(l, n))).cloned().collect::<Vec<_>>());
+                let mut k = lines.len();
+                while k > first {
+                    k -= 1;
+                    let line = lines.remove(k);
+                    after.set(f, &lines);
+                    if !after.holds(f, &least, &mut o) {
+                        lines.insert(k, line);
+                    }
+                }
+                after.set(f, &lines);
+            }
+            if !after.holds(f, &least, &mut o) {
+                return Err(format!("{name}: something is not loaded any more").into());
+            }
+            let new = (after.turned(f, &order, &mut o), lines.len(), lines);
+            if new.0 < best.0 {
+                best = new;
+            }
+        }
+        after.set(f, &best.2);
+        let show = |v: &[Import]| v.iter().map(|i| i.line(module).trim_end().to_string()).collect::<Vec<_>>().join("; ");
+        let why = match (start, best.0, more, fewer) {
+            (0, ..) => "right already",
+            (_, 0, false, false) => "old order again",
+            (_, 0, true, _) => "old order again, new files behind it",
+            (_, 0, ..) => "old order again, less is loaded",
+            _ => "better, not the same",
+        };
+        let same = show(&best.2) == show(&now);
+        *count.entry(if same && start > 0 { "no better lines found" } else { why }).or_default() += 1;
+        if !same {
+            rows += &format!("{name}\t{why}\t{start}\t{}\t{}\t{}\n", best.0, show(&now), show(&best.2));
+        }
+    }
+    fs::write(table, rows).map_err(|e| format!("{table}: {e}"))?;
+    count.iter().for_each(|(k, n)| eprintln!("{n}\t{k}"));
+    eprintln!("{} files load the others in another order", changed(&before, &after).len());
     Ok(())
 }
 
@@ -425,6 +573,33 @@ mod tests {
     }
 
     #[test]
+    fn a_file_is_opened_once() {
+        // random nets, plain and with `module`: the same text as with every way walked
+        let mut r = 7u64;
+        let mut next = |n: u64| { r ^= r << 13; r ^= r >> 7; r ^= r << 17; r % n };
+        for round in 0..3000 {
+            let (n, module) = (4 + next(9), round % 2 == 1);
+            let mut texts = HashMap::new();
+            for i in 0..n {
+                let mut t = if module { "module\n".to_string() } else { String::new() };
+                for j in 0..i { if next(3) == 0 { let words = if module { ["", "public ", "meta ", "public meta "][next(4) as usize] } else { "" }; t += &format!("{words}import M{j}\n"); } }
+                texts.insert(format!("M{i}"), t);
+            }
+            let gone: HashSet<String> = (0..n - 1).filter(|_| next(5) < 3).map(|i| format!("M{i}")).collect();
+            let before = Loads::read(texts.keys(), |m| Ok(texts[m].clone()), &[]).unwrap();
+            for (_, t) in texts.iter().filter(|x| !gone.contains(x.0)) {
+                let of = |once| placed(t, &gone, &before, |g| Ok(header(&texts[g]).1), once).unwrap();
+                assert_eq!(of(true), of(false), "{texts:?} {gone:?}");
+            }
+        }
+        // 60 steps, two ways each: 2^60 ways
+        let texts: HashMap<String, String> = (0..60).flat_map(|i| { let t = if i == 0 { String::new() } else { format!("import A{}\nimport B{}\n", i - 1, i - 1) }; [(format!("A{i}"), t.clone()), (format!("B{i}"), t)] }).collect();
+        let before = Loads::read(texts.keys(), |m| Ok(texts[m].clone()), &[]).unwrap();
+        let gone: HashSet<String> = texts.keys().filter(|m| *m != "A59" && *m != "A0").cloned().collect();
+        assert_eq!(without_gone(&texts["A59"], &gone, &before, |g| Ok(header(&texts[g]).1)).unwrap(), "import A0\n");
+    }
+
+    #[test]
     fn not_what_comes_later() {
         // P is loaded by the last line too, but later: without its own line X would come first
         let f = [("P", ""), ("X", ""), ("G", "import P"), ("Q", "import X; import P"), ("U", "import G; import Q")];
@@ -464,5 +639,30 @@ mod tests {
         let mut of = |m: &str| { all.compiled(all.index[m], &mut o); o.order.iter().map(|&i| all.names[i as usize].as_str()).collect::<String>() };
         // C is hidden in H: only `all`, `meta` or a file that is no `module` brings it; for D it comes when H is there already
         assert_eq!(["M", "A", "T", "D", "P"].map(&mut of), ["IH", "CIH", "CIH", "IHC", "CIH"]);
+    }
+
+    #[test]
+    fn old_order_again() {
+        let top = std::env::temp_dir().join(format!("reorder-{}", std::process::id()));
+        let put = |side: &str, files: &[(&str, &str)]| {
+            fs::create_dir_all(top.join(side)).unwrap();
+            files.iter().for_each(|f| fs::write(top.join(side).join(format!("{}.lean", f.0)), f.1.replace("; ", "\n") + "\n").unwrap());
+            top.join(side).to_str().unwrap().to_string()
+        };
+        // K shows none of its lines, so a plain import of it loads nothing: three of the four `ASKS`. P was loaded by G, before X; G went and its import was put below. W got N by a merge, there it stays, behind the rest. In V nothing is wrong
+        let same = [("P", ""), ("X", ""), ("N", ""), ("Q", "import X; import P"), ("V", "import U; import N"), ("M", "module")];
+        let old = put("old", &[&same[..], &[("G", "import P"), ("U", "import G; import Q; open A"), ("W", "import G; import Q"), ("H", "module; public import M"), ("Y", "import G; import P; import X"), ("K", "module; import H; import Q")]].concat());
+        let new = put("new", &[&same[..], &[("U", "import Q; import P; open A"), ("W", "import N; import Q; import P"), ("Y", "import X; import P"), ("K", "module; import Q; import M")]].concat());
+        let table = top.join("table").to_str().unwrap().to_string();
+        reorder(&old, &new, &table, &[]).unwrap();
+        let mut rows: Vec<String> = fs::read_to_string(&table).unwrap().lines().map(String::from).collect();
+        rows.sort();
+        fs::remove_dir_all(&top).unwrap();
+        assert_eq!(rows, [
+            "K\told order again\t3\t0\timport Q; import M\timport M; import Q",
+            "U\told order again\t1\t0\timport Q; import P\timport P; import Q",
+            "W\told order again, new files behind it\t1\t0\timport N; import Q; import P\timport P; import Q; import N",
+            "Y\told order again\t1\t0\timport X; import P\timport P; import X",
+        ]);
     }
 }

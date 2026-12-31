@@ -10,6 +10,7 @@ mod facts;
 mod git;
 mod gone;
 mod hold;
+mod join;
 mod line;
 mod meant;
 mod order;
@@ -66,6 +67,10 @@ const USAGE: &str = "usage: export COMMAND
                                   no circle of imports in the tree, nor with the new ones (FILE<tab>FILE TO IMPORT), each alone and all together
   order held DUMP DECLARATIONS.tsv REPO REVISION WORK   a reason for every held declaration, judged by the proved checker (HELD=proof/order/build/held)
   order words DUMP DECLARATIONS.tsv WORK   the words that hold unused declarations, by the lines behind them
+  join DUMP OUT.tsv [LIST ..] [--away=FILES] [--text=DIR [--new=DIR [--opens=PROGRAM]] --edit=NAME=DIR ..]
+                                  lists of things that go (FILE<tab>NAME or `line N`) and edits, before they become one text: what stays and asks for what goes,
+                                  lines written in two ways, how many cases judged; DUMP: the tables of `hold`; exit 0 yes, 1 a fault, 3 some case not judged
+  mark takes|relies LIST DIR [CHECK]   LIST.kind: whether the list only takes, or rests on a stand-in (CHECK judges it on the joined text), and the sum of its text
   random SEED FIRST COUNT DIR     random small cases for `plan` and for the Lean rule (proof/Run.lean)
   judge DIR..                     compares the answers of the two on the cases in DIRs";
 
@@ -88,6 +93,9 @@ fn main() -> Res {
         ["hold", repo, revision, list, library, want, out] => hold::hold(repo, revision, list, library, want, Path::new(out), None),
         ["hold", repo, revision, list, library, want, out, plan] => hold::hold(repo, revision, list, library, want, Path::new(out), Some(plan)),
         ["plan", dir, graph, out, ref base @ .., last] => plan::plan(Path::new(dir), Path::new(graph), base, last, out),
+        ["mark", kind, list, text] => join::mark(kind, list, text, None),
+        ["mark", kind, list, text, check] => join::mark(kind, list, text, Some(check)),
+        ["join", dump, out, ref more @ ..] => join::join(dump, out, more),
         ["order", "terms", graph, list, frozen, work, ref ask @ ..] => order::order_terms(graph, list, frozen, Path::new(work), ask),
         ["order", "unused", dump, list, out] => gone::unused(dump, list, Path::new(out)),
         ["order", "files", root, work, ref ask @ ..] => match ask { [n, ask @ ..] if n.starts_with("--new=") => gone::files(root, Path::new(work), Some(&n[6..]), ask), _ => gone::files(root, Path::new(work), None, ask) },

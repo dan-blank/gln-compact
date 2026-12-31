@@ -162,7 +162,7 @@ impl Whole {
                 let name = f.file_name().to_string_lossy().into_owned();
                 let path = if at.is_empty() { name.clone() } else { format!("{at}/{name}") };
                 match f.file_type() {
-                    Ok(t) if t.is_dir() && !name.starts_with('.') => walk(top, path, out),
+                    Ok(t) if t.is_dir() => if !apart(&format!("{top}/{path}")) { walk(top, path, out) },
                     Ok(t) if t.is_file() && name.ends_with(".lean") => out.push(path),
                     _ => {}
                 }

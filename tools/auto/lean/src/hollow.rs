@@ -161,7 +161,7 @@ pub fn empty(text: &str) -> bool {
 }
 
 /// Does a line of it begin with a declaration, whatever stands before it?
-fn declares(text: &str) -> bool {
+pub(crate) fn declares(text: &str) -> bool {
     blank(text).lines().any(|l| l.split(|c: char| !is_word(c)).any(|w| DECLARES.contains(&w)) && !l.trim_start().starts_with("attribute"))
 }
 
@@ -225,19 +225,7 @@ pub fn left<'a>(texts: impl Iterator<Item = (&'a str, &'a str, &'a str)> + Clone
 
 /// `auto hollow TREE`: the files of any tree that declare nothing, each with its reason, its lines and the number of files that import it.
 pub fn command(top: &str) -> Res {
-    fn walk(top: &str, at: &str, out: &mut Vec<(String, String, String)>) -> Res {
-        for f in fs::read_dir(format!("{top}/{at}"))?.flatten() {
-            let (n, dir) = (f.file_name().to_string_lossy().into_owned(), f.file_type()?.is_dir());
-            if dir && !n.starts_with('.') {
-                walk(top, &format!("{at}{n}/"), out)?;
-            } else if let Some(m) = n.strip_suffix(".lean").filter(|_| !dir) {
-                out.push((format!("{at}{m}").replace('/', "."), format!("{at}{n}"), fs::read_to_string(f.path())?));
-            }
-        }
-        Ok(())
-    }
-    let mut files = vec![];
-    walk(top, "", &mut files)?;
+    let files = files(top)?;
     let (roots, lines): (_, HashMap<&str, usize>) = (roots(top), files.iter().map(|x| (x.1.as_str(), x.2.lines().count())).collect());
     let design = files.iter().map(|x| x.0.clone()).collect();
     let found = left(files.iter().map(|x| (x.0.as_str(), x.1.as_str(), x.2.as_str())), &design, |m, _| roots.contains(m).then(|| "the lakefile names it".into()));
@@ -287,4 +275,22 @@ mod tests {
         // a file that goes hands its import on: L and M now need G
         assert_eq!(go(&["K", "W"]), "E H");
     }
+}
+
+/// Every file of a tree: module, path, text.
+pub fn files(top: &str) -> Res<Vec<(String, String, String)>> {
+    fn walk(top: &str, at: &str, out: &mut Vec<(String, String, String)>) -> Res {
+        for f in fs::read_dir(format!("{top}/{at}"))?.flatten() {
+            let (n, dir) = (f.file_name().to_string_lossy().into_owned(), f.file_type()?.is_dir());
+            if dir {
+                if !crate::text::apart(&format!("{top}/{at}{n}")) { walk(top, &format!("{at}{n}/"), out)? }
+            } else if let Some(m) = n.strip_suffix(".lean").filter(|_| !dir) {
+                out.push((format!("{at}{m}").replace('/', "."), format!("{at}{n}"), fs::read_to_string(f.path())?));
+            }
+        }
+        Ok(())
+    }
+    let mut files = vec![];
+    walk(top, "", &mut files)?;
+    Ok(files)
 }

@@ -14,6 +14,9 @@ pub struct World { pub nodes: Vec<Node>, pub files: Vec<String>, pub items: Vec<
 
 const FREE: [&str; 18] = ["import", "module", "namespace", "section", "noncomputable", "public", "meta", "end", "open", "variable", "universe", "set_option", "include", "omit", "p2m_open", "p2m_open_scoped", "p2m_reactivate", "p2m_export"];
 
+/// Attributes that show a declaration only to `simp` and the search for instances.
+pub fn plain(attributes: &str) -> bool { attributes.split([' ', ',']).filter(|w| !w.is_empty()).all(|w| matches!(w, "simp" | "simps" | "high" | "low" | "local" | "scoped" | "inherit_doc" | "deprecated" | "nolint" | "instance" | "reducible") || w.bytes().all(|c| c.is_ascii_digit())) }
+
 impl World {
     pub fn lines(&self, i: usize) -> u32 { let n = &self.nodes[i]; if n.want { n.last - n.first + 1 } else { 0 } }
     pub fn of(&self, i: usize) -> &[Edge] { &self.edges[self.start[i] as usize..self.start[i + 1] as usize] }
@@ -24,7 +27,7 @@ impl World {
         let mut index = vec![]; let (mut nodes, mut files, mut items): (Vec<Node>, Vec<String>, Vec<(u32, u32)>) = Default::default();
         for l in std::fs::read_to_string(dump.join("nodes.tsv"))?.lines() {
             let w: Vec<&str> = l.split('\t').collect(); if files.last().is_none_or(|f| f != w[1]) { files.push(w[1].into()); items.push((nodes.len() as u32, nodes.len() as u32)); } items.last_mut().unwrap().1 += 1;
-            let plain = w[13].split([' ', ',']).filter(|w| !w.is_empty()).all(|w| matches!(w, "simp" | "simps" | "high" | "low" | "local" | "scoped" | "inherit_doc" | "deprecated" | "nolint" | "instance" | "reducible") || w.bytes().all(|c| c.is_ascii_digit()));
+            let plain = plain(w[13]);
             let unseen: u8 = w.get(15).map_or(Ok(0), |x| x.parse())?; let want = w[5] == "1"; let first: u32 = w[2].parse()?;
             let weak = if !want || w[7] == "context" { 0 } else { match unclear.get(&(w[1].to_string(), first)).map(String::as_str) { None => unseen, Some("example") => 3, Some(s) if s.starts_with("instance") && unseen < 2 || s == "by definition" && plain => 1, _ => 2 } };
             index.push(w[10] == "1"); nodes.push(Node { file: files.len() as u32 - 1, first, last: w[3].parse()?, want, kind: w[7].into(), light: false, proved: w[9] == "1", name: w[11].into(), head: w[12].into(), weak, plain });

@@ -70,13 +70,28 @@ pub struct World<'a> {
     pub proved: HashSet<Place>,
 }
 
+/// What a tactic can find by an attribute from inside one file, among what goes. Asked once per file, not once per declaration.
+#[derive(Default)]
+pub struct Near {
+    file: Option<u32>,
+    finds: Vec<(Place, u32)>,
+}
+
 impl World<'_> {
+    fn near<'a>(&self, near: &'a mut Near, f: u32, goes: &HashSet<Place>) -> &'a [(Place, u32)] {
+        if near.file != Some(f) {
+            let seen = |q: Place| q.0 == f || self.sees.has(f, q.0) && !self.tree.files[q.0 as usize].items[q.1 as usize].private;
+            *near = Near { file: Some(f), finds: self.mentions.finds.iter().filter(|x| seen(x.0) && goes.contains(&x.0)).map(|x| (x.0, x.1 as u32)).collect() };
+        }
+        &near.finds
+    }
+
     fn used(&self, p: Place) -> bool {
         self.tree.status[p.0 as usize][p.1 as usize] == Status::Used
     }
 
     /// All that `p` needs among `goes`: what its text can mean, and what a tactic in it can find by an attribute.
-    fn needs(&self, p: Place, goes: &HashSet<Place>) -> Vec<(Place, Need)> {
+    fn needs(&self, p: Place, goes: &HashSet<Place>, near: &mut Near) -> Vec<(Place, Need)> {
         let item = |q: Place| &self.tree.files[q.0 as usize].items[q.1 as usize];
         let mut out: Vec<(Place, Need)> = self.meant.within(p.0, item(p).start, item(p).end).filter(|r| r.2 != p && goes.contains(&r.2)).map(|r| (r.2, Need { by: p, at: r.0, how: "by Lean's index" })).collect();
         for e in self.mentions.edges(p).iter().filter(|e| goes.contains(&e.to)) {
@@ -87,8 +102,7 @@ impl World<'_> {
         }
         let uses = self.mentions.uses[p.0 as usize][p.1 as usize];
         if uses > 0 {
-            let seen = |q: Place| q.0 == p.0 || self.sees.has(p.0, q.0) && !item(q).private;
-            out.extend(self.mentions.finds.iter().filter(|x| x.1 & uses > 0 && x.0 != p && goes.contains(&x.0) && seen(x.0)).map(|x| (x.0, Need { by: p, at: item(p).start as u32, how: "tactic" })));
+            out.extend(self.near(near, p.0, goes).iter().filter(|x| x.1 & uses as u32 > 0 && x.0 != p).map(|x| (x.0, Need { by: p, at: item(p).start as u32, how: "tactic" })));
         }
         out
     }
@@ -147,6 +161,7 @@ impl World<'_> {
         let mut edges = std::io::BufWriter::new(std::fs::File::create(path.join("edges.bin"))?);
         // HIDE=1: a test. The index counts nowhere, its answers are written as kind 5, to compare what the rules say without it.
         let hide = std::env::var("HIDE").is_ok();
+        let mut near = Near::default();
         for (f, file) in self.tree.files.iter().enumerate() {
             let light = self.light(f);
             for (i, x) in file.items.iter().enumerate() {
@@ -171,8 +186,7 @@ impl World<'_> {
                 }
                 let uses = self.mentions.uses[f][i];
                 if uses > 0 {
-                    let seen = |q: Place| q.0 == p.0 || self.sees.has(p.0, q.0) && !self.tree.files[q.0 as usize].items[q.1 as usize].private;
-                    for q in self.mentions.finds.iter().filter(|q| q.1 & uses > 0 && q.0 != p && want.contains(&q.0) && seen(q.0)) { put(q.0, x.start as u32, 4, 0, 0, (0, crate::reasons::ANY))?; }
+                    for q in self.near(&mut near, p.0, want).iter().filter(|q| q.1 & uses as u32 > 0 && q.0 != p) { put(q.0, x.start as u32, 4, 0, 0, (0, crate::reasons::ANY))?; }
                 }
             }
         }
@@ -185,7 +199,8 @@ impl World<'_> {
 
     /// Every need of what stays for what goes. Empty: the plan is whole.
     pub fn check(&self, goes: &HashSet<Place>) -> Vec<(Place, Need)> {
-        self.staying(goes).into_iter().flat_map(|p| self.needs(p, goes)).collect()
+        let mut near = Near::default();
+        self.staying(goes).into_iter().flat_map(|p| self.needs(p, goes, &mut near)).collect()
     }
 
     /// Those of `want` that must stay.
@@ -193,7 +208,9 @@ impl World<'_> {
         let mut held: HashMap<Place, Need> = HashMap::new();
         let mut todo = self.staying(want);
         // What an attribute shows without a word stays; `stages` lets a `simp` theorem go with a type of its statement.
-        for &p in want {
+        let (mut sorted, mut near): (Vec<Place>, Near) = (want.iter().copied().collect(), Near::default());
+        sorted.sort_unstable();   // so that two runs name the same reasons
+        for p in sorted {
             let item = &self.tree.files[p.0 as usize].items[p.1 as usize];
             if unseen(item) > 0 {
                 held.insert(p, Need { by: p, at: item.start as u32, how: "its attribute" });
@@ -207,7 +224,7 @@ impl World<'_> {
             if asleep.remove(&p.0) {
                 todo.extend((0..self.tree.files[p.0 as usize].items.len() as u32).map(|i| (p.0, i)).filter(|q| self.context(*q)));
             }
-            for (q, n) in self.needs(p, want) {
+            for (q, n) in self.needs(p, want, &mut near) {
                 held.entry(q).or_insert_with(|| {
                     todo.push(q);
                     n
@@ -279,7 +296,7 @@ impl World<'_> {
 pub fn with_needs(world: &World, of: Place, goes: &HashSet<Place>) -> HashSet<Place> {
     let (mut out, mut todo) = (HashSet::from([of]), vec![of]);
     while let Some(p) = todo.pop() {
-        todo.extend(world.needs(p, goes).into_iter().map(|x| x.0).filter(|q| out.insert(*q)));
+        todo.extend(world.needs(p, goes, &mut Near::default()).into_iter().map(|x| x.0).filter(|q| out.insert(*q)));
     }
     out
 }
@@ -349,8 +366,12 @@ pub fn hold(repo: &str, revision: &str, list: &str, library: &str, want: &str, o
     let facts_text = facts_path.as_ref().map(std::fs::read_to_string).transpose()?;
     let facts = facts_text.iter().flat_map(|t| t.lines().skip(1)).map(|l| fact(l).ok_or_else(|| format!("facts: {l}"))).collect::<Result<Vec<_>, _>>()?;
     // The terms are of the revision `original`. A declaration whose text is another one now (a merge, a citation) has no term here: its words all count.
-    let changed: HashSet<Place> = if facts_path.is_some() { changed(&tree.files, &sources(repo, "original")?) } else { HashSet::new() };
-    let mut cites = match &facts_path { Some(p) => cited(Path::new(p), &facts, &names)?, None => Cited { names: vec![], of: HashMap::new() } };
+    let (changed, cites) = std::thread::scope(|scope| {
+        let changed = scope.spawn(|| match facts_path { Some(_) => sources(repo, "original").map(|old| changed(&tree.files, &old)).map_err(|e| e.to_string()), None => Ok(HashSet::new()) });
+        let cites = match &facts_path { Some(p) => cited(Path::new(p), &facts, &names), None => Ok(Cited { names: vec![], of: HashMap::new() }) };
+        (changed.join().expect("the comparison does not panic"), cites)
+    });
+    let (changed, mut cites): (HashSet<Place>, Cited) = (changed?, cites?);
     cites.of.retain(|p, _| !changed.contains(p));
     let named = facts_path.is_some();
     // INDEX=table: files and their `.ilean`.
@@ -400,16 +421,19 @@ pub fn hold(repo: &str, revision: &str, list: &str, library: &str, want: &str, o
         want.retain(|p| !kept.contains(p));
         println!("held by {path}: {} of {} that the list lets go", before - want.len(), before);
     }
-    if std::env::var("INDEX").is_ok() && named {
-        std::fs::write(out.join("trial.tsv"), world.trial(&want))?;
-        let (faults, seen) = world.trial_local();
-        std::fs::write(out.join("trial-local.tsv"), &faults)?;
-        println!("names that mean a declaration, by the index: {seen}; called local by mistake: {}", faults.lines().count());
-    }
-    if let Ok(path) = std::env::var("DUMP") {
-        world.dump(&want, Path::new(&path))?;
-    }
-    let held = world.held(&want);
+    // Three readers of the same tables; none waits for another one.
+    let held = std::thread::scope(|scope| -> Res<HashMap<Place, Need>> {
+        let trial = scope.spawn(|| (std::env::var("INDEX").is_ok() && named).then(|| (world.trial(&want), world.trial_local())));
+        let dump = scope.spawn(|| std::env::var("DUMP").map_or(Ok(()), |path| world.dump(&want, Path::new(&path)).map_err(|e| e.to_string())));
+        let held = world.held(&want);
+        if let Some((text, (faults, seen))) = trial.join().expect("the trial does not panic") {
+            std::fs::write(out.join("trial.tsv"), text)?;
+            std::fs::write(out.join("trial-local.tsv"), &faults)?;
+            println!("names that mean a declaration, by the index: {seen}; called local by mistake: {}", faults.lines().count());
+        }
+        dump.join().expect("the dump does not panic")?;
+        Ok(held)
+    })?;
     let (mut only, mut no) = (vec![], vec![]);
     want.iter().for_each(|p| match held.get(p) { None => only.push(format!("{}\n", show(*p))), Some(n) => no.push(format!("{}\t{}\n", show(*p), why(n))) });
     only.sort_unstable();
@@ -443,8 +467,10 @@ fn kept(files: &[SourceFile], text: &str) -> Res<HashSet<Place>> {
 /// What comes back with each one: FILE, NAME, FILE, NAME.
 fn write_needs(world: &World, goes: &HashSet<Place>, show: &dyn Fn(Place) -> String, path: &Path) -> Res {
     let mut out = String::new();
-    for &p in goes {
-        let of: HashSet<Place> = world.needs(p, goes).into_iter().map(|x| x.0).collect();
+    let (mut sorted, mut near): (Vec<Place>, Near) = (goes.iter().copied().collect(), Near::default());
+    sorted.sort_unstable();
+    for p in sorted {
+        let of: std::collections::BTreeSet<Place> = world.needs(p, goes, &mut near).into_iter().map(|x| x.0).collect();
         for q in of {
             writeln!(out, "{}\t{}", show(p), show(q))?;
         }
